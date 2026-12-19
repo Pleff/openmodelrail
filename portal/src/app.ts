@@ -261,7 +261,46 @@ interface VehicleCatalogDoc {
 const MAX_LIST = 250;
 let apiIndex: ApiIndex;
 let searchIndex: SearchIndex;
+type FieldDomain = "track" | "vehicle" | "prototype";
+
+const PARAMETRIC_FALLBACK_DESCS: Record<string, string> = {
+  lengthMm: "Nominal track length along the centerline in millimeters.",
+  radiusMm: "Nominal centerline curve radius in millimeters.",
+  angleDeg: "Nominal curve or branch angle in degrees.",
+  crossingAngleDeg: "Angle between the two intersecting tracks in degrees.",
+  branchRadiusMm: "Diverging branch centerline radius in millimeters.",
+  branchAngleDeg: "Diverging branch angle in degrees.",
+  branchExtensionMm: "Straight extension at the diverging branch end in millimeters.",
+  trackSpacingMm: "Center-to-center distance between parallel tracks in millimeters.",
+  parallelOffsetMm: "Lateral offset between parallel tracks in millimeters.",
+};
+
 const jsonCache = new Map<string, unknown>();
+let fieldDescriptions: Record<FieldDomain, Record<string, string>> = {
+  track: {},
+  vehicle: {},
+  prototype: {},
+};
+
+function lookupFieldDesc(domain: FieldDomain | undefined, key: string): string | undefined {
+  if (!domain) return undefined;
+  const cleaned = key.replace(/^units\[\d+\]\./, "").replace(/\s*\(1:1\)$/, "").trim();
+  const dict = fieldDescriptions[domain];
+  if (dict[cleaned]) return dict[cleaned];
+  if (cleaned.startsWith("parametric.")) {
+    const paramKey = cleaned.slice("parametric.".length);
+    return PARAMETRIC_FALLBACK_DESCS[paramKey] ?? dict.parametric;
+  }
+  if (cleaned.startsWith("doc: ")) {
+    return dict.docs;
+  }
+  return undefined;
+}
+
+function fieldInfoBadge(desc?: string): string {
+  if (!desc) return "";
+  return `<span class="field-info" tabindex="0" data-tip="${esc(desc)}" title="${esc(desc)}" aria-label="${esc(desc)}">i</span>`;
+}
 const prototypeMap = new Map<string, PrototypeItem>();
 const prototypeCatalogMap = new Map<string, PrototypeCatalogDoc>();
 let prototypesLoaded = false;
@@ -502,45 +541,46 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       });
 
     const baseRows = [
-      kvRow("catalog", `${esc(doc.id)} (${esc(doc.scale)}, ${esc(doc.gaugeMm)} mm)`, undefined, true),
-      kvRow("name", valOrMuted(item.name), "name"),
-      kvRow("kind", valOrMuted(item.kind), "kind", true),
-      kvRow("hand", valOrMuted(item.hand), "hand", true),
+      kvRow("catalog", `${esc(doc.id)} (${esc(doc.scale)}, ${esc(doc.gaugeMm)} mm)`, undefined, true, "track"),
+      kvRow("name", valOrMuted(item.name), "name", false, "track"),
+      kvRow("kind", valOrMuted(item.kind), "kind", true, "track"),
+      kvRow("hand", valOrMuted(item.hand), "hand", true, "track"),
       kvRow(
         "mirrorRef",
         item.mirrorRef
           ? `<button type="button" class="btn-link mono" data-jump-track="${esc(item.mirrorRef)}">${esc(item.mirrorRef)}</button>`
           : valOrMuted(undefined),
         "mirrorRef",
-        true
+        true,
+        "track"
       ),
-      kvRow("note", valOrMuted(item.note), "note"),
+      kvRow("note", valOrMuted(item.note), "note", false, "track"),
       ...Object.entries(item.parametric ?? {}).map(([k, v]) =>
-        kvRow(k, esc(v), `parametric.${k}`, true)
+        kvRow(k, esc(v), `parametric.${k}`, true, "track")
       ),
-      ...(srcInfo ? [kvRow(t("source"), `${esc(srcInfo.type)} — ${esc(srcInfo.title)}`)] : []),
+      ...(srcInfo ? [kvRow("src", `${esc(srcInfo.type)} — ${esc(srcInfo.title)}`, undefined, false, "track")] : []),
     ].join("");
 
     const specialRows = [
-      ...Object.entries(item.flex ?? {}).map(([k, v]) => kvRow(`flex.${k}`, esc(v), `flex.${k}`, true)),
-      ...Object.entries(item.adjustable ?? {}).map(([k, v]) => kvRow(`adjustable.${k}`, esc(v), `adjustable.${k}`, true)),
+      ...Object.entries(item.flex ?? {}).map(([k, v]) => kvRow(`flex.${k}`, esc(v), `flex.${k}`, true, "track")),
+      ...Object.entries(item.adjustable ?? {}).map(([k, v]) => kvRow(`adjustable.${k}`, esc(v), `adjustable.${k}`, true, "track")),
       ...Object.entries(item.turntable ?? {}).map(([k, v]) =>
-        kvRow(`turntable.${k}`, esc(Array.isArray(v) ? v.join(", ") : v), `turntable.${k}`, true)
+        kvRow(`turntable.${k}`, esc(Array.isArray(v) ? v.join(", ") : v), `turntable.${k}`, true, "track")
       ),
-      ...Object.entries(item.bedCut ?? {}).map(([k, v]) => kvRow(`bedCut.${k}`, esc(v), `bedCut.${k}`, true)),
+      ...Object.entries(item.bedCut ?? {}).map(([k, v]) => kvRow(`bedCut.${k}`, esc(v), `bedCut.${k}`, true, "track")),
     ].join("");
 
     const electricRows = [
-      kvRow("frogType", valOrMuted(item.electric?.frogType), "electric.frogType", true),
-      kvRow("driveIncluded", valOrMuted(item.electric?.driveIncluded), "electric.driveIncluded", true),
-      kvRow("driveAddresses", valOrMuted(item.electric?.driveAddresses), "electric.driveAddresses", true),
-      kvRow("functionSymbol", valOrMuted(item.electric?.functionSymbol), "electric.functionSymbol", true),
-      kvRow("powerRouting", valOrMuted(item.electric?.powerRouting), "electric.powerRouting", true),
+      kvRow("frogType", valOrMuted(item.electric?.frogType), "electric.frogType", true, "track"),
+      kvRow("driveIncluded", valOrMuted(item.electric?.driveIncluded), "electric.driveIncluded", true, "track"),
+      kvRow("driveAddresses", valOrMuted(item.electric?.driveAddresses), "electric.driveAddresses", true, "track"),
+      kvRow("functionSymbol", valOrMuted(item.electric?.functionSymbol), "electric.functionSymbol", true, "track"),
+      kvRow("powerRouting", valOrMuted(item.electric?.powerRouting), "electric.powerRouting", true, "track"),
     ].join("");
 
     const structureRows = item.structure
       ? Object.entries(item.structure)
-          .map(([k, v]) => kvRow(k, esc(v), `structure.${k}`, true))
+          .map(([k, v]) => kvRow(k, esc(v), `structure.${k}`, true, "track"))
           .join("")
       : "";
 
@@ -761,12 +801,20 @@ function formatSource(src?: SourceEntry): string {
   return esc(label);
 }
 
-function kvRow(label: string, displayHtml: string, fieldPath?: string, monoVal = false): string {
+function kvRow(
+  label: string,
+  displayHtml: string,
+  fieldPath?: string,
+  monoVal = false,
+  domain?: FieldDomain
+): string {
   const btn = fieldPath
     ? `<button type="button" class="btn-field-report" data-report-field="${esc(fieldPath)}" title="${esc(t("reportThisField"))}">✎</button>`
     : "";
+  const desc = lookupFieldDesc(domain, fieldPath ?? label) ?? lookupFieldDesc(domain, label);
+  const info = fieldInfoBadge(desc);
   return `<tr>
-    <th>${esc(label)}${fieldPath ? ` <span class="mono" style="font-weight:400;font-size:11px;opacity:0.75">(${esc(fieldPath)})</span>` : ""}</th>
+    <th>${esc(label)}${fieldPath ? ` <span class="mono" style="font-weight:400;font-size:11px;opacity:0.75">(${esc(fieldPath)})</span>` : ""}${info}</th>
     <td><div class="kv-val-wrap"><span class="${monoVal ? "mono" : ""}">${displayHtml}</span>${btn}</div></td>
   </tr>`;
 }
@@ -935,47 +983,47 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
 
     const specRows = isUnsplit
       ? [
-          kvRow("name", valOrMuted(v.name), "name"),
-          kvRow("ean", valOrMuted(v.ean), "ean", true),
-          kvRow("family", valOrMuted(v.family), "family", true),
-          kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true),
-          kvRow("category", valOrMuted(v.category), "category", true),
-          kvRow("railways", unsplitRailwaysDisplay, "railways"),
-          kvRow("eras", unsplitErasDisplay, "eras", true),
-          kvRow("coupler", valOrMuted(v.coupler), "coupler", true),
-          kvRow("lighting", valOrMuted(formatLighting(v.lighting)), "lighting"),
+          kvRow("name", valOrMuted(v.name), "name", false, "vehicle"),
+          kvRow("ean", valOrMuted(v.ean), "ean", true, "vehicle"),
+          kvRow("family", valOrMuted(v.family), "family", true, "vehicle"),
+          kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true, "vehicle"),
+          kvRow("category", valOrMuted(v.category), "category", true, "vehicle"),
+          kvRow("railways", unsplitRailwaysDisplay, "railways", false, "vehicle"),
+          kvRow("eras", unsplitErasDisplay, "eras", true, "vehicle"),
+          kvRow("coupler", valOrMuted(v.coupler), "coupler", true, "vehicle"),
+          kvRow("lighting", valOrMuted(formatLighting(v.lighting)), "lighting", false, "vehicle"),
         ].join("")
       : [
-          kvRow("name", valOrMuted(v.name), "name"),
-          kvRow("ean", valOrMuted(v.ean), "ean", true),
-          kvRow("family", valOrMuted(v.family), "family", true),
-          kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true),
-          kvRow("fixedConsist", valOrMuted(v.fixedConsist), "fixedConsist", true),
-          kvRow("prototypeRef", valOrMuted(activeProtoRef), u0.prototypeRef ? "units[0].prototypeRef" : "prototypeRef", true),
-          kvRow("lengthMm", lengthDisplay, "units[0].lengthMm", true),
-          kvRow("axleFormula", axleDisplay, "units[0].axleFormula", true),
-          kvRow("vmaxKmh", vmaxDisplay, "units[0].vmaxKmh", true),
-          kvRow("railways", railwaysDisplay, "units[0].railways"),
-          kvRow("eras", erasDisplay, "units[0].eras", true),
-          kvRow("minRadiusMm", valOrMuted(u0.minRadiusMm, " mm"), "units[0].minRadiusMm", true),
-          kvRow("coupler", valOrMuted(u0.coupler), "units[0].coupler", true),
-          kvRow("lighting", valOrMuted(formatLighting(u0.lighting)), "units[0].lighting"),
-          kvRow("digital.decoder", valOrMuted(u0.digital?.decoder), "units[0].digital.decoder", true),
-          kvRow("digital.interface", valOrMuted(u0.digital?.interface), "units[0].digital.interface", true),
-          kvRow("digital.protocols", valOrMuted(u0.digital?.protocols?.length ? u0.digital.protocols.join(", ") : undefined), "units[0].digital.protocols", true),
-          kvRow("digital.sound", valOrMuted(u0.digital?.sound), "units[0].digital.sound", true),
+          kvRow("name", valOrMuted(v.name), "name", false, "vehicle"),
+          kvRow("ean", valOrMuted(v.ean), "ean", true, "vehicle"),
+          kvRow("family", valOrMuted(v.family), "family", true, "vehicle"),
+          kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true, "vehicle"),
+          kvRow("fixedConsist", valOrMuted(v.fixedConsist), "fixedConsist", true, "vehicle"),
+          kvRow("prototypeRef", valOrMuted(activeProtoRef), u0.prototypeRef ? "units[0].prototypeRef" : "prototypeRef", true, "vehicle"),
+          kvRow("lengthMm", lengthDisplay, "units[0].lengthMm", true, "vehicle"),
+          kvRow("axleFormula", axleDisplay, "units[0].axleFormula", true, "vehicle"),
+          kvRow("vmaxKmh", vmaxDisplay, "units[0].vmaxKmh", true, "vehicle"),
+          kvRow("railways", railwaysDisplay, "units[0].railways", false, "vehicle"),
+          kvRow("eras", erasDisplay, "units[0].eras", true, "vehicle"),
+          kvRow("minRadiusMm", valOrMuted(u0.minRadiusMm, " mm"), "units[0].minRadiusMm", true, "vehicle"),
+          kvRow("coupler", valOrMuted(u0.coupler), "units[0].coupler", true, "vehicle"),
+          kvRow("lighting", valOrMuted(formatLighting(u0.lighting)), "units[0].lighting", false, "vehicle"),
+          kvRow("digital.decoder", valOrMuted(u0.digital?.decoder), "units[0].digital.decoder", true, "vehicle"),
+          kvRow("digital.interface", valOrMuted(u0.digital?.interface), "units[0].digital.interface", true, "vehicle"),
+          kvRow("digital.protocols", valOrMuted(u0.digital?.protocols?.length ? u0.digital.protocols.join(", ") : undefined), "units[0].digital.protocols", true, "vehicle"),
+          kvRow("digital.sound", valOrMuted(u0.digital?.sound), "units[0].digital.sound", true, "vehicle"),
         ].join("");
 
     const physicsRows = u0.physics
       ? Object.entries(u0.physics)
-          .map(([k, val]) => kvRow(`physics.${k}`, esc(val), `units[0].physics.${k}`, true))
+          .map(([k, val]) => kvRow(`physics.${k}`, esc(val), `units[0].physics.${k}`, true, "vehicle"))
           .join("")
       : "";
 
     const docsRows = [
-      ...(v.complements?.length ? [kvRow("complements", esc(v.complements.join(", ")), "complements", true)] : []),
+      ...(v.complements?.length ? [kvRow("complements", esc(v.complements.join(", ")), "complements", true, "vehicle")] : []),
       ...(v.docs?.length
-        ? v.docs.map((dk) => kvRow(`doc: ${dk}`, formatSource(doc.sources[dk])))
+        ? v.docs.map((dk) => kvRow(`doc: ${dk}`, formatSource(doc.sources[dk]), undefined, false, "vehicle"))
         : []),
     ].join("");
 
@@ -1054,8 +1102,11 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
                 const btn = fieldPath
                   ? `<button type="button" class="btn-field-report" data-proto-report-field="${esc(fieldPath)}" title="${esc(t("reportThisField"))}">✎</button>`
                   : "";
+                const info = fieldInfoBadge(
+                  lookupFieldDesc("prototype", label) ?? lookupFieldDesc("prototype", fieldPath ?? "")
+                );
                 return `<tr>
-                  <th>${esc(label)}${fieldPath ? ` <span class="mono" style="font-weight:400;font-size:11px;opacity:0.75">(${esc(fieldPath)})</span>` : ""}</th>
+                  <th>${esc(label)}${fieldPath ? ` <span class="mono" style="font-weight:400;font-size:11px;opacity:0.75">(${esc(fieldPath)})</span>` : ""}${info}</th>
                   <td><div class="kv-val-wrap"><span class="${monoVal ? "mono" : ""}">${valHtml}</span>${btn}</div></td>
                 </tr>`;
               };
@@ -1079,7 +1130,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
                     ${proto.weightTonnes !== undefined ? pRow("weightTonnes", `${esc(proto.weightTonnes)} t`, "weightTonnes", true) : ""}
                     ${
                       proto.builtFrom !== undefined
-                        ? pRow("built", `${esc(proto.builtFrom)}${proto.builtTo ? `–${esc(proto.builtTo)}` : "–"}`, "builtFrom", true)
+                        ? pRow("builtFrom / builtTo", `${esc(proto.builtFrom)}${proto.builtTo ? `–${esc(proto.builtTo)}` : "–"}`, "builtFrom", true)
                         : ""
                     }
                     ${proto.eras?.length ? pRow("eras", esc(proto.eras.join(", ")), "eras", true) : ""}
@@ -1096,7 +1147,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
                     }
                     ${
                       proto.wikidataId
-                        ? pRow("wikidata", `<a href="https://www.wikidata.org/wiki/${esc(proto.wikidataId)}" target="_blank" rel="noopener noreferrer">${esc(proto.wikidataId)}</a>`, "wikidataId")
+                        ? pRow("wikidataId", `<a href="https://www.wikidata.org/wiki/${esc(proto.wikidataId)}" target="_blank" rel="noopener noreferrer">${esc(proto.wikidataId)}</a>`, "wikidataId", true)
                         : ""
                     }
                     ${proto.note ? pRow("note", esc(proto.note), "note") : ""}
@@ -1703,28 +1754,30 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
         <h3>${esc(t("prototypeSection"))}</h3>
         <table class="kv-table">
           <tbody>
-            ${kvRow("class", valOrMuted(p.class), "class", true)}
-            ${kvRow("aliases", valOrMuted(p.aliases?.length ? p.aliases.join(", ") : undefined), "aliases", true)}
-            ${kvRow("name", valOrMuted(p.name), "name")}
-            ${kvRow("kind", valOrMuted(p.kind), "kind", true)}
-            ${kvRow("category", valOrMuted(p.category), "category", true)}
-            ${kvRow("traction", valOrMuted(p.traction), "traction", true)}
-            ${kvRow("axleFormula", valOrMuted(p.axleFormula), "axleFormula", true)}
-            ${kvRow("lengthMm (1:1)", valOrMuted(p.lengthMm, " mm"), "lengthMm", true)}
-            ${kvRow("vmaxKmh", valOrMuted(p.vmaxKmh, " km/h"), "vmaxKmh", true)}
-            ${kvRow("powerKw", valOrMuted(p.powerKw, " kW"), "powerKw", true)}
-            ${kvRow("weightTonnes", valOrMuted(p.weightTonnes, " t"), "weightTonnes", true)}
-            ${kvRow("builtFrom", valOrMuted(p.builtFrom), "builtFrom", true)}
-            ${kvRow("builtTo", valOrMuted(p.builtTo), "builtTo", true)}
-            ${kvRow("eras", valOrMuted(p.eras?.length ? p.eras.join(", ") : undefined), "eras", true)}
-            ${kvRow("railways", valOrMuted(p.railways?.length ? p.railways.join(", ") : undefined), "railways")}
-            ${kvRow("appearance.bodyStyle", valOrMuted(p.appearance?.bodyStyle), "appearance", true)}
+            ${kvRow("class", valOrMuted(p.class), "class", true, "prototype")}
+            ${kvRow("aliases", valOrMuted(p.aliases?.length ? p.aliases.join(", ") : undefined), "aliases", true, "prototype")}
+            ${kvRow("name", valOrMuted(p.name), "name", false, "prototype")}
+            ${kvRow("kind", valOrMuted(p.kind), "kind", true, "prototype")}
+            ${kvRow("category", valOrMuted(p.category), "category", true, "prototype")}
+            ${kvRow("traction", valOrMuted(p.traction), "traction", true, "prototype")}
+            ${kvRow("axleFormula", valOrMuted(p.axleFormula), "axleFormula", true, "prototype")}
+            ${kvRow("lengthMm (1:1)", valOrMuted(p.lengthMm, " mm"), "lengthMm", true, "prototype")}
+            ${kvRow("vmaxKmh", valOrMuted(p.vmaxKmh, " km/h"), "vmaxKmh", true, "prototype")}
+            ${kvRow("powerKw", valOrMuted(p.powerKw, " kW"), "powerKw", true, "prototype")}
+            ${kvRow("weightTonnes", valOrMuted(p.weightTonnes, " t"), "weightTonnes", true, "prototype")}
+            ${kvRow("builtFrom", valOrMuted(p.builtFrom), "builtFrom", true, "prototype")}
+            ${kvRow("builtTo", valOrMuted(p.builtTo), "builtTo", true, "prototype")}
+            ${kvRow("eras", valOrMuted(p.eras?.length ? p.eras.join(", ") : undefined), "eras", true, "prototype")}
+            ${kvRow("railways", valOrMuted(p.railways?.length ? p.railways.join(", ") : undefined), "railways", false, "prototype")}
+            ${kvRow("appearance.bodyStyle", valOrMuted(p.appearance?.bodyStyle), "appearance", true, "prototype")}
             ${kvRow(
               "livery",
               p.livery
                 ? `<span class="livery-dot" style="background:${esc(p.livery.body)};margin-right:6px"></span>${esc(p.livery.label ?? p.livery.body)}`
                 : valOrMuted(undefined),
-              "livery"
+              "livery",
+              false,
+              "prototype"
             )}
             ${kvRow(
               "wikidataId",
@@ -1732,9 +1785,10 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
                 ? `<a href="https://www.wikidata.org/wiki/${esc(p.wikidataId)}" target="_blank" rel="noopener noreferrer">${esc(p.wikidataId)}</a>`
                 : valOrMuted(undefined),
               "wikidataId",
-              true
+              true,
+              "prototype"
             )}
-            ${kvRow("note", valOrMuted(p.note), "note")}
+            ${kvRow("note", valOrMuted(p.note), "note", false, "prototype")}
           </tbody>
         </table>
       </div>
@@ -1984,6 +2038,11 @@ async function init(): Promise<void> {
       fetchJson<ApiIndex>("./api/v0.1/index.json"),
       fetchJson<SearchIndex>("./data/search-index.json"),
     ]);
+    try {
+      fieldDescriptions = await fetchJson<Record<FieldDomain, Record<string, string>>>("./data/field-descriptions.json");
+    } catch {
+      // optional metadata
+    }
     populateFilters();
     ["track-search", "track-catalog-filter", "track-kind-filter"].forEach((id) =>
       document.getElementById(id)?.addEventListener("input", renderTrackList)

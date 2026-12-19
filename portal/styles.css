@@ -920,3 +920,54 @@ code, pre, .mono {
 .btn-link:hover {
   opacity: 0.8;
 }
+
+.field-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  font-style: normal;
+  margin-left: 5px;
+  vertical-align: middle;
+  cursor: help;
+  position: relative;
+}
+.field-info:hover,
+.field-info:focus-visible {
+  border-color: var(--accent, #1d4ed8);
+  color: var(--accent, #1d4ed8);
+  outline: none;
+}
+.field-info::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 7px);
+  width: max-content;
+  max-width: 300px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 50;
+  transition: opacity 0.12s ease;
+}
+.field-info:hover::after,
+.field-info:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}

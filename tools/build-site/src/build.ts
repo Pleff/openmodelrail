@@ -33,6 +33,95 @@ function collectFiles(dir: string, suffix: string): string[] {
   return out.sort();
 }
 
+type JsonSchema = Record<string, unknown>;
+
+function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "prototype", Record<string, string>> {
+  const load = (name: string): JsonSchema =>
+    JSON.parse(fs.readFileSync(path.join(specDir, name), "utf8")) as JsonSchema;
+  const common = load("common.schema.json");
+  const trackSchema = load("track-system.schema.json");
+  const vehicleSchema = load("vehicle-catalog.schema.json");
+  const protoSchema = load("prototype-catalog.schema.json");
+
+  const getDef = (schema: JsonSchema, defName: string): JsonSchema | undefined => {
+    const defs = schema.$defs as Record<string, JsonSchema> | undefined;
+    return defs?.[defName];
+  };
+
+  const resolveRef = (ref: string, current: JsonSchema): { schema: JsonSchema; owner: JsonSchema } | undefined => {
+    if (ref.startsWith("#/$defs/")) {
+      const def = getDef(current, ref.slice("#/$defs/".length));
+      return def ? { schema: def, owner: current } : undefined;
+    }
+    if (ref.startsWith("common.schema.json#/$defs/")) {
+      const def = getDef(common, ref.slice("common.schema.json#/$defs/".length));
+      return def ? { schema: def, owner: common } : undefined;
+    }
+    return undefined;
+  };
+
+  const walk = (
+    node: JsonSchema | undefined,
+    owner: JsonSchema,
+    out: Record<string, string>,
+    prefix: string,
+    depth: number
+  ): void => {
+    if (!node || depth > 3) return;
+    let effective = node;
+    let effectiveOwner = owner;
+    if (typeof node.$ref === "string") {
+      const resolved = resolveRef(node.$ref, owner);
+      if (resolved) {
+        effective = resolved.schema;
+        effectiveOwner = resolved.owner;
+      }
+    }
+    const props = effective.properties as Record<string, JsonSchema> | undefined;
+    if (!props) return;
+    for (const [k, rawProp] of Object.entries(props)) {
+      const fullKey = prefix ? `${prefix}.${k}` : k;
+      let target = rawProp;
+      let targetOwner = effectiveOwner;
+      if (typeof rawProp.$ref === "string") {
+        const resolved = resolveRef(rawProp.$ref, effectiveOwner);
+        if (resolved) {
+          target = resolved.schema;
+          targetOwner = resolved.owner;
+        }
+      }
+      const desc =
+        typeof rawProp.description === "string"
+          ? rawProp.description
+          : typeof target.description === "string"
+            ? target.description
+            : undefined;
+      if (desc && !out[fullKey]) {
+        out[fullKey] = desc;
+      }
+      if (target.properties) {
+        walk(target, targetOwner, out, fullKey, depth + 1);
+      }
+    }
+  };
+
+  const track: Record<string, string> = {};
+  walk(getDef(trackSchema, "trackItem"), trackSchema, track, "", 0);
+  const trackRootProps = trackSchema.properties as Record<string, JsonSchema> | undefined;
+  if (typeof trackRootProps?.id?.description === "string") {
+    track.catalog = trackRootProps.id.description;
+  }
+
+  const vehicle: Record<string, string> = {};
+  walk(getDef(vehicleSchema, "vehicleArticle"), vehicleSchema, vehicle, "", 0);
+  walk(getDef(vehicleSchema, "vehicleUnit"), vehicleSchema, vehicle, "", 0);
+
+  const prototype: Record<string, string> = {};
+  walk(getDef(protoSchema, "prototypeItem"), protoSchema, prototype, "", 0);
+
+  return { track, vehicle, prototype };
+}
+
 function build(): void {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   fs.mkdirSync(DIST_DIR, { recursive: true });
@@ -290,6 +379,12 @@ function build(): void {
   };
   fs.mkdirSync(path.join(DIST_DIR, "data"), { recursive: true });
   fs.writeFileSync(path.join(DIST_DIR, "data", "search-index.json"), JSON.stringify(searchIndexObj) + "\n", "utf8");
+  const fieldDescriptions = buildFieldDescriptions(SPEC_DIR);
+  fs.writeFileSync(
+    path.join(DIST_DIR, "data", "field-descriptions.json"),
+    JSON.stringify(fieldDescriptions, null, 2) + "\n",
+    "utf8"
+  );
 
   // 3. Generate llms.txt
   const llmsLines = [

@@ -31,6 +31,7 @@ test("dist contains core portal, API, llms.txt, and schema files", () => {
     ".nojekyll",
     "api/v0.1/index.json",
     "data/search-index.json",
+    "data/field-descriptions.json",
     "schema/v0.1/common.schema.json",
     "schema/v0.1/track-system.schema.json",
     "schema/v0.1/compatibility.schema.json",
@@ -72,4 +73,13 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   assert.equal(search.vehicles.length, 2885);
   assert.equal(search.digital.length, 5);
   assert.equal(search.layouts.length, 2);
+
+  const descs = JSON.parse(fs.readFileSync(path.join(DIST, "data/field-descriptions.json"), "utf8"));
+  assert.ok(typeof descs.track.mirrorRef === "string" && descs.track.mirrorRef.length > 0);
+  assert.ok(typeof descs.track.src === "string" && descs.track.src.length > 0);
+  assert.ok(typeof descs.vehicle["digital.decoder"] === "string" && descs.vehicle["digital.decoder"].length > 0);
+  assert.ok(typeof descs.vehicle["lighting.headlights"] === "string" && descs.vehicle["lighting.headlights"].length > 0);
+  assert.ok(typeof descs.vehicle["physics.weightGrams"] === "string" && descs.vehicle["physics.weightGrams"].length > 0);
+  assert.ok(typeof descs.prototype.axleFormula === "string" && descs.prototype.axleFormula.length > 0);
+  assert.ok(typeof descs.prototype["appearance.bodyStyle"] === "string" && descs.prototype["appearance.bodyStyle"].length > 0);
 });

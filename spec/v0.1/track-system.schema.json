@@ -182,12 +182,9 @@
         "hand": { "type": "string", "enum": ["LEFT", "RIGHT", "SYMMETRIC"] },
         "mirrorArticle": { "type": "string" },
         "doubleTrack": { "type": "boolean" },
-        "noRepeat": { "type": "boolean" },
         "parametric": {
           "type": "object",
-          "additionalProperties": {
-            "type": ["number", "boolean", "string"]
-          }
+          "additionalProperties": { "type": "number" }
         },
         "geometry": { "$ref": "common.schema.json#/$defs/trackGeometry" },
         "flex": { "$ref": "#/$defs/flexSpec" },

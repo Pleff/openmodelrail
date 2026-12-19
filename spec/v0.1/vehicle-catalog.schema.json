@@ -111,6 +111,7 @@
     },
     "vehicleUnit": {
       "type": "object",
+      "required": ["kind", "lengthMm"],
       "additionalProperties": false,
       "properties": {
         "name": { "type": "string" },
@@ -147,7 +148,6 @@
           "pattern": "^(I|II|III|IV|V|VI)[a-d]?(-(I|II|III|IV|V|VI)[a-d]?)?$"
         },
         "lengthMm": { "type": "number", "exclusiveMinimum": 0 },
-        "count": { "type": "integer", "minimum": 1, "default": 1 },
         "vmaxKmh": { "type": "integer", "exclusiveMinimum": 0 },
         "minRadiusMm": { "type": "number", "exclusiveMinimum": 0 },
         "coupler": { "type": "string" },
@@ -171,13 +171,8 @@
         "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
         "ean": { "type": "string", "pattern": "^[0-9]{8,14}$" },
         "family": { "type": "string" },
-        "status": {
-          "type": "string",
-          "enum": ["AVAILABLE", "NEW", "SOLD_OUT", "CLUB", "DISCONTINUED"]
-        },
         "setLengthMm": { "type": "number", "exclusiveMinimum": 0 },
         "fixedConsist": { "type": "boolean" },
-        "soldPerUnit": { "type": "boolean" },
         "complements": {
           "type": "array",
           "items": { "type": "string" }

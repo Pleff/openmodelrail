@@ -52,7 +52,7 @@ export interface PlacedTrack {
 export interface LayoutDoc {
   id: string;
   name: string;
-  board?: { x: number; y: number; width: number; depth: number };
+  board?: { xMm: number; yMm: number; widthMm: number; depthMm: number };
   tracks: PlacedTrack[];
   customTracks?: TrackItem[];
   digital?: {
@@ -228,8 +228,8 @@ export function renderTrackSvg(item: TrackItem, activeStateIndex?: number): stri
 export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem>): string {
   const bounds = createBounds();
   if (layout.board) {
-    expandBounds(bounds, layout.board.x, layout.board.y);
-    expandBounds(bounds, layout.board.x + layout.board.width, layout.board.y + layout.board.depth);
+    expandBounds(bounds, layout.board.xMm, layout.board.yMm);
+    expandBounds(bounds, layout.board.xMm + layout.board.widthMm, layout.board.yMm + layout.board.depthMm);
   }
 
   const placedMap = new Map<string, PlacedTrack>();
@@ -283,9 +283,9 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
 
   const overlayEls: string[] = [];
   if (layout.board) {
-    const { x, y, width, depth } = layout.board;
+    const { xMm, yMm, widthMm, depthMm } = layout.board;
     overlayEls.unshift(
-      `<rect x="${x.toFixed(1)}" y="${(-(y + depth)).toFixed(1)}" width="${width.toFixed(1)}" height="${depth.toFixed(1)}" fill="#ffffff" fill-opacity="0.7" stroke="#94a3b8" stroke-width="2" stroke-dasharray="10 6"/>`
+      `<rect x="${xMm.toFixed(1)}" y="${(-(yMm + depthMm)).toFixed(1)}" width="${widthMm.toFixed(1)}" height="${depthMm.toFixed(1)}" fill="#ffffff" fill-opacity="0.7" stroke="#94a3b8" stroke-width="2" stroke-dasharray="10 6"/>`
     );
   }
 

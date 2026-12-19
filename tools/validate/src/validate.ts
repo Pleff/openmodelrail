@@ -293,11 +293,34 @@ export function checkTrackCatalog(
   return ids;
 }
 
+const ALLOWED_VEHICLE_TOP_PROV = new Set([
+  "name",
+  "ean",
+  "family",
+  "setLengthMm",
+  "fixedConsist",
+  "certainty",
+  "complements",
+]);
+
+const VEHICLE_UNIT_PROV_RE =
+  /^units\[(\d+)\]\.(name|kind|category|traction|railway|era|lengthMm|vmaxKmh|minRadiusMm|coupler|lights|contents)$/;
+const VEHICLE_DIGITAL_PROV_RE =
+  /^units\[(\d+)\]\.digital\.(variant|interface|protocols|sound|decoderRef|functions)$/;
+
+function isValidVehicleProvKey(field: string, unitCount: number): boolean {
+  if (ALLOWED_VEHICLE_TOP_PROV.has(field)) return true;
+  const m = VEHICLE_UNIT_PROV_RE.exec(field) ?? VEHICLE_DIGITAL_PROV_RE.exec(field);
+  if (!m) return false;
+  const idx = Number(m[1]);
+  return Number.isInteger(idx) && idx >= 0 && idx < unitCount;
+}
+
 export function checkVehicleCatalog(
   doc: Record<string, unknown>,
   fileLabel: string,
   errors: ValidationIssue[]
-): void {
+): Set<string> {
   const sources = doc.sources as Record<string, unknown>;
   const articles = doc.articles as Array<{
     id: string;
@@ -305,6 +328,7 @@ export function checkVehicleCatalog(
     src: string;
     prov?: Record<string, string>;
     docs?: string[];
+    units?: unknown[];
   }>;
   const ids = new Set<string>();
   const artNos = new Set<string>();
@@ -320,8 +344,15 @@ export function checkVehicleCatalog(
     if (!(art.src in sources)) {
       errors.push({ file: fileLabel, message: `${art.id}: unknown src '${art.src}'` });
     }
+    const unitCount = Array.isArray(art.units) ? art.units.length : 1;
     if (art.prov) {
       for (const [field, srcKey] of Object.entries(art.prov)) {
+        if (!isValidVehicleProvKey(field, unitCount)) {
+          errors.push({
+            file: fileLabel,
+            message: `${art.id}: invalid prov field path '${field}'`,
+          });
+        }
         if (!(srcKey in sources)) {
           errors.push({
             file: fileLabel,
@@ -341,6 +372,7 @@ export function checkVehicleCatalog(
       }
     }
   }
+  return ids;
 }
 
 export function checkDigitalCatalog(
@@ -366,7 +398,8 @@ export function checkLayout(
   doc: Record<string, unknown>,
   fileLabel: string,
   knownTrackIds: Set<string>,
-  errors: ValidationIssue[]
+  errors: ValidationIssue[],
+  knownVehicleIds?: Set<string>
 ): void {
   const customTracks = (doc.customTracks as TrackItemDoc[] | undefined) ?? [];
   const localTrackIds = new Set<string>(knownTrackIds);
@@ -436,6 +469,43 @@ export function checkLayout(
       });
     });
   }
+
+  const scenery = doc.scenery as { buildings?: Array<{ id?: string }> } | undefined;
+  const buildingIds = new Set<string>();
+  for (const b of scenery?.buildings ?? []) {
+    if (typeof b.id === "string") buildingIds.add(b.id);
+  }
+
+  const trains = (doc.trains as Array<{
+    id: string;
+    vehicles?: string[];
+    schedule?: { stops?: Array<{ buildingId?: string }> };
+  }> | undefined) ?? [];
+  for (const tr of trains) {
+    if (knownVehicleIds && tr.vehicles) {
+      for (let i = 0; i < tr.vehicles.length; i++) {
+        const ref = tr.vehicles[i];
+        const slash = ref.indexOf("/");
+        const baseId = slash < 0 ? ref : ref.slice(0, slash);
+        if (!knownVehicleIds.has(baseId)) {
+          errors.push({
+            file: fileLabel,
+            message: `trains['${tr.id}'].vehicles[${i}]: unresolved vehicle id '${ref}'`,
+          });
+        }
+      }
+    }
+    const stops = tr.schedule?.stops ?? [];
+    for (let i = 0; i < stops.length; i++) {
+      const bid = stops[i].buildingId;
+      if (bid && !buildingIds.has(bid)) {
+        errors.push({
+          file: fileLabel,
+          message: `trains['${tr.id}'].schedule.stops[${i}]: unknown buildingId '${bid}'`,
+        });
+      }
+    }
+  }
 }
 
 export function validateRepository(repoRoot: string): ValidationSummary {
@@ -459,6 +529,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
 
   const trackCatalogIds = new Set<string>();
   const allTrackItemIds = new Set<string>();
+  const allVehicleIds = new Set<string>();
   const compatDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const layoutDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
 
@@ -496,7 +567,8 @@ export function validateRepository(repoRoot: string): ValidationSummary {
       case "vehicle-catalog": {
         summary.vehicleCatalogs++;
         summary.vehicleArticles += (doc.articles as unknown[]).length;
-        checkVehicleCatalog(doc, rel, summary.errors);
+        const vids = checkVehicleCatalog(doc, rel, summary.errors);
+        for (const vid of vids) allVehicleIds.add(vid);
         break;
       }
       case "digital-catalog": {
@@ -532,7 +604,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   }
 
   for (const { file, doc } of layoutDocs) {
-    checkLayout(doc, file, allTrackItemIds, summary.errors);
+    checkLayout(doc, file, allTrackItemIds, summary.errors, allVehicleIds);
   }
 
   return summary;

@@ -11,7 +11,7 @@
   "scaleRatio": 160,
   "gaugeMm": 9,
   "powerSystem": "2L-DC",
-  "note": "Längen über Puffer, Epoche und Ausstattung laut Neuheitenprospekten des Herstellers (ab 2018). Gleichstrom-Ausführung mit Next18-Schnittstelle bzw. DCC-Sound-Ausführung sind eigene Artikel. Vmax wird nicht genannt. Mindestradius: Fleischmann-Fahrzeuge befahren Radius 1 (laut Prospekt), daher keine eigene Prüfung.",
+  "note": "Längen über Puffer, Epoche und Ausstattung laut Neuheitenprospekten des Herstellers (ab 2018). Gleichstrom-Ausführung mit Schnittstelle bzw. DCC-Sound-Ausführung sind eigene Artikel. Ohne Handelspreise (CC0-1.0).",
   "defaults": {
     "coupler": "NEM 355"
   },
@@ -7677,7 +7677,19 @@
           "railway": "DB",
           "era": "IV",
           "lengthMm": 122,
-          "count": 2,
+          "vmaxKmh": 120,
+          "lights": "LED",
+          "digital": {
+            "variant": "INTERFACE"
+          }
+        },
+        {
+          "kind": "LOCO",
+          "category": "ELECTRIC",
+          "traction": "ELECTRIC",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 122,
           "vmaxKmh": 120,
           "lights": "LED",
           "digital": {
@@ -8159,7 +8171,22 @@
           "railway": "DB",
           "era": "IV",
           "lengthMm": 122,
-          "count": 2,
+          "vmaxKmh": 120,
+          "lights": "LED",
+          "digital": {
+            "variant": "DECODER_SOUND",
+            "protocols": [
+              "DCC"
+            ]
+          }
+        },
+        {
+          "kind": "LOCO",
+          "category": "ELECTRIC",
+          "traction": "ELECTRIC",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 122,
           "vmaxKmh": 120,
           "lights": "LED",
           "digital": {
@@ -17753,10 +17780,17 @@
           "railway": "RENFE",
           "era": "IV",
           "lengthMm": 76.5,
-          "count": 2,
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "RENFE",
+          "era": "IV",
+          "lengthMm": 76.5
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -17779,13 +17813,20 @@
           "railway": "RENFE",
           "era": "IV",
           "lengthMm": 76.5,
-          "count": 2,
           "digital": {
             "variant": "DECODER_SOUND",
             "protocols": [
               "DCC"
             ]
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "RENFE",
+          "era": "IV",
+          "lengthMm": 76.5
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -17961,11 +18002,37 @@
           "railway": "DB",
           "era": "IV",
           "lengthMm": 120,
-          "count": 4,
           "lights": "LED",
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 120,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 120,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 120,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -17988,7 +18055,6 @@
           "railway": "DB",
           "era": "IV",
           "lengthMm": 120,
-          "count": 4,
           "lights": "LED",
           "digital": {
             "variant": "DECODER",
@@ -17996,6 +18062,33 @@
               "DCC"
             ]
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 120,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 120,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 120,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -18018,11 +18111,73 @@
           "railway": "DB",
           "era": "IV",
           "lengthMm": 116.8,
-          "count": 8,
           "lights": "LED",
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -18045,11 +18200,55 @@
           "railway": "DR",
           "era": "IV",
           "lengthMm": 118.3,
-          "count": 6,
           "lights": "LED",
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 118.3,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 118.3,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 118.3,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 118.3,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 118.3,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -18120,7 +18319,6 @@
           "railway": "DB",
           "era": "IV",
           "lengthMm": 116.8,
-          "count": 8,
           "lights": "LED",
           "digital": {
             "variant": "DECODER_SOUND",
@@ -18128,6 +18326,69 @@
               "DCC"
             ]
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 116.8,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -18150,7 +18411,6 @@
           "railway": "DR",
           "era": "IV",
           "lengthMm": 118.3,
-          "count": 6,
           "lights": "LED",
           "digital": {
             "variant": "DECODER_SOUND",
@@ -18158,6 +18418,51 @@
               "DCC"
             ]
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 118.3,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 118.3,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 118.3,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 118.3,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 118.3,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -18493,10 +18798,30 @@
           "traction": "ELECTRIC",
           "era": "VI",
           "lengthMm": 147,
-          "count": 4,
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "era": "VI",
+          "lengthMm": 147
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "era": "VI",
+          "lengthMm": 147
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "era": "VI",
+          "lengthMm": 147
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -18517,10 +18842,23 @@
           "traction": "ELECTRIC",
           "era": "VI",
           "lengthMm": 165,
-          "count": 3,
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -18541,10 +18879,16 @@
           "traction": "ELECTRIC",
           "era": "VI",
           "lengthMm": 165,
-          "count": 2,
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -18565,10 +18909,16 @@
           "traction": "ELECTRIC",
           "era": "VI",
           "lengthMm": 165,
-          "count": 2,
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -18590,11 +18940,26 @@
           "traction": "DIESEL",
           "era": "VI",
           "lengthMm": 165,
-          "count": 3,
           "lights": "LED",
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "era": "VI",
+          "lengthMm": 165,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "era": "VI",
+          "lengthMm": 165,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -18616,7 +18981,6 @@
           "traction": "DIESEL",
           "era": "VI",
           "lengthMm": 165,
-          "count": 3,
           "lights": "LED",
           "digital": {
             "variant": "DECODER_SOUND",
@@ -18624,6 +18988,22 @@
               "DCC"
             ]
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "era": "VI",
+          "lengthMm": 165,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "era": "VI",
+          "lengthMm": 165,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -18644,10 +19024,16 @@
           "traction": "DIESEL",
           "era": "VI",
           "lengthMm": 157,
-          "count": 2,
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "era": "VI",
+          "lengthMm": 157
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -18668,10 +19054,16 @@
           "traction": "DIESEL",
           "era": "VI",
           "lengthMm": 157,
-          "count": 2,
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "era": "VI",
+          "lengthMm": 157
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -18694,12 +19086,38 @@
           "railway": "DB AG",
           "era": "VI",
           "lengthMm": 156.2,
-          "count": 4,
           "lights": "LED",
           "digital": {
             "variant": "INTERFACE",
             "interface": "Next18"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 156.2,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 156.2,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 156.2,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -18721,10 +19139,33 @@
           "railway": "DB AG",
           "era": "VI",
           "lengthMm": 165,
-          "count": 4,
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -18747,12 +19188,29 @@
           "railway": "DB AG",
           "era": "VI",
           "lengthMm": 165,
-          "count": 3,
           "lights": "LED",
           "digital": {
             "variant": "INTERFACE",
             "interface": "Next18"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 165,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 165,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -18775,11 +19233,37 @@
           "railway": "RAILADVENTURE",
           "era": "VI",
           "lengthMm": 120,
-          "count": 4,
           "lights": "LED",
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "RAILADVENTURE",
+          "era": "VI",
+          "lengthMm": 120,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "RAILADVENTURE",
+          "era": "VI",
+          "lengthMm": 120,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "RAILADVENTURE",
+          "era": "VI",
+          "lengthMm": 120,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
@@ -18802,12 +19286,38 @@
           "railway": "DB AG",
           "era": "VI",
           "lengthMm": 147,
-          "count": 4,
           "lights": "LED",
           "digital": {
             "variant": "INTERFACE",
             "interface": "Next18"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 147,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 147,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 147,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -18829,10 +19339,33 @@
           "railway": "DB AG",
           "era": "VI",
           "lengthMm": 165,
-          "count": 4,
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -18854,10 +19387,25 @@
           "railway": "DB AG",
           "era": "VI",
           "lengthMm": 165,
-          "count": 3,
           "digital": {
             "variant": "INTERFACE"
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -18930,7 +19478,6 @@
           "railway": "DB AG",
           "era": "VI",
           "lengthMm": 156.2,
-          "count": 4,
           "lights": "LED",
           "digital": {
             "variant": "DECODER_SOUND",
@@ -18939,6 +19486,33 @@
               "DCC"
             ]
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 156.2,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 156.2,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 156.2,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -18961,7 +19535,6 @@
           "railway": "DB AG",
           "era": "VI",
           "lengthMm": 165,
-          "count": 3,
           "lights": "LED",
           "digital": {
             "variant": "DECODER_SOUND",
@@ -18970,6 +19543,24 @@
               "DCC"
             ]
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 165,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 165,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -18992,7 +19583,6 @@
           "railway": "RAILADVENTURE",
           "era": "VI",
           "lengthMm": 120,
-          "count": 4,
           "lights": "LED",
           "digital": {
             "variant": "DECODER_SOUND",
@@ -19000,6 +19590,33 @@
               "DCC"
             ]
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "RAILADVENTURE",
+          "era": "VI",
+          "lengthMm": 120,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "RAILADVENTURE",
+          "era": "VI",
+          "lengthMm": 120,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "DIESEL",
+          "railway": "RAILADVENTURE",
+          "era": "VI",
+          "lengthMm": 120,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
@@ -19022,7 +19639,6 @@
           "railway": "DB AG",
           "era": "VI",
           "lengthMm": 147,
-          "count": 4,
           "lights": "LED",
           "digital": {
             "variant": "DECODER_SOUND",
@@ -19031,6 +19647,33 @@
               "DCC"
             ]
           }
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 147,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 147,
+          "lights": "LED"
+        },
+        {
+          "kind": "RAILCAR",
+          "category": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 147,
+          "lights": "LED"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -19105,8 +19748,21 @@
           "category": "BOX",
           "railway": "K.Bay.Sts.B.",
           "era": "I",
-          "lengthMm": 81,
-          "count": 3
+          "lengthMm": 81
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "K.Bay.Sts.B.",
+          "era": "I",
+          "lengthMm": 81
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "K.Bay.Sts.B.",
+          "era": "I",
+          "lengthMm": 81
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -19125,8 +19781,35 @@
           "category": "PASSENGER",
           "railway": "K.Bay.Sts.B.",
           "era": "I",
-          "lengthMm": 64.4,
-          "count": 5
+          "lengthMm": 64.4
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "K.Bay.Sts.B.",
+          "era": "I",
+          "lengthMm": 64.4
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "K.Bay.Sts.B.",
+          "era": "I",
+          "lengthMm": 64.4
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "K.Bay.Sts.B.",
+          "era": "I",
+          "lengthMm": 64.4
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "K.Bay.Sts.B.",
+          "era": "I",
+          "lengthMm": 64.4
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -19145,8 +19828,21 @@
           "category": "PASSENGER",
           "railway": "K.Bay.Sts.B.",
           "era": "I",
-          "lengthMm": 72,
-          "count": 3
+          "lengthMm": 72
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "K.Bay.Sts.B.",
+          "era": "I",
+          "lengthMm": 72
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "K.Bay.Sts.B.",
+          "era": "I",
+          "lengthMm": 72
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -19165,8 +19861,21 @@
           "category": "BOX",
           "railway": "K.Bay.Sts.B.",
           "era": "I",
-          "lengthMm": 56,
-          "count": 3
+          "lengthMm": 56
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "K.Bay.Sts.B.",
+          "era": "I",
+          "lengthMm": 56
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "K.Bay.Sts.B.",
+          "era": "I",
+          "lengthMm": 56
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -19245,8 +19954,28 @@
           "category": "PASSENGER",
           "railway": "DRG",
           "era": "II",
-          "lengthMm": 133.8,
-          "count": 4
+          "lengthMm": 133.8
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DRG",
+          "era": "II",
+          "lengthMm": 133.8
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DRG",
+          "era": "II",
+          "lengthMm": 133.8
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DRG",
+          "era": "II",
+          "lengthMm": 133.8
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -19325,8 +20054,21 @@
           "category": "PASSENGER",
           "railway": "DRG",
           "era": "II",
-          "lengthMm": 79,
-          "count": 3
+          "lengthMm": 79
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DRG",
+          "era": "II",
+          "lengthMm": 79
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DRG",
+          "era": "II",
+          "lengthMm": 79
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -19405,8 +20147,28 @@
           "category": "HOPPER",
           "railway": "G10",
           "era": "II",
-          "lengthMm": 49,
-          "count": 4
+          "lengthMm": 49
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "G10",
+          "era": "II",
+          "lengthMm": 49
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "G10",
+          "era": "II",
+          "lengthMm": 49
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "G10",
+          "era": "II",
+          "lengthMm": 49
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -19455,8 +20217,21 @@
           "category": "BOX",
           "railway": "DRB",
           "era": "II",
-          "lengthMm": 62,
-          "count": 3
+          "lengthMm": 62
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DRB",
+          "era": "II",
+          "lengthMm": 62
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DRB",
+          "era": "II",
+          "lengthMm": 62
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -19519,8 +20294,21 @@
           "category": "HOPPER",
           "railway": "DRB",
           "era": "II",
-          "lengthMm": 47.7,
-          "count": 3
+          "lengthMm": 47.7
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DRB",
+          "era": "II",
+          "lengthMm": 47.7
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DRB",
+          "era": "II",
+          "lengthMm": 47.7
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -19539,8 +20327,21 @@
           "category": "HOPPER",
           "railway": "DRB",
           "era": "II",
-          "lengthMm": 53.3,
-          "count": 3
+          "lengthMm": 53.3
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DRB",
+          "era": "II",
+          "lengthMm": 53.3
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DRB",
+          "era": "II",
+          "lengthMm": 53.3
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -19559,8 +20360,14 @@
           "category": "BAGGAGE",
           "railway": "DRG",
           "era": "II",
-          "lengthMm": 64.5,
-          "count": 2
+          "lengthMm": 64.5
+        },
+        {
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railway": "DRG",
+          "era": "II",
+          "lengthMm": 64.5
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -19579,8 +20386,14 @@
           "category": "OTHER",
           "railway": "DRB",
           "era": "II",
-          "lengthMm": 90,
-          "count": 2
+          "lengthMm": 90
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DRB",
+          "era": "II",
+          "lengthMm": 90
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -19629,8 +20442,14 @@
           "category": "FLAT",
           "railway": "DRG",
           "era": "II",
-          "lengthMm": 83,
-          "count": 2
+          "lengthMm": 83
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DRG",
+          "era": "II",
+          "lengthMm": 83
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -19709,8 +20528,21 @@
           "category": "FLAT",
           "railway": "DRB",
           "era": "II",
-          "lengthMm": 68,
-          "count": 3
+          "lengthMm": 68
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DRB",
+          "era": "II",
+          "lengthMm": 68
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DRB",
+          "era": "II",
+          "lengthMm": 68
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -19844,8 +20676,28 @@
           "category": "BOX",
           "railway": "DRB",
           "era": "II",
-          "lengthMm": 63,
-          "count": 4
+          "lengthMm": 63
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DRB",
+          "era": "II",
+          "lengthMm": 63
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DRB",
+          "era": "II",
+          "lengthMm": 63
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DRB",
+          "era": "II",
+          "lengthMm": 63
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -19864,8 +20716,21 @@
           "category": "BOX",
           "railway": "DRG",
           "era": "II",
-          "lengthMm": 60.7,
-          "count": 3
+          "lengthMm": 60.7
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DRG",
+          "era": "II",
+          "lengthMm": 60.7
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DRG",
+          "era": "II",
+          "lengthMm": 60.7
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -19884,8 +20749,28 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "III",
-          "lengthMm": 131.8,
-          "count": 4
+          "lengthMm": 131.8
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 131.8
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 131.8
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 131.8
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -19979,8 +20864,21 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "III",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -19999,8 +20897,21 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "III",
-          "lengthMm": 72,
-          "count": 3
+          "lengthMm": 72
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 72
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 72
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -20079,8 +20990,21 @@
           "category": "PASSENGER",
           "railway": "SNCB",
           "era": "III",
-          "lengthMm": 131,
-          "count": 3
+          "lengthMm": 131
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "SNCB",
+          "era": "III",
+          "lengthMm": 131
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "SNCB",
+          "era": "III",
+          "lengthMm": 131
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -20099,8 +21023,21 @@
           "category": "PASSENGER",
           "railway": "C3",
           "era": "III",
-          "lengthMm": 81.7,
-          "count": 3
+          "lengthMm": 81.7
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "C3",
+          "era": "III",
+          "lengthMm": 81.7
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "C3",
+          "era": "III",
+          "lengthMm": 81.7
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
@@ -20119,8 +21056,21 @@
           "category": "PASSENGER",
           "railway": "SNCF",
           "era": "III",
-          "lengthMm": 131,
-          "count": 3
+          "lengthMm": 131
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "SNCF",
+          "era": "III",
+          "lengthMm": 131
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "SNCF",
+          "era": "III",
+          "lengthMm": 131
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -20229,8 +21179,21 @@
           "category": "PASSENGER",
           "railway": "C3",
           "era": "III",
-          "lengthMm": 108,
-          "count": 3
+          "lengthMm": 108
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "C3",
+          "era": "III",
+          "lengthMm": 108
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "C3",
+          "era": "III",
+          "lengthMm": 108
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -20249,8 +21212,14 @@
           "category": "PASSENGER",
           "railway": "C3",
           "era": "III",
-          "lengthMm": 80,
-          "count": 2
+          "lengthMm": 80
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "C3",
+          "era": "III",
+          "lengthMm": 80
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -20284,8 +21253,14 @@
           "category": "OTHER",
           "railway": "DB",
           "era": "III",
-          "lengthMm": 56,
-          "count": 2
+          "lengthMm": 56
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 56
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -20304,8 +21279,21 @@
           "category": "HOPPER",
           "railway": "SNCB",
           "era": "III",
-          "lengthMm": 62,
-          "count": 3
+          "lengthMm": 62
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "SNCB",
+          "era": "III",
+          "lengthMm": 62
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "SNCB",
+          "era": "III",
+          "lengthMm": 62
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -20339,8 +21327,28 @@
           "category": "HOPPER",
           "railway": "DB",
           "era": "III",
-          "lengthMm": 62.8,
-          "count": 4
+          "lengthMm": 62.8
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 62.8
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 62.8
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 62.8
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -20374,8 +21382,14 @@
           "category": "FLAT",
           "railway": "ÖBB",
           "era": "III",
-          "lengthMm": 68,
-          "count": 2
+          "lengthMm": 68
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "ÖBB",
+          "era": "III",
+          "lengthMm": 68
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
@@ -20409,8 +21423,21 @@
           "category": "BOX",
           "railway": "TP",
           "era": "III",
-          "lengthMm": 77,
-          "count": 3
+          "lengthMm": 77
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "TP",
+          "era": "III",
+          "lengthMm": 77
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "TP",
+          "era": "III",
+          "lengthMm": 77
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -20429,8 +21456,21 @@
           "category": "BAGGAGE",
           "railway": "DB",
           "era": "III",
-          "lengthMm": 104.7,
-          "count": 3
+          "lengthMm": 104.7
+        },
+        {
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 104.7
+        },
+        {
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 104.7
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -20523,8 +21563,21 @@
           "category": "HOPPER",
           "railway": "DB",
           "era": "III",
-          "lengthMm": 63,
-          "count": 3
+          "lengthMm": 63
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 63
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 63
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -20543,8 +21596,14 @@
           "category": "FLAT",
           "railway": "DB",
           "era": "III",
-          "lengthMm": 55,
-          "count": 2
+          "lengthMm": 55
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 55
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -20743,8 +21802,14 @@
           "category": "HOPPER",
           "railway": "BLS",
           "era": "III",
-          "lengthMm": 66,
-          "count": 2
+          "lengthMm": 66
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "BLS",
+          "era": "III",
+          "lengthMm": 66
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -20808,8 +21873,21 @@
           "category": "OTHER",
           "railway": "NS",
           "era": "III",
-          "lengthMm": 65,
-          "count": 3
+          "lengthMm": 65
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "NS",
+          "era": "III",
+          "lengthMm": 65
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "NS",
+          "era": "III",
+          "lengthMm": 65
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -20858,8 +21936,14 @@
           "category": "FLAT",
           "railway": "ÖBB",
           "era": "III",
-          "lengthMm": 68,
-          "count": 2
+          "lengthMm": 68
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "ÖBB",
+          "era": "III",
+          "lengthMm": 68
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -20878,8 +21962,14 @@
           "category": "FLAT",
           "railway": "NS",
           "era": "III",
-          "lengthMm": 68,
-          "count": 2
+          "lengthMm": 68
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "NS",
+          "era": "III",
+          "lengthMm": 68
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -21100,8 +22190,21 @@
           "category": "BOX",
           "railway": "OO",
           "era": "III",
-          "lengthMm": 66.7,
-          "count": 3
+          "lengthMm": 66.7
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "OO",
+          "era": "III",
+          "lengthMm": 66.7
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "OO",
+          "era": "III",
+          "lengthMm": 66.7
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -21120,8 +22223,21 @@
           "category": "BOX",
           "railway": "ÖBB",
           "era": "III",
-          "lengthMm": 59.7,
-          "count": 3
+          "lengthMm": 59.7
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "ÖBB",
+          "era": "III",
+          "lengthMm": 59.7
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "ÖBB",
+          "era": "III",
+          "lengthMm": 59.7
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -21140,8 +22256,21 @@
           "category": "BOX",
           "railway": "FS",
           "era": "III",
-          "lengthMm": 61.3,
-          "count": 3
+          "lengthMm": 61.3
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "FS",
+          "era": "III",
+          "lengthMm": 61.3
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "FS",
+          "era": "III",
+          "lengthMm": 61.3
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -21160,8 +22289,14 @@
           "category": "OTHER",
           "railway": "DB",
           "era": "III",
-          "lengthMm": 57,
-          "count": 2
+          "lengthMm": 57
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 57
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -21180,8 +22315,28 @@
           "category": "OTHER",
           "railway": "DB",
           "era": "III",
-          "lengthMm": 160,
-          "count": 4
+          "lengthMm": 160
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 160
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 160
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "III",
+          "lengthMm": 160
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -21264,8 +22419,14 @@
           "category": "PASSENGER",
           "railway": "ÖBB",
           "era": "IV",
-          "lengthMm": 87,
-          "count": 2
+          "lengthMm": 87
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "IV",
+          "lengthMm": 87
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -21420,7 +22581,14 @@
           "railway": "DR",
           "era": "IV",
           "lengthMm": 167,
-          "count": 2,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 167,
           "lights": "LED"
         }
       ],
@@ -21440,8 +22608,14 @@
           "category": "PASSENGER",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 167,
-          "count": 2
+          "lengthMm": 167
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 167
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -21535,8 +22709,14 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -21556,7 +22736,14 @@
           "railway": "DR",
           "era": "IV",
           "lengthMm": 167,
-          "count": 2,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 167,
           "lights": "LED"
         }
       ],
@@ -21576,8 +22763,14 @@
           "category": "PASSENGER",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 167,
-          "count": 2
+          "lengthMm": 167
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 167
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -21626,8 +22819,14 @@
           "category": "PASSENGER",
           "railway": "ČSD",
           "era": "IV",
-          "lengthMm": 167,
-          "count": 2
+          "lengthMm": 167
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ČSD",
+          "era": "IV",
+          "lengthMm": 167
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -21645,8 +22844,13 @@
           "kind": "CAR",
           "category": "PASSENGER",
           "era": "IV",
-          "lengthMm": 167,
-          "count": 2
+          "lengthMm": 167
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "IV",
+          "lengthMm": 167
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -21665,8 +22869,28 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 85,
-          "count": 4
+          "lengthMm": 85
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 85
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 85
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 85
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -21715,8 +22939,14 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -21735,8 +22965,14 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -21815,8 +23051,21 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -21835,8 +23084,21 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -21869,8 +23131,14 @@
           "category": "FLAT",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 55,
-          "count": 2
+          "lengthMm": 55
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 55
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -21904,8 +23172,28 @@
           "category": "OTHER",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 108.8,
-          "count": 4
+          "lengthMm": 108.8
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 108.8
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 108.8
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 108.8
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -22029,8 +23317,28 @@
           "category": "HOPPER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 70.5,
-          "count": 4
+          "lengthMm": 70.5
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 70.5
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 70.5
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 70.5
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -22094,8 +23402,21 @@
           "category": "BOX",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 57,
-          "count": 3
+          "lengthMm": 57
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 57
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 57
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -22114,8 +23435,14 @@
           "category": "FLAT",
           "railway": "ÖBB",
           "era": "IV",
-          "lengthMm": 86,
-          "count": 2
+          "lengthMm": 86
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "ÖBB",
+          "era": "IV",
+          "lengthMm": 86
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -22134,8 +23461,21 @@
           "category": "TANK",
           "railway": "ÖBB",
           "era": "IV",
-          "lengthMm": 98,
-          "count": 3
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "ÖBB",
+          "era": "IV",
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "ÖBB",
+          "era": "IV",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -22153,8 +23493,13 @@
           "kind": "CAR",
           "category": "OTHER",
           "era": "IV",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "era": "IV",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -22188,8 +23533,28 @@
           "category": "HOPPER",
           "railway": "MAV",
           "era": "IV",
-          "lengthMm": 73,
-          "count": 4
+          "lengthMm": 73
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "MAV",
+          "era": "IV",
+          "lengthMm": 73
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "MAV",
+          "era": "IV",
+          "lengthMm": 73
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "MAV",
+          "era": "IV",
+          "lengthMm": 73
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -22343,8 +23708,14 @@
           "category": "FLAT",
           "railway": "ÖBB",
           "era": "IV",
-          "lengthMm": 68,
-          "count": 2
+          "lengthMm": 68
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "ÖBB",
+          "era": "IV",
+          "lengthMm": 68
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
@@ -22363,8 +23734,14 @@
           "category": "OPEN",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 63,
-          "count": 2
+          "lengthMm": 63
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 63
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
@@ -22398,8 +23775,21 @@
           "category": "OTHER",
           "railway": "ÖBB",
           "era": "IV",
-          "lengthMm": 124,
-          "count": 3
+          "lengthMm": 124
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "ÖBB",
+          "era": "IV",
+          "lengthMm": 124
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "ÖBB",
+          "era": "IV",
+          "lengthMm": 124
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -22418,8 +23808,14 @@
           "category": "OTHER",
           "railway": "ÖBB",
           "era": "IV",
-          "lengthMm": 86,
-          "count": 2
+          "lengthMm": 86
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "ÖBB",
+          "era": "IV",
+          "lengthMm": 86
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -22453,8 +23849,14 @@
           "category": "FLAT",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 68,
-          "count": 2
+          "lengthMm": 68
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 68
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -22473,8 +23875,21 @@
           "category": "HOPPER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 94,
-          "count": 3
+          "lengthMm": 94
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 94
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 94
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -22493,8 +23908,21 @@
           "category": "HOPPER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 94,
-          "count": 3
+          "lengthMm": 94
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 94
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 94
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -22513,8 +23941,21 @@
           "category": "TANK",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 55,
-          "count": 3
+          "lengthMm": 55
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 55
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 55
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -22533,8 +23974,14 @@
           "category": "FLAT",
           "railway": "SBB",
           "era": "IV",
-          "lengthMm": 55,
-          "count": 2
+          "lengthMm": 55
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "SBB",
+          "era": "IV",
+          "lengthMm": 55
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -22553,8 +24000,21 @@
           "category": "OPEN",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 63,
-          "count": 3
+          "lengthMm": 63
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 63
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 63
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -22573,8 +24033,21 @@
           "category": "OPEN",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 63,
-          "count": 3
+          "lengthMm": 63
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 63
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 63
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -22623,8 +24096,14 @@
           "category": "TANK",
           "railway": "ČSD",
           "era": "IV",
-          "lengthMm": 55,
-          "count": 2
+          "lengthMm": 55
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "ČSD",
+          "era": "IV",
+          "lengthMm": 55
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -22658,8 +24137,14 @@
           "category": "BOX",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 88,
-          "count": 2
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 88
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -22709,7 +24194,14 @@
           "railway": "DB",
           "era": "IV",
           "lengthMm": 83,
-          "count": 2,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 83,
           "lights": "LED"
         }
       ],
@@ -22729,8 +24221,14 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 83,
-          "count": 2
+          "lengthMm": 83
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 83
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -22750,7 +24248,14 @@
           "railway": "DB",
           "era": "IV",
           "lengthMm": 83,
-          "count": 2,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 83,
           "lights": "LED"
         }
       ],
@@ -22770,8 +24275,14 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 83,
-          "count": 2
+          "lengthMm": 83
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 83
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -22790,8 +24301,21 @@
           "category": "PASSENGER",
           "railway": "NS",
           "era": "IV",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "NS",
+          "era": "IV",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "NS",
+          "era": "IV",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -22840,8 +24364,14 @@
           "category": "FLAT",
           "railway": "ÖBB",
           "era": "IV",
-          "lengthMm": 55,
-          "count": 2
+          "lengthMm": 55
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "ÖBB",
+          "era": "IV",
+          "lengthMm": 55
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -23025,8 +24555,14 @@
           "category": "FLAT",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -23045,8 +24581,14 @@
           "category": "TANK",
           "railway": "VTG",
           "era": "IV",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "VTG",
+          "era": "IV",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -23080,8 +24622,14 @@
           "category": "TANK",
           "railway": "VTG",
           "era": "IV",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "VTG",
+          "era": "IV",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -23100,8 +24648,14 @@
           "category": "TANK",
           "railway": "VTG",
           "era": "IV",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "VTG",
+          "era": "IV",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -23135,8 +24689,14 @@
           "category": "BOX",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 88,
-          "count": 2
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 88
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -23170,8 +24730,14 @@
           "category": "BOX",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 88,
-          "count": 2
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 88
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -23190,8 +24756,14 @@
           "category": "BOX",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 90,
-          "count": 2
+          "lengthMm": 90
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 90
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -23210,8 +24782,14 @@
           "category": "BOX",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 88,
-          "count": 2
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 88
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -23304,8 +24882,21 @@
           "category": "FLAT",
           "railway": "ÖBB",
           "era": "IV",
-          "lengthMm": 124,
-          "count": 3
+          "lengthMm": 124
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "ÖBB",
+          "era": "IV",
+          "lengthMm": 124
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "ÖBB",
+          "era": "IV",
+          "lengthMm": 124
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -23384,8 +24975,14 @@
           "category": "OPEN",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -23404,8 +25001,14 @@
           "category": "OPEN",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -23439,8 +25042,21 @@
           "category": "BOX",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 57,
-          "count": 3
+          "lengthMm": 57
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 57
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 57
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -23549,8 +25165,14 @@
           "category": "BAGGAGE",
           "railway": "DBP",
           "era": "IV",
-          "lengthMm": 88,
-          "count": 2
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railway": "DBP",
+          "era": "IV",
+          "lengthMm": 88
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -23584,8 +25206,14 @@
           "category": "BOX",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 88,
-          "count": 2
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 88
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -23664,8 +25292,14 @@
           "category": "TANK",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 55,
-          "count": 2
+          "lengthMm": 55
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 55
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -23729,8 +25363,21 @@
           "category": "OTHER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 56,
-          "count": 3
+          "lengthMm": 56
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 56
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 56
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -23749,8 +25396,21 @@
           "category": "FLAT",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 102,
-          "count": 3
+          "lengthMm": 102
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 102
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 102
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -23769,8 +25429,21 @@
           "category": "FLAT",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 102,
-          "count": 3
+          "lengthMm": 102
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 102
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 102
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -23849,8 +25522,14 @@
           "category": "FLAT",
           "railway": "ÖBB",
           "era": "IV",
-          "lengthMm": 68,
-          "count": 2
+          "lengthMm": 68
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "ÖBB",
+          "era": "IV",
+          "lengthMm": 68
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -23884,8 +25563,21 @@
           "category": "TANK",
           "railway": "EVA",
           "era": "IV",
-          "lengthMm": 88,
-          "count": 3
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "EVA",
+          "era": "IV",
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "EVA",
+          "era": "IV",
+          "lengthMm": 88
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -23904,8 +25596,21 @@
           "category": "TANK",
           "railway": "EVA",
           "era": "IV",
-          "lengthMm": 88,
-          "count": 3
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "EVA",
+          "era": "IV",
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "EVA",
+          "era": "IV",
+          "lengthMm": 88
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -23924,8 +25629,14 @@
           "category": "HOPPER",
           "railway": "DR",
           "era": "IV",
-          "lengthMm": 119,
-          "count": 2
+          "lengthMm": 119
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "DR",
+          "era": "IV",
+          "lengthMm": 119
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -23944,8 +25655,21 @@
           "category": "TANK",
           "railway": "VTG",
           "era": "IV",
-          "lengthMm": 110,
-          "count": 3
+          "lengthMm": 110
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "VTG",
+          "era": "IV",
+          "lengthMm": 110
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "VTG",
+          "era": "IV",
+          "lengthMm": 110
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -24039,8 +25763,14 @@
           "category": "HOPPER",
           "railway": "ÖBB",
           "era": "IV",
-          "lengthMm": 68,
-          "count": 2
+          "lengthMm": 68
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "ÖBB",
+          "era": "IV",
+          "lengthMm": 68
         }
       ],
       "src": "fleischmann-aktuelle-modelle-herbst-2023",
@@ -24059,8 +25789,28 @@
           "category": "OTHER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 60,
-          "count": 4
+          "lengthMm": 60
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 60
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 60
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 60
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -24237,8 +25987,13 @@
           "kind": "CAR",
           "category": "PASSENGER",
           "era": "IV",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "IV",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -24461,8 +26216,42 @@
           "category": "BOX",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 74.3,
-          "count": 6
+          "lengthMm": 74.3
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 74.3
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 74.3
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 74.3
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 74.3
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 74.3
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -24495,8 +26284,25 @@
           "kind": "CAR",
           "category": "PASSENGER",
           "era": "IV",
-          "lengthMm": 166.2,
-          "count": 4
+          "lengthMm": 166.2
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "IV",
+          "lengthMm": 166.2
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "IV",
+          "lengthMm": 166.2
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "IV",
+          "lengthMm": 166.2
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -24529,8 +26335,25 @@
           "kind": "CAR",
           "category": "OTHER",
           "era": "IV",
-          "lengthMm": 165,
-          "count": 4
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "era": "IV",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "era": "IV",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "era": "IV",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -24548,8 +26371,19 @@
           "kind": "CAR",
           "category": "PASSENGER",
           "era": "IV",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "IV",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "IV",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -24568,8 +26402,14 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -24588,8 +26428,28 @@
           "category": "OTHER",
           "railway": "DB",
           "era": "IV",
-          "lengthMm": 165,
-          "count": 4
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -24609,7 +26469,30 @@
           "railway": "DB",
           "era": "IV",
           "lengthMm": 165,
-          "count": 4,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB",
+          "era": "IV",
+          "lengthMm": 165,
           "lights": "LED"
         }
       ],
@@ -24629,8 +26512,19 @@
           "kind": "CAR",
           "category": "TANK",
           "era": "V",
-          "lengthMm": 110,
-          "count": 3
+          "lengthMm": 110
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "era": "V",
+          "lengthMm": 110
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "era": "V",
+          "lengthMm": 110
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -24649,8 +26543,21 @@
           "category": "PASSENGER",
           "railway": "DB AG",
           "era": "V",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB AG",
+          "era": "V",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB AG",
+          "era": "V",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
@@ -24669,8 +26576,14 @@
           "category": "PASSENGER",
           "railway": "DB AG",
           "era": "V",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB AG",
+          "era": "V",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
@@ -24764,8 +26677,21 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "V",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "V",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "V",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -24784,8 +26710,14 @@
           "category": "PASSENGER",
           "railway": "DB",
           "era": "V",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB",
+          "era": "V",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -24803,8 +26735,13 @@
           "kind": "CAR",
           "category": "PASSENGER",
           "era": "V",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "V",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -24822,8 +26759,13 @@
           "kind": "CAR",
           "category": "PASSENGER",
           "era": "V",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "V",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -24872,8 +26814,14 @@
           "category": "PASSENGER",
           "railway": "SBB",
           "era": "V",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "SBB",
+          "era": "V",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -24967,8 +26915,14 @@
           "category": "OTHER",
           "railway": "ÖBB",
           "era": "V",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "ÖBB",
+          "era": "V",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -25002,8 +26956,14 @@
           "category": "OTHER",
           "railway": "SBB",
           "era": "V",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "SBB",
+          "era": "V",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -25022,8 +26982,14 @@
           "category": "OTHER",
           "railway": "SERSA",
           "era": "V",
-          "lengthMm": 76,
-          "count": 2
+          "lengthMm": 76
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "SERSA",
+          "era": "V",
+          "lengthMm": 76
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -25042,8 +27008,14 @@
           "category": "FLAT",
           "railway": "ÖBB",
           "era": "V",
-          "lengthMm": 124,
-          "count": 2
+          "lengthMm": 124
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "ÖBB",
+          "era": "V",
+          "lengthMm": 124
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -25136,8 +27108,19 @@
           "kind": "CAR",
           "category": "PASSENGER",
           "era": "V",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "V",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "V",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -25305,8 +27288,14 @@
           "category": "TANK",
           "railway": "ÖBB",
           "era": "V",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "ÖBB",
+          "era": "V",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -25325,8 +27314,14 @@
           "category": "BOX",
           "railway": "DB AG",
           "era": "V",
-          "lengthMm": 88,
-          "count": 2
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB AG",
+          "era": "V",
+          "lengthMm": 88
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -25345,8 +27340,14 @@
           "category": "BOX",
           "railway": "DB AG",
           "era": "V",
-          "lengthMm": 90,
-          "count": 2
+          "lengthMm": 90
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB AG",
+          "era": "V",
+          "lengthMm": 90
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -25395,8 +27396,14 @@
           "category": "FLAT",
           "railway": "RENFE",
           "era": "V",
-          "lengthMm": 88,
-          "count": 2
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "RENFE",
+          "era": "V",
+          "lengthMm": 88
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -25505,8 +27512,21 @@
           "category": "OTHER",
           "railway": "DB AG",
           "era": "V",
-          "lengthMm": 77.3,
-          "count": 3
+          "lengthMm": 77.3
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB AG",
+          "era": "V",
+          "lengthMm": 77.3
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB AG",
+          "era": "V",
+          "lengthMm": 77.3
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -25525,8 +27545,21 @@
           "category": "OTHER",
           "railway": "DB AG",
           "era": "V",
-          "lengthMm": 82.7,
-          "count": 3
+          "lengthMm": 82.7
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB AG",
+          "era": "V",
+          "lengthMm": 82.7
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB AG",
+          "era": "V",
+          "lengthMm": 82.7
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -25545,8 +27578,14 @@
           "category": "OPEN",
           "railway": "DB AG",
           "era": "V",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "DB AG",
+          "era": "V",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -25565,8 +27604,14 @@
           "category": "OPEN",
           "railway": "SBB",
           "era": "V",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "SBB",
+          "era": "V",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -25600,8 +27645,14 @@
           "category": "OPEN",
           "railway": "NS",
           "era": "V",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "NS",
+          "era": "V",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -25620,8 +27671,14 @@
           "category": "HOPPER",
           "railway": "SBB",
           "era": "V",
-          "lengthMm": 66,
-          "count": 2
+          "lengthMm": 66
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "SBB",
+          "era": "V",
+          "lengthMm": 66
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -25640,8 +27697,14 @@
           "category": "HOPPER",
           "railway": "SBB",
           "era": "V",
-          "lengthMm": 66,
-          "count": 2
+          "lengthMm": 66
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "SBB",
+          "era": "V",
+          "lengthMm": 66
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -25690,8 +27753,21 @@
           "category": "BOX",
           "railway": "DB AG",
           "era": "V",
-          "lengthMm": 57,
-          "count": 3
+          "lengthMm": 57
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB AG",
+          "era": "V",
+          "lengthMm": 57
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB AG",
+          "era": "V",
+          "lengthMm": 57
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -25859,8 +27935,14 @@
           "category": "BOX",
           "railway": "SNCB",
           "era": "V",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "SNCB",
+          "era": "V",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -25984,8 +28066,21 @@
           "category": "OTHER",
           "railway": "NS",
           "era": "V",
-          "lengthMm": 75,
-          "count": 3
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "NS",
+          "era": "V",
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "NS",
+          "era": "V",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -26096,8 +28191,14 @@
           "category": "OTHER",
           "railway": "KVG",
           "era": "V",
-          "lengthMm": 119,
-          "count": 2
+          "lengthMm": 119
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "KVG",
+          "era": "V",
+          "lengthMm": 119
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -26116,8 +28217,14 @@
           "category": "HOPPER",
           "railway": "ERMEWA",
           "era": "V",
-          "lengthMm": 119,
-          "count": 2
+          "lengthMm": 119
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "ERMEWA",
+          "era": "V",
+          "lengthMm": 119
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -26245,8 +28352,21 @@
           "category": "TANK",
           "railway": "DB",
           "era": "V",
-          "lengthMm": 110,
-          "count": 3
+          "lengthMm": 110
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "DB",
+          "era": "V",
+          "lengthMm": 110
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "DB",
+          "era": "V",
+          "lengthMm": 110
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -26439,8 +28559,25 @@
           "kind": "CAR",
           "category": "OTHER",
           "era": "V",
-          "lengthMm": 131.5,
-          "count": 4
+          "lengthMm": 131.5
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "era": "V",
+          "lengthMm": 131.5
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "era": "V",
+          "lengthMm": 131.5
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "era": "V",
+          "lengthMm": 131.5
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -26459,8 +28596,21 @@
           "category": "PASSENGER",
           "railway": "ICK",
           "era": "V",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ICK",
+          "era": "V",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ICK",
+          "era": "V",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -26581,8 +28731,14 @@
           "category": "PASSENGER",
           "railway": "ÖBB",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -26677,8 +28833,21 @@
           "category": "PASSENGER",
           "railway": "CD",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "CD",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "CD",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -26802,8 +28971,14 @@
           "category": "PASSENGER",
           "railway": "ÖBB",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -26823,7 +28998,54 @@
           "railway": "ÖBB",
           "era": "VI",
           "lengthMm": 166.1,
-          "count": 7,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 166.1,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 166.1,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 166.1,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 166.1,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 166.1,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 166.1,
           "lights": "LED"
         }
       ],
@@ -26843,8 +29065,21 @@
           "category": "PASSENGER",
           "railway": "BLEU",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "BLEU",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "BLEU",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -26908,8 +29143,14 @@
           "category": "PASSENGER",
           "railway": "BLEU",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "BLEU",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -26928,8 +29169,21 @@
           "category": "PASSENGER",
           "railway": "ÖBB",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -26948,8 +29202,14 @@
           "category": "PASSENGER",
           "railway": "FLIXTRAIN",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "FLIXTRAIN",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -26968,8 +29228,21 @@
           "category": "PASSENGER",
           "railway": "FLIXTRAIN",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "FLIXTRAIN",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "FLIXTRAIN",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -26988,8 +29261,14 @@
           "category": "PASSENGER",
           "railway": "CD",
           "era": "VI",
-          "lengthMm": 167,
-          "count": 2
+          "lengthMm": 167
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "CD",
+          "era": "VI",
+          "lengthMm": 167
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -27008,8 +29287,21 @@
           "category": "PASSENGER",
           "railway": "MAV-START",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "MAV-START",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "MAV-START",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -27103,8 +29395,21 @@
           "category": "PASSENGER",
           "railway": "PKP",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "PKP",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "PKP",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -27123,8 +29428,21 @@
           "category": "PASSENGER",
           "railway": "CD",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "CD",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "CD",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -27143,8 +29461,14 @@
           "category": "PASSENGER",
           "railway": "CD",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "CD",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -27179,8 +29503,14 @@
           "category": "PASSENGER",
           "railway": "BAHNBAU",
           "era": "VI",
-          "lengthMm": 83,
-          "count": 2
+          "lengthMm": 83
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "BAHNBAU",
+          "era": "VI",
+          "lengthMm": 83
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -27199,8 +29529,14 @@
           "category": "PASSENGER",
           "railway": "DB AG",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 2
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -27220,7 +29556,54 @@
           "railway": "ÖBB",
           "era": "VI",
           "lengthMm": 166.1,
-          "count": 7,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 166.1,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 166.1,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 166.1,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 166.1,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 166.1,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 166.1,
           "lights": "LED"
         }
       ],
@@ -27270,8 +29653,14 @@
           "category": "HOPPER",
           "railway": "VTG",
           "era": "VI",
-          "lengthMm": 119,
-          "count": 2
+          "lengthMm": 119
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "VTG",
+          "era": "VI",
+          "lengthMm": 119
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -27349,8 +29738,21 @@
           "category": "BOX",
           "railway": "DB AG",
           "era": "VI",
-          "lengthMm": 75,
-          "count": 3
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -27369,8 +29771,14 @@
           "category": "OPEN",
           "railway": "ÖBB",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -27404,8 +29812,14 @@
           "category": "OTHER",
           "railway": "SBB",
           "era": "VI",
-          "lengthMm": 86,
-          "count": 2
+          "lengthMm": 86
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "SBB",
+          "era": "VI",
+          "lengthMm": 86
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -27469,8 +29883,14 @@
           "category": "HOPPER",
           "railway": "HOLCIM",
           "era": "VI",
-          "lengthMm": 85,
-          "count": 2
+          "lengthMm": 85
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "HOLCIM",
+          "era": "VI",
+          "lengthMm": 85
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -27564,8 +29984,21 @@
           "category": "OTHER",
           "railway": "ÖBB",
           "era": "VI",
-          "lengthMm": 57,
-          "count": 3
+          "lengthMm": 57
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 57
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 57
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -27584,8 +30017,14 @@
           "category": "TANK",
           "railway": "ÖBB",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -27694,8 +30133,21 @@
           "category": "OPEN",
           "railway": "ÖBB",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 3
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -27714,8 +30166,14 @@
           "category": "OTHER",
           "railway": "RCW",
           "era": "VI",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "RCW",
+          "era": "VI",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -27809,8 +30267,21 @@
           "category": "HOPPER",
           "railway": "PKP",
           "era": "VI",
-          "lengthMm": 78,
-          "count": 3
+          "lengthMm": 78
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "PKP",
+          "era": "VI",
+          "lengthMm": 78
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "PKP",
+          "era": "VI",
+          "lengthMm": 78
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -27829,8 +30300,14 @@
           "category": "BOX",
           "railway": "CD",
           "era": "VI",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "CD",
+          "era": "VI",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -27863,8 +30340,21 @@
           "category": "HOPPER",
           "railway": "VTG",
           "era": "VI",
-          "lengthMm": 78,
-          "count": 3
+          "lengthMm": 78
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "VTG",
+          "era": "VI",
+          "lengthMm": 78
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "VTG",
+          "era": "VI",
+          "lengthMm": 78
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -27883,8 +30373,14 @@
           "category": "HOPPER",
           "railway": "CEMENT",
           "era": "VI",
-          "lengthMm": 85,
-          "count": 2
+          "lengthMm": 85
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "CEMENT",
+          "era": "VI",
+          "lengthMm": 85
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -27933,8 +30429,21 @@
           "category": "OTHER",
           "railway": "HUPAC",
           "era": "VI",
-          "lengthMm": 117,
-          "count": 3
+          "lengthMm": 117
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "HUPAC",
+          "era": "VI",
+          "lengthMm": 117
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "HUPAC",
+          "era": "VI",
+          "lengthMm": 117
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -27952,8 +30461,13 @@
           "kind": "CAR",
           "category": "OPEN",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
@@ -28047,8 +30561,14 @@
           "category": "BOX",
           "railway": "WASCOSA",
           "era": "VI",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "WASCOSA",
+          "era": "VI",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -28097,8 +30617,14 @@
           "category": "FLAT",
           "railway": "ARS ALTMANN",
           "era": "VI",
-          "lengthMm": 171,
-          "count": 2
+          "lengthMm": 171
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "ARS ALTMANN",
+          "era": "VI",
+          "lengthMm": 171
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -28117,8 +30643,14 @@
           "category": "FLAT",
           "railway": "ARS ALTMANN",
           "era": "VI",
-          "lengthMm": 171,
-          "count": 2
+          "lengthMm": 171
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "ARS ALTMANN",
+          "era": "VI",
+          "lengthMm": 171
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -28226,8 +30758,14 @@
           "category": "BOX",
           "railway": "ÖBB",
           "era": "VI",
-          "lengthMm": 97,
-          "count": 2
+          "lengthMm": 97
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 97
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -28305,8 +30843,14 @@
           "category": "OPEN",
           "railway": "WASCOSA",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "WASCOSA",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
@@ -28354,8 +30898,14 @@
           "category": "BOX",
           "railway": "WASCOSA",
           "era": "VI",
-          "lengthMm": 145,
-          "count": 2
+          "lengthMm": 145
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "WASCOSA",
+          "era": "VI",
+          "lengthMm": 145
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -28373,8 +30923,13 @@
           "kind": "CAR",
           "category": "OTHER",
           "era": "VI",
-          "lengthMm": 73,
-          "count": 2
+          "lengthMm": 73
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "era": "VI",
+          "lengthMm": 73
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -28392,8 +30947,13 @@
           "kind": "CAR",
           "category": "OPEN",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -28412,8 +30972,14 @@
           "category": "OPEN",
           "railway": "SBB",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "SBB",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -28475,8 +31041,19 @@
           "kind": "CAR",
           "category": "TANK",
           "era": "VI",
-          "lengthMm": 81.7,
-          "count": 3
+          "lengthMm": 81.7
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "era": "VI",
+          "lengthMm": 81.7
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "era": "VI",
+          "lengthMm": 81.7
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -28495,8 +31072,21 @@
           "category": "TANK",
           "railway": "VTG",
           "era": "VI",
-          "lengthMm": 81.7,
-          "count": 3
+          "lengthMm": 81.7
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "VTG",
+          "era": "VI",
+          "lengthMm": 81.7
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "VTG",
+          "era": "VI",
+          "lengthMm": 81.7
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -28515,8 +31105,21 @@
           "category": "BOX",
           "railway": "DB AG",
           "era": "VI",
-          "lengthMm": 57,
-          "count": 3
+          "lengthMm": 57
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 57
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 57
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -28535,8 +31138,14 @@
           "category": "BOX",
           "railway": "ÖBB",
           "era": "VI",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -28555,8 +31164,21 @@
           "category": "OTHER",
           "railway": "B BAHNBAU",
           "era": "VI",
-          "lengthMm": 57,
-          "count": 3
+          "lengthMm": 57
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "B BAHNBAU",
+          "era": "VI",
+          "lengthMm": 57
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "B BAHNBAU",
+          "era": "VI",
+          "lengthMm": 57
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -28635,8 +31257,14 @@
           "category": "BOX",
           "railway": "RAILRELEASE",
           "era": "VI",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "RAILRELEASE",
+          "era": "VI",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -28760,8 +31388,21 @@
           "category": "OTHER",
           "railway": "ÖBB",
           "era": "VI",
-          "lengthMm": 117,
-          "count": 3
+          "lengthMm": 117
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 117
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 117
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -28780,8 +31421,14 @@
           "category": "FLAT",
           "railway": "DB AG",
           "era": "VI",
-          "lengthMm": 124,
-          "count": 2
+          "lengthMm": 124
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 124
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -28800,8 +31447,21 @@
           "category": "OTHER",
           "railway": "DB AG",
           "era": "VI",
-          "lengthMm": 102,
-          "count": 3
+          "lengthMm": 102
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 102
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 102
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -28820,8 +31480,21 @@
           "category": "OTHER",
           "railway": "DB AG",
           "era": "VI",
-          "lengthMm": 124,
-          "count": 3
+          "lengthMm": 124
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 124
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 124
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -28840,8 +31513,21 @@
           "category": "OTHER",
           "railway": "VTG",
           "era": "VI",
-          "lengthMm": 100,
-          "count": 3
+          "lengthMm": 100
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "VTG",
+          "era": "VI",
+          "lengthMm": 100
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "VTG",
+          "era": "VI",
+          "lengthMm": 100
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -28860,8 +31546,21 @@
           "category": "OTHER",
           "railway": "DB AG",
           "era": "VI",
-          "lengthMm": 100,
-          "count": 3
+          "lengthMm": 100
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 100
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 100
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -28954,8 +31653,21 @@
           "category": "PASSENGER",
           "railway": "GYSEV",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "GYSEV",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "GYSEV",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -28974,8 +31686,14 @@
           "category": "OTHER",
           "railway": "SBB",
           "era": "VI",
-          "lengthMm": 60,
-          "count": 2
+          "lengthMm": 60
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "SBB",
+          "era": "VI",
+          "lengthMm": 60
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -28994,8 +31712,14 @@
           "category": "OTHER",
           "railway": "SBB",
           "era": "VI",
-          "lengthMm": 60,
-          "count": 2
+          "lengthMm": 60
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "SBB",
+          "era": "VI",
+          "lengthMm": 60
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -29628,8 +32352,14 @@
           "category": "FLAT",
           "railway": "WASCOSA",
           "era": "VI",
-          "lengthMm": 86,
-          "count": 2
+          "lengthMm": 86
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "WASCOSA",
+          "era": "VI",
+          "lengthMm": 86
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -29648,8 +32378,14 @@
           "category": "OTHER",
           "railway": "SBB",
           "era": "VI",
-          "lengthMm": 86,
-          "count": 2
+          "lengthMm": 86
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "SBB",
+          "era": "VI",
+          "lengthMm": 86
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -29668,8 +32404,21 @@
           "category": "TANK",
           "railway": "GATX",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 3
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "GATX",
+          "era": "VI",
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "GATX",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -29688,8 +32437,14 @@
           "category": "TANK",
           "railway": "GATX",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "GATX",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -29708,8 +32463,21 @@
           "category": "TANK",
           "railway": "ERMEWA",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 3
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "ERMEWA",
+          "era": "VI",
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "ERMEWA",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -29728,8 +32496,14 @@
           "category": "TANK",
           "railway": "CD Cargo",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "CD Cargo",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -29808,8 +32582,21 @@
           "category": "FLAT",
           "railway": "DB AG",
           "era": "VI",
-          "lengthMm": 88,
-          "count": 3
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 88
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -29828,8 +32615,21 @@
           "category": "FLAT",
           "railway": "DB AG",
           "era": "VI",
-          "lengthMm": 88,
-          "count": 3
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 88
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 88
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -29862,8 +32662,19 @@
           "kind": "CAR",
           "category": "OTHER",
           "era": "VI",
-          "lengthMm": 136.3,
-          "count": 3
+          "lengthMm": 136.3
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "era": "VI",
+          "lengthMm": 136.3
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "era": "VI",
+          "lengthMm": 136.3
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -29942,8 +32753,14 @@
           "category": "FLAT",
           "railway": "PKP",
           "era": "VI",
-          "lengthMm": 124,
-          "count": 2
+          "lengthMm": 124
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "PKP",
+          "era": "VI",
+          "lengthMm": 124
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -29977,8 +32794,14 @@
           "category": "OPEN",
           "railway": "PKP Cargo",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "PKP Cargo",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -29997,8 +32820,14 @@
           "category": "OPEN",
           "railway": "ÖBB",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -30017,8 +32846,14 @@
           "category": "OPEN",
           "railway": "DB AG",
           "era": "VI",
-          "lengthMm": 98,
-          "count": 2
+          "lengthMm": 98
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 98
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -30037,8 +32872,14 @@
           "category": "HOPPER",
           "railway": "SBB",
           "era": "VI",
-          "lengthMm": 66,
-          "count": 2
+          "lengthMm": 66
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "SBB",
+          "era": "VI",
+          "lengthMm": 66
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -30165,8 +33006,14 @@
           "category": "BOX",
           "railway": "CFL",
           "era": "VI",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "CFL",
+          "era": "VI",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -30185,8 +33032,14 @@
           "category": "BOX",
           "railway": "ERMEWA",
           "era": "VI",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "ERMEWA",
+          "era": "VI",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -30205,8 +33058,14 @@
           "category": "BOX",
           "railway": "FS",
           "era": "VI",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "FS",
+          "era": "VI",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -30225,8 +33084,14 @@
           "category": "FLAT",
           "railway": "ONRAIL",
           "era": "VI",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "ONRAIL",
+          "era": "VI",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -30245,8 +33110,14 @@
           "category": "BOX",
           "railway": "GATX",
           "era": "VI",
-          "lengthMm": 75,
-          "count": 2
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "GATX",
+          "era": "VI",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -30265,8 +33136,21 @@
           "category": "BOX",
           "railway": "CAPTRAIN",
           "era": "VI",
-          "lengthMm": 75,
-          "count": 3
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "CAPTRAIN",
+          "era": "VI",
+          "lengthMm": 75
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "CAPTRAIN",
+          "era": "VI",
+          "lengthMm": 75
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -30374,8 +33258,14 @@
           "category": "BOX",
           "railway": "WASCOSA",
           "era": "VI",
-          "lengthMm": 145,
-          "count": 2
+          "lengthMm": 145
+        },
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "railway": "WASCOSA",
+          "era": "VI",
+          "lengthMm": 145
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -30409,8 +33299,14 @@
           "category": "FLAT",
           "railway": "HUPAC",
           "era": "VI",
-          "lengthMm": 102,
-          "count": 2
+          "lengthMm": 102
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "HUPAC",
+          "era": "VI",
+          "lengthMm": 102
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -30474,8 +33370,21 @@
           "category": "FLAT",
           "railway": "VPS",
           "era": "VI",
-          "lengthMm": 102,
-          "count": 3
+          "lengthMm": 102
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "VPS",
+          "era": "VI",
+          "lengthMm": 102
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "VPS",
+          "era": "VI",
+          "lengthMm": 102
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -30494,8 +33403,21 @@
           "category": "TANK",
           "railway": "ATIR-RAIL",
           "era": "VI",
-          "lengthMm": 81.7,
-          "count": 3
+          "lengthMm": 81.7
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "ATIR-RAIL",
+          "era": "VI",
+          "lengthMm": 81.7
+        },
+        {
+          "kind": "CAR",
+          "category": "TANK",
+          "railway": "ATIR-RAIL",
+          "era": "VI",
+          "lengthMm": 81.7
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -30514,8 +33436,14 @@
           "category": "HOPPER",
           "railway": "WASCOSA",
           "era": "VI",
-          "lengthMm": 85,
-          "count": 2
+          "lengthMm": 85
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "WASCOSA",
+          "era": "VI",
+          "lengthMm": 85
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -30534,8 +33462,14 @@
           "category": "HOPPER",
           "railway": "VIGIER CEMENT",
           "era": "VI",
-          "lengthMm": 85,
-          "count": 2
+          "lengthMm": 85
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "VIGIER CEMENT",
+          "era": "VI",
+          "lengthMm": 85
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -30569,8 +33503,14 @@
           "category": "OTHER",
           "railway": "GATX",
           "era": "VI",
-          "lengthMm": 119,
-          "count": 2
+          "lengthMm": 119
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "GATX",
+          "era": "VI",
+          "lengthMm": 119
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -30589,8 +33529,14 @@
           "category": "HOPPER",
           "railway": "GATX",
           "era": "VI",
-          "lengthMm": 119,
-          "count": 2
+          "lengthMm": 119
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "GATX",
+          "era": "VI",
+          "lengthMm": 119
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -30639,7 +33585,22 @@
           "railway": "PKP Cargo",
           "era": "VI",
           "lengthMm": 88,
-          "count": 3,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "PKP Cargo",
+          "era": "VI",
+          "lengthMm": 88,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "OPEN",
+          "railway": "PKP Cargo",
+          "era": "VI",
+          "lengthMm": 88,
           "lights": "LED"
         }
       ],
@@ -30659,8 +33620,21 @@
           "category": "HOPPER",
           "railway": "PKP CARGO",
           "era": "VI",
-          "lengthMm": 78,
-          "count": 3
+          "lengthMm": 78
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "PKP CARGO",
+          "era": "VI",
+          "lengthMm": 78
+        },
+        {
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railway": "PKP CARGO",
+          "era": "VI",
+          "lengthMm": 78
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -30679,8 +33653,14 @@
           "category": "OTHER",
           "railway": "ÖBB",
           "era": "VI",
-          "lengthMm": 109.5,
-          "count": 2
+          "lengthMm": 109.5
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "ÖBB",
+          "era": "VI",
+          "lengthMm": 109.5
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -30850,7 +33830,20 @@
           "category": "PASSENGER",
           "era": "VI",
           "lengthMm": 168.3,
-          "count": 3,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "VI",
+          "lengthMm": 168.3,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "VI",
+          "lengthMm": 168.3,
           "lights": "LED"
         }
       ],
@@ -30930,8 +33923,14 @@
           "category": "FLAT",
           "railway": "STRUKTON RAIL",
           "era": "VI",
-          "lengthMm": 105,
-          "count": 2
+          "lengthMm": 105
+        },
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "railway": "STRUKTON RAIL",
+          "era": "VI",
+          "lengthMm": 105
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -30967,8 +33966,19 @@
           "kind": "CAR",
           "category": "PASSENGER",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -30986,8 +33996,19 @@
           "kind": "CAR",
           "category": "OTHER",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -31007,7 +34028,30 @@
           "railway": "DB AG",
           "era": "VI",
           "lengthMm": 168,
-          "count": 4,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 168,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 168,
+          "lights": "LED"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 168,
           "lights": "LED"
         }
       ],
@@ -31189,8 +34233,14 @@
           "category": "OTHER",
           "railway": "DB AG",
           "era": "VI",
-          "lengthMm": 157,
-          "count": 2
+          "lengthMm": 157
+        },
+        {
+          "kind": "CAR",
+          "category": "OTHER",
+          "railway": "DB AG",
+          "era": "VI",
+          "lengthMm": 157
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -31209,8 +34259,21 @@
           "category": "PASSENGER",
           "railway": "REGIOJET",
           "era": "VI",
-          "lengthMm": 165,
-          "count": 3
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "REGIOJET",
+          "era": "VI",
+          "lengthMm": 165
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railway": "REGIOJET",
+          "era": "VI",
+          "lengthMm": 165
         }
       ],
       "src": "fleischmann-neuheiten-2021",

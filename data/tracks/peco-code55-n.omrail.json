@@ -24,14 +24,14 @@
     "Vor allem Flexgleis – frei verlegbar"
   ],
   "accessories": {
-    "turnoutDrive": {
-      "article": "PL-10",
-      "name": "Weichenantrieb Peco PL-10"
-    },
     "isolator": {
       "article": "SL-311",
       "name": "Isolier-Schienenverbinder (Packung)",
       "packSize": 24
+    },
+    "turnoutDrive": {
+      "article": "PL-10",
+      "name": "Weichenantrieb Peco PL-10"
     }
   },
   "sources": {
@@ -1028,7 +1028,6 @@
       "kind": "TURNOUT",
       "group": "Weiche",
       "parametric": {
-        "wye": true,
         "lengthMm": 127,
         "radiusMm": 762,
         "angleDeg": 10
@@ -1145,14 +1144,11 @@
       "kind": "THREE_WAY",
       "group": "Weiche",
       "parametric": {
-        "threeWay": true,
         "lengthMm": 153,
         "radiusMm": 457,
         "angleDeg": 10,
         "branchExtensionMm": 45.33,
-        "staggerMm": 29,
-        "staggerSide": "LEFT",
-        "levelEnds": false
+        "staggerMm": 29
       },
       "geometry": {
         "ports": [
@@ -1650,7 +1646,6 @@
       "kind": "DOUBLE_SLIP",
       "group": "Kreuzung",
       "parametric": {
-        "singleSlip": true,
         "lengthMm": 154,
         "angleDeg": 10
       },
@@ -1761,9 +1756,8 @@
       "kind": "DOUBLE_SLIP",
       "group": "Kreuzung",
       "parametric": {
-        "scissors": true,
         "lengthMm": 271,
-        "spacing": 27.5,
+        "trackSpacingMm": 27.5,
         "angleDeg": 10,
         "radiusMm": 511
       },

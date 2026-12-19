@@ -40,6 +40,7 @@ const DICT: Record<string, { de: string; en: string }> = {
   externalRefs: { de: "Fremdformat-Aliase & Codes", en: "External aliases & codes" },
   compatibility: { de: "Kompatibilität", en: "Compatibility" },
   units: { de: "Einheiten", en: "Units" },
+  unitCountLabel: { de: "{n} Einheiten", en: "{n} units" },
   digitalFunctions: { de: "Digitalfunktionen", en: "Digital functions" },
   provenance: { de: "Quellen & Feld-Provenienz", en: "Sources & field provenance" },
   field: { de: "Feld", en: "Field" },

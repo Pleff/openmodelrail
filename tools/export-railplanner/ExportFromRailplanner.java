@@ -56,7 +56,14 @@ public final class ExportFromRailplanner {
     private static final Set<String> NON_PARAMETRIC_KEYS = Set.of(
             "article", "price", "kind", "name", "group", "hand", "mirror", "note",
             "source", "certainty", "symbol", "look", "flex", "adjust", "bedCut",
-            "replaces", "driveIncluded", "noRepeat", "code"
+            "replaces", "driveIncluded", "noRepeat", "code",
+            // Turntable fields live in the dedicated turntable block
+            "bridgeLength", "pitDiameter", "outerDiameter", "pitDepth", "stepDeg",
+            "minSpacingDeg", "maxExits", "includedExits", "defaultExits",
+            "squarePlate", "extensionArticle", "extensionPack",
+            // Internal railplanner geometry flags (already captured in canonical geometry)
+            "levelEnds", "widen", "scissors", "single", "singleSlip", "double",
+            "threeWay", "wye", "staggerSide"
     );
 
     public static void main(String[] args) throws Exception {
@@ -89,6 +96,7 @@ public final class ExportFromRailplanner {
         System.out.println("Exported track compatibility matrix.");
 
         int totalVehicles = 0;
+        Map<String, String> vehicleArticleToId = new LinkedHashMap<>();
         for (String id : VEHICLE_CATALOGS) {
             Path srcPath = resRoot.resolve("vehicles/" + id + ".json");
             String rawJson = Files.readString(srcPath, StandardCharsets.UTF_8);
@@ -96,7 +104,10 @@ public final class ExportFromRailplanner {
             Map<String, Object> rawRoot = (Map<String, Object>) MiniJson.parse(rawJson);
             Map<String, Object> exported = exportVehicleCatalog(rawRoot);
             @SuppressWarnings("unchecked")
-            List<?> articles = (List<?>) exported.get("articles");
+            List<Map<String, Object>> articles = (List<Map<String, Object>>) exported.get("articles");
+            for (Map<String, Object> a : articles) {
+                vehicleArticleToId.putIfAbsent(String.valueOf(a.get("article")), String.valueOf(a.get("id")));
+            }
             totalVehicles += articles.size();
             writeJson(outRoot.resolve("data/vehicles/" + id + ".omrail.json"), exported);
         }
@@ -106,15 +117,17 @@ public final class ExportFromRailplanner {
                 railplannerRoot.resolve("testplans/05-digital-run-trains.json"),
                 outRoot.resolve("data/layouts/demo-digital-oval.omrail.json"),
                 "demo-digital-oval",
-                List.of("topology", "digital", "rolling-stock"),
-                loadedCatalogs
+                List.of("topology", "digital", "rolling-stock", "scenery"),
+                loadedCatalogs,
+                vehicleArticleToId
         );
         exportLayout(
                 railplannerRoot.resolve("testplans/01-track-mixed-custom.json"),
                 outRoot.resolve("data/layouts/demo-mixed-tracks.omrail.json"),
                 "demo-mixed-tracks",
                 List.of("topology"),
-                loadedCatalogs
+                loadedCatalogs,
+                vehicleArticleToId
         );
         System.out.println("Exported 2 reference layouts.");
     }
@@ -285,7 +298,6 @@ public final class ExportFromRailplanner {
         if (tt.hand() != null) item.put("hand", tt.hand());
         if (tt.mirror() != null) item.put("mirrorArticle", tt.mirror());
         if (tt.isDouble()) item.put("doubleTrack", true);
-        if (noRepeat) item.put("noRepeat", true);
 
         if (rawItem != null) {
             Map<String, Object> parametric = extractParametric(rawItem);
@@ -359,10 +371,6 @@ public final class ExportFromRailplanner {
             if (NON_PARAMETRIC_KEYS.contains(k)) return;
             if (v instanceof Number n) {
                 p.put(renameParamKey(k), round(n.doubleValue()));
-            } else if (v instanceof Boolean b) {
-                p.put(k, b);
-            } else if (v instanceof String s) {
-                p.put(k, s);
             }
         });
         return p;
@@ -378,6 +386,8 @@ public final class ExportFromRailplanner {
             case "innerRadius" -> "innerRadiusMm";
             case "leftRadius" -> "leftRadiusMm";
             case "rightRadius" -> "rightRadiusMm";
+            case "slipRadius" -> "slipRadiusMm";
+            case "spacing" -> "trackSpacingMm";
             case "angle" -> "angleDeg";
             case "angle2" -> "angle2Deg";
             case "outerAngle" -> "outerAngleDeg";
@@ -577,7 +587,7 @@ public final class ExportFromRailplanner {
         out.put("id", "spur-n-compatibility");
         out.put("lang", "de");
         out.put("license", "CC0-1.0");
-        if (raw.get("note") instanceof String note) out.put("note", note);
+        out.put("note", "Verträglichkeit je Katalogpaar (gilt in beide Richtungen). compatibility: DIRECT = Standard-Schienenverbinder, ADAPTER = Übergangsgleis bzw. -verbinder nötig, INCOMPATIBLE = nicht mischbar. Höhenunterschied ergibt sich aus buildHeightMm.");
 
         List<Object> pairsOut = new ArrayList<>();
         for (Object o : (List<Object>) raw.get("pairs")) {
@@ -620,12 +630,17 @@ public final class ExportFromRailplanner {
         out.put("scaleRatio", 160);
         out.put("gaugeMm", 9.0);
         out.put("powerSystem", "2L-DC");
-        if (rawRoot.get("note") instanceof String note) out.put("note", note);
+        String cleanNote = switch (id) {
+            case "minitrix-n" -> "Längen über Puffer, Digital- und Lichtausstattung, Funktionstasten und Anleitungen laut Herstellerangaben (Trix-Produktseiten, Stand 22.11.2026, und Neuheitenprospekte ab 2010); Vmax = Vorbild, soweit erfasst. Ohne Handelspreise (CC0-1.0).";
+            case "fleischmann-n" -> "Längen über Puffer, Epoche und Ausstattung laut Neuheitenprospekten des Herstellers (ab 2018). Gleichstrom-Ausführung mit Schnittstelle bzw. DCC-Sound-Ausführung sind eigene Artikel. Ohne Handelspreise (CC0-1.0).";
+            default -> rawRoot.get("note") instanceof String n ? n : null;
+        };
+        if (cleanNote != null) out.put("note", cleanNote);
         if (rawRoot.get("defaults") instanceof Map<?, ?> def && !def.isEmpty()) {
             out.put("defaults", def);
         }
 
-        // Sources (intentionally omit priceNote for CC0 hygiene)
+        // Sources (intentionally omit priceNote and internal file references for CC0 hygiene)
         Map<String, Object> sourcesOut = new LinkedHashMap<>();
         Map<String, Object> rawSources = (Map<String, Object>) rawRoot.getOrDefault("sources", Map.of());
         rawSources.forEach((k, v) -> {
@@ -636,7 +651,11 @@ public final class ExportFromRailplanner {
             else if ("USER_MEASURED".equals(type)) type = "COMMUNITY_MEASURED";
             so.put("type", type);
             if (s.get("kind") instanceof String sk) so.put("kind", sk);
-            so.put("title", s.get("title"));
+            String title = String.valueOf(s.get("title"));
+            if (title.contains("KATALOGPRUEFUNG.md")) {
+                title = "Herstellerangaben (Einzelrecherche)";
+            }
+            so.put("title", title);
             if (s.get("maker") instanceof String sm) so.put("maker", sm);
             if (s.get("date") != null) so.put("date", String.valueOf(s.get("date")));
             if (s.get("url") instanceof String su) so.put("url", su);
@@ -667,29 +686,39 @@ public final class ExportFromRailplanner {
             if (ean.matches("[0-9]{8,14}")) ao.put("ean", ean);
         }
         if (a.get("family") instanceof String fam && !fam.isBlank()) ao.put("family", fam);
-        if (a.get("status") instanceof String st && !st.isBlank()) ao.put("status", st);
         if (a.get("setLengthMm") instanceof Number sl) ao.put("setLengthMm", round(sl.doubleValue()));
-        if (Boolean.TRUE.equals(a.get("fixed"))) ao.put("fixedConsist", true);
-        if (Boolean.TRUE.equals(a.get("perUnit"))) ao.put("soldPerUnit", true);
+        boolean fixedConsist = Boolean.TRUE.equals(a.get("fixed"));
+        if (fixedConsist) ao.put("fixedConsist", true);
         if (a.get("complements") instanceof List<?> cl && !cl.isEmpty()) {
             ao.put("complements", cl);
         }
 
+        // Option B: expand multi-unit entries into explicit physical unit objects (no count field)
+        List<Object> rawUnits = (List<Object>) a.get("units");
+        Map<String, Object> u0 = (Map<String, Object>) rawUnits.get(0);
         List<Object> unitsOut = new ArrayList<>();
-        for (Object uo : (List<Object>) a.get("units")) {
-            unitsOut.add(exportVehicleUnit((Map<String, Object>) uo));
+        for (Object uo : rawUnits) {
+            Map<String, Object> u = (Map<String, Object>) uo;
+            int cnt = u.get("count") instanceof Number c ? Math.max(1, c.intValue()) : 1;
+            String effKind = u.get("kind") instanceof String uk ? uk : String.valueOf(u0.get("kind"));
+            for (int k = 0; k < cnt; k++) {
+                boolean includeMeta = (k == 0);
+                boolean includeDigital = (k == 0) || (!fixedConsist && "LOCO".equals(effKind));
+                unitsOut.add(exportVehicleUnit(u, u0, includeMeta, includeDigital));
+            }
         }
         ao.put("units", unitsOut);
 
         ao.put("src", a.get("src"));
 
-        // Strip price provenance entries for CC0 hygiene
+        // Strip removed field provenance entries and rename legacy field paths
         if (a.get("prov") instanceof Map<?, ?> pm && !pm.isEmpty()) {
             Map<String, Object> provOut = new LinkedHashMap<>();
             ((Map<String, Object>) pm).forEach((k, v) -> {
-                if ("price".equals(k)) return;
+                if ("price".equals(k) || "status".equals(k) || "soldPerUnit".equals(k)) return;
+                String mappedKey = k.replace(".digital.iface", ".digital.interface");
                 String sid = v instanceof Map<?, ?> vm ? String.valueOf(vm.get("src")) : String.valueOf(v);
-                provOut.put(k, sid);
+                provOut.put(mappedKey, sid);
             });
             if (!provOut.isEmpty()) ao.put("prov", provOut);
         }
@@ -700,23 +729,37 @@ public final class ExportFromRailplanner {
     }
 
     @SuppressWarnings("unchecked")
-    private static Map<String, Object> exportVehicleUnit(Map<String, Object> u) {
+    private static Map<String, Object> exportVehicleUnit(
+            Map<String, Object> u,
+            Map<String, Object> base,
+            boolean includeContents,
+            boolean includeDigital
+    ) {
         Map<String, Object> uo = new LinkedHashMap<>();
         if (u.get("name") instanceof String name && !name.isBlank()) uo.put("name", name);
-        if (u.get("kind") instanceof String kind) uo.put("kind", kind);
-        if (u.get("category") instanceof String cat) uo.put("category", cat);
-        if (u.get("traction") instanceof String tr) uo.put("traction", tr);
-        if (u.get("railway") instanceof String rw) uo.put("railway", rw);
-        if (u.get("era") instanceof String era) uo.put("era", era);
-        if (u.get("lengthMm") instanceof Number ln) uo.put("lengthMm", round(ln.doubleValue()));
-        if (u.get("count") instanceof Number cnt) uo.put("count", cnt.intValue());
-        if (u.get("vmaxKmh") instanceof Number vm && vm.intValue() > 0) uo.put("vmaxKmh", vm.intValue());
-        if (u.get("minRadiusMm") instanceof Number mr && mr.doubleValue() > 0) uo.put("minRadiusMm", round(mr.doubleValue()));
-        if (u.get("coupler") instanceof String cp) uo.put("coupler", cp);
-        if (u.get("lights") instanceof String lt) uo.put("lights", lt);
-        if (u.get("contents") instanceof List<?> ct && !ct.isEmpty()) uo.put("contents", ct);
+        Object kind = u.getOrDefault("kind", base.get("kind"));
+        if (kind instanceof String k) uo.put("kind", k);
+        Object cat = u.getOrDefault("category", base.get("category"));
+        if (cat instanceof String c) uo.put("category", c);
+        Object tr = u.getOrDefault("traction", base.get("traction"));
+        if (tr instanceof String t) uo.put("traction", t);
+        Object rw = u.getOrDefault("railway", base.get("railway"));
+        if (rw instanceof String r) uo.put("railway", r);
+        Object era = u.getOrDefault("era", base.get("era"));
+        if (era instanceof String e) uo.put("era", e);
+        Object ln = u.getOrDefault("lengthMm", base.get("lengthMm"));
+        if (ln instanceof Number l) uo.put("lengthMm", round(l.doubleValue()));
+        Object vm = u.getOrDefault("vmaxKmh", base.get("vmaxKmh"));
+        if (vm instanceof Number v && v.intValue() > 0) uo.put("vmaxKmh", v.intValue());
+        Object mr = u.getOrDefault("minRadiusMm", base.get("minRadiusMm"));
+        if (mr instanceof Number m && m.doubleValue() > 0) uo.put("minRadiusMm", round(m.doubleValue()));
+        Object cp = u.getOrDefault("coupler", base.get("coupler"));
+        if (cp instanceof String c) uo.put("coupler", c);
+        Object lt = u.getOrDefault("lights", base.get("lights"));
+        if (lt instanceof String l) uo.put("lights", l);
+        if (includeContents && u.get("contents") instanceof List<?> ct && !ct.isEmpty()) uo.put("contents", ct);
 
-        if (u.get("digital") instanceof Map<?, ?> dm && !dm.isEmpty()) {
+        if (includeDigital && u.get("digital") instanceof Map<?, ?> dm && !dm.isEmpty()) {
             Map<String, Object> d = (Map<String, Object>) dm;
             Map<String, Object> digOut = new LinkedHashMap<>();
             if (d.get("variant") instanceof String var) digOut.put("variant", var);
@@ -771,7 +814,8 @@ public final class ExportFromRailplanner {
             Path dstPath,
             String layoutId,
             List<String> profiles,
-            Map<String, Catalog> loadedCatalogs
+            Map<String, Catalog> loadedCatalogs,
+            Map<String, String> vehicleArticleToId
     ) throws IOException {
         Map<String, Object> plan = (Map<String, Object>) MiniJson.parse(Files.readString(planPath, StandardCharsets.UTF_8));
         Map<String, Object> info = plan.get("info") instanceof Map<?, ?> im ? (Map<String, Object>) im : Map.of();
@@ -849,7 +893,15 @@ public final class ExportFromRailplanner {
         out.put("catalogRefs", catalogRefs);
 
         if (plan.get("board") instanceof Map<?, ?> bm) {
-            out.put("board", bm);
+            Map<String, Object> boardOut = new LinkedHashMap<>();
+            if (bm.get("x") instanceof Number x) boardOut.put("xMm", round(x.doubleValue()));
+            if (bm.get("y") instanceof Number y) boardOut.put("yMm", round(y.doubleValue()));
+            if (bm.get("width") instanceof Number w) boardOut.put("widthMm", round(w.doubleValue()));
+            if (bm.get("depth") instanceof Number d) boardOut.put("depthMm", round(d.doubleValue()));
+            if (bm.get("outline") instanceof List<?> outline && !outline.isEmpty()) {
+                boardOut.put("outline", outline);
+            }
+            out.put("board", boardOut);
         }
         if (plan.get("levels") instanceof List<?> lv && !lv.isEmpty()) {
             List<Object> levelsOut = new ArrayList<>();
@@ -950,12 +1002,39 @@ public final class ExportFromRailplanner {
                 tr.put("id", tm.get("id"));
                 tr.put("name", tm.get("name"));
                 if (tm.get("dccAddress") instanceof Number addr) tr.put("dccAddress", addr.intValue());
-                tr.put("vehicles", tm.get("vehicles"));
+                List<String> resolvedVehicles = new ArrayList<>();
+                for (Object vo : (List<Object>) tm.get("vehicles")) {
+                    String rawRef = String.valueOf(vo);
+                    int slash = rawRef.indexOf('/');
+                    String baseArt = slash < 0 ? rawRef : rawRef.substring(0, slash);
+                    String suffix = slash < 0 ? "" : rawRef.substring(slash);
+                    String gid = vehicleArticleToId.get(baseArt);
+                    resolvedVehicles.add(gid != null ? gid + suffix : rawRef);
+                }
+                tr.put("vehicles", resolvedVehicles);
                 if (tm.get("flipped") instanceof List<?> fl && !fl.isEmpty()) tr.put("flippedIndices", fl);
                 if (tm.get("schedule") instanceof Map<?, ?> sched) tr.put("schedule", sched);
                 trainsOut.add(tr);
             }
             out.put("trains", trainsOut);
+        }
+
+        if (profiles.contains("scenery") && plan.get("buildings") instanceof List<?> blds && !blds.isEmpty()) {
+            List<Object> buildingsOut = new ArrayList<>();
+            for (Object bo : blds) {
+                Map<String, Object> bm = (Map<String, Object>) bo;
+                Map<String, Object> b = new LinkedHashMap<>();
+                b.put("id", bm.get("id"));
+                if (bm.get("name") instanceof String n) b.put("name", n);
+                if (bm.get("kind") instanceof String k) b.put("kind", k);
+                if (bm.get("points") instanceof List<?> pts) b.put("points", pts);
+                if (bm.get("heightMm") instanceof Number h) b.put("heightMm", round(h.doubleValue()));
+                if (bm.get("station") instanceof String st) b.put("station", st);
+                buildingsOut.add(b);
+            }
+            Map<String, Object> scenery = new LinkedHashMap<>();
+            scenery.put("buildings", buildingsOut);
+            out.put("scenery", scenery);
         }
 
         writeJson(dstPath, out);
@@ -1004,7 +1083,7 @@ public final class ExportFromRailplanner {
                 Map<String, Object> t = new LinkedHashMap<>();
                 t.put("trackId", tm.get("trackId"));
                 if (tm.get("address") instanceof Number addr) t.put("address", addr.intValue());
-                if (tm.get("motor") instanceof Boolean motor) t.put("motor", motor);
+                if (tm.get("motor") instanceof Boolean motor) t.put("motorized", motor);
                 tOut.add(t);
             }
             out.put("turnouts", tOut);

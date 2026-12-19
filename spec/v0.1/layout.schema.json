@@ -44,7 +44,18 @@
     },
     "board": {
       "type": "object",
-      "additionalProperties": true
+      "required": ["xMm", "yMm", "widthMm", "depthMm"],
+      "additionalProperties": false,
+      "properties": {
+        "xMm": { "type": "number" },
+        "yMm": { "type": "number" },
+        "widthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "depthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "outline": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/vec2" }
+        }
+      }
     },
     "levels": {
       "type": "array",
@@ -185,7 +196,7 @@
             "properties": {
               "trackId": { "type": "string", "minLength": 1 },
               "address": { "type": "integer", "minimum": 1 },
-              "motor": { "type": "boolean" },
+              "motorized": { "type": "boolean" },
               "decoderRef": { "$ref": "common.schema.json#/$defs/globalId" }
             }
           }
@@ -246,7 +257,7 @@
         "dccAddress": { "type": "integer", "minimum": 1, "maximum": 10239 },
         "vehicles": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": { "$ref": "common.schema.json#/$defs/globalId" }
         },
         "flippedIndices": {
           "type": "array",

@@ -154,3 +154,46 @@ test("rejects drifted through-path endpoint in track geometry", () => {
   );
   assert.ok(errs.some((e) => e.message.includes("end drift 2.000 mm")));
 });
+
+test("rejects stale prov field path in vehicle catalog", () => {
+  const errs: Array<{ file: string; message: string }> = [];
+  checkVehicleCatalog(
+    {
+      sources: { known: { type: "MANUFACTURER", title: "Catalog" } },
+      articles: [
+        {
+          id: "test:1",
+          article: "1",
+          src: "known",
+          units: [{ kind: "LOCO", lengthMm: 100 }],
+          prov: { "units[0].digital.iface": "known" },
+        },
+      ],
+    },
+    "veh.omrail.json",
+    errs
+  );
+  assert.ok(errs.some((e) => e.message.includes("invalid prov field path 'units[0].digital.iface'")));
+});
+
+test("rejects unresolved vehicle id and dangling buildingId in layout", () => {
+  const errs: Array<{ file: string; message: string }> = [];
+  checkLayout(
+    {
+      tracks: [{ id: "t1", trackRef: "minitrix-n:14904" }],
+      trains: [
+        {
+          id: "z1",
+          vehicles: ["minitrix-n:99999"],
+          schedule: { stops: [{ buildingId: "gb-missing" }] },
+        },
+      ],
+    },
+    "layout.omrail.json",
+    new Set(["minitrix-n:14904"]),
+    errs,
+    new Set(["minitrix-n:12264"])
+  );
+  assert.ok(errs.some((e) => e.message.includes("unresolved vehicle id 'minitrix-n:99999'")));
+  assert.ok(errs.some((e) => e.message.includes("unknown buildingId 'gb-missing'")));
+});

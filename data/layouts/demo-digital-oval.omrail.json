@@ -18,17 +18,17 @@
   "profiles": [
     "topology",
     "digital",
-    "rolling-stock"
+    "rolling-stock",
+    "scenery"
   ],
   "catalogRefs": [
     "minitrix-n"
   ],
   "board": {
-    "x": -350,
-    "y": -140,
-    "width": 1300,
-    "depth": 740,
-    "outline": null
+    "xMm": -350,
+    "yMm": -140,
+    "widthMm": 1300,
+    "depthMm": 740
   },
   "tracks": [
     {
@@ -965,12 +965,12 @@
       {
         "trackId": "t1",
         "address": 1,
-        "motor": true
+        "motorized": true
       },
       {
         "trackId": "t41",
         "address": 2,
-        "motor": true
+        "motorized": true
       }
     ],
     "signals": [
@@ -1007,9 +1007,9 @@
       "name": "Personenzug",
       "dccAddress": 3,
       "vehicles": [
-        "12264",
-        "15363",
-        "15363"
+        "minitrix-n:12264",
+        "minitrix-n:15363",
+        "minitrix-n:15363"
       ],
       "schedule": {
         "stops": [
@@ -1030,8 +1030,37 @@
       "name": "Triebzug",
       "dccAddress": 12,
       "vehicles": [
-        "12388"
+        "minitrix-n:12388"
       ]
     }
-  ]
+  ],
+  "scenery": {
+    "buildings": [
+      {
+        "id": "gb1",
+        "name": "Bahnsteig 1",
+        "kind": "PLATFORM",
+        "points": [
+          {
+            "x": 416.8,
+            "y": 380.7
+          },
+          {
+            "x": 208.4,
+            "y": 380.7
+          },
+          {
+            "x": 208.4,
+            "y": 346.7
+          },
+          {
+            "x": 416.8,
+            "y": 346.7
+          }
+        ],
+        "heightMm": 9,
+        "station": "Hauptbahnhof"
+      }
+    ]
+  }
 }

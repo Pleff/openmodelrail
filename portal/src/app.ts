@@ -121,7 +121,6 @@ interface VehicleCatalogDoc {
     name: string;
     ean?: string;
     family?: string;
-    status?: string;
     setLengthMm?: number;
     fixedConsist?: boolean;
     src: string;
@@ -136,7 +135,6 @@ interface VehicleCatalogDoc {
       railway?: string;
       era?: string;
       lengthMm?: number;
-      count?: number;
       vmaxKmh?: number;
       minRadiusMm?: number;
       coupler?: string;
@@ -494,10 +492,10 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
 
     const unitRows = v.units
       .map(
-        (u) => `<tr>
+        (u, idx) => `<tr>
+          <td class="mono">#${idx + 1}</td>
           <td>${esc(u.name ?? v.name)}</td>
           <td class="mono">${esc(u.kind ?? "")} / ${esc(u.category ?? "")}</td>
-          <td class="mono">${esc(u.count ?? 1)}×</td>
           <td class="mono">${esc(u.lengthMm ?? "")} mm</td>
           <td>${esc(u.railway ?? "")} ${u.era ? `(${esc(u.era)})` : ""}</td>
         </tr>`
@@ -536,7 +534,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           <h2>${esc(v.name)}</h2>
           <div class="pill-row">
             ${v.ean ? `<span class="pill pill-mono">EAN ${esc(v.ean)}</span>` : ""}
-            ${v.status ? `<span class="pill">${esc(v.status)}</span>` : ""}
+            ${v.units.length > 1 ? `<span class="pill">${esc(t("unitCountLabel", { n: v.units.length }))}</span>` : ""}
             ${v.fixedConsist ? `<span class="pill">FIXED CONSIST</span>` : ""}
             ${certaintyBadge(v.certainty)}
           </div>
@@ -564,7 +562,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       <div class="section-block">
         <h3>${esc(t("units"))}</h3>
         <table class="data-table">
-          <thead><tr><th>Name</th><th>Kind / Category</th><th>Count</th><th>Length</th><th>Railway / Era</th></tr></thead>
+          <thead><tr><th>#</th><th>Name</th><th>Kind / Category</th><th>Length</th><th>Railway / Era</th></tr></thead>
           <tbody>${unitRows}</tbody>
         </table>
       </div>

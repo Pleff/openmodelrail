@@ -185,6 +185,8 @@ function build(): void {
           const railway = isUnsplit ? a.railway : u0.railway;
           searchVehicles.push({
             catalogId: doc.id,
+            scale: doc.scale,
+            powerSystem: doc.powerSystem,
             id: a.id,
             article: a.article,
             name: a.name,

@@ -63,6 +63,8 @@ interface SearchTrack {
 
 interface SearchVehicle {
   catalogId: string;
+  scale?: string;
+  powerSystem?: string;
   id: string;
   article: string;
   name: string;
@@ -601,7 +603,9 @@ function renderVehicleList(): void {
       v.article.toLowerCase().includes(q) ||
       v.name.toLowerCase().includes(q) ||
       (v.ean?.includes(q) ?? false) ||
-      (v.railway?.toLowerCase().includes(q) ?? false)
+      (v.railway?.toLowerCase().includes(q) ?? false) ||
+      (v.scale?.toLowerCase().includes(q) ?? false) ||
+      v.catalogId.toLowerCase().includes(q)
     );
   });
 
@@ -624,6 +628,7 @@ function renderVehicleList(): void {
           <div class="list-name">${esc(v.name)}</div>
           <div class="list-meta">
             <span>${esc(v.catalogId)}</span>
+            ${v.scale ? `<span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(v.scale)}</span>` : ""}
             <span>${esc(v.lengthMm)} mm</span>
             ${v.railway ? `<span>${esc(v.railway)}</span>` : ""}
             ${v.digitalDecoder ? `<span>${esc(v.digitalDecoder)}${v.sound ? " + SOUND" : ""}</span>` : ""}

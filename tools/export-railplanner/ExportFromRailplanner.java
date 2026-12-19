@@ -51,7 +51,8 @@ public final class ExportFromRailplanner {
 
     private static final List<String> VEHICLE_CATALOGS = List.of(
             "minitrix-n",
-            "fleischmann-n"
+            "fleischmann-n",
+            "maerklin-h0"
     );
 
     private static final Set<String> NON_PARAMETRIC_KEYS = Set.of(
@@ -627,19 +628,29 @@ public final class ExportFromRailplanner {
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("$schema", SCHEMA_BASE + "vehicle-catalog.schema.json");
         out.put("omrail", OMRAIL_VERSION);
+        out.put("revision", "2026.12.1");
         out.put("kind", "vehicle-catalog");
         out.put("id", id);
         out.put("name", rawRoot.get("name"));
         out.put("lang", "de");
         out.put("license", "CC0-1.0");
         if (rawRoot.get("maker") instanceof String maker) out.put("maker", maker);
-        out.put("scale", "N");
-        out.put("scaleRatio", 160);
-        out.put("gaugeMm", 9.0);
-        out.put("powerSystem", "2L-DC");
+        boolean isH0 = "1:87".equals(String.valueOf(rawRoot.get("scale"))) || id.endsWith("-h0");
+        if (isH0) {
+            out.put("scale", "H0");
+            out.put("scaleRatio", 87);
+            out.put("gaugeMm", 16.5);
+            out.put("powerSystem", "maerklin-h0".equals(id) ? "3L-AC" : "2L-DC");
+        } else {
+            out.put("scale", "N");
+            out.put("scaleRatio", 160);
+            out.put("gaugeMm", 9.0);
+            out.put("powerSystem", "2L-DC");
+        }
         String cleanNote = switch (id) {
             case "minitrix-n" -> "Längen über Puffer, Digital- und Lichtausstattung, Funktionstasten und Anleitungen laut Herstellerangaben (Trix-Produktseiten, Stand 22.11.2026, und Neuheitenprospekte ab 2010); Vmax = Vorbild, soweit erfasst. Ohne Handelspreise (CC0-1.0).";
             case "fleischmann-n" -> "Längen über Puffer, Epoche und Ausstattung laut Neuheitenprospekten des Herstellers (ab 2018). Gleichstrom-Ausführung mit Schnittstelle bzw. DCC-Sound-Ausführung sind eigene Artikel. Ohne Handelspreise (CC0-1.0).";
+            case "maerklin-h0" -> "Wechselstrom (Mittelleiter, für das Märklin C-Gleis). Längen über Puffer, Epoche, Digital- und Lichtausstattung und Mindestradius laut Herstellerangaben (Märklin-Produktseiten, Stand 19.12.2026, Neuheiten 2021–2026). Ohne Handelspreise (CC0-1.0).";
             default -> rawRoot.get("note") instanceof String n ? n : null;
         };
         if (cleanNote != null) out.put("note", cleanNote);
@@ -672,10 +683,25 @@ public final class ExportFromRailplanner {
         out.put("sources", sourcesOut);
 
         List<Object> articlesOut = new ArrayList<>();
+        Set<String> usedSources = new LinkedHashSet<>();
         for (Object o : (List<Object>) rawRoot.get("articles")) {
             Map<String, Object> a = (Map<String, Object>) o;
-            articlesOut.add(exportVehicleArticle(id, a));
+            Map<String, Object> exp = exportVehicleArticle(id, a);
+            if (exp.get("src") instanceof String s) usedSources.add(s);
+            if (exp.get("prov") instanceof Map<?, ?> pm) {
+                for (Object pv : pm.values()) {
+                    if (pv instanceof String ps) usedSources.add(ps);
+                }
+            }
+            if (exp.get("docs") instanceof List<?> dl) {
+                for (Object dv : dl) {
+                    if (dv instanceof String ds) usedSources.add(ds);
+                }
+            }
+            articlesOut.add(exp);
         }
+        // Prune unreferenced sources (e.g. price-list-only entries stripped with price/prov.price)
+        sourcesOut.keySet().retainAll(usedSources);
         out.put("articles", articlesOut);
         return out;
     }

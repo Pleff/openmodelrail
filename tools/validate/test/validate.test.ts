@@ -530,6 +530,76 @@ test("rejects group and bare mirrorRef on track items, and checks mirrorRef symm
   assert.ok(semErrs.some((e) => e.message.includes("mirrorRef 'n-test:3' not found")));
 });
 
+test("validates cleaned electric spec and rejects hand on non-branching track kinds", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const geom = {
+    ports: [
+      { id: "a", x: 0, y: 0, headingDeg: 180 },
+      { id: "b", x: 100, y: 0, headingDeg: 0 },
+    ],
+    paths: [{ id: "main", from: "a", to: "b", lengthMm: 100, segments: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }] }],
+  };
+  const base = {
+    omrail: "0.1.0",
+    kind: "track-system",
+    id: "n-test",
+    name: "Test",
+    lang: "en",
+    scale: "N",
+    scaleRatio: 160,
+    gaugeMm: 9,
+  };
+  assert.equal(
+    validateDocumentSchema(
+      ajv,
+      {
+        ...base,
+        items: [
+          {
+            id: "n-test:1",
+            article: "1",
+            name: "T1",
+            kind: "TURNOUT",
+            geometry: geom,
+            electric: { frogType: "POLARIZED", drive: "INSTALLED", driveAddresses: 1, function: "FEEDER" },
+          },
+        ],
+      },
+      "ok-electric.omrail.json"
+    ).length,
+    0
+  );
+  for (const [label, electric] of [
+    ["driveIncluded", { driveIncluded: true }],
+    ["functionSymbol", { functionSymbol: "FEEDER" }],
+    ["powerRouting", { powerRouting: true }],
+    ["frogType-none", { frogType: "NONE" }],
+  ] as const) {
+    assert.ok(
+      validateDocumentSchema(
+        ajv,
+        { ...base, items: [{ id: "n-test:1", article: "1", name: "T1", kind: "TURNOUT", geometry: geom, electric }] },
+        `${label}.omrail.json`
+      ).length > 0,
+      `Expected schema rejection for ${label}`
+    );
+  }
+  const handErrs: Array<{ file: string; message: string }> = [];
+  checkTrackCatalog(
+    {
+      id: "n-test",
+      items: [
+        { id: "n-test:1", article: "1", kind: "STRAIGHT", hand: "LEFT", geometry: geom },
+        { id: "n-test:2", article: "2", kind: "CURVE", hand: "RIGHT", geometry: geom },
+      ],
+    },
+    "bad-hand.omrail.json",
+    handErrs
+  );
+  assert.ok(handErrs.some((e) => e.message.includes("not valid on track kind 'STRAIGHT'")));
+  assert.ok(handErrs.some((e) => e.message.includes("not valid on track kind 'CURVE'")));
+});
+
 test("validates cubic bezier track geometry and rejects drift or length mismatch", () => {
   const okErrs: Array<{ file: string; message: string }> = [];
   checkTrackGeometry(

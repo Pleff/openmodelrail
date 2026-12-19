@@ -544,7 +544,7 @@ public final class ExportFromRailplanner {
             e.put("frogType", "POLARIZED");
         }
         if (driveIncluded) {
-            e.put("driveIncluded", true);
+            e.put("drive", "INSTALLED");
         }
         if (tt.kind() == TrackKind.TURNOUT) {
             e.put("driveAddresses", tt.paths().size() > 2 ? 2 : 1);
@@ -560,7 +560,7 @@ public final class ExportFromRailplanner {
                 case "sensor" -> "SENSOR";
                 default -> null;
             };
-            if (sym != null) e.put("functionSymbol", sym);
+            if (sym != null) e.put("function", sym);
         }
         return e;
     }

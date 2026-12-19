@@ -505,22 +505,35 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
 
     const srcInfo = item.src && doc.sources ? doc.sources[item.src] : undefined;
 
+    const isBranching = ["TURNOUT", "CROSSING", "DOUBLE_SLIP", "SINGLE_SLIP", "THREE_WAY"].includes(item.kind);
+    const showMirror = isBranching || Boolean(item.bedCut) || Boolean(item.mirrorRef);
+    const hasDriveContext =
+      isBranching ||
+      item.electric?.function === "UNCOUPLER" ||
+      item.electric?.drive !== undefined ||
+      item.electric?.driveAddresses !== undefined;
+
     const fields: ReportFieldOption[] = [
       { path: "name", label: "Name", current: item.name },
       { path: "kind", label: "Kind", current: item.kind },
-      { path: "hand", label: "Hand", current: item.hand ?? "" },
-      { path: "mirrorRef", label: "Mirror counterpart", current: item.mirrorRef ?? "" },
+      ...(isBranching || item.hand ? [{ path: "hand", label: "Hand", current: item.hand ?? "" }] : []),
+      ...(showMirror ? [{ path: "mirrorRef", label: "Mirror counterpart", current: item.mirrorRef ?? "" }] : []),
       { path: "note", label: "Note", current: item.note ?? "" },
       ...Object.entries(item.parametric ?? {}).map(([k, v]) => ({
         path: `parametric.${k}`,
         label: `Param: ${k}`,
         current: String(v),
       })),
-      { path: "electric.frogType", label: "Frog type", current: String(item.electric?.frogType ?? "") },
-      { path: "electric.driveIncluded", label: "Drive included", current: item.electric?.driveIncluded !== undefined ? String(item.electric.driveIncluded) : "" },
-      { path: "electric.driveAddresses", label: "Drive addresses", current: item.electric?.driveAddresses !== undefined ? String(item.electric.driveAddresses) : "" },
-      { path: "electric.functionSymbol", label: "Function symbol", current: String(item.electric?.functionSymbol ?? "") },
-      { path: "electric.powerRouting", label: "Power routing", current: item.electric?.powerRouting !== undefined ? String(item.electric.powerRouting) : "" },
+      ...(isBranching || item.electric?.frogType
+        ? [{ path: "electric.frogType", label: "Frog type", current: String(item.electric?.frogType ?? "") }]
+        : []),
+      ...(hasDriveContext
+        ? [
+            { path: "electric.drive", label: "Drive", current: String(item.electric?.drive ?? "") },
+            { path: "electric.driveAddresses", label: "Drive addresses", current: item.electric?.driveAddresses !== undefined ? String(item.electric.driveAddresses) : "" },
+          ]
+        : []),
+      { path: "electric.function", label: "Function", current: String(item.electric?.function ?? "") },
       ...Object.entries(item.flex ?? {}).map(([k, v]) => ({ path: `flex.${k}`, label: `Flex: ${k}`, current: String(v) })),
       ...Object.entries(item.adjustable ?? {}).map(([k, v]) => ({ path: `adjustable.${k}`, label: `Adjustable: ${k}`, current: String(v) })),
       ...Object.entries(item.turntable ?? {}).map(([k, v]) => ({ path: `turntable.${k}`, label: `Turntable: ${k}`, current: Array.isArray(v) ? v.join(", ") : String(v) })),
@@ -544,16 +557,20 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       kvRow("catalog", `${esc(doc.id)} (${esc(doc.scale)}, ${esc(doc.gaugeMm)} mm)`, undefined, true, "track"),
       kvRow("name", valOrMuted(item.name), "name", false, "track"),
       kvRow("kind", valOrMuted(item.kind), "kind", true, "track"),
-      kvRow("hand", valOrMuted(item.hand), "hand", true, "track"),
-      kvRow(
-        "mirrorRef",
-        item.mirrorRef
-          ? `<button type="button" class="btn-link mono" data-jump-track="${esc(item.mirrorRef)}">${esc(item.mirrorRef)}</button>`
-          : valOrMuted(undefined),
-        "mirrorRef",
-        true,
-        "track"
-      ),
+      ...(isBranching || item.hand ? [kvRow("hand", valOrMuted(item.hand), "hand", true, "track")] : []),
+      ...(showMirror
+        ? [
+            kvRow(
+              "mirrorRef",
+              item.mirrorRef
+                ? `<button type="button" class="btn-link mono" data-jump-track="${esc(item.mirrorRef)}">${esc(item.mirrorRef)}</button>`
+                : valOrMuted(undefined),
+              "mirrorRef",
+              true,
+              "track"
+            ),
+          ]
+        : []),
       kvRow("note", valOrMuted(item.note), "note", false, "track"),
       ...Object.entries(item.parametric ?? {}).map(([k, v]) =>
         kvRow(k, esc(v), `parametric.${k}`, true, "track")
@@ -571,11 +588,16 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
     ].join("");
 
     const electricRows = [
-      kvRow("frogType", valOrMuted(item.electric?.frogType), "electric.frogType", true, "track"),
-      kvRow("driveIncluded", valOrMuted(item.electric?.driveIncluded), "electric.driveIncluded", true, "track"),
-      kvRow("driveAddresses", valOrMuted(item.electric?.driveAddresses), "electric.driveAddresses", true, "track"),
-      kvRow("functionSymbol", valOrMuted(item.electric?.functionSymbol), "electric.functionSymbol", true, "track"),
-      kvRow("powerRouting", valOrMuted(item.electric?.powerRouting), "electric.powerRouting", true, "track"),
+      ...(isBranching || item.electric?.frogType
+        ? [kvRow("frogType", valOrMuted(item.electric?.frogType), "electric.frogType", true, "track")]
+        : []),
+      ...(hasDriveContext
+        ? [
+            kvRow("drive", valOrMuted(item.electric?.drive), "electric.drive", true, "track"),
+            kvRow("driveAddresses", valOrMuted(item.electric?.driveAddresses), "electric.driveAddresses", true, "track"),
+          ]
+        : []),
+      kvRow("function", valOrMuted(item.electric?.function), "electric.function", true, "track"),
     ].join("");
 
     const structureRows = item.structure

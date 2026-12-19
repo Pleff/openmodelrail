@@ -66,7 +66,7 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 
 | Field | Purpose |
 | --- | --- |
-| `electric` | `frogType` (`INSULATED`, `POLARIZED`, `CONDUCTIVE`, `UNIFROG`, `NONE`), `driveIncluded`, `driveAddresses`, `functionSymbol` (`FEEDER`, `ISOLATOR`, `UNCOUPLER`, `CONTACT`, `SENSOR`), `powerRouting` |
+| `electric` | `frogType` (`INSULATED`, `POLARIZED`, `CONDUCTIVE`, `UNIFROG`), `drive` (`NONE`, `PREPARED`, `INSTALLED`), `driveAddresses`, `function` (`FEEDER`, `ISOLATOR`, `UNCOUPLER`, `CONTACT`, `SENSOR`) |
 | `flex` | Flexible track metadata: `pieceLengthMm`, `minRadiusMm` |
 | `adjustable` | Telescoping compensation straight: `minLengthMm`, `maxLengthMm` |
 | `turntable` | `bridgeLengthMm`, `pitDiameterMm`, `outerDiameterMm`, `pitDepthMm`, `stepDeg`, `minSpacingDeg`, `maxExits`, `includedExits`, `defaultExitsDeg`, `squarePlate`, `extensionArticle`, `extensionPack` |
@@ -123,7 +123,7 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `adjustable` | object | no | `{ minLengthMm, maxLengthMm }` for telescoping compensation straights. |
 | `turntable` | object | no | `{ bridgeLengthMm, pitDiameterMm, outerDiameterMm, pitDepthMm, stepDeg, minSpacingDeg, maxExits, includedExits, defaultExitsDeg, squarePlate, extensionArticle?, extensionPack? }`. |
 | `bedCut` | object | no | Ballast chamfer viewed from `a` toward `b`: `side` (`"LEFT"` or `"RIGHT"`) and optional `lengthMm`. |
-| `electric` | object | no | `{ frogType?, driveIncluded?, driveAddresses?, functionSymbol?, powerRouting? }`. |
+| `electric` | object | no | `{ frogType?, drive?, driveAddresses?, function? }`. |
 | `structure` | object | no | `{ kind: "TRUSS_BRIDGE" \| "GIRDER_BRIDGE" \| "DECK_BRIDGE" \| "VIADUCT" \| "LEVEL_CROSSING", colorHex?, roadWidthMm?, barriers? }`. |
 | `externalRefs` | map | no | Cross-references (`manufacturerCode`, `wintrack`, `winrail`, `xtrackcad`, `replaces`). |
 | `src` | string | no | Key into catalog `sources`. |
@@ -273,7 +273,7 @@ Contains a straight (`104.2 mm`), a curve (`R=194.6 mm`, `30°`), and a left tur
           { "id": "diverging", "name": "Branch", "activePaths": ["p1"] }
         ]
       },
-      "electric": { "frogType": "POLARIZED", "driveAddresses": 1, "driveIncluded": false },
+      "electric": { "frogType": "POLARIZED", "driveAddresses": 1, "drive": "PREPARED" },
       "src": "mfr",
       "certainty": "CONFIRMED"
     }

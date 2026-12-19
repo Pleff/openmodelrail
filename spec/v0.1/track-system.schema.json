@@ -310,26 +310,22 @@
       "properties": {
         "frogType": {
           "type": "string",
-          "enum": ["INSULATED", "POLARIZED", "CONDUCTIVE", "UNIFROG", "NONE"],
-          "description": "Turnout frog wiring type (INSULATED plastic, POLARIZED switchable metal, CONDUCTIVE live frog, UNIFROG hybrid, NONE)."
+          "enum": ["INSULATED", "POLARIZED", "CONDUCTIVE", "UNIFROG"],
+          "description": "Turnout frog wiring type (INSULATED plastic, POLARIZED switchable metal, CONDUCTIVE live frog, UNIFROG hybrid). Omit when not applicable."
         },
-        "driveIncluded": {
-          "type": "boolean",
-          "description": "True if a turnout/accessory motor drive is factory-installed in this article."
+        "drive": {
+          "$ref": "common.schema.json#/$defs/equipmentState",
+          "description": "Turnout/accessory motor drive state: NONE = manual only; PREPARED = socket/mount prepared for retrofit; INSTALLED = drive factory-installed."
         },
         "driveAddresses": {
           "type": "integer",
           "minimum": 0,
           "description": "Number of digital accessory addresses needed to switch this piece (typically 1 for turnout, 2 for double slip/three-way)."
         },
-        "functionSymbol": {
+        "function": {
           "type": "string",
           "enum": ["FEEDER", "ISOLATOR", "UNCOUPLER", "CONTACT", "SENSOR"],
-          "description": "Special built-in electrical or mechanical track function."
-        },
-        "powerRouting": {
-          "type": "boolean",
-          "description": "True if the turnout routes traction power exclusively to the currently selected branch."
+          "description": "Special built-in electrical or mechanical track function (feeder, isolator, uncoupler, contact, or sensor)."
         }
       }
     },

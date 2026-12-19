@@ -78,6 +78,7 @@ export interface TrackItemDoc {
   id: string;
   article: string;
   kind?: string;
+  hand?: string;
   mirrorRef?: string;
   src?: string;
   geometry: {
@@ -316,6 +317,8 @@ export function checkTrackGeometry(
   }
 }
 
+const NON_BRANCHING_KINDS = new Set(["STRAIGHT", "CURVE", "BUFFER", "TURNTABLE"]);
+
 export function checkTrackCatalog(
   doc: Record<string, unknown>,
   fileLabel: string,
@@ -343,6 +346,12 @@ export function checkTrackCatalog(
     articles.add(item.article);
     if (item.src && !(item.src in sources)) {
       errors.push({ file: fileLabel, message: `${item.id}: unknown source key '${item.src}'` });
+    }
+    if (item.hand && item.kind && NON_BRANCHING_KINDS.has(item.kind)) {
+      errors.push({
+        file: fileLabel,
+        message: `${item.id}: hand '${item.hand}' is not valid on track kind '${item.kind}'`,
+      });
     }
     checkTrackGeometry(item, fileLabel, errors);
   }

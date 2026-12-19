@@ -1,7 +1,7 @@
 import { t } from "./i18n.js";
 import {
   detectFormat,
-  omrailToOmrif,
+  omrailToOmrifWithReport,
   omrifToOmrail,
   segmentEnd,
   segmentLength,
@@ -381,6 +381,7 @@ async function processInput(raw: string, baseName: string, resultEl: HTMLElement
   let convertOutput = "";
   let convertFilename = "";
   let convertLabel = "";
+  let exportWarnings: string[] = [];
 
   if (workingDoc.kind === "layout") {
     const layout = workingDoc as unknown as BrowserLayoutDoc;
@@ -417,7 +418,9 @@ async function processInput(raw: string, baseName: string, resultEl: HTMLElement
       convertFilename = `${baseName}.omrail.json`;
       convertLabel = t("toolsDownloadOmrail");
     } else {
-      convertOutput = JSON.stringify(omrailToOmrif(layout, lookup), null, 2);
+      const report = omrailToOmrifWithReport(layout, lookup, { allowPartialExport: true });
+      convertOutput = JSON.stringify(report.document, null, 2);
+      exportWarnings = report.warnings.map((w) => `[${w.code}] ${w.message}`);
       convertFilename = `${baseName}.omrif`;
       convertLabel = t("toolsDownloadOmrif");
     }
@@ -447,6 +450,7 @@ async function processInput(raw: string, baseName: string, resultEl: HTMLElement
         }
       </div>
       ${errs.length > 0 ? `<ul class="validation-list">${errs.slice(0, 25).map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+      ${exportWarnings.length > 0 ? `<ul class="validation-list" style="background:#fef3c7;border-color:#f59e0b;color:#78350f">${exportWarnings.slice(0, 25).map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
       ${svgHtml}
       ${
         convertOutput

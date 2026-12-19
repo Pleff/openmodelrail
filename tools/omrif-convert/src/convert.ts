@@ -1069,13 +1069,172 @@ function segmentToOmrifDrawing(seg: OmrailSegment, pose: Pose2D): OmrifDrawingPr
   };
 }
 
-export function omrailToOmrif(
+export interface OmrailToOmrifOptions {
+  allowPartialExport?: boolean;
+}
+
+export interface OmrifExportWarning {
+  code:
+    | "W_MISSING_TRACK_CATALOG"
+    | "W_DROPPED_CONNECTION"
+    | "W_OMRIF_SECTION_BOUNDS_LOST"
+    | "W_OVERLAPPING_BLOCK_SECTION";
+  message: string;
+}
+
+export interface OmrifExportReport {
+  document: OmrifDocument;
+  warnings: OmrifExportWarning[];
+  missingTrackRefs: Array<{ trackId: string; trackRef: string }>;
+  droppedConnections: Array<{ index: number; a: string; b: string; reason: string }>;
+}
+
+function vecAngleDeg(dx: number, dy: number): number {
+  return normalizeDeg(radToDeg(Math.atan2(dy, dx)));
+}
+
+function segmentStartOutwardDeg(seg: OmrailSegment): number {
+  if (seg.type === "line") {
+    return vecAngleDeg(seg.start.x - seg.end.x, seg.start.y - seg.end.y);
+  }
+  if (seg.type === "arc") {
+    const travelDeg = seg.startDeg + (seg.sweepDeg >= 0 ? 90 : -90);
+    return normalizeDeg(travelDeg + 180);
+  }
+  let dx = seg.p1.x - seg.p0.x;
+  let dy = seg.p1.y - seg.p0.y;
+  if (Math.hypot(dx, dy) < 1e-9) {
+    dx = seg.p2.x - seg.p0.x;
+    dy = seg.p2.y - seg.p0.y;
+  }
+  if (Math.hypot(dx, dy) < 1e-9) {
+    dx = seg.p3.x - seg.p0.x;
+    dy = seg.p3.y - seg.p0.y;
+  }
+  return normalizeDeg(vecAngleDeg(dx, dy) + 180);
+}
+
+function segmentEndOutwardDeg(seg: OmrailSegment): number {
+  if (seg.type === "line") {
+    return vecAngleDeg(seg.end.x - seg.start.x, seg.end.y - seg.start.y);
+  }
+  if (seg.type === "arc") {
+    return normalizeDeg(seg.startDeg + seg.sweepDeg + (seg.sweepDeg >= 0 ? 90 : -90));
+  }
+  let dx = seg.p3.x - seg.p2.x;
+  let dy = seg.p3.y - seg.p2.y;
+  if (Math.hypot(dx, dy) < 1e-9) {
+    dx = seg.p3.x - seg.p1.x;
+    dy = seg.p3.y - seg.p1.y;
+  }
+  if (Math.hypot(dx, dy) < 1e-9) {
+    dx = seg.p3.x - seg.p0.x;
+    dy = seg.p3.y - seg.p0.y;
+  }
+  return vecAngleDeg(dx, dy);
+}
+
+export interface EffectivePlacedGeometry {
+  ports: Map<string, { x: number; y: number; headingDeg: number }>;
+  paths: Array<{ id: string; from: string; to: string; lengthMm: number; segments: OmrailSegment[] }>;
+}
+
+export function resolvePlacedTrackGeometry(
+  pt: OmrailPlacedTrack,
+  item?: OmrailTrackItem
+): EffectivePlacedGeometry {
+  const pose = pt.pose ?? { x: 0, y: 0, headingDeg: 0 };
+  const ports = new Map<string, { x: number; y: number; headingDeg: number }>();
+
+  if (pt.segments && pt.segments.length > 0) {
+    if (item && item.geometry.paths.length > 1) {
+      throw new Error(
+        `track '${pt.id}': segments override cannot be mapped unambiguously onto multi-path catalog item '${item.id}'`
+      );
+    }
+    const basePath = item?.geometry.paths[0];
+    const fromId = basePath?.from ?? "a";
+    const toId = basePath?.to ?? "b";
+    const pathId = basePath?.id ?? "p0";
+    const firstSeg = pt.segments[0];
+    const lastSeg = pt.segments[pt.segments.length - 1];
+    const startWorld = transformPoint(segmentStart(firstSeg), pose);
+    const endWorld = transformPoint(segmentEnd(lastSeg), pose);
+    const len = pt.segments.reduce((s, seg) => s + segmentLength(seg), 0);
+
+    ports.set(fromId, {
+      x: startWorld.x,
+      y: startWorld.y,
+      headingDeg: round(normalizeDeg(segmentStartOutwardDeg(firstSeg) + pose.headingDeg)),
+    });
+    ports.set(toId, {
+      x: endWorld.x,
+      y: endWorld.y,
+      headingDeg: round(normalizeDeg(segmentEndOutwardDeg(lastSeg) + pose.headingDeg)),
+    });
+    return {
+      ports,
+      paths: [{ id: pathId, from: fromId, to: toId, lengthMm: len, segments: pt.segments }],
+    };
+  }
+
+  if (item) {
+    for (const port of item.geometry.ports) {
+      const wp = transformPoint({ x: port.x, y: port.y }, pose);
+      ports.set(port.id, {
+        x: wp.x,
+        y: wp.y,
+        headingDeg: round(normalizeDeg(port.headingDeg + pose.headingDeg)),
+      });
+    }
+    return {
+      ports,
+      paths: item.geometry.paths.map((p, idx) => ({
+        id: p.id ?? `p${idx}`,
+        from: p.from,
+        to: p.to,
+        lengthMm: p.lengthMm,
+        segments: p.segments,
+      })),
+    };
+  }
+
+  return { ports, paths: [] };
+}
+
+export function omrailToOmrifWithReport(
   layoutDoc: OmrailLayoutDoc,
-  trackLookup: Map<string, OmrailTrackItem> = new Map()
-): OmrifDocument {
+  trackLookup: Map<string, OmrailTrackItem> = new Map(),
+  options: OmrailToOmrifOptions = {}
+): OmrifExportReport {
   const combinedLookup = new Map<string, OmrailTrackItem>(trackLookup);
   for (const ct of layoutDoc.customTracks ?? []) {
     combinedLookup.set(ct.id, ct);
+  }
+
+  const warnings: OmrifExportWarning[] = [];
+  const missingTrackRefs: Array<{ trackId: string; trackRef: string }> = [];
+  const droppedConnections: Array<{ index: number; a: string; b: string; reason: string }> = [];
+
+  for (const pt of layoutDoc.tracks) {
+    if (!combinedLookup.has(pt.trackRef)) {
+      missingTrackRefs.push({ trackId: pt.id, trackRef: pt.trackRef });
+    }
+  }
+  if (missingTrackRefs.length > 0 && !options.allowPartialExport) {
+    const sample = missingTrackRefs
+      .slice(0, 8)
+      .map((m) => `${m.trackId} (${m.trackRef})`)
+      .join(", ");
+    throw new Error(
+      `Cannot export complete OMRIF: missing ${missingTrackRefs.length} track catalog definition(s): ${sample}${missingTrackRefs.length > 8 ? ", ..." : ""}. Provide the required track catalogs or pass { allowPartialExport: true }.`
+    );
+  }
+  for (const m of missingTrackRefs) {
+    warnings.push({
+      code: "W_MISSING_TRACK_CATALOG",
+      message: `Missing track catalog definition for ${m.trackId} (${m.trackRef}); exported without catalog endpoints.`,
+    });
   }
 
   const endpoints: OmrifEndpoint[] = [];
@@ -1089,70 +1248,44 @@ export function omrailToOmrif(
 
   for (const pt of layoutDoc.tracks) {
     const item = combinedLookup.get(pt.trackRef);
+    const pose = pt.pose ?? { x: 0, y: 0, headingDeg: 0 };
+    const eff = resolvePlacedTrackGeometry(pt, item);
     const epIds: string[] = [];
     const drawing: OmrifDrawingPrimitive[] = [];
     const routes: OmrifRoute[] = [];
 
-    if (item) {
-      for (const port of item.geometry.ports) {
-        const epId = `${pt.id}:${port.id}`;
-        const worldPos = transformPoint({ x: port.x, y: port.y }, pt.pose);
-        const z = pt.portHeightsMm?.[port.id] ?? (pt.levelId ? levelHeights.get(pt.levelId) : undefined);
-        endpoints.push({
-          id: epId,
-          x: worldPos.x,
-          y: worldPos.y,
-          ...(z !== undefined ? { z: round(z) } : {}),
-          angle: round(port.headingDeg + pt.pose.headingDeg),
-        });
-        epIds.push(epId);
-        trackPortToEpId.set(`${pt.id}|${port.id}`, epId);
-      }
-
-      if (pt.segments && pt.segments.length > 0) {
-        let len = 0;
-        for (const seg of pt.segments) {
-          drawing.push(segmentToOmrifDrawing(seg, pt.pose));
-          len += segmentLength(seg);
-        }
-        trackLengthMap.set(pt.id, len);
-        if (epIds.length >= 2) {
-          routes.push({
-            id: "p0",
-            from: epIds[0],
-            to: epIds[1],
-            length: round(len, 2),
-            drawing: [...drawing],
-          });
-        }
-      } else {
-        let maxLen = 0;
-        for (const path of item.geometry.paths) {
-          const fromEp = trackPortToEpId.get(`${pt.id}|${path.from}`);
-          const toEp = trackPortToEpId.get(`${pt.id}|${path.to}`);
-          const routeDrawing = path.segments.map((s) => segmentToOmrifDrawing(s, pt.pose));
-          drawing.push(...routeDrawing);
-          if (path.lengthMm > maxLen) maxLen = path.lengthMm;
-          if (fromEp && toEp) {
-            routes.push({
-              id: path.id ?? `p${routes.length}`,
-              from: fromEp,
-              to: toEp,
-              length: round(path.lengthMm, 2),
-              drawing: routeDrawing,
-            });
-          }
-        }
-        trackLengthMap.set(pt.id, maxLen);
-      }
-    } else if (pt.segments && pt.segments.length > 0) {
-      let len = 0;
-      for (const seg of pt.segments) {
-        drawing.push(segmentToOmrifDrawing(seg, pt.pose));
-        len += segmentLength(seg);
-      }
-      trackLengthMap.set(pt.id, len);
+    for (const [portId, worldPort] of eff.ports.entries()) {
+      const epId = `${pt.id}:${portId}`;
+      const z = pt.portHeightsMm?.[portId] ?? (pt.levelId ? levelHeights.get(pt.levelId) : undefined);
+      endpoints.push({
+        id: epId,
+        x: worldPort.x,
+        y: worldPort.y,
+        ...(z !== undefined ? { z: round(z) } : {}),
+        angle: worldPort.headingDeg,
+      });
+      epIds.push(epId);
+      trackPortToEpId.set(`${pt.id}|${portId}`, epId);
     }
+
+    let maxLen = 0;
+    for (const path of eff.paths) {
+      const routeDrawing = path.segments.map((s) => segmentToOmrifDrawing(s, pose));
+      drawing.push(...routeDrawing);
+      if (path.lengthMm > maxLen) maxLen = path.lengthMm;
+      const fromEp = trackPortToEpId.get(`${pt.id}|${path.from}`);
+      const toEp = trackPortToEpId.get(`${pt.id}|${path.to}`);
+      if (fromEp && toEp) {
+        routes.push({
+          id: path.id,
+          from: fromEp,
+          to: toEp,
+          length: round(path.lengthMm, 2),
+          drawing: routeDrawing,
+        });
+      }
+    }
+    if (maxLen > 0) trackLengthMap.set(pt.id, maxLen);
 
     parts.push({
       id: pt.id,
@@ -1168,17 +1301,54 @@ export function omrailToOmrif(
   }
 
   const connections: OmrifConnection[] = [];
-  for (const conn of layoutDoc.connections ?? []) {
+  const rawConns = layoutDoc.connections ?? [];
+  for (let i = 0; i < rawConns.length; i++) {
+    const conn = rawConns[i];
+    const aKey = `${conn.a.trackId}.${conn.a.port}`;
+    const bKey = `${conn.b.trackId}.${conn.b.port}`;
     const epA = trackPortToEpId.get(`${conn.a.trackId}|${conn.a.port}`);
     const epB = trackPortToEpId.get(`${conn.b.trackId}|${conn.b.port}`);
-    if (epA && epB) connections.push([epA, epB]);
+    if (epA && epB) {
+      connections.push([epA, epB]);
+    } else {
+      const reason = !epA && !epB ? "both endpoints unresolved" : !epA ? `endpoint ${aKey} unresolved` : `endpoint ${bKey} unresolved`;
+      droppedConnections.push({ index: i, a: aKey, b: bKey, reason });
+      warnings.push({
+        code: "W_DROPPED_CONNECTION",
+        message: `connections[${i}] (${aKey} <-> ${bKey}) dropped: ${reason}`,
+      });
+    }
+  }
+  if (droppedConnections.length > 0 && !options.allowPartialExport) {
+    throw new Error(
+      `Cannot export complete OMRIF: ${droppedConnections.length} connection(s) could not be resolved. Pass { allowPartialExport: true } to export partially.`
+    );
   }
 
   const sections: OmrifSection[] = [];
   for (const blk of layoutDoc.digital?.blocks ?? []) {
-    const memberIds = blk.trackIds ?? [...new Set((blk.sections ?? []).map((s) => s.trackId))];
-    const fullLen = (blk.trackIds ?? []).reduce((sum, tid) => sum + (trackLengthMap.get(tid) ?? 0), 0);
-    const secLen = (blk.sections ?? []).reduce((sum, s) => sum + (s.toMm - s.fromMm), 0);
+    const fullIds = new Set(blk.trackIds ?? []);
+    const secList = blk.sections ?? [];
+    const memberIds = [...new Set([...(blk.trackIds ?? []), ...secList.map((s) => s.trackId)])];
+    const fullLen = [...fullIds].reduce((sum, tid) => sum + (trackLengthMap.get(tid) ?? 0), 0);
+    let secLen = 0;
+    for (const s of secList) {
+      if (fullIds.has(s.trackId)) {
+        warnings.push({
+          code: "W_OVERLAPPING_BLOCK_SECTION",
+          message: `Block '${blk.id}': track '${s.trackId}' is listed in both trackIds and sections; length counted once.`,
+        });
+      } else {
+        secLen += s.toMm - s.fromMm;
+      }
+    }
+    if (secList.length > 0) {
+      const desc = secList.map((s) => `${s.trackId} [${s.fromMm}..${s.toMm} mm]`).join(", ");
+      warnings.push({
+        code: "W_OMRIF_SECTION_BOUNDS_LOST",
+        message: `Block '${blk.id}': OMRIF v1.0 cannot represent partial track intervals; bounds lost for ${desc}.`,
+      });
+    }
     const computedLen = fullLen + secLen;
     sections.push({
       id: blk.id,
@@ -1188,7 +1358,7 @@ export function omrailToOmrif(
     });
   }
 
-  return {
+  const document: OmrifDocument = {
     version: "1.0",
     layout: {
       attributes: {
@@ -1205,4 +1375,14 @@ export function omrailToOmrif(
       ...(sections.length > 0 ? { sections } : {}),
     },
   };
+
+  return { document, warnings, missingTrackRefs, droppedConnections };
+}
+
+export function omrailToOmrif(
+  layoutDoc: OmrailLayoutDoc,
+  trackLookup: Map<string, OmrailTrackItem> = new Map(),
+  options?: OmrailToOmrifOptions
+): OmrifDocument {
+  return omrailToOmrifWithReport(layoutDoc, trackLookup, options).document;
 }

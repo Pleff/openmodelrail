@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -155,6 +156,142 @@ function segmentLength(seg: Segment): number {
 
 function distance(a: Vec2, b: Vec2): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+function normDeg(deg: number): number {
+  return ((deg % 360) + 360) % 360;
+}
+
+function shortestAngleDiffDeg(a: number, b: number): number {
+  const diff = Math.abs(normDeg(a) - normDeg(b));
+  return diff > 180 ? 360 - diff : diff;
+}
+
+function vecAngleDeg(dx: number, dy: number): number {
+  return normDeg((Math.atan2(dy, dx) * 180) / Math.PI);
+}
+
+function segmentStartOutwardDeg(seg: Segment): number {
+  if (seg.type === "line" && seg.start && seg.end) {
+    return vecAngleDeg(seg.start.x - seg.end.x, seg.start.y - seg.end.y);
+  }
+  if (seg.type === "arc" && seg.startDeg !== undefined && seg.sweepDeg !== undefined) {
+    const travelDeg = seg.startDeg + (seg.sweepDeg >= 0 ? 90 : -90);
+    return normDeg(travelDeg + 180);
+  }
+  if (seg.type === "bezier" && seg.p0 && seg.p1 && seg.p2 && seg.p3) {
+    let dx = seg.p1.x - seg.p0.x;
+    let dy = seg.p1.y - seg.p0.y;
+    if (Math.hypot(dx, dy) < 1e-9) {
+      dx = seg.p2.x - seg.p0.x;
+      dy = seg.p2.y - seg.p0.y;
+    }
+    if (Math.hypot(dx, dy) < 1e-9) {
+      dx = seg.p3.x - seg.p0.x;
+      dy = seg.p3.y - seg.p0.y;
+    }
+    return normDeg(vecAngleDeg(dx, dy) + 180);
+  }
+  throw new Error("Invalid segment");
+}
+
+function segmentEndOutwardDeg(seg: Segment): number {
+  if (seg.type === "line" && seg.start && seg.end) {
+    return vecAngleDeg(seg.end.x - seg.start.x, seg.end.y - seg.start.y);
+  }
+  if (seg.type === "arc" && seg.startDeg !== undefined && seg.sweepDeg !== undefined) {
+    return normDeg(seg.startDeg + seg.sweepDeg + (seg.sweepDeg >= 0 ? 90 : -90));
+  }
+  if (seg.type === "bezier" && seg.p0 && seg.p1 && seg.p2 && seg.p3) {
+    let dx = seg.p3.x - seg.p2.x;
+    let dy = seg.p3.y - seg.p2.y;
+    if (Math.hypot(dx, dy) < 1e-9) {
+      dx = seg.p3.x - seg.p1.x;
+      dy = seg.p3.y - seg.p1.y;
+    }
+    if (Math.hypot(dx, dy) < 1e-9) {
+      dx = seg.p3.x - seg.p0.x;
+      dy = seg.p3.y - seg.p0.y;
+    }
+    return vecAngleDeg(dx, dy);
+  }
+  throw new Error("Invalid segment");
+}
+
+export interface EffectivePlacedGeometry {
+  ports: Map<string, { x: number; y: number; headingDeg: number }>;
+  paths: Array<{ id: string; from: string; to: string; lengthMm: number; segments: Segment[] }>;
+  error?: { code: string; message: string };
+}
+
+export function resolvePlacedTrackGeometry(
+  placed: { id: string; pose?: { x: number; y: number; headingDeg: number }; segments?: Segment[] },
+  item?: TrackItemDoc
+): EffectivePlacedGeometry {
+  const pose = placed.pose ?? { x: 0, y: 0, headingDeg: 0 };
+  const ports = new Map<string, { x: number; y: number; headingDeg: number }>();
+
+  if (placed.segments && placed.segments.length > 0) {
+    if (item && item.geometry.paths.length > 1) {
+      return {
+        ports,
+        paths: [],
+        error: {
+          code: "E_AMBIGUOUS_SEGMENTS_OVERRIDE",
+          message: `track '${placed.id}': segments override cannot be mapped unambiguously onto multi-path catalog item '${item.id}'`,
+        },
+      };
+    }
+    const basePath = item?.geometry.paths[0];
+    const fromId = basePath?.from ?? "a";
+    const toId = basePath?.to ?? "b";
+    const pathId = basePath?.id ?? "p0";
+    const firstSeg = placed.segments[0];
+    const lastSeg = placed.segments[placed.segments.length - 1];
+    const startLocal = segmentStart(firstSeg);
+    const endLocal = segmentEnd(lastSeg);
+    const startWorld = transformPortToWorld(startLocal, pose);
+    const endWorld = transformPortToWorld(endLocal, pose);
+    const len = placed.segments.reduce((s, seg) => s + segmentLength(seg), 0);
+
+    ports.set(fromId, {
+      x: startWorld.x,
+      y: startWorld.y,
+      headingDeg: normDeg(segmentStartOutwardDeg(firstSeg) + pose.headingDeg),
+    });
+    ports.set(toId, {
+      x: endWorld.x,
+      y: endWorld.y,
+      headingDeg: normDeg(segmentEndOutwardDeg(lastSeg) + pose.headingDeg),
+    });
+    return {
+      ports,
+      paths: [{ id: pathId, from: fromId, to: toId, lengthMm: len, segments: placed.segments }],
+    };
+  }
+
+  if (item) {
+    for (const p of item.geometry.ports) {
+      const wp = transformPortToWorld(p, pose);
+      ports.set(p.id, {
+        x: wp.x,
+        y: wp.y,
+        headingDeg: normDeg(p.headingDeg + pose.headingDeg),
+      });
+    }
+    return {
+      ports,
+      paths: item.geometry.paths.map((p, idx) => ({
+        id: p.id ?? `p${idx}`,
+        from: p.from,
+        to: p.to,
+        lengthMm: p.lengthMm,
+        segments: p.segments,
+      })),
+    };
+  }
+
+  return { ports, paths: [] };
 }
 
 export function createAjv(specDir: string): Ajv2020 {
@@ -604,7 +741,7 @@ export function checkDigitalCatalog(
 }
 
 function transformPortToWorld(
-  port: PortDef,
+  port: Vec2,
   pose?: { x: number; y: number; headingDeg: number }
 ): Vec2 {
   if (!pose) return { x: port.x, y: port.y };
@@ -625,7 +762,9 @@ export function checkLayout(
   knownVehicleIds?: Set<string>,
   knownTrackItems?: Map<string, TrackItemDoc>,
   knownCatalogRevisions?: Map<string, string>,
-  warnings?: ValidationIssue[]
+  warnings?: ValidationIssue[],
+  catalogChecksums?: Map<string, string>,
+  loadedCatalogIds?: Set<string>
 ): void {
   const customTracks = (doc.customTracks as TrackItemDoc[] | undefined) ?? [];
   const localTrackIds = new Set<string>(knownTrackIds);
@@ -666,7 +805,7 @@ export function checkLayout(
     }
   }
 
-  // Validate catalogRefs uniqueness and optional revision match
+  // Validate catalogRefs uniqueness, revision match, sha256 match, and unverifiable references
   const catalogRefs = (doc.catalogRefs as Array<{ id: string; revision?: string; sha256?: string }> | undefined) ?? [];
   const seenCatalogRefs = new Set<string>();
   for (let i = 0; i < catalogRefs.length; i++) {
@@ -680,16 +819,65 @@ export function checkLayout(
       });
     }
     seenCatalogRefs.add(cr.id);
-    if (knownCatalogRevisions && cr.revision && knownCatalogRevisions.has(cr.id)) {
-      const actualRev = knownCatalogRevisions.get(cr.id)!;
-      if (actualRev !== cr.revision) {
-        errors.push({
+    if (loadedCatalogIds && !loadedCatalogIds.has(cr.id)) {
+      warnings?.push({
+        file: fileLabel,
+        severity: "warning",
+        code: "W_UNVERIFIED_CATALOG_REF",
+        message: `catalogRefs['${cr.id}']: catalog is not loaded; reference cannot be verified`,
+      });
+      continue;
+    }
+    let checkedBinding = false;
+    if (cr.revision) {
+      if (knownCatalogRevisions?.has(cr.id)) {
+        checkedBinding = true;
+        const actualRev = knownCatalogRevisions.get(cr.id)!;
+        if (actualRev !== cr.revision) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_CATALOG_REVISION_MISMATCH",
+            message: `catalogRefs['${cr.id}']: pinned revision '${cr.revision}' does not match loaded revision '${actualRev}'`,
+          });
+        }
+      } else if (knownCatalogRevisions) {
+        warnings?.push({
           file: fileLabel,
-          severity: "error",
-          code: "E_CATALOG_REVISION_MISMATCH",
-          message: `catalogRefs['${cr.id}']: pinned revision '${cr.revision}' does not match loaded revision '${actualRev}'`,
+          severity: "warning",
+          code: "W_UNVERIFIED_CATALOG_REF",
+          message: `catalogRefs['${cr.id}']: loaded catalog has no revision to compare against pinned '${cr.revision}'`,
         });
       }
+    }
+    if (cr.sha256) {
+      if (catalogChecksums?.has(cr.id)) {
+        checkedBinding = true;
+        const actualSha = catalogChecksums.get(cr.id)!.toLowerCase();
+        if (actualSha !== cr.sha256.toLowerCase()) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_CATALOG_SHA256_MISMATCH",
+            message: `catalogRefs['${cr.id}']: pinned sha256 '${cr.sha256}' does not match loaded checksum '${actualSha}'`,
+          });
+        }
+      } else if (catalogChecksums) {
+        warnings?.push({
+          file: fileLabel,
+          severity: "warning",
+          code: "W_UNVERIFIED_CATALOG_REF",
+          message: `catalogRefs['${cr.id}']: no checksum available for loaded catalog`,
+        });
+      }
+    }
+    if (!checkedBinding && !cr.revision && !cr.sha256 && warnings) {
+      warnings.push({
+        file: fileLabel,
+        severity: "warning",
+        code: "W_UNVERIFIED_CATALOG_REF",
+        message: `catalogRefs['${cr.id}']: unpinned catalog reference (neither revision nor sha256 specified)`,
+      });
     }
   }
 
@@ -708,6 +896,7 @@ export function checkLayout(
     segments?: Segment[];
   }>;
   const placedMap = new Map<string, (typeof tracks)[number]>();
+  const effectiveMap = new Map<string, EffectivePlacedGeometry>();
   const placedIds = new Set<string>();
   const seenGuids = new Set<string>();
   for (const t of tracks) {
@@ -728,6 +917,11 @@ export function checkLayout(
     if (!localTrackIds.has(t.trackRef)) {
       errors.push({ file: fileLabel, message: `track '${t.id}': unresolved trackRef '${t.trackRef}'` });
     }
+    const eff = resolvePlacedTrackGeometry(t, localTrackItems.get(t.trackRef));
+    if (eff.error) {
+      errors.push({ file: fileLabel, severity: "error", code: eff.error.code, message: eff.error.message });
+    }
+    effectiveMap.set(t.id, eff);
   }
   const checkEnd = (ctx: string, end: { trackId: string; port: string }) => {
     if (end.trackId.startsWith("#")) return;
@@ -736,8 +930,8 @@ export function checkLayout(
       errors.push({ file: fileLabel, code: "E_UNKNOWN_TRACK", message: `${ctx}: unknown trackId '${end.trackId}'` });
       return;
     }
-    const item = localTrackItems.get(placed.trackRef);
-    if (item && !item.geometry.ports.some((p) => p.id === end.port)) {
+    const eff = effectiveMap.get(end.trackId);
+    if (eff && eff.ports.size > 0 && !eff.ports.has(end.port)) {
       errors.push({
         file: fileLabel,
         severity: "error",
@@ -779,14 +973,10 @@ export function checkLayout(
           message: `connections[${i}]: height mismatch ${ha} mm vs ${hb} mm between ${conn.a.trackId}.${conn.a.port} and ${conn.b.trackId}.${conn.b.port}`,
         });
       }
-      if (warnings && ta.pose && tb.pose && !ta.segments && !tb.segments) {
-        const ia = localTrackItems.get(ta.trackRef);
-        const ib = localTrackItems.get(tb.trackRef);
-        const pa = ia?.geometry.ports.find((p) => p.id === conn.a.port);
-        const pb = ib?.geometry.ports.find((p) => p.id === conn.b.port);
-        if (pa && pb) {
-          const wa = transformPortToWorld(pa, ta.pose);
-          const wb = transformPortToWorld(pb, tb.pose);
+      if (warnings && ta.pose && tb.pose) {
+        const wa = effectiveMap.get(ta.id)?.ports.get(conn.a.port);
+        const wb = effectiveMap.get(tb.id)?.ports.get(conn.b.port);
+        if (wa && wb) {
           const drift = distance(wa, wb);
           if (drift > 1.5) {
             warnings.push({
@@ -794,6 +984,15 @@ export function checkLayout(
               severity: "warning",
               code: "W_PORT_POSITION_DRIFT",
               message: `connections[${i}]: world port drift ${drift.toFixed(2)} mm > 1.5 mm between ${conn.a.trackId}.${conn.a.port} and ${conn.b.trackId}.${conn.b.port}`,
+            });
+          }
+          const tangentDiff = shortestAngleDiffDeg(wa.headingDeg, wb.headingDeg + 180);
+          if (tangentDiff > 5.0) {
+            warnings.push({
+              file: fileLabel,
+              severity: "warning",
+              code: "W_PORT_TANGENT_DRIFT",
+              message: `connections[${i}]: tangent mismatch ${tangentDiff.toFixed(2)}° > 5.0° between ${conn.a.trackId}.${conn.a.port} and ${conn.b.trackId}.${conn.b.port}`,
             });
           }
         }
@@ -808,23 +1007,44 @@ export function checkLayout(
       errors.push({ file: fileLabel, message: `heightPoints[${i}]: unknown trackId '${hp.trackId}'` });
       continue;
     }
-    const item = localTrackItems.get(placed.trackRef);
-    if (item && hp.pathId !== undefined) {
-      const pathObj = item.geometry.paths.find((p) => p.id === hp.pathId);
-      if (!pathObj) {
-        errors.push({
-          file: fileLabel,
-          severity: "error",
-          code: "E_UNKNOWN_PATH_ID",
-          message: `heightPoints[${i}]: unknown pathId '${hp.pathId}' on track '${hp.trackId}'`,
-        });
-      } else if (hp.offsetMm !== undefined && hp.offsetMm > pathObj.lengthMm + 0.5) {
-        errors.push({
-          file: fileLabel,
-          severity: "error",
-          code: "E_OFFSET_OUT_OF_RANGE",
-          message: `heightPoints[${i}]: offsetMm ${hp.offsetMm} exceeds path '${hp.pathId}' length ${pathObj.lengthMm} mm`,
-        });
+    const eff = effectiveMap.get(hp.trackId);
+    if (eff && eff.paths.length > 0) {
+      if (hp.pathId !== undefined) {
+        const pathObj = eff.paths.find((p) => p.id === hp.pathId);
+        if (!pathObj) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_UNKNOWN_PATH_ID",
+            message: `heightPoints[${i}]: unknown pathId '${hp.pathId}' on track '${hp.trackId}'`,
+          });
+        } else if (hp.offsetMm !== undefined && hp.offsetMm > pathObj.lengthMm + 0.5) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_OFFSET_OUT_OF_RANGE",
+            message: `heightPoints[${i}]: offsetMm ${hp.offsetMm} exceeds path '${hp.pathId}' length ${pathObj.lengthMm.toFixed(2)} mm`,
+          });
+        }
+      } else if (hp.offsetMm !== undefined) {
+        if (eff.paths.length === 1) {
+          const pathObj = eff.paths[0];
+          if (hp.offsetMm > pathObj.lengthMm + 0.5) {
+            errors.push({
+              file: fileLabel,
+              severity: "error",
+              code: "E_OFFSET_OUT_OF_RANGE",
+              message: `heightPoints[${i}]: offsetMm ${hp.offsetMm} exceeds track '${hp.trackId}' length ${pathObj.lengthMm.toFixed(2)} mm`,
+            });
+          }
+        } else {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_AMBIGUOUS_PATH_ID",
+            message: `heightPoints[${i}]: pathId is required when track '${hp.trackId}' has multiple paths (${eff.paths.length})`,
+          });
+        }
       }
     }
   }
@@ -889,24 +1109,51 @@ export function checkLayout(
             message: `digital.blocks['${b.id}'].sections[${j}]: fromMm (${sec.fromMm}) must be < toMm (${sec.toMm})`,
           });
         }
-        const item = localTrackItems.get(placed.trackRef);
-        if (item && sec.pathId !== undefined) {
-          const pathObj = item.geometry.paths.find((p) => p.id === sec.pathId);
-          if (!pathObj) {
+        const eff = effectiveMap.get(sec.trackId);
+        if (eff && eff.paths.length > 0) {
+          if (sec.pathId !== undefined) {
+            const pathObj = eff.paths.find((p) => p.id === sec.pathId);
+            if (!pathObj) {
+              errors.push({
+                file: fileLabel,
+                severity: "error",
+                code: "E_UNKNOWN_PATH_ID",
+                message: `digital.blocks['${b.id}'].sections[${j}]: unknown pathId '${sec.pathId}' on track '${sec.trackId}'`,
+              });
+            } else if (sec.toMm > pathObj.lengthMm + 0.5) {
+              errors.push({
+                file: fileLabel,
+                severity: "error",
+                code: "E_OFFSET_OUT_OF_RANGE",
+                message: `digital.blocks['${b.id}'].sections[${j}]: toMm (${sec.toMm}) exceeds path '${sec.pathId}' length ${pathObj.lengthMm.toFixed(2)} mm`,
+              });
+            }
+          } else if (eff.paths.length === 1) {
+            const pathObj = eff.paths[0];
+            if (sec.toMm > pathObj.lengthMm + 0.5) {
+              errors.push({
+                file: fileLabel,
+                severity: "error",
+                code: "E_OFFSET_OUT_OF_RANGE",
+                message: `digital.blocks['${b.id}'].sections[${j}]: toMm (${sec.toMm}) exceeds track '${sec.trackId}' length ${pathObj.lengthMm.toFixed(2)} mm`,
+              });
+            }
+          } else {
             errors.push({
               file: fileLabel,
               severity: "error",
-              code: "E_UNKNOWN_PATH_ID",
-              message: `digital.blocks['${b.id}'].sections[${j}]: unknown pathId '${sec.pathId}' on track '${sec.trackId}'`,
-            });
-          } else if (sec.toMm > pathObj.lengthMm + 0.5) {
-            errors.push({
-              file: fileLabel,
-              severity: "error",
-              code: "E_OFFSET_OUT_OF_RANGE",
-              message: `digital.blocks['${b.id}'].sections[${j}]: toMm (${sec.toMm}) exceeds path '${sec.pathId}' length ${pathObj.lengthMm} mm`,
+              code: "E_AMBIGUOUS_PATH_ID",
+              message: `digital.blocks['${b.id}'].sections[${j}]: pathId is required when track '${sec.trackId}' has multiple paths (${eff.paths.length})`,
             });
           }
+        }
+        if (warnings && b.trackIds?.includes(sec.trackId)) {
+          warnings.push({
+            file: fileLabel,
+            severity: "warning",
+            code: "W_OVERLAPPING_BLOCK_SECTION",
+            message: `digital.blocks['${b.id}'].sections[${j}]: track '${sec.trackId}' is already listed as a full track in trackIds`,
+          });
         }
       });
       if (warnings && b.trackIds && b.trackIds.length > 0) {
@@ -1067,6 +1314,8 @@ export function validateRepository(repoRoot: string): ValidationSummary {
 
   const trackCatalogIds = new Set<string>();
   const catalogRevisions = new Map<string, string>();
+  const catalogChecksums = new Map<string, string>();
+  const loadedCatalogIds = new Set<string>();
   const allTrackItemIds = new Set<string>();
   const allTrackItems = new Map<string, TrackItemDoc>();
   const allPrototypeIds = new Set<string>();
@@ -1077,9 +1326,11 @@ export function validateRepository(repoRoot: string): ValidationSummary {
 
   for (const absPath of files) {
     const rel = path.relative(repoRoot, absPath).replace(/\\/g, "/");
+    let rawBuf: Buffer;
     let doc: Record<string, unknown>;
     try {
-      doc = JSON.parse(fs.readFileSync(absPath, "utf8")) as Record<string, unknown>;
+      rawBuf = fs.readFileSync(absPath);
+      doc = JSON.parse(rawBuf.toString("utf8")) as Record<string, unknown>;
     } catch (e) {
       summary.errors.push({ file: rel, message: `JSON parse error: ${(e as Error).message}` });
       continue;
@@ -1091,13 +1342,18 @@ export function validateRepository(repoRoot: string): ValidationSummary {
       continue;
     }
 
+    const fileSha = crypto.createHash("sha256").update(rawBuf).digest("hex");
+
     switch (doc.kind) {
       case "track-system": {
         summary.trackCatalogs++;
         const items = doc.items as TrackItemDoc[];
         summary.trackItems += items.length;
-        trackCatalogIds.add(String(doc.id));
-        if (typeof doc.revision === "string") catalogRevisions.set(String(doc.id), doc.revision);
+        const cid = String(doc.id);
+        trackCatalogIds.add(cid);
+        loadedCatalogIds.add(cid);
+        catalogChecksums.set(cid, fileSha);
+        if (typeof doc.revision === "string") catalogRevisions.set(cid, doc.revision);
         const ids = checkTrackCatalog(doc, rel, summary.errors);
         for (const id of ids) allTrackItemIds.add(id);
         for (const it of items) allTrackItems.set(it.id, it);
@@ -1111,6 +1367,10 @@ export function validateRepository(repoRoot: string): ValidationSummary {
       case "prototype-catalog": {
         summary.prototypeCatalogs++;
         summary.prototypeItems += (doc.prototypes as unknown[]).length;
+        const cid = String(doc.id);
+        loadedCatalogIds.add(cid);
+        catalogChecksums.set(cid, fileSha);
+        if (typeof doc.revision === "string") catalogRevisions.set(cid, doc.revision);
         const pids = checkPrototypeCatalog(doc, rel, summary.errors);
         for (const pid of pids) allPrototypeIds.add(pid);
         break;
@@ -1118,12 +1378,20 @@ export function validateRepository(repoRoot: string): ValidationSummary {
       case "vehicle-catalog": {
         summary.vehicleCatalogs++;
         summary.vehicleArticles += (doc.articles as unknown[]).length;
+        const cid = String(doc.id);
+        loadedCatalogIds.add(cid);
+        catalogChecksums.set(cid, fileSha);
+        if (typeof doc.revision === "string") catalogRevisions.set(cid, doc.revision);
         vehicleDocs.push({ file: rel, doc });
         break;
       }
       case "digital-catalog": {
         summary.digitalCatalogs++;
         summary.digitalItems += (doc.items as unknown[]).length;
+        const cid = String(doc.id);
+        loadedCatalogIds.add(cid);
+        catalogChecksums.set(cid, fileSha);
+        if (typeof doc.revision === "string") catalogRevisions.set(cid, doc.revision);
         checkDigitalCatalog(doc, rel, summary.errors);
         break;
       }
@@ -1159,7 +1427,18 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   }
 
   for (const { file, doc } of layoutDocs) {
-    checkLayout(doc, file, allTrackItemIds, summary.errors, allVehicleIds, allTrackItems, catalogRevisions, summary.warnings);
+    checkLayout(
+      doc,
+      file,
+      allTrackItemIds,
+      summary.errors,
+      allVehicleIds,
+      allTrackItems,
+      catalogRevisions,
+      summary.warnings,
+      catalogChecksums,
+      loadedCatalogIds
+    );
   }
 
   return summary;

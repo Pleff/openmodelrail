@@ -1051,3 +1051,211 @@ test("every schema property has a description and is documented in docs/v0.1/*.m
   assert.equal(missingDesc.length, 0, `Properties missing description:\n${missingDesc.join("\n")}`);
   assert.equal(missingInDocs.length, 0, `Properties missing in docs/v0.1/*.md:\n${missingInDocs.join("\n")}`);
 });
+
+test("Review-02: flex bounds, ambiguous pathId, rotated bezier tangents, and catalogRefs sha256 verification", () => {
+  const flexItem = {
+    id: "n-test:flex",
+    article: "flex",
+    kind: "STRAIGHT",
+    geometry: {
+      ports: [
+        { id: "a", x: 0, y: 0, headingDeg: 180 },
+        { id: "b", x: 200, y: 0, headingDeg: 0 },
+      ],
+      paths: [
+        {
+          id: "p0",
+          from: "a",
+          to: "b",
+          lengthMm: 200,
+          segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 200, y: 0 } }],
+        },
+      ],
+    },
+  };
+  const turnoutItem = {
+    id: "n-test:sw",
+    article: "sw",
+    kind: "TURNOUT",
+    geometry: {
+      ports: [
+        { id: "a", x: 0, y: 0, headingDeg: 180 },
+        { id: "b", x: 100, y: 0, headingDeg: 0 },
+        { id: "c", x: 96, y: 20, headingDeg: 15 },
+      ],
+      paths: [
+        { id: "main", from: "a", to: "b", lengthMm: 100, segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }] },
+        { id: "branch", from: "a", to: "c", lengthMm: 102, segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 96, y: 20 } }] },
+      ],
+    },
+  };
+
+  // 1. Flex track extended to 220 mm: 210 mm accepted (even without pathId), 225 mm rejected
+  const okErrs: Array<{ file: string; message: string; code?: string }> = [];
+  const okWarns: Array<{ file: string; message: string; code?: string }> = [];
+  checkLayout(
+    {
+      profiles: { required: ["topology"], optional: ["digital"] },
+      tracks: [
+        {
+          id: "t52",
+          trackRef: "n-test:flex",
+          pose: { x: 200, y: -70, headingDeg: 0 },
+          segments: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 220, y: 0 } }],
+        },
+      ],
+      heightPoints: [{ trackId: "t52", offsetMm: 210, heightMm: 5 }],
+      digital: { blocks: [{ id: "b1", sections: [{ trackId: "t52", fromMm: 0, toMm: 210 }] }] },
+    },
+    "flex-ok.omrail.json",
+    new Set(["n-test:flex"]),
+    okErrs,
+    undefined,
+    new Map([["n-test:flex", flexItem]]),
+    undefined,
+    okWarns
+  );
+  assert.equal(okErrs.length, 0, JSON.stringify(okErrs));
+
+  const oobErrs: Array<{ file: string; message: string; code?: string }> = [];
+  checkLayout(
+    {
+      profiles: { required: ["topology"], optional: ["digital"] },
+      tracks: [
+        {
+          id: "t52",
+          trackRef: "n-test:flex",
+          pose: { x: 200, y: -70, headingDeg: 0 },
+          segments: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 220, y: 0 } }],
+        },
+        { id: "sw1", trackRef: "n-test:sw", pose: { x: 0, y: 0, headingDeg: 0 } },
+      ],
+      heightPoints: [
+        { trackId: "t52", offsetMm: 225, heightMm: 5 },
+        { trackId: "sw1", offsetMm: 50, heightMm: 0 },
+      ],
+      digital: {
+        blocks: [
+          { id: "b1", sections: [{ trackId: "t52", fromMm: 0, toMm: 225 }] },
+          { id: "b2", sections: [{ trackId: "sw1", fromMm: 0, toMm: 50 }] },
+        ],
+      },
+    },
+    "flex-oob.omrail.json",
+    new Set(["n-test:flex", "n-test:sw"]),
+    oobErrs,
+    undefined,
+    new Map([
+      ["n-test:flex", flexItem],
+      ["n-test:sw", turnoutItem],
+    ])
+  );
+  assert.equal(oobErrs.filter((e) => e.code === "E_OFFSET_OUT_OF_RANGE").length, 2);
+  assert.equal(oobErrs.filter((e) => e.code === "E_AMBIGUOUS_PATH_ID").length, 2);
+
+  // 2. Rotated bezier connection: aligned tangent passes, misaligned tangent warns
+  const bezAlignedWarns: Array<{ file: string; message: string; code?: string }> = [];
+  const bezAlignedErrs: Array<{ file: string; message: string; code?: string }> = [];
+  // Track t1 rotated 30°, ends at local (100,0) with end tangent 0° -> world heading 30°
+  const endRad = (30 * Math.PI) / 180;
+  const wx = 100 * Math.cos(endRad);
+  const wy = 100 * Math.sin(endRad);
+  checkLayout(
+    {
+      profiles: { required: ["topology"] },
+      tracks: [
+        {
+          id: "t1",
+          trackRef: "n-test:flex",
+          pose: { x: 0, y: 0, headingDeg: 30 },
+          segments: [
+            {
+              type: "bezier",
+              p0: { x: 0, y: 0 },
+              p1: { x: 30, y: 0 },
+              p2: { x: 70, y: 0 },
+              p3: { x: 100, y: 0 },
+            },
+          ],
+        },
+        { id: "t2", trackRef: "n-test:flex", pose: { x: wx, y: wy, headingDeg: 30 } },
+      ],
+      connections: [{ a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "a" } }],
+    },
+    "bez-ok.omrail.json",
+    new Set(["n-test:flex"]),
+    bezAlignedErrs,
+    undefined,
+    new Map([["n-test:flex", flexItem]]),
+    undefined,
+    bezAlignedWarns
+  );
+  assert.equal(bezAlignedErrs.length, 0);
+  assert.equal(bezAlignedWarns.length, 0, JSON.stringify(bezAlignedWarns));
+
+  const bezSkewWarns: Array<{ file: string; message: string; code?: string }> = [];
+  checkLayout(
+    {
+      profiles: { required: ["topology"] },
+      tracks: [
+        {
+          id: "t1",
+          trackRef: "n-test:flex",
+          pose: { x: 0, y: 0, headingDeg: 30 },
+          segments: [
+            {
+              type: "bezier",
+              p0: { x: 0, y: 0 },
+              p1: { x: 30, y: 0 },
+              p2: { x: 70, y: 25 },
+              p3: { x: 100, y: 0 },
+            },
+          ],
+        },
+        { id: "t2", trackRef: "n-test:flex", pose: { x: wx, y: wy, headingDeg: 30 } },
+      ],
+      connections: [{ a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "a" } }],
+    },
+    "bez-skew.omrail.json",
+    new Set(["n-test:flex"]),
+    [],
+    undefined,
+    new Map([["n-test:flex", flexItem]]),
+    undefined,
+    bezSkewWarns
+  );
+  assert.ok(bezSkewWarns.some((w) => w.code === "W_PORT_TANGENT_DRIFT"));
+  assert.ok(!bezSkewWarns.some((w) => w.code === "W_PORT_POSITION_DRIFT"));
+
+  // 3. catalogRefs verification matrix
+  const goodSha = "a".repeat(64);
+  const badSha = "b".repeat(64);
+  const revs = new Map([["n-test", "2026.12.1"]]);
+  const shas = new Map([["n-test", goodSha]]);
+  const loaded = new Set(["n-test"]);
+
+  const runRefCheck = (catalogRefs: Array<Record<string, unknown>>) => {
+    const e: Array<{ file: string; message: string; code?: string }> = [];
+    const w: Array<{ file: string; message: string; code?: string }> = [];
+    checkLayout(
+      { profiles: { required: ["topology"] }, catalogRefs, tracks: [] },
+      "refs.omrail.json",
+      new Set(),
+      e,
+      undefined,
+      undefined,
+      revs,
+      w,
+      shas,
+      loaded
+    );
+    return { e, w };
+  };
+
+  assert.deepEqual(runRefCheck([{ id: "n-test", revision: "2026.12.1", sha256: goodSha }]), { e: [], w: [] });
+  assert.deepEqual(runRefCheck([]), { e: [], w: [] });
+  assert.ok(runRefCheck([{ id: "n-test" }]).w.some((x) => x.code === "W_UNVERIFIED_CATALOG_REF"));
+  assert.ok(runRefCheck([{ id: "n-unknown", revision: "2026.12.1" }]).w.some((x) => x.code === "W_UNVERIFIED_CATALOG_REF"));
+  assert.ok(runRefCheck([{ id: "n-test", revision: "2026.01.1" }]).e.some((x) => x.code === "E_CATALOG_REVISION_MISMATCH"));
+  assert.ok(runRefCheck([{ id: "n-test", sha256: badSha }]).e.some((x) => x.code === "E_CATALOG_SHA256_MISMATCH"));
+});

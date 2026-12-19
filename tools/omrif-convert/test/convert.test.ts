@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { omrailToOmrif, omrifToOmrail } from "../src/convert.js";
+import { omrailToOmrif, omrailToOmrifWithReport, omrifToOmrail } from "../src/convert.js";
 import type { OmrailLayoutDoc, OmrailTrackItem, OmrifDocument } from "../src/types.js";
 import { checkLayout, createAjv, validateDocumentSchema } from "../../validate/src/validate.js";
 
@@ -345,4 +345,112 @@ test("imports official OMRIFSchema.v1.0.json document (Y-down, coord, direction,
   assert.equal(omrail.customTracks?.[1].geometry.paths[0].segments[0].type, "bezier");
   assert.equal(omrail.digital?.blocks?.[0].name, "Block Nord");
   assert.deepEqual(omrail.digital?.blocks?.[0].trackIds, ["t-10", "t-11"]);
+});
+
+test("Review-02 P0: flex track t52 exports exact effective endpoint (420, -70) and 220 mm route length", () => {
+  const layoutPath = path.join(REPO_ROOT, "data", "layouts", "demo-mixed-tracks.omrail.json");
+  const layout = JSON.parse(fs.readFileSync(layoutPath, "utf8")) as OmrailLayoutDoc;
+  const catalogItems = loadAllTrackItems();
+
+  const report = omrailToOmrifWithReport(layout, catalogItems);
+  assert.equal(report.missingTrackRefs.length, 0);
+  assert.equal(report.droppedConnections.length, 0);
+
+  const epMap = new Map((report.document.layout.endpoints ?? []).map((e) => [String(e.id), e]));
+  const epT52b = epMap.get("t52:b");
+  const epT53a = epMap.get("t53:a");
+  assert.ok(epT52b && epT53a, "Expected endpoints t52:b and t53:a");
+  assert.equal(epT52b.x, 420);
+  assert.equal(epT52b.y, -70);
+  assert.equal(epT53a.x, 420);
+  assert.equal(epT53a.y, -70);
+
+  const partT52 = (report.document.layout.parts ?? []).find((p) => p.id === "t52");
+  assert.ok(partT52?.routes?.[0]);
+  assert.equal(partT52.routes[0].length, 220);
+});
+
+test("Review-02 P0: missing catalog aborts complete export and partial export reports all dropped connections", () => {
+  const layoutPath = path.join(REPO_ROOT, "data", "layouts", "demo-digital-oval.omrail.json");
+  const original = JSON.parse(fs.readFileSync(layoutPath, "utf8")) as OmrailLayoutDoc;
+
+  assert.throws(
+    () => omrailToOmrif(original, new Map()),
+    /Cannot export complete OMRIF/
+  );
+
+  const partial = omrailToOmrifWithReport(original, new Map(), { allowPartialExport: true });
+  assert.ok(partial.missingTrackRefs.length > 0);
+  assert.equal(partial.droppedConnections.length, original.connections?.length ?? 0);
+  assert.ok(partial.warnings.some((w) => w.code === "W_MISSING_TRACK_CATALOG"));
+  assert.ok(partial.warnings.some((w) => w.code === "W_DROPPED_CONNECTION"));
+
+  const full = omrailToOmrifWithReport(original, loadAllTrackItems());
+  assert.equal(full.missingTrackRefs.length, 0);
+  assert.equal(full.droppedConnections.length, 0);
+  assert.equal(full.document.layout.connections?.length, original.connections?.length);
+});
+
+test("Review-02 P0: mixed block B1 includes union of trackIds and sections, deduplicates length, and warns on lost bounds", () => {
+  const straightItem: OmrailTrackItem = {
+    id: "n-test:s100",
+    article: "s100",
+    name: "Straight 100",
+    kind: "STRAIGHT",
+    geometry: {
+      ports: [
+        { id: "a", x: 0, y: 0, headingDeg: 180 },
+        { id: "b", x: 100, y: 0, headingDeg: 0 },
+      ],
+      paths: [
+        {
+          id: "p0",
+          from: "a",
+          to: "b",
+          lengthMm: 100,
+          segments: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }],
+        },
+      ],
+    },
+  };
+  const layout: OmrailLayoutDoc = {
+    omrail: "0.1.0",
+    kind: "layout",
+    id: "mixed-block-test",
+    name: "Mixed Block Test",
+    lang: "en",
+    scale: "N",
+    scaleRatio: 160,
+    gaugeMm: 9,
+    profiles: { required: ["topology"], optional: ["digital"] },
+    tracks: [
+      { id: "t3", trackRef: "n-test:s100", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "t52", trackRef: "n-test:s100", pose: { x: 100, y: 0, headingDeg: 0 } },
+    ],
+    digital: {
+      blocks: [
+        {
+          id: "B1",
+          trackIds: ["t3"],
+          sections: [{ trackId: "t52", pathId: "p0", fromMm: 20, toMm: 80 }],
+        },
+        {
+          id: "B2",
+          trackIds: ["t3"],
+          sections: [{ trackId: "t3", pathId: "p0", fromMm: 10, toMm: 50 }],
+        },
+      ],
+    },
+  };
+
+  const report = omrailToOmrifWithReport(layout, new Map([["n-test:s100", straightItem]]));
+  const b1 = report.document.layout.sections?.find((s) => s.id === "B1");
+  const b2 = report.document.layout.sections?.find((s) => s.id === "B2");
+  assert.ok(b1 && b2);
+  assert.deepEqual(b1.parts, ["t3", "t52"]);
+  assert.equal(b1.length, 160);
+  assert.deepEqual(b2.parts, ["t3"]);
+  assert.equal(b2.length, 100);
+  assert.ok(report.warnings.some((w) => w.code === "W_OMRIF_SECTION_BOUNDS_LOST" && w.message.includes("B1") && w.message.includes("20..80")));
+  assert.ok(report.warnings.some((w) => w.code === "W_OVERLAPPING_BLOCK_SECTION" && w.message.includes("B2")));
 });

@@ -378,11 +378,21 @@ function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; l
     const smokeFront = xBody - 0.55;
     const smokeBack = smokeFront - Math.max(1.6, (smokeFront - cabFront) * 0.24);
     const zFrame = 1.25;
+    const maxDrvDia = Math.max(
+      1.1,
+      ...wheels.filter((w) => w.driven).map((w) => w.diameterMm / 1000)
+    );
+    const zBoard = Math.min(zBoiler - boilerR + 0.15, Math.max(zFrame + 0.15, maxDrvDia + 0.16));
 
-    // Red bar frame & running board
+    // Red bar frame & elevated side running boards (stepping down at front to buffer beam)
     m.box(locoBack, xBody, -0.58, 0.58, 0.55, zFrame + 0.1, chassis, 0.22);
-    m.pair(locoBack, xBody - 0.1, 0.5, hw, zFrame + 0.05, zFrame + 0.16, MAT.black, 0.25);
-    m.pair(locoBack, xBody - 0.1, hw - 0.08, hw + 0.02, zFrame - 0.04, zFrame + 0.07, chassis, 0.25);
+    // Main elevated running board along boiler sides
+    m.pair(locoBack, smokeBack + 0.2, 0.5, hw, zBoard, zBoard + 0.12, MAT.black, 0.25);
+    m.pair(locoBack, smokeBack + 0.2, hw - 0.08, hw + 0.02, zBoard - 0.08, zBoard + 0.03, chassis, 0.25);
+    // Step down & front apron above buffer beam
+    m.pair(smokeBack + 0.2, smokeFront + 0.45, 0.5, hw, zFrame + 0.05, zBoard + 0.05, MAT.black, 0.22);
+    m.pair(smokeFront + 0.45, xBody - 0.1, 0.5, hw, zFrame + 0.05, zFrame + 0.16, MAT.black, 0.25);
+    m.pair(smokeFront + 0.45, xBody - 0.1, hw - 0.08, hw + 0.02, zFrame - 0.04, zFrame + 0.07, chassis, 0.25);
 
     // Boiler barrel + bands + smokebox + door
     m.lathe("x", [0, 0, zBoiler], [[cabFront - 0.1, boilerR * 1.03], [smokeBack, boilerR]], body, 24, null, null, 0.42);
@@ -394,6 +404,23 @@ function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; l
     m.lathe("x", [0, 0, zBoiler], [[smokeFront, boilerR * 0.85], [smokeFront + 0.28, boilerR * 0.35]], dim(MAT.black, 1.3), 20, null, MAT.steel, 0.3);
     // Saddle under smokebox
     m.box(smokeBack + 0.1, smokeFront - 0.1, -0.62, 0.62, zFrame, zBoiler - boilerR * 0.4, MAT.black, 0.18);
+    // Firebox (Stehkessel) descending from rear boiler into frame ahead of cab
+    const fbFront = cabFront + (smokeBack - cabFront) * 0.28;
+    m.box(cabFront - 0.1, fbFront, -0.82, 0.82, zFrame, zBoiler - boilerR * 0.2, dim(body, 0.85), 0.3);
+    // Under-boiler cradle / central spine preventing see-through gap beneath barrel
+    m.box(fbFront - 0.1, smokeBack + 0.15, -0.54, 0.54, zFrame, zBoiler - boilerR * 0.72, MAT.black, 0.18);
+    // Boiler support ribs & twin horizontal air reservoirs tucked under running boards
+    for (let i = 1; i <= 3; i++) {
+      const rx = fbFront + ((smokeBack - fbFront) * i) / 4;
+      m.box(rx - 0.1, rx + 0.1, -0.78, 0.78, zFrame, zBoard + 0.02, dim(MAT.black, 1.15), 0.22);
+    }
+    const tankLen = Math.min(2.6, (smokeBack - fbFront) * 0.35);
+    if (tankLen > 0.8) {
+      const tankZ = Math.max(zFrame + 0.18, zBoard - 0.28);
+      for (const s of [-1, 1]) {
+        m.lathe("x", [0, s * (hw - 0.58), tankZ], [[smokeBack - 0.5 - tankLen, 0.22], [smokeBack - 0.5, 0.22]], MAT.frame, 12, MAT.frame, MAT.frame, 0.3);
+      }
+    }
     // Smokestack
     const stackX = (smokeFront + smokeBack) / 2;
     m.lathe("z", [stackX, 0, 0], [[zBoiler + boilerR - 0.12, 0.24], [zBoiler + boilerR + 0.65, 0.2], [zBoiler + boilerR + 0.78, 0.27]], MAT.black, 16, null, MAT.coal, 0.25);

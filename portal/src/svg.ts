@@ -726,12 +726,48 @@ export function renderVehicleElevationSvg(
     const cabX1 = cabX0 + cabW;
     const smokeStartX = x0 + 5.5;
     const smokeLen = Math.max(12, (cabX0 - smokeStartX) * 0.23);
+    const smokeEndX = smokeStartX + smokeLen;
+    const barrelLen = Math.max(10, cabX0 - smokeEndX);
+    const maxDrvR = Math.max(
+      5.5,
+      ...wheels.filter((w) => w.driven).map((w) => wheelRad(w.diameterMm))
+    );
+    const runBoardY = Math.min(frameY - 2.6, Math.max(boilerBotY + 0.4, railY - maxDrvR * 2 - 1.4));
+    const locoBoardEndX = isTank ? x1 - 1 : locoEndX - 1;
 
     // Red bar frame
     parts.push(`<rect x="${fmt(x0 + 2)}" y="${fmt(frameY - 1)}" width="${fmt((isTank ? bodyW : locoEndX - x0) - 4)}" height="7.5" rx="0.8" fill="${liv.chassis}" stroke="#450a0a" stroke-width="0.45"/>`);
-    // Running board
-    parts.push(`<rect x="${fmt(x0 + 1)}" y="${fmt(frameY - 2.6)}" width="${fmt((isTank ? bodyW : locoEndX - x0) - 2)}" height="2.2" fill="#1e2226"/>`);
-    parts.push(`<rect x="${fmt(x0 + 1)}" y="${fmt(frameY - 0.8)}" width="${fmt((isTank ? bodyW : locoEndX - x0) - 2)}" height="1.1" fill="${liv.chassis}"/>`);
+    // Under-boiler structural fill (eliminates see-through gap beneath boiler)
+    const saddleH = Math.max(2, frameY - (boilerBotY - 1));
+    parts.push(`<rect x="${fmt(smokeStartX + 1.5)}" y="${fmt(boilerBotY - 1)}" width="${fmt(Math.max(4, smokeLen - 2))}" height="${fmt(saddleH)}" fill="#181a1e" stroke="#0f172a" stroke-width="0.35"/>`);
+    const fbX0 = cabX0 - barrelLen * 0.3;
+    const fbW = cabX0 + 1 - fbX0;
+    parts.push(`<rect x="${fmt(fbX0)}" y="${fmt(boilerBotY - 1)}" width="${fmt(fbW)}" height="${fmt(saddleH)}" fill="${shadeHex(liv.body, 0.78)}" stroke="#0f172a" stroke-width="0.35"/>`);
+    // Dark boiler cradle / frame apron spanning between smokebox saddle and firebox
+    const cradleTopY = boilerBotY - 0.8;
+    const cradleBotY = Math.max(cradleTopY + 1, runBoardY + 0.8);
+    parts.push(`<rect x="${fmt(smokeEndX - 0.5)}" y="${fmt(cradleTopY)}" width="${fmt(Math.max(4, fbX0 - smokeEndX + 1.5))}" height="${fmt(cradleBotY - cradleTopY)}" fill="#1e2226"/>`);
+    // Lower recessed chassis spine down to bar frame behind drivers
+    parts.push(`<rect x="${fmt(smokeEndX - 0.5)}" y="${fmt(cradleBotY - 0.4)}" width="${fmt(Math.max(4, fbX0 - smokeEndX + 1.5))}" height="${fmt(Math.max(1, frameY - cradleBotY + 0.4))}" fill="#262a30" opacity="0.92"/>`);
+    // Vertical boiler-support ribs under the barrel
+    const ribCount = 3;
+    for (let i = 1; i <= ribCount; i++) {
+      const rx = smokeEndX + ((fbX0 - smokeEndX) * i) / (ribCount + 1);
+      parts.push(`<rect x="${fmt(rx - 0.9)}" y="${fmt(boilerBotY - 0.5)}" width="1.8" height="${fmt(Math.max(2, frameY - boilerBotY + 0.5))}" fill="#14171a"/>`);
+    }
+    // Horizontal air reservoirs tucked under the elevated running board
+    const tankW = Math.min(22, barrelLen * 0.28);
+    const tankY = runBoardY + 1.2;
+    if (tankW > 7 && tankY < frameY - 0.8) {
+      parts.push(`<rect x="${fmt(smokeEndX + 4)}" y="${fmt(tankY)}" width="${fmt(tankW)}" height="${fmt(Math.min(3.8, frameY - tankY))}" rx="1.6" fill="#2c3138" stroke="#0f172a" stroke-width="0.35"/>`);
+      if (barrelLen * 0.65 > tankW + 10) {
+        parts.push(`<rect x="${fmt(smokeEndX + 8 + tankW)}" y="${fmt(tankY)}" width="${fmt(tankW * 0.82)}" height="${fmt(Math.min(3.8, frameY - tankY))}" rx="1.6" fill="#2c3138" stroke="#0f172a" stroke-width="0.35"/>`);
+      }
+    }
+    // Elevated running board with front step down to buffer beam & red valance stripe
+    const stepX = smokeEndX - 1;
+    parts.push(`<path d="M ${fmt(x0 + 1)} ${fmt(frameY - 1.4)} L ${fmt(stepX - 3)} ${fmt(frameY - 1.4)} L ${fmt(stepX + 1)} ${fmt(runBoardY)} L ${fmt(locoBoardEndX)} ${fmt(runBoardY)}" fill="none" stroke="#1e2226" stroke-width="2.2" stroke-linejoin="round"/>`);
+    parts.push(`<path d="M ${fmt(x0 + 1)} ${fmt(frameY - 0.3)} L ${fmt(stepX - 2.4)} ${fmt(frameY - 0.3)} L ${fmt(stepX + 1.6)} ${fmt(runBoardY + 1.1)} L ${fmt(locoBoardEndX)} ${fmt(runBoardY + 1.1)}" fill="none" stroke="${liv.chassis}" stroke-width="1.05" stroke-linejoin="round"/>`);
 
     // Tender (if STEAM_TENDER)
     if (!isTank) {

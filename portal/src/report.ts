@@ -1,6 +1,7 @@
 import { t } from "./i18n.js";
 
 const GITHUB_REPO = "https://github.com/Pleff/openmodelrail";
+const CUSTOM_FIELD_VALUE = "__custom__";
 
 declare global {
   interface Window {
@@ -10,19 +11,57 @@ declare global {
   }
 }
 
+export interface ReportFieldOption {
+  path: string;
+  label: string;
+  current: string;
+}
+
 export interface ReportContext {
   mode: "correction" | "missing";
   domain: "track" | "vehicle" | "digital" | "compatibility";
   catalog?: string;
   article?: string;
-  fields?: Array<{ path: string; current: string }>;
+  itemName?: string;
+  fields?: ReportFieldOption[];
+  initialField?: string;
 }
 
 let dialogEl: HTMLDialogElement | null = null;
-let currentFields: Array<{ path: string; current: string }> = [];
+let currentFields: ReportFieldOption[] = [];
 
 function el<T extends HTMLElement>(id: string): T {
   return document.getElementById(id) as T;
+}
+
+function escHtml(v: string): string {
+  return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function getSelectedFieldPath(): string {
+  const sel = el<HTMLSelectElement>("rep-field-select").value;
+  if (sel === CUSTOM_FIELD_VALUE) {
+    return el<HTMLInputElement>("rep-field-custom").value.trim();
+  }
+  return sel.trim();
+}
+
+function syncFieldSelection(): void {
+  const sel = el<HTMLSelectElement>("rep-field-select").value;
+  const customWrap = el<HTMLElement>("rep-field-custom-wrap");
+  const customInput = el<HTMLInputElement>("rep-field-custom");
+  const currentInput = el<HTMLInputElement>("rep-current");
+  const isCustom = sel === CUSTOM_FIELD_VALUE;
+
+  customWrap.hidden = !isCustom;
+  customInput.required = el<HTMLInputElement>("rep-mode").value === "correction" && isCustom;
+
+  if (isCustom) {
+    currentInput.value = "";
+  } else {
+    const match = currentFields.find((f) => f.path === sel);
+    currentInput.value = match && match.current !== "" ? match.current : t("emptyValue");
+  }
 }
 
 function getPayload() {
@@ -41,7 +80,7 @@ function getPayload() {
           specs: el<HTMLTextAreaElement>("rep-proposed").value.trim(),
         }
       : {
-          field: el<HTMLInputElement>("rep-field").value.trim(),
+          field: getSelectedFieldPath(),
           current: el<HTMLInputElement>("rep-current").value.trim() || undefined,
           proposed: el<HTMLTextAreaElement>("rep-proposed").value.trim(),
         }),
@@ -76,7 +115,7 @@ function buildGithubIssueUrl(): string {
     if (p.catalog) params.set("catalog", p.catalog);
     if (p.article) params.set("article", p.article);
     if (p.field) params.set("field", p.field);
-    if (p.current) params.set("current_value", p.current);
+    if (p.current && p.current !== t("emptyValue")) params.set("current_value", p.current);
     if (p.proposed) params.set("proposed_value", p.proposed);
     if (p.sourceType) params.set("source_type", p.sourceType);
     if (p.sourceTitle) params.set("source_title", p.sourceTitle);
@@ -102,11 +141,7 @@ export function initReportModal(): void {
     if (ev.target === dialogEl) dialogEl?.close();
   });
 
-  el<HTMLInputElement>("rep-field").addEventListener("input", () => {
-    const val = el<HTMLInputElement>("rep-field").value.trim();
-    const match = currentFields.find((f) => f.path === val);
-    el<HTMLInputElement>("rep-current").value = match ? match.current : "";
-  });
+  el<HTMLSelectElement>("rep-field-select").addEventListener("change", syncFieldSelection);
 
   el<HTMLButtonElement>("rep-open-issue").addEventListener("click", () => {
     const form = el<HTMLFormElement>("report-form");
@@ -133,8 +168,12 @@ export function initReportModal(): void {
 
   const endpoint = window.OMRAIL_CONFIG?.reportEndpoint;
   const sendBtn = el<HTMLButtonElement>("rep-send-endpoint");
+  const issueBtn = el<HTMLButtonElement>("rep-open-issue");
   if (endpoint) {
+    // Keep strictly ONE primary blue button
     sendBtn.hidden = false;
+    sendBtn.classList.add("btn-primary");
+    issueBtn.classList.remove("btn-primary");
     sendBtn.addEventListener("click", async () => {
       const form = el<HTMLFormElement>("report-form");
       if (!form.reportValidity()) return;
@@ -150,12 +189,18 @@ export function initReportModal(): void {
         showFeedback(t("sentErr") + (e as Error).message, true);
       }
     });
+  } else {
+    sendBtn.hidden = true;
+    sendBtn.classList.remove("btn-primary");
+    issueBtn.classList.add("btn-primary");
   }
 }
 
 export function openReportModal(ctx: ReportContext): void {
   if (!dialogEl) return;
   const isMissing = ctx.mode === "missing";
+  const hasFixedTarget = !isMissing && Boolean(ctx.catalog) && Boolean(ctx.article);
+
   el<HTMLInputElement>("rep-mode").value = ctx.mode;
   el<HTMLElement>("report-dialog-title").textContent = t(isMissing ? "reportTitleMissing" : "reportTitle");
   el<HTMLSelectElement>("rep-domain").value = ctx.domain;
@@ -165,24 +210,55 @@ export function openReportModal(ctx: ReportContext): void {
   el<HTMLInputElement>("rep-source-title").value = "";
   el<HTMLInputElement>("rep-source-url").value = "";
   el<HTMLTextAreaElement>("rep-comment").value = "";
+  el<HTMLInputElement>("rep-field-custom").value = "";
   el<HTMLParagraphElement>("rep-feedback").hidden = true;
+
+  // Show compact context banner in correction mode when item is known
+  const banner = el<HTMLElement>("rep-context-banner");
+  if (hasFixedTarget) {
+    banner.innerHTML = `<span class="pill">${escHtml(ctx.domain)}</span> <strong>${escHtml(ctx.catalog!)}:${escHtml(ctx.article!)}</strong>${ctx.itemName ? ` <span>${escHtml(ctx.itemName)}</span>` : ""}`;
+    banner.hidden = false;
+  } else {
+    banner.hidden = true;
+    banner.innerHTML = "";
+  }
+
+  el<HTMLElement>("rep-domain-wrap").hidden = hasFixedTarget;
+  el<HTMLElement>("rep-catalog-wrap").hidden = hasFixedTarget;
+  el<HTMLElement>("rep-article-wrap").hidden = hasFixedTarget;
 
   el<HTMLElement>("rep-scale-wrap").hidden = !isMissing;
   el<HTMLElement>("rep-maker-wrap").hidden = !isMissing;
   el<HTMLElement>("rep-name-wrap").hidden = !isMissing;
   el<HTMLElement>("rep-field-wrap").hidden = isMissing;
   el<HTMLElement>("rep-current-wrap").hidden = isMissing;
+  el<HTMLElement>("rep-field-custom-wrap").hidden = true;
+  el<HTMLInputElement>("rep-field-custom").required = false;
   el<HTMLElement>("rep-proposed-label").textContent = t(isMissing ? "repSpecs" : "repProposed");
 
   currentFields = ctx.fields ?? [];
-  const datalist = el<HTMLDataListElement>("rep-field-list");
-  datalist.innerHTML = currentFields.map((f) => `<option value="${f.path}"></option>`).join("");
-  if (!isMissing && currentFields.length > 0) {
-    el<HTMLInputElement>("rep-field").value = currentFields[0].path;
-    el<HTMLInputElement>("rep-current").value = currentFields[0].current;
-  } else {
-    el<HTMLInputElement>("rep-field").value = "";
-    el<HTMLInputElement>("rep-current").value = "";
+  const select = el<HTMLSelectElement>("rep-field-select");
+  if (!isMissing) {
+    const optionsHtml = currentFields
+      .map(
+        (f) =>
+          `<option value="${escHtml(f.path)}">${escHtml(f.label)} (${escHtml(f.path)})</option>`
+      )
+      .join("");
+    select.innerHTML =
+      optionsHtml + `<option value="${CUSTOM_FIELD_VALUE}">${escHtml(t("repFieldOtherOption"))}</option>`;
+
+    if (ctx.initialField && currentFields.some((f) => f.path === ctx.initialField)) {
+      select.value = ctx.initialField;
+    } else if (ctx.initialField) {
+      select.value = CUSTOM_FIELD_VALUE;
+      el<HTMLInputElement>("rep-field-custom").value = ctx.initialField;
+    } else if (currentFields.length > 0) {
+      select.value = currentFields[0].path;
+    } else {
+      select.value = CUSTOM_FIELD_VALUE;
+    }
+    syncFieldSelection();
   }
 
   dialogEl.showModal();

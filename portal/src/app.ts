@@ -1,5 +1,5 @@
 import { applyStaticTranslations, getLang, setLang, t } from "./i18n.js";
-import { initReportModal, openReportModal } from "./report.js";
+import { initReportModal, openReportModal, type ReportFieldOption } from "./report.js";
 import { renderLayoutSvg, renderTrackSvg, type LayoutDoc, type TrackItem } from "./svg.js";
 
 interface ApiIndexEntry {
@@ -90,7 +90,11 @@ interface TrackCatalogDoc {
       hand?: string;
       mirrorArticle?: string;
       doubleTrack?: boolean;
-      parametric?: Record<string, unknown>;
+      parametric?: Record<string, number>;
+      flex?: Record<string, number>;
+      adjustable?: Record<string, number>;
+      turntable?: Record<string, unknown>;
+      bedCut?: Record<string, unknown>;
       electric?: Record<string, unknown>;
       structure?: Record<string, unknown>;
       externalRefs?: Record<string, string | string[]>;
@@ -123,6 +127,7 @@ interface VehicleCatalogDoc {
     family?: string;
     setLengthMm?: number;
     fixedConsist?: boolean;
+    complements?: string[];
     src: string;
     prov?: Record<string, string>;
     certainty?: string;
@@ -139,11 +144,14 @@ interface VehicleCatalogDoc {
       minRadiusMm?: number;
       coupler?: string;
       lights?: string;
+      contents?: string[];
+      physics?: Record<string, unknown>;
       digital?: {
         variant?: string;
         interface?: string;
         protocols?: string[];
         sound?: boolean;
+        decoderRef?: string;
         functions?: Array<{ key: number; label: string; role?: string }>;
       };
     }>;
@@ -285,15 +293,78 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       selectedTrackStateIdx = 0;
     }
 
-    const paramRows = item.parametric
-      ? Object.entries(item.parametric)
-          .map(([k, v]) => `<tr><th class="mono">${esc(k)}</th><td class="mono">${esc(v)}</td></tr>`)
-          .join("")
-      : "";
+    const srcInfo = item.src && doc.sources ? doc.sources[item.src] : undefined;
 
-    const electricRows = item.electric
-      ? Object.entries(item.electric)
-          .map(([k, v]) => `<tr><th class="mono">${esc(k)}</th><td class="mono">${esc(v)}</td></tr>`)
+    const fields: ReportFieldOption[] = [
+      { path: "name", label: "Name", current: item.name },
+      { path: "kind", label: "Kind", current: item.kind },
+      { path: "group", label: "Group", current: item.group ?? "" },
+      { path: "hand", label: "Hand", current: item.hand ?? "" },
+      { path: "mirrorArticle", label: "Mirror article", current: item.mirrorArticle ?? "" },
+      { path: "note", label: "Note", current: item.note ?? "" },
+      ...Object.entries(item.parametric ?? {}).map(([k, v]) => ({
+        path: `parametric.${k}`,
+        label: `Param: ${k}`,
+        current: String(v),
+      })),
+      { path: "electric.frogType", label: "Frog type", current: String(item.electric?.frogType ?? "") },
+      { path: "electric.driveIncluded", label: "Drive included", current: item.electric?.driveIncluded !== undefined ? String(item.electric.driveIncluded) : "" },
+      { path: "electric.driveAddresses", label: "Drive addresses", current: item.electric?.driveAddresses !== undefined ? String(item.electric.driveAddresses) : "" },
+      { path: "electric.functionSymbol", label: "Function symbol", current: String(item.electric?.functionSymbol ?? "") },
+      { path: "electric.powerRouting", label: "Power routing", current: item.electric?.powerRouting !== undefined ? String(item.electric.powerRouting) : "" },
+      ...Object.entries(item.flex ?? {}).map(([k, v]) => ({ path: `flex.${k}`, label: `Flex: ${k}`, current: String(v) })),
+      ...Object.entries(item.adjustable ?? {}).map(([k, v]) => ({ path: `adjustable.${k}`, label: `Adjustable: ${k}`, current: String(v) })),
+      ...Object.entries(item.turntable ?? {}).map(([k, v]) => ({ path: `turntable.${k}`, label: `Turntable: ${k}`, current: Array.isArray(v) ? v.join(", ") : String(v) })),
+      ...Object.entries(item.bedCut ?? {}).map(([k, v]) => ({ path: `bedCut.${k}`, label: `Ballast cut: ${k}`, current: String(v) })),
+      ...Object.entries(item.structure ?? {}).map(([k, v]) => ({ path: `structure.${k}`, label: `Structure: ${k}`, current: String(v) })),
+      { path: "geometry", label: "Geometry (ports/paths)", current: `${item.geometry.ports.length} ports / ${item.geometry.paths.length} paths` },
+    ];
+
+    const openTrackReport = (initialField?: string) =>
+      openReportModal({
+        mode: "correction",
+        domain: "track",
+        catalog: doc.id,
+        article: item.article,
+        itemName: item.name,
+        fields,
+        initialField,
+      });
+
+    const baseRows = [
+      kvRow("catalog", `${esc(doc.id)} (${esc(doc.scale)}, ${esc(doc.gaugeMm)} mm)`, undefined, true),
+      kvRow("name", valOrMuted(item.name), "name"),
+      kvRow("kind", valOrMuted(item.kind), "kind", true),
+      kvRow("group", valOrMuted(item.group), "group"),
+      kvRow("hand", valOrMuted(item.hand), "hand", true),
+      kvRow("mirrorArticle", valOrMuted(item.mirrorArticle), "mirrorArticle", true),
+      kvRow("note", valOrMuted(item.note), "note"),
+      ...Object.entries(item.parametric ?? {}).map(([k, v]) =>
+        kvRow(k, esc(v), `parametric.${k}`, true)
+      ),
+      ...(srcInfo ? [kvRow(t("source"), `${esc(srcInfo.type)} — ${esc(srcInfo.title)}`)] : []),
+    ].join("");
+
+    const specialRows = [
+      ...Object.entries(item.flex ?? {}).map(([k, v]) => kvRow(`flex.${k}`, esc(v), `flex.${k}`, true)),
+      ...Object.entries(item.adjustable ?? {}).map(([k, v]) => kvRow(`adjustable.${k}`, esc(v), `adjustable.${k}`, true)),
+      ...Object.entries(item.turntable ?? {}).map(([k, v]) =>
+        kvRow(`turntable.${k}`, esc(Array.isArray(v) ? v.join(", ") : v), `turntable.${k}`, true)
+      ),
+      ...Object.entries(item.bedCut ?? {}).map(([k, v]) => kvRow(`bedCut.${k}`, esc(v), `bedCut.${k}`, true)),
+    ].join("");
+
+    const electricRows = [
+      kvRow("frogType", valOrMuted(item.electric?.frogType), "electric.frogType", true),
+      kvRow("driveIncluded", valOrMuted(item.electric?.driveIncluded), "electric.driveIncluded", true),
+      kvRow("driveAddresses", valOrMuted(item.electric?.driveAddresses), "electric.driveAddresses", true),
+      kvRow("functionSymbol", valOrMuted(item.electric?.functionSymbol), "electric.functionSymbol", true),
+      kvRow("powerRouting", valOrMuted(item.electric?.powerRouting), "electric.powerRouting", true),
+    ].join("");
+
+    const structureRows = item.structure
+      ? Object.entries(item.structure)
+          .map(([k, v]) => kvRow(k, esc(v), `structure.${k}`, true))
           .join("")
       : "";
 
@@ -306,7 +377,16 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
           .join("")
       : "";
 
-    const srcInfo = item.src && doc.sources ? doc.sources[item.src] : undefined;
+    const portsTableRows = item.geometry.ports
+      .map(
+        (p) => `<tr><td class="mono"><strong>${esc(p.id)}</strong></td><td class="mono">${esc(p.x)}</td><td class="mono">${esc(p.y)}</td><td class="mono">${esc(p.headingDeg)}°</td></tr>`
+      )
+      .join("");
+    const pathsTableRows = item.geometry.paths
+      .map(
+        (p, idx) => `<tr><td class="mono">${esc(p.id ?? `p${idx}`)}</td><td class="mono">${esc(p.from)} → ${esc(p.to)}</td><td class="mono">${esc(p.lengthMm)} mm</td><td class="mono">${esc(p.segments.map((s) => s.type).join(" + "))}</td></tr>`
+      )
+      .join("");
 
     pane.innerHTML = `
       <div class="detail-header">
@@ -342,25 +422,40 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
           : ""
       }
 
-      ${item.note ? `<p style="font-size:13px;color:var(--muted);margin:10px 0 0">${esc(item.note)}</p>` : ""}
-
       <div class="section-block">
         <h3>${esc(t("parametric"))}</h3>
-        <table class="kv-table">
-          <tbody>
-            <tr><th>catalog</th><td class="mono">${esc(doc.id)} (${esc(doc.scale)}, ${esc(doc.gaugeMm)} mm)</td></tr>
-            ${item.mirrorArticle ? `<tr><th>mirrorArticle</th><td class="mono">${esc(item.mirrorArticle)}</td></tr>` : ""}
-            ${paramRows}
-            ${srcInfo ? `<tr><th>${esc(t("source"))}</th><td>${esc(srcInfo.type)} — ${esc(srcInfo.title)}</td></tr>` : ""}
-          </tbody>
-        </table>
+        <table class="kv-table"><tbody>${baseRows}</tbody></table>
       </div>
 
       ${
-        electricRows
-          ? `<div class="section-block"><h3>${esc(t("electric"))}</h3><table class="kv-table"><tbody>${electricRows}</tbody></table></div>`
+        specialRows
+          ? `<div class="section-block"><h3>${esc(t("specialFeatures"))}</h3><table class="kv-table"><tbody>${specialRows}</tbody></table></div>`
           : ""
       }
+
+      <div class="section-block">
+        <h3>${esc(t("electric"))}</h3>
+        <table class="kv-table"><tbody>${electricRows}</tbody></table>
+      </div>
+
+      ${
+        structureRows
+          ? `<div class="section-block"><h3>${esc(t("structure"))}</h3><table class="kv-table"><tbody>${structureRows}</tbody></table></div>`
+          : ""
+      }
+
+      <div class="section-block">
+        <h3>${esc(t("geometrySummary"))}</h3>
+        <table class="data-table" style="margin-bottom:8px">
+          <thead><tr><th>Port</th><th>X (mm)</th><th>Y (mm)</th><th>Heading</th></tr></thead>
+          <tbody>${portsTableRows}</tbody>
+        </table>
+        <table class="data-table">
+          <thead><tr><th>Path</th><th>From → To</th><th>Length</th><th>Segments</th></tr></thead>
+          <tbody>${pathsTableRows}</tbody>
+        </table>
+      </div>
+
       ${
         extRows
           ? `<div class="section-block"><h3>${esc(t("externalRefs"))}</h3><table class="kv-table"><tbody>${extRows}</tbody></table></div>`
@@ -379,6 +474,8 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
             `</tbody></table></div>`
           : ""
       }
+
+      ${rawJsonBlock(item)}
     `;
 
     pane.querySelectorAll<HTMLButtonElement>(".btn-state").forEach((b) => {
@@ -395,14 +492,8 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       (e.currentTarget as HTMLButtonElement).textContent = t("copied");
     });
 
-    document.getElementById("btn-report-track")?.addEventListener("click", () => {
-      const fields = [
-        { path: "name", current: item.name },
-        { path: "geometry", current: `${item.geometry.ports.length} ports / ${item.geometry.paths.length} paths` },
-        ...Object.entries(item.parametric ?? {}).map(([k, v]) => ({ path: `parametric.${k}`, current: String(v) })),
-      ];
-      openReportModal({ mode: "correction", domain: "track", catalog: doc.id, article: item.article, fields });
-    });
+    document.getElementById("btn-report-track")?.addEventListener("click", () => openTrackReport());
+    wireFieldReportButtons(pane, openTrackReport);
   } catch (e) {
     setStatus((e as Error).message);
   }
@@ -480,6 +571,39 @@ function formatSource(src?: SourceEntry): string {
   return esc(label);
 }
 
+function kvRow(label: string, displayHtml: string, fieldPath?: string, monoVal = false): string {
+  const btn = fieldPath
+    ? `<button type="button" class="btn-field-report" data-report-field="${esc(fieldPath)}" title="${esc(t("reportThisField"))}">✎</button>`
+    : "";
+  return `<tr>
+    <th>${esc(label)}${fieldPath ? ` <span class="mono" style="font-weight:400;font-size:11px;opacity:0.75">(${esc(fieldPath)})</span>` : ""}</th>
+    <td><div class="kv-val-wrap"><span class="${monoVal ? "mono" : ""}">${displayHtml}</span>${btn}</div></td>
+  </tr>`;
+}
+
+function valOrMuted(v: unknown, suffix = ""): string {
+  if (v === undefined || v === null || v === "") return `<span class="kv-muted">—</span>`;
+  return esc(`${v}${suffix}`);
+}
+
+function rawJsonBlock(obj: unknown): string {
+  return `<details class="raw-json-details">
+    <summary>${esc(t("allRawJson"))}</summary>
+    <pre class="code-block">${esc(JSON.stringify(obj, null, 2))}</pre>
+  </details>`;
+}
+
+function wireFieldReportButtons(
+  container: HTMLElement,
+  openFn: (fieldPath: string) => void
+): void {
+  container.querySelectorAll<HTMLButtonElement>("[data-report-field]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openFn(btn.dataset.reportField!);
+    });
+  });
+}
+
 async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<void> {
   const pane = document.getElementById("vehicle-detail")!;
   const entry = apiIndex.vehicles.find((c) => c.id === catalogId);
@@ -490,17 +614,87 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     if (!v) return;
     const u0 = v.units[0] ?? {};
 
+    const fields: ReportFieldOption[] = [
+      { path: "name", label: "Name", current: v.name },
+      { path: "ean", label: "EAN / GTIN", current: v.ean ?? "" },
+      { path: "family", label: "Model family", current: v.family ?? "" },
+      { path: "setLengthMm", label: "Set length (mm)", current: v.setLengthMm !== undefined ? String(v.setLengthMm) : "" },
+      { path: "fixedConsist", label: "Fixed consist", current: v.fixedConsist !== undefined ? String(v.fixedConsist) : "" },
+      { path: "complements", label: "Complements", current: (v.complements ?? []).join(", ") },
+      { path: "units[0].kind", label: "Unit 1 kind", current: u0.kind ?? "" },
+      { path: "units[0].category", label: "Unit 1 category", current: u0.category ?? "" },
+      { path: "units[0].traction", label: "Unit 1 traction", current: u0.traction ?? "" },
+      { path: "units[0].railway", label: "Railway", current: u0.railway ?? "" },
+      { path: "units[0].era", label: "Era", current: u0.era ?? "" },
+      { path: "units[0].lengthMm", label: "Length over buffers (mm)", current: u0.lengthMm !== undefined ? String(u0.lengthMm) : "" },
+      { path: "units[0].vmaxKmh", label: "Vmax (km/h)", current: u0.vmaxKmh !== undefined ? String(u0.vmaxKmh) : "" },
+      { path: "units[0].minRadiusMm", label: "Min. radius (mm)", current: u0.minRadiusMm !== undefined ? String(u0.minRadiusMm) : "" },
+      { path: "units[0].coupler", label: "Coupler", current: u0.coupler ?? "" },
+      { path: "units[0].lights", label: "Lights", current: u0.lights ?? "" },
+      { path: "units[0].contents", label: "Set contents", current: (u0.contents ?? []).join("; ") },
+      { path: "units[0].digital.variant", label: "Digital variant", current: u0.digital?.variant ?? "" },
+      { path: "units[0].digital.interface", label: "Decoder interface", current: u0.digital?.interface ?? "" },
+      { path: "units[0].digital.protocols", label: "Digital protocols", current: (u0.digital?.protocols ?? []).join(", ") },
+      { path: "units[0].digital.sound", label: "Sound built-in", current: u0.digital?.sound !== undefined ? String(u0.digital.sound) : "" },
+      { path: "units[0].digital.functions", label: "Function keys (F0..F68)", current: `${(u0.digital?.functions ?? []).length} functions` },
+      { path: "units[0].physics.weightGrams", label: "Weight (g)", current: String(u0.physics?.weightGrams ?? "") },
+      { path: "units[0].physics.wheelArrangement", label: "Wheel arrangement", current: String(u0.physics?.wheelArrangement ?? "") },
+      { path: "units[0].physics.bogieSpacingMm", label: "Bogie spacing (mm)", current: String(u0.physics?.bogieSpacingMm ?? "") },
+      { path: "units[0].physics.overhangMm", label: "Overhang (mm)", current: String(u0.physics?.overhangMm ?? "") },
+    ];
+
+    const openVehicleReport = (initialField?: string) =>
+      openReportModal({
+        mode: "correction",
+        domain: "vehicle",
+        catalog: doc.id,
+        article: v.article,
+        itemName: v.name,
+        fields,
+        initialField,
+      });
+
     const unitRows = v.units
       .map(
         (u, idx) => `<tr>
           <td class="mono">#${idx + 1}</td>
-          <td>${esc(u.name ?? v.name)}</td>
-          <td class="mono">${esc(u.kind ?? "")} / ${esc(u.category ?? "")}</td>
+          <td>${esc(u.name ?? v.name)}${u.contents?.length ? `<div style="font-size:11.5px;color:var(--muted)">${esc(u.contents.join("; "))}</div>` : ""}</td>
+          <td class="mono">${esc(u.kind ?? "")} / ${esc(u.category ?? "")}${u.traction ? `<div style="font-size:11px;color:var(--muted)">${esc(u.traction)}</div>` : ""}</td>
           <td class="mono">${esc(u.lengthMm ?? "")} mm</td>
           <td>${esc(u.railway ?? "")} ${u.era ? `(${esc(u.era)})` : ""}</td>
         </tr>`
       )
       .join("");
+
+    const specRows = [
+      kvRow("name", valOrMuted(v.name), "name"),
+      kvRow("ean", valOrMuted(v.ean), "ean", true),
+      kvRow("family", valOrMuted(v.family), "family", true),
+      kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true),
+      kvRow("fixedConsist", valOrMuted(v.fixedConsist), "fixedConsist", true),
+      kvRow("lengthMm", valOrMuted(u0.lengthMm, " mm"), "units[0].lengthMm", true),
+      kvRow("vmaxKmh", valOrMuted(u0.vmaxKmh, " km/h"), "units[0].vmaxKmh", true),
+      kvRow("minRadiusMm", valOrMuted(u0.minRadiusMm, " mm"), "units[0].minRadiusMm", true),
+      kvRow("coupler", valOrMuted(u0.coupler), "units[0].coupler", true),
+      kvRow("lights", valOrMuted(u0.lights), "units[0].lights"),
+      kvRow("digital.variant", valOrMuted(u0.digital?.variant), "units[0].digital.variant", true),
+      kvRow("digital.interface", valOrMuted(u0.digital?.interface), "units[0].digital.interface", true),
+      kvRow("digital.protocols", valOrMuted(u0.digital?.protocols?.length ? u0.digital.protocols.join(", ") : undefined), "units[0].digital.protocols", true),
+      kvRow("digital.sound", valOrMuted(u0.digital?.sound), "units[0].digital.sound", true),
+    ].join("");
+
+    const physicsRows = u0.physics
+      ? Object.entries(u0.physics)
+          .map(([k, val]) => kvRow(`physics.${k}`, esc(val), `units[0].physics.${k}`, true))
+          .join("")
+      : "";
+
+    const docsRows = [
+      ...(v.complements?.length ? [kvRow("complements", esc(v.complements.join(", ")), "complements", true)] : []),
+      ...(v.docs?.length
+        ? v.docs.map((dk) => kvRow(`doc: ${dk}`, formatSource(doc.sources[dk])))
+        : []),
+    ].join("");
 
     const fns = u0.digital?.functions ?? [];
     const fnTable =
@@ -545,19 +739,13 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
         </div>
       </div>
 
-      <table class="kv-table">
-        <tbody>
-          ${v.setLengthMm ? `<tr><th>setLengthMm</th><td class="mono">${esc(v.setLengthMm)} mm</td></tr>` : ""}
-          ${u0.vmaxKmh ? `<tr><th>vmaxKmh</th><td class="mono">${esc(u0.vmaxKmh)} km/h</td></tr>` : ""}
-          ${u0.minRadiusMm ? `<tr><th>minRadiusMm</th><td class="mono">${esc(u0.minRadiusMm)} mm</td></tr>` : ""}
-          ${u0.coupler ? `<tr><th>coupler</th><td class="mono">${esc(u0.coupler)}</td></tr>` : ""}
-          ${u0.lights ? `<tr><th>lights</th><td>${esc(u0.lights)}</td></tr>` : ""}
-          ${u0.digital?.variant ? `<tr><th>digital.variant</th><td class="mono">${esc(u0.digital.variant)}</td></tr>` : ""}
-          ${u0.digital?.interface ? `<tr><th>digital.interface</th><td class="mono">${esc(u0.digital.interface)}</td></tr>` : ""}
-          ${u0.digital?.protocols?.length ? `<tr><th>digital.protocols</th><td class="mono">${esc(u0.digital.protocols.join(", "))}</td></tr>` : ""}
-          ${u0.digital?.sound !== undefined ? `<tr><th>digital.sound</th><td class="mono">${esc(u0.digital.sound)}</td></tr>` : ""}
-        </tbody>
-      </table>
+      <table class="kv-table"><tbody>${specRows}</tbody></table>
+
+      ${
+        physicsRows
+          ? `<div class="section-block"><h3>${esc(t("physics"))}</h3><table class="kv-table"><tbody>${physicsRows}</tbody></table></div>`
+          : ""
+      }
 
       <div class="section-block">
         <h3>${esc(t("units"))}</h3>
@@ -569,6 +757,12 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
 
       ${fnTable}
 
+      ${
+        docsRows
+          ? `<div class="section-block"><h3>${esc(t("documents"))}</h3><table class="kv-table"><tbody>${docsRows}</tbody></table></div>`
+          : ""
+      }
+
       <div class="section-block">
         <h3>${esc(t("provenance"))}</h3>
         <table class="kv-table">
@@ -576,6 +770,8 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           <tbody>${provRows}</tbody>
         </table>
       </div>
+
+      ${rawJsonBlock(v)}
     `;
 
     document.getElementById("btn-copy-vehicle-json")?.addEventListener("click", async (e) => {
@@ -583,20 +779,8 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       (e.currentTarget as HTMLButtonElement).textContent = t("copied");
     });
 
-    document.getElementById("btn-report-vehicle")?.addEventListener("click", () => {
-      const fields = [
-        { path: "units[0].lengthMm", current: String(u0.lengthMm ?? "") },
-        { path: "units[0].vmaxKmh", current: String(u0.vmaxKmh ?? "") },
-        { path: "units[0].minRadiusMm", current: String(u0.minRadiusMm ?? "") },
-        { path: "units[0].era", current: u0.era ?? "" },
-        { path: "units[0].digital.variant", current: u0.digital?.variant ?? "" },
-        { path: "units[0].digital.interface", current: u0.digital?.interface ?? "" },
-        { path: "units[0].digital.protocols", current: (u0.digital?.protocols ?? []).join(", ") },
-        { path: "ean", current: v.ean ?? "" },
-        { path: "name", current: v.name },
-      ];
-      openReportModal({ mode: "correction", domain: "vehicle", catalog: doc.id, article: v.article, fields });
-    });
+    document.getElementById("btn-report-vehicle")?.addEventListener("click", () => openVehicleReport());
+    wireFieldReportButtons(pane, openVehicleReport);
   } catch (e) {
     setStatus((e as Error).message);
   }
@@ -661,6 +845,7 @@ async function loadDigitalTab(): Promise<void> {
               )
               .join("")}
           </div>
+          ${rawJsonBlock(doc)}
         </div>
       `);
     } else if (doc.domain === "DECODER") {
@@ -697,6 +882,7 @@ async function loadDigitalTab(): Promise<void> {
                 .join("")}
             </tbody>
           </table>
+          ${rawJsonBlock(doc)}
         </div>
       `);
     } else {
@@ -723,6 +909,7 @@ async function loadDigitalTab(): Promise<void> {
                 .join("")}
             </tbody>
           </table>
+          ${rawJsonBlock(doc)}
         </div>
       `);
     }
@@ -731,7 +918,16 @@ async function loadDigitalTab(): Promise<void> {
   host.innerHTML = cards.join("");
   host.querySelectorAll<HTMLButtonElement>("[data-report-digital]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      openReportModal({ mode: "correction", domain: "digital", catalog: btn.dataset.reportDigital, article: "" });
+      const catId = btn.dataset.reportDigital!;
+      const fields: ReportFieldOption[] = [
+        { path: "name", label: "Name", current: "" },
+        { path: "items[].cvs", label: "CV definition", current: "" },
+        { path: "items[].signalTypes", label: "Signal aspects", current: "" },
+        { path: "items[].bus", label: "Bus protocol", current: "" },
+        { path: "items[].channels", label: "Channel count", current: "" },
+        { path: "items[].detectionMethod", label: "Detection method", current: "" },
+      ];
+      openReportModal({ mode: "correction", domain: "digital", catalog: catId, article: "", fields });
     });
   });
 }

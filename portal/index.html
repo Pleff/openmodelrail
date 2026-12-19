@@ -111,8 +111,9 @@
       </div>
       <p class="modal-hint" data-i18n="reportHint">Nur Fakten und Maße mit Beleg (keine Handelspreise, keine kopierten Werbetexte). Alle Daten stehen unter CC0 1.0.</p>
       <input type="hidden" id="rep-mode" value="correction" />
+      <div id="rep-context-banner" class="report-context-banner" hidden></div>
       <div class="form-grid">
-        <label>
+        <label id="rep-domain-wrap">
           <span data-i18n="repDomain">Bereich</span>
           <select id="rep-domain" required>
             <option value="track">track</option>
@@ -121,11 +122,11 @@
             <option value="compatibility">compatibility</option>
           </select>
         </label>
-        <label>
+        <label id="rep-catalog-wrap">
           <span data-i18n="repCatalog">Katalog</span>
           <input id="rep-catalog" type="text" required placeholder="minitrix-n" />
         </label>
-        <label>
+        <label id="rep-article-wrap">
           <span data-i18n="repArticle">Artikelnummer / ID</span>
           <input id="rep-article" type="text" required placeholder="14954" />
         </label>
@@ -151,13 +152,16 @@
           <input id="rep-name" type="text" />
         </label>
         <label id="rep-field-wrap">
-          <span data-i18n="repField">Feldpfad</span>
-          <input id="rep-field" type="text" list="rep-field-list" placeholder="units[0].lengthMm" />
-          <datalist id="rep-field-list"></datalist>
+          <span data-i18n="repFieldSelect">Feld auswählen</span>
+          <select id="rep-field-select"></select>
         </label>
         <label id="rep-current-wrap">
           <span data-i18n="repCurrent">Aktueller Wert</span>
           <input id="rep-current" type="text" readonly />
+        </label>
+        <label id="rep-field-custom-wrap" class="span-2" hidden>
+          <span data-i18n="repFieldCustom">Eigener Feldpfad</span>
+          <input id="rep-field-custom" type="text" placeholder="z. B. electric.frogType" />
         </label>
         <label class="span-2">
           <span id="rep-proposed-label" data-i18n="repProposed">Vorgeschlagener Wert / Daten</span>
@@ -188,10 +192,11 @@
       </div>
       <div class="modal-actions">
         <button type="button" class="btn btn-primary" id="rep-open-issue" data-i18n="openGithubIssue">GitHub-Issue öffnen</button>
+        <button type="button" class="btn" id="rep-send-endpoint" hidden data-i18n="sendToServer">An Server senden</button>
         <button type="button" class="btn" id="rep-copy-json" data-i18n="copyReportJson">JSON kopieren</button>
         <button type="button" class="btn" id="rep-download-json" data-i18n="downloadReportJson">JSON speichern</button>
-        <button type="button" class="btn btn-primary" id="rep-send-endpoint" hidden data-i18n="sendToServer">An Server senden</button>
       </div>
+      <p class="modal-action-note" id="rep-action-note" data-i18n="repActionNote">Öffnet ein vorausgefülltes Formular auf GitHub (oder kopiere/speichere die Meldung als JSON).</p>
       <p id="rep-feedback" class="rep-feedback" hidden></p>
     </form>
   </dialog>

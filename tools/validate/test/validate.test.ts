@@ -1259,3 +1259,43 @@ test("Review-02: flex bounds, ambiguous pathId, rotated bezier tangents, and cat
   assert.ok(runRefCheck([{ id: "n-test", revision: "2026.01.1" }]).e.some((x) => x.code === "E_CATALOG_REVISION_MISMATCH"));
   assert.ok(runRefCheck([{ id: "n-test", sha256: badSha }]).e.some((x) => x.code === "E_CATALOG_SHA256_MISMATCH"));
 });
+
+test("data/**/*.omrail.json note and description fields contain no railplanner UI/renderer instructions", () => {
+  const forbidden =
+    /in der Auswahl|Lücke füllen|Verbinden mit|Stückliste (?:rechnet|in Stangen)|Wird als (?:Brücke|Viadukt|Bahnübergang) gezeichnet|das Gelände bleibt unverändert|Gleishöhen bleiben wie geplant|Im Plan als|nicht dargestellt|vorübergehend nicht lieferbar/i;
+  const dataDir = path.join(REPO_ROOT, "data");
+  const hits: string[] = [];
+
+  const walk = (dir: string): void => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.name.endsWith(".omrail.json")) {
+        const rel = path.relative(REPO_ROOT, full).replace(/\\/g, "/");
+        const doc = JSON.parse(fs.readFileSync(full, "utf8")) as unknown;
+        const scan = (node: unknown, jsonPath: string): void => {
+          if (!node || typeof node !== "object") return;
+          if (Array.isArray(node)) {
+            node.forEach((v, i) => scan(v, `${jsonPath}[${i}]`));
+            return;
+          }
+          for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
+            const next = jsonPath ? `${jsonPath}.${k}` : k;
+            if (typeof v === "string" && (k === "note" || k === "description")) {
+              if (forbidden.test(v)) {
+                hits.push(`${rel} ${next}: ${v}`);
+              }
+            } else {
+              scan(v, next);
+            }
+          }
+        };
+        scan(doc, "");
+      }
+    }
+  };
+
+  walk(dataDir);
+  assert.equal(hits.length, 0, `Found railplanner-specific notes:\n${hits.join("\n")}`);
+});

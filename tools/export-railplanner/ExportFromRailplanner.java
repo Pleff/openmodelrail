@@ -369,7 +369,8 @@ public final class ExportFromRailplanner {
             item.put("src", sourceIdForType(prov.source()));
             item.put("certainty", prov.certainty());
         }
-        if (tt.note() != null && !tt.note().isBlank()) item.put("note", tt.note());
+        String cleanedNote = sanitizeTrackNote(tt.note());
+        if (cleanedNote != null && !cleanedNote.isBlank()) item.put("note", cleanedNote);
         return item;
     }
 
@@ -1726,6 +1727,27 @@ public final class ExportFromRailplanner {
             }
         }
         sb.append('"');
+    }
+
+    private static String sanitizeTrackNote(String raw) {
+        if (raw == null || raw.isBlank()) return null;
+        String s = raw;
+        s = s.replaceAll("(?i)Peco Streamline baut die Strecke aus Flexgleis:\\s*Länge,\\s*Bogen oder\\s*„Verbinden mit\\s*…“\\s*in der Auswahl\\.?\\s*", "Flexgleis. ");
+        s = s.replaceAll("(?i)Frei verlegbar:\\s*Länge,\\s*Bogen oder\\s*„Verbinden mit\\s*…“\\s*in der Auswahl\\.?\\s*", "");
+        s = s.replaceAll("(?i)Länge in der Auswahl einstellen oder\\s*„Lücke füllen“\\.?\\s*", "");
+        s = s.replaceAll("(?i)Stückliste\\s+(?:rechnet|in)\\s+Stangen\\s+à\\s*", "Lieferlänge ");
+        s = s.replaceAll("(?i)\\s*Wird als\\s+(?:Brücke|Viadukt|Bahnübergang)\\s+gezeichnet(?:,\\s*wo\\s+(?:sie|es)\\s+liegt\\s*[–-]\\s*das Gelände bleibt unverändert)?\\.?", "");
+        s = s.replaceAll("(?i);\\s*das Signal selbst ist nicht dargestellt\\.?", " (kanonische Geometrie beschreibt nur das Gleisstück).");
+        s = s.replaceAll("(?i)\\s*–\\s*ferngesteuert über eine Zubehöradresse\\s*\\(Auswahl\\)", " (1 Zubehöradresse)");
+        s = s.replaceAll("(?i)\\s*\\(Auswahl\\)", "");
+        s = s.replaceAll("(?i)Im Plan als 20 mm langes(?:\\s+Gleis)?stück(?:\\s+mit Prellbock)?\\s+angenommen\\.?", "Kanonische Geometrie als 20 mm langes Endstück modelliert.");
+        s = s.replaceAll("(?i),?\\s*die Gleishöhen bleiben wie geplant\\.?", ".");
+        s = s.replaceAll("(?i)\\(nicht abgebildet\\)", "(in der 2D-Geometrie nicht modelliert)");
+        s = s.replaceAll("(?i)Die Überhöhung(?:\\s*\\(Kurvenneigung\\))?\\s*ist nicht abgebildet", "Überhöhung (Kurvenneigung) ist in der 2D-Geometrie nicht modelliert");
+        s = s.replaceAll("(?i);\\s*laut Märklin vorübergehend nicht lieferbar", "");
+        s = s.replaceAll("(?i)\\s*\\(älterer Artikel,\\s*evtl\\.\\s*nur noch gebraucht erhältlich\\)", "");
+        s = s.replaceAll("\\s{2,}", " ").replaceAll("\\s+([.,;])", "$1").replaceAll("\\.{2,}", ".").trim();
+        return s.isEmpty() ? null : s;
     }
 
     private static void appendIndent(StringBuilder sb, int spaces) {

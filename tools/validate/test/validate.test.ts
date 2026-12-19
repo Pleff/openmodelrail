@@ -420,6 +420,90 @@ test("validates prototype-catalog invariants and unresolved vehicle prototypeRef
   assert.ok(vehErrs.some((e) => e.message.includes("unresolved prototypeRef 'de-rail:missing-unit'")));
 });
 
+test("validates appearance spans, steam rules, and livery schema", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const validDoc = {
+    omrail: "0.1.0",
+    kind: "prototype-catalog",
+    id: "app-test",
+    name: "Appearance Test",
+    lang: "en",
+    prototypes: [
+      {
+        id: "app-test:br-01",
+        code: "br-01",
+        class: "BR 01",
+        name: "Express steam loco",
+        kind: "LOCO",
+        category: "STEAM",
+        traction: "STEAM",
+        axleFormula: "2'C1' h2",
+        lengthMm: 23940,
+        appearance: {
+          bodyStyle: "STEAM_TENDER",
+          widthMm: 3060,
+          heightMm: 4550,
+          steam: {
+            boilerDiameterMm: 1900,
+            boilerCenterHeightMm: 3100,
+            windDeflectors: "WAGNER",
+            domes: 3,
+            tenderStyle: "BOX",
+            locoFraction: 0.62,
+          },
+          wheels: [{ pos: 0.25, diameterMm: 2000, spokes: true, driven: true }],
+          livery: {
+            body: "#1e2024",
+            roof: "#14161a",
+            chassis: "#9f221f",
+            wheels: "#b02621",
+            label: "RAL 9005/3002",
+          },
+        },
+      },
+    ],
+  };
+  assert.equal(validateDocumentSchema(ajv, validDoc, "valid.omrail.json").length, 0);
+  const validErrs: Array<{ file: string; message: string }> = [];
+  checkPrototypeCatalog(validDoc, "valid.omrail.json", validErrs);
+  assert.equal(validErrs.length, 0);
+
+  const badErrs: Array<{ file: string; message: string }> = [];
+  checkPrototypeCatalog(
+    {
+      id: "app-test",
+      prototypes: [
+        {
+          id: "app-test:t1",
+          code: "t1",
+          appearance: {
+            bodyStyle: "STEAM_TANK",
+            windows: [[0.5, 0.3]],
+            louvres: [[0.4, 0.4]],
+            bogies: [[0.8, 0.2]],
+            steam: { tenderStyle: "BOX" },
+          },
+        },
+        {
+          id: "app-test:t2",
+          code: "t2",
+          appearance: {
+            bodyStyle: "STEAM_TENDER",
+            steam: { locoFraction: 1.0 },
+          },
+        },
+      ],
+    },
+    "bad.omrail.json",
+    badErrs
+  );
+  assert.ok(badErrs.some((e) => e.message.includes("appearance.windows[0]")));
+  assert.ok(badErrs.some((e) => e.message.includes("appearance.louvres[0]")));
+  assert.ok(badErrs.some((e) => e.message.includes("appearance.bogies[0]")));
+  assert.ok(badErrs.some((e) => e.message.includes("tenderStyle must be 'NONE' for STEAM_TANK")));
+  assert.ok(badErrs.some((e) => e.message.includes("locoFraction must be < 1 for STEAM_TENDER")));
+});
+
 test("all json omrail-example blocks in docs/v0.1/*.md pass schema and semantic validation", () => {
   const docsDir = path.join(REPO_ROOT, "docs", "v0.1");
   const ajv = createAjv(SPEC_DIR);

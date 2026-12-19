@@ -380,6 +380,49 @@
           "description": "Optional switchable positions referencing indices into paths."
         }
       }
+    },
+    "livery": {
+      "type": "object",
+      "description": "Factual color scheme (e.g. RAL or operator livery) used to tint 2D side elevations and 3D vehicle models.",
+      "required": ["body"],
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Primary carbody or steam boiler color as a 6-digit hex code."
+        },
+        "secondary": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Optional secondary contrast color for two-tone upper/lower body schemes."
+        },
+        "roof": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Optional roof color as a 6-digit hex code."
+        },
+        "chassis": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Optional frame, underbody, and bogie color as a 6-digit hex code."
+        },
+        "wheels": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Optional wheel center and spoke color as a 6-digit hex code (defaults to chassis)."
+        },
+        "stripe": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Optional decorative waist or front stripe color as a 6-digit hex code."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short factual livery label (e.g. RAL 3004 Purpurrot, TEE Rot/Beige, Verkehrsrot)."
+        }
+      }
     }
   }
 }

@@ -357,6 +357,7 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
   "era",
   "coupler",
   "lights",
+  "livery",
   "setLengthMm",
   "fixedConsist",
   "certainty",
@@ -364,7 +365,7 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
 ]);
 
 const VEHICLE_UNIT_PROV_RE =
-  /^units\[(\d+)\]\.(name|prototypeRef|kind|category|traction|railway|era|lengthMm|vmaxKmh|minRadiusMm|coupler|lights|contents)$/;
+  /^units\[(\d+)\]\.(name|prototypeRef|kind|category|traction|railway|era|lengthMm|vmaxKmh|minRadiusMm|coupler|lights|livery|contents)$/;
 const VEHICLE_DIGITAL_PROV_RE =
   /^units\[(\d+)\]\.digital\.(decoder|interface|protocols|sound|decoderRef|functions)$/;
 
@@ -388,6 +389,16 @@ export function checkPrototypeCatalog(
     src?: string;
     builtFrom?: number;
     builtTo?: number;
+    appearance?: {
+      bodyStyle?: string;
+      windows?: Array<[number, number]>;
+      louvres?: Array<[number, number]>;
+      bogies?: Array<[number, number]>;
+      steam?: {
+        tenderStyle?: string;
+        locoFraction?: number;
+      };
+    };
   }>;
   const ids = new Set<string>();
   const codes = new Set<string>();
@@ -412,6 +423,41 @@ export function checkPrototypeCatalog(
         file: fileLabel,
         message: `${item.id}: builtFrom (${item.builtFrom}) > builtTo (${item.builtTo})`,
       });
+    }
+    if (item.appearance) {
+      const app = item.appearance;
+      for (const field of ["windows", "louvres", "bogies"] as const) {
+        const spans = app[field];
+        if (!spans) continue;
+        spans.forEach((sp, idx) => {
+          if (Array.isArray(sp) && sp.length === 2 && sp[0] >= sp[1]) {
+            errors.push({
+              file: fileLabel,
+              message: `${item.id}.appearance.${field}[${idx}]: span start (${sp[0]}) must be < end (${sp[1]})`,
+            });
+          }
+        });
+      }
+      if (
+        app.bodyStyle === "STEAM_TENDER" &&
+        app.steam?.locoFraction !== undefined &&
+        app.steam.locoFraction >= 1
+      ) {
+        errors.push({
+          file: fileLabel,
+          message: `${item.id}.appearance.steam.locoFraction must be < 1 for STEAM_TENDER`,
+        });
+      }
+      if (
+        app.bodyStyle === "STEAM_TANK" &&
+        app.steam?.tenderStyle !== undefined &&
+        app.steam.tenderStyle !== "NONE"
+      ) {
+        errors.push({
+          file: fileLabel,
+          message: `${item.id}.appearance.steam.tenderStyle must be 'NONE' for STEAM_TANK`,
+        });
+      }
     }
   }
   return ids;

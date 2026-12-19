@@ -315,6 +315,10 @@
           "type": "string",
           "description": "Short description of lighting equipment (e.g. 3-headlight/2-red LED)."
         },
+        "livery": {
+          "$ref": "common.schema.json#/$defs/livery",
+          "description": "Optional unit-specific livery color scheme overriding article and prototype liveries."
+        },
         "contents": {
           "type": "array",
           "items": { "type": "string" },
@@ -411,6 +415,10 @@
         "lights": {
           "type": "string",
           "description": "Article-level lighting description used for unsplitSet articles."
+        },
+        "livery": {
+          "$ref": "common.schema.json#/$defs/livery",
+          "description": "Optional article-level livery color scheme overriding the linked prototype livery."
         },
         "setLengthMm": {
           "type": "number",

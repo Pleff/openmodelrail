@@ -4,12 +4,18 @@ import { initReportModal, openReportModal, type ReportFieldOption } from "./repo
 import {
   renderLayoutSvg,
   renderTrackSvg,
-  renderVehicleSilhouetteSvg,
+  renderVehicleElevationSvg,
   type LayoutDoc,
   type PrototypeSilhouette,
   type TrackItem,
 } from "./svg.js";
 import { renderToolsTab } from "./tools.js";
+import {
+  resolveVehicleVisual,
+  type VehicleAppearance,
+  type VehicleLivery,
+} from "./vehicle-appearance.js";
+import { mountVehicle3D } from "./vehicle3d.js";
 
 interface ApiIndexEntry {
   id: string;
@@ -145,6 +151,7 @@ interface PrototypeItem {
   eras?: string[];
   railways?: string[];
   wikidataId?: string;
+  appearance?: VehicleAppearance;
   silhouette?: PrototypeSilhouette;
   note?: string;
 }
@@ -173,6 +180,7 @@ interface VehicleCatalogDoc {
     era?: string;
     coupler?: string;
     lights?: string;
+    livery?: VehicleLivery;
     setLengthMm?: number;
     fixedConsist?: boolean;
     complements?: string[];
@@ -193,6 +201,7 @@ interface VehicleCatalogDoc {
       minRadiusMm?: number;
       coupler?: string;
       lights?: string;
+      livery?: VehicleLivery;
       contents?: string[];
       physics?: Record<string, unknown>;
       digital?: {
@@ -230,8 +239,17 @@ async function ensurePrototypesLoaded(): Promise<void> {
 let selectedTrackId: string | null = null;
 let selectedTrackStateIdx: number | undefined = undefined;
 let selectedVehicleId: string | null = null;
+let vehiclePreviewMode: "2d" | "3d" = "2d";
+let activeVehicle3dDestroy: (() => void) | null = null;
 let digitalLoaded = false;
 let layoutsLoaded = false;
+
+function destroyActive3d(): void {
+  if (activeVehicle3dDestroy) {
+    activeVehicle3dDestroy();
+    activeVehicle3dDestroy = null;
+  }
+}
 
 function esc(v: unknown): string {
   return String(v ?? "")
@@ -683,6 +701,13 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     const isUnsplit = Boolean(v.unsplitSet);
     const activeProtoRef = u0.prototypeRef ?? v.prototypeRef;
     const proto = activeProtoRef ? prototypeMap.get(activeProtoRef) : undefined;
+    const visual = resolveVehicleVisual({
+      prototype: proto,
+      unit: isUnsplit ? undefined : u0,
+      article: v,
+      scaleRatio: doc.scaleRatio,
+    });
+    destroyActive3d();
 
     const fields: ReportFieldOption[] = isUnsplit
       ? [
@@ -837,22 +862,23 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
         </div>
       </div>
 
-      <div class="svg-box">
-        ${renderVehicleSilhouetteSvg({
-          silhouette: proto?.silhouette,
-          kind: isUnsplit ? "CAR" : u0.kind,
-          category: isUnsplit ? v.category : (u0.category ?? proto?.category),
-          traction: u0.traction ?? proto?.traction,
-          label: proto ? `${proto.class} — ${v.name}` : v.name,
-        })}
-        <div class="pill-row" style="margin-top:6px">
-          <span class="pill ${proto?.silhouette ? "pill-accent" : ""}">${esc(
-            proto?.silhouette
-              ? `${t("prototypeSilhouetteBadge")}: ${proto.class}`
-              : t("genericSilhouetteBadge")
-          )}</span>
-          ${proto ? `<span class="pill pill-mono">${esc(proto.axleFormula)}</span>` : ""}
+      <div class="svg-box vehicle-preview-box">
+        <div class="vehicle-preview-bar">
+          <div class="pill-row">
+            <span class="pill ${visual.isPrototypeSpecific ? "pill-accent" : ""}">${esc(
+              visual.isPrototypeSpecific
+                ? `${t("prototypeProfileBadge")}: ${proto?.class ?? ""}`
+                : t("genericProfileBadge")
+            )}</span>
+            ${proto ? `<span class="pill pill-mono">${esc(proto.axleFormula)}</span>` : ""}
+            <span class="pill"><span class="livery-dot" style="background:${esc(visual.livery.body)}"></span>${esc(visual.livery.label ?? visual.livery.body)}</span>
+          </div>
+          <div class="view-toggle" role="group" aria-label="2D / 3D">
+            <button type="button" class="view-toggle-btn ${vehiclePreviewMode === "2d" ? "active" : ""}" data-preview-mode="2d">${esc(t("view2dElevation"))}</button>
+            <button type="button" class="view-toggle-btn ${vehiclePreviewMode === "3d" ? "active" : ""}" data-preview-mode="3d">${esc(t("view3dModel"))}</button>
+          </div>
         </div>
+        <div id="vehicle-preview-viewport"></div>
       </div>
 
       ${
@@ -889,6 +915,15 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
                   }
                   ${proto.eras?.length ? kvRow("eras", esc(proto.eras.join(", ")), undefined, true) : ""}
                   ${proto.railways?.length ? kvRow("railways", esc(proto.railways.join(", "))) : ""}
+                  ${proto.appearance?.bodyStyle ? kvRow("appearance.bodyStyle", esc(proto.appearance.bodyStyle), undefined, true) : ""}
+                  ${
+                    proto.appearance?.livery?.label
+                      ? kvRow(
+                          "appearance.livery",
+                          `<span class="livery-dot" style="background:${esc(proto.appearance.livery.body)};margin-right:6px"></span>${esc(proto.appearance.livery.label)}`
+                        )
+                      : ""
+                  }
                   ${
                     proto.wikidataId
                       ? kvRow("wikidata", `<a href="https://www.wikidata.org/wiki/${esc(proto.wikidataId)}" target="_blank" rel="noopener noreferrer">${esc(proto.wikidataId)}</a>`)
@@ -939,6 +974,39 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
 
       ${rawJsonBlock(v)}
     `;
+
+    const mountPreview = () => {
+      destroyActive3d();
+      const vp = document.getElementById("vehicle-preview-viewport");
+      if (!vp) return;
+      if (vehiclePreviewMode === "3d") {
+        const handle = mountVehicle3D(vp, visual, {
+          autoRotate: t("autoRotate3d"),
+          resetView: t("resetView3d"),
+          dragHint: t("dragHint3d"),
+          webglFallback: t("webglFallback"),
+        });
+        activeVehicle3dDestroy = handle.destroy;
+      } else {
+        vp.innerHTML = renderVehicleElevationSvg(visual, {
+          label: proto ? `${proto.class} — ${v.name}` : v.name,
+          fallbackSilhouette: proto?.silhouette,
+        });
+      }
+    };
+    mountPreview();
+
+    pane.querySelectorAll<HTMLButtonElement>("[data-preview-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.previewMode as "2d" | "3d";
+        if (next === vehiclePreviewMode) return;
+        vehiclePreviewMode = next;
+        pane.querySelectorAll<HTMLButtonElement>("[data-preview-mode]").forEach((b) =>
+          b.classList.toggle("active", b.dataset.previewMode === next)
+        );
+        mountPreview();
+      });
+    });
 
     document.getElementById("btn-copy-vehicle-json")?.addEventListener("click", async (e) => {
       await navigator.clipboard.writeText(JSON.stringify(v, null, 2));
@@ -1323,6 +1391,11 @@ function wireTabs(): void {
         v.hidden = !match;
         v.classList.toggle("active", match);
       });
+      if (target !== "vehicles") destroyActive3d();
+      if (target === "vehicles" && vehiclePreviewMode === "3d" && selectedVehicleId) {
+        const vItem = searchIndex?.vehicles.find((x) => x.id === selectedVehicleId);
+        if (vItem) void showVehicleDetail(vItem.catalogId, vItem.id);
+      }
       if (target === "digital") void loadDigitalTab();
       if (target === "layouts") void loadLayoutsTab();
       if (target === "tools" && apiIndex) renderToolsTab({ fetchJson, getTrackCatalogUrls: () => apiIndex.tracks.map((c) => ({ id: c.id, url: c.url })) });

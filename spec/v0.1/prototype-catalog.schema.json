@@ -102,6 +102,169 @@
         }
       }
     },
+    "span01": {
+      "type": "array",
+      "description": "Normalized longitudinal interval [from, to] along the vehicle length (0 = front buffer, 1 = rear buffer).",
+      "prefixItems": [
+        { "type": "number", "minimum": 0, "maximum": 1 },
+        { "type": "number", "minimum": 0, "maximum": 1 }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "appearanceWheel": {
+      "type": "object",
+      "description": "Real-world axle placement and wheel geometry used for parametric 2D side elevations and 3D models.",
+      "required": ["pos", "diameterMm"],
+      "additionalProperties": false,
+      "properties": {
+        "pos": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Normalized longitudinal axle position along vehicle length (0 = front buffer, 1 = rear buffer)."
+        },
+        "diameterMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Real-world wheel tread diameter in millimeters."
+        },
+        "spokes": {
+          "type": "boolean",
+          "description": "True for spoked wheels (typical on steam and vintage electric locomotives)."
+        },
+        "driven": {
+          "type": "boolean",
+          "description": "True for coupled or powered driving axles connected by side rods."
+        }
+      }
+    },
+    "steamDetails": {
+      "type": "object",
+      "description": "Parametric boiler, wind-deflector, and tender proportions for steam locomotives.",
+      "additionalProperties": false,
+      "properties": {
+        "boilerDiameterMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Outer boiler barrel diameter in millimeters."
+        },
+        "boilerCenterHeightMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Boiler centerline height above the railhead in millimeters."
+        },
+        "windDeflectors": {
+          "type": "string",
+          "enum": ["NONE", "WAGNER", "WITTE"],
+          "description": "Smoke-deflector style mounted beside the smokebox (NONE, WAGNER, or WITTE)."
+        },
+        "domes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "description": "Number of steam and sand domes along the boiler top."
+        },
+        "tenderStyle": {
+          "type": "string",
+          "enum": ["NONE", "BOX", "TUB"],
+          "description": "Tender configuration: NONE for tank locomotives, BOX for standard rectangular tenders, or TUB for Wannentender."
+        },
+        "locoFraction": {
+          "type": "number",
+          "minimum": 0.45,
+          "maximum": 1.0,
+          "description": "Fraction of total length occupied by the locomotive itself before the tender (1.0 for tank locomotives)."
+        }
+      }
+    },
+    "appearanceSpec": {
+      "type": "object",
+      "description": "Parametric real-world proportions and styling cues used to generate detailed 2D side elevations and 3D models.",
+      "required": ["bodyStyle"],
+      "additionalProperties": false,
+      "properties": {
+        "bodyStyle": {
+          "type": "string",
+          "enum": [
+            "STEAM_TENDER",
+            "STEAM_TANK",
+            "BOX",
+            "SLOPE",
+            "MODERN",
+            "CENTER_CAB",
+            "SHUNTER",
+            "CROCODILE",
+            "RAILBUS",
+            "STREAMLINED",
+            "COACH",
+            "FREIGHT"
+          ],
+          "description": "Parametric body silhouette family guiding both 2D elevation and 3D mesh generation."
+        },
+        "widthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Real-world prototype body width in millimeters."
+        },
+        "heightMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Real-world prototype roof height above railhead in millimeters (pantographs lowered)."
+        },
+        "frontSlope": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.35,
+          "description": "Normalized longitudinal fraction of body length sloped at each cab nose."
+        },
+        "splitHeight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Normalized vertical split height (0 = bottom, 1 = roof) separating primary body and secondary contrast colors."
+        },
+        "pantographs": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0, "maximum": 1 },
+          "description": "Normalized longitudinal roof positions of pantographs along vehicle length (0 = front, 1 = rear)."
+        },
+        "pantographStyle": {
+          "type": "string",
+          "enum": ["DIAMOND", "SINGLE_ARM"],
+          "description": "Pantograph frame geometry (DIAMOND scissors or SINGLE_ARM Z-frame)."
+        },
+        "windows": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/span01" },
+          "description": "Normalized longitudinal [from, to] spans for side windows or window bands."
+        },
+        "louvres": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/span01" },
+          "description": "Normalized longitudinal [from, to] spans for engine-room ventilation grilles."
+        },
+        "bogies": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/span01" },
+          "description": "Normalized longitudinal [from, to] spans for bogie side frames."
+        },
+        "wheels": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/appearanceWheel" },
+          "description": "Real-world axle positions and wheel diameters along the vehicle length."
+        },
+        "steam": {
+          "$ref": "#/$defs/steamDetails",
+          "description": "Optional steam-locomotive boiler, deflector, dome, and tender proportions."
+        },
+        "livery": {
+          "$ref": "common.schema.json#/$defs/livery",
+          "description": "Default iconic prototype livery (overridable by model article or unit livery)."
+        }
+      }
+    },
     "prototypeItem": {
       "type": "object",
       "description": "One real-world railway prototype class shared across scales and model manufacturers.",
@@ -219,6 +382,10 @@
           "type": "string",
           "pattern": "^Q[1-9][0-9]*$",
           "description": "Optional verified Wikidata entity ID for cross-linking (e.g. Q564955)."
+        },
+        "appearance": {
+          "$ref": "#/$defs/appearanceSpec",
+          "description": "Optional parametric 2D/3D body proportions, axle positions, details, and iconic livery."
         },
         "silhouette": {
           "$ref": "#/$defs/silhouette",

@@ -85,6 +85,7 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `prototypeRef` | `globalId` | no | Optional link to a [`prototype-catalog`](prototypes.md) entry (e.g. `de-rail:br-601`). Explicit model fields always override inherited prototype values. |
 | `unsplitSet` | boolean | no | `true` when individual car lengths in a multi-car set are unknown (`units` is omitted, total length is in `setLengthMm`). |
 | `category`, `railway`, `era`, `coupler`, `lights` | — | no | Article-level metadata used on `unsplitSet` articles (otherwise placed on each unit). |
+| `livery` | `livery` | no | Optional article-level color scheme (`body`, `secondary?`, `roof?`, `chassis?`, `wheels?`, `stripe?`, `label?`) overriding the linked prototype livery. |
 | `setLengthMm` | number > 0 | no | Required for `unsplitSet`; otherwise only set when coupled length differs from `sum(units[].lengthMm)`. |
 | `fixedConsist` | boolean | no | `true` for permanently/close-coupled indivisible trainsets. |
 | `complements` | string[] | no | Article numbers of base trainsets/packs this expansion article complements. |
@@ -111,6 +112,7 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `minRadiusMm` | number > 0 | no | Minimum traversable track centerline radius in mm. |
 | `coupler` | string | no | Coupler/pocket standard overriding `defaults.coupler`. |
 | `lights` | string | no | Short lighting description (e.g. `3-headlight/2-red LED`). |
+| `livery` | `livery` | no | Optional unit-specific color scheme overriding article and prototype liveries (`model > prototype`). |
 | `contents` | string[] | no | Included set items or car descriptions. |
 | `physics` | object | no | Optional automation/stopping measurements (see below). |
 | `digital` | object | no | `{ decoder?, interface?, protocols?, sound?, decoderRef?, functions? }`. |

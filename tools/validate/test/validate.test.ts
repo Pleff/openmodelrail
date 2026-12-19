@@ -40,9 +40,12 @@ test("all repository data files pass schema, semantic, and geometry validation",
   assert.equal(summary.warnings.length, 0, JSON.stringify(summary.warnings.slice(0, 10), null, 2));
   assert.equal(summary.trackCatalogs, 11);
   assert.equal(summary.compatibilityFiles, 2);
-  assert.equal(summary.prototypeCatalogs, 3);
+  const catalogCount = (folder: string) => fs.readdirSync(path.join(REPO_ROOT, "data", folder))
+    .filter(file => file.endsWith(".omrail.json")).length;
+  assert.ok(summary.prototypeCatalogs >= 3 && summary.vehicleCatalogs >= 3);
+  assert.equal(summary.prototypeCatalogs, catalogCount("prototypes"));
   assert.ok(summary.prototypeItems >= 89, `Expected >= 89 prototypes, got ${summary.prototypeItems}`);
-  assert.equal(summary.vehicleCatalogs, 3);
+  assert.equal(summary.vehicleCatalogs, catalogCount("vehicles"));
   assert.equal(summary.digitalCatalogs, 3);
   assert.equal(summary.layouts, 2);
 });

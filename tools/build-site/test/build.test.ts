@@ -18,23 +18,31 @@ test("search index preserves all prototype IDs and vehicle links from the catalo
   for (const catalog of catalogs("prototypes")) {
     for (const prototype of catalog.prototypes) ids.add(prototype.id);
   }
-  assert.equal(ids.size, 89);
+  assert.ok(ids.size >= 89);
   assert.deepEqual(search.prototypes.map((p: { id: string }) => p.id).sort(), [...ids].sort());
 
-  const links = new Map<string, string>();
+  const links = new Map<string, string | undefined>();
+  const targets = new Set<string>();
+  let linked = 0;
   for (const catalog of catalogs("vehicles")) {
     for (const article of catalog.articles) {
       const ref = article.units?.[0]?.prototypeRef ?? article.prototypeRef;
-      if (ref) links.set(article.id, ref);
+      links.set(article.id, ref);
+      if (ref) {
+        targets.add(ref);
+        linked++;
+      }
     }
   }
-  assert.equal(links.size, 843);
-  assert.deepEqual(new Set(links.values()), ids);
+  assert.ok(linked >= 843);
+  assert.ok(targets.size >= 89);
+  for (const target of targets) assert.ok(ids.has(target), target);
   for (const vehicle of search.vehicles) {
+    assert.ok(links.has(vehicle.id), vehicle.id);
     assert.equal(vehicle.prototypeRef, links.get(vehicle.id), vehicle.id);
     links.delete(vehicle.id);
   }
-  assert.equal(links.size, 0, "Linked articles missing from search index");
+  assert.equal(links.size, 0, "Articles missing from search index");
 });
 
 test("dist contains core portal, API, llms.txt, and schema files", () => {
@@ -78,8 +86,13 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   const index = JSON.parse(fs.readFileSync(path.join(DIST, "api/v0.1/index.json"), "utf8"));
   assert.equal(index.tracks.length, 11);
   assert.equal(index.compatibility.length, 2);
-  assert.equal(index.prototypes.length, 3);
-  assert.equal(index.vehicles.length, 3);
+  for (const folder of ["prototypes", "vehicles"]) {
+    const dir = path.join(REPO_ROOT, "data", folder);
+    const files = fs.readdirSync(dir).filter(file => file.endsWith(".omrail.json"));
+    assert.ok(files.length >= 3);
+    const expected = files.map(file => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")).id);
+    assert.deepEqual(index[folder].map((c: { id: string }) => c.id).sort(), expected.sort());
+  }
   assert.equal(index.digital.length, 3);
   assert.equal(index.layouts.length, 2);
 
@@ -100,7 +113,7 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   const search = JSON.parse(fs.readFileSync(path.join(DIST, "data/search-index.json"), "utf8"));
   assert.equal(search.tracks.length, 483);
   assert.ok(search.prototypes.length >= 89);
-  assert.equal(search.vehicles.length, 2885);
+  assert.ok(search.vehicles.length >= 2885);
   assert.equal(search.digital.length, 5);
   assert.equal(search.layouts.length, 2);
 

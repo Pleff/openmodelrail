@@ -704,7 +704,7 @@ function convertOfficialOmrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToO
     const kind = mapOfficialTypeToKind(pa?.type, ports.length, drawSegs);
     const states =
       (kind === "TURNOUT" || kind === "THREE_WAY" || kind === "DOUBLE_SLIP" || kind === "SINGLE_SLIP") && paths.length >= 2
-        ? paths.map((p, idx) => ({ id: p.id ?? `s${idx}`, activePaths: [idx] }))
+        ? paths.map((p, idx) => ({ id: p.id || `s${idx}`, activePaths: [p.id] }))
         : undefined;
 
     const customItem: OmrailTrackItem = {
@@ -761,8 +761,10 @@ function convertOfficialOmrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToO
   const medianGauge = widthsMm.length > 0 ? widthsMm[Math.floor(widthsMm.length / 2)] : 0;
   const inferred = options.scale ? parseScaleCode(options.scale) : inferScaleFromMedianGauge(medianGauge);
 
-  const profiles: Array<"topology" | "digital" | "rolling-stock" | "scenery" | "construction"> = ["topology"];
-  if (blocks.length > 0) profiles.push("digital");
+  const profiles: { required: string[]; optional?: string[] } = {
+    required: ["topology"],
+    ...(blocks.length > 0 ? { optional: ["digital"] } : {}),
+  };
 
   return {
     $schema: "https://openmodelrail.org/schema/v0.1/layout.schema.json",
@@ -931,7 +933,7 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
     const kind = inferTrackKind(part, ports.length, drawingSegs);
     const states =
       (kind === "TURNOUT" || kind === "THREE_WAY" || kind === "DOUBLE_SLIP" || kind === "SINGLE_SLIP") && paths.length >= 2
-        ? paths.map((p, idx) => ({ id: p.id ?? `s${idx}`, activePaths: [idx] }))
+        ? paths.map((p, idx) => ({ id: p.id || `s${idx}`, activePaths: [p.id] }))
         : undefined;
 
     customTracks.push({
@@ -997,8 +999,10 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
     });
   }
 
-  const profiles: Array<"topology" | "digital" | "rolling-stock" | "scenery" | "construction"> = ["topology"];
-  if (blocks.length > 0) profiles.push("digital");
+  const profiles: { required: string[]; optional?: string[] } = {
+    required: ["topology"],
+    ...(blocks.length > 0 ? { optional: ["digital"] } : {}),
+  };
 
   let board: OmrailLayoutDoc["board"] | undefined;
   if (attrs.width && attrs.width > 0 && attrs.height && attrs.height > 0) {
@@ -1172,12 +1176,15 @@ export function omrailToOmrif(
 
   const sections: OmrifSection[] = [];
   for (const blk of layoutDoc.digital?.blocks ?? []) {
-    const computedLen = blk.trackIds.reduce((sum, tid) => sum + (trackLengthMap.get(tid) ?? 0), 0);
+    const memberIds = blk.trackIds ?? [...new Set((blk.sections ?? []).map((s) => s.trackId))];
+    const fullLen = (blk.trackIds ?? []).reduce((sum, tid) => sum + (trackLengthMap.get(tid) ?? 0), 0);
+    const secLen = (blk.sections ?? []).reduce((sum, s) => sum + (s.toMm - s.fromMm), 0);
+    const computedLen = fullLen + secLen;
     sections.push({
       id: blk.id,
       ...(blk.name ? { name: blk.name } : {}),
       ...(computedLen > 0 ? { length: round(computedLen, 2) } : {}),
-      parts: [...blk.trackIds],
+      parts: memberIds,
     });
   }
 

@@ -12,6 +12,10 @@
       "$ref": "common.schema.json#/$defs/version",
       "description": "OpenModelRail schema version (e.g. 0.1.0)."
     },
+    "revision": {
+      "$ref": "common.schema.json#/$defs/revision",
+      "description": "Optional immutable catalog data revision (e.g. 2026.12.1) for reproducible references."
+    },
     "kind": {
       "const": "prototype-catalog",
       "description": "Document type discriminator fixed to 'prototype-catalog'."

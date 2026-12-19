@@ -65,7 +65,7 @@ The validator enforces that every `prov` key is a valid schema path and every un
 
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
-| `omrail`, `kind`, `id`, `name`, `lang`, `i18n`, `license`, `maker`, `extensions` | — | — | Standard envelope (`kind: "vehicle-catalog"`). |
+| `omrail`, `revision`, `kind`, `id`, `name`, `lang`, `i18n`, `license`, `maker`, `extensions` | — | — | Standard envelope (`kind: "vehicle-catalog"`, optional immutable data `revision`). |
 | `scale`, `scaleRatio`, `gaugeMm`, `powerSystem` | — | `scale`, `scaleRatio` | Scale code, denominator, track gauge (mm), and electrical system. |
 | `note` | string | no | Scope note summarizing catalog coverage. |
 | `defaults.coupler` | string | no | Default coupler standard applied when omitted on a unit (e.g. `NEM 355`). |

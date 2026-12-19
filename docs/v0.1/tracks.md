@@ -83,6 +83,7 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `omrail` | string | yes | Schema version (`0.1.0`). |
+| `revision` | string | no | Optional immutable catalog data revision (e.g. `2026.12.1`) pinned by layout `catalogRefs`. |
 | `kind` | `"track-system"` | yes | Document discriminator. |
 | `id` | slug | yes | Unique system slug used as ID namespace (e.g. `minitrix-n`). |
 | `name` | string | yes | Display name in `lang`. |
@@ -269,8 +270,8 @@ Contains a straight (`104.2 mm`), a curve (`R=194.6 mm`, `30°`), and a left tur
           }
         ],
         "states": [
-          { "id": "straight", "name": "Main", "activePaths": [0] },
-          { "id": "diverging", "name": "Branch", "activePaths": [1] }
+          { "id": "straight", "name": "Main", "activePaths": ["p0"] },
+          { "id": "diverging", "name": "Branch", "activePaths": ["p1"] }
         ]
       },
       "electric": { "frogType": "POLARIZED", "driveAddresses": 1, "driveIncluded": false },

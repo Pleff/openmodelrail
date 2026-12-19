@@ -37,6 +37,7 @@ test("all v0.1 JSON schemas compile cleanly", () => {
 test("all repository data files pass schema, semantic, and geometry validation", () => {
   const summary = validateRepository(REPO_ROOT);
   assert.equal(summary.errors.length, 0, JSON.stringify(summary.errors.slice(0, 10), null, 2));
+  assert.equal(summary.warnings.length, 0, JSON.stringify(summary.warnings.slice(0, 10), null, 2));
   assert.equal(summary.trackCatalogs, 8);
   assert.equal(summary.compatibilityFiles, 1);
   assert.equal(summary.prototypeCatalogs, 2);
@@ -63,6 +64,7 @@ test("rejects broken port reference in track geometry", () => {
         ports: [{ id: "a", x: 0, y: 0, headingDeg: 180 }],
         paths: [
           {
+            id: "p0",
             from: "a",
             to: "missing",
             lengthMm: 100,
@@ -148,6 +150,7 @@ test("rejects drifted through-path endpoint in track geometry", () => {
         ],
         paths: [
           {
+            id: "p0",
             from: "a",
             to: "b",
             lengthMm: 102,
@@ -221,6 +224,7 @@ test("rejects path lengthMm mismatch against segments", () => {
         ],
         paths: [
           {
+            id: "p0",
             from: "a",
             to: "b",
             lengthMm: 95,
@@ -263,6 +267,7 @@ test("validates cubic bezier track geometry and rejects drift or length mismatch
         ],
         paths: [
           {
+            id: "p0",
             from: "a",
             to: "b",
             lengthMm: 102.39,
@@ -297,6 +302,7 @@ test("validates cubic bezier track geometry and rejects drift or length mismatch
         ],
         paths: [
           {
+            id: "p0",
             from: "a",
             to: "b",
             lengthMm: 95,
@@ -502,6 +508,108 @@ test("validates appearance spans, steam rules, and livery schema", () => {
   assert.ok(badErrs.some((e) => e.message.includes("appearance.bogies[0]")));
   assert.ok(badErrs.some((e) => e.message.includes("tenderStyle must be 'NONE' for STEAM_TANK")));
   assert.ok(badErrs.some((e) => e.message.includes("locoFraction must be < 1 for STEAM_TENDER")));
+});
+
+test("enforces v0.2 design review rules (pathId, stateId, profiles, catalogRefs, ports, sections, block warnings)", () => {
+  const geomErrs: Array<{ file: string; message: string; code?: string }> = [];
+  checkTrackGeometry(
+    {
+      id: "t:sw",
+      article: "sw",
+      kind: "TURNOUT",
+      geometry: {
+        ports: [
+          { id: "a", x: 0, y: 0, headingDeg: 180 },
+          { id: "b", x: 100, y: 0, headingDeg: 0 },
+        ],
+        paths: [
+          { id: "main", from: "a", to: "b", lengthMm: 100, segments: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }] },
+          { id: "main", from: "a", to: "b", lengthMm: 100, segments: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }] },
+        ],
+        states: [{ id: "straight", activePaths: ["missing-path"] }],
+      },
+    },
+    "sw.omrail.json",
+    geomErrs
+  );
+  assert.ok(geomErrs.some((e) => e.code === "E_DUPLICATE_PATH_ID"));
+  assert.ok(geomErrs.some((e) => e.code === "E_UNKNOWN_PATH_ID"));
+
+  const turnoutItem = {
+    id: "cat:sw1",
+    article: "sw1",
+    kind: "TURNOUT",
+    geometry: {
+      ports: [
+        { id: "a", x: 0, y: 0, headingDeg: 180 },
+        { id: "b", x: 100, y: 0, headingDeg: 0 },
+        { id: "c", x: 100, y: -20, headingDeg: -15 },
+      ],
+      paths: [
+        { id: "main", from: "a", to: "b", lengthMm: 100, segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }] },
+        { id: "branch", from: "a", to: "c", lengthMm: 101.98, segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 100, y: -20 } }] },
+      ],
+      states: [
+        { id: "straight", activePaths: ["main"] },
+        { id: "diverging", activePaths: ["branch"] },
+      ],
+    },
+  };
+
+  const errs: Array<{ file: string; message: string; code?: string }> = [];
+  const warns: Array<{ file: string; message: string; code?: string }> = [];
+  checkLayout(
+    {
+      profiles: { required: ["digital"] },
+      catalogRefs: [
+        { id: "cat", revision: "2026.01.1" },
+        { id: "cat", revision: "2026.01.1" },
+      ],
+      tracks: [
+        { id: "t1", trackRef: "cat:sw1", pose: { x: 0, y: 0, headingDeg: 0 }, portHeightsMm: { b: 0 } },
+        { id: "t2", trackRef: "cat:sw1", pose: { x: 105, y: 0, headingDeg: 0 }, portHeightsMm: { a: 3 } },
+      ],
+      connections: [
+        { a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "a" } },
+        { a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "c" } },
+      ],
+      heightPoints: [{ trackId: "t1", pathId: "main", offsetMm: 120, heightMm: 5 }],
+      digital: {
+        blocks: [
+          { id: "b1", trackIds: ["t1"], feedbackAddress: 1 },
+          { id: "b2", trackIds: ["t1"], feedbackAddress: 2 },
+          { id: "b3", sections: [{ trackId: "t1", pathId: "main", fromMm: 60, toMm: 40 }] },
+        ],
+        routes: [
+          {
+            id: "r1",
+            from: { trackId: "t1", port: "a" },
+            to: { trackId: "t1", port: "b" },
+            settings: [{ trackId: "t1", stateId: "straight", pathId: "branch" }],
+          },
+        ],
+      },
+      trains: [{ id: "z1", vehicles: [] }],
+    },
+    "layout-v02.omrail.json",
+    new Set(["cat:sw1"]),
+    errs,
+    undefined,
+    new Map([["cat:sw1", turnoutItem]]),
+    new Map([["cat", "2026.12.1"]]),
+    warns
+  );
+  assert.ok(errs.some((e) => e.code === "E_MISSING_TOPOLOGY_PROFILE"));
+  assert.ok(errs.some((e) => e.code === "E_UNDECLARED_PROFILE" && e.message.includes("rolling-stock")));
+  assert.ok(errs.some((e) => e.code === "E_DUPLICATE_CATALOG_REF"));
+  assert.ok(errs.some((e) => e.code === "E_CATALOG_REVISION_MISMATCH"));
+  assert.ok(errs.some((e) => e.code === "E_PORT_REUSED"));
+  assert.ok(errs.some((e) => e.code === "E_PORT_HEIGHT_MISMATCH"));
+  assert.ok(errs.some((e) => e.code === "E_OFFSET_OUT_OF_RANGE"));
+  assert.ok(errs.some((e) => e.code === "E_INVALID_SECTION_RANGE"));
+  assert.ok(errs.some((e) => e.code === "E_PATH_NOT_ACTIVE_IN_STATE"));
+  assert.ok(warns.some((w) => w.code === "W_PORT_POSITION_DRIFT"));
+  assert.ok(warns.some((w) => w.code === "W_DUPLICATE_BLOCK_TRACKS"));
 });
 
 test("all json omrail-example blocks in docs/v0.1/*.md pass schema and semantic validation", () => {

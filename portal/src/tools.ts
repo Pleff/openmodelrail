@@ -180,10 +180,18 @@ export function validateOmrailClient(doc: Record<string, unknown>): string[] {
       }
       if (tr.levelId && !levelIds.has(tr.levelId)) errs.push(`track '${tr.id}': unknown levelId '${tr.levelId}'.`);
     }
-    for (const c of (doc.connections as Array<{ a: { trackId: string }; b: { trackId: string } }> | undefined) ?? []) {
+    const usedPorts = new Map<string, number>();
+    const conns = (doc.connections as Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string } }> | undefined) ?? [];
+    conns.forEach((c, ci) => {
       if (!placedIds.has(c.a.trackId) && !c.a.trackId.startsWith("#")) errs.push(`connection: unknown trackId '${c.a.trackId}'.`);
       if (!placedIds.has(c.b.trackId) && !c.b.trackId.startsWith("#")) errs.push(`connection: unknown trackId '${c.b.trackId}'.`);
-    }
+      for (const end of [c.a, c.b]) {
+        if (end.trackId.startsWith("#")) continue;
+        const pk = `${end.trackId}:${end.port}`;
+        if (usedPorts.has(pk)) errs.push(`connections[${ci}]: port '${pk}' already used in connections[${usedPorts.get(pk)}].`);
+        else usedPorts.set(pk, ci);
+      }
+    });
     const groupIds = new Set<string>();
     for (const g of (doc.groups as Array<{ id: string; trackIds: string[] }> | undefined) ?? []) {
       if (groupIds.has(g.id)) errs.push(`group: duplicate id '${g.id}'.`);

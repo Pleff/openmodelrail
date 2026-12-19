@@ -63,8 +63,8 @@ const EXAMPLE_TRACK = JSON.stringify(
         { id: "p0", from: "a", to: "b", lengthMm: 112.6, segments: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 112.6, y: 0 } }] },
       ],
       states: [
-        { id: "straight", name: "Main", activePaths: [0] },
-        { id: "diverging", name: "Branch", activePaths: [1] },
+        { id: "straight", name: "Main", activePaths: ["p0"] },
+        { id: "diverging", name: "Branch", activePaths: ["p1"] },
       ],
     },
     electric: { frogType: "INSULATED", driveAddresses: 1 },
@@ -149,7 +149,7 @@ const EXAMPLE_LAYOUT = JSON.stringify(
     scale: "N",
     scaleRatio: 160,
     gaugeMm: 9.0,
-    profiles: ["topology", "digital", "rolling-stock", "scenery"],
+    profiles: { required: ["topology"], optional: ["digital", "rolling-stock", "scenery"] },
     board: { xMm: -50, yMm: -80, widthMm: 320, depthMm: 160 },
     tracks: [
       { id: "t1", trackRef: "minitrix-n:14904", pose: { x: 0, y: 0, headingDeg: 0 } },

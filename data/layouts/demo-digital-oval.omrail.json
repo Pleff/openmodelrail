@@ -1,6 +1,12 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/layout.schema.json",
   "omrail": "0.1.0",
+  "catalogRefs": [
+    {
+      "id": "minitrix-n",
+      "revision": "2026.12.1"
+    }
+  ],
   "kind": "layout",
   "id": "demo-digital-oval",
   "name": "05 Digital, Züge & Betrieb",
@@ -15,12 +21,16 @@
   "scaleRatio": 160,
   "gaugeMm": 9,
   "powerSystem": "2L-DC",
-  "profiles": [
-    "topology",
-    "digital",
-    "rolling-stock",
-    "scenery"
-  ],
+  "profiles": {
+    "required": [
+      "topology"
+    ],
+    "optional": [
+      "digital",
+      "rolling-stock",
+      "scenery"
+    ]
+  },
   "board": {
     "xMm": -350,
     "yMm": -140,
@@ -919,6 +929,18 @@
     "isolations": [
       {
         "a": {
+          "trackId": "t1",
+          "port": "b"
+        },
+        "b": {
+          "trackId": "t47",
+          "port": "b"
+        },
+        "rails": "SINGLE",
+        "railSide": "RIGHT"
+      },
+      {
+        "a": {
           "trackId": "t3",
           "port": "b"
         },
@@ -926,18 +948,32 @@
           "trackId": "t4",
           "port": "a"
         },
-        "rails": "BOTH"
+        "rails": "SINGLE",
+        "railSide": "RIGHT"
       },
       {
         "a": {
-          "trackId": "t5",
+          "trackId": "t10",
           "port": "b"
         },
         "b": {
-          "trackId": "t6",
+          "trackId": "t11",
           "port": "a"
         },
-        "rails": "BOTH"
+        "rails": "SINGLE",
+        "railSide": "RIGHT"
+      },
+      {
+        "a": {
+          "trackId": "t14",
+          "port": "b"
+        },
+        "b": {
+          "trackId": "t15",
+          "port": "a"
+        },
+        "rails": "SINGLE",
+        "railSide": "RIGHT"
       }
     ],
     "feeders": [
@@ -949,105 +985,26 @@
     "blocks": [
       {
         "id": "blk1",
+        "name": "Block Unten",
+        "feedbackAddress": 1,
         "trackIds": [
           "t3",
           "t44",
           "t45",
           "t46",
-          "t47",
-          "t1",
-          "t20",
-          "t41",
-          "t19",
-          "t43",
-          "t51",
-          "t18",
-          "t42",
-          "t50",
-          "t17",
-          "t40",
-          "t49",
-          "t16",
-          "t39",
-          "t48",
-          "t15",
-          "t38",
-          "t25",
-          "t14",
-          "t37",
-          "t26",
-          "t13",
-          "t36",
-          "t27",
-          "t12",
-          "t35",
-          "t28",
-          "t11",
-          "t34",
-          "t29",
-          "t10",
-          "t33",
-          "t30",
-          "t9",
-          "t32",
-          "t31",
-          "t8",
-          "t7",
-          "t6"
-        ],
-        "name": "Block Unten",
-        "feedbackAddress": 1
+          "t47"
+        ]
       },
       {
         "id": "blk2",
+        "name": "Block Oben",
+        "feedbackAddress": 2,
         "trackIds": [
           "t13",
-          "t12",
-          "t14",
           "t11",
-          "t15",
-          "t10",
-          "t16",
-          "t9",
-          "t17",
-          "t8",
-          "t18",
-          "t7",
-          "t19",
-          "t6",
-          "t20",
-          "t1",
-          "t41",
-          "t47",
-          "t43",
-          "t51",
-          "t46",
-          "t42",
-          "t50",
-          "t45",
-          "t40",
-          "t49",
-          "t44",
-          "t39",
-          "t48",
-          "t3",
-          "t38",
-          "t25",
-          "t37",
-          "t26",
-          "t36",
-          "t27",
-          "t35",
-          "t28",
-          "t34",
-          "t29",
-          "t33",
-          "t30",
-          "t32",
-          "t31"
-        ],
-        "name": "Block Oben",
-        "feedbackAddress": 2
+          "t12",
+          "t14"
+        ]
       }
     ],
     "turnouts": [
@@ -1088,6 +1045,27 @@
         "address": 102,
         "name": "E1"
       }
+    ],
+    "routes": [
+      {
+        "id": "r1",
+        "name": "Durchfahrt Unten",
+        "from": {
+          "trackId": "t20",
+          "port": "b"
+        },
+        "to": {
+          "trackId": "t3",
+          "port": "b"
+        },
+        "settings": [
+          {
+            "trackId": "t1",
+            "stateId": "straight",
+            "pathId": "p0"
+          }
+        ]
+      }
     ]
   },
   "trains": [
@@ -1106,7 +1084,7 @@
         "allowReverse": false,
         "stops": [
           {
-            "blockId": "blk1",
+            "blockId": "blk2",
             "trackId": "t12",
             "name": "Bahnsteig 1",
             "dwellSeconds": 5,

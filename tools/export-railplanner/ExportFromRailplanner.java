@@ -456,26 +456,26 @@ public final class ExportFromRailplanner {
         int n = tt.paths().size();
         if (tt.kind() == TrackKind.TURNOUT && n >= 2) {
             if (n == 2) {
-                states.add(stateObj("straight", "Straight / Main", List.of(0)));
-                states.add(stateObj("diverging", "Diverging / Branch", List.of(1)));
+                states.add(stateObj("straight", "Straight / Main", List.of("p0")));
+                states.add(stateObj("diverging", "Diverging / Branch", List.of("p1")));
             } else {
                 for (int i = 0; i < n; i++) {
                     PathDef pd = tt.paths().get(i);
-                    states.add(stateObj("path-" + i, pd.from() + " to " + pd.to(), List.of(i)));
+                    states.add(stateObj("path-" + i, pd.from() + " to " + pd.to(), List.of("p" + i)));
                 }
             }
         } else if (tt.kind() == TrackKind.DOUBLE_SLIP && n == 4) {
-            states.add(stateObj("straight", "Straight (both routes)", List.of(0, 1)));
-            states.add(stateObj("curved", "Diverging (both slip routes)", List.of(2, 3)));
+            states.add(stateObj("straight", "Straight (both routes)", List.of("p0", "p1")));
+            states.add(stateObj("curved", "Diverging (both slip routes)", List.of("p2", "p3")));
             for (int i = 0; i < n; i++) {
                 PathDef pd = tt.paths().get(i);
-                states.add(stateObj(pd.from() + "-" + pd.to(), pd.from() + " to " + pd.to(), List.of(i)));
+                states.add(stateObj(pd.from() + "-" + pd.to(), pd.from() + " to " + pd.to(), List.of("p" + i)));
             }
         }
         return states;
     }
 
-    private static Map<String, Object> stateObj(String id, String name, List<Integer> activePaths) {
+    private static Map<String, Object> stateObj(String id, String name, List<String> activePaths) {
         Map<String, Object> s = new LinkedHashMap<>();
         s.put("id", id);
         s.put("name", name);
@@ -1083,7 +1083,20 @@ public final class ExportFromRailplanner {
         out.put("scaleRatio", 160);
         out.put("gaugeMm", 9.0);
         out.put("powerSystem", "2L-DC");
-        out.put("profiles", profiles);
+        List<Object> catRefsOut = new ArrayList<>();
+        for (String cid : catalogRefs) {
+            Map<String, Object> cr = new LinkedHashMap<>();
+            cr.put("id", cid);
+            cr.put("revision", "2026.12.1");
+            catRefsOut.add(cr);
+        }
+        out.put("catalogRefs", catRefsOut);
+        Map<String, Object> profilesOut = new LinkedHashMap<>();
+        profilesOut.put("required", List.of("topology"));
+        List<String> optProfiles = new ArrayList<>();
+        for (String p : profiles) if (!"topology".equals(p)) optProfiles.add(p);
+        if (!optProfiles.isEmpty()) profilesOut.put("optional", optProfiles);
+        out.put("profiles", profilesOut);
 
         if (plan.get("board") instanceof Map<?, ?> bm) {
             Map<String, Object> boardOut = new LinkedHashMap<>();
@@ -1214,7 +1227,7 @@ public final class ExportFromRailplanner {
                 if (hm.get("z") instanceof Number z) h.put("heightMm", round(z.doubleValue()));
                 else if (hm.get("heightMm") instanceof Number z2) h.put("heightMm", round(z2.doubleValue()));
                 if (hm.get("s") instanceof Number s) h.put("offsetMm", round(s.doubleValue()));
-                if (hm.get("path") instanceof Number p) h.put("pathIndex", p.intValue());
+                if (hm.get("path") instanceof Number p) h.put("pathId", "p" + p.intValue());
                 hpOut.add(h);
             }
             out.put("heightPoints", hpOut);
@@ -1467,7 +1480,9 @@ public final class ExportFromRailplanner {
                         Map<String, Object> sm = (Map<String, Object>) stgo;
                         Map<String, Object> st = new LinkedHashMap<>();
                         st.put("trackId", sm.get("trackId"));
-                        st.put("pathIndex", ((Number) sm.get("path")).intValue());
+                        int pi = ((Number) sm.get("path")).intValue();
+                        st.put("stateId", pi == 0 ? "straight" : pi == 1 ? "diverging" : "path-" + pi);
+                        st.put("pathId", "p" + pi);
                         settingsOut.add(st);
                     }
                 }

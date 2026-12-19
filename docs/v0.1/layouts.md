@@ -7,33 +7,45 @@ Back to: [Format Overview](README.md)
 
 ## Modular Profiles
 
-Not every tool supports scenery, construction woodwork, or train schedules. Every `layout` therefore declares its included **`profiles`**:
+Not every tool supports scenery, construction woodwork, or train schedules. Every `layout` declares its **`profiles`** as `{ required, optional? }`:
+* **`required`**: profiles essential for a complete import (must include **`topology`**). If a reader does not understand a required profile, it should reject full import with a clear diagnostic.
+* **`optional`**: profiles that consumers may ignore while **preserving their data on save**. External extensions can use namespaced profile IDs (`vendor:profile`).
 
-| Profile | Enables | Typical Consumer |
+| Core Profile | Enables | Typical Consumer |
 | --- | --- | --- |
 | `topology` | `tracks`, `connections`, `customTracks`, `levels`, `heightPoints`, `board` | All planners, 3D viewers, controllers |
 | `digital` | `digital` (`isolations`, `feeders`, `blocks`, `turnouts`, `signals`, `routes`) | Layout control software (hand-off from planner!) |
 | `rolling-stock` | `trains` (global vehicle IDs, `dccAddress`, `flippedIndices`, `schedule`) | Control software, simulators |
-| `scenery` | `scenery` (e.g. `buildings` including platform IDs referenced by schedules) | Planners, 3D viewers |
+| `scenery` | `scenery` (`terrain`, `buildings`, `roads`, `areas`) | Planners, 3D viewers |
 | `construction` | Optional substructure/benchwork metadata (via `extensions` or future profile) | Woodworking / 3D printing tools |
+
+---
+
+## Reproducible Catalog Binding & Object Identity
+
+* **`catalogRefs`:** Optional array of `{ id, revision?, sha256? }` pinning exact track catalog revisions used by `tracks[].trackRef`. **Hybrid exports** keep both `catalogRefs` and embedded `customTracks` (embedded definitions win when offline; missing pinned revisions should be flagged instead of silently substituting changed geometry).
+* **Stable IDs across re-exports:** Moving, rotating, or renaming an object keeps its `id` (and optional `guid`); duplicating creates a new ID; deleted IDs should not be reused.
 
 ---
 
 ## Key Layout Sections
 
-* **`catalogRefs`:** List of track system IDs used by `tracks[].trackRef` (e.g. `["minitrix-n", "peco-code55-n"]`).
 * **`board`:** Rectangular bounding area `{ xMm, yMm, widthMm, depthMm }` plus optional polygon `outline`.
-* **`levels`, `heightPoints` & `groups`:** Minimal 3-tier elevation model (`portHeightsMm` > `levels[].heightMm` via `levelId` > `0 mm`, plus `heightPoints[]` as planner design constraints) and independent logical track groups (`id`, `name`, optional `colorHex`, `trackIds[]`; a track may belong to multiple groups).
+* **`levels`, `heightPoints` & `groups`:** Minimal 3-tier elevation model (`portHeightsMm` > `levels[].heightMm` via `levelId` > `0 mm`, plus `heightPoints[]` anchored by `trackId` and optional `pathId` / `offsetMm`).
+  * Elevations are measured at **railhead top** relative to `0 mm`; distances (`offsetMm`, `fromMm`, `toMm`) are measured along the **horizontal centerline**.
+  * Default interpolation between elevation constraints is **linear**; connected ports defining `portHeightsMm` are checked within **`0.5 mm`** tolerance.
+  * When both `terrain.heightGrid` and `terrain.contours` are present, **`heightGrid` is authoritative** for 3D viewers/CNC/printing (`contours` capture 2D planner intent).
+  * Independent logical track groups (`id`, `name`, optional `colorHex`, `trackIds[]`; a track may belong to multiple groups).
 * **`customTracks`:** Embedded `trackItem` definitions using the `custom:` namespace so layouts with homemade/custom geometry stay 100% self-contained.
-* **`tracks`:** Placed instances referencing a `trackRef` plus `pose: { x, y, headingDeg }`. For flex, bent, or adjustable tracks, **`segments`** provides the single universal resolved geometry override (no duplicate `bendDeg`/`flexPoints`/`lengthMm` fields). Turntables keep `turntableExitsDeg` and `turntableBridgeDeg`.
-* **`connections`:** Explicit graph edges connecting `{ trackId, port }` pairs.
+* **`tracks`:** Placed instances referencing a `trackRef` plus `pose: { x, y, headingDeg }`. For flex, bent, or adjustable tracks, **`segments`** provides the single universal resolved geometry override. Turntables keep `turntableExitsDeg` and `turntableBridgeDeg`.
+* **`connections`:** Explicit graph edges connecting `{ trackId, port }` pairs (each port may appear in at most one connection).
 * **`digital`:**
-  * `isolations`: rail cuts at a joint with `rails: "SINGLE" | "BOTH"` (single-rail for current occupancy detection, double-rail for booster boundaries or reverse loops).
+  * `isolations`: rail cuts at a joint with `rails: "SINGLE" | "BOTH"` and optional `railSide: "LEFT" | "RIGHT" | "UNKNOWN"` (facing from `a` toward `b` for single-rail cuts).
   * `feeders`: list of `trackId`s wired to track bus power.
-  * `blocks`: logical blocks explicitly listing member `trackIds: string[]`, plus `id`, optional `name`, `feedbackAddress`, `feedbackBus`. (Block length derives directly from `trackIds`.)
+  * `blocks`: logical blocks listing full `trackIds[]` and/or sub-track **`sections[]`** (`{ trackId, pathId?, fromMm, toMm }`, e.g. multiple occupancy detectors along one long flex track), plus `id`, optional `name`, `feedbackAddress`, `feedbackBus`.
   * `turnouts`: `trackId`, accessory `address`, `motorized` boolean, optional `decoderRef`.
   * `signals`: `id`, `at: { trackId, port }`, `signalSystem` (e.g. `"de-hv:system"`), `signalType`, `style` (`"SEMAPHORE" | "LIGHT"`), `distantOnMast`, `address`, `name`.
-  * `routes`: named routes from `from` to `to` with turnout `settings: [{ trackId, pathIndex }]`.
+  * `routes`: named routes from `from` to `to` with turnout `settings: [{ trackId, stateId, pathId? }]`.
 * **`trains`:** Consists referencing **global vehicle IDs** (e.g. `["minitrix-n:12264"]`), optional `dccAddress` (`1..10239`), `flippedIndices`, and `schedule`.
 
 ---
@@ -48,14 +60,15 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `description` | string | no | Free-text summary of the layout plan, era, or operating concept. |
 | `createdBy` | object | no | Exporting tool metadata `{ app, version? }`. |
 | `scale`, `scaleRatio`, `gaugeMm`, `powerSystem` | — | `scale`, `scaleRatio`, `gaugeMm` | Scale code, denominator, gauge (mm), and power system. |
-| `profiles` | enum[] | yes | Populated feature layers: `topology`, `digital`, `rolling-stock`, `scenery`, `construction`. |
+| `profiles` | object | yes | `{ required, optional? }` — `required` must contain `topology`; `optional` lists ignorable profiles preserved on save. External profiles may use `vendor:name`. |
+| `catalogRefs` | object[] | no | Pinned track catalog dependencies (`id`, optional `revision`, optional `sha256` hex digest) for reproducible imports across catalog updates. |
 | `board` | object | no | `{ xMm, yMm, widthMm, depthMm, outline? }` — baseboard footprint in world mm (`outline` is optional polygon `vec2[]`). |
 | `levels` | object[] | no | Named elevation levels `{ id?, name, heightMm }` relative to `0 mm`. |
 | `groups` | object[] | no | Named logical track groups `{ id, name, colorHex?, trackIds[] }` independent of elevation levels (a track may belong to multiple groups). |
 | `customTracks` | `trackItem[]` | no | Embedded self-contained custom track definitions (`custom:<article>`). |
 | `tracks` | `placedTrack[]` | yes | All placed track instances. |
 | `connections` | `connection[]` | no | Explicit `{ a: trackEnd, b: trackEnd }` joint edges. |
-| `heightPoints` | object[] | no | Elevation constraints (`additionalProperties: false`): `trackId`, optional `pathIndex` (0-based), optional `offsetMm` (distance from path start), and `heightMm`. |
+| `heightPoints` | object[] | no | Elevation constraints (`additionalProperties: false`): `trackId`, optional `pathId` (stable path ID), optional `offsetMm` (distance from path start), and `heightMm`. |
 | `digital` | `digitalLayer` | no | Wiring, occupancy blocks, signals, turnouts, and routes. |
 | `trains` | `train[]` | no | Configured train consists, DCC addresses, and schedules. |
 | `scenery` | object | no | Optional universal scenery layer (`additionalProperties: false`) — see `scenery` Layer table below. |
@@ -82,13 +95,14 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
-| `isolations[]` | object | no | `{ a: trackEnd, b: trackEnd, rails: "SINGLE" \| "BOTH" }`. |
+| `isolations[]` | object | no | `{ a: trackEnd, b: trackEnd, rails: "SINGLE" \| "BOTH", railSide?: "LEFT" \| "RIGHT" \| "UNKNOWN" }` (`railSide` faces from `a` toward `b`). |
 | `feeders[]` | string[] | no | List of `trackId`s connected to track bus power feeds. |
-| `blocks[]` | object | no | `{ id, trackIds, name?, feedbackAddress?, feedbackBus? }` — explicit list of placed track IDs inside the isolated block. |
+| `blocks[]` | object | no | `{ id, trackIds?, sections?, name?, feedbackAddress?, feedbackBus? }` — at least one of `trackIds` or `sections` is required. |
+| `blocks[].sections[]` | object[] | no | Sub-track intervals `{ trackId, pathId?, fromMm, toMm }` (`fromMm < toMm`) along horizontal centerline. |
 | `turnouts[]` | object | no | `{ trackId, address?, motorized?, decoderRef? }`. |
 | `signals[]` | object | no | `{ id, at: trackEnd, signalSystem?, signalType, style?: "SEMAPHORE" \| "LIGHT", distantOnMast?, address?, name? }`. **`at` applies to trains traveling along `trackId` toward `port`.** |
 | `routes[]` | object | no | `{ id, name?, from: trackEnd, to: trackEnd, settings }` — interlocked train route. |
-| `settings` | object[] | yes | Required switch positions `{ trackId, pathIndex }` along a route. **`pathIndex` is the 0-based index into `geometry.paths`.** |
+| `settings` | object[] | yes | Required switch positions `{ trackId, stateId, pathId? }` along a route (`stateId` references `geometry.states[].id`; optional `pathId` must be active in `stateId`). |
 
 ### `trains[]` Object
 
@@ -146,7 +160,13 @@ This example embeds both a `custom:` straight track and a cubic `bezier` flex tr
   "scaleRatio": 160,
   "gaugeMm": 9.0,
   "powerSystem": "2L-DC",
-  "profiles": ["topology", "digital", "rolling-stock", "scenery"],
+  "catalogRefs": [
+    { "id": "minitrix-n", "revision": "2026.12.1" }
+  ],
+  "profiles": {
+    "required": ["topology"],
+    "optional": ["digital", "rolling-stock", "scenery"]
+  },
   "board": { "xMm": -50, "yMm": -80, "widthMm": 420, "depthMm": 180 },
   "levels": [
     { "id": "L0", "name": "Base Level", "heightMm": 0 },
@@ -245,19 +265,27 @@ This example embeds both a `custom:` straight track and a cubic `bezier` flex tr
     }
   ],
   "heightPoints": [
-    { "trackId": "t2", "pathIndex": 0, "offsetMm": 50, "heightMm": 1.25 }
+    { "trackId": "t2", "pathId": "p0", "offsetMm": 50, "heightMm": 1.25 }
   ],
   "digital": {
     "isolations": [
       {
         "a": { "trackId": "t1", "port": "b" },
         "b": { "trackId": "t2", "port": "a" },
-        "rails": "SINGLE"
+        "rails": "SINGLE",
+        "railSide": "RIGHT"
       }
     ],
     "feeders": ["t1"],
     "blocks": [
-      { "id": "blk1", "trackIds": ["t1"], "name": "Platform 1", "feedbackAddress": 1, "feedbackBus": "S88N" }
+      {
+        "id": "blk1",
+        "trackIds": ["t1"],
+        "sections": [{ "trackId": "t2", "pathId": "p0", "fromMm": 0, "toMm": 50 }],
+        "name": "Platform 1",
+        "feedbackAddress": 1,
+        "feedbackBus": "S88N"
+      }
     ],
     "signals": [
       {

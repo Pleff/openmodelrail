@@ -38,6 +38,7 @@ Every `silhouette` uses a minimal, livery-tintable SVG coordinate frame:
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `omrail` | string | yes | Schema version (`0.1.0`). |
+| `revision` | string | no | Optional immutable catalog data revision (e.g. `2026.12.1`). |
 | `kind` | `"prototype-catalog"` | yes | Document discriminator. |
 | `id` | slug | yes | Unique namespace prefix for prototype IDs (e.g. `de-rail`). |
 | `name` | string | yes | Display name of the prototype catalog. |

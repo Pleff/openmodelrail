@@ -27,7 +27,7 @@ interface ApiIndexEntry {
   itemCount?: number;
   articleCount?: number;
   trackCount?: number;
-  profiles?: string[];
+  profiles?: { required: string[]; optional?: string[] } | string[];
   url: string;
   sha256: string;
 }
@@ -1187,7 +1187,7 @@ async function showLayout(url: string): Promise<void> {
       description?: string;
       scale: string;
       gaugeMm: number;
-      profiles: string[];
+      profiles: { required: string[]; optional?: string[] } | string[];
       levels?: Array<{ id?: string; name: string; heightMm: number }>;
       groups?: Array<{ id: string; name: string; colorHex?: string; trackIds: string[] }>;
       heightPoints?: Array<{ trackId: string; heightMm: number }>;
@@ -1233,7 +1233,7 @@ async function showLayout(url: string): Promise<void> {
           <span class="pill pill-mono pill-accent">${esc(layout.id)}</span>
           <h2>${esc(layout.name)}</h2>
           <div class="pill-row">
-            ${layout.profiles.map((p) => `<span class="pill">${esc(p)}</span>`).join("")}
+            ${(Array.isArray(layout.profiles) ? layout.profiles : [...layout.profiles.required, ...(layout.profiles.optional ?? [])]).map((p) => `<span class="pill">${esc(p)}</span>`).join("")}
             ${catalogSlugs.map((c) => `<span class="pill pill-mono">${esc(c)}</span>`).join("")}
           </div>
           ${layout.description ? `<p style="font-size:13px;color:var(--muted);margin:8px 0 0">${esc(layout.description)}</p>` : ""}

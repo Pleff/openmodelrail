@@ -22,7 +22,7 @@ export interface OmrailPort {
 }
 
 export interface OmrailPath {
-  id?: string;
+  id: string;
   from: string;
   to: string;
   lengthMm: number;
@@ -32,7 +32,7 @@ export interface OmrailPath {
 export interface OmrailTrackState {
   id: string;
   name?: string;
-  activePaths: number[];
+  activePaths: string[];
 }
 
 export type OmrailTrackKind =
@@ -78,10 +78,22 @@ export interface OmrailPlacedTrack {
 
 export interface OmrailBlock {
   id: string;
-  trackIds: string[];
+  trackIds?: string[];
+  sections?: Array<{ trackId: string; pathId?: string; fromMm: number; toMm: number }>;
   name?: string;
   feedbackAddress?: number;
   feedbackBus?: string;
+}
+
+export interface OmrailProfiles {
+  required: string[];
+  optional?: string[];
+}
+
+export interface OmrailCatalogRef {
+  id: string;
+  revision?: string;
+  sha256?: string;
 }
 
 export interface OmrailLayoutDoc {
@@ -98,14 +110,20 @@ export interface OmrailLayoutDoc {
   scaleRatio: number;
   gaugeMm: number;
   powerSystem?: string;
-  profiles: Array<"topology" | "digital" | "rolling-stock" | "scenery" | "construction">;
+  profiles: OmrailProfiles;
+  catalogRefs?: OmrailCatalogRef[];
   board?: { xMm: number; yMm: number; widthMm: number; depthMm: number; outline?: Vec2[] };
   levels?: Array<{ id?: string; name: string; heightMm: number }>;
   customTracks?: OmrailTrackItem[];
   tracks: OmrailPlacedTrack[];
   connections?: Array<{ a: OmrailTrackEnd; b: OmrailTrackEnd }>;
   digital?: {
-    isolations?: Array<{ a: OmrailTrackEnd; b: OmrailTrackEnd; rails: "SINGLE" | "BOTH" }>;
+    isolations?: Array<{
+      a: OmrailTrackEnd;
+      b: OmrailTrackEnd;
+      rails: "SINGLE" | "BOTH";
+      railSide?: "LEFT" | "RIGHT" | "UNKNOWN";
+    }>;
     feeders?: string[];
     blocks?: OmrailBlock[];
     turnouts?: Array<{ trackId: string; address?: number; motorized?: boolean; decoderRef?: string }>;
@@ -124,7 +142,7 @@ export interface OmrailLayoutDoc {
       name?: string;
       from: OmrailTrackEnd;
       to: OmrailTrackEnd;
-      settings: Array<{ trackId: string; pathIndex: number }>;
+      settings: Array<{ trackId: string; stateId: string; pathId?: string }>;
     }>;
   };
 }

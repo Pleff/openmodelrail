@@ -25,12 +25,12 @@ export interface BrowserLayoutDoc extends LayoutDoc {
   scale: string;
   scaleRatio: number;
   gaugeMm: number;
-  profiles: string[];
+  profiles: { required: string[]; optional?: string[] };
   connections?: Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string } }>;
   digital?: {
-    isolations?: Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string }; rails: string }>;
+    isolations?: Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string }; rails: string; railSide?: string }>;
     feeders?: string[];
-    blocks?: Array<{ id: string; trackIds: string[]; name?: string; feedbackAddress?: number; feedbackBus?: string }>;
+    blocks?: Array<{ id: string; trackIds?: string[]; sections?: Array<{ trackId: string; pathId?: string; fromMm: number; toMm: number }>; name?: string; feedbackAddress?: number; feedbackBus?: string }>;
     turnouts?: Array<{ trackId: string; address?: number; motorized?: boolean; decoderRef?: string }>;
     signals?: Array<{ id: string; at: { trackId: string; port: string }; signalType: string; name?: string }>;
   };
@@ -568,7 +568,7 @@ export function omrifToOmrail(omrifDoc: Record<string, unknown>, nameHint?: stri
     const kind = mapOfficialKind(String(isOfficial ? (pa.type ?? "") : (part.type ?? "")), ports.length, drawSegs);
     const states =
       (kind === "TURNOUT" || kind === "THREE_WAY" || kind === "DOUBLE_SLIP" || kind === "SINGLE_SLIP") && paths.length >= 2
-        ? paths.map((p, idx) => ({ id: p.id ?? `s${idx}`, activePaths: [idx] }))
+        ? paths.map((p, idx) => ({ id: p.id || `s${idx}`, activePaths: [p.id] }))
         : undefined;
 
     customTracks.push({
@@ -643,7 +643,7 @@ export function omrifToOmrail(omrifDoc: Record<string, unknown>, nameHint?: stri
     scale: scaleInfo.scale,
     scaleRatio: scaleInfo.scaleRatio,
     gaugeMm: scaleInfo.gaugeMm,
-    profiles: blocks.length > 0 ? ["topology", "digital"] : ["topology"],
+    profiles: blocks.length > 0 ? { required: ["topology"], optional: ["digital"] } : { required: ["topology"] },
     board: {
       xMm: 0,
       yMm: 0,
@@ -729,12 +729,17 @@ export function omrailToOmrif(layoutDoc: BrowserLayoutDoc, lookup: Map<string, T
     if (a && b) connections.push([a, b]);
   }
 
-  const sections = (layoutDoc.digital?.blocks ?? []).map((b) => ({
-    id: b.id,
-    ...(b.name ? { name: b.name } : {}),
-    length: round(b.trackIds.reduce((s, id) => s + (trackLen.get(id) ?? 0), 0), 2),
-    parts: b.trackIds,
-  }));
+  const sections = (layoutDoc.digital?.blocks ?? []).map((b) => {
+    const ids = b.trackIds ?? [...new Set((b.sections ?? []).map((s) => s.trackId))];
+    const fullLen = (b.trackIds ?? []).reduce((s, id) => s + (trackLen.get(id) ?? 0), 0);
+    const secLen = (b.sections ?? []).reduce((s, sec) => s + (sec.toMm - sec.fromMm), 0);
+    return {
+      id: b.id,
+      ...(b.name ? { name: b.name } : {}),
+      length: round(fullLen + secLen, 2),
+      parts: ids,
+    };
+  });
 
   return {
     version: "1.0",

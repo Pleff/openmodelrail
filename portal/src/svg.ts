@@ -28,7 +28,7 @@ export interface PortDef {
 }
 
 export interface PathDef {
-  id?: string;
+  id: string;
   from: string;
   to: string;
   lengthMm: number;
@@ -43,7 +43,7 @@ export interface TrackItem {
   geometry: {
     ports: PortDef[];
     paths: PathDef[];
-    states?: Array<{ id: string; name?: string; activePaths: number[] }>;
+    states?: Array<{ id: string; name?: string; activePaths: string[] }>;
   };
 }
 
@@ -62,8 +62,14 @@ export interface LayoutDoc {
   tracks: PlacedTrack[];
   customTracks?: TrackItem[];
   digital?: {
-    isolations?: Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string }; rails: string }>;
-    blocks?: Array<{ id: string; trackIds: string[]; name?: string; feedbackAddress?: number }>;
+    isolations?: Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string }; rails: string; railSide?: string }>;
+    blocks?: Array<{
+      id: string;
+      trackIds?: string[];
+      sections?: Array<{ trackId: string; pathId?: string; fromMm: number; toMm: number }>;
+      name?: string;
+      feedbackAddress?: number;
+    }>;
     signals?: Array<{ id: string; at: { trackId: string; port: string }; signalType: string; name?: string }>;
   };
   scenery?: {
@@ -222,8 +228,8 @@ export function renderTrackSvg(item: TrackItem, activeStateIndex?: number): stri
 
   const pathEls: string[] = [];
   // Draw inactive paths first so active paths stand out on top
-  paths.forEach((p, idx) => {
-    const isActive = activeSet === null || activeSet.has(idx);
+  paths.forEach((p) => {
+    const isActive = activeSet === null || activeSet.has(p.id);
     if (!isActive) {
       const d = p.segments.map(segmentToSvgPath).join(" ");
       pathEls.push(
@@ -231,8 +237,8 @@ export function renderTrackSvg(item: TrackItem, activeStateIndex?: number): stri
       );
     }
   });
-  paths.forEach((p, idx) => {
-    const isActive = activeSet === null || activeSet.has(idx);
+  paths.forEach((p) => {
+    const isActive = activeSet === null || activeSet.has(p.id);
     if (isActive) {
       const d = p.segments.map(segmentToSvgPath).join(" ");
       // Subtle ballast bed line behind rail centerline
@@ -408,7 +414,7 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
   if (layout.digital?.blocks) {
     const placedLabels: Array<{ x: number; y: number }> = [];
     for (const b of layout.digital.blocks) {
-      const firstId = b.trackIds[0];
+      const firstId = b.trackIds?.[0] ?? b.sections?.[0]?.trackId;
       const pt = firstId ? placedMap.get(firstId) : undefined;
       if (pt && b.name) {
         const lx = pt.pose.x;

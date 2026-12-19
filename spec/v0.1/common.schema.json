@@ -9,6 +9,16 @@
       "description": "OpenModelRail specification version matching 0.1 or 0.1.x.",
       "pattern": "^0\\.1(\\.[0-9]+)?$"
     },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Immutable catalog data revision identifier (e.g. 2026.12.1) decoupled from the schema version."
+    },
+    "profileId": {
+      "type": "string",
+      "description": "Core profile name (e.g. topology, digital, rolling-stock, scenery, construction) or namespaced external profile (e.g. vendor:custom).",
+      "pattern": "^[a-z0-9][a-z0-9-]*(:[a-z0-9][a-z0-9-]*)?$"
+    },
     "slug": {
       "type": "string",
       "description": "Lowercase URL-safe identifier (letters, digits, hyphens).",
@@ -302,13 +312,13 @@
     "path": {
       "type": "object",
       "description": "Drivable centerline path between two ports (or stub when from equals to).",
-      "required": ["from", "to", "lengthMm", "segments"],
+      "required": ["id", "from", "to", "lengthMm", "segments"],
       "additionalProperties": false,
       "properties": {
         "id": {
           "type": "string",
           "minLength": 1,
-          "description": "Optional path identifier within the track item (e.g. p0, p1)."
+          "description": "Stable path identifier unique within the track item (e.g. p0, p1, main, branch)."
         },
         "from": {
           "type": "string",
@@ -351,8 +361,9 @@
         "activePaths": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "integer", "minimum": 0 },
-          "description": "0-based indices into geometry.paths that are drivable in this switch position."
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Stable path IDs referencing geometry.paths[].id that are drivable in this switch position."
         }
       }
     },

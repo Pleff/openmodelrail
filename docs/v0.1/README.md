@@ -187,13 +187,15 @@ Every field below is also documented inline via `"description"` in [`common.sche
 | `port.id` | string | yes | Unique port ID within track item (`a`, `b`, `c`, `d`, or `t0`/`t15` for turntables). |
 | `port.x`, `port.y` | number | yes | Local port coordinates on track centerline in mm. |
 | `port.headingDeg` | number | yes | **Outward** direction in degrees (direction in which the next connected track continues). |
-| `path.id` | string | no | Optional path ID (e.g. `p0`, `p1`). |
+| `path.id` | string | yes | Stable unique path ID within the track item (e.g. `p0`, `p1`, `main`, `branch`). |
 | `path.from`, `path.to` | string | yes | Start/end port IDs (`from === to` for stubs or turntable bridge `paths[0]`). |
 | `path.lengthMm` | number >= 0 | yes | Total centerline length in mm (sum of segment lengths). |
 | `path.segments` | `segment[]` | yes | Ordered connected `line`/`arc`/`bezier` primitives. |
 | `trackState.id` | string | yes | Unique switch state ID (e.g. `straight`, `diverging`). |
 | `trackState.name` | string | no | Human-readable label for the switch position. |
-| `trackState.activePaths` | int[] | yes | 0-based indices into `geometry.paths` active in this switch state. |
+| `trackState.activePaths` | string[] | yes | Stable path IDs (`geometry.paths[].id`) active in this switch state. |
+| `revision` | string | no | Optional immutable catalog data revision (e.g. `2026.12.1`) decoupled from schema version. |
+| `profileId` | string | — | Core profile name or namespaced external profile (`vendor:profile`). |
 | `trackGeometry.ports` | `port[]` | yes | All connectable ports of the track piece. |
 | `trackGeometry.paths` | `path[]` | yes | All drivable centerline paths through the track piece. |
 | `trackGeometry.states` | `trackState[]` | no | Optional switchable combinations of `paths`. |

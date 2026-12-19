@@ -1545,7 +1545,6 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   const trackCatalogIds = new Set<string>();
   const catalogRevisions = new Map<string, string>();
   const catalogChecksums = new Map<string, string>();
-  const loadedCatalogIds = new Set<string>();
   const allTrackItemIds = new Set<string>();
   const allTrackItems = new Map<string, TrackItemDoc>();
   const allPrototypeIds = new Set<string>();
@@ -1573,7 +1572,6 @@ export function validateRepository(repoRoot: string): ValidationSummary {
       continue;
     }
 
-    const fileSha = crypto.createHash("sha256").update(rawBuf).digest("hex");
 
     switch (doc.kind) {
       case "track-system": {
@@ -1582,8 +1580,8 @@ export function validateRepository(repoRoot: string): ValidationSummary {
         summary.trackItems += items.length;
         const cid = String(doc.id);
         trackCatalogIds.add(cid);
-        loadedCatalogIds.add(cid);
-        catalogChecksums.set(cid, fileSha);
+        // Layout catalogRefs pin tracks only. Vehicle catalogs can share the same ID.
+        catalogChecksums.set(cid, crypto.createHash("sha256").update(rawBuf).digest("hex"));
         if (typeof doc.revision === "string") catalogRevisions.set(cid, doc.revision);
         const ids = checkTrackCatalog(doc, rel, summary.errors);
         for (const id of ids) allTrackItemIds.add(id);
@@ -1598,10 +1596,6 @@ export function validateRepository(repoRoot: string): ValidationSummary {
       case "prototype-catalog": {
         summary.prototypeCatalogs++;
         summary.prototypeItems += (doc.prototypes as unknown[]).length;
-        const cid = String(doc.id);
-        loadedCatalogIds.add(cid);
-        catalogChecksums.set(cid, fileSha);
-        if (typeof doc.revision === "string") catalogRevisions.set(cid, doc.revision);
         const pids = checkPrototypeCatalog(doc, rel, summary.errors);
         for (const pid of pids) allPrototypeIds.add(pid);
         break;
@@ -1609,20 +1603,12 @@ export function validateRepository(repoRoot: string): ValidationSummary {
       case "vehicle-catalog": {
         summary.vehicleCatalogs++;
         summary.vehicleArticles += (doc.articles as unknown[]).length;
-        const cid = String(doc.id);
-        loadedCatalogIds.add(cid);
-        catalogChecksums.set(cid, fileSha);
-        if (typeof doc.revision === "string") catalogRevisions.set(cid, doc.revision);
         vehicleDocs.push({ file: rel, doc });
         break;
       }
       case "digital-catalog": {
         summary.digitalCatalogs++;
         summary.digitalItems += (doc.items as unknown[]).length;
-        const cid = String(doc.id);
-        loadedCatalogIds.add(cid);
-        catalogChecksums.set(cid, fileSha);
-        if (typeof doc.revision === "string") catalogRevisions.set(cid, doc.revision);
         checkDigitalCatalog(doc, rel, summary.errors);
         break;
       }
@@ -1681,7 +1667,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
       catalogRevisions,
       summary.warnings,
       catalogChecksums,
-      loadedCatalogIds,
+      trackCatalogIds,
       allVehicleArticles
     );
   }

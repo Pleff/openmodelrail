@@ -1,0 +1,597 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.20.1",
+  "kind": "prototype-catalog",
+  "id": "rail-plus",
+  "name": "Baureihen aus den Fahrzeugkatalogen – Ergänzungen",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "sources": {
+    "ref-es44ac": {
+      "type": "OTHER",
+      "title": "GE ES44AC – technische Daten",
+      "url": "https://loco-info.com/locomotive/13235?lng=en&t=type"
+    },
+    "ref-class-66": {
+      "type": "OTHER",
+      "title": "Class 66 – technische Daten",
+      "url": "https://dampflok-bilder.jimdofree.com/deutsche-diesellokomotiven/deutsche-bahn/class-66-77/"
+    },
+    "ref-class-77": {
+      "type": "OTHER",
+      "title": "Class 77 – technische Daten",
+      "url": "https://dampflok-bilder.jimdofree.com/deutsche-diesellokomotiven/deutsche-bahn/class-66-77/"
+    },
+    "ref-br-248": {
+      "type": "OTHER",
+      "title": "BR 248 – technische Daten",
+      "url": "https://dampflok-bilder.jimdofree.com/deutsche-diesellokomotiven/deutsche-bahn/vectron-de-dm/"
+    },
+    "ref-br-249": {
+      "type": "OTHER",
+      "title": "BR 249 – technische Daten",
+      "url": "https://dampflok-bilder.jimdofree.com/deutsche-diesellokomotiven/deutsche-bahn/vectron-de-dm/"
+    },
+    "ref-br-186": {
+      "type": "OTHER",
+      "title": "BR 186 – technische Daten",
+      "url": "https://railwiki.nl/index.php/Baureihe_186"
+    },
+    "ref-rh-1189": {
+      "type": "OTHER",
+      "title": "ÖBB 1189 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/BB%C3%96_1100"
+    },
+    "ref-eurodual": {
+      "type": "OTHER",
+      "title": "BR 159 / 2159 – technische Daten",
+      "url": "https://www.bahn-galerie.de/Hybridlok/90-80-2159-Stadler-Dual/Baureihe_2159.htm"
+    },
+    "ref-br-285": {
+      "type": "OTHER",
+      "title": "BR 285 – technische Daten",
+      "url": "https://www.bahn-galerie.de/Diesellok/92-80-1285/Baureihe_285.htm"
+    },
+    "ref-br-650": {
+      "type": "OTHER",
+      "title": "BR 650 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/Stadler_Regio-Shuttle_RS_1"
+    },
+    "ref-bb-9200": {
+      "type": "OTHER",
+      "title": "SNCF BB 9200 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/SNCF_BB_9200"
+    },
+    "ref-bb-22200": {
+      "type": "OTHER",
+      "title": "SNCF BB 22200 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/SNCF_BB_22200"
+    },
+    "ref-bb-67400": {
+      "type": "OTHER",
+      "title": "SNCF BB 67400 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/SNCF_BB_67400"
+    },
+    "ref-ns-1100": {
+      "type": "OTHER",
+      "title": "NS 1100 – technische Daten",
+      "url": "https://www.nicospilt.com/gegevens-ns-locomotieven.htm"
+    },
+    "ref-ns-1600": {
+      "type": "OTHER",
+      "title": "NS 1600 – technische Daten",
+      "url": "https://www.nicospilt.com/gegevens-ns-locomotieven.htm"
+    },
+    "ref-g-2000": {
+      "type": "OTHER",
+      "title": "G 2000 BB – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/Vossloh_G_2000_BB"
+    },
+    "ref-pt-2-3": {
+      "type": "OTHER",
+      "title": "Pt 2/3 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/Bayerische_Pt_2/3"
+    },
+    "ref-gtl-4-4": {
+      "type": "OTHER",
+      "title": "GtL 4/4 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/Bayerische_GtL_4/4"
+    },
+    "ref-g-12": {
+      "type": "OTHER",
+      "title": "G 12 – technische Daten",
+      "url": "https://loco-info.com/locomotive/12152?lng=de&t=Type"
+    },
+    "ref-br-56-20": {
+      "type": "OTHER",
+      "title": "BR 56.20–29 – technische Daten",
+      "url": "https://www.gartenbahn-boerrstadt.de/wp-content/uploads/2020/06/Preussische_G8.2.pdf#page=1"
+    },
+    "ref-br-62": {
+      "type": "OTHER",
+      "title": "BR 62 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_62"
+    },
+    "ref-rh-2016": {
+      "type": "OTHER",
+      "title": "ÖBB 2016 – technische Daten",
+      "url": "https://produktion.oebb.at/dam/jcr%3A501c047f-a5ac-4450-bf6b-811a69fbff40/2016.pdf#page=1"
+    },
+    "ref-rh-1216": {
+      "type": "OTHER",
+      "title": "ÖBB 1216 – technische Daten",
+      "url": "https://produktion.oebb.at/dam/jcr%3Aca267225-05eb-4487-86b3-a378926d6cc2/Datenblatt_Tfz_1216.pdf#page=1"
+    },
+    "ref-skoda-80e": {
+      "type": "OTHER",
+      "title": "DR 230 / DB 180 / ČSD 372 – technische Daten",
+      "url": "https://www.miniaturbahn.info/vorbild/dr-baureihe-230.html"
+    },
+    "ref-rh-1293": {
+      "type": "OTHER",
+      "title": "ÖBB 1293 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/%C3%96BB_1293"
+    },
+    "ref-br-642": {
+      "type": "OTHER",
+      "title": "BR 642 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_642"
+    },
+    "ref-br-210": {
+      "type": "OTHER",
+      "title": "DB 210 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_210"
+    },
+    "ref-dr-106": {
+      "type": "OTHER",
+      "title": "DR 106 – technische Daten",
+      "url": "https://www.dampflokmuseum-hermeskeil.de/de/FahrzeugeFB/DieselloksFB/DieselLoksFBBR106Cat.aspx"
+    },
+    "ref-re-465": {
+      "type": "OTHER",
+      "title": "BLS Re 465 – technische Daten",
+      "url": "https://www.9-mm.ch/tfz/tfz_9mm_bls_011.htm"
+    },
+    "ref-br-146-2": {
+      "type": "OTHER",
+      "title": "BR 146.2 – technische Daten",
+      "url": "https://www.nahverkehr-franken.de/rbahn/146-techdat.html"
+    },
+    "ref-br-139": {
+      "type": "OTHER",
+      "title": "BR 139 – technische Daten",
+      "url": "https://udokrupp.de/joomla/index.php/loks-d/datenblaetter/8-datenblatt-baureihe-139"
+    },
+    "ref-rh-1144": {
+      "type": "OTHER",
+      "title": "ÖBB 1144 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/%C3%96BB_1144"
+    },
+    "ref-br-103-0": {
+      "type": "OTHER",
+      "title": "BR 103.0 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_103"
+    },
+    "ref-br-187": {
+      "type": "OTHER",
+      "title": "BR 187 – technische Daten",
+      "url": "https://hellertal.startbilder.de/name/galerie/kategorie/Erste/hierarchie1/Deutschland/hierarchie2/E-Loks/digitalfotografie/2856.html"
+    }
+  },
+  "prototypes": [
+    {
+      "id": "rail-plus:es44ac",
+      "code": "es44ac",
+      "class": "GE ES44AC",
+      "name": "GE Evolution Series ES44AC",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Co'Co'",
+      "src": "ref-es44ac"
+    },
+    {
+      "id": "rail-plus:class-66",
+      "code": "class-66",
+      "class": "Class 66",
+      "name": "EMD JT42CWR",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Co'Co'",
+      "src": "ref-class-66",
+      "lengthMm": 21349
+    },
+    {
+      "id": "rail-plus:class-77",
+      "code": "class-77",
+      "class": "Class 77",
+      "name": "EMD JT42CWRM",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Co'Co'",
+      "src": "ref-class-77",
+      "vmaxKmh": 120,
+      "lengthMm": 21349
+    },
+    {
+      "id": "rail-plus:br-248",
+      "code": "br-248",
+      "class": "BR 248",
+      "name": "Siemens Vectron Dual Mode",
+      "kind": "LOCO",
+      "traction": "HYBRID",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-br-248",
+      "vmaxKmh": 160,
+      "lengthMm": 19975,
+      "builtFrom": 2019
+    },
+    {
+      "id": "rail-plus:br-249",
+      "code": "br-249",
+      "class": "BR 249",
+      "name": "Siemens Vectron Dual Mode light",
+      "kind": "LOCO",
+      "traction": "HYBRID",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-br-249",
+      "vmaxKmh": 120,
+      "lengthMm": 20510
+    },
+    {
+      "id": "rail-plus:br-186",
+      "code": "br-186",
+      "class": "BR 186",
+      "name": "Bombardier TRAXX F140 MS",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-br-186",
+      "lengthMm": 18900
+    },
+    {
+      "id": "rail-plus:rh-1189",
+      "code": "rh-1189",
+      "class": "ÖBB 1189",
+      "name": "Österreichisches Krokodil, BBÖ 1100.1",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "(1'C)(C1')",
+      "src": "ref-rh-1189",
+      "vmaxKmh": 75
+    },
+    {
+      "id": "rail-plus:eurodual",
+      "code": "eurodual",
+      "class": "BR 159 / 2159",
+      "name": "Stadler EURODUAL Deutschland",
+      "kind": "LOCO",
+      "traction": "HYBRID",
+      "axleFormula": "Co'Co'",
+      "src": "ref-eurodual",
+      "vmaxKmh": 120
+    },
+    {
+      "id": "rail-plus:br-285",
+      "code": "br-285",
+      "class": "BR 285",
+      "name": "Bombardier TRAXX DE",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-br-285",
+      "lengthMm": 18900,
+      "builtFrom": 2008
+    },
+    {
+      "id": "rail-plus:br-650",
+      "code": "br-650",
+      "class": "BR 650",
+      "name": "Regio-Shuttle RS1",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "src": "ref-br-650",
+      "vmaxKmh": 120,
+      "lengthMm": 25500,
+      "builtFrom": 1996,
+      "builtTo": 2013
+    },
+    {
+      "id": "rail-plus:bb-9200",
+      "code": "bb-9200",
+      "class": "SNCF BB 9200",
+      "name": "SNCF BB 9200",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-bb-9200",
+      "lengthMm": 16200,
+      "builtFrom": 1957,
+      "builtTo": 1964,
+      "note": "Die zugelassene Geschwindigkeit unterscheidet sich bei den für Le Capitole ausgerüsteten Maschinen."
+    },
+    {
+      "id": "rail-plus:bb-22200",
+      "code": "bb-22200",
+      "class": "SNCF BB 22200",
+      "name": "SNCF BB 22200",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "B'B'",
+      "src": "ref-bb-22200"
+    },
+    {
+      "id": "rail-plus:bb-67400",
+      "code": "bb-67400",
+      "class": "SNCF BB 67400",
+      "name": "SNCF BB 67400",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "src": "ref-bb-67400",
+      "vmaxKmh": 140,
+      "lengthMm": 17090,
+      "builtFrom": 1969,
+      "builtTo": 1975
+    },
+    {
+      "id": "rail-plus:ns-1100",
+      "code": "ns-1100",
+      "class": "NS 1100",
+      "name": "Nederlandse Spoorwegen 1100",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-ns-1100"
+    },
+    {
+      "id": "rail-plus:ns-1600",
+      "code": "ns-1600",
+      "class": "NS 1600",
+      "name": "Nederlandse Spoorwegen 1600",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "B'B'",
+      "src": "ref-ns-1600"
+    },
+    {
+      "id": "rail-plus:g-2000",
+      "code": "g-2000",
+      "class": "G 2000 BB",
+      "name": "Vossloh G 2000 BB",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "src": "ref-g-2000",
+      "lengthMm": 17400,
+      "builtFrom": 2000,
+      "builtTo": 2010
+    },
+    {
+      "id": "rail-plus:pt-2-3",
+      "code": "pt-2-3",
+      "class": "Pt 2/3",
+      "name": "Bayerische Pt 2/3 im Ursprungszustand",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1B h2",
+      "src": "ref-pt-2-3",
+      "vmaxKmh": 65,
+      "builtFrom": 1909,
+      "builtTo": 1916,
+      "note": "Die Achsformel gilt für die ursprüngliche Ausführung. Spätere Umbauten gesondert prüfen."
+    },
+    {
+      "id": "rail-plus:gtl-4-4",
+      "code": "gtl-4-4",
+      "class": "GtL 4/4",
+      "name": "Bayerische GtL 4/4",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "D h2t",
+      "src": "ref-gtl-4-4",
+      "vmaxKmh": 40,
+      "builtFrom": 1911,
+      "builtTo": 1927
+    },
+    {
+      "id": "rail-plus:g-12",
+      "code": "g-12",
+      "class": "G 12",
+      "name": "G 12 der Länderbahnen, spätere BR 58.10–21",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'E h3",
+      "src": "ref-g-12",
+      "vmaxKmh": 65
+    },
+    {
+      "id": "rail-plus:br-56-20",
+      "code": "br-56-20",
+      "class": "BR 56.20–29",
+      "name": "Preußische G 8.2",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D h2",
+      "src": "ref-br-56-20",
+      "vmaxKmh": 65,
+      "lengthMm": 16995
+    },
+    {
+      "id": "rail-plus:br-62",
+      "code": "br-62",
+      "class": "BR 62",
+      "name": "Einheits-Tenderlokomotive BR 62",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C2' h2t",
+      "src": "ref-br-62",
+      "vmaxKmh": 100,
+      "lengthMm": 17140,
+      "builtFrom": 1928,
+      "builtTo": 1932
+    },
+    {
+      "id": "rail-plus:rh-2016",
+      "code": "rh-2016",
+      "class": "ÖBB 2016",
+      "name": "Siemens ER20 Hercules",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-rh-2016",
+      "vmaxKmh": 140,
+      "lengthMm": 19275
+    },
+    {
+      "id": "rail-plus:rh-1216",
+      "code": "rh-1216",
+      "class": "ÖBB 1216",
+      "name": "Siemens ES64U4 Taurus III",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-rh-1216",
+      "vmaxKmh": 230,
+      "lengthMm": 19580,
+      "note": "Die zulässige Geschwindigkeit ist vom Einsatzland abhängig."
+    },
+    {
+      "id": "rail-plus:skoda-80e",
+      "code": "skoda-80e",
+      "class": "DR 230 / DB 180 / ČSD 372",
+      "name": "Škoda Zweisystemlokomotive 230 / 372",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-skoda-80e",
+      "vmaxKmh": 120,
+      "lengthMm": 16800
+    },
+    {
+      "id": "rail-plus:rh-1293",
+      "code": "rh-1293",
+      "class": "ÖBB 1293",
+      "name": "Siemens Vectron der ÖBB",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-rh-1293",
+      "lengthMm": 18980,
+      "builtFrom": 2018
+    },
+    {
+      "id": "rail-plus:br-642",
+      "code": "br-642",
+      "class": "BR 642",
+      "name": "Siemens Desiro Classic, zweiteiliger Triebzug",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "B'2'B'",
+      "src": "ref-br-642",
+      "vmaxKmh": 120,
+      "builtFrom": 1998,
+      "builtTo": 2008,
+      "note": "Achsfolge und Höchstgeschwindigkeit beziehen sich auf die zweiteilige Einheit."
+    },
+    {
+      "id": "rail-plus:br-210",
+      "code": "br-210",
+      "class": "DB 210",
+      "name": "Diesellok mit Gasturbine",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "src": "ref-br-210",
+      "vmaxKmh": 160,
+      "lengthMm": 16400,
+      "builtFrom": 1970,
+      "builtTo": 1971
+    },
+    {
+      "id": "rail-plus:dr-106",
+      "code": "dr-106",
+      "class": "DR 106",
+      "name": "Rangierdiesellok V 60 der DR",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "D",
+      "src": "ref-dr-106",
+      "vmaxKmh": 60,
+      "lengthMm": 10880
+    },
+    {
+      "id": "rail-plus:re-465",
+      "code": "re-465",
+      "class": "BLS Re 465",
+      "name": "BLS Re 465",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-re-465",
+      "vmaxKmh": 230,
+      "lengthMm": 18500
+    },
+    {
+      "id": "rail-plus:br-146-2",
+      "code": "br-146-2",
+      "class": "BR 146.2",
+      "name": "TRAXX P160 AC2",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-br-146-2",
+      "vmaxKmh": 160,
+      "lengthMm": 18900
+    },
+    {
+      "id": "rail-plus:br-139",
+      "code": "br-139",
+      "class": "BR 139",
+      "name": "Elektrolokomotive BR 139",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-br-139",
+      "vmaxKmh": 110,
+      "lengthMm": 16490
+    },
+    {
+      "id": "rail-plus:rh-1144",
+      "code": "rh-1144",
+      "class": "ÖBB 1144",
+      "name": "Elektrolokomotive ÖBB 1144",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-rh-1144",
+      "vmaxKmh": 160,
+      "lengthMm": 16100
+    },
+    {
+      "id": "rail-plus:br-103-0",
+      "code": "br-103-0",
+      "class": "BR 103.0",
+      "name": "Vorserie E 03",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Co'Co'",
+      "src": "ref-br-103-0",
+      "vmaxKmh": 200,
+      "lengthMm": 19500,
+      "builtFrom": 1965
+    },
+    {
+      "id": "rail-plus:br-187",
+      "code": "br-187",
+      "class": "BR 187",
+      "name": "Bombardier TRAXX AC3",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "src": "ref-br-187",
+      "lengthMm": 18900
+    }
+  ]
+}

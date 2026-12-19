@@ -20,7 +20,7 @@
   4. `layout.schema.json` – Anlagenaustausch (Gleise inkl. `guid`, `levelId`, `portHeightsMm`, `structure`, `segments`, Ebenen `levels`, Höhenpunkte `heightPoints`, Gruppen `groups`, Verbindungen, Digital-Ebene mit Blöcken/Meldern/Weichen/Signalen/Fahrstraßen, Züge und universelle Szenerie: `terrain` mit `contours`/`heightGrid`, `buildings`, `roads`, `areas`).
 - **Startdaten (`data/`):**
   - 8 Gleissysteme (**409 Artikel**): 7 Spur-N-Systeme (`2L-DC`) + **Märklin C-Gleis H0 (`3L-AC`, 38 Artikel)** + Kompatibilitätsmatrix.
-  - 1 Vorbild-Katalog (`de-rail`: **19 deutsche Baureihen** mit Achsfolge, LüP, Vmax & SVG-Seitenansichten).
+  - 2 Vorbild-Kataloge (`de-rail` + `ch-at-rail`: **55 Baureihen** mit Achsfolge, LüP, Vmax & SVG-Seitenansichten).
   - 2 Spur-N-Fahrzeugkataloge (**2.162 Artikel**) mit Quellenregister und Feld-Provenienz.
   - Erste Digital-Referenzen (DB-H/V-Signalsystem, NMRA-DCC-Basis-CVs, Belegtmelder-Vorlagen).
   - 2 Referenz-Anlagen im `omrail`-Format.

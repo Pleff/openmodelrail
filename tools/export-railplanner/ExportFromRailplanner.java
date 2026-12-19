@@ -696,8 +696,8 @@ public final class ExportFromRailplanner {
         String artName = String.valueOf(a.get("name"));
         boolean isRailcarExpansion = artName.toLowerCase(Locale.ROOT).contains("ergänzungsset");
         if (!isRailcarExpansion) {
-            if (P_BR601.matcher(artName).find()) ao.put("prototypeRef", "de-rail:br-601");
-            else if (P_ICE1.matcher(artName).find()) ao.put("prototypeRef", "de-rail:ice-1");
+            String artProto = inferArticlePrototypeRef(artName);
+            if (artProto != null) ao.put("prototypeRef", artProto);
         }
         boolean fixedConsist = Boolean.TRUE.equals(a.get("fixed"));
         if (fixedConsist) ao.put("fixedConsist", true);
@@ -769,50 +769,132 @@ public final class ExportFromRailplanner {
         return ao;
     }
 
-    private static final java.util.regex.Pattern P_BR01 = java.util.regex.Pattern.compile("\\b(BR\\s*0?1|001\\s*\\d{3}|01\\s*\\d{3})\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_BR44 = java.util.regex.Pattern.compile("\\b(BR\\s*0?44|BR\\s*043)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_BR50 = java.util.regex.Pattern.compile("\\b(BR\\s*0?50|BR\\s*05[1-3])\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_BR52 = java.util.regex.Pattern.compile("\\bBR\\s*0?52\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_BR86 = java.util.regex.Pattern.compile("\\bBR\\s*0?86\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_BR103 = java.util.regex.Pattern.compile("\\b(BR\\s*103|E\\s*03)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_BR110 = java.util.regex.Pattern.compile("\\b(BR\\s*110|E\\s*10|BR\\s*112|BR\\s*113|BR\\s*115)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_BR120 = java.util.regex.Pattern.compile("\\bBR\\s*120\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_BR140 = java.util.regex.Pattern.compile("\\b(BR\\s*140|E\\s*40|BR\\s*139)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_BR185 = java.util.regex.Pattern.compile("\\b(BR\\s*185|BR\\s*146)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_BR193 = java.util.regex.Pattern.compile("\\b(BR\\s*193|Vectron)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_E94 = java.util.regex.Pattern.compile("\\b(E\\s*94|BR\\s*194|BR\\s*254)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_BR218 = java.util.regex.Pattern.compile("\\bBR\\s*218\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_V100 = java.util.regex.Pattern.compile("\\b(V\\s*100|BR\\s*211|BR\\s*212|BR\\s*213)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_V160 = java.util.regex.Pattern.compile("\\b(V\\s*160|BR\\s*216|BR\\s*215)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_V200 = java.util.regex.Pattern.compile("\\b(V\\s*200|BR\\s*220|BR\\s*221)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_V60 = java.util.regex.Pattern.compile("\\b(V\\s*60|BR\\s*260|BR\\s*261|BR\\s*360|BR\\s*362|BR\\s*363)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_BR601 = java.util.regex.Pattern.compile("\\b(BR\\s*601|VT\\s*11\\.5)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
-    private static final java.util.regex.Pattern P_ICE1 = java.util.regex.Pattern.compile("\\b(ICE\\s*1|BR\\s*401)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR01 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*0?1(?:\\.\\d)?|001\\s*\\d{3}|01\\s*\\d{3})\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR03 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*0?3(?:\\.\\d)?|003\\s*\\d{3}|03\\s*\\d{3})\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR18 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*18\\.[456]|S\\s*3/6)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR23 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*23|023\\s*\\d{3})\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR24 = java.util.regex.Pattern.compile("\\b(BR|Baureihe)\\s*24\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR38 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*38(?:\\.\\d+)?|P\\s*8|038\\s*\\d{3})\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR41 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*41|041\\s*\\d{3}|042\\s*\\d{3})\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR44 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*0?44|(?:BR|Baureihe)\\s*043)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR50 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*0?50|(?:BR|Baureihe)\\s*05[1-3])\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR52 = java.util.regex.Pattern.compile("\\b(BR|Baureihe)\\s*0?52\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR64 = java.util.regex.Pattern.compile("\\b(BR|Baureihe)\\s*64\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR78 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*78|T\\s*18|078\\s*\\d{3})\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR86 = java.util.regex.Pattern.compile("\\b(BR|Baureihe)\\s*0?86\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR89 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*89(?:\\.\\d+)?|T\\s*3)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR92 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*92(?:\\.\\d+)?|T\\s*13)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
 
-    private static String inferPrototypeRef(String name, String kind, String traction) {
+    private static final java.util.regex.Pattern P_BR101 = java.util.regex.Pattern.compile("\\b(BR|Baureihe)\\s*101\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR103 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*103(?:\\.\\d)?|E\\s*03)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR110 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*110(?:\\.\\d)?|E\\s*10|(?:BR|Baureihe)\\s*112(?:\\.\\d)?|(?:BR|Baureihe)\\s*113|(?:BR|Baureihe)\\s*115)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR111 = java.util.regex.Pattern.compile("\\b(BR|Baureihe)\\s*111\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR120 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*120(?:\\.\\d)?|120\\s*\\d{3})\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR132 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*132|(?:BR|Baureihe)\\s*232|Ludmilla)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR140 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*140|E\\s*40|(?:BR|Baureihe)\\s*139)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR141 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*141|E\\s*41)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR143 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*143|(?:BR|Baureihe)\\s*243)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR150 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*150|E\\s*50)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR151 = java.util.regex.Pattern.compile("\\b(BR|Baureihe)\\s*151\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR185 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*185(?:\\.\\d)?|(?:BR|Baureihe)\\s*146(?:\\.\\d)?)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR189 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*189|ES\\s*64\\s*F4)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR193 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*193|Vectron)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_E93 = java.util.regex.Pattern.compile("\\bE\\s*93\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_E94 = java.util.regex.Pattern.compile("\\b(E\\s*94|(?:BR|Baureihe)\\s*194|(?:BR|Baureihe)\\s*254)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+
+    private static final java.util.regex.Pattern P_BR218 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*218|218\\s*\\d{3})\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_V90 = java.util.regex.Pattern.compile("\\b(V\\s*90|(?:BR|Baureihe)\\s*290|(?:BR|Baureihe)\\s*294|(?:BR|Baureihe)\\s*295)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_V100 = java.util.regex.Pattern.compile("\\b(V\\s*100|(?:BR|Baureihe)\\s*211|(?:BR|Baureihe)\\s*212|(?:BR|Baureihe)\\s*213|212\\s*\\d{3})\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_V160 = java.util.regex.Pattern.compile("\\b(V\\s*160|(?:BR|Baureihe)\\s*216|(?:BR|Baureihe)\\s*215)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_V180 = java.util.regex.Pattern.compile("\\b(V\\s*180|(?:BR|Baureihe)\\s*118|(?:BR|Baureihe)\\s*228|118\\s*\\d{3})\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_V200 = java.util.regex.Pattern.compile("\\b(V\\s*200(?:\\.\\d)?|(?:BR|Baureihe)\\s*220|(?:BR|Baureihe)\\s*221)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_V60 = java.util.regex.Pattern.compile("\\b(V\\s*60|(?:BR|Baureihe)\\s*260|(?:BR|Baureihe)\\s*261|(?:BR|Baureihe)\\s*360|(?:BR|Baureihe)\\s*362|(?:BR|Baureihe)\\s*363)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_KOEF = java.util.regex.Pattern.compile("\\b(Köf\\s*II|(?:BR|Baureihe)\\s*322|(?:BR|Baureihe)\\s*323)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+
+    private static final java.util.regex.Pattern P_RE44 = java.util.regex.Pattern.compile("\\b(Re\\s*4/4\\s*II|Re\\s*420|Re\\s*421)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_RE66 = java.util.regex.Pattern.compile("\\b(Re\\s*6/6|Re\\s*620)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_AE66 = java.util.regex.Pattern.compile("\\b(Ae\\s*6/6|Ae\\s*610)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_RE460 = java.util.regex.Pattern.compile("\\b(Re\\s*460|Re\\s*465)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_CE68 = java.util.regex.Pattern.compile("\\b(Ce\\s*6/8\\s*II|Be\\s*6/8\\s*II)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_RH1044 = java.util.regex.Pattern.compile("\\b(Rh\\s*1044|Rh\\s*1144)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_RH1116 = java.util.regex.Pattern.compile("\\b(Rh\\s*1016|Rh\\s*1116|Rh\\s*1216|(?:BR|Baureihe)\\s*182|Taurus)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_RH2048 = java.util.regex.Pattern.compile("\\bRh\\s*2048\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+
+    private static final java.util.regex.Pattern P_VT98 = java.util.regex.Pattern.compile("\\b(VT\\s*98|(?:BR|Baureihe)\\s*798)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR515 = java.util.regex.Pattern.compile("\\b(ETA\\s*150|(?:BR|Baureihe)\\s*515)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR411 = java.util.regex.Pattern.compile("\\b(ICE\\s*T|(?:BR|Baureihe)\\s*411|(?:BR|Baureihe)\\s*415)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR601 = java.util.regex.Pattern.compile("\\b((?:BR|Baureihe)\\s*601|VT\\s*11\\.5)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_ICE1 = java.util.regex.Pattern.compile("\\b(ICE\\s*1|(?:BR|Baureihe)\\s*401)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_ICE2 = java.util.regex.Pattern.compile("\\b(ICE\\s*2|(?:BR|Baureihe)\\s*402)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_ICE3 = java.util.regex.Pattern.compile("\\b(ICE\\s*3|(?:BR|Baureihe)\\s*403|(?:BR|Baureihe)\\s*406)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+
+    private static String inferArticlePrototypeRef(String artName) {
+        if (P_BR601.matcher(artName).find()) return "de-rail:br-601";
+        if (P_ICE1.matcher(artName).find()) return "de-rail:ice-1";
+        if (P_ICE2.matcher(artName).find()) return "de-rail:ice-2";
+        if (P_ICE3.matcher(artName).find()) return "de-rail:ice-3";
+        if (P_BR411.matcher(artName).find()) return "de-rail:br-411";
+        if (P_BR515.matcher(artName).find()) return "de-rail:br-515";
+        if (P_VT98.matcher(artName).find()) return "de-rail:vt-98";
+        return null;
+    }
+
+    private static String inferPrototypeRef(String name, String kind, String traction, String railway) {
         if (name == null || !"LOCO".equals(kind)) return null;
+        boolean isDR = railway != null && railway.equalsIgnoreCase("DR");
         if ("STEAM".equals(traction) || traction == null) {
             if (P_BR01.matcher(name).find()) return "de-rail:br-01";
+            if (P_BR03.matcher(name).find()) return "de-rail:br-03";
+            if (P_BR18.matcher(name).find()) return "de-rail:br-18";
+            if (P_BR23.matcher(name).find()) return "de-rail:br-23";
+            if (P_BR24.matcher(name).find()) return "de-rail:br-24";
+            if (P_BR38.matcher(name).find()) return "de-rail:br-38";
+            if (P_BR41.matcher(name).find()) return "de-rail:br-41";
             if (P_BR44.matcher(name).find()) return "de-rail:br-44";
             if (P_BR50.matcher(name).find()) return "de-rail:br-50";
             if (P_BR52.matcher(name).find()) return "de-rail:br-52";
+            if (P_BR64.matcher(name).find()) return "de-rail:br-64";
+            if (P_BR78.matcher(name).find()) return "de-rail:br-78";
             if (P_BR86.matcher(name).find()) return "de-rail:br-86";
+            if (P_BR89.matcher(name).find()) return "de-rail:br-89";
+            if (P_BR92.matcher(name).find()) return "de-rail:br-92";
         }
         if ("ELECTRIC".equals(traction) || traction == null) {
+            if (P_RE44.matcher(name).find()) return "ch-at-rail:re-4-4-ii";
+            if (P_RE66.matcher(name).find()) return "ch-at-rail:re-6-6";
+            if (P_AE66.matcher(name).find()) return "ch-at-rail:ae-6-6";
+            if (P_RE460.matcher(name).find()) return "ch-at-rail:re-460";
+            if (P_CE68.matcher(name).find()) return "ch-at-rail:ce-6-8-ii";
+            if (P_RH1044.matcher(name).find()) return "ch-at-rail:rh-1044";
+            if (P_RH1116.matcher(name).find()) return "ch-at-rail:rh-1116";
+            if (P_BR101.matcher(name).find()) return "de-rail:br-101";
             if (P_BR103.matcher(name).find()) return "de-rail:br-103";
             if (P_BR110.matcher(name).find()) return "de-rail:br-110";
+            if (P_BR111.matcher(name).find()) return "de-rail:br-111";
             if (P_BR120.matcher(name).find()) return "de-rail:br-120";
             if (P_BR140.matcher(name).find()) return "de-rail:br-140";
+            if (P_BR141.matcher(name).find()) return "de-rail:br-141";
+            if (P_BR143.matcher(name).find()) return "de-rail:br-143";
+            if (P_BR150.matcher(name).find()) return "de-rail:br-150";
+            if (P_BR151.matcher(name).find()) return "de-rail:br-151";
             if (P_BR185.matcher(name).find()) return "de-rail:br-185";
+            if (P_BR189.matcher(name).find()) return "de-rail:br-189";
             if (P_BR193.matcher(name).find()) return "de-rail:br-193";
+            if (P_E93.matcher(name).find()) return "de-rail:e-93";
             if (P_E94.matcher(name).find()) return "de-rail:e-94";
         }
         if ("DIESEL".equals(traction) || traction == null) {
+            if (P_RH2048.matcher(name).find()) return "ch-at-rail:rh-2048";
+            if (P_BR120.matcher(name).find() && "DIESEL".equals(traction)) return "de-rail:br-120-dr";
+            if (P_BR132.matcher(name).find()) return "de-rail:br-132";
+            if (P_V180.matcher(name).find()) return "de-rail:v-180";
             if (P_BR218.matcher(name).find()) return "de-rail:br-218";
+            if (P_V90.matcher(name).find()) return "de-rail:v-90";
             if (P_V100.matcher(name).find()) return "de-rail:v-100";
             if (P_V160.matcher(name).find()) return "de-rail:v-160";
-            if (P_V200.matcher(name).find()) return "de-rail:v-200";
+            if (P_V200.matcher(name).find()) return isDR ? "de-rail:br-120-dr" : "de-rail:v-200";
             if (P_V60.matcher(name).find()) return "de-rail:v-60";
+            if (P_KOEF.matcher(name).find()) return "de-rail:koef-2";
         }
         return null;
     }
@@ -831,7 +913,9 @@ public final class ExportFromRailplanner {
         if (unitName != null) uo.put("name", unitName);
         Object trObj = u.getOrDefault("traction", base.get("traction"));
         String trStr = trObj instanceof String t ? t : null;
-        String protoRef = inferPrototypeRef(unitName != null ? unitName : articleName, effectiveKind, trStr);
+        Object rwObj = u.getOrDefault("railway", base.get("railway"));
+        String rwStr = rwObj instanceof String r ? r : null;
+        String protoRef = inferPrototypeRef(unitName != null ? unitName : articleName, effectiveKind, trStr, rwStr);
         if (protoRef != null) uo.put("prototypeRef", protoRef);
         uo.put("kind", effectiveKind);
         Object cat = u.getOrDefault("category", base.get("category"));

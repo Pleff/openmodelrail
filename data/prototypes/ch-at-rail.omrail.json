@@ -1,0 +1,333 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
+  "omrail": "0.1.0",
+  "kind": "prototype-catalog",
+  "id": "ch-at-rail",
+  "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "note": "Technische Eckdaten und abstrahierte, lizenzfreie SVG-Seitenansichten (viewBox 0 0 200 60, Schienenoberkante y=54) ikonischer SBB- und ÖBB-Baureihen als maßstabs- und herstellerübergreifende Referenzbasis.",
+  "sources": {
+    "ref-facts": {
+      "type": "OTHER",
+      "title": "Allgemeine technische Baureihen-Eckdaten (SBB/ÖBB, CC0-Fakten)"
+    }
+  },
+  "prototypes": [
+    {
+      "id": "ch-at-rail:re-4-4-ii",
+      "code": "re-4-4-ii",
+      "class": "Re 4/4 II",
+      "aliases": ["Re 420", "Re 421"],
+      "name": "Universal-Elektrolokomotive SBB Re 4/4 II",
+      "kind": "LOCO",
+      "category": "ELECTRIC",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 15410,
+      "vmaxKmh": 140,
+      "powerKw": 4700,
+      "weightTonnes": 80.0,
+      "builtFrom": 1964,
+      "builtTo": 1985,
+      "eras": ["III", "IV", "V", "VI"],
+      "railways": ["SBB", "SBB Cargo", "BLS"],
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 24 44 L 26 20 Q 28 18 34 18 L 166 18 Q 172 18 174 20 L 176 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 66 9 L 54 18",
+          "M 154 18 L 142 9 L 134 9 L 146 18",
+          "M 32 24 L 46 24 L 46 31 L 32 31 Z",
+          "M 154 24 L 168 24 L 168 31 L 154 31 Z",
+          "M 60 27 L 140 27",
+          "M 18 42 L 24 42 M 176 42 L 182 42"
+        ],
+        "wheels": [
+          { "cx": 48, "r": 5.2 },
+          { "cx": 68, "r": 5.2 },
+          { "cx": 132, "r": 5.2 },
+          { "cx": 152, "r": 5.2 }
+        ]
+      },
+      "src": "ref-facts",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:re-6-6",
+      "code": "re-6-6",
+      "class": "Re 6/6",
+      "aliases": ["Re 620"],
+      "name": "Gotthard-Elektrolokomotive SBB Re 6/6",
+      "kind": "LOCO",
+      "category": "ELECTRIC",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'Bo'",
+      "lengthMm": 19310,
+      "vmaxKmh": 140,
+      "powerKw": 7850,
+      "weightTonnes": 120.0,
+      "builtFrom": 1972,
+      "builtTo": 1980,
+      "eras": ["IV", "V", "VI"],
+      "railways": ["SBB", "SBB Cargo"],
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 18 20 Q 20 18 26 18 L 174 18 Q 180 18 182 20 L 184 44 Z",
+        "detailPaths": [
+          "M 42 18 L 54 9 L 62 9 L 50 18",
+          "M 158 18 L 146 9 L 138 9 L 150 18",
+          "M 24 24 L 38 24 L 38 30 L 24 30 Z",
+          "M 162 24 L 176 24 L 176 30 L 162 30 Z",
+          "M 52 26 L 148 26",
+          "M 10 42 L 16 42 M 184 42 L 190 42"
+        ],
+        "wheels": [
+          { "cx": 36, "r": 5 },
+          { "cx": 52, "r": 5 },
+          { "cx": 92, "r": 5 },
+          { "cx": 108, "r": 5 },
+          { "cx": 148, "r": 5 },
+          { "cx": 164, "r": 5 }
+        ]
+      },
+      "src": "ref-facts",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:ae-6-6",
+      "code": "ae-6-6",
+      "class": "Ae 6/6",
+      "aliases": ["Ae 610", "Städtelok"],
+      "name": "Gotthard-Schnellzug-Elektrolokomotive SBB Ae 6/6",
+      "kind": "LOCO",
+      "category": "ELECTRIC",
+      "traction": "ELECTRIC",
+      "axleFormula": "Co'Co'",
+      "lengthMm": 18400,
+      "vmaxKmh": 125,
+      "powerKw": 4300,
+      "weightTonnes": 120.0,
+      "builtFrom": 1952,
+      "builtTo": 1966,
+      "eras": ["III", "IV", "V", "VI"],
+      "railways": ["SBB", "SBB Cargo"],
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 Q 16 28 28 19 L 172 19 Q 184 28 182 44 Z",
+        "detailPaths": [
+          "M 46 19 L 58 10 L 70 19 M 52 10 L 64 10",
+          "M 130 19 L 142 10 L 154 19 M 136 10 L 148 10",
+          "M 30 25 L 44 25 L 44 31 L 30 31 Z",
+          "M 156 25 L 170 25 L 170 31 L 156 31 Z",
+          "M 56 32 L 144 32",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          { "cx": 40, "r": 5 },
+          { "cx": 56, "r": 5 },
+          { "cx": 72, "r": 5 },
+          { "cx": 128, "r": 5 },
+          { "cx": 144, "r": 5 },
+          { "cx": 160, "r": 5 }
+        ]
+      },
+      "src": "ref-facts",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:re-460",
+      "code": "re-460",
+      "class": "Re 460",
+      "aliases": ["Lok 2000", "Re 465"],
+      "name": "Hochleistungs-Elektrolokomotive SBB Re 460 („Lok 2000“)",
+      "kind": "LOCO",
+      "category": "ELECTRIC",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18500,
+      "vmaxKmh": 230,
+      "powerKw": 6100,
+      "weightTonnes": 84.0,
+      "builtFrom": 1991,
+      "builtTo": 1996,
+      "eras": ["V", "VI"],
+      "railways": ["SBB", "BLS"],
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 26 20 Q 30 17 38 17 L 162 17 Q 170 17 174 20 L 184 44 Z",
+        "detailPaths": [
+          "M 44 17 L 56 9 L 64 9 L 52 17",
+          "M 156 17 L 144 9 L 136 9 L 148 17",
+          "M 28 24 L 46 21 L 50 28 L 28 28 Z",
+          "M 172 24 L 154 21 L 150 28 L 172 28 Z",
+          "M 56 26 L 144 26",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          { "cx": 46, "r": 5.2 },
+          { "cx": 66, "r": 5.2 },
+          { "cx": 134, "r": 5.2 },
+          { "cx": 154, "r": 5.2 }
+        ]
+      },
+      "src": "ref-facts",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:ce-6-8-ii",
+      "code": "ce-6-8-ii",
+      "class": "Ce 6/8 II",
+      "aliases": ["Ce 6/8", "Be 6/8 II", "Krokodil"],
+      "name": "Gotthard-Güterzuglokomotive SBB Ce 6/8 II („Krokodil“)",
+      "kind": "LOCO",
+      "category": "ELECTRIC",
+      "traction": "ELECTRIC",
+      "axleFormula": "(1'C)(C1')",
+      "lengthMm": 19460,
+      "vmaxKmh": 65,
+      "powerKw": 1650,
+      "weightTonnes": 128.0,
+      "builtFrom": 1919,
+      "builtTo": 1922,
+      "eras": ["I", "II", "III", "IV"],
+      "railways": ["SBB"],
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 14 34 L 62 30 L 66 19 L 134 19 L 138 30 L 186 34 L 186 44 Z",
+        "detailPaths": [
+          "M 74 19 L 84 9 L 94 19 M 79 9 L 89 9",
+          "M 106 19 L 116 9 L 126 19 M 111 9 L 121 9",
+          "M 70 24 L 84 24 L 84 30 L 70 30 Z",
+          "M 116 24 L 130 24 L 130 30 L 116 30 Z",
+          "M 8 42 L 14 42 M 186 42 L 192 42"
+        ],
+        "wheels": [
+          { "cx": 24, "r": 3.8 },
+          { "cx": 38, "r": 5.5 },
+          { "cx": 52, "r": 5.5 },
+          { "cx": 66, "r": 5.5 },
+          { "cx": 134, "r": 5.5 },
+          { "cx": 148, "r": 5.5 },
+          { "cx": 162, "r": 5.5 },
+          { "cx": 176, "r": 3.8 }
+        ]
+      },
+      "src": "ref-facts",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:rh-1044",
+      "code": "rh-1044",
+      "class": "Rh 1044",
+      "aliases": ["Rh 1144", "1044"],
+      "name": "Universal-Elektrolokomotive ÖBB Reihe 1044 / 1144",
+      "kind": "LOCO",
+      "category": "ELECTRIC",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 16060,
+      "vmaxKmh": 160,
+      "powerKw": 5120,
+      "weightTonnes": 84.0,
+      "builtFrom": 1976,
+      "builtTo": 1995,
+      "eras": ["IV", "V", "VI"],
+      "railways": ["ÖBB"],
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 21 L 174 21 L 178 44 Z",
+        "detailPaths": [
+          "M 46 21 L 58 10 L 66 10 L 54 21",
+          "M 154 21 L 142 10 L 134 10 L 146 21",
+          "M 30 26 L 46 26 L 46 32 L 30 32 Z",
+          "M 154 26 L 170 26 L 170 32 L 154 32 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42"
+        ],
+        "wheels": [
+          { "cx": 48, "r": 5.2 },
+          { "cx": 68, "r": 5.2 },
+          { "cx": 132, "r": 5.2 },
+          { "cx": 152, "r": 5.2 }
+        ]
+      },
+      "src": "ref-facts",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:rh-1116",
+      "code": "rh-1116",
+      "class": "Rh 1116 / BR 182",
+      "aliases": ["Taurus", "Rh 1016", "Rh 1116", "Rh 1216", "BR 182"],
+      "name": "Hochleistungs-Elektrolokomotive Siemens ES64U2 („Taurus“)",
+      "kind": "LOCO",
+      "category": "ELECTRIC",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 19280,
+      "vmaxKmh": 230,
+      "powerKw": 6400,
+      "weightTonnes": 86.0,
+      "builtFrom": 1999,
+      "builtTo": 2008,
+      "eras": ["V", "VI"],
+      "railways": ["ÖBB", "DB AG", "MAV", "MRCE"],
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 Q 18 24 42 18 L 158 18 Q 182 24 184 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 66 9 L 54 18",
+          "M 154 18 L 142 9 L 134 9 L 146 18",
+          "M 30 25 L 48 22 L 52 29 L 30 29 Z",
+          "M 170 25 L 152 22 L 148 29 L 170 29 Z",
+          "M 58 28 L 142 28",
+          "M 10 42 L 16 42 M 184 42 L 190 42"
+        ],
+        "wheels": [
+          { "cx": 46, "r": 5.2 },
+          { "cx": 66, "r": 5.2 },
+          { "cx": 134, "r": 5.2 },
+          { "cx": 154, "r": 5.2 }
+        ]
+      },
+      "src": "ref-facts",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:rh-2048",
+      "code": "rh-2048",
+      "class": "Rh 2048",
+      "aliases": ["2048"],
+      "name": "Diesellokomotive ÖBB Reihe 2048 (ex DB BR 212)",
+      "kind": "LOCO",
+      "category": "DIESEL",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 12100,
+      "vmaxKmh": 100,
+      "powerKw": 993,
+      "weightTonnes": 64.0,
+      "builtFrom": 1991,
+      "builtTo": 1996,
+      "eras": ["V", "VI"],
+      "railways": ["ÖBB"],
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 32 44 L 32 30 L 82 30 L 82 16 L 118 16 L 118 30 L 168 30 L 168 44 Z",
+        "detailPaths": [
+          "M 88 21 L 112 21 L 112 29 L 88 29 Z",
+          "M 26 42 L 32 42 M 168 42 L 174 42"
+        ],
+        "wheels": [
+          { "cx": 54, "r": 4.8 },
+          { "cx": 72, "r": 4.8 },
+          { "cx": 128, "r": 4.8 },
+          { "cx": 146, "r": 4.8 }
+        ]
+      },
+      "src": "ref-facts",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

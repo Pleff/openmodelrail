@@ -39,8 +39,8 @@ test("all repository data files pass schema, semantic, and geometry validation",
   assert.equal(summary.errors.length, 0, JSON.stringify(summary.errors.slice(0, 10), null, 2));
   assert.equal(summary.trackCatalogs, 8);
   assert.equal(summary.compatibilityFiles, 1);
-  assert.equal(summary.prototypeCatalogs, 1);
-  assert.ok(summary.prototypeItems >= 19, `Expected >= 19 prototypes, got ${summary.prototypeItems}`);
+  assert.equal(summary.prototypeCatalogs, 2);
+  assert.ok(summary.prototypeItems >= 55, `Expected >= 55 prototypes, got ${summary.prototypeItems}`);
   assert.equal(summary.vehicleCatalogs, 2);
   assert.equal(summary.digitalCatalogs, 3);
   assert.equal(summary.layouts, 2);

@@ -69,6 +69,13 @@ public final class ExportFromRailplanner {
             "threeWay", "wye", "staggerSide"
     );
 
+    private static String toOmrailCatalogId(String rpId) {
+        if (rpId == null) return null;
+        if (rpId.endsWith("-n")) return "n-" + rpId.substring(0, rpId.length() - 2);
+        if (rpId.endsWith("-h0")) return "h0-" + rpId.substring(0, rpId.length() - 3);
+        return rpId;
+    }
+
     public static void main(String[] args) throws Exception {
         if (args.length != 2) {
             System.err.println("Usage: ExportFromRailplanner <railplannerRoot> <openmodelrailRoot>");
@@ -90,7 +97,7 @@ public final class ExportFromRailplanner {
             @SuppressWarnings("unchecked")
             Map<String, Object> rawRoot = (Map<String, Object>) MiniJson.parse(rawJson);
             Map<String, Object> exported = exportTrackCatalog(catalog, rawRoot, aliasesByCatalog.getOrDefault(id, Map.of()));
-            writeJson(outRoot.resolve("data/tracks/" + id + ".omrail.json"), exported);
+            writeJson(outRoot.resolve("data/tracks/" + toOmrailCatalogId(id) + ".omrail.json"), exported);
             totalTrackItems += catalog.types().size();
         }
         System.out.printf("Exported %d track catalogs (%d items).%n", TRACK_CATALOGS.size(), totalTrackItems);
@@ -112,7 +119,7 @@ public final class ExportFromRailplanner {
                 vehicleArticleToId.putIfAbsent(String.valueOf(a.get("article")), String.valueOf(a.get("id")));
             }
             totalVehicles += articles.size();
-            writeJson(outRoot.resolve("data/vehicles/" + id + ".omrail.json"), exported);
+            writeJson(outRoot.resolve("data/vehicles/" + toOmrailCatalogId(id) + ".omrail.json"), exported);
         }
         System.out.printf("Exported %d vehicle catalogs (%d articles).%n", VEHICLE_CATALOGS.size(), totalVehicles);
 
@@ -176,7 +183,8 @@ public final class ExportFromRailplanner {
         out.put("$schema", SCHEMA_BASE + "track-system.schema.json");
         out.put("omrail", OMRAIL_VERSION);
         out.put("kind", "track-system");
-        out.put("id", catalog.id());
+        String omCatalogId = toOmrailCatalogId(catalog.id());
+        out.put("id", omCatalogId);
         out.put("name", catalog.name());
         out.put("lang", "de");
         out.put("license", "CC0-1.0");
@@ -267,7 +275,7 @@ public final class ExportFromRailplanner {
         for (TrackType tt : catalog.types()) {
             Map<String, Object> rawItem = rawItemsByArticle.get(tt.article());
             itemsOut.add(exportTrackItem(
-                    catalog.id(),
+                    omCatalogId,
                     tt,
                     rawItem,
                     catalog.provenance(tt.article()),
@@ -593,7 +601,7 @@ public final class ExportFromRailplanner {
         out.put("$schema", SCHEMA_BASE + "compatibility.schema.json");
         out.put("omrail", OMRAIL_VERSION);
         out.put("kind", "track-compatibility");
-        out.put("id", "spur-n-compatibility");
+        out.put("id", "n-compatibility");
         out.put("lang", "de");
         out.put("license", "CC0-1.0");
         out.put("note", "Verträglichkeit je Katalogpaar (gilt in beide Richtungen). compatibility: DIRECT = Standard-Schienenverbinder, ADAPTER = Übergangsgleis bzw. -verbinder nötig, INCOMPATIBLE = nicht mischbar. Höhenunterschied ergibt sich aus buildHeightMm.");
@@ -602,8 +610,8 @@ public final class ExportFromRailplanner {
         for (Object o : (List<Object>) raw.get("pairs")) {
             Map<String, Object> p = (Map<String, Object>) o;
             Map<String, Object> po = new LinkedHashMap<>();
-            po.put("systemA", p.get("a"));
-            po.put("systemB", p.get("b"));
+            po.put("systemA", toOmrailCatalogId(String.valueOf(p.get("a"))));
+            po.put("systemB", toOmrailCatalogId(String.valueOf(p.get("b"))));
             String kind = String.valueOf(p.get("kind")).toLowerCase(Locale.ROOT);
             po.put("compatibility", switch (kind) {
                 case "direct" -> "DIRECT";
@@ -625,7 +633,8 @@ public final class ExportFromRailplanner {
 
     @SuppressWarnings("unchecked")
     private static Map<String, Object> exportVehicleCatalog(Map<String, Object> rawRoot) {
-        String id = (String) rawRoot.get("id");
+        String rpId = (String) rawRoot.get("id");
+        String id = toOmrailCatalogId(rpId);
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("$schema", SCHEMA_BASE + "vehicle-catalog.schema.json");
         out.put("omrail", OMRAIL_VERSION);
@@ -636,12 +645,12 @@ public final class ExportFromRailplanner {
         out.put("lang", "de");
         out.put("license", "CC0-1.0");
         if (rawRoot.get("maker") instanceof String maker) out.put("maker", maker);
-        boolean isH0 = "1:87".equals(String.valueOf(rawRoot.get("scale"))) || id.endsWith("-h0");
+        boolean isH0 = "1:87".equals(String.valueOf(rawRoot.get("scale"))) || id.startsWith("h0-");
         if (isH0) {
             out.put("scale", "H0");
             out.put("scaleRatio", 87);
             out.put("gaugeMm", 16.5);
-            out.put("powerSystem", "maerklin-h0".equals(id) ? "3L-AC" : "2L-DC");
+            out.put("powerSystem", "h0-maerklin".equals(id) ? "3L-AC" : "2L-DC");
         } else {
             out.put("scale", "N");
             out.put("scaleRatio", 160);
@@ -649,9 +658,9 @@ public final class ExportFromRailplanner {
             out.put("powerSystem", "2L-DC");
         }
         String cleanNote = switch (id) {
-            case "minitrix-n" -> "Längen über Puffer, Digital- und Lichtausstattung, Funktionstasten und Anleitungen laut Herstellerangaben (Trix-Produktseiten, Stand 22.11.2026, und Neuheitenprospekte ab 2010); Vmax = Vorbild, soweit erfasst. Ohne Handelspreise (CC0-1.0).";
-            case "fleischmann-n" -> "Längen über Puffer, Epoche und Ausstattung laut Neuheitenprospekten des Herstellers (ab 2018). Gleichstrom-Ausführung mit Schnittstelle bzw. DCC-Sound-Ausführung sind eigene Artikel. Ohne Handelspreise (CC0-1.0).";
-            case "maerklin-h0" -> "Wechselstrom (Mittelleiter, für das Märklin C-Gleis). Längen über Puffer, Epoche, Digital- und Lichtausstattung und Mindestradius laut Herstellerangaben (Märklin-Produktseiten, Stand 19.12.2026, Neuheiten 2021–2026). Ohne Handelspreise (CC0-1.0).";
+            case "n-minitrix" -> "Längen über Puffer, Digital- und Lichtausstattung, Funktionstasten und Anleitungen laut Herstellerangaben (Trix-Produktseiten, Stand 22.11.2026, und Neuheitenprospekte ab 2010); Vmax = Vorbild, soweit erfasst. Ohne Handelspreise (CC0-1.0).";
+            case "n-fleischmann" -> "Längen über Puffer, Epoche und Ausstattung laut Neuheitenprospekten des Herstellers (ab 2018). Gleichstrom-Ausführung mit Schnittstelle bzw. DCC-Sound-Ausführung sind eigene Artikel. Ohne Handelspreise (CC0-1.0).";
+            case "h0-maerklin" -> "Wechselstrom (Mittelleiter, für das Märklin C-Gleis). Längen über Puffer, Epoche, Digital- und Lichtausstattung und Mindestradius laut Herstellerangaben (Märklin-Produktseiten, Stand 19.12.2026, Neuheiten 2021–2026). Ohne Handelspreise (CC0-1.0).";
             default -> rawRoot.get("note") instanceof String n ? n : null;
         };
         if (cleanNote != null) out.put("note", cleanNote);
@@ -1164,7 +1173,7 @@ public final class ExportFromRailplanner {
         List<Object> catRefsOut = new ArrayList<>();
         for (String cid : catalogRefs) {
             Map<String, Object> cr = new LinkedHashMap<>();
-            cr.put("id", cid);
+            cr.put("id", toOmrailCatalogId(cid));
             cr.put("revision", "2026.12.1");
             catRefsOut.add(cr);
         }
@@ -1238,9 +1247,9 @@ public final class ExportFromRailplanner {
             if (customArticles.contains(art)) {
                 trackRef = "custom:" + art;
             } else if (merged != null) {
-                trackRef = merged.sourceOf(art).id() + ":" + art;
+                trackRef = toOmrailCatalogId(merged.sourceOf(art).id()) + ":" + art;
             } else {
-                trackRef = catalogRefs.get(0) + ":" + art;
+                trackRef = toOmrailCatalogId(catalogRefs.get(0)) + ":" + art;
             }
             Map<String, Object> pt = new LinkedHashMap<>();
             pt.put("id", tid);

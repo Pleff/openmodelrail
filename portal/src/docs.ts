@@ -47,7 +47,7 @@ function renderCoordDiagramSvg(isDe: boolean): string {
 
 const EXAMPLE_TRACK = JSON.stringify(
   {
-    id: "minitrix-n:14954",
+    id: "n-minitrix:14954",
     article: "14954",
     name: "Weiche links 15° (112,6 mm)",
     kind: "TURNOUT",
@@ -152,7 +152,7 @@ const EXAMPLE_LAYOUT = JSON.stringify(
     profiles: { required: ["topology"], optional: ["digital", "rolling-stock", "scenery"] },
     board: { xMm: -50, yMm: -80, widthMm: 320, depthMm: 160 },
     tracks: [
-      { id: "t1", trackRef: "minitrix-n:14904", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "t1", trackRef: "n-minitrix:14904", pose: { x: 0, y: 0, headingDeg: 0 } },
     ],
     digital: {
       blocks: [{ id: "blk1", trackIds: ["t1"], name: "Platform 1", feedbackAddress: 1, feedbackBus: "S88N" }],
@@ -163,7 +163,7 @@ const EXAMPLE_LAYOUT = JSON.stringify(
         id: "z1",
         name: "Local Train",
         dccAddress: 3,
-        vehicles: ["minitrix-n:12264"],
+        vehicles: ["n-minitrix:12264"],
         schedule: { mode: "STOP", stops: [{ blockId: "blk1", dwellSeconds: 10 }] },
       },
     ],

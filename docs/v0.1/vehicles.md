@@ -18,7 +18,7 @@ There is **no** `count` or `quantity` field — parsers simply iterate over `art
 To reference a specific car inside a multi-unit article (e.g., in a layout train consist), append a 1-based unit index:
 
 ```text
-fleischmann-n:6260006/2
+n-fleischmann:6260006/2
 ```
 
 For CC0 1.0 hygiene and longevity, **commercial/ephemeral fields (`price`, `status`, `soldPerUnit`) are intentionally excluded**.

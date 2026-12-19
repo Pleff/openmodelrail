@@ -46,7 +46,7 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
   * `turnouts`: `trackId`, accessory `address`, `motorized` boolean, optional `decoderRef`.
   * `signals`: `id`, `at: { trackId, port }`, `signalSystem` (e.g. `"de-hv:system"`), `signalType`, `style` (`"SEMAPHORE" | "LIGHT"`), `distantOnMast`, `address`, `name`.
   * `routes`: named routes from `from` to `to` with turnout `settings: [{ trackId, stateId, pathId? }]`.
-* **`trains`:** Consists referencing **global vehicle IDs** (e.g. `["minitrix-n:12264"]`), optional `dccAddress` (`1..10239`), `flippedIndices`, and `schedule`.
+* **`trains`:** Consists referencing **global vehicle IDs** (e.g. `["n-minitrix:12264"]`), optional `dccAddress` (`1..10239`), `flippedIndices`, and `schedule`.
 
 ---
 
@@ -81,7 +81,7 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `trackEnd.port` | string | yes | Port ID on the referenced track item's canonical geometry. |
 | `tracks[].id` | string | yes | Unique placed track ID within the layout (e.g. `t1`). |
 | `tracks[].guid` | string | no | Globally unique identifier stable across re-exports so control software preserves bindings. |
-| `tracks[].trackRef` | `globalId` | yes | Global track catalog ID (e.g. `minitrix-n:14954`) or `customTracks` ID. |
+| `tracks[].trackRef` | `globalId` | yes | Global track catalog ID (e.g. `n-minitrix:14954`) or `customTracks` ID. |
 | `tracks[].pose` | `pose2d` | yes | World position (`x`, `y` in mm) and CCW rotation (`headingDeg`). |
 | `tracks[].levelId` | string | no | Optional reference to a named level `id` in `layout.levels[]`. |
 | `tracks[].portHeightsMm` | map<number> | no | Optional explicit railhead elevation in mm keyed by port ID. **Precedence:** `portHeightsMm` > `levels[].heightMm` (via `levelId`) > `0 mm`. |
@@ -144,7 +144,7 @@ Follows the *"less is more"* principle: no planner-specific landform or benchwor
 
 ## Example: Minimal Self-Contained `layout`
 
-This example embeds both a `custom:` straight track and a cubic `bezier` flex track, assigns `levels`, `groups`, `guid`, `levelId`, `portHeightsMm`, and `structure`, adds a `heightPoints` constraint, an occupancy block with a single-rail isolation, a German H/V signal, one train referencing a real repository vehicle (`minitrix-n:12264`), and a platform building (`gb1`):
+This example embeds both a `custom:` straight track and a cubic `bezier` flex track, assigns `levels`, `groups`, `guid`, `levelId`, `portHeightsMm`, and `structure`, adds a `heightPoints` constraint, an occupancy block with a single-rail isolation, a German H/V signal, one train referencing a real repository vehicle (`n-minitrix:12264`), and a platform building (`gb1`):
 
 ```json omrail-example
 {
@@ -161,7 +161,7 @@ This example embeds both a `custom:` straight track and a cubic `bezier` flex tr
   "gaugeMm": 9.0,
   "powerSystem": "2L-DC",
   "catalogRefs": [
-    { "id": "minitrix-n", "revision": "2026.12.1" }
+    { "id": "n-minitrix", "revision": "2026.12.1" }
   ],
   "profiles": {
     "required": ["topology"],
@@ -304,7 +304,7 @@ This example embeds both a `custom:` straight track and a cubic `bezier` flex tr
       "id": "z1",
       "name": "Local Train",
       "dccAddress": 3,
-      "vehicles": ["minitrix-n:12264"],
+      "vehicles": ["n-minitrix:12264"],
       "schedule": {
         "mode": "STOP",
         "stops": [

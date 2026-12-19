@@ -41,7 +41,7 @@ OpenModelRail separates static reference catalogs from layout instances so every
 | `$schema` | no | URL or path to the JSON Schema (e.g. `https://openmodelrail.org/schema/v0.1/track-system.schema.json`). |
 | `omrail` | **yes** | Format version string, e.g. `"0.1.0"`. |
 | `kind` | **yes** | Discriminator: `"track-system"`, `"track-compatibility"`, `"prototype-catalog"`, `"vehicle-catalog"`, `"digital-catalog"`, or `"layout"`. |
-| `id` | **yes** | URL-safe lowercase slug (`^[a-z0-9][a-z0-9-]*$`), e.g. `"minitrix-n"`. |
+| `id` | **yes** | URL-safe lowercase slug (`^[a-z0-9][a-z0-9-]*$`), e.g. `"n-minitrix"`. |
 | `name` | most kinds | Human-readable name in the document's primary language (`lang`). |
 | `lang` | **yes** | BCP 47 language tag (e.g. `"de"`, `"en"`, `"en-US"`). |
 | `license` | no | Recommended: `"CC0-1.0"` for public reference catalogs. |
@@ -58,10 +58,10 @@ Every catalog entity carries a globally unique **`id`** formatted as:
 ```
 
 Examples:
-* `minitrix-n:14954` — Minitrix Spur N turnout 14954
-* `kato-unitrack-n:20-000` — Kato Unitrack straight S248
-* `fleischmann-n:741005` — Fleischmann BR 601 trainset
-* `fleischmann-n:6260006/2` — 2nd physical unit (1-based index) inside article `6260006`
+* `n-minitrix:14954` — Minitrix Spur N turnout 14954
+* `n-kato-unitrack:20-000` — Kato Unitrack straight S248
+* `n-fleischmann:741005` — Fleischmann BR 601 trainset
+* `n-fleischmann:6260006/2` — 2nd physical unit (1-based index) inside article `6260006`
 * `de-hv:system` — German H/V signal system
 * `custom:E-g150` — layout-local custom track defined in `layout.customTracks`
 

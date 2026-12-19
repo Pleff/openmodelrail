@@ -3,44 +3,42 @@
   "omrail": "0.1.0",
   "revision": "2026.12.1",
   "kind": "track-system",
-  "id": "minitrix-n",
-  "name": "Minitrix Spur N",
+  "id": "n-fleischmann-piccolo",
+  "name": "N – Fleischmann piccolo (mit Bettung)",
   "lang": "de",
   "license": "CC0-1.0",
-  "maker": "Märklin (Trix)",
+  "maker": "Fleischmann",
   "scale": "N",
   "scaleRatio": 160,
   "gaugeMm": 9,
   "powerSystem": "2L-DC",
   "trackSpacingMm": 33.6,
   "railProfile": "Code 80",
-  "buildHeightMm": 3.7,
+  "buildHeightMm": 4.1,
   "ballast": {
-    "integrated": false
+    "integrated": true,
+    "widthMm": 17,
+    "note": "Schotterbett angespritzt; Gesamthöhe bis Schienenoberkante ca. 4,1 mm (Forumsangaben), Breite aus den Kreisdurchmessern R3/R4 abgeleitet: ca. 17 mm – bitte am Gleis prüfen"
   },
-  "joiner": "Standard-N-Schienenverbinder",
+  "joiner": "piccolo-Schienenverbinder; zu anderen Systemen Übergangsgleis 9117 oder Standardverbinder ohne Bettung",
   "features": [
-    "Gleis ohne Bettung mit Holzschwellen-Nachbildung, Neusilber",
-    "Gleisraster 104,2 mm, Gleisabstand 33,6 mm – deckungsgleich mit Fleischmann ohne Bettung",
-    "Weichen mit polarisierbarem Herzstück, elektromagnetische Antriebe zum Anstecken"
+    "Gleis mit angespritztem Schotterbett",
+    "Eigenes Raster: Standardgerade 111 mm, R1 192 mm, Gleisabstand 33,6 mm",
+    "Weichen 15° mit R430 und Universalantrieb 640000"
   ],
   "accessories": {
-    "turnoutDriveLeft": {
-      "article": "14934",
-      "name": "Elektromagnetischer Weichenantrieb links"
+    "feeder": {
+      "article": "9400",
+      "name": "Anschlussklemme"
     },
     "isolator": {
-      "article": "66559",
-      "name": "Isolierte Schienenverbinder (10 Stück je Packung)",
-      "packSize": 10
+      "article": "9403",
+      "name": "Isolier-Schienenverbinder (12 Stück je Packung)",
+      "packSize": 12
     },
-    "turnoutDriveRight": {
-      "article": "14935",
-      "name": "Elektromagnetischer Weichenantrieb rechts"
-    },
-    "feeder": {
-      "article": "66520",
-      "name": "Schienenverbinder mit Anschlusslitze"
+    "turnoutDrive": {
+      "article": "640000",
+      "name": "Elektromagnetischer Universal-Weichenantrieb"
     }
   },
   "sources": {
@@ -48,20 +46,28 @@
       "type": "FORUM",
       "title": "Model railway community forum report"
     },
+    "src-derived": {
+      "type": "DERIVED",
+      "title": "Derived geometrically from manufacturer dimensions"
+    },
     "src-manufacturer": {
       "type": "MANUFACTURER",
       "title": "Manufacturer catalog / technical specification"
+    },
+    "src-dealer": {
+      "type": "DEALER",
+      "title": "Retailer / dealer specification"
     }
   },
   "items": [
     {
-      "id": "minitrix-n:14904",
-      "article": "14904",
-      "name": "Gerade 104,2 mm",
+      "id": "n-fleischmann-piccolo:9101",
+      "article": "9101",
+      "name": "Gerade 111 mm",
       "kind": "STRAIGHT",
       "group": "Gerade",
       "parametric": {
-        "lengthMm": 104.2
+        "lengthMm": 111
       },
       "geometry": {
         "ports": [
@@ -73,7 +79,7 @@
           },
           {
             "id": "b",
-            "x": 104.2,
+            "x": 111,
             "y": 0,
             "headingDeg": 0
           }
@@ -83,7 +89,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 104.2,
+            "lengthMm": 111,
             "segments": [
               {
                 "type": "line",
@@ -92,7 +98,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 104.2,
+                  "x": 111,
                   "y": 0
                 }
               }
@@ -102,25 +108,26 @@
       },
       "externalRefs": {
         "wintrack": [
-          "14976",
-          "14977"
+          "9112",
+          "9114"
         ],
         "winrail": [
-          "14976",
-          "14977"
+          "9112",
+          "9114"
         ]
       },
       "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "note": "Grundgleis – Weichen, Dreiweg- und Kreuzungsweichen haben dieselbe Länge"
     },
     {
-      "id": "minitrix-n:14905",
-      "article": "14905",
-      "name": "Gerade 76,3 mm",
+      "id": "n-fleischmann-piccolo:9100",
+      "article": "9100",
+      "name": "Gerade 222 mm",
       "kind": "STRAIGHT",
       "group": "Gerade",
       "parametric": {
-        "lengthMm": 76.3
+        "lengthMm": 222
       },
       "geometry": {
         "ports": [
@@ -132,7 +139,7 @@
           },
           {
             "id": "b",
-            "x": 76.3,
+            "x": 222,
             "y": 0,
             "headingDeg": 0
           }
@@ -142,7 +149,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 76.3,
+            "lengthMm": 222,
             "segments": [
               {
                 "type": "line",
@@ -151,7 +158,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 76.3,
+                  "x": 222,
                   "y": 0
                 }
               }
@@ -163,13 +170,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "minitrix-n:14906",
-      "article": "14906",
-      "name": "Gerade 54,2 mm",
+      "id": "n-fleischmann-piccolo:9102",
+      "article": "9102",
+      "name": "Diagonalgleis 57,5 mm",
       "kind": "STRAIGHT",
       "group": "Gerade",
       "parametric": {
-        "lengthMm": 54.2
+        "lengthMm": 57.5
       },
       "geometry": {
         "ports": [
@@ -181,7 +188,7 @@
           },
           {
             "id": "b",
-            "x": 54.2,
+            "x": 57.5,
             "y": 0,
             "headingDeg": 0
           }
@@ -191,7 +198,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 54.2,
+            "lengthMm": 57.5,
             "segments": [
               {
                 "type": "line",
@@ -200,203 +207,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 54.2,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14907",
-      "article": "14907",
-      "name": "Gerade 50,0 mm",
-      "kind": "STRAIGHT",
-      "group": "Gerade",
-      "parametric": {
-        "lengthMm": 50
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 50,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 50,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 50,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14909",
-      "article": "14909",
-      "name": "Gerade 33,6 mm",
-      "kind": "STRAIGHT",
-      "group": "Gerade",
-      "parametric": {
-        "lengthMm": 33.6
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 33.6,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 33.6,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 33.6,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14908",
-      "article": "14908",
-      "name": "Gerade 27,9 mm",
-      "kind": "STRAIGHT",
-      "group": "Gerade",
-      "parametric": {
-        "lengthMm": 27.9
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 27.9,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 27.9,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 27.9,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14903",
-      "article": "14903",
-      "name": "Gerade 17,5 mm",
-      "kind": "STRAIGHT",
-      "group": "Gerade",
-      "parametric": {
-        "lengthMm": 17.5
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 17.5,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 17.5,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 17.5,
+                  "x": 57.5,
                   "y": 0
                 }
               }
@@ -406,16 +217,16 @@
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "Herstellerangabe heute 17,5 mm (ältere Kataloge: 17,2 mm). Mit Gegenbogen 14927 hinter der 15°-Weiche ergibt sich der Gleisabstand 33,6 mm."
+      "note": "z. B. als Ergänzung zur Kreuzung 30° (= 2 × 9102)"
     },
     {
-      "id": "minitrix-n:14902",
-      "article": "14902",
-      "name": "Gerade 312,6 mm",
+      "id": "n-fleischmann-piccolo:9103",
+      "article": "9103",
+      "name": "Gerade 55,5 mm",
       "kind": "STRAIGHT",
       "group": "Gerade",
       "parametric": {
-        "lengthMm": 312.6
+        "lengthMm": 55.5
       },
       "geometry": {
         "ports": [
@@ -427,7 +238,7 @@
           },
           {
             "id": "b",
-            "x": 312.6,
+            "x": 55.5,
             "y": 0,
             "headingDeg": 0
           }
@@ -437,7 +248,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 312.6,
+            "lengthMm": 55.5,
             "segments": [
               {
                 "type": "line",
@@ -446,7 +257,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 312.6,
+                  "x": 55.5,
                   "y": 0
                 }
               }
@@ -458,14 +269,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "minitrix-n:14912",
-      "article": "14912",
-      "name": "Bogen R1 30° (194,6 mm)",
-      "kind": "CURVE",
-      "group": "Bogen",
+      "id": "n-fleischmann-piccolo:9104",
+      "article": "9104",
+      "name": "Gerade 27,75 mm",
+      "kind": "STRAIGHT",
+      "group": "Gerade",
       "parametric": {
-        "radiusMm": 194.6,
-        "angleDeg": 30
+        "lengthMm": 27.75
       },
       "geometry": {
         "ports": [
@@ -477,9 +287,9 @@
           },
           {
             "id": "b",
-            "x": 97.3,
-            "y": 26.071456,
-            "headingDeg": 30
+            "x": 27.75,
+            "y": 0,
+            "headingDeg": 0
           }
         ],
         "paths": [
@@ -487,17 +297,18 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 101.892322,
+            "lengthMm": 27.75,
             "segments": [
               {
-                "type": "arc",
-                "center": {
+                "type": "line",
+                "start": {
                   "x": 0,
-                  "y": 194.6
+                  "y": 0
                 },
-                "radiusMm": 194.6,
-                "startDeg": -90,
-                "sweepDeg": 30
+                "end": {
+                  "x": 27.75,
+                  "y": 0
+                }
               }
             ]
           }
@@ -507,14 +318,14 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "minitrix-n:14914",
-      "article": "14914",
-      "name": "Bogen R1 24° (194,6 mm)",
+      "id": "n-fleischmann-piccolo:9120",
+      "article": "9120",
+      "name": "Bogen R1 45° (192,0 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 194.6,
-        "angleDeg": 24
+        "radiusMm": 192,
+        "angleDeg": 45
       },
       "geometry": {
         "ports": [
@@ -526,9 +337,9 @@
           },
           {
             "id": "b",
-            "x": 79.150951,
-            "y": 16.824054,
-            "headingDeg": 24
+            "x": 135.764502,
+            "y": 56.235498,
+            "headingDeg": 45
           }
         ],
         "paths": [
@@ -536,17 +347,17 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 81.513857,
+            "lengthMm": 150.796447,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 194.6
+                  "y": 192
                 },
-                "radiusMm": 194.6,
+                "radiusMm": 192,
                 "startDeg": -90,
-                "sweepDeg": 24
+                "sweepDeg": 45
               }
             ]
           }
@@ -556,258 +367,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "minitrix-n:14916",
-      "article": "14916",
-      "name": "Bogen R1 6° (194,6 mm)",
+      "id": "n-fleischmann-piccolo:9122",
+      "article": "9122",
+      "name": "Bogen R1 15° (192,0 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 194.6,
-        "angleDeg": 6
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 20.341239,
-            "y": 1.066039,
-            "headingDeg": 6
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 20.378464,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 194.6
-                },
-                "radiusMm": 194.6,
-                "startDeg": -90,
-                "sweepDeg": 6
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14922",
-      "article": "14922",
-      "name": "Bogen R2 30° (228,2 mm)",
-      "kind": "CURVE",
-      "group": "Bogen",
-      "parametric": {
-        "radiusMm": 228.2,
-        "angleDeg": 30
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 114.1,
-            "y": 30.573003,
-            "headingDeg": 30
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 119.485241,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 228.2
-                },
-                "radiusMm": 228.2,
-                "startDeg": -90,
-                "sweepDeg": 30
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14924",
-      "article": "14924",
-      "name": "Bogen R2 24° (228,2 mm)",
-      "kind": "CURVE",
-      "group": "Bogen",
-      "parametric": {
-        "radiusMm": 228.2,
-        "angleDeg": 24
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 92.817302,
-            "y": 19.728927,
-            "headingDeg": 24
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 95.588192,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 228.2
-                },
-                "radiusMm": 228.2,
-                "startDeg": -90,
-                "sweepDeg": 24
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14926",
-      "article": "14926",
-      "name": "Bogen R2 6° (228,2 mm)",
-      "kind": "CURVE",
-      "group": "Bogen",
-      "parametric": {
-        "radiusMm": 228.2,
-        "angleDeg": 6
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 23.853395,
-            "y": 1.250103,
-            "headingDeg": 6
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 23.897048,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 228.2
-                },
-                "radiusMm": 228.2,
-                "startDeg": -90,
-                "sweepDeg": 6
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14910",
-      "article": "14910",
-      "name": "Bogen R2a 30° (261,8 mm)",
-      "kind": "CURVE",
-      "group": "Bogen",
-      "parametric": {
-        "radiusMm": 261.8,
-        "angleDeg": 30
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 130.9,
-            "y": 35.074549,
-            "headingDeg": 30
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 137.078159,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 261.8
-                },
-                "radiusMm": 261.8,
-                "startDeg": -90,
-                "sweepDeg": 30
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14911",
-      "article": "14911",
-      "name": "Bogen R2a 15° (261,8 mm)",
-      "kind": "CURVE",
-      "group": "Bogen",
-      "parametric": {
-        "radiusMm": 261.8,
+        "radiusMm": 192,
         "angleDeg": 15
       },
       "geometry": {
@@ -820,8 +386,8 @@
           },
           {
             "id": "b",
-            "x": 67.758826,
-            "y": 8.920619,
+            "x": 49.693257,
+            "y": 6.542241,
             "headingDeg": 15
           }
         ],
@@ -830,15 +396,15 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 68.53908,
+            "lengthMm": 50.265482,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 261.8
+                  "y": 192
                 },
-                "radiusMm": 261.8,
+                "radiusMm": 192,
                 "startDeg": -90,
                 "sweepDeg": 15
               }
@@ -850,13 +416,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "minitrix-n:14919",
-      "article": "14919",
-      "name": "Bogen R2a 7,5° (261,8 mm)",
+      "id": "n-fleischmann-piccolo:9123",
+      "article": "9123",
+      "name": "Bogen R1 7,5° (192,0 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 261.8,
+        "radiusMm": 192,
         "angleDeg": 7.5
       },
       "geometry": {
@@ -869,8 +435,8 @@
           },
           {
             "id": "b",
-            "x": 34.171757,
-            "y": 2.239735,
+            "x": 25.061029,
+            "y": 1.642587,
             "headingDeg": 7.5
           }
         ],
@@ -879,15 +445,15 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 34.26954,
+            "lengthMm": 25.132741,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 261.8
+                  "y": 192
                 },
-                "radiusMm": 261.8,
+                "radiusMm": 192,
                 "startDeg": -90,
                 "sweepDeg": 7.5
               }
@@ -899,14 +465,14 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "minitrix-n:14920",
-      "article": "14920",
-      "name": "Bogen R2b 30° (295,4 mm)",
+      "id": "n-fleischmann-piccolo:9125",
+      "article": "9125",
+      "name": "Bogen R2 45° (225,6 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 295.4,
-        "angleDeg": 30
+        "radiusMm": 225.6,
+        "angleDeg": 45
       },
       "geometry": {
         "ports": [
@@ -918,9 +484,9 @@
           },
           {
             "id": "b",
-            "x": 147.7,
-            "y": 39.576096,
-            "headingDeg": 30
+            "x": 159.52329,
+            "y": 66.07671,
+            "headingDeg": 45
           }
         ],
         "paths": [
@@ -928,17 +494,17 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 154.671078,
+            "lengthMm": 177.185826,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 295.4
+                  "y": 225.6
                 },
-                "radiusMm": 295.4,
+                "radiusMm": 225.6,
                 "startDeg": -90,
-                "sweepDeg": 30
+                "sweepDeg": 45
               }
             ]
           }
@@ -948,13 +514,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "minitrix-n:14921",
-      "article": "14921",
-      "name": "Bogen R2b 15° (295,4 mm)",
+      "id": "n-fleischmann-piccolo:9127",
+      "article": "9127",
+      "name": "Bogen R2 15° (225,6 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 295.4,
+        "radiusMm": 225.6,
         "angleDeg": 15
       },
       "geometry": {
@@ -967,8 +533,8 @@
           },
           {
             "id": "b",
-            "x": 76.455146,
-            "y": 10.065511,
+            "x": 58.389577,
+            "y": 7.687134,
             "headingDeg": 15
           }
         ],
@@ -977,15 +543,15 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 77.335539,
+            "lengthMm": 59.061942,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 295.4
+                  "y": 225.6
                 },
-                "radiusMm": 295.4,
+                "radiusMm": 225.6,
                 "startDeg": -90,
                 "sweepDeg": 15
               }
@@ -997,13 +563,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "minitrix-n:14929",
-      "article": "14929",
-      "name": "Bogen R2b 7,5° (295,4 mm)",
+      "id": "n-fleischmann-piccolo:9128",
+      "article": "9128",
+      "name": "Bogen R2 7,5° (225,6 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 295.4,
+        "radiusMm": 225.6,
         "angleDeg": 7.5
       },
       "geometry": {
@@ -1016,8 +582,8 @@
           },
           {
             "id": "b",
-            "x": 38.557437,
-            "y": 2.527188,
+            "x": 29.446709,
+            "y": 1.930039,
             "headingDeg": 7.5
           }
         ],
@@ -1026,15 +592,15 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 38.66777,
+            "lengthMm": 29.530971,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 295.4
+                  "y": 225.6
                 },
-                "radiusMm": 295.4,
+                "radiusMm": 225.6,
                 "startDeg": -90,
                 "sweepDeg": 7.5
               }
@@ -1046,14 +612,14 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "minitrix-n:14917",
-      "article": "14917",
-      "name": "Bogen R3 15° (329,0 mm)",
+      "id": "n-fleischmann-piccolo:9130",
+      "article": "9130",
+      "name": "Bogen R3 30° (396,4 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 329,
-        "angleDeg": 15
+        "radiusMm": 396.4,
+        "angleDeg": 30
       },
       "geometry": {
         "ports": [
@@ -1065,1097 +631,8 @@
           },
           {
             "id": "b",
-            "x": 85.151466,
-            "y": 11.210403,
-            "headingDeg": 15
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 86.131999,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 329
-                },
-                "radiusMm": 329,
-                "startDeg": -90,
-                "sweepDeg": 15
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14927",
-      "article": "14927",
-      "name": "Bogen R4 15° (362,6 mm)",
-      "kind": "CURVE",
-      "group": "Bogen",
-      "parametric": {
-        "radiusMm": 362.6,
-        "angleDeg": 15
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 93.847786,
-            "y": 12.355295,
-            "headingDeg": 15
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 94.928458,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 362.6
-                },
-                "radiusMm": 362.6,
-                "startDeg": -90,
-                "sweepDeg": 15
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14918",
-      "article": "14918",
-      "name": "Bogen R5 15° (492,6 mm)",
-      "kind": "CURVE",
-      "group": "Bogen",
-      "parametric": {
-        "radiusMm": 492.6,
-        "angleDeg": 15
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 127.494262,
-            "y": 16.784938,
-            "headingDeg": 15
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 128.962378,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 492.6
-                },
-                "radiusMm": 492.6,
-                "startDeg": -90,
-                "sweepDeg": 15
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14928",
-      "article": "14928",
-      "name": "Bogen R6 15° (526,2 mm)",
-      "kind": "CURVE",
-      "group": "Bogen",
-      "parametric": {
-        "radiusMm": 526.2,
-        "angleDeg": 15
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 136.190582,
-            "y": 17.92983,
-            "headingDeg": 15
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 137.758838,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 526.2
-                },
-                "radiusMm": 526.2,
-                "startDeg": -90,
-                "sweepDeg": 15
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14951",
-      "article": "14951",
-      "name": "Weiche links 24° (104,2 mm)",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "LEFT",
-      "mirrorArticle": "14953",
-      "parametric": {
-        "lengthMm": 104.2,
-        "radiusMm": 194.6,
-        "angleDeg": 24
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 104.2,
-            "y": 0,
-            "headingDeg": 0
-          },
-          {
-            "id": "c",
-            "x": 79.150951,
-            "y": 16.824054,
-            "headingDeg": 24
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 104.2,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 104.2,
-                  "y": 0
-                }
-              }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "a",
-            "to": "c",
-            "lengthMm": 81.513857,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 194.6
-                },
-                "radiusMm": 194.6,
-                "startDeg": -90,
-                "sweepDeg": 24
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "straight",
-            "name": "Straight / Main",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "diverging",
-            "name": "Diverging / Branch",
-            "activePaths": [
-              "p1"
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "driveAddresses": 1
-      },
-      "externalRefs": {
-        "wintrack": "14961",
-        "winrail": "14961",
-        "xtrackcad": "14961"
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14953",
-      "article": "14953",
-      "name": "Weiche rechts 24° (104,2 mm)",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "RIGHT",
-      "mirrorArticle": "14951",
-      "parametric": {
-        "lengthMm": 104.2,
-        "radiusMm": 194.6,
-        "angleDeg": 24
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 104.2,
-            "y": 0,
-            "headingDeg": 0
-          },
-          {
-            "id": "c",
-            "x": 79.150951,
-            "y": -16.824054,
-            "headingDeg": -24
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 104.2,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 104.2,
-                  "y": 0
-                }
-              }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "a",
-            "to": "c",
-            "lengthMm": 81.513857,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": -194.6
-                },
-                "radiusMm": 194.6,
-                "startDeg": 90,
-                "sweepDeg": -24
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "straight",
-            "name": "Straight / Main",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "diverging",
-            "name": "Diverging / Branch",
-            "activePaths": [
-              "p1"
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "driveAddresses": 1
-      },
-      "externalRefs": {
-        "wintrack": "14963",
-        "winrail": "14963",
-        "xtrackcad": "14963"
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14954",
-      "article": "14954",
-      "name": "Weiche links 15° (112,6 mm)",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "LEFT",
-      "mirrorArticle": "14955",
-      "parametric": {
-        "lengthMm": 112.6,
-        "radiusMm": 362.6,
-        "angleDeg": 15,
-        "branchExtensionMm": 17.2
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 112.6,
-            "y": 0,
-            "headingDeg": 0
-          },
-          {
-            "id": "c",
-            "x": 110.46171,
-            "y": 16.806983,
-            "headingDeg": 15
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 112.6,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 112.6,
-                  "y": 0
-                }
-              }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "a",
-            "to": "c",
-            "lengthMm": 112.128458,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 362.6
-                },
-                "radiusMm": 362.6,
-                "startDeg": -90,
-                "sweepDeg": 15
-              },
-              {
-                "type": "line",
-                "start": {
-                  "x": 93.847786,
-                  "y": 12.355295
-                },
-                "end": {
-                  "x": 110.46171,
-                  "y": 16.806983
-                }
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "straight",
-            "name": "Straight / Main",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "diverging",
-            "name": "Diverging / Branch",
-            "activePaths": [
-              "p1"
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "driveAddresses": 1
-      },
-      "externalRefs": {
-        "wintrack": "14936",
-        "winrail": [
-          "14936",
-          "14938"
-        ],
-        "xtrackcad": "14936"
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14955",
-      "article": "14955",
-      "name": "Weiche rechts 15° (112,6 mm)",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "RIGHT",
-      "mirrorArticle": "14954",
-      "parametric": {
-        "lengthMm": 112.6,
-        "radiusMm": 362.6,
-        "angleDeg": 15,
-        "branchExtensionMm": 17.2
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 112.6,
-            "y": 0,
-            "headingDeg": 0
-          },
-          {
-            "id": "c",
-            "x": 110.46171,
-            "y": -16.806983,
-            "headingDeg": -15
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 112.6,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 112.6,
-                  "y": 0
-                }
-              }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "a",
-            "to": "c",
-            "lengthMm": 112.128458,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": -362.6
-                },
-                "radiusMm": 362.6,
-                "startDeg": 90,
-                "sweepDeg": -15
-              },
-              {
-                "type": "line",
-                "start": {
-                  "x": 93.847786,
-                  "y": -12.355295
-                },
-                "end": {
-                  "x": 110.46171,
-                  "y": -16.806983
-                }
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "straight",
-            "name": "Straight / Main",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "diverging",
-            "name": "Diverging / Branch",
-            "activePaths": [
-              "p1"
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "driveAddresses": 1
-      },
-      "externalRefs": {
-        "wintrack": "14937",
-        "winrail": [
-          "14937",
-          "14939"
-        ],
-        "xtrackcad": "14937"
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14938",
-      "article": "14938",
-      "name": "Weiche links 15° mit polarisiertem Herzstück (112,6 mm)",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "LEFT",
-      "mirrorArticle": "14939",
-      "parametric": {
-        "lengthMm": 112.6,
-        "radiusMm": 362.6,
-        "angleDeg": 15,
-        "branchExtensionMm": 17.2
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 112.6,
-            "y": 0,
-            "headingDeg": 0
-          },
-          {
-            "id": "c",
-            "x": 110.46171,
-            "y": 16.806983,
-            "headingDeg": 15
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 112.6,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 112.6,
-                  "y": 0
-                }
-              }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "a",
-            "to": "c",
-            "lengthMm": 112.128458,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 362.6
-                },
-                "radiusMm": 362.6,
-                "startDeg": -90,
-                "sweepDeg": 15
-              },
-              {
-                "type": "line",
-                "start": {
-                  "x": 93.847786,
-                  "y": 12.355295
-                },
-                "end": {
-                  "x": 110.46171,
-                  "y": 16.806983
-                }
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "straight",
-            "name": "Straight / Main",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "diverging",
-            "name": "Diverging / Branch",
-            "activePaths": [
-              "p1"
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "frogType": "POLARIZED",
-        "driveAddresses": 1
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Geometrie wie 14954 (R4 15° + 17,2 mm Gerade); polarisiertes Herzstück."
-    },
-    {
-      "id": "minitrix-n:14939",
-      "article": "14939",
-      "name": "Weiche rechts 15° mit polarisiertem Herzstück (112,6 mm)",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "RIGHT",
-      "mirrorArticle": "14938",
-      "parametric": {
-        "lengthMm": 112.6,
-        "radiusMm": 362.6,
-        "angleDeg": 15,
-        "branchExtensionMm": 17.2
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 112.6,
-            "y": 0,
-            "headingDeg": 0
-          },
-          {
-            "id": "c",
-            "x": 110.46171,
-            "y": -16.806983,
-            "headingDeg": -15
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 112.6,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 112.6,
-                  "y": 0
-                }
-              }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "a",
-            "to": "c",
-            "lengthMm": 112.128458,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": -362.6
-                },
-                "radiusMm": 362.6,
-                "startDeg": 90,
-                "sweepDeg": -15
-              },
-              {
-                "type": "line",
-                "start": {
-                  "x": 93.847786,
-                  "y": -12.355295
-                },
-                "end": {
-                  "x": 110.46171,
-                  "y": -16.806983
-                }
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "straight",
-            "name": "Straight / Main",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "diverging",
-            "name": "Diverging / Branch",
-            "activePaths": [
-              "p1"
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "frogType": "POLARIZED",
-        "driveAddresses": 1
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Geometrie wie 14955 (R4 15° + 17,2 mm Gerade); polarisiertes Herzstück."
-    },
-    {
-      "id": "minitrix-n:14956",
-      "article": "14956",
-      "name": "Bogenweiche links R1/R2",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "LEFT",
-      "mirrorArticle": "14957",
-      "parametric": {
-        "radiusMm": 140.669,
-        "angleDeg": 42,
-        "outerRadiusMm": 228.2,
-        "outerAngleDeg": 42,
-        "innerStraightMm": 33.6
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 152.695604,
-            "y": 58.614351,
-            "headingDeg": 42
-          },
-          {
-            "id": "c",
-            "x": 119.095599,
-            "y": 58.614349,
-            "headingDeg": 42
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 167.279337,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 228.2
-                },
-                "radiusMm": 228.2,
-                "startDeg": -90,
-                "sweepDeg": 42
-              }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "a",
-            "to": "c",
-            "lengthMm": 136.715763,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 140.669
-                },
-                "radiusMm": 140.669,
-                "startDeg": -90,
-                "sweepDeg": 42
-              },
-              {
-                "type": "line",
-                "start": {
-                  "x": 94.125933,
-                  "y": 36.131561
-                },
-                "end": {
-                  "x": 119.095599,
-                  "y": 58.614349
-                }
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "straight",
-            "name": "Straight / Main",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "diverging",
-            "name": "Diverging / Branch",
-            "activePaths": [
-              "p1"
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "driveAddresses": 1
-      },
-      "externalRefs": {
-        "wintrack": "14966",
-        "winrail": "14966",
-        "xtrackcad": "14966"
-      },
-      "src": "src-manufacturer",
-      "certainty": "ASSUMED",
-      "note": "Geometrie nach Herstellerangabe: Außenbogen R2 (228,2 mm) 42°; mit je 2 × 14924 (R2 24°) auf 90° fortgesetzt liegen Außen- und Innengleis parallel im Abstand 33,6 mm. Form des Innenbogens innerhalb der Weiche angenähert."
-    },
-    {
-      "id": "minitrix-n:14957",
-      "article": "14957",
-      "name": "Bogenweiche rechts R1/R2",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "RIGHT",
-      "mirrorArticle": "14956",
-      "parametric": {
-        "radiusMm": 140.669,
-        "angleDeg": 42,
-        "outerRadiusMm": 228.2,
-        "outerAngleDeg": 42,
-        "innerStraightMm": 33.6
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 152.695604,
-            "y": -58.614351,
-            "headingDeg": -42
-          },
-          {
-            "id": "c",
-            "x": 119.095599,
-            "y": -58.614349,
-            "headingDeg": -42
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 167.279337,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": -228.2
-                },
-                "radiusMm": 228.2,
-                "startDeg": 90,
-                "sweepDeg": -42
-              }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "a",
-            "to": "c",
-            "lengthMm": 136.715763,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": -140.669
-                },
-                "radiusMm": 140.669,
-                "startDeg": 90,
-                "sweepDeg": -42
-              },
-              {
-                "type": "line",
-                "start": {
-                  "x": 94.125933,
-                  "y": -36.131561
-                },
-                "end": {
-                  "x": 119.095599,
-                  "y": -58.614349
-                }
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "straight",
-            "name": "Straight / Main",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "diverging",
-            "name": "Diverging / Branch",
-            "activePaths": [
-              "p1"
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "driveAddresses": 1
-      },
-      "externalRefs": {
-        "wintrack": "14967",
-        "winrail": "14967",
-        "xtrackcad": "14967"
-      },
-      "src": "src-manufacturer",
-      "certainty": "ASSUMED",
-      "note": "Geometrie nach Herstellerangabe: Außenbogen R2 (228,2 mm) 42°; mit je 2 × 14924 (R2 24°) auf 90° fortgesetzt liegen Außen- und Innengleis parallel im Abstand 33,6 mm. Form des Innenbogens innerhalb der Weiche angenähert."
-    },
-    {
-      "id": "minitrix-n:14947",
-      "article": "14947",
-      "name": "Bogenweiche links R3/R4",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "LEFT",
-      "mirrorArticle": "14948",
-      "parametric": {
-        "radiusMm": 145.406,
-        "angleDeg": 30,
-        "outerRadiusMm": 362.6,
-        "outerAngleDeg": 30,
-        "innerStraightMm": 91.797
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 181.3,
-            "y": 48.579189,
-            "headingDeg": 30
-          },
-          {
-            "id": "c",
-            "x": 152.201534,
-            "y": 65.37921,
+            "x": 198.2,
+            "y": 53.10753,
             "headingDeg": 30
           }
         ],
@@ -2164,93 +641,34 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 189.856916,
+            "lengthMm": 207.554555,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 362.6
+                  "y": 396.4
                 },
-                "radiusMm": 362.6,
+                "radiusMm": 396.4,
                 "startDeg": -90,
                 "sweepDeg": 30
               }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "a",
-            "to": "c",
-            "lengthMm": 167.931404,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 145.406
-                },
-                "radiusMm": 145.406,
-                "startDeg": -90,
-                "sweepDeg": 30
-              },
-              {
-                "type": "line",
-                "start": {
-                  "x": 72.703,
-                  "y": 19.48071
-                },
-                "end": {
-                  "x": 152.201534,
-                  "y": 65.37921
-                }
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "straight",
-            "name": "Straight / Main",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "diverging",
-            "name": "Diverging / Branch",
-            "activePaths": [
-              "p1"
             ]
           }
         ]
       },
-      "electric": {
-        "driveAddresses": 1
-      },
-      "externalRefs": {
-        "wintrack": "14970",
-        "winrail": "14970",
-        "xtrackcad": "14970"
-      },
       "src": "src-manufacturer",
-      "certainty": "ASSUMED",
-      "note": "Geometrie nach Herstellerangabe: Außenbogen R4 (362,6 mm) 30°; mit je 2 × 14927 (R4 15°) auf 60° fortgesetzt liegen Außen- und Innengleis parallel im Abstand 33,6 mm. Form des Innenbogens innerhalb der Weiche angenähert."
+      "certainty": "CONFIRMED"
     },
     {
-      "id": "minitrix-n:14948",
-      "article": "14948",
-      "name": "Bogenweiche rechts R3/R4",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "RIGHT",
-      "mirrorArticle": "14947",
+      "id": "n-fleischmann-piccolo:9131",
+      "article": "9131",
+      "name": "Bogen R3 15° (396,4 mm)",
+      "kind": "CURVE",
+      "group": "Bogen",
       "parametric": {
-        "radiusMm": 145.406,
-        "angleDeg": 30,
-        "outerRadiusMm": 362.6,
-        "outerAngleDeg": 30,
-        "innerStraightMm": 91.797
+        "radiusMm": 396.4,
+        "angleDeg": 15
       },
       "geometry": {
         "ports": [
@@ -2262,15 +680,9 @@
           },
           {
             "id": "b",
-            "x": 181.3,
-            "y": -48.579189,
-            "headingDeg": -30
-          },
-          {
-            "id": "c",
-            "x": 152.201534,
-            "y": -65.37921,
-            "headingDeg": -30
+            "x": 102.595869,
+            "y": 13.507002,
+            "headingDeg": 15
           }
         ],
         "paths": [
@@ -2278,17 +690,175 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 189.856916,
+            "lengthMm": 103.777277,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": -362.6
+                  "y": 396.4
                 },
-                "radiusMm": 362.6,
-                "startDeg": 90,
-                "sweepDeg": -30
+                "radiusMm": 396.4,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-fleischmann-piccolo:9135",
+      "article": "9135",
+      "name": "Bogen R4 30° (430,0 mm)",
+      "kind": "CURVE",
+      "group": "Bogen",
+      "parametric": {
+        "radiusMm": 430,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 215,
+            "y": 57.609076,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 225.147474,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 430
+                },
+                "radiusMm": 430,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-fleischmann-piccolo:9136",
+      "article": "9136",
+      "name": "Bogen R4 15° (430,0 mm)",
+      "kind": "CURVE",
+      "group": "Bogen",
+      "parametric": {
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111.292189,
+            "y": 14.651895,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 430
+                },
+                "radiusMm": 430,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Gegenbogen zu den Weichen (15°, R 430 mm)"
+    },
+    {
+      "id": "n-fleischmann-piccolo:9170",
+      "article": "9170",
+      "name": "Weiche links 15° (111 mm)",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "LEFT",
+      "mirrorArticle": "9171",
+      "parametric": {
+        "lengthMm": 111,
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 111.292189,
+            "y": 14.651895,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
               }
             ]
           },
@@ -2296,28 +866,17 @@
             "id": "p1",
             "from": "a",
             "to": "c",
-            "lengthMm": 167.931404,
+            "lengthMm": 112.573737,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": -145.406
+                  "y": 430
                 },
-                "radiusMm": 145.406,
-                "startDeg": 90,
-                "sweepDeg": -30
-              },
-              {
-                "type": "line",
-                "start": {
-                  "x": 72.703,
-                  "y": -19.48071
-                },
-                "end": {
-                  "x": 152.201534,
-                  "y": -65.37921
-                }
+                "radiusMm": 430,
+                "startDeg": -90,
+                "sweepDeg": 15
               }
             ]
           }
@@ -2343,22 +902,854 @@
         "driveAddresses": 1
       },
       "externalRefs": {
-        "wintrack": "14971",
-        "winrail": "14971",
-        "xtrackcad": "14971"
+        "legacy": [
+          "9172",
+          "9168"
+        ],
+        "winrail": "9180"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge 111 mm, Abzweig 15°, Radius 430 mm. Das abzweigende Ende liegt rechnerisch bei 111,29 mm; zwei direkt verbundene Weichen ergeben 29,3 mm Gleisabstand (Radien: 33,6 mm). Handbetrieb, nachrüstbar mit Antrieb 640000."
+    },
+    {
+      "id": "n-fleischmann-piccolo:9171",
+      "article": "9171",
+      "name": "Weiche rechts 15° (111 mm)",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "RIGHT",
+      "mirrorArticle": "9170",
+      "parametric": {
+        "lengthMm": 111,
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 111.292189,
+            "y": -14.651895,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -430
+                },
+                "radiusMm": 430,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "legacy": [
+          "9173",
+          "9169"
+        ],
+        "winrail": "9181"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge 111 mm, Abzweig 15°, Radius 430 mm. Das abzweigende Ende liegt rechnerisch bei 111,29 mm; zwei direkt verbundene Weichen ergeben 29,3 mm Gleisabstand (Radien: 33,6 mm). Handbetrieb, nachrüstbar mit Antrieb 640000."
+    },
+    {
+      "id": "n-fleischmann-piccolo:9178",
+      "article": "9178",
+      "name": "Weiche links 15°, leitendes Herzstück",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "LEFT",
+      "mirrorArticle": "9179",
+      "parametric": {
+        "lengthMm": 111,
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 111.292189,
+            "y": 14.651895,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 430
+                },
+                "radiusMm": 430,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "legacy": "9172"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge 111 mm, Abzweig 15°, Radius 430 mm. Das abzweigende Ende liegt rechnerisch bei 111,29 mm; zwei direkt verbundene Weichen ergeben 29,3 mm Gleisabstand (Radien: 33,6 mm). Handbetrieb, nachrüstbar mit Antrieb 640000."
+    },
+    {
+      "id": "n-fleischmann-piccolo:9179",
+      "article": "9179",
+      "name": "Weiche rechts 15°, leitendes Herzstück",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "RIGHT",
+      "mirrorArticle": "9178",
+      "parametric": {
+        "lengthMm": 111,
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 111.292189,
+            "y": -14.651895,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -430
+                },
+                "radiusMm": 430,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "legacy": "9173"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge 111 mm, Abzweig 15°, Radius 430 mm. Das abzweigende Ende liegt rechnerisch bei 111,29 mm; zwei direkt verbundene Weichen ergeben 29,3 mm Gleisabstand (Radien: 33,6 mm). Handbetrieb, nachrüstbar mit Antrieb 640000."
+    },
+    {
+      "id": "n-fleischmann-piccolo:9157",
+      "article": "9157",
+      "name": "Dreiwegweiche 15° (111 mm)",
+      "kind": "THREE_WAY",
+      "group": "Weiche",
+      "parametric": {
+        "lengthMm": 111,
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 111.292189,
+            "y": 14.651895,
+            "headingDeg": 15
+          },
+          {
+            "id": "d",
+            "x": 111.292189,
+            "y": -14.651895,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 430
+                },
+                "radiusMm": 430,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -430
+                },
+                "radiusMm": 430,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "path-0",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "path-1",
+            "name": "a to c",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "path-2",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 2
       },
       "src": "src-manufacturer",
       "certainty": "ASSUMED",
-      "note": "Geometrie nach Herstellerangabe: Außenbogen R4 (362,6 mm) 30°; mit je 2 × 14927 (R4 15°) auf 60° fortgesetzt liegen Außen- und Innengleis parallel im Abstand 33,6 mm. Form des Innenbogens innerhalb der Weiche angenähert."
+      "note": "Länge 111 mm, Abzweige je 15° (Herstellerangabe); Radius wie die Normalweiche (R430) angenommen. Zwei Antriebe 640000."
     },
     {
-      "id": "minitrix-n:14958",
-      "article": "14958",
-      "name": "Kreuzung 30° (104,2 mm)",
+      "id": "n-fleischmann-piccolo:9174",
+      "article": "9174",
+      "name": "Bogenweiche links R1/R2 45°",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "LEFT",
+      "mirrorArticle": "9175",
+      "parametric": {
+        "radiusMm": 192,
+        "angleDeg": 45,
+        "outerRadiusMm": 225.6,
+        "outerAngleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 159.52329,
+            "y": 66.07671,
+            "headingDeg": 45
+          },
+          {
+            "id": "c",
+            "x": 135.764502,
+            "y": 56.235498,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 177.185826,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 225.6
+                },
+                "radiusMm": 225.6,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 150.796447,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 192
+                },
+                "radiusMm": 192,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "winrail": "9177"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Innenbogen R1 (192 mm) 45°, Außenbogen R2 (225,6 mm) 45° – für den Übergang zwischen R1 und R2. Handbetrieb, nachrüstbar mit Antrieb 640000."
+    },
+    {
+      "id": "n-fleischmann-piccolo:9175",
+      "article": "9175",
+      "name": "Bogenweiche rechts R1/R2 45°",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "RIGHT",
+      "mirrorArticle": "9174",
+      "parametric": {
+        "radiusMm": 192,
+        "angleDeg": 45,
+        "outerRadiusMm": 225.6,
+        "outerAngleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 159.52329,
+            "y": -66.07671,
+            "headingDeg": -45
+          },
+          {
+            "id": "c",
+            "x": 135.764502,
+            "y": -56.235498,
+            "headingDeg": -45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 177.185826,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -225.6
+                },
+                "radiusMm": 225.6,
+                "startDeg": 90,
+                "sweepDeg": -45
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 150.796447,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -192
+                },
+                "radiusMm": 192,
+                "startDeg": 90,
+                "sweepDeg": -45
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "winrail": "9176"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Innenbogen R1 (192 mm) 45°, Außenbogen R2 (225,6 mm) 45° – für den Übergang zwischen R1 und R2. Handbetrieb, nachrüstbar mit Antrieb 640000."
+    },
+    {
+      "id": "n-fleischmann-piccolo:9168",
+      "article": "9168",
+      "name": "Bogenweiche links R1/R2, leitendes Herzstück",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "LEFT",
+      "mirrorArticle": "9169",
+      "parametric": {
+        "radiusMm": 192,
+        "angleDeg": 45,
+        "outerRadiusMm": 225.6,
+        "outerAngleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 159.52329,
+            "y": 66.07671,
+            "headingDeg": 45
+          },
+          {
+            "id": "c",
+            "x": 135.764502,
+            "y": 56.235498,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 177.185826,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 225.6
+                },
+                "radiusMm": 225.6,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 150.796447,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 192
+                },
+                "radiusMm": 192,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "winrail": "9177"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Innenbogen R1 (192 mm) 45°, Außenbogen R2 (225,6 mm) 45° – für den Übergang zwischen R1 und R2. Handbetrieb, nachrüstbar mit Antrieb 640000."
+    },
+    {
+      "id": "n-fleischmann-piccolo:9169",
+      "article": "9169",
+      "name": "Bogenweiche rechts R1/R2, leitendes Herzstück",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "RIGHT",
+      "mirrorArticle": "9168",
+      "parametric": {
+        "radiusMm": 192,
+        "angleDeg": 45,
+        "outerRadiusMm": 225.6,
+        "outerAngleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 159.52329,
+            "y": -66.07671,
+            "headingDeg": -45
+          },
+          {
+            "id": "c",
+            "x": 135.764502,
+            "y": -56.235498,
+            "headingDeg": -45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 177.185826,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -225.6
+                },
+                "radiusMm": 225.6,
+                "startDeg": 90,
+                "sweepDeg": -45
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 150.796447,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -192
+                },
+                "radiusMm": 192,
+                "startDeg": 90,
+                "sweepDeg": -45
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "winrail": "9176"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Innenbogen R1 (192 mm) 45°, Außenbogen R2 (225,6 mm) 45° – für den Übergang zwischen R1 und R2. Handbetrieb, nachrüstbar mit Antrieb 640000."
+    },
+    {
+      "id": "n-fleischmann-piccolo:9161",
+      "article": "9161",
+      "name": "Kreuzung 30° (115 mm)",
       "kind": "CROSSING",
       "group": "Kreuzung",
       "parametric": {
-        "lengthMm": 104.2,
+        "lengthMm": 115,
         "angleDeg": 30
       },
       "geometry": {
@@ -2371,20 +1762,20 @@
           },
           {
             "id": "b",
-            "x": 104.2,
+            "x": 115,
             "y": 0,
             "headingDeg": 0
           },
           {
             "id": "c",
-            "x": 6.980076,
-            "y": -26.05,
+            "x": 7.703539,
+            "y": -28.75,
             "headingDeg": 210
           },
           {
             "id": "d",
-            "x": 97.219924,
-            "y": 26.05,
+            "x": 107.296461,
+            "y": 28.75,
             "headingDeg": 30
           }
         ],
@@ -2393,7 +1784,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 104.2,
+            "lengthMm": 115,
             "segments": [
               {
                 "type": "line",
@@ -2402,7 +1793,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 104.2,
+                  "x": 115,
                   "y": 0
                 }
               }
@@ -2412,17 +1803,17 @@
             "id": "p1",
             "from": "c",
             "to": "d",
-            "lengthMm": 104.2,
+            "lengthMm": 115,
             "segments": [
               {
                 "type": "line",
                 "start": {
-                  "x": 6.980076,
-                  "y": -26.05
+                  "x": 7.703539,
+                  "y": -28.75
                 },
                 "end": {
-                  "x": 97.219924,
-                  "y": 26.05
+                  "x": 107.296461,
+                  "y": 28.75
                 }
               }
             ]
@@ -2430,16 +1821,17 @@
         ]
       },
       "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "note": "Länge der Gleisstränge 115 mm (= 2 × Diagonalgleis 9102)"
     },
     {
-      "id": "minitrix-n:14973",
-      "article": "14973",
-      "name": "Kreuzung 15° (129,8 mm)",
+      "id": "n-fleischmann-piccolo:9162",
+      "article": "9162",
+      "name": "Kreuzung 15° links (111 mm)",
       "kind": "CROSSING",
       "group": "Kreuzung",
       "parametric": {
-        "lengthMm": 129.8,
+        "lengthMm": 111,
         "angleDeg": 15
       },
       "geometry": {
@@ -2452,20 +1844,20 @@
           },
           {
             "id": "b",
-            "x": 129.8,
+            "x": 111,
             "y": 0,
             "headingDeg": 0
           },
           {
             "id": "c",
-            "x": 2.211414,
-            "y": -16.797356,
+            "x": 1.891117,
+            "y": -14.364457,
             "headingDeg": 195
           },
           {
             "id": "d",
-            "x": 127.588586,
-            "y": 16.797356,
+            "x": 109.108883,
+            "y": 14.364457,
             "headingDeg": 15
           }
         ],
@@ -2474,7 +1866,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 129.8,
+            "lengthMm": 111,
             "segments": [
               {
                 "type": "line",
@@ -2483,7 +1875,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 129.8,
+                  "x": 111,
                   "y": 0
                 }
               }
@@ -2493,17 +1885,17 @@
             "id": "p1",
             "from": "c",
             "to": "d",
-            "lengthMm": 129.8,
+            "lengthMm": 111,
             "segments": [
               {
                 "type": "line",
                 "start": {
-                  "x": 2.211414,
-                  "y": -16.797356
+                  "x": 1.891117,
+                  "y": -14.364457
                 },
                 "end": {
-                  "x": 127.588586,
-                  "y": 16.797356
+                  "x": 109.108883,
+                  "y": 14.364457
                 }
               }
             ]
@@ -2514,15 +1906,14 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "minitrix-n:14960",
-      "article": "14960",
-      "name": "Doppelkreuzungsweiche 15° (129,8 mm)",
-      "kind": "DOUBLE_SLIP",
+      "id": "n-fleischmann-piccolo:9163",
+      "article": "9163",
+      "name": "Kreuzung 15° rechts (111 mm)",
+      "kind": "CROSSING",
       "group": "Kreuzung",
       "parametric": {
-        "lengthMm": 129.8,
-        "angleDeg": 15,
-        "slipRadiusMm": 362.6
+        "lengthMm": 111,
+        "angleDeg": 15
       },
       "geometry": {
         "ports": [
@@ -2534,20 +1925,20 @@
           },
           {
             "id": "b",
-            "x": 129.8,
+            "x": 111,
             "y": 0,
             "headingDeg": 0
           },
           {
             "id": "c",
-            "x": 2.211414,
-            "y": -16.797356,
+            "x": 1.891117,
+            "y": -14.364457,
             "headingDeg": 195
           },
           {
             "id": "d",
-            "x": 127.588586,
-            "y": 16.797356,
+            "x": 109.108883,
+            "y": 14.364457,
             "headingDeg": 15
           }
         ],
@@ -2556,7 +1947,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 129.8,
+            "lengthMm": 111,
             "segments": [
               {
                 "type": "line",
@@ -2565,7 +1956,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 129.8,
+                  "x": 111,
                   "y": 0
                 }
               }
@@ -2575,17 +1966,99 @@
             "id": "p1",
             "from": "c",
             "to": "d",
-            "lengthMm": 129.8,
+            "lengthMm": 111,
             "segments": [
               {
                 "type": "line",
                 "start": {
-                  "x": 2.211414,
-                  "y": -16.797356
+                  "x": 1.891117,
+                  "y": -14.364457
                 },
                 "end": {
-                  "x": 127.588586,
-                  "y": 16.797356
+                  "x": 109.108883,
+                  "y": 14.364457
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Geometrie wie 9162, gespiegelt"
+    },
+    {
+      "id": "n-fleischmann-piccolo:9184",
+      "article": "9184",
+      "name": "Doppelkreuzungsweiche 15° links (111 mm)",
+      "kind": "DOUBLE_SLIP",
+      "group": "Kreuzung",
+      "parametric": {
+        "lengthMm": 111,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.891117,
+            "y": -14.364457,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 109.108883,
+            "y": 14.364457,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.891117,
+                  "y": -14.364457
+                },
+                "end": {
+                  "x": 109.108883,
+                  "y": 14.364457
                 }
               }
             ]
@@ -2594,39 +2067,17 @@
             "id": "p2",
             "from": "a",
             "to": "d",
-            "lengthMm": 129.254067,
+            "lengthMm": 110.36529,
             "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 17.162804,
-                  "y": 0
-                }
-              },
               {
                 "type": "arc",
                 "center": {
-                  "x": 17.162804,
-                  "y": 362.6
+                  "x": 0,
+                  "y": 421.564353
                 },
-                "radiusMm": 362.6,
+                "radiusMm": 421.564353,
                 "startDeg": -90,
                 "sweepDeg": 15
-              },
-              {
-                "type": "line",
-                "start": {
-                  "x": 111.01059,
-                  "y": 12.355295
-                },
-                "end": {
-                  "x": 127.588586,
-                  "y": 16.797356
-                }
               }
             ]
           },
@@ -2634,39 +2085,17 @@
             "id": "p3",
             "from": "c",
             "to": "b",
-            "lengthMm": 129.254067,
+            "lengthMm": 110.36529,
             "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 2.211414,
-                  "y": -16.797356
-                },
-                "end": {
-                  "x": 18.78941,
-                  "y": -12.355295
-                }
-              },
               {
                 "type": "arc",
                 "center": {
-                  "x": 112.637196,
-                  "y": -362.6
+                  "x": 111,
+                  "y": -421.564353
                 },
-                "radiusMm": 362.6,
+                "radiusMm": 421.564353,
                 "startDeg": 105,
                 "sweepDeg": -15
-              },
-              {
-                "type": "line",
-                "start": {
-                  "x": 112.637196,
-                  "y": 0
-                },
-                "end": {
-                  "x": 129.8,
-                  "y": 0
-                }
               }
             ]
           }
@@ -2719,23 +2148,24 @@
         ]
       },
       "electric": {
-        "driveIncluded": true,
         "driveAddresses": 2
+      },
+      "externalRefs": {
+        "winrail": "9186"
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "Länge 129,8 mm, 15°; Bogen laut Hersteller R4 (362,6 mm) + 2 × 14903 – die Bögen beginnen also mit kurzen Geraden. Elektromagnetisch; im Betrieb zwei Stellungen (gerade / abzweigend), eine Zubehöradresse."
+      "note": "Länge 111 mm, Kreuzungswinkel 15°; gerade a→b und c→d, abzweigend a→d und c→b; Handbetrieb, nachrüstbar mit Antrieb 640000."
     },
     {
-      "id": "minitrix-n:14968",
-      "article": "14968",
-      "name": "Doppelkreuzungsweiche 30° (104,2 mm)",
+      "id": "n-fleischmann-piccolo:9185",
+      "article": "9185",
+      "name": "Doppelkreuzungsweiche 15° rechts (111 mm)",
       "kind": "DOUBLE_SLIP",
       "group": "Kreuzung",
       "parametric": {
-        "lengthMm": 104.2,
-        "angleDeg": 30,
-        "slipRadiusMm": 194.6
+        "lengthMm": 111,
+        "angleDeg": 15
       },
       "geometry": {
         "ports": [
@@ -2747,21 +2177,21 @@
           },
           {
             "id": "b",
-            "x": 104.2,
+            "x": 111,
             "y": 0,
             "headingDeg": 0
           },
           {
             "id": "c",
-            "x": 6.980076,
-            "y": -26.05,
-            "headingDeg": 210
+            "x": 1.891117,
+            "y": -14.364457,
+            "headingDeg": 195
           },
           {
             "id": "d",
-            "x": 97.219924,
-            "y": 26.05,
-            "headingDeg": 30
+            "x": 109.108883,
+            "y": 14.364457,
+            "headingDeg": 15
           }
         ],
         "paths": [
@@ -2769,7 +2199,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 104.2,
+            "lengthMm": 111,
             "segments": [
               {
                 "type": "line",
@@ -2778,7 +2208,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 104.2,
+                  "x": 111,
                   "y": 0
                 }
               }
@@ -2788,17 +2218,17 @@
             "id": "p1",
             "from": "c",
             "to": "d",
-            "lengthMm": 104.2,
+            "lengthMm": 111,
             "segments": [
               {
                 "type": "line",
                 "start": {
-                  "x": 6.980076,
-                  "y": -26.05
+                  "x": 1.891117,
+                  "y": -14.364457
                 },
                 "end": {
-                  "x": 97.219924,
-                  "y": 26.05
+                  "x": 109.108883,
+                  "y": 14.364457
                 }
               }
             ]
@@ -2807,17 +2237,17 @@
             "id": "p2",
             "from": "a",
             "to": "d",
-            "lengthMm": 101.808466,
+            "lengthMm": 110.36529,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 194.439847
+                  "y": 421.564353
                 },
-                "radiusMm": 194.439847,
+                "radiusMm": 421.564353,
                 "startDeg": -90,
-                "sweepDeg": 30
+                "sweepDeg": 15
               }
             ]
           },
@@ -2825,17 +2255,17 @@
             "id": "p3",
             "from": "c",
             "to": "b",
-            "lengthMm": 101.808466,
+            "lengthMm": 110.36529,
             "segments": [
               {
                 "type": "arc",
                 "center": {
-                  "x": 104.2,
-                  "y": -194.439847
+                  "x": 111,
+                  "y": -421.564353
                 },
-                "radiusMm": 194.439847,
-                "startDeg": 120,
-                "sweepDeg": -30
+                "radiusMm": 421.564353,
+                "startDeg": 105,
+                "sweepDeg": -15
               }
             ]
           }
@@ -2888,21 +2318,23 @@
         ]
       },
       "electric": {
-        "driveIncluded": true,
         "driveAddresses": 2
+      },
+      "externalRefs": {
+        "winrail": "9187"
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "Länge 104,2 mm, 30°, Bogen R1 (Herstellerangabe). Elektromagnetisch; zwei Stellungen, eine Zubehöradresse."
+      "note": "Länge 111 mm, Kreuzungswinkel 15°; gerade a→b und c→d, abzweigend a→d und c→b; Handbetrieb, nachrüstbar mit Antrieb 640000."
     },
     {
-      "id": "minitrix-n:14990",
-      "article": "14990",
-      "name": "Anschlussgleis gerade 104,2 mm",
+      "id": "n-fleischmann-piccolo:9108",
+      "article": "9108",
+      "name": "Anschlussgleis 111 mm",
       "kind": "STRAIGHT",
       "group": "Sondergleise",
       "parametric": {
-        "lengthMm": 104.2
+        "lengthMm": 111
       },
       "geometry": {
         "ports": [
@@ -2914,7 +2346,7 @@
           },
           {
             "id": "b",
-            "x": 104.2,
+            "x": 111,
             "y": 0,
             "headingDeg": 0
           }
@@ -2924,7 +2356,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 104.2,
+            "lengthMm": 111,
             "segments": [
               {
                 "type": "line",
@@ -2933,7 +2365,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 104.2,
+                  "x": 111,
                   "y": 0
                 }
               }
@@ -2946,175 +2378,16 @@
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "gerades Gleis mit Funkentstörung (älterer Artikel, evtl. nur noch gebraucht erhältlich). Alternativ: Anschlussklemme 66519 an jedem beliebigen Gleis"
+      "note": "2-polig mit Funkentstörung – für Analogbetrieb; digital stattdessen Anschlussklemme 9400. Geometrie wie 9101"
     },
     {
-      "id": "minitrix-n:14972",
-      "article": "14972",
-      "name": "Anschlussgleis R1 30°",
-      "kind": "CURVE",
-      "group": "Bogen",
-      "parametric": {
-        "radiusMm": 194.6,
-        "angleDeg": 30
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 97.3,
-            "y": 26.071456,
-            "headingDeg": 30
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 101.892322,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 194.6
-                },
-                "radiusMm": 194.6,
-                "startDeg": -90,
-                "sweepDeg": 30
-              }
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "functionSymbol": "FEEDER"
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Stromanschluss mit Funkentstörung – je Stromkreis (Fahrpult) einmal erforderlich; Geometrie wie 14912"
-    },
-    {
-      "id": "minitrix-n:14984",
-      "article": "14984",
-      "name": "Trenngleis gebogen R1 24°",
-      "kind": "CURVE",
-      "group": "Sondergleise",
-      "parametric": {
-        "radiusMm": 194.6,
-        "angleDeg": 24
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 79.150951,
-            "y": 16.824054,
-            "headingDeg": 24
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 81.513857,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 194.6
-                },
-                "radiusMm": 194.6,
-                "startDeg": -90,
-                "sweepDeg": 24
-              }
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "functionSymbol": "ISOLATOR"
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Bogen R1 24° mit beidseitig isolierter Schiene"
-    },
-    {
-      "id": "minitrix-n:14986",
-      "article": "14986",
-      "name": "Trenngleis gebogen R2 24°",
-      "kind": "CURVE",
-      "group": "Sondergleise",
-      "parametric": {
-        "radiusMm": 228.2,
-        "angleDeg": 24
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 92.817302,
-            "y": 19.728927,
-            "headingDeg": 24
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 95.588192,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 228.2
-                },
-                "radiusMm": 228.2,
-                "startDeg": -90,
-                "sweepDeg": 24
-              }
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "functionSymbol": "ISOLATOR"
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Bogen R2 24° mit beidseitig isolierter Schiene"
-    },
-    {
-      "id": "minitrix-n:14969",
-      "article": "14969",
-      "name": "Entkupplungsgleis 76,3 mm",
+      "id": "n-fleischmann-piccolo:9112",
+      "article": "9112",
+      "name": "Entkupplungsgleis elektrisch 111 mm",
       "kind": "STRAIGHT",
       "group": "Sondergleise",
       "parametric": {
-        "lengthMm": 76.3
+        "lengthMm": 111
       },
       "geometry": {
         "ports": [
@@ -3126,7 +2399,7 @@
           },
           {
             "id": "b",
-            "x": 76.3,
+            "x": 111,
             "y": 0,
             "headingDeg": 0
           }
@@ -3136,7 +2409,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 76.3,
+            "lengthMm": 111,
             "segments": [
               {
                 "type": "line",
@@ -3145,7 +2418,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 76.3,
+                  "x": 111,
                   "y": 0
                 }
               }
@@ -3158,16 +2431,16 @@
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "elektromagnetisch, Geometrie wie 14905 – ferngesteuert über eine Zubehöradresse (Auswahl)"
+      "note": "ferngesteuert über eine Zubehöradresse; Geometrie wie 9101"
     },
     {
-      "id": "minitrix-n:14982",
-      "article": "14982",
-      "name": "Trenngleis 50 mm",
+      "id": "n-fleischmann-piccolo:9114",
+      "article": "9114",
+      "name": "Entkupplungsgleis Hand 111 mm",
       "kind": "STRAIGHT",
       "group": "Sondergleise",
       "parametric": {
-        "lengthMm": 50
+        "lengthMm": 111
       },
       "geometry": {
         "ports": [
@@ -3179,7 +2452,7 @@
           },
           {
             "id": "b",
-            "x": 50,
+            "x": 111,
             "y": 0,
             "headingDeg": 0
           }
@@ -3189,7 +2462,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 50,
+            "lengthMm": 111,
             "segments": [
               {
                 "type": "line",
@@ -3198,7 +2471,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 50,
+                  "x": 111,
                   "y": 0
                 }
               }
@@ -3206,21 +2479,18 @@
           }
         ]
       },
-      "electric": {
-        "functionSymbol": "ISOLATOR"
-      },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "Schiene einseitig unterbrochen, z. B. für abschaltbare Abstellgleise; Geometrie wie 14907"
+      "note": "Handbetrieb, nachrüstbar mit Antrieb 9414; Geometrie wie 9101"
     },
     {
-      "id": "minitrix-n:14979",
-      "article": "14979",
-      "name": "Kontaktgleis 50 mm",
+      "id": "n-fleischmann-piccolo:9115",
+      "article": "9115",
+      "name": "Schaltgleis 55,5 mm",
       "kind": "STRAIGHT",
       "group": "Sondergleise",
       "parametric": {
-        "lengthMm": 50
+        "lengthMm": 55.5
       },
       "geometry": {
         "ports": [
@@ -3232,7 +2502,7 @@
           },
           {
             "id": "b",
-            "x": 50,
+            "x": 55.5,
             "y": 0,
             "headingDeg": 0
           }
@@ -3242,7 +2512,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 50,
+            "lengthMm": 55.5,
             "segments": [
               {
                 "type": "line",
@@ -3251,60 +2521,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 50,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "functionSymbol": "CONTACT"
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "schaltet über metallische Radsätze; Geometrie wie 14907"
-    },
-    {
-      "id": "minitrix-n:14980",
-      "article": "14980",
-      "name": "Kontaktgleis mit Magnetschalter 50 mm",
-      "kind": "STRAIGHT",
-      "group": "Sondergleise",
-      "parametric": {
-        "lengthMm": 50
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 50,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 50,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 50,
+                  "x": 55.5,
                   "y": 0
                 }
               }
@@ -3317,16 +2534,16 @@
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "Schaltmagnet unter dem Fahrzeug nötig; Geometrie wie 14907"
+      "note": "schaltet über Magnete unter den Fahrzeugen; Geometrie wie 9103"
     },
     {
-      "id": "minitrix-n:14974",
-      "article": "14974",
-      "name": "Eingleisgerät 104,2 mm",
+      "id": "n-fleischmann-piccolo:9499",
+      "article": "9499",
+      "name": "Unbeschrankter Bahnübergang 55,5 mm",
       "kind": "STRAIGHT",
       "group": "Sondergleise",
       "parametric": {
-        "lengthMm": 104.2
+        "lengthMm": 55.5
       },
       "geometry": {
         "ports": [
@@ -3338,7 +2555,7 @@
           },
           {
             "id": "b",
-            "x": 104.2,
+            "x": 55.5,
             "y": 0,
             "headingDeg": 0
           }
@@ -3348,7 +2565,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 104.2,
+            "lengthMm": 55.5,
             "segments": [
               {
                 "type": "line",
@@ -3357,7 +2574,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 104.2,
+                  "x": 55.5,
                   "y": 0
                 }
               }
@@ -3365,18 +2582,22 @@
           }
         ]
       },
+      "structure": {
+        "kind": "LEVEL_CROSSING",
+        "barriers": false
+      },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "zum Aufgleisen von Fahrzeugen; Geometrie wie 14904"
+      "note": "Mit Warnkreuzen und Eingleisvorrichtung, Länge 55,5 mm (halbe Länge des Basisgleises) laut Hersteller. Wird als Bahnübergang gezeichnet; die Straßenbreite nennt der Hersteller nicht."
     },
     {
-      "id": "minitrix-n:14991",
-      "article": "14991",
-      "name": "Gleis mit Prellbock 50 mm",
+      "id": "n-fleischmann-piccolo:9116",
+      "article": "9116",
+      "name": "Gleis mit Prellbock 57,5 mm",
       "kind": "BUFFER",
       "group": "Sondergleise",
       "parametric": {
-        "lengthMm": 50
+        "lengthMm": 57.5
       },
       "geometry": {
         "ports": [
@@ -3392,7 +2613,7 @@
             "id": "p0",
             "from": "a",
             "to": "a",
-            "lengthMm": 50,
+            "lengthMm": 57.5,
             "segments": [
               {
                 "type": "line",
@@ -3401,7 +2622,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 50,
+                  "x": 57.5,
                   "y": 0
                 }
               }
@@ -3409,60 +2630,22 @@
           }
         ]
       },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "minitrix-n:14976",
-      "article": "14976",
-      "name": "Gleis mit Oldtimer-Prellbock 50 mm",
-      "kind": "BUFFER",
-      "group": "Sondergleise",
-      "parametric": {
-        "lengthMm": 50
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "a",
-            "lengthMm": 50,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 50,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
+      "externalRefs": {
+        "wintrack": "9153",
+        "winrail": "9153"
       },
       "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "note": "Länge 57,5 mm (Herstellerangabe)"
     },
     {
-      "id": "minitrix-n:14999",
-      "article": "14999",
-      "name": "Übergangsgleis zu Arnold 59 mm",
+      "id": "n-fleischmann-piccolo:9117",
+      "article": "9117",
+      "name": "Übergangsgleis zu Arnold 111 mm",
       "kind": "STRAIGHT",
       "group": "Sondergleise",
       "parametric": {
-        "lengthMm": 59
+        "lengthMm": 111
       },
       "geometry": {
         "ports": [
@@ -3474,7 +2657,7 @@
           },
           {
             "id": "b",
-            "x": 59,
+            "x": 111,
             "y": 0,
             "headingDeg": 0
           }
@@ -3484,7 +2667,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 59,
+            "lengthMm": 111,
             "segments": [
               {
                 "type": "line",
@@ -3493,7 +2676,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 59,
+                  "x": 111,
                   "y": 0
                 }
               }
@@ -3506,13 +2689,13 @@
       "note": "Übergang auf Arnold-Gleis"
     },
     {
-      "id": "minitrix-n:14975",
-      "article": "14975",
-      "name": "Vario-Gleis (86,5–120 mm, ausziehbar)",
+      "id": "n-fleischmann-piccolo:9110",
+      "article": "9110",
+      "name": "Ausgleichsstück (83–111 mm, ausziehbar)",
       "kind": "STRAIGHT",
       "group": "Variable Gleise",
       "parametric": {
-        "lengthMm": 86.5
+        "lengthMm": 83
       },
       "geometry": {
         "ports": [
@@ -3524,7 +2707,7 @@
           },
           {
             "id": "b",
-            "x": 86.5,
+            "x": 83,
             "y": 0,
             "headingDeg": 0
           }
@@ -3534,7 +2717,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 86.5,
+            "lengthMm": 83,
             "segments": [
               {
                 "type": "line",
@@ -3543,7 +2726,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 86.5,
+                  "x": 83,
                   "y": 0
                 }
               }
@@ -3552,17 +2735,17 @@
         ]
       },
       "adjustable": {
-        "minLengthMm": 86.5,
-        "maxLengthMm": 120
+        "minLengthMm": 83,
+        "maxLengthMm": 111
       },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Ausziehbare Gerade zum Längenausgleich, stufenlos 86,5–120 mm (Trix-Produktseite 14975). Länge in der Auswahl einstellen oder „Lücke füllen“."
+      "src": "src-dealer",
+      "certainty": "CONFLICTING",
+      "note": "Ausziehbare Gerade mit Bettung zum Längenausgleich, bis 111 mm. Maße laut Händlerangaben; als kleinstes Maß werden 82,5 bzw. 83 mm genannt. Länge in der Auswahl einstellen oder „Lücke füllen“."
     },
     {
-      "id": "minitrix-n:14901",
-      "article": "14901",
-      "name": "Flexgleis (Stange 730 mm)",
+      "id": "n-fleischmann-piccolo:9106",
+      "article": "9106",
+      "name": "Flexgleis mit Bettung (Stange 777 mm)",
       "kind": "STRAIGHT",
       "group": "Variable Gleise",
       "parametric": {
@@ -3606,68 +2789,56 @@
         ]
       },
       "flex": {
-        "pieceLengthMm": 730,
-        "minRadiusMm": 190
+        "pieceLengthMm": 777,
+        "minRadiusMm": 192
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "Frei verlegbar: Länge, Bogen oder „Verbinden mit …“ in der Auswahl. Stückliste rechnet Stangen à 730 mm (= 7 × 14904)."
+      "note": "Frei verlegbar: Länge, Bogen oder „Verbinden mit …“ in der Auswahl. Stückliste in Stangen à 777 mm."
     },
     {
-      "id": "minitrix-n:66570",
-      "article": "66570",
-      "name": "Drehscheibe 66570 (Brücke 132 mm, 15°)",
+      "id": "n-fleischmann-piccolo:9152C",
+      "article": "9152C",
+      "name": "Drehscheibe 9152 C (Brücke 183 mm, 7,5°)",
       "kind": "TURNTABLE",
       "group": "Drehscheiben",
       "geometry": {
         "ports": [
           {
             "id": "t0",
-            "x": 85,
+            "x": 126,
             "y": 0,
             "headingDeg": 0
           },
           {
             "id": "t15",
-            "x": 82.103695,
-            "y": 21.999619,
+            "x": 121.706654,
+            "y": 32.6112,
             "headingDeg": 15
           },
           {
             "id": "t30",
-            "x": 73.612159,
-            "y": 42.5,
+            "x": 109.119201,
+            "y": 63,
             "headingDeg": 30
           },
           {
             "id": "t45",
-            "x": 60.104076,
-            "y": 60.104076,
+            "x": 89.095454,
+            "y": 89.095454,
             "headingDeg": 45
           },
           {
-            "id": "t60",
-            "x": 42.5,
-            "y": 73.612159,
-            "headingDeg": 60
-          },
-          {
             "id": "t180",
-            "x": -85,
+            "x": -126,
             "y": 0,
             "headingDeg": 180
           },
           {
             "id": "t195",
-            "x": -82.103695,
-            "y": -21.999619,
+            "x": -121.706654,
+            "y": -32.6112,
             "headingDeg": 195
-          },
-          {
-            "id": "t210",
-            "x": -73.612159,
-            "y": -42.5,
-            "headingDeg": 210
           }
         ],
         "paths": [
@@ -3675,16 +2846,16 @@
             "id": "p0",
             "from": "t0",
             "to": "t0",
-            "lengthMm": 132,
+            "lengthMm": 183,
             "segments": [
               {
                 "type": "line",
                 "start": {
-                  "x": -66,
+                  "x": -91.5,
                   "y": 0
                 },
                 "end": {
-                  "x": 66,
+                  "x": 91.5,
                   "y": 0
                 }
               }
@@ -3694,16 +2865,16 @@
             "id": "p1",
             "from": "t0",
             "to": "t0",
-            "lengthMm": 12.5,
+            "lengthMm": 23.5,
             "segments": [
               {
                 "type": "line",
                 "start": {
-                  "x": 85,
+                  "x": 126,
                   "y": 0
                 },
                 "end": {
-                  "x": 72.5,
+                  "x": 102.5,
                   "y": 0
                 }
               }
@@ -3713,17 +2884,17 @@
             "id": "p2",
             "from": "t15",
             "to": "t15",
-            "lengthMm": 12.5,
+            "lengthMm": 23.5,
             "segments": [
               {
                 "type": "line",
                 "start": {
-                  "x": 82.103695,
-                  "y": 21.999619
+                  "x": 121.706654,
+                  "y": 32.6112
                 },
                 "end": {
-                  "x": 70.029622,
-                  "y": 18.764381
+                  "x": 99.007397,
+                  "y": 26.528952
                 }
               }
             ]
@@ -3732,17 +2903,17 @@
             "id": "p3",
             "from": "t30",
             "to": "t30",
-            "lengthMm": 12.5,
+            "lengthMm": 23.5,
             "segments": [
               {
                 "type": "line",
                 "start": {
-                  "x": 73.612159,
-                  "y": 42.5
+                  "x": 109.119201,
+                  "y": 63
                 },
                 "end": {
-                  "x": 62.786842,
-                  "y": 36.25
+                  "x": 88.767604,
+                  "y": 51.25
                 }
               }
             ]
@@ -3751,93 +2922,55 @@
             "id": "p4",
             "from": "t45",
             "to": "t45",
-            "lengthMm": 12.5,
+            "lengthMm": 23.5,
             "segments": [
               {
                 "type": "line",
                 "start": {
-                  "x": 60.104076,
-                  "y": 60.104076
+                  "x": 89.095454,
+                  "y": 89.095454
                 },
                 "end": {
-                  "x": 51.265242,
-                  "y": 51.265242
+                  "x": 72.478445,
+                  "y": 72.478445
                 }
               }
             ]
           },
           {
             "id": "p5",
-            "from": "t60",
-            "to": "t60",
-            "lengthMm": 12.5,
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 23.5,
             "segments": [
               {
                 "type": "line",
                 "start": {
-                  "x": 42.5,
-                  "y": 73.612159
+                  "x": -126,
+                  "y": 0
                 },
                 "end": {
-                  "x": 36.25,
-                  "y": 62.786842
+                  "x": -102.5,
+                  "y": 0
                 }
               }
             ]
           },
           {
             "id": "p6",
-            "from": "t180",
-            "to": "t180",
-            "lengthMm": 12.5,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": -85,
-                  "y": 0
-                },
-                "end": {
-                  "x": -72.5,
-                  "y": 0
-                }
-              }
-            ]
-          },
-          {
-            "id": "p7",
             "from": "t195",
             "to": "t195",
-            "lengthMm": 12.5,
+            "lengthMm": 23.5,
             "segments": [
               {
                 "type": "line",
                 "start": {
-                  "x": -82.103695,
-                  "y": -21.999619
+                  "x": -121.706654,
+                  "y": -32.6112
                 },
                 "end": {
-                  "x": -70.029622,
-                  "y": -18.764381
-                }
-              }
-            ]
-          },
-          {
-            "id": "p8",
-            "from": "t210",
-            "to": "t210",
-            "lengthMm": 12.5,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": -73.612159,
-                  "y": -42.5
-                },
-                "end": {
-                  "x": -62.786842,
-                  "y": -36.25
+                  "x": -99.007397,
+                  "y": -26.528952
                 }
               }
             ]
@@ -3845,26 +2978,24 @@
         ]
       },
       "turntable": {
-        "bridgeLengthMm": 132,
-        "pitDiameterMm": 145,
-        "outerDiameterMm": 170,
-        "pitDepthMm": 30,
-        "stepDeg": 15,
-        "minSpacingDeg": 15,
-        "maxExits": 24,
-        "includedExits": 8,
+        "bridgeLengthMm": 183,
+        "pitDiameterMm": 205,
+        "outerDiameterMm": 252,
+        "pitDepthMm": 25,
+        "stepDeg": 7.5,
+        "minSpacingDeg": 7.5,
+        "maxExits": 48,
+        "includedExits": 6,
         "defaultExitsDeg": [
           0,
           15,
           30,
           45,
-          60,
           180,
-          195,
-          210
+          195
         ],
         "squarePlate": false,
-        "extensionArticle": "66571",
+        "extensionArticle": "9153",
         "extensionPack": 3
       },
       "electric": {
@@ -3872,7 +3003,7 @@
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "Elektrische Drehscheibe mit 8 Gleisanschlüssen im 15°-Raster (erweiterbar auf bis zu 24 Abgänge mit Ergänzungsset 66571). Einbauloch Ø 145 mm."
+      "note": "Elektrische Drehscheibe mit 6 Auffahr- und 4 Blindstutzen im 7,5°-Raster (ausbaubar auf bis zu 48 Abgänge mit Ergänzungsset 9153). Einbauloch Ø 205 mm."
     }
   ]
 }

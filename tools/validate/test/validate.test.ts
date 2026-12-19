@@ -339,13 +339,13 @@ test("rejects broken trackId in layout digital block", () => {
   const errs: Array<{ file: string; message: string }> = [];
   checkLayout(
     {
-      tracks: [{ id: "t1", trackRef: "minitrix-n:14904" }],
+      tracks: [{ id: "t1", trackRef: "n-minitrix:14904" }],
       digital: {
         blocks: [{ id: "blk1", trackIds: ["t-missing"], name: "Ghost Block" }],
       },
     },
     "layout.omrail.json",
-    new Set(["minitrix-n:14904"]),
+    new Set(["n-minitrix:14904"]),
     errs
   );
   assert.ok(errs.some((e) => e.message.includes("unknown trackId 't-missing'")));
@@ -406,22 +406,22 @@ test("rejects unresolved vehicle id and unknown blockId in layout schedule", () 
   const errs: Array<{ file: string; message: string }> = [];
   checkLayout(
     {
-      tracks: [{ id: "t1", trackRef: "minitrix-n:14904" }],
+      tracks: [{ id: "t1", trackRef: "n-minitrix:14904" }],
       digital: { blocks: [{ id: "blk1", trackIds: ["t1"] }] },
       trains: [
         {
           id: "z1",
-          vehicles: ["minitrix-n:99999"],
+          vehicles: ["n-minitrix:99999"],
           schedule: { mode: "STOP", stops: [{ blockId: "blk-missing" }] },
         },
       ],
     },
     "layout.omrail.json",
-    new Set(["minitrix-n:14904"]),
+    new Set(["n-minitrix:14904"]),
     errs,
-    new Set(["minitrix-n:12264"])
+    new Set(["n-minitrix:12264"])
   );
-  assert.ok(errs.some((e) => e.message.includes("unresolved vehicle id 'minitrix-n:99999'")));
+  assert.ok(errs.some((e) => e.message.includes("unresolved vehicle id 'n-minitrix:99999'")));
   assert.ok(errs.some((e) => e.message.includes("unknown blockId 'blk-missing'")));
 });
 
@@ -547,13 +547,13 @@ test("rejects duplicate guid, unknown levelId, and unknown heightPoints trackId 
     {
       levels: [{ id: "L0", name: "Base", heightMm: 0 }],
       tracks: [
-        { id: "t1", guid: "g-1", levelId: "L0", trackRef: "minitrix-n:14904" },
-        { id: "t2", guid: "g-1", levelId: "L99", trackRef: "minitrix-n:14904" },
+        { id: "t1", guid: "g-1", levelId: "L0", trackRef: "n-minitrix:14904" },
+        { id: "t2", guid: "g-1", levelId: "L99", trackRef: "n-minitrix:14904" },
       ],
       heightPoints: [{ trackId: "t-missing", heightMm: 10 }],
     },
     "layout.omrail.json",
-    new Set(["minitrix-n:14904"]),
+    new Set(["n-minitrix:14904"]),
     errs
   );
   assert.ok(errs.some((e) => e.message.includes("duplicate guid 'g-1'")));
@@ -565,14 +565,14 @@ test("rejects duplicate group id and unknown trackId in layout groups", () => {
   const errs: Array<{ file: string; message: string }> = [];
   checkLayout(
     {
-      tracks: [{ id: "t1", trackRef: "minitrix-n:14904" }],
+      tracks: [{ id: "t1", trackRef: "n-minitrix:14904" }],
       groups: [
         { id: "gr1", name: "Main", trackIds: ["t1", "t-missing"] },
         { id: "gr1", name: "Dup", trackIds: ["t1"] },
       ],
     },
     "layout.omrail.json",
-    new Set(["minitrix-n:14904"]),
+    new Set(["n-minitrix:14904"]),
     errs
   );
   assert.ok(errs.some((e) => e.message.includes("unknown trackId 't-missing'")));
@@ -583,7 +583,7 @@ test("rejects mismatched heightGrid size and duplicate scenery IDs", () => {
   const errs: Array<{ file: string; message: string }> = [];
   checkLayout(
     {
-      tracks: [{ id: "t1", trackRef: "minitrix-n:14904" }],
+      tracks: [{ id: "t1", trackRef: "n-minitrix:14904" }],
       scenery: {
         terrain: { heightGrid: { cols: 3, rows: 2, heightsMm: [0, 1, 2, 3] } },
         buildings: [{ id: "b1" }, { id: "b1" }],
@@ -592,7 +592,7 @@ test("rejects mismatched heightGrid size and duplicate scenery IDs", () => {
       },
     },
     "layout.omrail.json",
-    new Set(["minitrix-n:14904"]),
+    new Set(["n-minitrix:14904"]),
     errs
   );
   assert.ok(errs.some((e) => e.message.includes("expected 6 heightsMm entries (3x2), got 4")));
@@ -834,11 +834,11 @@ test("all json omrail-example blocks in docs/v0.1/*.md pass schema and semantic 
 
   const knownTrackIds = new Set<string>();
   const knownVehicleIds = new Set<string>();
-  for (const rel of ["data/tracks/minitrix-n.omrail.json"]) {
+  for (const rel of ["data/tracks/n-minitrix.omrail.json"]) {
     const d = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, rel), "utf8"));
     for (const it of d.items) knownTrackIds.add(it.id);
   }
-  for (const rel of ["data/vehicles/minitrix-n.omrail.json"]) {
+  for (const rel of ["data/vehicles/n-minitrix.omrail.json"]) {
     const d = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, rel), "utf8"));
     for (const a of d.articles) knownVehicleIds.add(a.id);
   }

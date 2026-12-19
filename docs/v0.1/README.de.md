@@ -14,7 +14,7 @@ Dieses Dokument bietet einen kompakten deutschen Einstieg in das offene Austausc
 ## Das Wichtigste in 60 Sekunden
 
 1. **4 Schichten:** *Common* (Grundlagen & Geometrie) → *Infrastruktur* (Gleise & Kompatibilität) → *Fahrzeuge & Digital-Hardware* → *Layout* (Anlagenaustausch).
-2. **Globale IDs:** `<namespace>:<artikel>`, z. B. `minitrix-n:14954` oder `de-hv:system`. Eine einzelne Einheit eines Sets adressiert man mit `/n` (ab 1), z. B. `fleischmann-n:6260006/2`.
+2. **Globale IDs:** `<namespace>:<artikel>`, z. B. `n-minitrix:14954` oder `de-hv:system`. Eine einzelne Einheit eines Sets adressiert man mit `/n` (ab 1), z. B. `n-fleischmann:6260006/2`.
 3. **Einheiten & Koordinaten:** Immer in **`mm`**, **`deg`**, **`km/h`**, **`g`**, **`mA`**. Mathematisches 2D-Koordinatensystem (`+x` rechts, `+y` oben, positive Winkel gegen den Uhrzeigersinn). Für SVG/Canvas: `svgY = -y`, Bogenrichtung `sweepFlag = sweepDeg >= 0 ? 0 : 1`.
 4. **Doppelte Gleisgeometrie:** Jedes Gleisstück speichert sowohl **parametrische Werte** (für Pflege & Stücklisten) als auch **kanonische `ports`/`paths`/`states`** (Geraden, Kreisbögen und kubische Bézier-Kurven für Flex-/Übergangsgleise). Fremde Gleisplaner müssen also keine herstellerspezifischen Weichenformeln nachbauen.
 5. **Explizite Fahrzeugeinheiten:** Es gibt **kein** `count`-Feld mehr. Ein 4-teiliger Triebzug besitzt genau **4 Einträge** in `units[]` (`fixedConsist: true`). Keine Handelspreise, kein `status`, kein `soldPerUnit` – reine technische Fakten unter **CC0 1.0**.

@@ -306,9 +306,9 @@ export function renderToolsTab(host: ToolsHost): void {
     loadText(JSON.stringify(doc, null, 2), "demo-digital-oval.omrail.json");
   });
   document.getElementById("sample-h0")?.addEventListener("click", async () => {
-    const doc = await host.fetchJson<{ items: Array<{ article: string }> }>("./api/v0.1/tracks/maerklin-c-h0.omrail.json");
+    const doc = await host.fetchJson<{ items: Array<{ article: string }> }>("./api/v0.1/tracks/h0-maerklin-c.omrail.json");
     const turnout = doc.items.find((i) => i.article === "24611") ?? doc.items[0];
-    loadText(JSON.stringify(turnout, null, 2), "maerklin-c-h0-24611.json");
+    loadText(JSON.stringify(turnout, null, 2), "h0-maerklin-c-24611.json");
   });
 
   document.getElementById("tools-run")?.addEventListener("click", () => {

@@ -3,53 +3,69 @@
   "omrail": "0.1.0",
   "revision": "2026.12.1",
   "kind": "track-system",
-  "id": "maerklin-c-h0",
-  "name": "Märklin C-Gleis Spur H0",
+  "id": "n-minitrix-beton",
+  "name": "N – Minitrix Betonschwellen",
   "lang": "de",
   "license": "CC0-1.0",
-  "maker": "Märklin",
-  "scale": "H0",
-  "scaleRatio": 87,
-  "gaugeMm": 16.5,
-  "powerSystem": "3L-AC",
-  "trackSpacingMm": 77.5,
-  "railProfile": "Mittelleiter (Punktkontakte)",
-  "buildHeightMm": 10.3,
+  "maker": "Märklin (Trix)",
+  "scale": "N",
+  "scaleRatio": 160,
+  "gaugeMm": 9,
+  "powerSystem": "2L-DC",
+  "trackSpacingMm": 33.6,
+  "railProfile": "Code 60",
+  "buildHeightMm": 3.2,
   "ballast": {
-    "integrated": true,
-    "heightMm": 8,
-    "widthMm": 40,
-    "note": "Bettungskörper unten 40 mm breit, 8 mm hoch (Maßzeichnung des Gleisquerschnitts); Gesamthöhe bis Schienenoberkante 10,3 mm (Forenangaben laut Märklin-Katalog)"
+    "integrated": false
   },
-  "joiner": "Steckverbindung im Bettungskörper; Übergangsgleise 24951 (M-Gleis) und 24922 (K-Gleis)",
+  "joiner": "Standard-N-Schienenverbinder",
   "features": [
-    "Gleis mit Kunststoff-Bettungskörper, steckbar ohne Unterbau",
-    "Dreileiter (Wechselstrom bzw. Märklin-Digital): Kehrschleifen ohne Trennstellen möglich",
-    "Radien R1 360 mm bis R5 643,6 mm und R9 1114,6 mm, Parallelkreisabstand 77,5 mm"
+    "Gleis ohne Bettung mit Betonschwellen-Nachbildung, Vollprofil-Neusilberschienen nach NEM Code 60",
+    "Gleisraster wie das Minitrix-Holzschwellengleis (104,2 mm, Gleisabstand 33,6 mm); Bögen R2–R6 mit 30°, 15° und 7,5°, Weichen 15°",
+    "Übergang zum Holzschwellengleis (149xx, Code 80) mit Übergangsgleis 14590"
   ],
+  "accessories": {
+    "turnoutDriveLeft": {
+      "article": "14534",
+      "name": "Elektromagnetischer Weichenantrieb links"
+    },
+    "isolator": {
+      "article": "66559",
+      "name": "Isolierte Schienenverbinder (10 Stück je Packung)",
+      "packSize": 10
+    },
+    "turnoutDriveRight": {
+      "article": "14535",
+      "name": "Elektromagnetischer Weichenantrieb rechts"
+    },
+    "feeder": {
+      "article": "66554",
+      "name": "Anschlussklemmen 1-polig für Gleise mit Betonschwellen (2 Stück)"
+    }
+  },
   "sources": {
-    "src-forum": {
-      "type": "FORUM",
-      "title": "Model railway community forum report"
-    },
-    "src-other": {
-      "type": "OTHER",
-      "title": "Other reference source"
-    },
     "src-manufacturer": {
       "type": "MANUFACTURER",
       "title": "Manufacturer catalog / technical specification"
+    },
+    "src-derived": {
+      "type": "DERIVED",
+      "title": "Derived geometrically from manufacturer dimensions"
+    },
+    "src-assumed": {
+      "type": "ASSUMED",
+      "title": "Assumed / approximated value (needs verification)"
     }
   },
   "items": [
     {
-      "id": "maerklin-c-h0:24188",
-      "article": "24188",
-      "name": "Gerade 188,3 mm",
+      "id": "n-minitrix-beton:14504",
+      "article": "14504",
+      "name": "Gerade 104,2 mm",
       "kind": "STRAIGHT",
       "group": "Gerade",
       "parametric": {
-        "lengthMm": 188.3
+        "lengthMm": 104.2
       },
       "geometry": {
         "ports": [
@@ -61,7 +77,7 @@
           },
           {
             "id": "b",
-            "x": 188.3,
+            "x": 104.2,
             "y": 0,
             "headingDeg": 0
           }
@@ -71,7 +87,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 188.3,
+            "lengthMm": 104.2,
             "segments": [
               {
                 "type": "line",
@@ -80,7 +96,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 188.3,
+                  "x": 104.2,
                   "y": 0
                 }
               }
@@ -92,13 +108,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24172",
-      "article": "24172",
-      "name": "Gerade 171,7 mm",
+      "id": "n-minitrix-beton:14505",
+      "article": "14505",
+      "name": "Gerade 76,3 mm",
       "kind": "STRAIGHT",
       "group": "Gerade",
       "parametric": {
-        "lengthMm": 171.7
+        "lengthMm": 76.3
       },
       "geometry": {
         "ports": [
@@ -110,7 +126,7 @@
           },
           {
             "id": "b",
-            "x": 171.7,
+            "x": 76.3,
             "y": 0,
             "headingDeg": 0
           }
@@ -120,7 +136,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 171.7,
+            "lengthMm": 76.3,
             "segments": [
               {
                 "type": "line",
@@ -129,7 +145,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 171.7,
+                  "x": 76.3,
                   "y": 0
                 }
               }
@@ -141,13 +157,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24236",
-      "article": "24236",
-      "name": "Gerade 236,1 mm",
+      "id": "n-minitrix-beton:14506",
+      "article": "14506",
+      "name": "Gerade 54,2 mm",
       "kind": "STRAIGHT",
       "group": "Gerade",
       "parametric": {
-        "lengthMm": 236.1
+        "lengthMm": 54.2
       },
       "geometry": {
         "ports": [
@@ -159,7 +175,7 @@
           },
           {
             "id": "b",
-            "x": 236.1,
+            "x": 54.2,
             "y": 0,
             "headingDeg": 0
           }
@@ -169,7 +185,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 236.1,
+            "lengthMm": 54.2,
             "segments": [
               {
                 "type": "line",
@@ -178,7 +194,252 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 236.1,
+                  "x": 54.2,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-minitrix-beton:14507",
+      "article": "14507",
+      "name": "Gerade 50,0 mm",
+      "kind": "STRAIGHT",
+      "group": "Gerade",
+      "parametric": {
+        "lengthMm": 50
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 50,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 50,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 50,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-minitrix-beton:14509",
+      "article": "14509",
+      "name": "Gerade 33,6 mm",
+      "kind": "STRAIGHT",
+      "group": "Gerade",
+      "parametric": {
+        "lengthMm": 33.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 33.6,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 33.6,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 33.6,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-minitrix-beton:14508",
+      "article": "14508",
+      "name": "Gerade 27,9 mm",
+      "kind": "STRAIGHT",
+      "group": "Gerade",
+      "parametric": {
+        "lengthMm": 27.9
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 27.9,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 27.9,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 27.9,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-minitrix-beton:14503",
+      "article": "14503",
+      "name": "Gerade 17,5 mm",
+      "kind": "STRAIGHT",
+      "group": "Gerade",
+      "parametric": {
+        "lengthMm": 17.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 17.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 17.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 17.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-minitrix-beton:14500",
+      "article": "14500",
+      "name": "Gerade 112,6 mm",
+      "kind": "STRAIGHT",
+      "group": "Gerade",
+      "parametric": {
+        "lengthMm": 112.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 112.6,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.6,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 112.6,
                   "y": 0
                 }
               }
@@ -188,16 +449,16 @@
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "Länge der schlanken Weiche"
+      "note": "Länge wie die 15°-Weichen (14538/14539)"
     },
     {
-      "id": "maerklin-c-h0:24229",
-      "article": "24229",
-      "name": "Gerade 229,3 mm",
+      "id": "n-minitrix-beton:14593",
+      "article": "14593",
+      "name": "Gerade 108,4 mm",
       "kind": "STRAIGHT",
       "group": "Gerade",
       "parametric": {
-        "lengthMm": 229.3
+        "lengthMm": 108.4
       },
       "geometry": {
         "ports": [
@@ -209,7 +470,7 @@
           },
           {
             "id": "b",
-            "x": 229.3,
+            "x": 108.4,
             "y": 0,
             "headingDeg": 0
           }
@@ -219,7 +480,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 229.3,
+            "lengthMm": 108.4,
             "segments": [
               {
                 "type": "line",
@@ -228,203 +489,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 229.3,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "maerklin-c-h0:24360",
-      "article": "24360",
-      "name": "Gerade 360 mm",
-      "kind": "STRAIGHT",
-      "group": "Gerade",
-      "parametric": {
-        "lengthMm": 360
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 360,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 360,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 360,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "maerklin-c-h0:24094",
-      "article": "24094",
-      "name": "Gerade 94,2 mm",
-      "kind": "STRAIGHT",
-      "group": "Gerade",
-      "parametric": {
-        "lengthMm": 94.2
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 94.2,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 94.2,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 94.2,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "maerklin-c-h0:24077",
-      "article": "24077",
-      "name": "Gerade 77,5 mm",
-      "kind": "STRAIGHT",
-      "group": "Gerade",
-      "parametric": {
-        "lengthMm": 77.5
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 77.5,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 77.5,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 77.5,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "maerklin-c-h0:24071",
-      "article": "24071",
-      "name": "Gerade 70,8 mm",
-      "kind": "STRAIGHT",
-      "group": "Gerade",
-      "parametric": {
-        "lengthMm": 70.8
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 70.8,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 70.8,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 70.8,
+                  "x": 108.4,
                   "y": 0
                 }
               }
@@ -434,16 +499,16 @@
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "Ausgleichsstück an der schlanken Weiche"
+      "note": "= 2 × 14506"
     },
     {
-      "id": "maerklin-c-h0:24064",
-      "article": "24064",
-      "name": "Gerade 64,3 mm",
+      "id": "n-minitrix-beton:14594",
+      "article": "14594",
+      "name": "Gerade 126,3 mm",
       "kind": "STRAIGHT",
       "group": "Gerade",
       "parametric": {
-        "lengthMm": 64.3
+        "lengthMm": 126.3
       },
       "geometry": {
         "ports": [
@@ -455,7 +520,7 @@
           },
           {
             "id": "b",
-            "x": 64.3,
+            "x": 126.3,
             "y": 0,
             "headingDeg": 0
           }
@@ -465,7 +530,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 64.3,
+            "lengthMm": 126.3,
             "segments": [
               {
                 "type": "line",
@@ -474,7 +539,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 64.3,
+                  "x": 126.3,
                   "y": 0
                 }
               }
@@ -486,13 +551,62 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24130",
-      "article": "24130",
-      "name": "Bogen R1 30° (360 mm)",
+      "id": "n-minitrix-beton:14502",
+      "article": "14502",
+      "name": "Gerade 312,6 mm",
+      "kind": "STRAIGHT",
+      "group": "Gerade",
+      "parametric": {
+        "lengthMm": 312.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 312.6,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 312.6,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 312.6,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-minitrix-beton:14522",
+      "article": "14522",
+      "name": "Bogen R2 30° (228,2 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 360,
+        "radiusMm": 228.2,
         "angleDeg": 30
       },
       "geometry": {
@@ -505,8 +619,8 @@
           },
           {
             "id": "b",
-            "x": 180,
-            "y": 48.230855,
+            "x": 114.1,
+            "y": 30.573003,
             "headingDeg": 30
           }
         ],
@@ -515,15 +629,15 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 188.495559,
+            "lengthMm": 119.485241,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 360
+                  "y": 228.2
                 },
-                "radiusMm": 360,
+                "radiusMm": 228.2,
                 "startDeg": -90,
                 "sweepDeg": 30
               }
@@ -535,13 +649,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24115",
-      "article": "24115",
-      "name": "Bogen R1 15° (360 mm)",
+      "id": "n-minitrix-beton:14524",
+      "article": "14524",
+      "name": "Bogen R2 15° (228,2 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 360,
+        "radiusMm": 228.2,
         "angleDeg": 15
       },
       "geometry": {
@@ -554,8 +668,8 @@
           },
           {
             "id": "b",
-            "x": 93.174856,
-            "y": 12.266703,
+            "x": 59.062506,
+            "y": 7.775726,
             "headingDeg": 15
           }
         ],
@@ -564,15 +678,15 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 94.24778,
+            "lengthMm": 59.74262,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 360
+                  "y": 228.2
                 },
-                "radiusMm": 360,
+                "radiusMm": 228.2,
                 "startDeg": -90,
                 "sweepDeg": 15
               }
@@ -584,13 +698,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24107",
-      "article": "24107",
-      "name": "Bogen R1 7,5° (360 mm)",
+      "id": "n-minitrix-beton:14526",
+      "article": "14526",
+      "name": "Bogen R2 7,5° (228,2 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 360,
+        "radiusMm": 228.2,
         "angleDeg": 7.5
       },
       "geometry": {
@@ -603,8 +717,8 @@
           },
           {
             "id": "b",
-            "x": 46.989429,
-            "y": 3.07985,
+            "x": 29.786077,
+            "y": 1.952283,
             "headingDeg": 7.5
           }
         ],
@@ -613,15 +727,15 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 47.12389,
+            "lengthMm": 29.87131,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 360
+                  "y": 228.2
                 },
-                "radiusMm": 360,
+                "radiusMm": 228.2,
                 "startDeg": -90,
                 "sweepDeg": 7.5
               }
@@ -633,13 +747,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24230",
-      "article": "24230",
-      "name": "Bogen R2 30° (437,5 mm)",
+      "id": "n-minitrix-beton:14510",
+      "article": "14510",
+      "name": "Bogen R2a 30° (261,8 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 437.5,
+        "radiusMm": 261.8,
         "angleDeg": 30
       },
       "geometry": {
@@ -652,8 +766,8 @@
           },
           {
             "id": "b",
-            "x": 218.75,
-            "y": 58.613886,
+            "x": 130.9,
+            "y": 35.074549,
             "headingDeg": 30
           }
         ],
@@ -662,15 +776,15 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 229.074464,
+            "lengthMm": 137.078159,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 437.5
+                  "y": 261.8
                 },
-                "radiusMm": 437.5,
+                "radiusMm": 261.8,
                 "startDeg": -90,
                 "sweepDeg": 30
               }
@@ -682,13 +796,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24215",
-      "article": "24215",
-      "name": "Bogen R2 15° (437,5 mm)",
+      "id": "n-minitrix-beton:14511",
+      "article": "14511",
+      "name": "Bogen R2a 15° (261,8 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 437.5,
+        "radiusMm": 261.8,
         "angleDeg": 15
       },
       "geometry": {
@@ -701,8 +815,8 @@
           },
           {
             "id": "b",
-            "x": 113.233332,
-            "y": 14.907451,
+            "x": 67.758826,
+            "y": 8.920619,
             "headingDeg": 15
           }
         ],
@@ -711,15 +825,15 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 114.537232,
+            "lengthMm": 68.53908,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 437.5
+                  "y": 261.8
                 },
-                "radiusMm": 437.5,
+                "radiusMm": 261.8,
                 "startDeg": -90,
                 "sweepDeg": 15
               }
@@ -731,13 +845,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24207",
-      "article": "24207",
-      "name": "Bogen R2 7,5° (437,5 mm)",
+      "id": "n-minitrix-beton:14519",
+      "article": "14519",
+      "name": "Bogen R2a 7,5° (261,8 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 437.5,
+        "radiusMm": 261.8,
         "angleDeg": 7.5
       },
       "geometry": {
@@ -750,8 +864,8 @@
           },
           {
             "id": "b",
-            "x": 57.105209,
-            "y": 3.742873,
+            "x": 34.171757,
+            "y": 2.239735,
             "headingDeg": 7.5
           }
         ],
@@ -760,15 +874,15 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 57.268616,
+            "lengthMm": 34.26954,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 437.5
+                  "y": 261.8
                 },
-                "radiusMm": 437.5,
+                "radiusMm": 261.8,
                 "startDeg": -90,
                 "sweepDeg": 7.5
               }
@@ -780,113 +894,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24224",
-      "article": "24224",
-      "name": "Bogen R2 24,3° (437,5 mm)",
+      "id": "n-minitrix-beton:14520",
+      "article": "14520",
+      "name": "Bogen R2b 30° (295,4 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 437.5,
-        "angleDeg": 24.3
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 180.037532,
-            "y": 38.761066,
-            "headingDeg": 24.3
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 185.550316,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 437.5
-                },
-                "radiusMm": 437.5,
-                "startDeg": -90,
-                "sweepDeg": 24.3
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Weichenbogen: Gegenbogen hinter der Weiche 24611/24612"
-    },
-    {
-      "id": "maerklin-c-h0:24206",
-      "article": "24206",
-      "name": "Bogen R2 5,7° (437,5 mm)",
-      "kind": "CURVE",
-      "group": "Bogen",
-      "parametric": {
-        "radiusMm": 437.5,
-        "angleDeg": 5.7
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 43.452391,
-            "y": 2.163188,
-            "headingDeg": 5.7
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 43.524148,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 437.5
-                },
-                "radiusMm": 437.5,
-                "startDeg": -90,
-                "sweepDeg": 5.7
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "ergänzt den Abzweig der Weiche 24611/24612 auf 30°"
-    },
-    {
-      "id": "maerklin-c-h0:24330",
-      "article": "24330",
-      "name": "Bogen R3 30° (515 mm)",
-      "kind": "CURVE",
-      "group": "Bogen",
-      "parametric": {
-        "radiusMm": 515,
+        "radiusMm": 295.4,
         "angleDeg": 30
       },
       "geometry": {
@@ -899,8 +913,8 @@
           },
           {
             "id": "b",
-            "x": 257.5,
-            "y": 68.996917,
+            "x": 147.7,
+            "y": 39.576096,
             "headingDeg": 30
           }
         ],
@@ -909,15 +923,15 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 269.653369,
+            "lengthMm": 154.671078,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 515
+                  "y": 295.4
                 },
-                "radiusMm": 515,
+                "radiusMm": 295.4,
                 "startDeg": -90,
                 "sweepDeg": 30
               }
@@ -929,13 +943,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24315",
-      "article": "24315",
-      "name": "Bogen R3 15° (515 mm)",
+      "id": "n-minitrix-beton:14521",
+      "article": "14521",
+      "name": "Bogen R2b 15° (295,4 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 515,
+        "radiusMm": 295.4,
         "angleDeg": 15
       },
       "geometry": {
@@ -948,8 +962,8 @@
           },
           {
             "id": "b",
-            "x": 133.291808,
-            "y": 17.548199,
+            "x": 76.455146,
+            "y": 10.065511,
             "headingDeg": 15
           }
         ],
@@ -958,15 +972,15 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 134.826685,
+            "lengthMm": 77.335539,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 515
+                  "y": 295.4
                 },
-                "radiusMm": 515,
+                "radiusMm": 295.4,
                 "startDeg": -90,
                 "sweepDeg": 15
               }
@@ -978,14 +992,14 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24430",
-      "article": "24430",
-      "name": "Bogen R4 30° (579,3 mm)",
+      "id": "n-minitrix-beton:14529",
+      "article": "14529",
+      "name": "Bogen R2b 7,5° (295,4 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 579.3,
-        "angleDeg": 30
+        "radiusMm": 295.4,
+        "angleDeg": 7.5
       },
       "geometry": {
         "ports": [
@@ -997,9 +1011,9 @@
           },
           {
             "id": "b",
-            "x": 289.65,
-            "y": 77.611484,
-            "headingDeg": 30
+            "x": 38.557437,
+            "y": 2.527188,
+            "headingDeg": 7.5
           }
         ],
         "paths": [
@@ -1007,17 +1021,17 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 303.320771,
+            "lengthMm": 38.66777,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 579.3
+                  "y": 295.4
                 },
-                "radiusMm": 579.3,
+                "radiusMm": 295.4,
                 "startDeg": -90,
-                "sweepDeg": 30
+                "sweepDeg": 7.5
               }
             ]
           }
@@ -1027,14 +1041,14 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24530",
-      "article": "24530",
-      "name": "Bogen R5 30° (643,6 mm)",
+      "id": "n-minitrix-beton:14517",
+      "article": "14517",
+      "name": "Bogen R3 15° (329,0 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 643.6,
-        "angleDeg": 30
+        "radiusMm": 329,
+        "angleDeg": 15
       },
       "geometry": {
         "ports": [
@@ -1046,9 +1060,9 @@
           },
           {
             "id": "b",
-            "x": 321.8,
-            "y": 86.22605,
-            "headingDeg": 30
+            "x": 85.151466,
+            "y": 11.210403,
+            "headingDeg": 15
           }
         ],
         "paths": [
@@ -1056,17 +1070,17 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 336.988172,
+            "lengthMm": 86.131999,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 643.6
+                  "y": 329
                 },
-                "radiusMm": 643.6,
+                "radiusMm": 329,
                 "startDeg": -90,
-                "sweepDeg": 30
+                "sweepDeg": 15
               }
             ]
           }
@@ -1076,14 +1090,14 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24912",
-      "article": "24912",
-      "name": "Bogen R9 12,1° (1114,6 mm)",
+      "id": "n-minitrix-beton:14513",
+      "article": "14513",
+      "name": "Bogen R3 7,5° (329,0 mm)",
       "kind": "CURVE",
       "group": "Bogen",
       "parametric": {
-        "radiusMm": 1114.6,
-        "angleDeg": 12.1
+        "radiusMm": 329,
+        "angleDeg": 7.5
       },
       "geometry": {
         "ports": [
@@ -1095,9 +1109,9 @@
           },
           {
             "id": "b",
-            "x": 233.64085,
-            "y": 24.762804,
-            "headingDeg": 12.1
+            "x": 42.943117,
+            "y": 2.814641,
+            "headingDeg": 7.5
           }
         ],
         "paths": [
@@ -1105,38 +1119,332 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 235.386622,
+            "lengthMm": 43.065999,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 1114.6
+                  "y": 329
                 },
-                "radiusMm": 1114.6,
+                "radiusMm": 329,
                 "startDeg": -90,
-                "sweepDeg": 12.1
+                "sweepDeg": 7.5
               }
             ]
           }
         ]
       },
       "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Gegenbogen zur schlanken Weiche und Kreuzung"
+      "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24611",
-      "article": "24611",
-      "name": "Weiche links 24,3° (188,3 mm)",
+      "id": "n-minitrix-beton:14527",
+      "article": "14527",
+      "name": "Bogen R4 15° (362,6 mm)",
+      "kind": "CURVE",
+      "group": "Bogen",
+      "parametric": {
+        "radiusMm": 362.6,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 93.847786,
+            "y": 12.355295,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 94.928458,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 362.6
+                },
+                "radiusMm": 362.6,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-minitrix-beton:14514",
+      "article": "14514",
+      "name": "Bogen R4 7,5° (362,6 mm)",
+      "kind": "CURVE",
+      "group": "Bogen",
+      "parametric": {
+        "radiusMm": 362.6,
+        "angleDeg": 7.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 47.328797,
+            "y": 3.102093,
+            "headingDeg": 7.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 47.464229,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 362.6
+                },
+                "radiusMm": 362.6,
+                "startDeg": -90,
+                "sweepDeg": 7.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-minitrix-beton:14518",
+      "article": "14518",
+      "name": "Bogen R5 15° (492,6 mm)",
+      "kind": "CURVE",
+      "group": "Bogen",
+      "parametric": {
+        "radiusMm": 492.6,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 127.494262,
+            "y": 16.784938,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 128.962378,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 492.6
+                },
+                "radiusMm": 492.6,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-minitrix-beton:14515",
+      "article": "14515",
+      "name": "Bogen R5 7,5° (492,6 mm)",
+      "kind": "CURVE",
+      "group": "Bogen",
+      "parametric": {
+        "radiusMm": 492.6,
+        "angleDeg": 7.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 64.297202,
+            "y": 4.214261,
+            "headingDeg": 7.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 64.481189,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 492.6
+                },
+                "radiusMm": 492.6,
+                "startDeg": -90,
+                "sweepDeg": 7.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-minitrix-beton:14528",
+      "article": "14528",
+      "name": "Bogen R6 15° (526,2 mm)",
+      "kind": "CURVE",
+      "group": "Bogen",
+      "parametric": {
+        "radiusMm": 526.2,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 136.190582,
+            "y": 17.92983,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 137.758838,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 526.2
+                },
+                "radiusMm": 526.2,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-minitrix-beton:14516",
+      "article": "14516",
+      "name": "Bogen R6 7,5° (526,2 mm)",
+      "kind": "CURVE",
+      "group": "Bogen",
+      "parametric": {
+        "radiusMm": 526.2,
+        "angleDeg": 7.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 68.682882,
+            "y": 4.501714,
+            "headingDeg": 7.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 68.879419,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 526.2
+                },
+                "radiusMm": 526.2,
+                "startDeg": -90,
+                "sweepDeg": 7.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-minitrix-beton:14538",
+      "article": "14538",
+      "name": "Weiche links 15° (112,6 mm)",
       "kind": "TURNOUT",
       "group": "Weiche",
       "hand": "LEFT",
-      "mirrorArticle": "24612",
+      "mirrorArticle": "14539",
       "parametric": {
-        "lengthMm": 188.3,
-        "radiusMm": 437.5,
-        "angleDeg": 24.3
+        "lengthMm": 112.6,
+        "radiusMm": 362.6,
+        "angleDeg": 15,
+        "branchExtensionMm": 17.2
       },
       "geometry": {
         "ports": [
@@ -1148,15 +1456,15 @@
           },
           {
             "id": "b",
-            "x": 188.3,
+            "x": 112.6,
             "y": 0,
             "headingDeg": 0
           },
           {
             "id": "c",
-            "x": 180.037532,
-            "y": 38.761066,
-            "headingDeg": 24.3
+            "x": 110.46171,
+            "y": 16.806983,
+            "headingDeg": 15
           }
         ],
         "paths": [
@@ -1164,7 +1472,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 188.3,
+            "lengthMm": 112.6,
             "segments": [
               {
                 "type": "line",
@@ -1173,7 +1481,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 188.3,
+                  "x": 112.6,
                   "y": 0
                 }
               }
@@ -1183,397 +1491,217 @@
             "id": "p1",
             "from": "a",
             "to": "c",
-            "lengthMm": 185.550316,
+            "lengthMm": 112.128458,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 437.5
+                  "y": 362.6
                 },
-                "radiusMm": 437.5,
+                "radiusMm": 362.6,
                 "startDeg": -90,
-                "sweepDeg": 24.3
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "straight",
-            "name": "Straight / Main",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "diverging",
-            "name": "Diverging / Branch",
-            "activePaths": [
-              "p1"
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "driveAddresses": 1
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Länge 188,3 mm, Abzweig R2 437,5 mm / 24,3° (Märklin); mit 24206 auf 30°, mit Gegenbogen 24224 parallel im Gleisabstand. Mit Handschalthebel."
-    },
-    {
-      "id": "maerklin-c-h0:24612",
-      "article": "24612",
-      "name": "Weiche rechts 24,3° (188,3 mm)",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "RIGHT",
-      "mirrorArticle": "24611",
-      "parametric": {
-        "lengthMm": 188.3,
-        "radiusMm": 437.5,
-        "angleDeg": 24.3
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 188.3,
-            "y": 0,
-            "headingDeg": 0
-          },
-          {
-            "id": "c",
-            "x": 180.037532,
-            "y": -38.761066,
-            "headingDeg": -24.3
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 188.3,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 188.3,
-                  "y": 0
-                }
-              }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "a",
-            "to": "c",
-            "lengthMm": 185.550316,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": -437.5
-                },
-                "radiusMm": 437.5,
-                "startDeg": 90,
-                "sweepDeg": -24.3
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "straight",
-            "name": "Straight / Main",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "diverging",
-            "name": "Diverging / Branch",
-            "activePaths": [
-              "p1"
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "driveAddresses": 1
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Länge 188,3 mm, Abzweig R2 437,5 mm / 24,3° (Märklin); mit 24206 auf 30°, mit Gegenbogen 24224 parallel im Gleisabstand. Mit Handschalthebel."
-    },
-    {
-      "id": "maerklin-c-h0:24711",
-      "article": "24711",
-      "name": "Schlanke Weiche links 12,1° (236,1 mm)",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "LEFT",
-      "mirrorArticle": "24712",
-      "parametric": {
-        "lengthMm": 236.1,
-        "radiusMm": 1114.6,
-        "angleDeg": 12.1
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 236.1,
-            "y": 0,
-            "headingDeg": 0
-          },
-          {
-            "id": "c",
-            "x": 233.64085,
-            "y": 24.762804,
-            "headingDeg": 12.1
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 236.1,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 236.1,
-                  "y": 0
-                }
-              }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "a",
-            "to": "c",
-            "lengthMm": 235.386622,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 1114.6
-                },
-                "radiusMm": 1114.6,
-                "startDeg": -90,
-                "sweepDeg": 12.1
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "straight",
-            "name": "Straight / Main",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "diverging",
-            "name": "Diverging / Branch",
-            "activePaths": [
-              "p1"
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "driveAddresses": 1
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Länge 236,1 mm, Zweiggleis R 1114,6 mm / 12,1°, Herzstück 10° aus Metall (Märklin)."
-    },
-    {
-      "id": "maerklin-c-h0:24712",
-      "article": "24712",
-      "name": "Schlanke Weiche rechts 12,1° (236,1 mm)",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "RIGHT",
-      "mirrorArticle": "24711",
-      "parametric": {
-        "lengthMm": 236.1,
-        "radiusMm": 1114.6,
-        "angleDeg": 12.1
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 236.1,
-            "y": 0,
-            "headingDeg": 0
-          },
-          {
-            "id": "c",
-            "x": 233.64085,
-            "y": -24.762804,
-            "headingDeg": -12.1
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 236.1,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 236.1,
-                  "y": 0
-                }
-              }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "a",
-            "to": "c",
-            "lengthMm": 235.386622,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": -1114.6
-                },
-                "radiusMm": 1114.6,
-                "startDeg": 90,
-                "sweepDeg": -12.1
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "straight",
-            "name": "Straight / Main",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "diverging",
-            "name": "Diverging / Branch",
-            "activePaths": [
-              "p1"
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "driveAddresses": 1
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Länge 236,1 mm, Zweiggleis R 1114,6 mm / 12,1°, Herzstück 10° aus Metall (Märklin)."
-    },
-    {
-      "id": "maerklin-c-h0:24671",
-      "article": "24671",
-      "name": "Bogenweiche links R1 30°",
-      "kind": "TURNOUT",
-      "group": "Weiche",
-      "hand": "LEFT",
-      "mirrorArticle": "24672",
-      "parametric": {
-        "radiusMm": 360,
-        "angleDeg": 30,
-        "outerStraightMm": 77.5,
-        "outerRadiusMm": 360,
-        "outerAngleDeg": 30
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 257.5,
-            "y": 48.230855,
-            "headingDeg": 30
-          },
-          {
-            "id": "c",
-            "x": 180,
-            "y": 48.230855,
-            "headingDeg": 30
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 265.995559,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 77.5,
-                  "y": 0
-                }
+                "sweepDeg": 15
               },
               {
+                "type": "line",
+                "start": {
+                  "x": 93.847786,
+                  "y": 12.355295
+                },
+                "end": {
+                  "x": 110.46171,
+                  "y": 16.806983
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Polarisiertes Herzstück; abzweigend R4 15° + 1 × 14503 (Herstellerangabe). Elektromagnetischer Antrieb 14534 nachrüstbar."
+    },
+    {
+      "id": "n-minitrix-beton:14539",
+      "article": "14539",
+      "name": "Weiche rechts 15° (112,6 mm)",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "RIGHT",
+      "mirrorArticle": "14538",
+      "parametric": {
+        "lengthMm": 112.6,
+        "radiusMm": 362.6,
+        "angleDeg": 15,
+        "branchExtensionMm": 17.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 112.6,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 110.46171,
+            "y": -16.806983,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.6,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 112.6,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.128458,
+            "segments": [
+              {
                 "type": "arc",
                 "center": {
-                  "x": 77.5,
-                  "y": 360
+                  "x": 0,
+                  "y": -362.6
                 },
-                "radiusMm": 360,
+                "radiusMm": 362.6,
+                "startDeg": 90,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 93.847786,
+                  "y": -12.355295
+                },
+                "end": {
+                  "x": 110.46171,
+                  "y": -16.806983
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Polarisiertes Herzstück; abzweigend R4 15° + 1 × 14503 (Herstellerangabe). Elektromagnetischer Antrieb 14535 nachrüstbar."
+    },
+    {
+      "id": "n-minitrix-beton:14547",
+      "article": "14547",
+      "name": "Bogenweiche links R3/R4",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "LEFT",
+      "mirrorArticle": "14548",
+      "parametric": {
+        "radiusMm": 145.406,
+        "angleDeg": 30,
+        "outerRadiusMm": 362.6,
+        "outerAngleDeg": 30,
+        "innerStraightMm": 91.797
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 181.3,
+            "y": 48.579189,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 152.201534,
+            "y": 65.37921,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 189.856916,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 362.6
+                },
+                "radiusMm": 362.6,
                 "startDeg": -90,
                 "sweepDeg": 30
               }
@@ -1583,17 +1711,28 @@
             "id": "p1",
             "from": "a",
             "to": "c",
-            "lengthMm": 188.495559,
+            "lengthMm": 167.931404,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 360
+                  "y": 145.406
                 },
-                "radiusMm": 360,
+                "radiusMm": 145.406,
                 "startDeg": -90,
                 "sweepDeg": 30
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 72.703,
+                  "y": 19.48071
+                },
+                "end": {
+                  "x": 152.201534,
+                  "y": 65.37921
+                }
               }
             ]
           }
@@ -1620,22 +1759,22 @@
       },
       "src": "src-manufacturer",
       "certainty": "ASSUMED",
-      "note": "Innenbogen R1 360 mm / 30°, Außenbogen 30° im Parallelkreisabstand 77,5 mm (Märklin). Form angenommen: Außenbogen = 77,5 mm Gerade + R1 30°; mit R1-Bögen fortgesetzt liegen beide Gleise nach 90° parallel im Abstand 77,5 mm."
+      "note": "Geometrie nach Herstellerangabe: Außenbogen R4 (362,6 mm) 30°; mit je 2 × 14527 (R4 15°) auf 60° fortgesetzt liegen Außen- und Innengleis parallel im Abstand 33,6 mm. Form des Innenbogens innerhalb der Weiche angenähert."
     },
     {
-      "id": "maerklin-c-h0:24672",
-      "article": "24672",
-      "name": "Bogenweiche rechts R1 30°",
+      "id": "n-minitrix-beton:14548",
+      "article": "14548",
+      "name": "Bogenweiche rechts R3/R4",
       "kind": "TURNOUT",
       "group": "Weiche",
       "hand": "RIGHT",
-      "mirrorArticle": "24671",
+      "mirrorArticle": "14547",
       "parametric": {
-        "radiusMm": 360,
+        "radiusMm": 145.406,
         "angleDeg": 30,
-        "outerStraightMm": 77.5,
-        "outerRadiusMm": 360,
-        "outerAngleDeg": 30
+        "outerRadiusMm": 362.6,
+        "outerAngleDeg": 30,
+        "innerStraightMm": 91.797
       },
       "geometry": {
         "ports": [
@@ -1647,14 +1786,14 @@
           },
           {
             "id": "b",
-            "x": 257.5,
-            "y": -48.230855,
+            "x": 181.3,
+            "y": -48.579189,
             "headingDeg": -30
           },
           {
             "id": "c",
-            "x": 180,
-            "y": -48.230855,
+            "x": 152.201534,
+            "y": -65.37921,
             "headingDeg": -30
           }
         ],
@@ -1663,26 +1802,15 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 265.995559,
+            "lengthMm": 189.856916,
             "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 77.5,
-                  "y": 0
-                }
-              },
               {
                 "type": "arc",
                 "center": {
-                  "x": 77.5,
-                  "y": -360
+                  "x": 0,
+                  "y": -362.6
                 },
-                "radiusMm": 360,
+                "radiusMm": 362.6,
                 "startDeg": 90,
                 "sweepDeg": -30
               }
@@ -1692,17 +1820,28 @@
             "id": "p1",
             "from": "a",
             "to": "c",
-            "lengthMm": 188.495559,
+            "lengthMm": 167.931404,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": -360
+                  "y": -145.406
                 },
-                "radiusMm": 360,
+                "radiusMm": 145.406,
                 "startDeg": 90,
                 "sweepDeg": -30
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 72.703,
+                  "y": -19.48071
+                },
+                "end": {
+                  "x": 152.201534,
+                  "y": -65.37921
+                }
               }
             ]
           }
@@ -1729,143 +1868,17 @@
       },
       "src": "src-manufacturer",
       "certainty": "ASSUMED",
-      "note": "Innenbogen R1 360 mm / 30°, Außenbogen 30° im Parallelkreisabstand 77,5 mm (Märklin). Form angenommen: Außenbogen = 77,5 mm Gerade + R1 30°; mit R1-Bögen fortgesetzt liegen beide Gleise nach 90° parallel im Abstand 77,5 mm."
+      "note": "Geometrie nach Herstellerangabe: Außenbogen R4 (362,6 mm) 30°; mit je 2 × 14527 (R4 15°) auf 60° fortgesetzt liegen Außen- und Innengleis parallel im Abstand 33,6 mm. Form des Innenbogens innerhalb der Weiche angenähert."
     },
     {
-      "id": "maerklin-c-h0:24630",
-      "article": "24630",
-      "name": "Dreiwegweiche 24,3° (188,3 mm)",
-      "kind": "THREE_WAY",
-      "group": "Weiche",
-      "parametric": {
-        "lengthMm": 188.3,
-        "radiusMm": 437.5,
-        "angleDeg": 24.3
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 188.3,
-            "y": 0,
-            "headingDeg": 0
-          },
-          {
-            "id": "c",
-            "x": 180.037532,
-            "y": 38.761066,
-            "headingDeg": 24.3
-          },
-          {
-            "id": "d",
-            "x": 180.037532,
-            "y": -38.761066,
-            "headingDeg": -24.3
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 188.3,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 188.3,
-                  "y": 0
-                }
-              }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "a",
-            "to": "c",
-            "lengthMm": 185.550316,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": 437.5
-                },
-                "radiusMm": 437.5,
-                "startDeg": -90,
-                "sweepDeg": 24.3
-              }
-            ]
-          },
-          {
-            "id": "p2",
-            "from": "a",
-            "to": "d",
-            "lengthMm": 185.550316,
-            "segments": [
-              {
-                "type": "arc",
-                "center": {
-                  "x": 0,
-                  "y": -437.5
-                },
-                "radiusMm": 437.5,
-                "startDeg": 90,
-                "sweepDeg": -24.3
-              }
-            ]
-          }
-        ],
-        "states": [
-          {
-            "id": "path-0",
-            "name": "a to b",
-            "activePaths": [
-              "p0"
-            ]
-          },
-          {
-            "id": "path-1",
-            "name": "a to c",
-            "activePaths": [
-              "p1"
-            ]
-          },
-          {
-            "id": "path-2",
-            "name": "a to d",
-            "activePaths": [
-              "p2"
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "driveAddresses": 2
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Länge 188,3 mm, Anschlussmaße beidseitig wie Weichen 24611/24612 (Märklin)."
-    },
-    {
-      "id": "maerklin-c-h0:24624",
-      "article": "24624",
-      "name": "Doppelkreuzungsweiche 24,3° (188,3 mm)",
-      "kind": "DOUBLE_SLIP",
+      "id": "n-minitrix-beton:14558",
+      "article": "14558",
+      "name": "Kreuzung 30° (104,2 mm)",
+      "kind": "CROSSING",
       "group": "Kreuzung",
       "parametric": {
-        "lengthMm": 188.3,
-        "angleDeg": 24.3
+        "lengthMm": 104.2,
+        "angleDeg": 30
       },
       "geometry": {
         "ports": [
@@ -1877,21 +1890,21 @@
           },
           {
             "id": "b",
-            "x": 188.3,
+            "x": 104.2,
             "y": 0,
             "headingDeg": 0
           },
           {
             "id": "c",
-            "x": 8.341382,
-            "y": -38.744077,
-            "headingDeg": 204.3
+            "x": 6.980076,
+            "y": -26.05,
+            "headingDeg": 210
           },
           {
             "id": "d",
-            "x": 179.958618,
-            "y": 38.744077,
-            "headingDeg": 24.3
+            "x": 97.219924,
+            "y": 26.05,
+            "headingDeg": 30
           }
         ],
         "paths": [
@@ -1899,7 +1912,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 188.3,
+            "lengthMm": 104.2,
             "segments": [
               {
                 "type": "line",
@@ -1908,7 +1921,7 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 188.3,
+                  "x": 104.2,
                   "y": 0
                 }
               }
@@ -1918,17 +1931,181 @@
             "id": "p1",
             "from": "c",
             "to": "d",
-            "lengthMm": 188.3,
+            "lengthMm": 104.2,
             "segments": [
               {
                 "type": "line",
                 "start": {
-                  "x": 8.341382,
-                  "y": -38.744077
+                  "x": 6.980076,
+                  "y": -26.05
                 },
                 "end": {
-                  "x": 179.958618,
-                  "y": 38.744077
+                  "x": 97.219924,
+                  "y": 26.05
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge wie 14504"
+    },
+    {
+      "id": "n-minitrix-beton:14573",
+      "article": "14573",
+      "name": "Kreuzung 15° (129,8 mm)",
+      "kind": "CROSSING",
+      "group": "Kreuzung",
+      "parametric": {
+        "lengthMm": 129.8,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 129.8,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.211414,
+            "y": -16.797356,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 127.588586,
+            "y": 16.797356,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 129.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 129.8,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 129.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.211414,
+                  "y": -16.797356
+                },
+                "end": {
+                  "x": 127.588586,
+                  "y": 16.797356
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-minitrix-beton:14560",
+      "article": "14560",
+      "name": "Doppelkreuzungsweiche 15° (129,8 mm)",
+      "kind": "DOUBLE_SLIP",
+      "group": "Kreuzung",
+      "parametric": {
+        "lengthMm": 129.8,
+        "angleDeg": 15,
+        "slipRadiusMm": 362.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 129.8,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.211414,
+            "y": -16.797356,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 127.588586,
+            "y": 16.797356,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 129.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 129.8,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 129.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.211414,
+                  "y": -16.797356
+                },
+                "end": {
+                  "x": 127.588586,
+                  "y": 16.797356
                 }
               }
             ]
@@ -1937,17 +2114,39 @@
             "id": "p2",
             "from": "a",
             "to": "d",
-            "lengthMm": 185.468986,
+            "lengthMm": 129.254067,
             "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 17.162804,
+                  "y": 0
+                }
+              },
               {
                 "type": "arc",
                 "center": {
-                  "x": 0,
-                  "y": 437.308237
+                  "x": 17.162804,
+                  "y": 362.6
                 },
-                "radiusMm": 437.308237,
+                "radiusMm": 362.6,
                 "startDeg": -90,
-                "sweepDeg": 24.3
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 111.01059,
+                  "y": 12.355295
+                },
+                "end": {
+                  "x": 127.588586,
+                  "y": 16.797356
+                }
               }
             ]
           },
@@ -1955,17 +2154,39 @@
             "id": "p3",
             "from": "c",
             "to": "b",
-            "lengthMm": 185.468986,
+            "lengthMm": 129.254067,
             "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.211414,
+                  "y": -16.797356
+                },
+                "end": {
+                  "x": 18.78941,
+                  "y": -12.355295
+                }
+              },
               {
                 "type": "arc",
                 "center": {
-                  "x": 188.3,
-                  "y": -437.308237
+                  "x": 112.637196,
+                  "y": -362.6
                 },
-                "radiusMm": 437.308237,
-                "startDeg": 114.3,
-                "sweepDeg": -24.3
+                "radiusMm": 362.6,
+                "startDeg": 105,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 112.637196,
+                  "y": 0
+                },
+                "end": {
+                  "x": 129.8,
+                  "y": 0
+                }
               }
             ]
           }
@@ -2018,21 +2239,21 @@
         ]
       },
       "electric": {
+        "driveIncluded": true,
         "driveAddresses": 2
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "Länge 188,3 mm, Kreuzungswinkel 24,3° (Märklin); Bögen innerhalb der DKW vereinfacht."
+      "note": "Länge 129,8 mm, 15°; Bogen laut Hersteller R4 (362,6 mm) + 2 × 14503. Elektromagnetisch; im Betrieb zwei Stellungen (gerade / abzweigend), eine Zubehöradresse."
     },
     {
-      "id": "maerklin-c-h0:24640",
-      "article": "24640",
-      "name": "Kreuzung 24,3° (188,3 mm)",
-      "kind": "CROSSING",
-      "group": "Kreuzung",
+      "id": "n-minitrix-beton:14569",
+      "article": "14569",
+      "name": "Entkupplungsgleis 76,3 mm",
+      "kind": "STRAIGHT",
+      "group": "Sondergleise",
       "parametric": {
-        "lengthMm": 188.3,
-        "angleDeg": 24.3
+        "lengthMm": 76.3
       },
       "geometry": {
         "ports": [
@@ -2044,21 +2265,9 @@
           },
           {
             "id": "b",
-            "x": 188.3,
+            "x": 76.3,
             "y": 0,
             "headingDeg": 0
-          },
-          {
-            "id": "c",
-            "x": 8.341382,
-            "y": -38.744077,
-            "headingDeg": 204.3
-          },
-          {
-            "id": "d",
-            "x": 179.958618,
-            "y": 38.744077,
-            "headingDeg": 24.3
           }
         ],
         "paths": [
@@ -2066,7 +2275,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 188.3,
+            "lengthMm": 76.3,
             "segments": [
               {
                 "type": "line",
@@ -2075,27 +2284,61 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 188.3,
+                  "x": 76.3,
                   "y": 0
                 }
               }
             ]
+          }
+        ]
+      },
+      "electric": {
+        "functionSymbol": "UNCOUPLER"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "elektromagnetisch, Geometrie wie 14505 – ferngesteuert über eine Zubehöradresse (Auswahl)"
+    },
+    {
+      "id": "n-minitrix-beton:14574",
+      "article": "14574",
+      "name": "Eingleisgerät 104,2 mm",
+      "kind": "STRAIGHT",
+      "group": "Sondergleise",
+      "parametric": {
+        "lengthMm": 104.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
           },
           {
-            "id": "p1",
-            "from": "c",
-            "to": "d",
-            "lengthMm": 188.3,
+            "id": "b",
+            "x": 104.2,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 104.2,
             "segments": [
               {
                 "type": "line",
                 "start": {
-                  "x": 8.341382,
-                  "y": -38.744077
+                  "x": 0,
+                  "y": 0
                 },
                 "end": {
-                  "x": 179.958618,
-                  "y": 38.744077
+                  "x": 104.2,
+                  "y": 0
                 }
               }
             ]
@@ -2106,14 +2349,13 @@
       "certainty": "CONFIRMED"
     },
     {
-      "id": "maerklin-c-h0:24649",
-      "article": "24649",
-      "name": "Kreuzung 48,6° (103,3 mm)",
-      "kind": "CROSSING",
-      "group": "Kreuzung",
+      "id": "n-minitrix-beton:14590",
+      "article": "14590",
+      "name": "Übergangsgleis zum Holzschwellengleis 104,2 mm",
+      "kind": "STRAIGHT",
+      "group": "Sondergleise",
       "parametric": {
-        "lengthMm": 103.3,
-        "angleDeg": 48.6
+        "lengthMm": 104.2
       },
       "geometry": {
         "ports": [
@@ -2125,21 +2367,9 @@
           },
           {
             "id": "b",
-            "x": 103.3,
+            "x": 104.2,
             "y": 0,
             "headingDeg": 0
-          },
-          {
-            "id": "c",
-            "x": 17.493242,
-            "y": -38.743237,
-            "headingDeg": 228.6
-          },
-          {
-            "id": "d",
-            "x": 85.806758,
-            "y": 38.743237,
-            "headingDeg": 48.6
           }
         ],
         "paths": [
@@ -2147,7 +2377,7 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 103.3,
+            "lengthMm": 104.2,
             "segments": [
               {
                 "type": "line",
@@ -2156,27 +2386,8 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 103.3,
+                  "x": 104.2,
                   "y": 0
-                }
-              }
-            ]
-          },
-          {
-            "id": "p1",
-            "from": "c",
-            "to": "d",
-            "lengthMm": 103.3,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 17.493242,
-                  "y": -38.743237
-                },
-                "end": {
-                  "x": 85.806758,
-                  "y": 38.743237
                 }
               }
             ]
@@ -2185,16 +2396,16 @@
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "für doppelte Gleisverbindungen oder kreuzende Parallelstrecken (Märklin)"
+      "note": "Übergang auf das Minitrix-Gleis mit Holzschwellen (Artikel 149xx, Code 80) – gleicht die Profilhöhe aus."
     },
     {
-      "id": "maerklin-c-h0:24977",
-      "article": "24977",
-      "name": "Gleisende mit Prellbock 77,5 mm",
+      "id": "n-minitrix-beton:14591",
+      "article": "14591",
+      "name": "Gleis mit Prellbock",
       "kind": "BUFFER",
       "group": "Sondergleise",
       "parametric": {
-        "lengthMm": 77.5
+        "lengthMm": 50
       },
       "geometry": {
         "ports": [
@@ -2210,7 +2421,7 @@
             "id": "p0",
             "from": "a",
             "to": "a",
-            "lengthMm": 77.5,
+            "lengthMm": 50,
             "segments": [
               {
                 "type": "line",
@@ -2219,274 +2430,71 @@
                   "y": 0
                 },
                 "end": {
-                  "x": 77.5,
+                  "x": 50,
                   "y": 0
                 }
               }
             ]
           }
         ]
+      },
+      "src": "src-assumed",
+      "certainty": "ASSUMED",
+      "note": "Länge nicht veröffentlicht – angenommen wie 14991 (50 mm)."
+    },
+    {
+      "id": "n-minitrix-beton:14501",
+      "article": "14501",
+      "name": "Flexgleis (Stange 730 mm)",
+      "kind": "STRAIGHT",
+      "group": "Variable Gleise",
+      "parametric": {
+        "lengthMm": 200
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 730,
+        "minRadiusMm": 190
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
-      "note": "Märklin: Länge 77,5 mm + 5 mm (Prellbock steht über)"
-    },
-    {
-      "id": "maerklin-c-h0:24997",
-      "article": "24997",
-      "name": "Entkupplungsgleis 94,2 mm",
-      "kind": "STRAIGHT",
-      "group": "Sondergleise",
-      "parametric": {
-        "lengthMm": 94.2
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 94.2,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 94.2,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 94.2,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "functionSymbol": "UNCOUPLER"
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "elektrisch; Geometrie wie 24094"
-    },
-    {
-      "id": "maerklin-c-h0:24994",
-      "article": "24994",
-      "name": "Schaltgleis 94,2 mm",
-      "kind": "STRAIGHT",
-      "group": "Sondergleise",
-      "parametric": {
-        "lengthMm": 94.2
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 94.2,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 94.2,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 94.2,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "functionSymbol": "CONTACT"
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Momentkontakt; Geometrie wie 24094"
-    },
-    {
-      "id": "maerklin-c-h0:24995",
-      "article": "24995",
-      "name": "Kontaktgleis 94,2 mm (aus Satz 24995)",
-      "kind": "STRAIGHT",
-      "group": "Sondergleise",
-      "parametric": {
-        "lengthMm": 94.2
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 94.2,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 94.2,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 94.2,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "electric": {
-        "functionSymbol": "CONTACT"
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Satz aus 2 × 94,2 mm mit isoliertem Schienenabschnitt (Rückmeldung über die Außenschiene); laut Märklin vorübergehend nicht lieferbar"
-    },
-    {
-      "id": "maerklin-c-h0:24951",
-      "article": "24951",
-      "name": "Übergangsgleis zum M-Gleis 180 mm",
-      "kind": "STRAIGHT",
-      "group": "Sondergleise",
-      "parametric": {
-        "lengthMm": 180
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 180,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 180,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 180,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
-    },
-    {
-      "id": "maerklin-c-h0:24922",
-      "article": "24922",
-      "name": "Übergangsgleis zum K-Gleis 180 mm",
-      "kind": "STRAIGHT",
-      "group": "Sondergleise",
-      "parametric": {
-        "lengthMm": 180
-      },
-      "geometry": {
-        "ports": [
-          {
-            "id": "a",
-            "x": 0,
-            "y": 0,
-            "headingDeg": 180
-          },
-          {
-            "id": "b",
-            "x": 180,
-            "y": 0,
-            "headingDeg": 0
-          }
-        ],
-        "paths": [
-          {
-            "id": "p0",
-            "from": "a",
-            "to": "b",
-            "lengthMm": 180,
-            "segments": [
-              {
-                "type": "line",
-                "start": {
-                  "x": 0,
-                  "y": 0
-                },
-                "end": {
-                  "x": 180,
-                  "y": 0
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
+      "note": "Frei verlegbar: Länge, Bogen oder „Verbinden mit …“ in der Auswahl. Stückliste rechnet Stangen à 730 mm (= 7 × 14504)."
     }
   ]
 }

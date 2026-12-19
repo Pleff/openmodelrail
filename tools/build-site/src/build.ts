@@ -262,6 +262,9 @@ function build(): void {
     }
   }
 
+  tracks.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  vehicles.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+
   const indexObj = {
     omrail: "0.1.0",
     generatedAt: new Date().toISOString(),
@@ -297,7 +300,7 @@ function build(): void {
     "",
     "## Key Conventions for AI & Developers",
     "- Units: millimeters (`mm`), degrees (`deg`), kilometers per hour (`km/h`).",
-    "- Global IDs: `<namespace>:<local-id>` (e.g., `minitrix-n:14954`, `de-hv:system`).",
+    "- Global IDs: `<namespace>:<local-id>` (e.g., `n-minitrix:14954`, `de-hv:system`).",
     "- Track items include both `parametric` specs and canonical `geometry.ports` / `geometry.paths` (`line`, `arc`, and `bezier` segments) / `geometry.states`.",
     "- Vehicle catalogs include field-level provenance (`sources` register + `prov` overrides + `certainty`) and semantic digital function roles (`F0..F68`).",
     "- Data license: CC0 1.0 Universal (no retail prices included). Spec & tools license: MIT.",

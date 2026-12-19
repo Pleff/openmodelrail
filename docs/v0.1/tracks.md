@@ -85,7 +85,7 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `omrail` | string | yes | Schema version (`0.1.0`). |
 | `revision` | string | no | Optional immutable catalog data revision (e.g. `2026.12.1`) pinned by layout `catalogRefs`. |
 | `kind` | `"track-system"` | yes | Document discriminator. |
-| `id` | slug | yes | Unique system slug used as ID namespace (e.g. `minitrix-n`). |
+| `id` | slug | yes | Unique system slug used as ID namespace (e.g. `n-minitrix`). |
 | `name` | string | yes | Display name in `lang`. |
 | `lang` | BCP 47 | yes | Primary language tag for human-readable text. |
 | `i18n` | `i18nMap` | no | Optional translated name/features/note. |
@@ -298,14 +298,14 @@ Describes how two track systems connect (order-independent symmetric pairs):
   "license": "CC0-1.0",
   "pairs": [
     {
-      "systemA": "minitrix-n",
-      "systemB": "fleischmann-n",
+      "systemA": "n-minitrix",
+      "systemB": "n-fleischmann",
       "compatibility": "DIRECT",
       "note": "Matching rail profile and standard joiners."
     },
     {
-      "systemA": "kato-unitrack-n",
-      "systemB": "minitrix-n",
+      "systemA": "n-kato-unitrack",
+      "systemB": "n-minitrix",
       "compatibility": "ADAPTER",
       "adapterArticles": ["20-045"],
       "adapterNote": "Use Kato adapter track 20-045 and shim the lower system."

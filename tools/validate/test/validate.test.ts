@@ -50,6 +50,41 @@ test("all repository data files pass schema, semantic, and geometry validation",
   assert.equal(summary.layouts, 2);
 });
 
+test("DQ-01: distinguish E 40.11 / BR 139 from E 40 / BR 140 on reviewed models", () => {
+  const read = (file: string) => JSON.parse(
+    fs.readFileSync(path.join(REPO_ROOT, "data", file + ".omrail.json"), "utf8")
+  );
+  const br139 = read("prototypes/rail-plus").prototypes.find((p: { id: string }) => p.id === "rail-plus:br-139");
+  const br140 = read("prototypes/de-rail").prototypes.find((p: { id: string }) => p.id === "de-rail:br-140");
+  assert.ok(br139.aliases.includes("E 40.11"));
+  assert.ok(br140.aliases.includes("E 40"));
+  assert.ok(!br140.aliases.includes("BR 139") && !br140.aliases.includes("E 40.11"));
+
+  const reviewed: Record<string, Record<string, string>> = {
+    "h0-maerklin": { "37407": "140 800-4" },
+    "n-minitrix": {
+      "16403": "140 169-4", "16404": "140 678-4", "16407": "140 024-1", "16961": "139 313-1"
+    },
+    "n-fleischmann": {
+      "733004": "140 107-4", "733074": "140 107-4", "733102": "139 314-9", "733172": "139 314-9",
+      "7560033": "139 558-1", "7570033": "139 558-1", "7560051": "140 047-2", "7570051": "140 047-2"
+    }
+  };
+  for (const [catalog, numbers] of Object.entries(reviewed)) {
+    const { articles, sources } = read("vehicles/" + catalog);
+    for (const [id, number] of Object.entries(numbers)) {
+      const article = articles.find((a: { article: string }) => a.article === id);
+      const unit = article.units[0];
+      assert.equal(unit.runningNumber, number, id);
+      assert.equal(unit.prototypeRef, number.startsWith("139 ") ? br139.id : br140.id, id);
+      for (const field of ["runningNumber", "prototypeRef"]) {
+        assert.ok(sources[article.prov["units[0]." + field]]?.url, id);
+      }
+      if (id === "733074") assert.deepEqual(unit.eras, ["IV"]);
+    }
+  }
+});
+
 test("rejects unknown document kind", () => {
   const ajv = createAjv(SPEC_DIR);
   const errs = validateDocumentSchema(ajv, { omrail: "0.1.0", kind: "unknown" }, "bad.omrail.json");

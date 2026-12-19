@@ -1,6 +1,12 @@
 # Quellen und Nachweisstand
 
-Die Messung verwendet die Fahrzeug- und Vorbildkataloge im [Datenverzeichnis](../../data/) sowie die [Schemata](../../spec/v0.1/). Alle drei Fahrzeugkataloge und rail-plus haben Revision 2026.12.20.1. ch-at-rail und de-rail haben Revision 2026.12.1.
+## DQ-01 · 20.12.2026
+
+Die drei Fahrzeugkataloge, de-rail und rail-plus haben Revision 2026.12.20.2. Die [Quellenmatrix](DQ-01.md) enthält die fachliche Bewertung, die extern belegten Zuordnungen und Betriebsnummern aller 13 Modelle sowie zwei abgeleitete Mindestradien. Die Angabe zum Antrieb von Minitrix 16961 stammt aus dem Handel. Die übrigen Modellfelder gelten nur im dokumentierten Umfang als geprüft.
+
+## Ausgangsbestand
+
+Die Messung verwendet die Fahrzeug- und Vorbildkataloge im [Datenverzeichnis](../../data/) sowie die [Schemata](../../spec/v0.1/). Alle drei Fahrzeugkataloge und rail-plus hatten Revision 2026.12.20.1. ch-at-rail und de-rail hatten Revision 2026.12.1.
 
 Paket A prüft die Existenz der Schlüssel für src und für feldbezogene prov-Verweise der Artikel im jeweiligen Quellenregister. Inhalt, Erreichbarkeit und Aussagekraft der Quellen sind offen. Keine externe Artikelrecherche in diesem Durchlauf.
 

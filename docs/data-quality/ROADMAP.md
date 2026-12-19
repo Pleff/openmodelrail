@@ -3,7 +3,7 @@
 | Paket | Stand | Nächster messbarer Schritt |
 | --- | --- | --- |
 | A · Bestand | Erledigt | Bericht nach Änderungen wiederholen |
-| C/D · Bestehende Verweise | Offen | DQ-01 prüfen, danach die weiteren Verweise der 843 Artikel mit Belegen bewerten |
+| C/D · Bestehende Verweise | 13 von 843 geprüft | DQ-01 erledigt. Als Nächstes DQ-04 mit 31 Artikeln der BR 110 prüfen |
 | B · Vorbilder | Offen | 2.042 Artikel ohne Verweis nach Klasse, Bauart, Betreiber, Land, Epoche und Traktion gruppieren. Häufig belegte Vorbilder zuerst ergänzen. Ziele 150 und später 250 |
 | D · Zuordnung | Offen | Nur eindeutige Treffer übernehmen und die übrigen mit Begründung ausgeben |
 | E · Artikelrecherche | Offen | Triebfahrzeuge von Minitrix, Fleischmann und Märklin in dieser Reihenfolge prüfen |

@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.1",
+  "revision": "2026.12.20.2",
   "kind": "vehicle-catalog",
   "id": "n-fleischmann",
   "name": "N – Fleischmann Fahrzeuge (Neuheiten ab 2018)",
@@ -211,6 +211,68 @@
       "type": "OTHER",
       "title": "Artikelabgleich n-fleischmann:742010",
       "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/triebzuge/742010-dieseltriebzug-642-057-3-db-ag.html"
+    },
+    "fleischmann-733004": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann – 733004 (140 107-4)",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/733004-elektrolokomotive-br-140-db.html"
+    },
+    "fleischmann-nh25-7560051": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Fleischmann Neuheiten 2025, S. 27",
+      "maker": "Fleischmann",
+      "url": "https://citytoys.de/Fleischmann_Neuheiten_2025.pdf#page=27"
+    },
+    "fleischmann-r1": {
+      "type": "DERIVED",
+      "kind": "CATALOG",
+      "title": "R1 aus Fleischmann Neuheiten 2025, S. 27 und 34, umgerechnet nach Fleischmann Zubehör 2022, S. 29 (N, R1 = 192 mm)",
+      "url": "https://www.fleischmann.de/documents/pdf/2/20220627_FLM_Accessories.pdf#page=29"
+    },
+    "fleischmann-7570051": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann – 7570051 (140 047-2)",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/7570051-elektrolokomotive-140-047-2-db.html"
+    },
+    "fleischmann-733102": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann – 733102 (139 314-9)",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/733102-elektrolokomotive-br-139-db-ag.html"
+    },
+    "fleischmann-733172": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann – 733172 (139 314-9)",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/733172-elektrolokomotive-br-139-db-ag.html"
+    },
+    "fleischmann-733074": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann – 733074 (140 107-4)",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/733074-elektrolokomotive-br-140-db.html"
+    },
+    "fleischmann-nh25-7560033": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Fleischmann Neuheiten 2025, S. 34",
+      "maker": "Fleischmann",
+      "url": "https://citytoys.de/Fleischmann_Neuheiten_2025.pdf#page=34"
+    },
+    "fleischmann-7570033": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann – 7570033 (139 558-1)",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fen/products/locomotives/electric-locomotives/7570033-electric-locomotive-139-558-1-railadventure.html"
     }
   },
   "articles": [
@@ -6637,11 +6699,22 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
-          }
+            "decoder": "PREPARED",
+            "interface": "NEM651"
+          },
+          "runningNumber": "140 107-4",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
-      "src": "fleischmann-neuheiten-2021"
+      "src": "fleischmann-neuheiten-2021",
+      "prov": {
+        "units[0].prototypeRef": "fleischmann-733004",
+        "units[0].runningNumber": "fleischmann-733004",
+        "units[0].powered": "fleischmann-733004",
+        "units[0].digital.interface": "fleischmann-733004",
+        "units[0].minRadiusMm": "fleischmann-733004"
+      }
     },
     {
       "id": "n-fleischmann:733810",
@@ -8862,17 +8935,23 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-140",
-          "runningNumber": "140 047-2"
+          "runningNumber": "140 047-2",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].prototypeRef": "fleischmann-nh25-7560051",
+        "units[0].runningNumber": "fleischmann-nh25-7560051",
+        "units[0].powered": "fleischmann-nh25-7560051",
+        "units[0].digital.interface": "fleischmann-nh25-7560051",
+        "units[0].minRadiusMm": "fleischmann-r1"
       }
     },
     {
@@ -9477,17 +9556,23 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-140",
-          "runningNumber": "140 047-2"
+          "runningNumber": "140 047-2",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].prototypeRef": "fleischmann-7570051",
+        "units[0].runningNumber": "fleischmann-7570051",
+        "units[0].powered": "fleischmann-7570051",
+        "units[0].digital.interface": "fleischmann-7570051",
+        "units[0].minRadiusMm": "fleischmann-7570051"
       }
     },
     {
@@ -10793,7 +10878,7 @@
       "family": "flm-7331x2",
       "units": [
         {
-          "prototypeRef": "de-rail:br-140",
+          "prototypeRef": "rail-plus:br-139",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -10807,11 +10892,22 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
-          }
+            "decoder": "PREPARED",
+            "interface": "NEM651"
+          },
+          "runningNumber": "139 314-9",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
-      "src": "fleischmann-neuheiten-2020"
+      "src": "fleischmann-neuheiten-2020",
+      "prov": {
+        "units[0].prototypeRef": "fleischmann-733102",
+        "units[0].runningNumber": "fleischmann-733102",
+        "units[0].powered": "fleischmann-733102",
+        "units[0].digital.interface": "fleischmann-733102",
+        "units[0].minRadiusMm": "fleischmann-733102"
+      }
     },
     {
       "id": "n-fleischmann:733172",
@@ -10820,7 +10916,7 @@
       "family": "flm-7331x2",
       "units": [
         {
-          "prototypeRef": "de-rail:br-140",
+          "prototypeRef": "rail-plus:br-139",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -10838,11 +10934,22 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
-          }
+            "sound": "INSTALLED",
+            "interface": "NEM651"
+          },
+          "runningNumber": "139 314-9",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
-      "src": "fleischmann-neuheiten-2020"
+      "src": "fleischmann-neuheiten-2020",
+      "prov": {
+        "units[0].prototypeRef": "fleischmann-733172",
+        "units[0].runningNumber": "fleischmann-733172",
+        "units[0].powered": "fleischmann-733172",
+        "units[0].digital.interface": "fleischmann-733172",
+        "units[0].minRadiusMm": "fleischmann-733172"
+      }
     },
     {
       "id": "n-fleischmann:734122",
@@ -13784,7 +13891,7 @@
             "DB"
           ],
           "eras": [
-            "VI"
+            "IV"
           ],
           "lengthMm": 104,
           "lighting": {
@@ -13795,11 +13902,23 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
-          }
+            "sound": "INSTALLED",
+            "interface": "NEM651"
+          },
+          "runningNumber": "140 107-4",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
-      "src": "fleischmann-neuheiten-2021"
+      "src": "fleischmann-neuheiten-2021",
+      "prov": {
+        "units[0].prototypeRef": "fleischmann-733074",
+        "units[0].runningNumber": "fleischmann-733074",
+        "units[0].powered": "fleischmann-733074",
+        "units[0].digital.interface": "fleischmann-733074",
+        "units[0].minRadiusMm": "fleischmann-733074",
+        "units[0].eras": "fleischmann-733074"
+      }
     },
     {
       "id": "n-fleischmann:733605",
@@ -17458,17 +17577,23 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
           "prototypeRef": "rail-plus:br-139",
-          "runningNumber": "139 558-1"
+          "runningNumber": "139 558-1",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].prototypeRef": "fleischmann-nh25-7560033",
+        "units[0].runningNumber": "fleischmann-nh25-7560033",
+        "units[0].powered": "fleischmann-nh25-7560033",
+        "units[0].digital.interface": "fleischmann-nh25-7560033",
+        "units[0].minRadiusMm": "fleischmann-r1"
       }
     },
     {
@@ -19406,17 +19531,23 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
           "prototypeRef": "rail-plus:br-139",
-          "runningNumber": "139 558-1"
+          "runningNumber": "139 558-1",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].prototypeRef": "fleischmann-7570033",
+        "units[0].runningNumber": "fleischmann-7570033",
+        "units[0].powered": "fleischmann-7570033",
+        "units[0].digital.interface": "fleischmann-7570033",
+        "units[0].minRadiusMm": "fleischmann-7570033"
       }
     },
     {

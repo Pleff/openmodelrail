@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.1",
+  "revision": "2026.12.20.2",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -101,7 +101,8 @@
       "title": "Minitrix Herbstneuheiten 2024",
       "maker": "Minitrix",
       "date": "2024",
-      "file": "DE_Minitrix_henh2024.pdf"
+      "file": "DE_Minitrix_henh2024.pdf",
+      "url": "https://citytoys.de/DE_Minitrix_henh2024.pdf"
     },
     "minitrix-neuheiten-2010": {
       "type": "MANUFACTURER",
@@ -165,7 +166,8 @@
       "title": "Minitrix Neuheiten 2017 (Trix-Prospekt)",
       "maker": "Minitrix",
       "date": "2017",
-      "file": "Trix_2017_nh2017_DE.pdf"
+      "file": "Trix_2017_nh2017_DE.pdf",
+      "url": "https://www.masinky.cz/data/u/H/P/TRIX-nh2017-DE.pdf"
     },
     "minitrix-neuheiten-2018": {
       "type": "MANUFACTURER",
@@ -253,7 +255,8 @@
       "title": "Minitrix Sommerneuheiten 2018 (Trix-Prospekt)",
       "maker": "Minitrix",
       "date": "2018",
-      "file": "Trix_2018_sonh2018_DE.pdf"
+      "file": "Trix_2018_sonh2018_DE.pdf",
+      "url": "https://www.fichier-pdf.fr/2018/06/12/trix-nouveautes-2018/trix-nouveautes-2018.pdf"
     },
     "minitrix-sommerneuheiten-2022": {
       "type": "MANUFACTURER",
@@ -6625,6 +6628,19 @@
       "type": "DERIVED",
       "title": "Betriebsnummer aus dem vorhandenen Artikelnamen",
       "url": "https://github.com/Pleff/openmodelrail/blob/b74c5bd5c3f9b39cd2f2f7e4829aa1a3e60e2cab/data/vehicles/n-minitrix.omrail.json"
+    },
+    "trix-lieferliste-2014-10": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Trix Lieferterminliste Oktober 2014, S. 2",
+      "maker": "Minitrix",
+      "url": "https://trovestardata.com/Assets%2FCollections%2F4%2FCatalogs%2FMinitrix%2FLieferterminliste_TRIX-Neuheiten_2014-10.pdf#page=2"
+    },
+    "trains4me-16961": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Trains4me – Minitrix 16961, Antrieb",
+      "url": "https://www.trains4me.de/PRODUKTE/Elektrolokomotive-BR-139-DB.htm?ProdNr=MINITRIX_16961&a=article&p=1043"
     }
   },
   "articles": [
@@ -18137,14 +18153,19 @@
                 "role": "COUPLER"
               }
             ]
-          }
+          },
+          "runningNumber": "140 678-4",
+          "powered": true
         }
       ],
       "src": "minitrix-sommerneuheiten-2018",
       "prov": {
         "units[0].digital.functions": "trix-16404",
         "units[0].digital.protocols": "trix-16404",
-        "units[0].digital.decoder": "trix-16404"
+        "units[0].digital.decoder": "trix-16404",
+        "units[0].prototypeRef": "minitrix-sommerneuheiten-2018",
+        "units[0].runningNumber": "minitrix-sommerneuheiten-2018",
+        "units[0].powered": "minitrix-sommerneuheiten-2018"
       },
       "docs": [
         "trix-anleitung-16404"
@@ -20968,7 +20989,7 @@
       "name": "E-Lok Baureihe 139",
       "units": [
         {
-          "prototypeRef": "de-rail:br-140",
+          "prototypeRef": "rail-plus:br-139",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -20987,7 +21008,9 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "14pol"
-          }
+          },
+          "runningNumber": "139 313-1",
+          "powered": true
         }
       ],
       "src": "minitrix-sommerneuheiten-2013",
@@ -20995,7 +21018,10 @@
         "units[0].digital.interface": "trix-16961",
         "units[0].digital.decoder": "trix-16961",
         "units[0].eras": "trix-16961",
-        "units[0].lighting": "trix-16961"
+        "units[0].lighting": "trix-16961",
+        "units[0].prototypeRef": "trix-lieferliste-2014-10",
+        "units[0].runningNumber": "trix-lieferliste-2014-10",
+        "units[0].powered": "trains4me-16961"
       },
       "docs": [
         "trix-anleitung-16961"
@@ -23551,14 +23577,19 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "140 024-1",
+          "powered": true
         }
       ],
       "src": "minitrix-herbstneuheiten-2024",
       "prov": {
         "units[0].digital.functions": "trix-16407",
         "units[0].digital.protocols": "trix-16407",
-        "units[0].digital.decoder": "trix-16407"
+        "units[0].digital.decoder": "trix-16407",
+        "units[0].prototypeRef": "minitrix-herbstneuheiten-2024",
+        "units[0].runningNumber": "minitrix-herbstneuheiten-2024",
+        "units[0].powered": "minitrix-herbstneuheiten-2024"
       },
       "docs": [
         "trix-anleitung-16407"
@@ -29133,13 +29164,18 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "140 169-4",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2017",
       "prov": {
         "units[0].digital.functions": "trix-16403",
-        "units[0].digital.decoder": "trix-16403"
+        "units[0].digital.decoder": "trix-16403",
+        "units[0].prototypeRef": "minitrix-neuheiten-2017",
+        "units[0].runningNumber": "minitrix-neuheiten-2017",
+        "units[0].powered": "minitrix-neuheiten-2017"
       }
     },
     {

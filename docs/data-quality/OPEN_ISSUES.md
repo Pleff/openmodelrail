@@ -1,14 +1,8 @@
 # Offene Befunde
 
-## DQ-01
+## DQ-04
 
-**BR 139 und BR 140** bilden die einzige gefundene Namensüberschneidung. `de-rail:br-140` führt „BR 139“ als Alias. `rail-plus:br-139` führt sie als eigene Klasse. Vor einer Änderung die Belege ref-facts und ref-br-139 sowie technische Varianten und Umzeichnungen prüfen. Kein automatisches Zusammenführen.
-
-| Katalog | Artikel mit Verweis auf eines der beiden Ziele |
-| --- | --- |
-| h0-maerklin | 37407 |
-| n-fleischmann | 733004, 7560051, 7570051, 733102, 733172, 733074, 7560033, 7570033 |
-| n-minitrix | 16404, 16961, 16407, 16403 |
+**E 10 und BR 110.** Die 31 mit `de-rail:br-110` verknüpften Artikel einzeln prüfen. Historische Bezeichnungen, Unterbauarten und Umbauten anhand der Betriebsnummer und des dargestellten Zeitraums unterscheiden. Eine spätere Umzeichnung darf nicht rückwirkend auf ein früheres Modell übertragen werden.
 
 ## DQ-02
 
@@ -17,3 +11,7 @@
 ## DQ-03
 
 **Abdeckung und Klassifikation.** 2.042 Artikel ohne Verweis, darunter 390 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
+
+## DQ-01
+
+Abgeschlossen am 20.12.2026. [Entscheidung und Einzelnachweise zu BR 139 und BR 140](DQ-01.md).

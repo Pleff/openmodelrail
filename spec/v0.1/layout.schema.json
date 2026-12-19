@@ -229,9 +229,70 @@
     },
     "scenery": {
       "type": "object",
-      "description": "Optional scenery layer (buildings/platforms, terrain, roads, vegetation).",
-      "additionalProperties": true,
+      "description": "Optional vendor-neutral scenery layer (terrain surface, buildings/platforms, roads, land/water areas, and extensions).",
+      "additionalProperties": false,
       "properties": {
+        "terrain": {
+          "type": "object",
+          "description": "Universal terrain surface represented as contour polygons and/or a regular height grid.",
+          "additionalProperties": false,
+          "properties": {
+            "contours": {
+              "type": "array",
+              "description": "Closed 2D elevation contour polygons in world millimeters (design intent for 2D planners).",
+              "items": {
+                "type": "object",
+                "required": ["heightMm", "polygon"],
+                "additionalProperties": false,
+                "properties": {
+                  "heightMm": {
+                    "type": "number",
+                    "description": "Constant terrain elevation of this contour line in millimeters relative to 0 mm."
+                  },
+                  "polygon": {
+                    "type": "array",
+                    "minItems": 3,
+                    "items": { "$ref": "common.schema.json#/$defs/vec2" },
+                    "description": "Closed contour boundary polygon vertices in world millimeters."
+                  }
+                }
+              }
+            },
+            "heightGrid": {
+              "type": "object",
+              "description": "Resolved regular elevation grid (mini-DEM) for exact 3D viewers, CNC milling, or printing without interpolation differences.",
+              "required": ["origin", "stepMm", "cols", "rows", "heightsMm"],
+              "additionalProperties": false,
+              "properties": {
+                "origin": {
+                  "$ref": "common.schema.json#/$defs/vec2",
+                  "description": "World (x, y) coordinates in millimeters of grid sample (col=0, row=0)."
+                },
+                "stepMm": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Uniform horizontal and vertical grid spacing between adjacent samples in millimeters."
+                },
+                "cols": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "description": "Number of grid columns along +x."
+                },
+                "rows": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "description": "Number of grid rows along +y."
+                },
+                "heightsMm": {
+                  "type": "array",
+                  "minItems": 4,
+                  "items": { "type": "number" },
+                  "description": "Row-major elevation samples in millimeters (index = row * cols + col; length must equal cols * rows)."
+                }
+              }
+            }
+          }
+        },
         "buildings": {
           "type": "array",
           "description": "Placed buildings, platforms, and loading structures.",
@@ -270,6 +331,76 @@
               }
             }
           }
+        },
+        "roads": {
+          "type": "array",
+          "description": "Roads, paths, and crossing axes defined as centerline polylines.",
+          "items": {
+            "type": "object",
+            "required": ["id", "widthMm", "points"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Unique road identifier within scenery.roads."
+              },
+              "name": {
+                "type": "string",
+                "description": "Optional human-readable road or street name."
+              },
+              "widthMm": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Total road surface width in millimeters."
+              },
+              "points": {
+                "type": "array",
+                "minItems": 2,
+                "items": { "$ref": "common.schema.json#/$defs/vec2" },
+                "description": "Ordered centerline polyline vertices in world millimeters."
+              }
+            }
+          }
+        },
+        "areas": {
+          "type": "array",
+          "description": "Universal land-cover and water polygons (single unified array instead of separate lakes/forests/meadows lists).",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind", "polygon"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Unique area identifier within scenery.areas."
+              },
+              "name": {
+                "type": "string",
+                "description": "Optional human-readable area name (e.g. Lake, Town Square)."
+              },
+              "kind": {
+                "type": "string",
+                "enum": ["WATER", "FOREST", "MEADOW", "ROCK", "PAVED", "OTHER"],
+                "description": "Surface classification: WATER, FOREST, MEADOW, ROCK, PAVED, or OTHER."
+              },
+              "heightMm": {
+                "type": "number",
+                "description": "Optional flat surface elevation in millimeters relative to 0 mm (e.g. lake water level)."
+              },
+              "polygon": {
+                "type": "array",
+                "minItems": 3,
+                "items": { "$ref": "common.schema.json#/$defs/vec2" },
+                "description": "Closed area boundary polygon vertices in world millimeters."
+              }
+            }
+          }
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific scenery details (e.g. individual tree placement, textures, benchwork)."
         }
       }
     },

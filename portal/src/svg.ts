@@ -60,6 +60,14 @@ export interface LayoutDoc {
     blocks?: Array<{ id: string; trackIds: string[]; name?: string; feedbackAddress?: number }>;
     signals?: Array<{ id: string; at: { trackId: string; port: string }; signalType: string; name?: string }>;
   };
+  scenery?: {
+    terrain?: {
+      contours?: Array<{ heightMm: number; polygon: Vec2[] }>;
+    };
+    areas?: Array<{ id: string; kind: string; polygon: Vec2[] }>;
+    roads?: Array<{ id: string; widthMm: number; points: Vec2[] }>;
+    buildings?: Array<{ id: string; name?: string; kind?: string; footprint: Vec2[] }>;
+  };
 }
 
 function escapeAttr(s: string): string {
@@ -323,9 +331,45 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
   const overlayEls: string[] = [];
   if (layout.board) {
     const { xMm, yMm, widthMm, depthMm } = layout.board;
-    overlayEls.unshift(
+    overlayEls.push(
       `<rect x="${xMm.toFixed(1)}" y="${(-(yMm + depthMm)).toFixed(1)}" width="${widthMm.toFixed(1)}" height="${depthMm.toFixed(1)}" fill="#ffffff" fill-opacity="0.7" stroke="#94a3b8" stroke-width="2" stroke-dasharray="10 6"/>`
     );
+  }
+
+  if (layout.scenery) {
+    const toPts = (pts: Vec2[]): string => {
+      pts.forEach((p) => expandBounds(bounds, p.x, p.y));
+      return pts.map((p) => `${p.x.toFixed(1)},${(-p.y).toFixed(1)}`).join(" ");
+    };
+    const areaColors: Record<string, { fill: string; stroke: string }> = {
+      WATER: { fill: "#dbeafe", stroke: "#93c5fd" },
+      FOREST: { fill: "#dcfce7", stroke: "#86efac" },
+      MEADOW: { fill: "#ecfccb", stroke: "#bef264" },
+      ROCK: { fill: "#e2e8f0", stroke: "#cbd5e1" },
+      PAVED: { fill: "#f1f5f9", stroke: "#cbd5e1" },
+      OTHER: { fill: "#f3f4f6", stroke: "#d1d5db" },
+    };
+    for (const area of layout.scenery.areas ?? []) {
+      const col = areaColors[area.kind] ?? areaColors.OTHER;
+      overlayEls.push(
+        `<polygon points="${toPts(area.polygon)}" fill="${col.fill}" fill-opacity="0.75" stroke="${col.stroke}" stroke-width="1.4"/>`
+      );
+    }
+    for (const c of layout.scenery.terrain?.contours ?? []) {
+      overlayEls.push(
+        `<polygon points="${toPts(c.polygon)}" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.55"/>`
+      );
+    }
+    for (const r of layout.scenery.roads ?? []) {
+      overlayEls.push(
+        `<polyline points="${toPts(r.points)}" fill="none" stroke="#cbd5e1" stroke-width="${r.widthMm.toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`
+      );
+    }
+    for (const b of layout.scenery.buildings ?? []) {
+      overlayEls.push(
+        `<polygon points="${toPts(b.footprint)}" fill="#fde68a" fill-opacity="0.55" stroke="#b45309" stroke-width="1.8"/>`
+      );
+    }
   }
 
   if (layout.digital?.isolations) {

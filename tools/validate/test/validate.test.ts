@@ -354,6 +354,28 @@ test("rejects duplicate group id and unknown trackId in layout groups", () => {
   assert.ok(errs.some((e) => e.message.includes("duplicate group id 'gr1'")));
 });
 
+test("rejects mismatched heightGrid size and duplicate scenery IDs", () => {
+  const errs: Array<{ file: string; message: string }> = [];
+  checkLayout(
+    {
+      tracks: [{ id: "t1", trackRef: "minitrix-n:14904" }],
+      scenery: {
+        terrain: { heightGrid: { cols: 3, rows: 2, heightsMm: [0, 1, 2, 3] } },
+        buildings: [{ id: "b1" }, { id: "b1" }],
+        roads: [{ id: "r1" }, { id: "r1" }],
+        areas: [{ id: "a1" }, { id: "a1" }],
+      },
+    },
+    "layout.omrail.json",
+    new Set(["minitrix-n:14904"]),
+    errs
+  );
+  assert.ok(errs.some((e) => e.message.includes("expected 6 heightsMm entries (3x2), got 4")));
+  assert.ok(errs.some((e) => e.message.includes("scenery.buildings[1]: duplicate id 'b1'")));
+  assert.ok(errs.some((e) => e.message.includes("scenery.roads[1]: duplicate id 'r1'")));
+  assert.ok(errs.some((e) => e.message.includes("scenery.areas[1]: duplicate id 'a1'")));
+});
+
 test("all json omrail-example blocks in docs/v0.1/*.md pass schema and semantic validation", () => {
   const docsDir = path.join(REPO_ROOT, "docs", "v0.1");
   const ajv = createAjv(SPEC_DIR);

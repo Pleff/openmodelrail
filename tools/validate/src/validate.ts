@@ -617,6 +617,41 @@ export function checkLayout(
       }
     }
   }
+
+  const scenery = doc.scenery as
+    | {
+        terrain?: { heightGrid?: { cols: number; rows: number; heightsMm: number[] } };
+        buildings?: Array<{ id: string }>;
+        roads?: Array<{ id: string }>;
+        areas?: Array<{ id: string }>;
+      }
+    | undefined;
+  if (scenery) {
+    const grid = scenery.terrain?.heightGrid;
+    if (grid) {
+      const expected = grid.cols * grid.rows;
+      if (grid.heightsMm.length !== expected) {
+        errors.push({
+          file: fileLabel,
+          message: `scenery.terrain.heightGrid: expected ${expected} heightsMm entries (${grid.cols}x${grid.rows}), got ${grid.heightsMm.length}`,
+        });
+      }
+    }
+    const checkUnique = (label: string, list?: Array<{ id: string }>) => {
+      if (!list) return;
+      const seen = new Set<string>();
+      for (let i = 0; i < list.length; i++) {
+        const id = list[i].id;
+        if (seen.has(id)) {
+          errors.push({ file: fileLabel, message: `${label}[${i}]: duplicate id '${id}'` });
+        }
+        seen.add(id);
+      }
+    };
+    checkUnique("scenery.buildings", scenery.buildings);
+    checkUnique("scenery.roads", scenery.roads);
+    checkUnique("scenery.areas", scenery.areas);
+  }
 }
 
 export function validateRepository(repoRoot: string): ValidationSummary {

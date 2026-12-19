@@ -191,6 +191,30 @@ export function validateOmrailClient(doc: Record<string, unknown>): string[] {
         if (!placedIds.has(tid)) errs.push(`group '${g.id}': unknown trackId '${tid}'.`);
       }
     }
+    const scenery = doc.scenery as
+      | {
+          terrain?: { heightGrid?: { cols: number; rows: number; heightsMm: number[] } };
+          buildings?: Array<{ id: string }>;
+          roads?: Array<{ id: string }>;
+          areas?: Array<{ id: string }>;
+        }
+      | undefined;
+    if (scenery?.terrain?.heightGrid) {
+      const hg = scenery.terrain.heightGrid;
+      if (hg.heightsMm.length !== hg.cols * hg.rows) {
+        errs.push(`scenery.terrain.heightGrid: expected ${hg.cols * hg.rows} heightsMm entries, got ${hg.heightsMm.length}.`);
+      }
+    }
+    const checkSceneryIds = (label: string, items?: Array<{ id: string }>) => {
+      const seen = new Set<string>();
+      for (const it of items ?? []) {
+        if (seen.has(it.id)) errs.push(`${label}: duplicate id '${it.id}'.`);
+        seen.add(it.id);
+      }
+    };
+    checkSceneryIds("scenery.buildings", scenery?.buildings);
+    checkSceneryIds("scenery.roads", scenery?.roads);
+    checkSceneryIds("scenery.areas", scenery?.areas);
   }
   return errs;
 }

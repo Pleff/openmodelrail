@@ -58,7 +58,7 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `heightPoints` | object[] | no | Elevation constraints (`additionalProperties: false`): `trackId`, optional `pathIndex` (0-based), optional `offsetMm` (distance from path start), and `heightMm`. |
 | `digital` | `digitalLayer` | no | Wiring, occupancy blocks, signals, turnouts, and routes. |
 | `trains` | `train[]` | no | Configured train consists, DCC addresses, and schedules. |
-| `scenery` | object | no | Optional scenery layer containing typed `buildings[]` (`id`, `name`, `kind`, `footprint`, `heightMm`, optional `station`). |
+| `scenery` | object | no | Optional universal scenery layer (`additionalProperties: false`) — see `scenery` Layer table below. |
 
 ### `placedTrack` & `trackEnd`
 
@@ -101,6 +101,30 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `flippedIndices` | int[] | no | 0-based indices into `vehicles[]` physically reversed relative to forward travel. |
 | `schedule` | object | no | Automated operating schedule with `mode` (`"STOP"`, `"LOOP"`, `"SHUTTLE"`), optional `autoSwitches`, optional `allowReverse`, and `stops` (`blockId`, `trackId`, `name`, `dwellSeconds`, `speedPercent`). |
 | `extensions` | object | no | App-specific extension data. |
+
+### `scenery` Layer (Universal, Vendor-Neutral)
+
+Follows the *"less is more"* principle: no planner-specific landform or benchwork math, only 4 portable primitives plus `extensions` (`additionalProperties: false`):
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `terrain` | object | no | Universal terrain surface as `contours[]` and/or a resolved `heightGrid`. |
+| `terrain.contours[]` | object[] | no | Closed 2D contour polygons `{ heightMm, polygon }` (`vec2[]`, min 3 vertices) for 2D planners. |
+| `terrain.contours[].heightMm` | number | yes | Constant elevation of the contour line in mm relative to `0 mm`. |
+| `terrain.contours[].polygon` | `vec2[]` | yes | Closed contour polygon vertices in world mm. |
+| `terrain.heightGrid` | object | no | Resolved regular elevation grid (mini-DEM) for exact 3D viewers, CNC, or printing. |
+| `terrain.heightGrid.origin` | `vec2` | yes | World `(x, y)` mm of grid sample `(col=0, row=0)`. |
+| `terrain.heightGrid.stepMm` | number > 0 | yes | Uniform grid spacing in mm along `+x` and `+y`. |
+| `terrain.heightGrid.cols` | int >= 2 | yes | Number of columns along `+x`. |
+| `terrain.heightGrid.rows` | int >= 2 | yes | Number of rows along `+y`. |
+| `terrain.heightGrid.heightsMm` | number[] | yes | Row-major elevation samples in mm (`index = row * cols + col`; exact length **`cols * rows`**). |
+| `buildings[]` | object[] | no | Buildings, stations, and platforms with `id`, optional `name`, optional `kind` (e.g. `PLATFORM`, `STATION`, `DEPOT`), closed `footprint` (`vec2[]`), optional `heightMm`, and optional `station` (parent station name). |
+| `roads[]` | object[] | no | Road/path centerline polylines with `id`, optional `name`, `widthMm` (`> 0`), and `points` (`vec2[]`, min 2 vertices). |
+| `areas[]` | object[] | no | Unified land-cover & water polygons `{ id, name?, kind, heightMm?, polygon }` instead of separate arrays per surface type. |
+| `areas[].kind` | enum | yes | `WATER`, `FOREST`, `MEADOW`, `ROCK`, `PAVED`, `OTHER`. |
+| `areas[].heightMm` | number | no | Optional flat surface elevation in mm (e.g. lake water level). |
+| `areas[].polygon` | `vec2[]` | yes | Closed area boundary polygon vertices in world mm. |
+| `extensions` | object | no | App-specific scenery details (e.g. tree scatter, textures, benchwork ribs). |
 
 ---
 
@@ -262,6 +286,26 @@ This example embeds both a `custom:` straight track and a cubic `bezier` flex tr
     }
   ],
   "scenery": {
+    "terrain": {
+      "contours": [
+        {
+          "heightMm": 20,
+          "polygon": [
+            { "x": -40, "y": 40 },
+            { "x": 120, "y": 40 },
+            { "x": 120, "y": 90 },
+            { "x": -40, "y": 90 }
+          ]
+        }
+      ],
+      "heightGrid": {
+        "origin": { "x": -50, "y": -80 },
+        "stepMm": 100,
+        "cols": 2,
+        "rows": 2,
+        "heightsMm": [0, 0, 5, 10]
+      }
+    },
     "buildings": [
       {
         "id": "gb1",
@@ -274,6 +318,31 @@ This example embeds both a `custom:` straight track and a cubic `bezier` flex tr
           { "x": 10, "y": -5 }
         ],
         "heightMm": 9
+      }
+    ],
+    "roads": [
+      {
+        "id": "rd1",
+        "name": "Station Road",
+        "widthMm": 24,
+        "points": [
+          { "x": 10, "y": -45 },
+          { "x": 200, "y": -45 }
+        ]
+      }
+    ],
+    "areas": [
+      {
+        "id": "ar1",
+        "name": "Pond",
+        "kind": "WATER",
+        "heightMm": -2,
+        "polygon": [
+          { "x": 240, "y": -60 },
+          { "x": 320, "y": -60 },
+          { "x": 320, "y": -10 },
+          { "x": 240, "y": -10 }
+        ]
       }
     ]
   }

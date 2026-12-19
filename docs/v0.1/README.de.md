@@ -6,7 +6,7 @@ Dieses Dokument bietet einen kompakten deutschen Einstieg in das offene Austausc
 * **[1. Gleissysteme & Kompatibilität](tracks.md)** – Parametrische Maße, kanonische `ports`/`paths`/`states`, Bogenmathematik, Elektrik & Übergänge
 * **[2. Rollendes Material](vehicles.md)** – Explizite `units[]`, feste Verbände (`fixedConsist`), Digitalfunktionen (`F0..F68` mit semantischer `role`), `physics` & Feld-Provenienz (`prov`)
 * **[3. Digital-Hardware & Signale](digital.md)** – Decoder & CVs (mit Bitmasken), Rückmelder, Signalsysteme & Zentralen
-* **[4. Anlagenaustausch](layouts.md)** – Profile (`topology`, `digital`, `rolling-stock`, `scenery`, `construction`), Verbindungen, Blöcke, Signale, Fahrstraßen & Züge
+* **[4. Anlagenaustausch](layouts.md)** – Profile (`topology`, `digital`, `rolling-stock`, `scenery`, `construction`), Höhenmodell (`levels`, `heightPoints`, `portHeightsMm`), Gruppen (`groups`), Verbindungen, Blöcke, Signale, Fahrstraßen, Züge & universelle Szenerie (`terrain` mit `contours`/`heightGrid`, `buildings`, `roads`, `areas`)
 
 > Alle ```` ```json omrail-example ````-Blöcke in den englischen Kapiteln werden bei jedem Commit automatisch durch `tools/validate` gegen die JSON Schemas in [`spec/v0.1/`](../../spec/v0.1/) und die Geometrie-Invarianten geprüft.
 

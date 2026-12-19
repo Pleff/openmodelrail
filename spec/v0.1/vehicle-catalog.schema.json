@@ -192,10 +192,6 @@
           "exclusiveMinimum": 0,
           "description": "Total model mass in grams."
         },
-        "wheelArrangement": {
-          "type": "string",
-          "description": "Standard axle notation (e.g. Bo'Bo', 2'C1', B'B')."
-        },
         "bogieSpacingMm": {
           "type": "number",
           "exclusiveMinimum": 0,
@@ -258,34 +254,20 @@
           "description": "Optional global ID referencing a prototype-catalog item (e.g. de-rail:br-103). Explicit unit fields always override inherited prototype values."
         },
         "kind": {
-          "type": "string",
-          "enum": ["LOCO", "RAILCAR", "CAR"],
+          "$ref": "common.schema.json#/$defs/vehicleKind",
           "description": "Primary physical rolling-stock class of this unit."
         },
         "category": {
-          "type": "string",
-          "enum": [
-            "STEAM",
-            "DIESEL",
-            "ELECTRIC",
-            "RAILCAR",
-            "PASSENGER",
-            "BAGGAGE",
-            "BOX",
-            "OPEN",
-            "TANK",
-            "HOPPER",
-            "FLAT",
-            "FREIGHTMIX",
-            "MAINTENANCE",
-            "OTHER"
-          ],
+          "$ref": "common.schema.json#/$defs/vehicleCategory",
           "description": "Detailed body/service category used for filtering and silhouette rendering."
         },
         "traction": {
-          "type": "string",
-          "enum": ["STEAM", "DIESEL", "ELECTRIC", "HYBRID", "BATTERY", "NONE"],
+          "$ref": "common.schema.json#/$defs/tractionType",
           "description": "Propulsion type (NONE for unpowered trailers and cars)."
+        },
+        "axleFormula": {
+          "$ref": "common.schema.json#/$defs/axleFormula",
+          "description": "Standard UIC wheel arrangement notation (overrides linked prototype axleFormula when set)."
         },
         "railway": {
           "type": "string",
@@ -318,6 +300,10 @@
         "lights": {
           "type": "string",
           "description": "Short description of lighting equipment (e.g. 3-headlight/2-red LED)."
+        },
+        "appearance": {
+          "$ref": "common.schema.json#/$defs/appearanceSpec",
+          "description": "Optional unit-specific parametric 2D/3D body proportions overriding the linked prototype appearance."
         },
         "livery": {
           "$ref": "common.schema.json#/$defs/livery",
@@ -384,23 +370,7 @@
           "description": "True when individual car lengths in a multi-car set are unknown; units is omitted and total length is stored in setLengthMm."
         },
         "category": {
-          "type": "string",
-          "enum": [
-            "STEAM",
-            "DIESEL",
-            "ELECTRIC",
-            "RAILCAR",
-            "PASSENGER",
-            "BAGGAGE",
-            "BOX",
-            "OPEN",
-            "TANK",
-            "HOPPER",
-            "FLAT",
-            "FREIGHTMIX",
-            "MAINTENANCE",
-            "OTHER"
-          ],
+          "$ref": "common.schema.json#/$defs/vehicleCategory",
           "description": "Article-level service category used for unsplitSet articles."
         },
         "railway": {
@@ -419,6 +389,10 @@
         "lights": {
           "type": "string",
           "description": "Article-level lighting description used for unsplitSet articles."
+        },
+        "appearance": {
+          "$ref": "common.schema.json#/$defs/appearanceSpec",
+          "description": "Optional article-level parametric 2D/3D body proportions overriding the linked prototype appearance."
         },
         "livery": {
           "$ref": "common.schema.json#/$defs/livery",

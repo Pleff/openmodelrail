@@ -73,7 +73,8 @@ Every `silhouette` uses a minimal, livery-tintable SVG coordinate frame:
 | `eras` | string[] | no | NEM 800 eras of regular prototype service (`III`, `IV`, `V`, `VI`). |
 | `railways` | string[] | no | Notable operators/administrations (`DB`, `DR`, `DB AG`, `ÖBB`, `SBB`). |
 | `wikidataId` | string | no | Optional verified Wikidata entity ID (`^Q[1-9][0-9]*$`). |
-| `appearance` | `appearanceSpec` | no | Optional parametric 2D/3D body proportions, axle positions, details, and iconic livery. |
+| `appearance` | `appearanceSpec` | no | Shared parametric 2D/3D body proportions, axle positions, and mechanical details (defined in `common.schema.json`). |
+| `livery` | `livery` | no | Default iconic prototype color scheme stored alongside `appearance` (overridable by model article or unit `livery`). |
 | `silhouette` | `silhouette` | no | Optional abstract side-profile SVG silhouette. |
 | `src` | string | no | Key into catalog `sources`. |
 | `certainty` | enum | no | `CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`. |
@@ -98,7 +99,6 @@ Instead of flat monochrome vectors, prototypes can describe their **real-world p
 | `bogies` | `[number, number][]` | no | Normalized `[from, to]` intervals (`from < to`) for bogie side frames. |
 | `wheels` | `appearanceWheel[]` | no | Real-world axle positions and wheel diameters along the vehicle length. |
 | `steam` | `steamDetails` | no | Optional steam-locomotive boiler, deflector, dome, and tender proportions. |
-| `livery` | `livery` | no | Default iconic prototype color scheme (overridable by model article or unit `livery`). |
 
 #### `appearanceWheel` (`appearance.wheels[]`)
 
@@ -191,14 +191,14 @@ Instead of flat monochrome vectors, prototypes can describe their **real-world p
           { "pos": 0.332, "diameterMm": 1000 },
           { "pos": 0.668, "diameterMm": 1000 },
           { "pos": 0.832, "diameterMm": 1000 }
-        ],
-        "livery": {
-          "body": "#6f1f24",
-          "roof": "#7f848a",
-          "chassis": "#2b2f35",
-          "stripe": "#d7dbe0",
-          "label": "RAL 3004 Purpurrot"
-        }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
       },
       "silhouette": {
         "viewBox": "0 0 200 60",

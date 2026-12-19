@@ -374,6 +374,7 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
   "era",
   "coupler",
   "lights",
+  "appearance",
   "livery",
   "setLengthMm",
   "fixedConsist",
@@ -382,7 +383,7 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
 ]);
 
 const VEHICLE_UNIT_PROV_RE =
-  /^units\[(\d+)\]\.(name|prototypeRef|kind|category|traction|railway|era|lengthMm|vmaxKmh|minRadiusMm|coupler|lights|livery|contents)$/;
+  /^units\[(\d+)\]\.(name|prototypeRef|kind|category|traction|axleFormula|railway|era|lengthMm|vmaxKmh|minRadiusMm|coupler|lights|appearance|livery|contents)$/;
 const VEHICLE_DIGITAL_PROV_RE =
   /^units\[(\d+)\]\.digital\.(decoder|interface|protocols|sound|decoderRef|functions)$/;
 

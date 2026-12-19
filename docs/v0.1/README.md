@@ -199,3 +199,4 @@ Every field below is also documented inline via `"description"` in [`common.sche
 | `trackGeometry.ports` | `port[]` | yes | All connectable ports of the track piece. |
 | `trackGeometry.paths` | `path[]` | yes | All drivable centerline paths through the track piece. |
 | `trackGeometry.states` | `trackState[]` | no | Optional switchable combinations of `paths`. |
+| `vehicleKind`, `vehicleCategory`, `tractionType`, `axleFormula`, `appearanceSpec`, `livery` | shared `$defs` | — | Shared rolling-stock core definitions reused identically by both `prototype-catalog` and `vehicle-catalog` (`livery` sits beside `appearance`). |

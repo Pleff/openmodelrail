@@ -154,6 +154,7 @@ interface PrototypeItem {
   railways?: string[];
   wikidataId?: string;
   appearance?: VehicleAppearance;
+  livery?: VehicleLivery;
   silhouette?: PrototypeSilhouette;
   note?: string;
 }
@@ -167,6 +168,7 @@ interface PrototypeCatalogDoc {
 interface VehicleCatalogDoc {
   id: string;
   name: string;
+  scale?: string;
   scaleRatio?: number;
   sources: Record<string, SourceEntry>;
   articles: Array<{
@@ -182,6 +184,7 @@ interface VehicleCatalogDoc {
     era?: string;
     coupler?: string;
     lights?: string;
+    appearance?: VehicleAppearance;
     livery?: VehicleLivery;
     setLengthMm?: number;
     fixedConsist?: boolean;
@@ -196,6 +199,7 @@ interface VehicleCatalogDoc {
       kind?: string;
       category?: string;
       traction?: string;
+      axleFormula?: string;
       railway?: string;
       era?: string;
       lengthMm?: number;
@@ -203,6 +207,7 @@ interface VehicleCatalogDoc {
       minRadiusMm?: number;
       coupler?: string;
       lights?: string;
+      appearance?: VehicleAppearance;
       livery?: VehicleLivery;
       contents?: string[];
       physics?: Record<string, unknown>;
@@ -752,7 +757,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           { path: "units[0].digital.sound", label: "Sound built-in", current: u0.digital?.sound !== undefined ? String(u0.digital.sound) : "" },
           { path: "units[0].digital.functions", label: "Function keys (F0..F68)", current: `${(u0.digital?.functions ?? []).length} functions` },
           { path: "units[0].physics.weightGrams", label: "Weight (g)", current: String(u0.physics?.weightGrams ?? "") },
-          { path: "units[0].physics.wheelArrangement", label: "Wheel arrangement", current: String(u0.physics?.wheelArrangement ?? "") },
+          { path: "units[0].axleFormula", label: "Axle formula", current: String(u0.axleFormula ?? "") },
           { path: "units[0].physics.bogieSpacingMm", label: "Bogie spacing (mm)", current: String(u0.physics?.bogieSpacingMm ?? "") },
           { path: "units[0].physics.overhangMm", label: "Overhang (mm)", current: String(u0.physics?.overhangMm ?? "") },
         ];
@@ -780,6 +785,27 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       )
       .join("");
 
+    const inheritedBadge = `<span class="pill" style="margin-left:6px;font-size:10.5px;padding:0 6px">${esc(t("inheritedBadge"))}</span>`;
+    const lengthDisplay =
+      u0.lengthMm !== undefined
+        ? `${esc(u0.lengthMm)} mm${
+            proto?.lengthMm !== undefined && doc.scaleRatio
+              ? ` <span style="color:var(--muted);font-size:12px">(${esc(t("scaledTargetShort", { s: `1:${doc.scaleRatio}` }))}: ${(proto.lengthMm / doc.scaleRatio).toFixed(1)} mm)</span>`
+              : ""
+          }`
+        : valOrMuted(undefined);
+    const vmaxDisplay =
+      u0.vmaxKmh !== undefined
+        ? `${esc(u0.vmaxKmh)} km/h`
+        : proto?.vmaxKmh !== undefined
+          ? `${esc(proto.vmaxKmh)} km/h${inheritedBadge}`
+          : valOrMuted(undefined);
+    const axleDisplay = u0.axleFormula
+      ? esc(u0.axleFormula)
+      : proto?.axleFormula
+        ? `${esc(proto.axleFormula)}${inheritedBadge}`
+        : valOrMuted(undefined);
+
     const specRows = isUnsplit
       ? [
           kvRow("name", valOrMuted(v.name), "name"),
@@ -799,8 +825,11 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true),
           kvRow("fixedConsist", valOrMuted(v.fixedConsist), "fixedConsist", true),
           kvRow("prototypeRef", valOrMuted(activeProtoRef), u0.prototypeRef ? "units[0].prototypeRef" : "prototypeRef", true),
-          kvRow("lengthMm", valOrMuted(u0.lengthMm, " mm"), "units[0].lengthMm", true),
-          kvRow("vmaxKmh", valOrMuted(u0.vmaxKmh, " km/h"), "units[0].vmaxKmh", true),
+          kvRow("lengthMm", lengthDisplay, "units[0].lengthMm", true),
+          kvRow("axleFormula", axleDisplay, "units[0].axleFormula", true),
+          kvRow("vmaxKmh", vmaxDisplay, "units[0].vmaxKmh", true),
+          kvRow("railway", valOrMuted(u0.railway), "units[0].railway"),
+          kvRow("era", valOrMuted(u0.era), "units[0].era", true),
           kvRow("minRadiusMm", valOrMuted(u0.minRadiusMm, " mm"), "units[0].minRadiusMm", true),
           kvRow("coupler", valOrMuted(u0.coupler), "units[0].coupler", true),
           kvRow("lights", valOrMuted(u0.lights), "units[0].lights"),
@@ -886,6 +915,11 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
         <div id="vehicle-preview-viewport"></div>
       </div>
 
+      <div class="section-block">
+        <h3>${esc(t("modelSection"))} <span class="pill pill-mono">${esc(doc.scale ?? "")}</span></h3>
+        <table class="kv-table"><tbody>${specRows}</tbody></table>
+      </div>
+
       ${
         proto
           ? `<div class="section-block">
@@ -896,20 +930,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
                   ${kvRow("class", esc(proto.class), undefined, true)}
                   ${proto.aliases?.length ? kvRow("aliases", esc(proto.aliases.join(", ")), undefined, true) : ""}
                   ${kvRow("axleFormula", esc(proto.axleFormula), undefined, true)}
-                  ${
-                    proto.lengthMm !== undefined
-                      ? kvRow(
-                          "lengthMm (prototype)",
-                          `${esc(proto.lengthMm)} mm${
-                            doc.scaleRatio
-                              ? ` · <span style="color:var(--muted)">${esc(t("idealModelLength"))}: ${(proto.lengthMm / doc.scaleRatio).toFixed(1)} mm</span>`
-                              : ""
-                          }`,
-                          undefined,
-                          true
-                        )
-                      : ""
-                  }
+                  ${proto.lengthMm !== undefined ? kvRow("lengthMm (1:1)", `${esc(proto.lengthMm)} mm`, undefined, true) : ""}
                   ${proto.vmaxKmh !== undefined ? kvRow("vmaxKmh", `${esc(proto.vmaxKmh)} km/h`, undefined, true) : ""}
                   ${proto.powerKw !== undefined ? kvRow("powerKw", `${esc(proto.powerKw)} kW`, undefined, true) : ""}
                   ${proto.weightTonnes !== undefined ? kvRow("weightTonnes", `${esc(proto.weightTonnes)} t`, undefined, true) : ""}
@@ -922,10 +943,10 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
                   ${proto.railways?.length ? kvRow("railways", esc(proto.railways.join(", "))) : ""}
                   ${proto.appearance?.bodyStyle ? kvRow("appearance.bodyStyle", esc(proto.appearance.bodyStyle), undefined, true) : ""}
                   ${
-                    proto.appearance?.livery?.label
+                    proto.livery?.label
                       ? kvRow(
-                          "appearance.livery",
-                          `<span class="livery-dot" style="background:${esc(proto.appearance.livery.body)};margin-right:6px"></span>${esc(proto.appearance.livery.label)}`
+                          "livery",
+                          `<span class="livery-dot" style="background:${esc(proto.livery.body)};margin-right:6px"></span>${esc(proto.livery.label)}`
                         )
                       : ""
                   }
@@ -940,8 +961,6 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
             </div>`
           : ""
       }
-
-      <table class="kv-table"><tbody>${specRows}</tbody></table>
 
       ${
         physicsRows

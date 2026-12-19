@@ -55,7 +55,6 @@ export interface VehicleAppearance {
   bogies?: Span01[];
   wheels?: AppearanceWheel[];
   steam?: SteamDetails;
-  livery?: VehicleLivery;
 }
 
 export interface ResolvedVehicleVisual {
@@ -81,6 +80,7 @@ export interface ResolveVisualInput {
     traction?: string;
     lengthMm?: number;
     appearance?: VehicleAppearance;
+    livery?: VehicleLivery;
   };
   unit?: {
     kind?: string;
@@ -90,6 +90,7 @@ export interface ResolveVisualInput {
     era?: string;
     railway?: string;
     name?: string;
+    appearance?: VehicleAppearance;
     livery?: VehicleLivery;
   };
   article?: {
@@ -97,6 +98,7 @@ export interface ResolveVisualInput {
     category?: string;
     era?: string;
     railway?: string;
+    appearance?: VehicleAppearance;
     livery?: VehicleLivery;
   };
   scaleRatio?: number;
@@ -239,7 +241,6 @@ function synthesizeGenericAppearance(
             { pos: 0.85, diameterMm: 1000, spokes: true },
             { pos: 0.92, diameterMm: 1000, spokes: true },
           ],
-      livery: DEFAULT_LIVERIES.STEAM,
     };
   }
 
@@ -260,7 +261,6 @@ function synthesizeGenericAppearance(
         { pos: 0.68, diameterMm: 1250 },
         { pos: 0.83, diameterMm: 1250 },
       ],
-      livery: DEFAULT_LIVERIES.ELECTRIC,
     };
   }
 
@@ -286,7 +286,6 @@ function synthesizeGenericAppearance(
             { pos: 0.67, diameterMm: 1000 },
             { pos: 0.83, diameterMm: 1000 },
           ],
-      livery: DEFAULT_LIVERIES.DIESEL,
     };
   }
 
@@ -304,7 +303,6 @@ function synthesizeGenericAppearance(
         { pos: 0.73, diameterMm: 950 },
         { pos: 0.81, diameterMm: 950 },
       ],
-      livery: DEFAULT_LIVERIES.RAILCAR,
     };
   }
 
@@ -327,7 +325,6 @@ function synthesizeGenericAppearance(
             { pos: 0.23, diameterMm: 950 },
             { pos: 0.77, diameterMm: 950 },
           ],
-      livery: category === "BAGGAGE" ? DEFAULT_LIVERIES.BAGGAGE : DEFAULT_LIVERIES.PASSENGER,
     };
   }
 
@@ -348,7 +345,6 @@ function synthesizeGenericAppearance(
           { pos: 0.24, diameterMm: 920 },
           { pos: 0.76, diameterMm: 920 },
         ],
-    livery: DEFAULT_LIVERIES[freightSubtype] ?? DEFAULT_LIVERIES.BOX,
   };
 }
 
@@ -379,8 +375,12 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
     proto?.lengthMm ??
     (unit?.lengthMm ? Math.round(unit.lengthMm * scaleRatio) : defaultLengthFor(category, kind));
 
-  const isPrototypeSpecific = Boolean(proto?.appearance);
-  const appearance = proto?.appearance ?? synthesizeGenericAppearance(kind, category, traction, lengthMm, freightSubtype);
+  const explicitAppearance = unit?.appearance ?? article?.appearance;
+  const isPrototypeSpecific = Boolean(explicitAppearance || proto?.appearance);
+  const appearance =
+    explicitAppearance ??
+    proto?.appearance ??
+    synthesizeGenericAppearance(kind, category, traction, lengthMm, freightSubtype);
 
   const isSteam = appearance.bodyStyle === "STEAM_TENDER" || appearance.bodyStyle === "STEAM_TANK";
   const isElectric =
@@ -389,24 +389,32 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
     traction === "ELECTRIC";
   const isBaggage = category === "BAGGAGE";
 
+  const protoLivery = proto?.livery;
   const explicitLivery = unit?.livery ?? article?.livery;
   const inferredLivery = !explicitLivery ? inferLiveryFromMetadata(name, railway, isSteam) : null;
+  const fallbackCategoryKey = isSteam
+    ? "STEAM"
+    : isElectric
+      ? "ELECTRIC"
+      : category === "PASSENGER" || category === "BAGGAGE" || category === "RAILCAR" || category === "DIESEL"
+        ? category
+        : freightSubtype;
   const baseLivery =
     explicitLivery ??
     inferredLivery ??
-    appearance.livery ??
-    DEFAULT_LIVERIES[isSteam ? "STEAM" : isElectric ? "ELECTRIC" : category || freightSubtype] ??
+    protoLivery ??
+    DEFAULT_LIVERIES[fallbackCategoryKey] ??
     DEFAULT_LIVERIES.BOX;
 
   const defaultChassis = isSteam ? "#9e2320" : "#2c3036";
   const livery = {
     body: baseLivery.body,
-    secondary: baseLivery.secondary ?? (explicitLivery ? undefined : appearance.livery?.secondary),
-    roof: baseLivery.roof ?? appearance.livery?.roof ?? (isSteam ? "#181b1f" : "#7c8187"),
-    chassis: baseLivery.chassis ?? appearance.livery?.chassis ?? defaultChassis,
-    wheels: baseLivery.wheels ?? baseLivery.chassis ?? appearance.livery?.wheels ?? defaultChassis,
-    stripe: baseLivery.stripe ?? (explicitLivery ? undefined : appearance.livery?.stripe),
-    label: baseLivery.label ?? appearance.livery?.label,
+    secondary: baseLivery.secondary ?? (explicitLivery ? undefined : protoLivery?.secondary),
+    roof: baseLivery.roof ?? protoLivery?.roof ?? (isSteam ? "#181b1f" : "#7c8187"),
+    chassis: baseLivery.chassis ?? protoLivery?.chassis ?? defaultChassis,
+    wheels: baseLivery.wheels ?? baseLivery.chassis ?? protoLivery?.wheels ?? defaultChassis,
+    stripe: baseLivery.stripe ?? (explicitLivery ? undefined : protoLivery?.stripe),
+    label: baseLivery.label ?? protoLivery?.label,
   };
 
   return {

@@ -40,7 +40,7 @@ For CC0 1.0 hygiene and longevity, **commercial/ephemeral fields (`price`, `stat
 ## Optional `physics` Block (Automation & Stopping Accuracy)
 
 For layout control software and accurate stopping at block sensors, units can optionally include:
-`weightGrams`, `wheelArrangement`, `bogieSpacingMm`, `overhangMm`, `widthMm`, `heightMm`, `pickupAxles`, `tractionTires`, `pickupOffsetFrontMm`, `pickupOffsetRearMm`, `magnetPositionMm`.
+`weightGrams`, `bogieSpacingMm`, `overhangMm`, `widthMm`, `heightMm`, `pickupAxles`, `tractionTires`, `pickupOffsetFrontMm`, `pickupOffsetRearMm`, `magnetPositionMm`. (Axle notation uses the unified top-level `axleFormula` field shared with prototypes.)
 
 ---
 
@@ -85,6 +85,7 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `prototypeRef` | `globalId` | no | Optional link to a [`prototype-catalog`](prototypes.md) entry (e.g. `de-rail:br-601`). Explicit model fields always override inherited prototype values. |
 | `unsplitSet` | boolean | no | `true` when individual car lengths in a multi-car set are unknown (`units` is omitted, total length is in `setLengthMm`). |
 | `category`, `railway`, `era`, `coupler`, `lights` | — | no | Article-level metadata used on `unsplitSet` articles (otherwise placed on each unit). |
+| `appearance` | `appearanceSpec` | no | Optional article-level parametric 2D/3D body proportions (defined in `common.schema.json`) overriding linked prototype appearance. |
 | `livery` | `livery` | no | Optional article-level color scheme (`body`, `secondary?`, `roof?`, `chassis?`, `wheels?`, `stripe?`, `label?`) overriding the linked prototype livery. |
 | `setLengthMm` | number > 0 | no | Required for `unsplitSet`; otherwise only set when coupled length differs from `sum(units[].lengthMm)`. |
 | `fixedConsist` | boolean | no | `true` for permanently/close-coupled indivisible trainsets. |
@@ -104,14 +105,16 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `prototypeRef` | `globalId` | no | Optional link to a [`prototype-catalog`](prototypes.md) entry (e.g. `de-rail:br-218`). Explicit unit fields always override inherited prototype values. |
 | `kind` | enum | yes | `LOCO`, `RAILCAR`, `CAR`. |
 | `category` | enum | no | Body/service class (`STEAM`, `DIESEL`, `ELECTRIC`, `RAILCAR`, `PASSENGER`, `BAGGAGE`, `BOX`, `OPEN`, `TANK`, `HOPPER`, `FLAT`, `FREIGHTMIX`, `MAINTENANCE`, `OTHER`). |
-| `traction` | enum | no | `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE`. |
-| `railway` | string | no | Prototype railway operator (e.g. `DB`, `DR`, `ÖBB`, `SBB`). |
-| `era` | string | no | NEM 800 era or range (e.g. `III`, `IVa`, `III-IV`). |
+| `traction` | enum | no | `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE` (shared `tractionType` enum). |
+| `axleFormula` | string | no | Standard UIC wheel arrangement (e.g. `Bo'Bo'`, `2'C1'`, `B'B'`) overriding linked prototype `axleFormula` when set. |
+| `railway` | string | no | Model-specific prototype railway operator (e.g. `DB`, `DR`, `ÖBB`, `SBB`). Kept directly on the model so articles without `prototypeRef` remain self-contained (prototypes list plural `railways[]`). |
+| `era` | string | no | Model-specific NEM 800 era or range (e.g. `III`, `IVa`, `III-IV`). Kept directly on the model so articles without `prototypeRef` remain self-contained (prototypes list plural `eras[]`). |
 | `lengthMm` | number > 0 | yes | Length over buffers of this single physical unit in mm. |
-| `vmaxKmh` | int > 0 | no | Prototype maximum operating speed in km/h. |
+| `vmaxKmh` | int > 0 | no | Prototype maximum operating speed in km/h (omitted on linked models when identical to the prototype). |
 | `minRadiusMm` | number > 0 | no | Minimum traversable track centerline radius in mm. |
 | `coupler` | string | no | Coupler/pocket standard overriding `defaults.coupler`. |
 | `lights` | string | no | Short lighting description (e.g. `3-headlight/2-red LED`). |
+| `appearance` | `appearanceSpec` | no | Optional unit-specific parametric 2D/3D body proportions overriding article and prototype appearance (`model > prototype`). |
 | `livery` | `livery` | no | Optional unit-specific color scheme overriding article and prototype liveries (`model > prototype`). |
 | `contents` | string[] | no | Included set items or car descriptions. |
 | `physics` | object | no | Optional automation/stopping measurements (see below). |
@@ -122,7 +125,6 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | Field | Type | Semantics |
 | --- | --- | --- |
 | `weightGrams` | number > 0 | Total model mass in grams. |
-| `wheelArrangement` | string | Axle notation (e.g. `Bo'Bo'`, `2'C1'`, `B'B'`). |
 | `bogieSpacingMm` | number > 0 | Center-to-center distance between bogie pivots in mm. |
 | `overhangMm` | number >= 0 | Distance from buffer face to outermost axle/bogie pivot in mm. |
 | `widthMm` | number > 0 | Maximum body width in mm. |
@@ -196,13 +198,13 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
           "traction": "DIESEL",
           "railway": "DB",
           "era": "IV",
+          "axleFormula": "B'B'",
           "lengthMm": 102.5,
           "vmaxKmh": 140,
           "minRadiusMm": 192,
           "lights": "3-headlight / 2-red, direction-dependent",
           "physics": {
             "weightGrams": 115,
-            "wheelArrangement": "B'B'",
             "bogieSpacingMm": 53.8,
             "tractionTires": 2,
             "pickupAxles": 4

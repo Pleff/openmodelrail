@@ -244,3 +244,50 @@ test("all json omrail-example blocks in docs/v0.1/*.md pass schema and semantic 
   assert.ok(exampleCount >= 6, `Expected at least 6 omrail-example blocks, found ${exampleCount}`);
   assert.equal(errors.length, 0, JSON.stringify(errors, null, 2));
 });
+
+test("every schema property has a description and is documented in docs/v0.1/*.md", () => {
+  const docsDir = path.join(REPO_ROOT, "docs", "v0.1");
+  const allDocs = fs
+    .readdirSync(docsDir)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => fs.readFileSync(path.join(docsDir, f), "utf8"))
+    .join("\n");
+
+  const missingDesc: string[] = [];
+  const missingInDocs: string[] = [];
+
+  const visit = (node: Record<string, unknown>, prefix: string, file: string): void => {
+    if (node.properties && typeof node.properties === "object") {
+      for (const [key, rawProp] of Object.entries(node.properties as Record<string, Record<string, unknown>>)) {
+        if (key === "$schema") continue;
+        const full = prefix ? `${prefix}.${key}` : key;
+        if (typeof rawProp.description !== "string" || rawProp.description.trim().length < 8) {
+          missingDesc.push(`${file}: ${full}`);
+        }
+        if (!allDocs.includes(`\`${key}\``) && !allDocs.includes(`.${key}\``) && !allDocs.includes(`"${key}"`)) {
+          missingInDocs.push(`${file}: ${full}`);
+        }
+        visit(rawProp, full, file);
+      }
+    }
+    if (node.items && typeof node.items === "object" && !Array.isArray(node.items)) {
+      visit(node.items as Record<string, unknown>, `${prefix}[]`, file);
+    }
+    if (node.additionalProperties && typeof node.additionalProperties === "object") {
+      visit(node.additionalProperties as Record<string, unknown>, `${prefix}.*`, file);
+    }
+    if (node.$defs && typeof node.$defs === "object") {
+      for (const [dk, dv] of Object.entries(node.$defs as Record<string, Record<string, unknown>>)) {
+        visit(dv, `$defs.${dk}`, file);
+      }
+    }
+  };
+
+  for (const sf of fs.readdirSync(SPEC_DIR).filter((f) => f.endsWith(".schema.json")).sort()) {
+    const schema = JSON.parse(fs.readFileSync(path.join(SPEC_DIR, sf), "utf8")) as Record<string, unknown>;
+    visit(schema, "", sf);
+  }
+
+  assert.equal(missingDesc.length, 0, `Properties missing description:\n${missingDesc.join("\n")}`);
+  assert.equal(missingInDocs.length, 0, `Properties missing in docs/v0.1/*.md:\n${missingInDocs.join("\n")}`);
+});

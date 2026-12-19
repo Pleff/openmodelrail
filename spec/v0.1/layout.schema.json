@@ -8,31 +8,79 @@
   "additionalProperties": false,
   "properties": {
     "$schema": { "type": "string" },
-    "omrail": { "$ref": "common.schema.json#/$defs/version" },
-    "kind": { "const": "layout" },
-    "id": { "$ref": "common.schema.json#/$defs/slug" },
-    "name": { "type": "string", "minLength": 1 },
-    "description": { "type": "string" },
-    "lang": { "$ref": "common.schema.json#/$defs/langTag" },
-    "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
-    "license": { "type": "string" },
+    "omrail": {
+      "$ref": "common.schema.json#/$defs/version",
+      "description": "OpenModelRail schema version (e.g. 0.1.0)."
+    },
+    "kind": {
+      "const": "layout",
+      "description": "Document type discriminator fixed to 'layout'."
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug",
+      "description": "Unique identifier slug for this layout document."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable layout title."
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional summary describing the layout plan, era, or operating concept."
+    },
+    "lang": {
+      "$ref": "common.schema.json#/$defs/langTag",
+      "description": "Primary BCP 47 language tag for human-readable names and notes."
+    },
+    "i18n": {
+      "$ref": "common.schema.json#/$defs/i18nMap",
+      "description": "Optional translations of layout name or description."
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier for this layout file."
+    },
     "createdBy": {
       "type": "object",
+      "description": "Software tool that originally exported or last saved this layout.",
       "required": ["app"],
       "additionalProperties": false,
       "properties": {
-        "app": { "type": "string", "minLength": 1 },
-        "version": { "type": "string" }
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exporting application name or slug."
+        },
+        "version": {
+          "type": "string",
+          "description": "Version string of the exporting application."
+        }
       }
     },
-    "scale": { "$ref": "common.schema.json#/$defs/scaleCode" },
-    "scaleRatio": { "type": "number", "exclusiveMinimum": 0 },
-    "gaugeMm": { "type": "number", "exclusiveMinimum": 0 },
-    "powerSystem": { "$ref": "common.schema.json#/$defs/powerSystem" },
+    "scale": {
+      "$ref": "common.schema.json#/$defs/scaleCode",
+      "description": "Nominal model railway scale code (e.g. N, H0, TT, Z)."
+    },
+    "scaleRatio": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Scale denominator (e.g. 160 for 1:160 Spur N)."
+    },
+    "gaugeMm": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Nominal track gauge in millimeters (e.g. 9.0 for N)."
+    },
+    "powerSystem": {
+      "$ref": "common.schema.json#/$defs/powerSystem",
+      "description": "Electrical rail feeding system used on the layout."
+    },
     "profiles": {
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
+      "description": "Declared feature profiles contained in this layout so consumers know which sections are populated.",
       "items": {
         "type": "string",
         "enum": ["topology", "digital", "rolling-stock", "scenery", "construction"]
@@ -40,205 +88,405 @@
     },
     "catalogRefs": {
       "type": "array",
-      "items": { "$ref": "common.schema.json#/$defs/slug" }
+      "items": { "$ref": "common.schema.json#/$defs/slug" },
+      "description": "Track catalog slugs referenced by tracks[].trackRef (excluding customTracks)."
     },
     "board": {
       "type": "object",
+      "description": "Bounding footprint of the physical baseboard/table in world millimeters.",
       "required": ["xMm", "yMm", "widthMm", "depthMm"],
       "additionalProperties": false,
       "properties": {
-        "xMm": { "type": "number" },
-        "yMm": { "type": "number" },
-        "widthMm": { "type": "number", "exclusiveMinimum": 0 },
-        "depthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "xMm": {
+          "type": "number",
+          "description": "World X coordinate of the board's bottom-left corner in millimeters."
+        },
+        "yMm": {
+          "type": "number",
+          "description": "World Y coordinate of the board's bottom-left corner in millimeters (+y up)."
+        },
+        "widthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Board extent along +x in millimeters."
+        },
+        "depthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Board extent along +y in millimeters."
+        },
         "outline": {
           "type": "array",
-          "items": { "$ref": "common.schema.json#/$defs/vec2" }
+          "items": { "$ref": "common.schema.json#/$defs/vec2" },
+          "description": "Optional non-rectangular polygon outline (e.g. L- or U-shaped board) in world millimeters."
         }
       }
     },
     "levels": {
       "type": "array",
+      "description": "Named elevation levels relative to base level 0 mm.",
       "items": {
         "type": "object",
         "required": ["name", "heightMm"],
         "additionalProperties": false,
         "properties": {
-          "id": { "type": "string" },
-          "name": { "type": "string", "minLength": 1 },
-          "heightMm": { "type": "number" }
+          "id": {
+            "type": "string",
+            "description": "Optional stable level identifier (e.g. L0, L1, staging)."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Human-readable level name (e.g. Hidden Yard, Main Level)."
+          },
+          "heightMm": {
+            "type": "number",
+            "description": "Absolute railhead elevation of this level in millimeters relative to 0 mm."
+          }
         }
       }
     },
     "customTracks": {
       "type": "array",
-      "items": { "$ref": "track-system.schema.json#/$defs/trackItem" }
+      "items": { "$ref": "track-system.schema.json#/$defs/trackItem" },
+      "description": "Self-contained custom track definitions (custom:<article>) embedded in the layout."
     },
     "tracks": {
       "type": "array",
-      "items": { "$ref": "#/$defs/placedTrack" }
+      "items": { "$ref": "#/$defs/placedTrack" },
+      "description": "All physical track pieces placed on the layout."
     },
     "connections": {
       "type": "array",
-      "items": { "$ref": "#/$defs/connection" }
+      "items": { "$ref": "#/$defs/connection" },
+      "description": "Explicit port-to-port topology links between placed tracks."
     },
     "heightPoints": {
       "type": "array",
+      "description": "Fixed railhead elevation constraints interpolated along connected track paths.",
       "items": {
         "type": "object",
         "required": ["trackId", "heightMm"],
         "additionalProperties": true,
         "properties": {
-          "trackId": { "type": "string", "minLength": 1 },
-          "port": { "type": "string" },
-          "heightMm": { "type": "number" },
-          "locked": { "type": "boolean" }
+          "trackId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ID of the placed track where this elevation constraint is anchored."
+          },
+          "port": {
+            "type": "string",
+            "description": "Optional port ID on trackId where heightMm applies."
+          },
+          "heightMm": {
+            "type": "number",
+            "description": "Railhead elevation in millimeters relative to base level 0 mm."
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "True if automatic grade smoothing must preserve this exact height."
+          }
         }
       }
     },
-    "digital": { "$ref": "#/$defs/digitalLayer" },
+    "digital": {
+      "$ref": "#/$defs/digitalLayer",
+      "description": "Optional digital wiring, occupancy blocks, signals, turnouts, and routes."
+    },
     "trains": {
       "type": "array",
-      "items": { "$ref": "#/$defs/train" }
+      "items": { "$ref": "#/$defs/train" },
+      "description": "Optional train consists, DCC addresses, and schedules."
     },
     "scenery": {
       "type": "object",
+      "description": "Optional scenery layer (e.g. buildings/platforms referenced by train schedules, terrain, roads, vegetation).",
       "additionalProperties": true
     },
-    "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/extensions",
+      "description": "Optional app-specific extension data."
+    }
   },
   "$defs": {
     "trackEnd": {
       "type": "object",
+      "description": "Reference to a specific port on a placed track piece.",
       "required": ["trackId", "port"],
       "additionalProperties": false,
       "properties": {
-        "trackId": { "type": "string", "minLength": 1 },
-        "port": { "type": "string", "minLength": 1 }
+        "trackId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ID of a placed track in layout.tracks (or #prellbock-style sentinel where explicitly supported)."
+        },
+        "port": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Port ID on the referenced track item's canonical geometry."
+        }
       }
     },
     "placedTrack": {
       "type": "object",
+      "description": "One placed track instance referencing a catalog or custom track type.",
       "required": ["id", "trackRef", "pose"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "trackRef": { "$ref": "common.schema.json#/$defs/globalId" },
-        "pose": { "$ref": "common.schema.json#/$defs/pose2d" },
-        "bendDeg": { "type": "number" },
-        "lengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Instance ID unique within layout.tracks (e.g. t1, t2)."
+        },
+        "trackRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Global ID referencing a track catalog item (e.g. minitrix-n:14954) or customTracks entry."
+        },
+        "pose": {
+          "$ref": "common.schema.json#/$defs/pose2d",
+          "description": "World position (mm) and heading rotation (deg CCW) of the track's local origin."
+        },
+        "bendDeg": {
+          "type": "number",
+          "description": "Optional gentle curvature applied to a straight piece preserving centerline length (positive = left)."
+        },
+        "lengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Configured length in millimeters for telescoping adjustable straights."
+        },
         "flexPoints": {
           "type": "array",
-          "items": { "$ref": "common.schema.json#/$defs/vec2" }
+          "items": { "$ref": "common.schema.json#/$defs/vec2" },
+          "description": "Control points in local track coordinates (mm, starting from origin) defining a flex-track path."
         },
-        "flexEndHeadingDeg": { "type": "number" },
+        "flexEndHeadingDeg": {
+          "type": "number",
+          "description": "Optional constrained exit tangent heading in local degrees at the end of a flex track."
+        },
         "turntableExitsDeg": {
           "type": "array",
-          "items": { "type": "number" }
+          "items": { "type": "number" },
+          "description": "Active local rim exit angles in degrees configured on a placed turntable."
         },
-        "turntableBridgeDeg": { "type": "number" },
-        "group": { "type": "string" },
-        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+        "turntableBridgeDeg": {
+          "type": "number",
+          "description": "Current local rotation angle of the turntable bridge in degrees."
+        },
+        "group": {
+          "type": "string",
+          "description": "Optional logical group identifier bundling related tracks together."
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
       }
     },
     "connection": {
       "type": "object",
+      "description": "Physical rail joint connecting two track ports.",
       "required": ["a", "b"],
       "additionalProperties": false,
       "properties": {
-        "a": { "$ref": "#/$defs/trackEnd" },
-        "b": { "$ref": "#/$defs/trackEnd" }
+        "a": {
+          "$ref": "#/$defs/trackEnd",
+          "description": "First track end of the connection."
+        },
+        "b": {
+          "$ref": "#/$defs/trackEnd",
+          "description": "Second track end of the connection."
+        }
       }
     },
     "isolation": {
       "type": "object",
+      "description": "Insulated rail gap at a track joint separating electrical sections or blocks.",
       "required": ["a", "b", "rails"],
       "additionalProperties": false,
       "properties": {
-        "a": { "$ref": "#/$defs/trackEnd" },
-        "b": { "$ref": "#/$defs/trackEnd" },
-        "rails": { "type": "string", "enum": ["SINGLE", "BOTH"] }
+        "a": {
+          "$ref": "#/$defs/trackEnd",
+          "description": "First track end of the insulated joint."
+        },
+        "b": {
+          "$ref": "#/$defs/trackEnd",
+          "description": "Second track end of the insulated joint."
+        },
+        "rails": {
+          "type": "string",
+          "enum": ["SINGLE", "BOTH"],
+          "description": "SINGLE = one rail cut (typical current occupancy block); BOTH = both rails cut (booster boundary or reverse loop)."
+        }
       }
     },
     "digitalLayer": {
       "type": "object",
+      "description": "Vendor-neutral digital control configuration layered onto layout topology.",
       "additionalProperties": false,
       "properties": {
         "isolations": {
           "type": "array",
-          "items": { "$ref": "#/$defs/isolation" }
+          "items": { "$ref": "#/$defs/isolation" },
+          "description": "All insulated rail joints defining electrical block boundaries."
         },
         "feeders": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": { "type": "string", "minLength": 1 },
+          "description": "List of trackIds wired to track bus power feeds."
         },
         "blocks": {
           "type": "array",
+          "description": "Logical occupancy blocks derived from the track graph between isolations.",
           "items": {
             "type": "object",
             "required": ["anchorTrackId"],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string" },
-              "anchorTrackId": { "type": "string", "minLength": 1 },
-              "name": { "type": "string" },
-              "feedbackAddress": { "type": "integer", "minimum": 1 },
-              "feedbackBus": { "type": "string" }
+              "id": {
+                "type": "string",
+                "description": "Optional stable block identifier."
+              },
+              "anchorTrackId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ID of any placed track inside the electrically isolated block."
+              },
+              "name": {
+                "type": "string",
+                "description": "Human-readable block name."
+              },
+              "feedbackAddress": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Detector channel/address on the configured feedback bus."
+              },
+              "feedbackBus": {
+                "type": "string",
+                "description": "Optional feedback bus name (e.g. S88N, LOCONET, BIDIB)."
+              }
             }
           }
         },
         "turnouts": {
           "type": "array",
+          "description": "Switchable turnouts, slips, and uncouplers with digital accessory addressing.",
           "items": {
             "type": "object",
             "required": ["trackId"],
             "additionalProperties": false,
             "properties": {
-              "trackId": { "type": "string", "minLength": 1 },
-              "address": { "type": "integer", "minimum": 1 },
-              "motorized": { "type": "boolean" },
-              "decoderRef": { "$ref": "common.schema.json#/$defs/globalId" }
+              "trackId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "ID of the placed turnout, slip, or uncoupler track."
+              },
+              "address": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Primary digital accessory address for switching this element."
+              },
+              "motorized": {
+                "type": "boolean",
+                "description": "True if fitted with an electric/servo motor drive."
+              },
+              "decoderRef": {
+                "$ref": "common.schema.json#/$defs/globalId",
+                "description": "Optional global ID referencing an accessory decoder in a digital-catalog."
+              }
             }
           }
         },
         "signals": {
           "type": "array",
+          "description": "Trackside signals placed relative to a track end.",
           "items": {
             "type": "object",
             "required": ["id", "at", "signalType"],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string", "minLength": 1 },
-              "at": { "$ref": "#/$defs/trackEnd" },
-              "signalSystem": { "$ref": "common.schema.json#/$defs/globalId" },
-              "signalType": { "type": "string", "minLength": 1 },
-              "style": { "type": "string", "enum": ["SEMAPHORE", "LIGHT"] },
-              "distantOnMast": { "type": "boolean" },
-              "address": { "type": "integer", "minimum": 1 },
-              "name": { "type": "string" }
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Unique signal instance identifier within the layout."
+              },
+              "at": {
+                "$ref": "#/$defs/trackEnd",
+                "description": "Signal location and orientation: applies to trains traveling along trackId toward port."
+              },
+              "signalSystem": {
+                "$ref": "common.schema.json#/$defs/globalId",
+                "description": "Optional global ID referencing a signal-system item (e.g. de-hv:system)."
+              },
+              "signalType": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Signal category code within signalSystem (e.g. MAIN, DISTANT, SHUNT)."
+              },
+              "style": {
+                "type": "string",
+                "enum": ["SEMAPHORE", "LIGHT"],
+                "description": "Physical display style: mechanical semaphore or color-light signal."
+              },
+              "distantOnMast": {
+                "type": "boolean",
+                "description": "True if a distant signal is mounted on the same mast beneath the main signal."
+              },
+              "address": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Primary digital accessory address controlling the signal aspects."
+              },
+              "name": {
+                "type": "string",
+                "description": "Trackside designation label (e.g. A1, E1, N2)."
+              }
             }
           }
         },
         "routes": {
           "type": "array",
+          "description": "Interlocked train routes between start and target track ends.",
           "items": {
             "type": "object",
             "required": ["id", "from", "to", "settings"],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string", "minLength": 1 },
-              "name": { "type": "string" },
-              "from": { "$ref": "#/$defs/trackEnd" },
-              "to": { "$ref": "#/$defs/trackEnd" },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Unique route identifier within the layout."
+              },
+              "name": {
+                "type": "string",
+                "description": "Human-readable route name."
+              },
+              "from": {
+                "$ref": "#/$defs/trackEnd",
+                "description": "Entry track end where a train enters the route."
+              },
+              "to": {
+                "$ref": "#/$defs/trackEnd",
+                "description": "Exit track end where a train leaves the route."
+              },
               "settings": {
                 "type": "array",
+                "description": "Required switch positions along the route.",
                 "items": {
                   "type": "object",
                   "required": ["trackId", "pathIndex"],
                   "additionalProperties": false,
                   "properties": {
-                    "trackId": { "type": "string", "minLength": 1 },
-                    "pathIndex": { "type": "integer", "minimum": 0 }
+                    "trackId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "ID of the turnout or slip track along the route."
+                    },
+                    "pathIndex": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "0-based index into the track item's geometry.paths selecting the required branch."
+                    }
                   }
                 }
               }
@@ -249,25 +497,45 @@
     },
     "train": {
       "type": "object",
+      "description": "Configured train consist with optional DCC address and automated operating schedule.",
       "required": ["id", "name", "vehicles"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "name": { "type": "string", "minLength": 1 },
-        "dccAddress": { "type": "integer", "minimum": 1, "maximum": 10239 },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique train identifier within the layout."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name of the train consist."
+        },
+        "dccAddress": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10239,
+          "description": "DCC locomotive address assigned to the train's lead decoder (1..10239)."
+        },
         "vehicles": {
           "type": "array",
-          "items": { "$ref": "common.schema.json#/$defs/globalId" }
+          "items": { "$ref": "common.schema.json#/$defs/globalId" },
+          "description": "Ordered front-to-rear list of global vehicle IDs (optional /n suffix selects 1-based unit inside a set)."
         },
         "flippedIndices": {
           "type": "array",
-          "items": { "type": "integer", "minimum": 0 }
+          "items": { "type": "integer", "minimum": 0 },
+          "description": "0-based indices into vehicles[] that are physically reversed relative to the train's forward direction."
         },
         "schedule": {
           "type": "object",
+          "description": "Optional automated stop sequence (e.g. stops referencing scenery.buildings[].id, dwellSeconds, end mode).",
           "additionalProperties": true
         },
-        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
       }
     }
   }

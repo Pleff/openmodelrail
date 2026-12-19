@@ -8,16 +8,42 @@
   "additionalProperties": false,
   "properties": {
     "$schema": { "type": "string" },
-    "omrail": { "$ref": "common.schema.json#/$defs/version" },
-    "kind": { "const": "digital-catalog" },
-    "id": { "$ref": "common.schema.json#/$defs/slug" },
-    "name": { "type": "string", "minLength": 1 },
-    "lang": { "$ref": "common.schema.json#/$defs/langTag" },
-    "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
-    "license": { "type": "string" },
-    "maker": { "type": "string" },
+    "omrail": {
+      "$ref": "common.schema.json#/$defs/version",
+      "description": "OpenModelRail schema version (e.g. 0.1.0)."
+    },
+    "kind": {
+      "const": "digital-catalog",
+      "description": "Document type discriminator fixed to 'digital-catalog'."
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug",
+      "description": "Unique catalog slug used as namespace prefix for item IDs."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name of the digital hardware or signal catalog."
+    },
+    "lang": {
+      "$ref": "common.schema.json#/$defs/langTag",
+      "description": "Primary BCP 47 language tag for human-readable labels in this catalog."
+    },
+    "i18n": {
+      "$ref": "common.schema.json#/$defs/i18nMap",
+      "description": "Optional translations of catalog name or notes."
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier for this dataset (recommended: CC0-1.0)."
+    },
+    "maker": {
+      "type": "string",
+      "description": "Manufacturer name (omit for vendor-neutral standards like NMRA DCC or DB H/V)."
+    },
     "domain": {
       "type": "string",
+      "description": "Primary domain of items contained in this catalog.",
       "enum": [
         "DECODER",
         "FEEDBACK",
@@ -27,10 +53,14 @@
         "ACCESSORY_DECODER"
       ]
     },
-    "sources": { "$ref": "common.schema.json#/$defs/sourcesMap" },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sourcesMap",
+      "description": "Register of sources cited by items via src."
+    },
     "items": {
       "type": "array",
       "minItems": 1,
+      "description": "Typed entries (decoder, feedback-module, signal-system, or command-station).",
       "items": {
         "oneOf": [
           { "$ref": "#/$defs/decoderItem" },
@@ -40,184 +70,440 @@
         ]
       }
     },
-    "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/extensions",
+      "description": "Optional app-specific extension data."
+    }
   },
   "$defs": {
     "cvBit": {
       "type": "object",
+      "description": "One flag bit definition inside a bitfield Configuration Variable (e.g. CV29).",
       "required": ["bit", "name"],
       "additionalProperties": false,
       "properties": {
-        "bit": { "type": "integer", "minimum": 0, "maximum": 7 },
-        "name": { "type": "string", "minLength": 1 },
-        "description": { "type": "string" }
+        "bit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7,
+          "description": "Zero-based bit position within the 8-bit CV byte (0 = LSB, 7 = MSB)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short human-readable name of this bit flag."
+        },
+        "description": {
+          "type": "string",
+          "description": "Explanation of what values 0 and 1 configure."
+        }
       }
     },
     "cvDefinition": {
       "type": "object",
+      "description": "Definition of a single DCC/digital Configuration Variable (CV).",
       "required": ["cv", "name"],
       "additionalProperties": false,
       "properties": {
-        "cv": { "type": "integer", "minimum": 1, "maximum": 1024 },
-        "name": { "type": "string", "minLength": 1 },
-        "description": { "type": "string" },
-        "defaultValue": { "type": "integer", "minimum": 0, "maximum": 255 },
-        "min": { "type": "integer", "minimum": 0, "maximum": 255 },
-        "max": { "type": "integer", "minimum": 0, "maximum": 255 },
-        "readOnly": { "type": "boolean" },
+        "cv": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024,
+          "description": "CV register number (1..1024)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable name of the CV."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed functional description of the CV parameter."
+        },
+        "defaultValue": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "Factory default byte value (0..255)."
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "Minimum valid writable value (0..255)."
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "Maximum valid writable value (0..255)."
+        },
+        "readOnly": {
+          "type": "boolean",
+          "description": "True if the CV cannot be written (e.g. CV7 firmware version, CV8 manufacturer ID)."
+        },
         "bitmask": {
           "type": "array",
-          "items": { "$ref": "#/$defs/cvBit" }
+          "items": { "$ref": "#/$defs/cvBit" },
+          "description": "Optional per-bit definitions for bitfield CVs such as CV29."
         }
       }
     },
     "decoderItem": {
       "type": "object",
+      "description": "Technical specification and CV profile of a locomotive, function, sound, or accessory decoder.",
       "required": ["type", "id", "article", "name", "category", "protocols"],
       "additionalProperties": false,
       "properties": {
-        "type": { "const": "decoder" },
-        "id": { "$ref": "common.schema.json#/$defs/globalId" },
-        "article": { "type": "string", "minLength": 1 },
-        "name": { "type": "string", "minLength": 1 },
-        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
-        "maker": { "type": "string" },
+        "type": {
+          "const": "decoder",
+          "description": "Item discriminator fixed to 'decoder'."
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Globally unique decoder ID formatted as <maker-or-std>:<article>."
+        },
+        "article": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Article or reference identifier of the decoder."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name of the decoder."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/i18nMap",
+          "description": "Optional translations of the decoder name."
+        },
+        "maker": {
+          "type": "string",
+          "description": "Decoder manufacturer name."
+        },
         "category": {
           "type": "string",
-          "enum": ["LOCO", "FUNCTION", "SOUND", "TURNOUT", "SIGNAL", "SERVO"]
+          "enum": ["LOCO", "FUNCTION", "SOUND", "TURNOUT", "SIGNAL", "SERVO"],
+          "description": "Primary application category of the decoder."
         },
-        "interface": { "type": "string" },
+        "interface": {
+          "type": "string",
+          "description": "Physical plug/interface standard (e.g. Next18, PluX16, 21MTC, NEM651)."
+        },
         "protocols": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "string", "minLength": 1 }
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Supported track protocols (e.g. DCC, mfx, MM, RailCom)."
         },
         "dimensionsMm": {
           "type": "object",
+          "description": "Physical PCB/package envelope in millimeters.",
           "required": ["length", "width", "height"],
           "additionalProperties": false,
           "properties": {
-            "length": { "type": "number", "exclusiveMinimum": 0 },
-            "width": { "type": "number", "exclusiveMinimum": 0 },
-            "height": { "type": "number", "exclusiveMinimum": 0 }
+            "length": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Decoder PCB length in millimeters."
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Decoder PCB width in millimeters."
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Maximum component height in millimeters."
+            }
           }
         },
-        "maxMotorCurrentMa": { "type": "integer", "exclusiveMinimum": 0 },
-        "maxTotalCurrentMa": { "type": "integer", "exclusiveMinimum": 0 },
-        "auxOutputs": { "type": "integer", "minimum": 0 },
-        "nmraManufacturerId": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "maxMotorCurrentMa": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "description": "Continuous maximum motor output current in milliamps."
+        },
+        "maxTotalCurrentMa": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "description": "Combined maximum current across motor and all auxiliary outputs in milliamps."
+        },
+        "auxOutputs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of auxiliary function outputs (excluding front/rear headlights if counted separately)."
+        },
+        "nmraManufacturerId": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "NMRA-assigned manufacturer ID returned by CV8 (0..255)."
+        },
         "cvs": {
           "type": "array",
-          "items": { "$ref": "#/$defs/cvDefinition" }
+          "items": { "$ref": "#/$defs/cvDefinition" },
+          "description": "Documented Configuration Variables supported by this decoder."
         },
-        "src": { "type": "string", "minLength": 1 },
-        "certainty": { "$ref": "common.schema.json#/$defs/certainty" },
-        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Source key referencing an entry in the catalog's sources register."
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty",
+          "description": "Confidence level of this decoder profile."
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
       }
     },
     "feedbackModuleItem": {
       "type": "object",
+      "description": "Track occupancy or position feedback detector module.",
       "required": ["type", "id", "article", "name", "bus", "detectionMethod", "channels"],
       "additionalProperties": false,
       "properties": {
-        "type": { "const": "feedback-module" },
-        "id": { "$ref": "common.schema.json#/$defs/globalId" },
-        "article": { "type": "string", "minLength": 1 },
-        "name": { "type": "string", "minLength": 1 },
-        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
-        "maker": { "type": "string" },
+        "type": {
+          "const": "feedback-module",
+          "description": "Item discriminator fixed to 'feedback-module'."
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Globally unique module ID formatted as <maker-or-generic>:<article>."
+        },
+        "article": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Manufacturer article number or template ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name of the feedback module."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/i18nMap",
+          "description": "Optional translations of the module name."
+        },
+        "maker": {
+          "type": "string",
+          "description": "Manufacturer name."
+        },
         "bus": {
           "type": "string",
-          "enum": ["S88", "S88N", "LOCONET", "BIDIB", "RBUS", "CAN", "LCC", "XPRESSNET", "MQTT", "OTHER"]
+          "enum": ["S88", "S88N", "LOCONET", "BIDIB", "RBUS", "CAN", "LCC", "XPRESSNET", "MQTT", "OTHER"],
+          "description": "Feedback bus protocol connecting this module to the command station or host."
         },
         "detectionMethod": {
           "type": "string",
-          "enum": ["CURRENT", "RAILCOM", "HALL", "REED", "OPTICAL", "CONTACT", "AXLE_COUNTER"]
+          "enum": ["CURRENT", "RAILCOM", "HALL", "REED", "OPTICAL", "CONTACT", "AXLE_COUNTER"],
+          "description": "Physical sensing principle used to detect rolling stock."
         },
-        "channels": { "type": "integer", "minimum": 1 },
-        "powerSystem": { "$ref": "common.schema.json#/$defs/powerSystem" },
-        "isolatedGroups": { "type": "integer", "minimum": 1 },
-        "src": { "type": "string", "minLength": 1 },
-        "certainty": { "$ref": "common.schema.json#/$defs/certainty" },
-        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+        "channels": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Total number of independent detector input channels on the module."
+        },
+        "powerSystem": {
+          "$ref": "common.schema.json#/$defs/powerSystem",
+          "description": "Compatible rail power system (2L-DC, 3L-AC, etc.)."
+        },
+        "isolatedGroups": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of galvanically isolated booster/feed groups supported simultaneously."
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Source key referencing an entry in the catalog's sources register."
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty",
+          "description": "Confidence level of this module entry."
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
       }
     },
     "signalAspect": {
       "type": "object",
+      "description": "One signal aspect (indication) within a signal type.",
       "required": ["code", "name", "meaning"],
       "additionalProperties": false,
       "properties": {
-        "code": { "type": "string", "minLength": 1 },
-        "name": { "type": "string", "minLength": 1 },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Official aspect designation in its native system (e.g. Hp0, Hp1, Hp2, Vr0)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable name of the aspect."
+        },
         "meaning": {
           "type": "string",
-          "enum": ["STOP", "PROCEED", "PROCEED_SLOW", "EXPECT_STOP", "EXPECT_PROCEED", "EXPECT_SLOW", "SHUNT_STOP", "SHUNT_PROCEED", "OTHER"]
+          "enum": ["STOP", "PROCEED", "PROCEED_SLOW", "EXPECT_STOP", "EXPECT_PROCEED", "EXPECT_SLOW", "SHUNT_STOP", "SHUNT_PROCEED", "OTHER"],
+          "description": "Language-neutral operational meaning used by control software."
         },
-        "speedLimitKmh": { "type": "integer", "minimum": 0 },
-        "lights": { "type": "string" },
-        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" }
+        "speedLimitKmh": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Optional prototype speed limit enforced by this aspect in km/h (0 for stop)."
+        },
+        "lights": {
+          "type": "string",
+          "description": "Compact light-color combination string separated by '+' (e.g. green+yellow, red+red)."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/i18nMap",
+          "description": "Optional translations of the aspect name."
+        }
       }
     },
     "signalSystemItem": {
       "type": "object",
+      "description": "National or historical railway signaling system defining signal types and aspects.",
       "required": ["type", "id", "name", "country", "signalTypes"],
       "additionalProperties": false,
       "properties": {
-        "type": { "const": "signal-system" },
-        "id": { "$ref": "common.schema.json#/$defs/globalId" },
-        "name": { "type": "string", "minLength": 1 },
-        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
-        "country": { "type": "string", "minLength": 2, "maxLength": 3 },
-        "era": { "type": "string" },
+        "type": {
+          "const": "signal-system",
+          "description": "Item discriminator fixed to 'signal-system'."
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Globally unique signal system ID (e.g. de-hv:system)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name of the signal system."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/i18nMap",
+          "description": "Optional translations of the signal system name."
+        },
+        "country": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 3,
+          "description": "ISO country code where this signaling system operates (e.g. DE, AT, CH)."
+        },
+        "era": {
+          "type": "string",
+          "description": "Model railway era range in which this signal system is prototypical (e.g. III-VI)."
+        },
         "signalTypes": {
           "type": "array",
           "minItems": 1,
+          "description": "Signal categories belonging to this signaling system (e.g. MAIN, DISTANT, SHUNT).",
           "items": {
             "type": "object",
             "required": ["code", "name", "aspects"],
             "additionalProperties": false,
             "properties": {
-              "code": { "type": "string", "minLength": 1 },
-              "name": { "type": "string", "minLength": 1 },
+              "code": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Machine-readable signal type code referenced from layout.digital.signals[].signalType."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Human-readable name of this signal category."
+              },
               "aspects": {
                 "type": "array",
                 "minItems": 1,
-                "items": { "$ref": "#/$defs/signalAspect" }
+                "items": { "$ref": "#/$defs/signalAspect" },
+                "description": "All valid aspects that this signal type can display."
               }
             }
           }
         },
-        "src": { "type": "string", "minLength": 1 },
-        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Source key referencing an entry in the catalog's sources register."
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
       }
     },
     "commandStationItem": {
       "type": "object",
+      "description": "Digital command station / central unit bridging host software to track and feedback buses.",
       "required": ["type", "id", "article", "name", "trackProtocols", "feedbackBuses", "hostProtocols"],
       "additionalProperties": false,
       "properties": {
-        "type": { "const": "command-station" },
-        "id": { "$ref": "common.schema.json#/$defs/globalId" },
-        "article": { "type": "string", "minLength": 1 },
-        "name": { "type": "string", "minLength": 1 },
-        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
-        "maker": { "type": "string" },
+        "type": {
+          "const": "command-station",
+          "description": "Item discriminator fixed to 'command-station'."
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Globally unique command station ID."
+        },
+        "article": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Manufacturer article number."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name of the command station."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/i18nMap",
+          "description": "Optional translations of the command station name."
+        },
+        "maker": {
+          "type": "string",
+          "description": "Manufacturer name."
+        },
         "trackProtocols": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": { "type": "string" },
+          "description": "Track-level digital protocols emitted on the rails (e.g. DCC, MM, mfx, SX)."
         },
         "feedbackBuses": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": { "type": "string" },
+          "description": "Supported feedback bus inputs (e.g. S88N, LOCONET, BIDIB, RBUS)."
         },
         "hostProtocols": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": { "type": "string" },
+          "description": "Computer/network control protocols exposed to software (e.g. Z21-UDP, SRCP, MQTT, BiDiB)."
         },
-        "maxCurrentMa": { "type": "integer", "exclusiveMinimum": 0 },
-        "src": { "type": "string", "minLength": 1 },
-        "certainty": { "$ref": "common.schema.json#/$defs/certainty" },
-        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+        "maxCurrentMa": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "description": "Maximum integrated booster output current on the track in milliamps."
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Source key referencing an entry in the catalog's sources register."
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty",
+          "description": "Confidence level of this command station specification."
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
       }
     }
   }

@@ -37,6 +37,72 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 
 ---
 
+## Complete Field Reference
+
+### `layout` Root Object
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `omrail`, `kind`, `id`, `name`, `lang`, `i18n`, `license`, `extensions` | — | `omrail`, `kind`, `id`, `name`, `lang` | Standard envelope (`kind: "layout"`). |
+| `description` | string | no | Free-text summary of the layout plan, era, or operating concept. |
+| `createdBy` | object | no | Exporting tool metadata `{ app, version? }`. |
+| `scale`, `scaleRatio`, `gaugeMm`, `powerSystem` | — | `scale`, `scaleRatio`, `gaugeMm` | Scale code, denominator, gauge (mm), and power system. |
+| `profiles` | enum[] | yes | Populated feature layers: `topology`, `digital`, `rolling-stock`, `scenery`, `construction`. |
+| `catalogRefs` | slug[] | no | External track system IDs referenced by `tracks[].trackRef`. |
+| `board` | object | no | `{ xMm, yMm, widthMm, depthMm, outline? }` — baseboard footprint in world mm (`outline` is optional polygon `vec2[]`). |
+| `levels` | object[] | no | Named elevation levels `{ id?, name, heightMm }` relative to `0 mm`. |
+| `customTracks` | `trackItem[]` | no | Embedded self-contained custom track definitions (`custom:<article>`). |
+| `tracks` | `placedTrack[]` | yes | All placed track instances. |
+| `connections` | `connection[]` | no | Explicit `{ a: trackEnd, b: trackEnd }` joint edges. |
+| `heightPoints` | object[] | no | Elevation constraints with `trackId`, optional `port`, `heightMm`, and optional `locked` (`true` prevents automatic grade smoothing). |
+| `digital` | `digitalLayer` | no | Wiring, occupancy blocks, signals, turnouts, and routes. |
+| `trains` | `train[]` | no | Configured train consists, DCC addresses, and schedules. |
+| `scenery` | object | no | Optional scenery layer (e.g. `buildings` referenced by `schedule.stops[].buildingId`). |
+
+### `placedTrack` & `trackEnd`
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `trackEnd.trackId` | string | yes | ID in `layout.tracks` (or `#prellbock`-style sentinel where supported). |
+| `trackEnd.port` | string | yes | Port ID on the referenced track item's canonical geometry. |
+| `tracks[].id` | string | yes | Unique placed track ID within the layout (e.g. `t1`). |
+| `tracks[].trackRef` | `globalId` | yes | Global track catalog ID (e.g. `minitrix-n:14954`) or `customTracks` ID. |
+| `tracks[].pose` | `pose2d` | yes | World position (`x`, `y` in mm) and CCW rotation (`headingDeg`). |
+| `tracks[].bendDeg` | number | no | Gentle bend applied to a straight preserving centerline length (`+` = left). |
+| `tracks[].lengthMm` | number > 0 | no | Configured length in mm for telescoping adjustable straights. |
+| `tracks[].flexPoints` | `vec2[]` | no | Local control points (mm, starting from `(0,0)`) defining a flex-track path. |
+| `tracks[].flexEndHeadingDeg` | number | no | Optional constrained exit heading (local deg) at flex-track end. |
+| `tracks[].turntableExitsDeg` | number[] | no | Active local rim exit angles (deg) on a placed turntable. |
+| `tracks[].turntableBridgeDeg` | number | no | Current local rotation angle (deg) of the turntable bridge. |
+| `tracks[].group` | string | no | Optional logical group ID bundling related tracks together. |
+| `tracks[].extensions` | object | no | App-specific extension data. |
+
+### `digital` Layer (`digitalLayer`)
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `isolations[]` | object | no | `{ a: trackEnd, b: trackEnd, rails: "SINGLE" \| "BOTH" }`. |
+| `feeders[]` | string[] | no | List of `trackId`s connected to track bus power feeds. |
+| `blocks[]` | object | no | `{ id?, anchorTrackId, name?, feedbackAddress?, feedbackBus? }` — `anchorTrackId` identifies any track inside the electrically isolated block. |
+| `turnouts[]` | object | no | `{ trackId, address?, motorized?, decoderRef? }`. |
+| `signals[]` | object | no | `{ id, at: trackEnd, signalSystem?, signalType, style?: "SEMAPHORE" \| "LIGHT", distantOnMast?, address?, name? }`. **`at` applies to trains traveling along `trackId` toward `port`.** |
+| `routes[]` | object | no | `{ id, name?, from: trackEnd, to: trackEnd, settings }` — interlocked train route. |
+| `settings` | object[] | yes | Required switch positions `{ trackId, pathIndex }` along a route. **`pathIndex` is the 0-based index into `geometry.paths`.** |
+
+### `trains[]` Object
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `id` | string | yes | Unique train ID within the layout. |
+| `name` | string | yes | Display name of the train consist. |
+| `dccAddress` | int `1..10239` | no | DCC locomotive address of the lead decoder. |
+| `vehicles` | `globalId[]` | yes | Ordered front-to-rear global vehicle IDs (optional `/n` 1-based unit suffix). |
+| `flippedIndices` | int[] | no | 0-based indices into `vehicles[]` physically reversed relative to forward travel. |
+| `schedule` | object | no | Optional automated stop sequence (e.g. `stops[]` referencing `scenery.buildings[].id`, `end`). |
+| `extensions` | object | no | App-specific extension data. |
+
+---
+
 ## Example: Minimal Self-Contained `layout`
 
 This example embeds a `custom:` straight track, connects two pieces, adds an occupancy block with a single-rail isolation and a German H/V signal, places one train referencing a real repository vehicle (`minitrix-n:12264`), and links a platform building (`gb1`):

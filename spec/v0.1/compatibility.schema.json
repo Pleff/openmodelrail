@@ -8,36 +8,75 @@
   "additionalProperties": false,
   "properties": {
     "$schema": { "type": "string" },
-    "omrail": { "$ref": "common.schema.json#/$defs/version" },
-    "kind": { "const": "track-compatibility" },
-    "id": { "$ref": "common.schema.json#/$defs/slug" },
-    "lang": { "$ref": "common.schema.json#/$defs/langTag" },
-    "license": { "type": "string" },
-    "note": { "type": "string" },
+    "omrail": {
+      "$ref": "common.schema.json#/$defs/version",
+      "description": "OpenModelRail schema version (e.g. 0.1.0)."
+    },
+    "kind": {
+      "const": "track-compatibility",
+      "description": "Document type discriminator fixed to 'track-compatibility'."
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug",
+      "description": "Unique identifier slug for this compatibility matrix."
+    },
+    "lang": {
+      "$ref": "common.schema.json#/$defs/langTag",
+      "description": "Primary BCP 47 language tag for human-readable notes."
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier for this dataset (recommended: CC0-1.0)."
+    },
+    "note": {
+      "type": "string",
+      "description": "General explanation of how compatibility pairs should be interpreted."
+    },
     "pairs": {
       "type": "array",
       "minItems": 1,
+      "description": "Unordered, symmetric compatibility declarations between pairs of track systems.",
       "items": {
         "type": "object",
         "required": ["systemA", "systemB", "compatibility"],
         "additionalProperties": false,
         "properties": {
-          "systemA": { "$ref": "common.schema.json#/$defs/slug" },
-          "systemB": { "$ref": "common.schema.json#/$defs/slug" },
+          "systemA": {
+            "$ref": "common.schema.json#/$defs/slug",
+            "description": "Slug of the first track system catalog."
+          },
+          "systemB": {
+            "$ref": "common.schema.json#/$defs/slug",
+            "description": "Slug of the second track system catalog (relation is symmetric)."
+          },
           "compatibility": {
             "type": "string",
-            "enum": ["DIRECT", "ADAPTER", "INCOMPATIBLE"]
+            "enum": ["DIRECT", "ADAPTER", "INCOMPATIBLE"],
+            "description": "DIRECT = standard rail joiner; ADAPTER = transition track/joiner required; INCOMPATIBLE = cannot be mixed."
           },
           "adapterArticles": {
             "type": "array",
-            "items": { "type": "string", "minLength": 1 }
+            "items": { "type": "string", "minLength": 1 },
+            "description": "Optional list of adapter track or joiner article numbers needed for the transition."
           },
-          "adapterNote": { "type": "string" },
-          "note": { "type": "string" },
-          "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" }
+          "adapterNote": {
+            "type": "string",
+            "description": "Short explanation of how to build the physical transition (e.g. adapter track and shimming)."
+          },
+          "note": {
+            "type": "string",
+            "description": "Additional technical remarks (height differences are derived from each system's buildHeightMm)."
+          },
+          "i18n": {
+            "$ref": "common.schema.json#/$defs/i18nMap",
+            "description": "Optional translated notes for this compatibility pair."
+          }
         }
       }
     },
-    "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/extensions",
+      "description": "Optional app-specific extension data."
+    }
   }
 }

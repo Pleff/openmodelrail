@@ -6,10 +6,12 @@
   "$defs": {
     "version": {
       "type": "string",
+      "description": "OpenModelRail specification version matching 0.1 or 0.1.x.",
       "pattern": "^0\\.1(\\.[0-9]+)?$"
     },
     "slug": {
       "type": "string",
+      "description": "Lowercase URL-safe identifier (letters, digits, hyphens).",
       "pattern": "^[a-z0-9][a-z0-9-]*$"
     },
     "globalId": {
@@ -24,18 +26,22 @@
     },
     "scaleCode": {
       "type": "string",
+      "description": "Standard model railway scale designation.",
       "enum": ["Z", "N", "TT", "H0", "HO", "OO", "S", "0", "O", "1", "G", "IIm", "OTHER"]
     },
     "powerSystem": {
       "type": "string",
+      "description": "Electrical rail feeding / traction system.",
       "enum": ["2L-DC", "3L-AC", "2L-AC", "BATTERY", "NONE"]
     },
     "certainty": {
       "type": "string",
+      "description": "Confidence level of a data entry: confirmed by manufacturer, physically measured by a contributor, conflicting across sources, or assumed.",
       "enum": ["CONFIRMED", "MEASURED", "CONFLICTING", "ASSUMED"]
     },
     "sourceType": {
       "type": "string",
+      "description": "Origin category of a reference source.",
       "enum": [
         "MANUFACTURER",
         "DEALER",
@@ -49,24 +55,54 @@
     },
     "sourceKind": {
       "type": "string",
+      "description": "Specific document format of a source.",
       "enum": ["CATALOG", "PRICE_LIST", "PRODUCT_PAGE", "MANUAL", "DATABASE", "MEASUREMENT"]
     },
     "sourceEntry": {
       "type": "object",
+      "description": "Metadata record in a document's sources register.",
       "required": ["type", "title"],
       "additionalProperties": false,
       "properties": {
-        "type": { "$ref": "#/$defs/sourceType" },
-        "kind": { "$ref": "#/$defs/sourceKind" },
-        "title": { "type": "string", "minLength": 1 },
-        "maker": { "type": "string", "minLength": 1 },
-        "date": { "type": "string", "minLength": 1 },
-        "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
-        "file": { "type": "string", "minLength": 1 }
+        "type": {
+          "$ref": "#/$defs/sourceType",
+          "description": "Origin category (e.g. MANUFACTURER, COMMUNITY_MEASURED, DERIVED, ASSUMED)."
+        },
+        "kind": {
+          "$ref": "#/$defs/sourceKind",
+          "description": "Optional document form (CATALOG, PRODUCT_PAGE, MANUAL, DATABASE, MEASUREMENT)."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable title identifying the source or measurement method."
+        },
+        "maker": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Publisher or manufacturer who issued the source document."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Publication or retrieval date (ISO year or YYYY-MM-DD)."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "Optional HTTP/HTTPS URL of the reference source."
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Original source filename (e.g. manufacturer PDF brochure name)."
+        }
       }
     },
     "sourcesMap": {
       "type": "object",
+      "description": "Dictionary mapping short source keys to sourceEntry records referenced by src, prov, and docs.",
       "additionalProperties": { "$ref": "#/$defs/sourceEntry" }
     },
     "provenanceMap": {
@@ -76,15 +112,23 @@
     },
     "i18nMap": {
       "type": "object",
+      "description": "Optional translations keyed by BCP 47 language tag overriding human-readable text fields.",
       "propertyNames": { "$ref": "#/$defs/langTag" },
       "additionalProperties": {
         "type": "object",
         "properties": {
-          "name": { "type": "string" },
-          "note": { "type": "string" },
+          "name": {
+            "type": "string",
+            "description": "Translated display name in the target language."
+          },
+          "note": {
+            "type": "string",
+            "description": "Translated explanatory note in the target language."
+          },
           "features": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": { "type": "string" },
+            "description": "Translated list of key feature bullet points."
           }
         },
         "additionalProperties": true
@@ -111,46 +155,91 @@
     },
     "vec2": {
       "type": "object",
+      "description": "2D Cartesian point in millimeters on a right-handed plane (+x right, +y up).",
       "required": ["x", "y"],
       "additionalProperties": false,
       "properties": {
-        "x": { "type": "number" },
-        "y": { "type": "number" }
+        "x": {
+          "type": "number",
+          "description": "Horizontal coordinate in millimeters (+x right)."
+        },
+        "y": {
+          "type": "number",
+          "description": "Vertical coordinate in millimeters (+y up; invert to -y for SVG)."
+        }
       }
     },
     "pose2d": {
       "type": "object",
+      "description": "2D placement origin and rotation angle in world coordinates.",
       "required": ["x", "y", "headingDeg"],
       "additionalProperties": false,
       "properties": {
-        "x": { "type": "number" },
-        "y": { "type": "number" },
-        "headingDeg": { "type": "number" }
+        "x": {
+          "type": "number",
+          "description": "World X position of the object's local origin in millimeters."
+        },
+        "y": {
+          "type": "number",
+          "description": "World Y position of the object's local origin in millimeters (+y up)."
+        },
+        "headingDeg": {
+          "type": "number",
+          "description": "Rotation angle in degrees measured counter-clockwise from +x."
+        }
       }
     },
     "lineSegment": {
       "type": "object",
+      "description": "Straight centerline segment from start to end.",
       "required": ["type", "start", "end"],
       "additionalProperties": false,
       "properties": {
-        "type": { "const": "line" },
-        "start": { "$ref": "#/$defs/vec2" },
-        "end": { "$ref": "#/$defs/vec2" }
+        "type": {
+          "const": "line",
+          "description": "Segment discriminator fixed to 'line'."
+        },
+        "start": {
+          "$ref": "#/$defs/vec2",
+          "description": "Start point of the straight segment in local millimeters."
+        },
+        "end": {
+          "$ref": "#/$defs/vec2",
+          "description": "End point of the straight segment in local millimeters."
+        }
       }
     },
     "arcSegment": {
       "type": "object",
+      "description": "Circular arc centerline segment defined by center, radius, start angle, and signed sweep.",
       "required": ["type", "center", "radiusMm", "startDeg", "sweepDeg"],
       "additionalProperties": false,
       "properties": {
-        "type": { "const": "arc" },
-        "center": { "$ref": "#/$defs/vec2" },
-        "radiusMm": { "type": "number", "exclusiveMinimum": 0 },
-        "startDeg": { "type": "number" },
-        "sweepDeg": { "type": "number" }
+        "type": {
+          "const": "arc",
+          "description": "Segment discriminator fixed to 'arc'."
+        },
+        "center": {
+          "$ref": "#/$defs/vec2",
+          "description": "Center point of the circle in local millimeters."
+        },
+        "radiusMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Arc radius along track centerline in millimeters."
+        },
+        "startDeg": {
+          "type": "number",
+          "description": "Polar angle from center to arc start point in degrees (0 = +x, CCW positive)."
+        },
+        "sweepDeg": {
+          "type": "number",
+          "description": "Signed angular sweep in degrees (>0 = CCW / left curve, <0 = CW / right curve)."
+        }
       }
     },
     "segment": {
+      "description": "One geometric primitive along a track centerline path (line or circular arc).",
       "oneOf": [
         { "$ref": "#/$defs/lineSegment" },
         { "$ref": "#/$defs/arcSegment" }
@@ -158,63 +247,108 @@
     },
     "port": {
       "type": "object",
+      "description": "Connectable track end point in local coordinates.",
       "required": ["id", "x", "y", "headingDeg"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "x": { "type": "number" },
-        "y": { "type": "number" },
-        "headingDeg": { "type": "number" }
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Port identifier unique within the track item (e.g. a, b, c, d, or t0/t15 for turntables)."
+        },
+        "x": {
+          "type": "number",
+          "description": "Local X coordinate of the port on the track centerline in millimeters."
+        },
+        "y": {
+          "type": "number",
+          "description": "Local Y coordinate of the port on the track centerline in millimeters."
+        },
+        "headingDeg": {
+          "type": "number",
+          "description": "Outward direction in degrees from the track end (direction in which the next connected track continues)."
+        }
       }
     },
     "path": {
       "type": "object",
+      "description": "Drivable centerline path between two ports (or stub when from equals to).",
       "required": ["from", "to", "lengthMm", "segments"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "from": { "type": "string", "minLength": 1 },
-        "to": { "type": "string", "minLength": 1 },
-        "lengthMm": { "type": "number", "minimum": 0 },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional path identifier within the track item (e.g. p0, p1)."
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ID of the starting port (equals 'to' for dead-end stubs or turntable bridge path[0])."
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ID of the ending port."
+        },
+        "lengthMm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Total centerline path length in millimeters (sum of segment lengths)."
+        },
         "segments": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/segment" }
+          "items": { "$ref": "#/$defs/segment" },
+          "description": "Ordered list of connected line/arc segments forming the path centerline."
         }
       }
     },
     "trackState": {
       "type": "object",
+      "description": "Switchable routing state for turnouts, slips, or three-way switches.",
       "required": ["id", "activePaths"],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "name": { "type": "string" },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "State identifier unique within the track item (e.g. straight, diverging)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable label for the switch state."
+        },
         "activePaths": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "integer", "minimum": 0 }
+          "items": { "type": "integer", "minimum": 0 },
+          "description": "0-based indices into geometry.paths that are drivable in this switch position."
         }
       }
     },
     "trackGeometry": {
       "type": "object",
+      "description": "Canonical centerline geometry so consumers do not need vendor-specific turnout formulas.",
       "required": ["ports", "paths"],
       "additionalProperties": false,
       "properties": {
         "ports": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/port" }
+          "items": { "$ref": "#/$defs/port" },
+          "description": "All connectable ports of the track piece in local coordinates."
         },
         "paths": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/path" }
+          "items": { "$ref": "#/$defs/path" },
+          "description": "All drivable centerline paths through the track piece."
         },
         "states": {
           "type": "array",
-          "items": { "$ref": "#/$defs/trackState" }
+          "items": { "$ref": "#/$defs/trackState" },
+          "description": "Optional switchable positions referencing indices into paths."
         }
       }
     }

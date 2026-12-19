@@ -8,61 +8,151 @@
   "additionalProperties": false,
   "properties": {
     "$schema": { "type": "string" },
-    "omrail": { "$ref": "common.schema.json#/$defs/version" },
-    "kind": { "const": "track-system" },
-    "id": { "$ref": "common.schema.json#/$defs/slug" },
-    "name": { "type": "string", "minLength": 1 },
-    "lang": { "$ref": "common.schema.json#/$defs/langTag" },
-    "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
-    "license": { "type": "string" },
-    "maker": { "type": "string" },
-    "scale": { "$ref": "common.schema.json#/$defs/scaleCode" },
-    "scaleRatio": { "type": "number", "exclusiveMinimum": 0 },
-    "gaugeMm": { "type": "number", "exclusiveMinimum": 0 },
-    "powerSystem": { "$ref": "common.schema.json#/$defs/powerSystem" },
-    "trackSpacingMm": { "type": "number", "exclusiveMinimum": 0 },
-    "railProfile": { "type": "string" },
-    "buildHeightMm": { "type": "number", "minimum": 0 },
+    "omrail": {
+      "$ref": "common.schema.json#/$defs/version",
+      "description": "OpenModelRail schema version (e.g. 0.1.0)."
+    },
+    "kind": {
+      "const": "track-system",
+      "description": "Document type discriminator fixed to 'track-system'."
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug",
+      "description": "Unique track system slug used as namespace prefix for item IDs (e.g. minitrix-n)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name of the track system in the document's primary language (lang)."
+    },
+    "lang": {
+      "$ref": "common.schema.json#/$defs/langTag",
+      "description": "Primary BCP 47 language tag for human-readable text fields in this file."
+    },
+    "i18n": {
+      "$ref": "common.schema.json#/$defs/i18nMap",
+      "description": "Optional translations of catalog name, features, or notes."
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier for this dataset (recommended: CC0-1.0)."
+    },
+    "maker": {
+      "type": "string",
+      "description": "Manufacturer or brand name producing this track system."
+    },
+    "scale": {
+      "$ref": "common.schema.json#/$defs/scaleCode",
+      "description": "Nominal model railway scale code (e.g. N, H0, TT, Z)."
+    },
+    "scaleRatio": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Scale denominator (e.g. 160 for 1:160 Spur N, 87 for 1:87 H0)."
+    },
+    "gaugeMm": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Distance between inner rail edges in millimeters (e.g. 9.0 for N, 16.5 for H0)."
+    },
+    "powerSystem": {
+      "$ref": "common.schema.json#/$defs/powerSystem",
+      "description": "Electrical rail feeding system (e.g. 2L-DC for two-rail DC, 3L-AC for center-stud AC)."
+    },
+    "trackSpacingMm": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Standard parallel track centerline-to-centerline spacing in millimeters."
+    },
+    "railProfile": {
+      "type": "string",
+      "description": "Rail code/height designation (e.g. Code 80, Code 55)."
+    },
+    "buildHeightMm": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total vertical height from underside of sleepers/roadbed to top of railhead in millimeters."
+    },
     "ballast": {
       "type": "object",
+      "description": "Integrated roadbed/ballast geometry properties of the track system.",
       "required": ["integrated"],
       "additionalProperties": false,
       "properties": {
-        "integrated": { "type": "boolean" },
-        "heightMm": { "type": "number", "minimum": 0 },
-        "widthMm": { "type": "number", "minimum": 0 },
-        "note": { "type": "string" }
+        "integrated": {
+          "type": "boolean",
+          "description": "True if the track system includes a molded roadbed/ballast body."
+        },
+        "heightMm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Height of the integrated ballast body in millimeters."
+        },
+        "widthMm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Base width of the integrated ballast body in millimeters."
+        },
+        "note": {
+          "type": "string",
+          "description": "Additional factual note about roadbed shape or tolerances."
+        }
       }
     },
-    "joiner": { "type": "string" },
+    "joiner": {
+      "type": "string",
+      "description": "Standard rail joiner / connector type used by the system."
+    },
     "features": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": { "type": "string" },
+      "description": "Short factual bullet points characterizing the track system."
     },
     "accessories": {
       "type": "object",
+      "description": "Standard companion accessory articles keyed by role (e.g. isolator, feeder, turnoutDriveLeft, turnoutDriveRight).",
       "additionalProperties": {
         "type": "object",
         "required": ["article", "name"],
         "additionalProperties": false,
         "properties": {
-          "article": { "type": "string", "minLength": 1 },
-          "name": { "type": "string", "minLength": 1 },
-          "packSize": { "type": "integer", "minimum": 1 }
+          "article": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Manufacturer article number of the accessory."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Human-readable name of the accessory."
+          },
+          "packSize": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of individual pieces included in one retail pack (default 1)."
+          }
         }
       }
     },
-    "sources": { "$ref": "common.schema.json#/$defs/sourcesMap" },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sourcesMap",
+      "description": "Register of reference sources cited by track items via src."
+    },
     "items": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/trackItem" }
+      "items": { "$ref": "#/$defs/trackItem" },
+      "description": "All track pieces belonging to this catalog."
     },
-    "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/extensions",
+      "description": "Optional app-specific extension data."
+    }
   },
   "$defs": {
     "trackKind": {
       "type": "string",
+      "description": "Geometric/functional classification of a track piece.",
       "enum": [
         "STRAIGHT",
         "CURVE",
@@ -78,24 +168,43 @@
     },
     "flexSpec": {
       "type": "object",
+      "description": "Flexible track specification for BOM calculation and curve-radius warnings.",
       "required": ["pieceLengthMm", "minRadiusMm"],
       "additionalProperties": false,
       "properties": {
-        "pieceLengthMm": { "type": "number", "exclusiveMinimum": 0 },
-        "minRadiusMm": { "type": "number", "exclusiveMinimum": 0 }
+        "pieceLengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Length of one uncut retail flex-track section in millimeters."
+        },
+        "minRadiusMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Minimum recommended bending radius along the centerline in millimeters."
+        }
       }
     },
     "adjustableSpec": {
       "type": "object",
+      "description": "Telescoping adjustable straight track length bounds.",
       "required": ["minLengthMm", "maxLengthMm"],
       "additionalProperties": false,
       "properties": {
-        "minLengthMm": { "type": "number", "exclusiveMinimum": 0 },
-        "maxLengthMm": { "type": "number", "exclusiveMinimum": 0 }
+        "minLengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Fully compressed length of the adjustable straight in millimeters."
+        },
+        "maxLengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Fully extended length of the adjustable straight in millimeters."
+        }
       }
     },
     "turntableSpec": {
       "type": "object",
+      "description": "Mechanical dimensions and exit-indexing rules for a turntable.",
       "required": [
         "bridgeLengthMm",
         "pitDiameterMm",
@@ -110,94 +219,242 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "bridgeLengthMm": { "type": "number", "exclusiveMinimum": 0 },
-        "pitDiameterMm": { "type": "number", "exclusiveMinimum": 0 },
-        "outerDiameterMm": { "type": "number", "exclusiveMinimum": 0 },
-        "pitDepthMm": { "type": "number", "minimum": 0 },
-        "stepDeg": { "type": "number", "minimum": 0 },
-        "minSpacingDeg": { "type": "number", "minimum": 0 },
-        "maxExits": { "type": "integer", "minimum": 1 },
-        "includedExits": { "type": "integer", "minimum": 0 },
+        "bridgeLengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Usable rail length of the rotating turntable bridge in millimeters."
+        },
+        "pitDiameterMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Inner pit / mounting cutout diameter in millimeters."
+        },
+        "outerDiameterMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Outer rim diameter (or side length if squarePlate is true) including stub aprons in millimeters."
+        },
+        "pitDepthMm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Depth of the recessed pit below railhead/table level in millimeters (0 = flat surface)."
+        },
+        "stepDeg": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Angular grid step between allowed exit stubs in degrees (0 = stepless)."
+        },
+        "minSpacingDeg": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Minimum angular separation between two adjacent active exits in degrees."
+        },
+        "maxExits": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum number of exit stubs around the full 360-degree rim."
+        },
+        "includedExits": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of exit stubs included in the base retail kit."
+        },
         "defaultExitsDeg": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "number" }
+          "items": { "type": "number" },
+          "description": "Default active exit angles in local degrees when first placed on a layout."
         },
-        "squarePlate": { "type": "boolean" },
-        "extensionArticle": { "type": "string", "minLength": 1 },
-        "extensionPack": { "type": "integer", "minimum": 0 }
+        "squarePlate": {
+          "type": "boolean",
+          "description": "True if the turntable sits on a square baseplate rather than a circular rim."
+        },
+        "extensionArticle": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional article number of the expansion kit adding extra exit stubs."
+        },
+        "extensionPack": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of additional exit stubs contained in one extension kit."
+        }
       }
     },
     "bedCutSpec": {
       "type": "object",
+      "description": "One-sided roadbed/ballast chamfer allowing a track to sit snugly next to a diverging turnout.",
       "required": ["side"],
       "additionalProperties": false,
       "properties": {
-        "side": { "type": "string", "enum": ["LEFT", "RIGHT"] },
-        "lengthMm": { "type": "number", "exclusiveMinimum": 0 }
+        "side": {
+          "type": "string",
+          "enum": ["LEFT", "RIGHT"],
+          "description": "Side on which ballast is narrowed when looking from port 'a' toward port 'b'."
+        },
+        "lengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Length of the chamfer measured from port 'a' in millimeters (omit for full track length)."
+        }
       }
     },
     "electricSpec": {
       "type": "object",
+      "description": "Electrical and actuation properties relevant to wiring, BOMs, and layout control.",
       "additionalProperties": false,
       "properties": {
         "frogType": {
           "type": "string",
-          "enum": ["INSULATED", "POLARIZED", "CONDUCTIVE", "UNIFROG", "NONE"]
+          "enum": ["INSULATED", "POLARIZED", "CONDUCTIVE", "UNIFROG", "NONE"],
+          "description": "Turnout frog wiring type (INSULATED plastic, POLARIZED switchable metal, CONDUCTIVE live frog, UNIFROG hybrid, NONE)."
         },
-        "driveIncluded": { "type": "boolean" },
-        "driveAddresses": { "type": "integer", "minimum": 0 },
+        "driveIncluded": {
+          "type": "boolean",
+          "description": "True if a turnout/accessory motor drive is factory-installed in this article."
+        },
+        "driveAddresses": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of digital accessory addresses needed to switch this piece (typically 1 for turnout, 2 for double slip/three-way)."
+        },
         "functionSymbol": {
           "type": "string",
-          "enum": ["FEEDER", "ISOLATOR", "UNCOUPLER", "CONTACT", "SENSOR"]
+          "enum": ["FEEDER", "ISOLATOR", "UNCOUPLER", "CONTACT", "SENSOR"],
+          "description": "Special built-in electrical or mechanical track function."
         },
-        "powerRouting": { "type": "boolean" }
+        "powerRouting": {
+          "type": "boolean",
+          "description": "True if the turnout routes traction power exclusively to the currently selected branch."
+        }
       }
     },
     "structureSpec": {
       "type": "object",
+      "description": "Integrated bridge, viaduct, or level-crossing structure represented by this track article.",
       "required": ["kind"],
       "additionalProperties": false,
       "properties": {
         "kind": {
           "type": "string",
-          "enum": ["TRUSS_BRIDGE", "GIRDER_BRIDGE", "DECK_BRIDGE", "VIADUCT", "LEVEL_CROSSING"]
+          "enum": ["TRUSS_BRIDGE", "GIRDER_BRIDGE", "DECK_BRIDGE", "VIADUCT", "LEVEL_CROSSING"],
+          "description": "Structural type of the integrated bridge or crossing."
         },
-        "colorHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
-        "roadWidthMm": { "type": "number", "exclusiveMinimum": 0 },
-        "barriers": { "type": "boolean" }
+        "colorHex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Optional CSS hex color (#rrggbb) of the structure."
+        },
+        "roadWidthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "For LEVEL_CROSSING only: width of the crossing road along the track in millimeters."
+        },
+        "barriers": {
+          "type": "boolean",
+          "description": "For LEVEL_CROSSING only: true if equipped with crossing gates/barriers."
+        }
       }
     },
     "trackItem": {
       "type": "object",
+      "description": "A single track catalog item combining parametric specs with canonical centerline geometry.",
       "required": ["id", "article", "name", "kind", "geometry"],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "common.schema.json#/$defs/globalId" },
-        "article": { "type": "string", "minLength": 1 },
-        "name": { "type": "string", "minLength": 1 },
-        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
-        "kind": { "$ref": "#/$defs/trackKind" },
-        "group": { "type": "string" },
-        "hand": { "type": "string", "enum": ["LEFT", "RIGHT", "SYMMETRIC"] },
-        "mirrorArticle": { "type": "string" },
-        "doubleTrack": { "type": "boolean" },
+        "id": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Globally unique item ID formatted as <system-id>:<article> (or custom:<article> inside layouts)."
+        },
+        "article": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Manufacturer article number unique within the catalog."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable item name in the catalog's primary language."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/i18nMap",
+          "description": "Optional localized item name and note overrides."
+        },
+        "kind": {
+          "$ref": "#/$defs/trackKind",
+          "description": "Track element category (STRAIGHT, CURVE, TURNOUT, CROSSING, DOUBLE_SLIP, etc.)."
+        },
+        "group": {
+          "type": "string",
+          "description": "Optional catalog grouping label (e.g. concrete sleepers, switches, bridges)."
+        },
+        "hand": {
+          "type": "string",
+          "enum": ["LEFT", "RIGHT", "SYMMETRIC"],
+          "description": "Branch orientation of a turnout or curved turnout viewed from port 'a'."
+        },
+        "mirrorArticle": {
+          "type": "string",
+          "description": "Article number of the mirror-image counterpart within the same catalog (e.g. right turnout matching left turnout)."
+        },
+        "doubleTrack": {
+          "type": "boolean",
+          "description": "True for double-track pieces carrying two independent parallel tracks (ports a-b and c-d)."
+        },
         "parametric": {
           "type": "object",
-          "additionalProperties": { "type": "number" }
+          "additionalProperties": { "type": "number" },
+          "description": "Numeric nominal dimensions with SI suffixes (e.g. lengthMm, radiusMm, angleDeg, branchExtensionMm)."
         },
-        "geometry": { "$ref": "common.schema.json#/$defs/trackGeometry" },
-        "flex": { "$ref": "#/$defs/flexSpec" },
-        "adjustable": { "$ref": "#/$defs/adjustableSpec" },
-        "turntable": { "$ref": "#/$defs/turntableSpec" },
-        "bedCut": { "$ref": "#/$defs/bedCutSpec" },
-        "electric": { "$ref": "#/$defs/electricSpec" },
-        "structure": { "$ref": "#/$defs/structureSpec" },
-        "externalRefs": { "$ref": "common.schema.json#/$defs/externalRefs" },
-        "src": { "type": "string", "minLength": 1 },
-        "certainty": { "$ref": "common.schema.json#/$defs/certainty" },
-        "note": { "type": "string" },
-        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+        "geometry": {
+          "$ref": "common.schema.json#/$defs/trackGeometry",
+          "description": "Canonical port coordinates, drivable line/arc paths, and switchable states."
+        },
+        "flex": {
+          "$ref": "#/$defs/flexSpec",
+          "description": "Present on flexible track items; specifies retail piece length and minimum bending radius."
+        },
+        "adjustable": {
+          "$ref": "#/$defs/adjustableSpec",
+          "description": "Present on telescoping compensation straights; specifies min/max length bounds."
+        },
+        "turntable": {
+          "$ref": "#/$defs/turntableSpec",
+          "description": "Present on TURNTABLE items; specifies pit, bridge, and exit-indexing dimensions."
+        },
+        "bedCut": {
+          "$ref": "#/$defs/bedCutSpec",
+          "description": "Optional one-sided ballast chamfer specification."
+        },
+        "electric": {
+          "$ref": "#/$defs/electricSpec",
+          "description": "Optional electrical wiring, frog, and accessory drive properties."
+        },
+        "structure": {
+          "$ref": "#/$defs/structureSpec",
+          "description": "Optional bridge, viaduct, or level-crossing appearance data."
+        },
+        "externalRefs": {
+          "$ref": "common.schema.json#/$defs/externalRefs",
+          "description": "Aliases, manufacturer short codes (e.g. Kato S248), and legacy CAD library identifiers."
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Source key referencing an entry in the catalog's sources register."
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty",
+          "description": "Confidence level of this item's measurements and specifications."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional factual note explaining geometry approximations or special behavior."
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
       }
     }
   }

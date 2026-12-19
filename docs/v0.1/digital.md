@@ -18,6 +18,74 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 
 ---
 
+## Complete Field Reference
+
+### `digital-catalog` Root Object
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `omrail`, `kind`, `id`, `name`, `lang`, `i18n`, `license`, `maker`, `sources`, `extensions` | — | — | Standard envelope (`kind: "digital-catalog"`; omit `maker` for vendor-neutral standards). |
+| `domain` | enum | yes | `DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM`, `SIGNAL_HARDWARE`, `COMMAND_STATION`, `ACCESSORY_DECODER`. |
+| `items` | array | yes | Typed item objects discriminated by `type`. |
+
+### `decoder` Item & `cvs[]`
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `type` | `"decoder"` | yes | Item discriminator. |
+| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields. |
+| `category` | enum | yes | `LOCO`, `FUNCTION`, `SOUND`, `TURNOUT`, `SIGNAL`, `SERVO`. |
+| `interface` | string | no | Plug/socket standard (e.g. `Next18`, `PluX16`, `21MTC`, `NEM651`). |
+| `protocols` | string[] | yes | Supported track protocols (e.g. `DCC`, `mfx`, `MM`, `RailCom`). |
+| `dimensionsMm` | object | no | Physical PCB envelope `{ length, width, height }` in mm. |
+| `maxMotorCurrentMa` | int > 0 | no | Continuous max motor output current in mA. |
+| `maxTotalCurrentMa` | int > 0 | no | Combined max current across motor and all auxiliary outputs in mA. |
+| `auxOutputs` | int >= 0 | no | Number of auxiliary function outputs. |
+| `nmraManufacturerId` | int `0..255` | no | NMRA-assigned manufacturer ID reported by CV8. |
+| `cvs[].cv` | int `1..1024` | yes | CV register number. |
+| `cvs[].name` | string | yes | Human-readable CV name. |
+| `cvs[].description` | string | no | Functional explanation of the CV. |
+| `cvs[].defaultValue` | int `0..255` | no | Factory default byte value. |
+| `cvs[].min`, `cvs[].max` | int `0..255` | no | Valid writable value bounds. |
+| `cvs[].readOnly` | boolean | no | `true` for read-only registers (e.g. CV7 firmware version, CV8 manufacturer ID). |
+| `cvs[].bitmask[]` | object[] | no | Bit flags `{ bit: 0..7, name, description? }` (`0` = LSB, `7` = MSB). |
+
+### `feedback-module` Item
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `type` | `"feedback-module"` | yes | Item discriminator. |
+| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields. |
+| `bus` | enum | yes | `S88`, `S88N`, `LOCONET`, `BIDIB`, `RBUS`, `CAN`, `LCC`, `XPRESSNET`, `MQTT`, `OTHER`. |
+| `detectionMethod` | enum | yes | `CURRENT`, `RAILCOM`, `HALL`, `REED`, `OPTICAL`, `CONTACT`, `AXLE_COUNTER`. |
+| `channels` | int >= 1 | yes | Number of independent detector channels. |
+| `powerSystem` | enum | no | Compatible rail system (`2L-DC`, `3L-AC`, …). |
+| `isolatedGroups` | int >= 1 | no | Number of galvanically isolated booster groups supported. |
+
+### `signal-system` Item
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `type` | `"signal-system"` | yes | Item discriminator. |
+| `id`, `name`, `i18n`, `src`, `extensions` | — | `id`, `name` | Standard identity and provenance fields (e.g. `de-hv:system`). |
+| `country` | string (2–3 chars) | yes | ISO country code (e.g. `DE`, `AT`, `CH`). |
+| `era` | string | no | Prototypical era range (e.g. `III-VI`). |
+| `signalTypes` | object[] | yes | Signal categories with `code`, `name`, and `aspects`. `code` is referenced by `layout.digital.signals[].signalType`. |
+| `aspects` | object[] | yes | Indications inside each signal type (`code`, `name`, `meaning`, `speedLimitKmh`, `lights`, `i18n`). `meaning` is language-neutral (`STOP`, `PROCEED`, `PROCEED_SLOW`, `EXPECT_STOP`, `EXPECT_PROCEED`, `EXPECT_SLOW`, `SHUNT_STOP`, `SHUNT_PROCEED`, `OTHER`); `lights` uses `+`-separated colors (`green+yellow`). |
+
+### `command-station` Item
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `type` | `"command-station"` | yes | Item discriminator. |
+| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields. |
+| `trackProtocols` | string[] | yes | Track-level digital protocols (e.g. `DCC`, `MM`, `mfx`, `SX`). |
+| `feedbackBuses` | string[] | yes | Supported feedback buses (e.g. `S88N`, `LOCONET`, `BIDIB`). |
+| `hostProtocols` | string[] | yes | Host/network control protocols (e.g. `Z21-UDP`, `SRCP`, `MQTT`). |
+| `maxCurrentMa` | int > 0 | no | Integrated booster max output current in mA. |
+
+---
+
 ## Example 1: Decoder Catalog with CVs & Bitmask
 
 ```json omrail-example

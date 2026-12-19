@@ -140,3 +140,57 @@ Every major object accepts an optional `"extensions"` object so tools can attach
 ```
 
 Use your application name or reverse domain as the key to avoid collisions with other tools.
+
+---
+
+## 8. Common Schema Field Reference (`common.schema.json`)
+
+Every field below is also documented inline via `"description"` in [`common.schema.json`](../../spec/v0.1/common.schema.json).
+
+### `sourceEntry` (inside `sources`)
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `type` | enum | yes | Origin category: `MANUFACTURER`, `DEALER`, `FORUM`, `COMMUNITY_REPORT`, `COMMUNITY_MEASURED`, `DERIVED`, `ASSUMED`, `OTHER`. |
+| `kind` | enum | no | Document format: `CATALOG`, `PRICE_LIST`, `PRODUCT_PAGE`, `MANUAL`, `DATABASE`, `MEASUREMENT`. |
+| `title` | string | yes | Human-readable source title or measurement description. |
+| `maker` | string | no | Publisher/manufacturer issuing the source. |
+| `date` | string | no | Publication or retrieval date (ISO year or `YYYY-MM-DD`). |
+| `url` | URI | no | Optional HTTP/HTTPS link to the source. |
+| `file` | string | no | Original source filename (e.g. brochure PDF). |
+
+### `i18nMap` entry
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `name` | string | no | Translated display name in the target BCP 47 language. |
+| `note` | string | no | Translated explanatory note. |
+| `features` | string[] | no | Translated list of key feature bullet points. |
+
+### Geometry Primitives (`vec2`, `pose2d`, `segment`, `port`, `path`, `trackState`, `trackGeometry`)
+
+| Object / Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `vec2.x`, `vec2.y` | number | yes | 2D Cartesian point in mm (`+x` right, `+y` up). |
+| `pose2d.x`, `pose2d.y` | number | yes | World placement origin in mm (`+y` up). |
+| `pose2d.headingDeg` | number | yes | Counter-clockwise rotation angle from `+x` in degrees. |
+| `lineSegment.type` | `"line"` | yes | Discriminator for straight segment. |
+| `lineSegment.start`, `end` | `vec2` | yes | Start and end points of the straight centerline in local mm. |
+| `arcSegment.type` | `"arc"` | yes | Discriminator for circular arc segment. |
+| `arcSegment.center` | `vec2` | yes | Circle center in local mm. |
+| `arcSegment.radiusMm` | number > 0 | yes | Arc centerline radius in mm. |
+| `arcSegment.startDeg` | number | yes | Polar angle from `center` to start point (deg, `0` = `+x`, CCW positive). |
+| `arcSegment.sweepDeg` | number | yes | Signed angular sweep in deg (`> 0` = CCW/left, `< 0` = CW/right). |
+| `port.id` | string | yes | Unique port ID within track item (`a`, `b`, `c`, `d`, or `t0`/`t15` for turntables). |
+| `port.x`, `port.y` | number | yes | Local port coordinates on track centerline in mm. |
+| `port.headingDeg` | number | yes | **Outward** direction in degrees (direction in which the next connected track continues). |
+| `path.id` | string | no | Optional path ID (e.g. `p0`, `p1`). |
+| `path.from`, `path.to` | string | yes | Start/end port IDs (`from === to` for stubs or turntable bridge `paths[0]`). |
+| `path.lengthMm` | number >= 0 | yes | Total centerline length in mm (sum of segment lengths). |
+| `path.segments` | `segment[]` | yes | Ordered connected `line`/`arc` primitives. |
+| `trackState.id` | string | yes | Unique switch state ID (e.g. `straight`, `diverging`). |
+| `trackState.name` | string | no | Human-readable label for the switch position. |
+| `trackState.activePaths` | int[] | yes | 0-based indices into `geometry.paths` active in this switch state. |
+| `trackGeometry.ports` | `port[]` | yes | All connectable ports of the track piece. |
+| `trackGeometry.paths` | `path[]` | yes | All drivable centerline paths through the track piece. |
+| `trackGeometry.states` | `trackState[]` | no | Optional switchable combinations of `paths`. |

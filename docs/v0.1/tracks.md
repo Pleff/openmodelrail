@@ -67,6 +67,76 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 
 ---
 
+## Complete Field Reference
+
+### `track-system` Root Object
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `omrail` | string | yes | Schema version (`0.1.0`). |
+| `kind` | `"track-system"` | yes | Document discriminator. |
+| `id` | slug | yes | Unique system slug used as ID namespace (e.g. `minitrix-n`). |
+| `name` | string | yes | Display name in `lang`. |
+| `lang` | BCP 47 | yes | Primary language tag for human-readable text. |
+| `i18n` | `i18nMap` | no | Optional translated name/features/note. |
+| `license` | string | no | SPDX license identifier (`CC0-1.0`). |
+| `maker` | string | no | Manufacturer/brand name. |
+| `scale` | enum | yes | Scale code (`Z`, `N`, `TT`, `H0`, `0`, `1`, `G`, …). |
+| `scaleRatio` | number > 0 | yes | Scale denominator (e.g. `160` for 1:160). |
+| `gaugeMm` | number > 0 | yes | Inner rail-to-rail gauge in mm (e.g. `9.0` for N). |
+| `powerSystem` | enum | no | `2L-DC`, `3L-AC`, `2L-AC`, `BATTERY`, `NONE`. |
+| `trackSpacingMm` | number > 0 | no | Standard parallel centerline spacing in mm. |
+| `railProfile` | string | no | Rail profile code (e.g. `Code 80`, `Code 55`). |
+| `buildHeightMm` | number >= 0 | no | Total vertical height from underside of sleepers/ballast to top of railhead in mm. |
+| `ballast` | object | no | `{ integrated: bool, heightMm?, widthMm?, note? }` — integrated roadbed geometry (height/width of roadbed body in mm). |
+| `joiner` | string | no | Standard rail joiner/connector type. |
+| `features` | string[] | no | Short factual highlights of the track system. |
+| `accessories` | map | no | Companion articles keyed by role (`isolator`, `feeder`, `turnoutDriveLeft`/`Right`), each with `article`, `name`, and optional `packSize` (pieces per pack). |
+| `sources` | `sourcesMap` | no | Reference source register cited via `src`. |
+| `items` | `trackItem[]` | yes | Track articles in this catalog. |
+| `extensions` | object | no | App-specific extension data. |
+
+### `trackItem` Object
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `id` | `globalId` | yes | `<system-id>:<article>` (or `custom:<article>` inside layouts). |
+| `article` | string | yes | Manufacturer article number unique within the catalog. |
+| `name` | string | yes | Display name in catalog `lang`. |
+| `i18n` | `i18nMap` | no | Optional translated name/note. |
+| `kind` | enum | yes | `STRAIGHT`, `CURVE`, `TURNOUT`, `CROSSING`, `DOUBLE_SLIP`, `SINGLE_SLIP`, `THREE_WAY`, `BUFFER`, `TURNTABLE`, `OTHER`. |
+| `group` | string | no | Optional catalog grouping label (e.g. concrete sleepers, bridges). |
+| `hand` | enum | no | Branch orientation viewed from port `a`: `LEFT`, `RIGHT`, `SYMMETRIC`. |
+| `mirrorArticle` | string | no | Article number of the mirror-image counterpart in the same catalog. |
+| `doubleTrack` | boolean | no | `true` for two independent parallel tracks (`a–b` and `c–d`). |
+| `parametric` | map<number> | no | Nominal unit-suffixed numeric specs (`lengthMm`, `radiusMm`, `angleDeg`, `branchExtensionMm`, etc.). |
+| `geometry` | `trackGeometry` | yes | Canonical `ports`, `paths`, and optional `states`. |
+| `flex` | object | no | `{ pieceLengthMm, minRadiusMm }` for flexible tracks. |
+| `adjustable` | object | no | `{ minLengthMm, maxLengthMm }` for telescoping compensation straights. |
+| `turntable` | object | no | `{ bridgeLengthMm, pitDiameterMm, outerDiameterMm, pitDepthMm, stepDeg, minSpacingDeg, maxExits, includedExits, defaultExitsDeg, squarePlate, extensionArticle?, extensionPack? }`. |
+| `bedCut` | object | no | Ballast chamfer viewed from `a` toward `b`: `side` (`"LEFT"` or `"RIGHT"`) and optional `lengthMm`. |
+| `electric` | object | no | `{ frogType?, driveIncluded?, driveAddresses?, functionSymbol?, powerRouting? }`. |
+| `structure` | object | no | `{ kind: "TRUSS_BRIDGE" \| "GIRDER_BRIDGE" \| "DECK_BRIDGE" \| "VIADUCT" \| "LEVEL_CROSSING", colorHex?, roadWidthMm?, barriers? }`. |
+| `externalRefs` | map | no | Cross-references (`manufacturerCode`, `wintrack`, `winrail`, `xtrackcad`, `replaces`). |
+| `src` | string | no | Key into catalog `sources`. |
+| `certainty` | enum | no | `CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`. |
+| `note` | string | no | Factual note on geometry approximations or special behavior. |
+| `extensions` | object | no | App-specific extension data. |
+
+### `track-compatibility` Root & `pairs[]`
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `omrail`, `kind`, `id`, `lang`, `license`, `note`, `extensions` | — | see above | `kind` is fixed to `"track-compatibility"`. |
+| `pairs[].systemA`, `pairs[].systemB` | slug | yes | Unordered symmetric pair of track system catalog IDs. |
+| `pairs[].compatibility` | enum | yes | `DIRECT` (standard joiner), `ADAPTER` (transition track/joiner), `INCOMPATIBLE`. |
+| `pairs[].adapterArticles` | string[] | no | Optional adapter track/joiner article numbers. |
+| `pairs[].adapterNote` | string | no | Factual instructions for building the transition. |
+| `pairs[].note` | string | no | Extra remarks (height offset derives from each system's `buildHeightMm`). |
+| `pairs[].i18n` | `i18nMap` | no | Optional translated pair notes. |
+
+---
+
 ## Example: Minimal `track-system`
 
 Contains a straight (`104.2 mm`), a curve (`R=194.6 mm`, `30°`), and a left turnout with `states` and `electric`:

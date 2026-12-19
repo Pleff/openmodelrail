@@ -59,6 +59,86 @@ The validator enforces that every `prov` key is a valid schema path and every un
 
 ---
 
+## Complete Field Reference
+
+### `vehicle-catalog` Root Object
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `omrail`, `kind`, `id`, `name`, `lang`, `i18n`, `license`, `maker`, `extensions` | — | — | Standard envelope (`kind: "vehicle-catalog"`). |
+| `scale`, `scaleRatio`, `gaugeMm`, `powerSystem` | — | `scale`, `scaleRatio` | Scale code, denominator, track gauge (mm), and electrical system. |
+| `note` | string | no | Scope note summarizing catalog coverage. |
+| `defaults.coupler` | string | no | Default coupler standard applied when omitted on a unit (e.g. `NEM 355`). |
+| `sources` | `sourcesMap` | yes | Source register cited by `src`, `prov`, and `docs`. |
+| `articles` | `vehicleArticle[]` | yes | All retail rolling stock articles. |
+
+### `vehicleArticle` Object
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `id` | `globalId` | yes | `<catalog-id>:<article>`. |
+| `article` | string | yes | Manufacturer article number unique within the catalog. |
+| `name` | string | yes | Display designation in `lang`. |
+| `i18n` | `i18nMap` | no | Optional translated name/note. |
+| `ean` | string | no | EAN/GTIN barcode digits (8–14 digits, no separators). |
+| `family` | string | no | Model family/tooling identifier linking variants sharing the same body mold. |
+| `setLengthMm` | number > 0 | no | Total coupled length over buffers of a multi-unit article in mm. |
+| `fixedConsist` | boolean | no | `true` for permanently/close-coupled indivisible trainsets. |
+| `complements` | string[] | no | Article numbers of base trainsets/packs this expansion article complements. |
+| `units` | `vehicleUnit[]` | yes | Explicit list of every physical unit on the rails (`units.length` = exact count). |
+| `src` | string | yes | Default source key in `sources`. |
+| `prov` | `provenanceMap` | no | Field-level source overrides (e.g. `units[0].lengthMm` → source key). |
+| `certainty` | enum | no | `CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`. |
+| `docs` | string[] | no | Keys into `sources` pointing to manuals, wiring sheets, or parts lists. |
+| `extensions` | object | no | App-specific extension data. |
+
+### `vehicleUnit` Object
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `name` | string | no | Optional unit-specific name (e.g. `VT 98 motor unit`). |
+| `kind` | enum | yes | `LOCO`, `RAILCAR`, `CAR`, `CARSET`. |
+| `category` | enum | no | Body/service class (`STEAM`, `DIESEL`, `ELECTRIC`, `RAILCAR`, `PASSENGER`, `BAGGAGE`, `BOX`, `OPEN`, `TANK`, `HOPPER`, `FLAT`, `FREIGHTMIX`, `MAINTENANCE`, `OTHER`). |
+| `traction` | enum | no | `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE`. |
+| `railway` | string | no | Prototype railway operator (e.g. `DB`, `DR`, `ÖBB`, `SBB`). |
+| `era` | string | no | NEM 800 era or range (e.g. `III`, `IVa`, `III-IV`). |
+| `lengthMm` | number > 0 | yes | Length over buffers of this single physical unit in mm. |
+| `vmaxKmh` | int > 0 | no | Prototype maximum operating speed in km/h. |
+| `minRadiusMm` | number > 0 | no | Minimum traversable track centerline radius in mm. |
+| `coupler` | string | no | Coupler/pocket standard overriding `defaults.coupler`. |
+| `lights` | string | no | Short lighting description (e.g. `3-headlight/2-red LED`). |
+| `contents` | string[] | no | Included set items or car descriptions. |
+| `physics` | object | no | Optional automation/stopping measurements (see below). |
+| `digital` | object | no | `{ variant?, interface?, protocols?, sound?, decoderRef?, functions? }`. |
+
+### `physics` Object (exact measurement origins)
+
+| Field | Type | Semantics |
+| --- | --- | --- |
+| `weightGrams` | number > 0 | Total model mass in grams. |
+| `wheelArrangement` | string | Axle notation (e.g. `Bo'Bo'`, `2'C1'`, `B'B'`). |
+| `bogieSpacingMm` | number > 0 | Center-to-center distance between bogie pivots in mm. |
+| `overhangMm` | number >= 0 | Distance from buffer face to outermost axle/bogie pivot in mm. |
+| `widthMm` | number > 0 | Maximum body width in mm. |
+| `heightMm` | number > 0 | Maximum height above railhead in mm (pantograph lowered). |
+| `pickupAxles` | int >= 0 | Number of axles collecting track power. |
+| `tractionTires` | int >= 0 | Number of wheels fitted with traction tires. |
+| `pickupOffsetFrontMm` | number >= 0 | Distance from **front buffer face** to first current-picking axle/slider in forward direction (mm). |
+| `pickupOffsetRearMm` | number >= 0 | Distance from **rear buffer face** to last current-picking axle/slider (mm). |
+| `magnetPositionMm` | number >= 0 | Distance from **front buffer face** to mounted reed/Hall magnet (mm). |
+
+### `digitalFunction` Object (`digital.functions[]`)
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `key` | int `0..68` | yes | DCC function key number (`0` = F0, `1` = F1, …). |
+| `label` | string | yes | Human-readable label in catalog `lang`. |
+| `role` | enum | no | Language-neutral semantic code (`HEADLIGHT`, `HORN`, `SHUNTING_MODE`, …). |
+| `momentary` | boolean | no | `true` for push-button/momentary functions; `false`/omitted for latching toggles. |
+| `i18n` | `i18nMap` | no | Optional translated function label. |
+
+---
+
 ## Example: Complete Mini `vehicle-catalog`
 
 Shows both a single sound-equipped diesel locomotive (with `physics`, semantic function roles, and field-level `prov`) and a 2-unit fixed railcar trainset:

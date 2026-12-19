@@ -2,42 +2,96 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "title": "OpenModelRail Vehicle Catalog (v0.1)",
-  "description": "Defines rolling stock catalogs with multi-unit sets, field-level provenance, physical traits for automation, and semantic digital function roles.",
+  "description": "Defines rolling stock catalogs with explicit physical units, field-level provenance, physical traits for automation, and semantic digital function roles.",
   "type": "object",
   "required": ["omrail", "kind", "id", "name", "lang", "scale", "scaleRatio", "sources", "articles"],
   "additionalProperties": false,
   "properties": {
     "$schema": { "type": "string" },
-    "omrail": { "$ref": "common.schema.json#/$defs/version" },
-    "kind": { "const": "vehicle-catalog" },
-    "id": { "$ref": "common.schema.json#/$defs/slug" },
-    "name": { "type": "string", "minLength": 1 },
-    "lang": { "$ref": "common.schema.json#/$defs/langTag" },
-    "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
-    "license": { "type": "string" },
-    "maker": { "type": "string" },
-    "scale": { "$ref": "common.schema.json#/$defs/scaleCode" },
-    "scaleRatio": { "type": "number", "exclusiveMinimum": 0 },
-    "gaugeMm": { "type": "number", "exclusiveMinimum": 0 },
-    "powerSystem": { "$ref": "common.schema.json#/$defs/powerSystem" },
-    "note": { "type": "string" },
+    "omrail": {
+      "$ref": "common.schema.json#/$defs/version",
+      "description": "OpenModelRail schema version (e.g. 0.1.0)."
+    },
+    "kind": {
+      "const": "vehicle-catalog",
+      "description": "Document type discriminator fixed to 'vehicle-catalog'."
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug",
+      "description": "Unique catalog slug used as namespace prefix for vehicle article IDs."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name of the rolling stock catalog."
+    },
+    "lang": {
+      "$ref": "common.schema.json#/$defs/langTag",
+      "description": "Primary BCP 47 language tag for human-readable labels and notes."
+    },
+    "i18n": {
+      "$ref": "common.schema.json#/$defs/i18nMap",
+      "description": "Optional translations for catalog name or notes."
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier for this dataset (recommended: CC0-1.0)."
+    },
+    "maker": {
+      "type": "string",
+      "description": "Manufacturer or brand name producing these models."
+    },
+    "scale": {
+      "$ref": "common.schema.json#/$defs/scaleCode",
+      "description": "Nominal model railway scale code (e.g. N, H0, TT, Z)."
+    },
+    "scaleRatio": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Scale denominator (e.g. 160 for 1:160 Spur N)."
+    },
+    "gaugeMm": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Nominal track gauge in millimeters (e.g. 9.0 for N)."
+    },
+    "powerSystem": {
+      "$ref": "common.schema.json#/$defs/powerSystem",
+      "description": "Electrical rail system the models are built for (2L-DC, 3L-AC, etc.)."
+    },
+    "note": {
+      "type": "string",
+      "description": "Scope note summarizing catalog coverage and data conventions."
+    },
     "defaults": {
       "type": "object",
+      "description": "Catalog-wide default property values applied when omitted on individual units.",
       "additionalProperties": true,
       "properties": {
-        "coupler": { "type": "string" }
+        "coupler": {
+          "type": "string",
+          "description": "Default coupler or pocket standard for units in this catalog (e.g. NEM 355)."
+        }
       }
     },
-    "sources": { "$ref": "common.schema.json#/$defs/sourcesMap" },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sourcesMap",
+      "description": "Register of sources cited by article src, field-level prov, and docs arrays."
+    },
     "articles": {
       "type": "array",
-      "items": { "$ref": "#/$defs/vehicleArticle" }
+      "items": { "$ref": "#/$defs/vehicleArticle" },
+      "description": "All retail rolling stock articles contained in this catalog."
     },
-    "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/extensions",
+      "description": "Optional app-specific extension data."
+    }
   },
   "$defs": {
     "functionRole": {
       "type": "string",
+      "description": "Language-neutral semantic meaning of a decoder function key.",
       "enum": [
         "HEADLIGHT",
         "REAR_LIGHT",
@@ -61,63 +115,144 @@
     },
     "digitalFunction": {
       "type": "object",
+      "description": "Mapping of one DCC/digital function key (F0..F68) to its label and semantic role.",
       "required": ["key", "label"],
       "additionalProperties": false,
       "properties": {
-        "key": { "type": "integer", "minimum": 0, "maximum": 68 },
-        "label": { "type": "string", "minLength": 1 },
-        "role": { "$ref": "#/$defs/functionRole" },
-        "momentary": { "type": "boolean" },
-        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" }
+        "key": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 68,
+          "description": "Function key number (0 for F0, 1 for F1, up to 68)."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable function description in the catalog's primary language."
+        },
+        "role": {
+          "$ref": "#/$defs/functionRole",
+          "description": "Language-neutral semantic role for automation and icon mapping."
+        },
+        "momentary": {
+          "type": "boolean",
+          "description": "True for push-button/momentary functions (e.g. horn/whistle); false or omitted for latching toggles."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/i18nMap",
+          "description": "Optional translated label for this function key."
+        }
       }
     },
     "digitalSpec": {
       "type": "object",
+      "description": "Factory digital/decoder configuration of a vehicle unit.",
       "additionalProperties": false,
       "properties": {
         "variant": {
           "type": "string",
-          "enum": ["ANALOG", "INTERFACE", "DECODER", "DECODER_SOUND"]
+          "enum": ["ANALOG", "INTERFACE", "DECODER", "DECODER_SOUND"],
+          "description": "ANALOG = no socket; INTERFACE = decoder socket only; DECODER = built-in non-sound decoder; DECODER_SOUND = built-in sound decoder."
         },
-        "interface": { "type": "string" },
+        "interface": {
+          "type": "string",
+          "description": "Decoder plug/socket standard (e.g. Next18, PluX16, NEM651, 21MTC)."
+        },
         "protocols": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Digital track protocols supported by the factory decoder (e.g. DCC, mfx, MM, RailCom)."
         },
-        "sound": { "type": "boolean" },
-        "decoderRef": { "$ref": "common.schema.json#/$defs/globalId" },
+        "sound": {
+          "type": "boolean",
+          "description": "True if a sound decoder and speaker are factory-installed."
+        },
+        "decoderRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Optional global ID referencing a decoder entry in a digital-catalog."
+        },
         "functions": {
           "type": "array",
-          "items": { "$ref": "#/$defs/digitalFunction" }
+          "items": { "$ref": "#/$defs/digitalFunction" },
+          "description": "Documented factory function-key mapping (F0..F68)."
         }
       }
     },
     "physicsSpec": {
       "type": "object",
+      "description": "Optional physical measurements for realistic simulation and precise block-sensor stopping.",
       "additionalProperties": false,
       "properties": {
-        "weightGrams": { "type": "number", "exclusiveMinimum": 0 },
-        "wheelArrangement": { "type": "string" },
-        "bogieSpacingMm": { "type": "number", "exclusiveMinimum": 0 },
-        "overhangMm": { "type": "number", "minimum": 0 },
-        "widthMm": { "type": "number", "exclusiveMinimum": 0 },
-        "heightMm": { "type": "number", "exclusiveMinimum": 0 },
-        "pickupAxles": { "type": "integer", "minimum": 0 },
-        "tractionTires": { "type": "integer", "minimum": 0 },
-        "pickupOffsetFrontMm": { "type": "number", "minimum": 0 },
-        "pickupOffsetRearMm": { "type": "number", "minimum": 0 },
-        "magnetPositionMm": { "type": "number", "minimum": 0 }
+        "weightGrams": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Total model mass in grams."
+        },
+        "wheelArrangement": {
+          "type": "string",
+          "description": "Standard axle notation (e.g. Bo'Bo', 2'C1', B'B')."
+        },
+        "bogieSpacingMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Center-to-center distance between bogie pivots in millimeters."
+        },
+        "overhangMm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Distance from buffer face to outermost axle or bogie pivot in millimeters."
+        },
+        "widthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Maximum body width in millimeters."
+        },
+        "heightMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Maximum height above railhead in millimeters (pantograph lowered)."
+        },
+        "pickupAxles": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of axles providing electrical rail pickup."
+        },
+        "tractionTires": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of wheels fitted with rubber traction tires."
+        },
+        "pickupOffsetFrontMm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Distance in millimeters from the front buffer face to the first current-picking axle or center slider (forward direction)."
+        },
+        "pickupOffsetRearMm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Distance in millimeters from the rear buffer face to the last current-picking axle or center slider."
+        },
+        "magnetPositionMm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Distance in millimeters from the front buffer face to a mounted reed/Hall trigger magnet."
+        }
       }
     },
     "vehicleUnit": {
       "type": "object",
+      "description": "One explicit physical rolling-stock unit standing on the rails (no count multiplier).",
       "required": ["kind", "lengthMm"],
       "additionalProperties": false,
       "properties": {
-        "name": { "type": "string" },
+        "name": {
+          "type": "string",
+          "description": "Optional unit-specific name if it differs from the parent article name (e.g. VT 98 motor unit)."
+        },
         "kind": {
           "type": "string",
-          "enum": ["LOCO", "RAILCAR", "CAR", "CARSET"]
+          "enum": ["LOCO", "RAILCAR", "CAR", "CARSET"],
+          "description": "Primary rolling-stock class of this unit."
         },
         "category": {
           "type": "string",
@@ -136,60 +271,136 @@
             "FREIGHTMIX",
             "MAINTENANCE",
             "OTHER"
-          ]
+          ],
+          "description": "Detailed body/service category used for filtering and silhouette rendering."
         },
         "traction": {
           "type": "string",
-          "enum": ["STEAM", "DIESEL", "ELECTRIC", "HYBRID", "BATTERY", "NONE"]
+          "enum": ["STEAM", "DIESEL", "ELECTRIC", "HYBRID", "BATTERY", "NONE"],
+          "description": "Propulsion type (NONE for unpowered trailers and cars)."
         },
-        "railway": { "type": "string" },
+        "railway": {
+          "type": "string",
+          "description": "Prototype railway operator/administration (e.g. DB, DR, ÖBB, SBB)."
+        },
         "era": {
           "type": "string",
-          "pattern": "^(I|II|III|IV|V|VI)[a-d]?(-(I|II|III|IV|V|VI)[a-d]?)?$"
+          "pattern": "^(I|II|III|IV|V|VI)[a-d]?(-(I|II|III|IV|V|VI)[a-d]?)?$",
+          "description": "NEM 800 model railway era or era range (e.g. III, IVa, III-IV)."
         },
-        "lengthMm": { "type": "number", "exclusiveMinimum": 0 },
-        "vmaxKmh": { "type": "integer", "exclusiveMinimum": 0 },
-        "minRadiusMm": { "type": "number", "exclusiveMinimum": 0 },
-        "coupler": { "type": "string" },
-        "lights": { "type": "string" },
+        "lengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Length over buffers of this single physical unit in millimeters."
+        },
+        "vmaxKmh": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "description": "Prototype maximum operating speed in km/h (used for scaled speed simulation)."
+        },
+        "minRadiusMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Minimum traversable track centerline radius specified by manufacturer in millimeters."
+        },
+        "coupler": {
+          "type": "string",
+          "description": "Coupler or NEM pocket standard (overrides catalog defaults.coupler when set)."
+        },
+        "lights": {
+          "type": "string",
+          "description": "Short description of lighting equipment (e.g. 3-headlight/2-red LED)."
+        },
         "contents": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": { "type": "string" },
+          "description": "Optional list of included set items or load/car descriptions."
         },
-        "physics": { "$ref": "#/$defs/physicsSpec" },
-        "digital": { "$ref": "#/$defs/digitalSpec" }
+        "physics": {
+          "$ref": "#/$defs/physicsSpec",
+          "description": "Optional physical measurements for simulation and stopping accuracy."
+        },
+        "digital": {
+          "$ref": "#/$defs/digitalSpec",
+          "description": "Optional factory decoder/interface and function-key configuration."
+        }
       }
     },
     "vehicleArticle": {
       "type": "object",
+      "description": "One manufacturer article number containing one or more explicit physical vehicle units.",
       "required": ["id", "article", "name", "units", "src"],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "common.schema.json#/$defs/globalId" },
-        "article": { "type": "string", "minLength": 1 },
-        "name": { "type": "string", "minLength": 1 },
-        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
-        "ean": { "type": "string", "pattern": "^[0-9]{8,14}$" },
-        "family": { "type": "string" },
-        "setLengthMm": { "type": "number", "exclusiveMinimum": 0 },
-        "fixedConsist": { "type": "boolean" },
+        "id": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Globally unique vehicle article ID formatted as <catalog-id>:<article>."
+        },
+        "article": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Manufacturer article number unique within the catalog."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable article designation in the catalog's primary language."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/i18nMap",
+          "description": "Optional localized article names and notes."
+        },
+        "ean": {
+          "type": "string",
+          "pattern": "^[0-9]{8,14}$",
+          "description": "EAN/GTIN barcode digits (8-14 digits, no spaces or hyphens)."
+        },
+        "family": {
+          "type": "string",
+          "description": "Optional model family/tooling identifier grouping liveries or variants sharing the same body mold."
+        },
+        "setLengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Total coupled length over buffers of a multi-unit article in millimeters."
+        },
+        "fixedConsist": {
+          "type": "boolean",
+          "description": "True if the units are permanently/close-coupled as one indivisible trainset."
+        },
         "complements": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": { "type": "string" },
+          "description": "Article numbers of base trainsets/packs that this expansion article complements."
         },
         "units": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/vehicleUnit" }
+          "items": { "$ref": "#/$defs/vehicleUnit" },
+          "description": "Explicit list of every physical vehicle unit in this article (units.length = exact unit count)."
         },
-        "src": { "type": "string", "minLength": 1 },
-        "prov": { "$ref": "common.schema.json#/$defs/provenanceMap" },
-        "certainty": { "$ref": "common.schema.json#/$defs/certainty" },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Default source key referencing an entry in the catalog's sources register."
+        },
+        "prov": {
+          "$ref": "common.schema.json#/$defs/provenanceMap",
+          "description": "Field-level source overrides mapping schema paths (e.g. units[0].lengthMm) to sources keys."
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty",
+          "description": "Overall confidence level for this article's technical data."
+        },
         "docs": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Keys into sources pointing to manuals, wiring sheets, or spare-parts documents."
         },
-        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
       }
     }
   }

@@ -40,13 +40,17 @@ interface Vec2 {
 }
 
 interface Segment {
-  type: "line" | "arc";
+  type: "line" | "arc" | "bezier";
   start?: Vec2;
   end?: Vec2;
   center?: Vec2;
   radiusMm?: number;
   startDeg?: number;
   sweepDeg?: number;
+  p0?: Vec2;
+  p1?: Vec2;
+  p2?: Vec2;
+  p3?: Vec2;
 }
 
 interface PortDef {
@@ -77,6 +81,18 @@ interface TrackItemDoc {
   };
 }
 
+function evalCubicBezier(p0: Vec2, p1: Vec2, p2: Vec2, p3: Vec2, t: number): Vec2 {
+  const u = 1 - t;
+  const u2 = u * u;
+  const u3 = u2 * u;
+  const t2 = t * t;
+  const t3 = t2 * t;
+  return {
+    x: u3 * p0.x + 3 * u2 * t * p1.x + 3 * u * t2 * p2.x + t3 * p3.x,
+    y: u3 * p0.y + 3 * u2 * t * p1.y + 3 * u * t2 * p2.y + t3 * p3.y,
+  };
+}
+
 function segmentStart(seg: Segment): Vec2 {
   if (seg.type === "line" && seg.start) return seg.start;
   if (seg.type === "arc" && seg.center && seg.radiusMm !== undefined && seg.startDeg !== undefined) {
@@ -86,6 +102,7 @@ function segmentStart(seg: Segment): Vec2 {
       y: seg.center.y + seg.radiusMm * Math.sin(rad),
     };
   }
+  if (seg.type === "bezier" && seg.p0) return seg.p0;
   throw new Error("Invalid segment");
 }
 
@@ -104,6 +121,7 @@ function segmentEnd(seg: Segment): Vec2 {
       y: seg.center.y + seg.radiusMm * Math.sin(rad),
     };
   }
+  if (seg.type === "bezier" && seg.p3) return seg.p3;
   throw new Error("Invalid segment");
 }
 
@@ -113,6 +131,17 @@ function segmentLength(seg: Segment): number {
   }
   if (seg.type === "arc" && seg.radiusMm !== undefined && seg.sweepDeg !== undefined) {
     return seg.radiusMm * Math.abs((seg.sweepDeg * Math.PI) / 180);
+  }
+  if (seg.type === "bezier" && seg.p0 && seg.p1 && seg.p2 && seg.p3) {
+    const steps = 64;
+    let total = 0;
+    let prev = seg.p0;
+    for (let i = 1; i <= steps; i++) {
+      const pt = evalCubicBezier(seg.p0, seg.p1, seg.p2, seg.p3, i / steps);
+      total += distance(prev, pt);
+      prev = pt;
+    }
+    return total;
   }
   throw new Error("Invalid segment");
 }
@@ -442,13 +471,28 @@ export function checkLayout(
     localTrackIds.add(ct.id);
     checkTrackGeometry(ct, fileLabel, errors);
   }
-  const tracks = doc.tracks as Array<{ id: string; trackRef: string }>;
+  const levels = (doc.levels as Array<{ id?: string }> | undefined) ?? [];
+  const levelIds = new Set<string>();
+  for (const lvl of levels) {
+    if (lvl.id) levelIds.add(lvl.id);
+  }
+  const tracks = doc.tracks as Array<{ id: string; guid?: string; levelId?: string; trackRef: string }>;
   const placedIds = new Set<string>();
+  const seenGuids = new Set<string>();
   for (const t of tracks) {
     if (placedIds.has(t.id)) {
       errors.push({ file: fileLabel, message: `Duplicate placed track id '${t.id}'` });
     }
     placedIds.add(t.id);
+    if (t.guid) {
+      if (seenGuids.has(t.guid)) {
+        errors.push({ file: fileLabel, message: `track '${t.id}': duplicate guid '${t.guid}'` });
+      }
+      seenGuids.add(t.guid);
+    }
+    if (t.levelId && !levelIds.has(t.levelId)) {
+      errors.push({ file: fileLabel, message: `track '${t.id}': unknown levelId '${t.levelId}'` });
+    }
     if (!localTrackIds.has(t.trackRef)) {
       errors.push({ file: fileLabel, message: `track '${t.id}': unresolved trackRef '${t.trackRef}'` });
     }
@@ -462,6 +506,29 @@ export function checkLayout(
   for (let i = 0; i < conns.length; i++) {
     checkEnd(`connections[${i}].a`, conns[i].a);
     checkEnd(`connections[${i}].b`, conns[i].b);
+  }
+  const heightPoints = (doc.heightPoints as Array<{ trackId: string }> | undefined) ?? [];
+  for (let i = 0; i < heightPoints.length; i++) {
+    const hp = heightPoints[i];
+    if (!placedIds.has(hp.trackId)) {
+      errors.push({ file: fileLabel, message: `heightPoints[${i}]: unknown trackId '${hp.trackId}'` });
+    }
+  }
+  const clearances = (doc.clearances as Array<{ upperTrackId: string; lowerTrackId: string }> | undefined) ?? [];
+  for (let i = 0; i < clearances.length; i++) {
+    const cl = clearances[i];
+    if (!placedIds.has(cl.upperTrackId)) {
+      errors.push({ file: fileLabel, message: `clearances[${i}]: unknown upperTrackId '${cl.upperTrackId}'` });
+    }
+    if (!placedIds.has(cl.lowerTrackId)) {
+      errors.push({ file: fileLabel, message: `clearances[${i}]: unknown lowerTrackId '${cl.lowerTrackId}'` });
+    }
+    if (cl.upperTrackId === cl.lowerTrackId) {
+      errors.push({
+        file: fileLabel,
+        message: `clearances[${i}]: upperTrackId and lowerTrackId must differ ('${cl.upperTrackId}')`,
+      });
+    }
   }
   const digital = doc.digital as Record<string, unknown> | undefined;
   const blockIds = new Set<string>();

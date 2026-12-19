@@ -55,6 +55,7 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `tracks` | `placedTrack[]` | yes | All placed track instances. |
 | `connections` | `connection[]` | no | Explicit `{ a: trackEnd, b: trackEnd }` joint edges. |
 | `heightPoints` | object[] | no | Elevation constraints with `trackId`, optional `port`, `heightMm`, and optional `locked` (`true` prevents automatic grade smoothing). |
+| `clearances` | object[] | no | Optional vertical clearance check points where an upper track crosses over a lower track: `{ id?, upperTrackId, lowerTrackId, at, clearanceMm, minRequiredMm? }`. |
 | `digital` | `digitalLayer` | no | Wiring, occupancy blocks, signals, turnouts, and routes. |
 | `trains` | `train[]` | no | Configured train consists, DCC addresses, and schedules. |
 | `scenery` | object | no | Optional scenery layer containing typed `buildings[]` (`id`, `name`, `kind`, `footprint`, `heightMm`, optional `station`). |
@@ -66,10 +67,14 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `trackEnd.trackId` | string | yes | ID in `layout.tracks` (or `#prellbock`-style sentinel where supported). |
 | `trackEnd.port` | string | yes | Port ID on the referenced track item's canonical geometry. |
 | `tracks[].id` | string | yes | Unique placed track ID within the layout (e.g. `t1`). |
+| `tracks[].guid` | string | no | Globally unique identifier stable across re-exports so control software preserves bindings. |
 | `tracks[].trackRef` | `globalId` | yes | Global track catalog ID (e.g. `minitrix-n:14954`) or `customTracks` ID. |
 | `tracks[].pose` | `pose2d` | yes | World position (`x`, `y` in mm) and CCW rotation (`headingDeg`). |
+| `tracks[].levelId` | string | no | Optional reference to a named level `id` in `layout.levels[]`. |
 | `tracks[].zMm` | number | no | Optional railhead elevation at track origin in mm relative to `0 mm`. |
-| `tracks[].segments` | `segment[]` | no | Optional resolved `line`/`arc` centerline segments (local mm) for flex or bent tracks. |
+| `tracks[].portHeightsMm` | map<number> | no | Optional explicit railhead elevation in mm keyed by port ID (for graded tracks without interpolation). |
+| `tracks[].structure` | enum | no | Optional vertical/visibility class: `SURFACE`, `BRIDGE`, `TUNNEL`, `HIDDEN`. |
+| `tracks[].segments` | `segment[]` | no | Optional resolved `line`/`arc`/`bezier` centerline segments (local mm) for flex or bent tracks. |
 | `tracks[].bendDeg` | number | no | Gentle bend applied to a straight preserving centerline length (`+` = left). |
 | `tracks[].lengthMm` | number > 0 | no | Configured length in mm for telescoping adjustable straights. |
 | `tracks[].flexPoints` | `vec2[]` | no | Local control points (mm, starting from `(0,0)`) defining a flex-track path. |
@@ -85,7 +90,7 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | --- | --- | --- | --- |
 | `isolations[]` | object | no | `{ a: trackEnd, b: trackEnd, rails: "SINGLE" \| "BOTH" }`. |
 | `feeders[]` | string[] | no | List of `trackId`s connected to track bus power feeds. |
-| `blocks[]` | object | no | `{ id, trackIds, name?, feedbackAddress?, feedbackBus? }` — explicit list of all placed track IDs inside the isolated block. |
+| `blocks[]` | object | no | `{ id, trackIds, name?, lengthMm?, feedbackAddress?, feedbackBus? }` — explicit list of placed track IDs inside the isolated block, with optional precomputed drivable `lengthMm`. |
 | `turnouts[]` | object | no | `{ trackId, address?, motorized?, decoderRef? }`. |
 | `signals[]` | object | no | `{ id, at: trackEnd, signalSystem?, signalType, style?: "SEMAPHORE" \| "LIGHT", distantOnMast?, address?, name? }`. **`at` applies to trains traveling along `trackId` toward `port`.** |
 | `routes[]` | object | no | `{ id, name?, from: trackEnd, to: trackEnd, settings }` — interlocked train route. |
@@ -107,7 +112,7 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 
 ## Example: Minimal Self-Contained `layout`
 
-This example embeds a `custom:` straight track, connects two pieces, adds an occupancy block with a single-rail isolation and a German H/V signal, places one train referencing a real repository vehicle (`minitrix-n:12264`), and links a platform building (`gb1`):
+This example embeds both a `custom:` straight track and a cubic `bezier` flex track, assigns `levels`, `guid`, `levelId`, `portHeightsMm`, and `structure`, adds an occupancy block with `lengthMm`, a single-rail isolation, a German H/V signal, a vertical clearance check point (`clearances`), one train referencing a real repository vehicle (`minitrix-n:12264`), and a platform building (`gb1`):
 
 ```json omrail-example
 {
@@ -124,7 +129,11 @@ This example embeds a `custom:` straight track, connects two pieces, adds an occ
   "gaugeMm": 9.0,
   "powerSystem": "2L-DC",
   "profiles": ["topology", "digital", "rolling-stock", "scenery"],
-  "board": { "xMm": -50, "yMm": -80, "widthMm": 320, "depthMm": 160 },
+  "board": { "xMm": -50, "yMm": -80, "widthMm": 420, "depthMm": 180 },
+  "levels": [
+    { "id": "L0", "name": "Base Level", "heightMm": 0 },
+    { "id": "L1", "name": "Overpass Level", "heightMm": 45 }
+  ],
   "customTracks": [
     {
       "id": "custom:E-s100",
@@ -149,16 +158,82 @@ This example embeds a `custom:` straight track, connects two pieces, adds an occ
           }
         ]
       }
+    },
+    {
+      "id": "custom:flex-s",
+      "article": "flex-s",
+      "name": "Flex S-Curve (cubic Bezier)",
+      "kind": "OTHER",
+      "geometry": {
+        "ports": [
+          { "id": "a", "x": 0, "y": 0, "headingDeg": 180 },
+          { "id": "b", "x": 100, "y": 20, "headingDeg": 0 }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 102.39,
+            "segments": [
+              {
+                "type": "bezier",
+                "p0": { "x": 0, "y": 0 },
+                "p1": { "x": 35, "y": 0 },
+                "p2": { "x": 65, "y": 20 },
+                "p3": { "x": 100, "y": 20 }
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "tracks": [
-    { "id": "t1", "trackRef": "custom:E-s100", "pose": { "x": 0, "y": 0, "headingDeg": 0 } },
-    { "id": "t2", "trackRef": "custom:E-s100", "pose": { "x": 100, "y": 0, "headingDeg": 0 } }
+    {
+      "id": "t1",
+      "guid": "00000000-0000-4000-8000-000000000001",
+      "trackRef": "custom:E-s100",
+      "pose": { "x": 0, "y": 0, "headingDeg": 0 },
+      "levelId": "L0",
+      "zMm": 0,
+      "portHeightsMm": { "a": 0, "b": 0 },
+      "structure": "SURFACE"
+    },
+    {
+      "id": "t2",
+      "guid": "00000000-0000-4000-8000-000000000002",
+      "trackRef": "custom:flex-s",
+      "pose": { "x": 100, "y": 0, "headingDeg": 0 },
+      "levelId": "L0",
+      "zMm": 0,
+      "portHeightsMm": { "a": 0, "b": 2.5 },
+      "structure": "SURFACE"
+    },
+    {
+      "id": "t3",
+      "guid": "00000000-0000-4000-8000-000000000003",
+      "trackRef": "custom:E-s100",
+      "pose": { "x": 50, "y": -50, "headingDeg": 90 },
+      "levelId": "L1",
+      "zMm": 45,
+      "structure": "BRIDGE"
+    }
   ],
   "connections": [
     {
       "a": { "trackId": "t1", "port": "b" },
       "b": { "trackId": "t2", "port": "a" }
+    }
+  ],
+  "clearances": [
+    {
+      "id": "cl1",
+      "upperTrackId": "t3",
+      "lowerTrackId": "t1",
+      "at": { "x": 50, "y": 0 },
+      "clearanceMm": 40,
+      "minRequiredMm": 33
     }
   ],
   "digital": {
@@ -171,7 +246,7 @@ This example embeds a `custom:` straight track, connects two pieces, adds an occ
     ],
     "feeders": ["t1"],
     "blocks": [
-      { "id": "blk1", "trackIds": ["t1"], "name": "Platform 1", "feedbackAddress": 1, "feedbackBus": "S88N" }
+      { "id": "blk1", "trackIds": ["t1"], "name": "Platform 1", "lengthMm": 100, "feedbackAddress": 1, "feedbackBus": "S88N" }
     ],
     "signals": [
       {
@@ -217,3 +292,12 @@ This example embeds a `custom:` straight track, connects two pieces, adds an occ
   }
 }
 ```
+
+---
+
+## OMRIF Interoperability (`tools/omrif-convert`)
+
+To bridge the **Open Model Railroad Interchange Format (OMRIF)** ecosystem (AnyRail, JMRI, Rocrail, iTrain, TrainPlayer) with OpenModelRail, the repository provides a bidirectional TypeScript converter under [`tools/omrif-convert/`](../../tools/omrif-convert/):
+
+* **`omrif → omrail`:** imports parts (with `line`/`arc`/`bezier` geometry into self-contained `customTracks`), stable `guid`s, per-port `z` elevations (`portHeightsMm`), `sections` → `digital.blocks` (with `lengthMm`), `connections`, and `vclearancepoints` → `clearances`.
+* **`omrail → omrif`:** resolves `customTracks` and catalog `trackRef`s into world-space OMRIF v1.0 `endpoints`, `parts`, `routes`, `connections`, `sections`, and `vclearancepoints`.

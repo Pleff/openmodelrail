@@ -11,7 +11,8 @@ export interface Pose2D {
 
 export type Segment =
   | { type: "line"; start: Vec2; end: Vec2 }
-  | { type: "arc"; center: Vec2; radiusMm: number; startDeg: number; sweepDeg: number };
+  | { type: "arc"; center: Vec2; radiusMm: number; startDeg: number; sweepDeg: number }
+  | { type: "bezier"; p0: Vec2; p1: Vec2; p2: Vec2; p3: Vec2 };
 
 export interface PortDef {
   id: string;
@@ -44,6 +45,7 @@ export interface PlacedTrack {
   id: string;
   trackRef: string;
   pose: Pose2D;
+  structure?: string;
   bendDeg?: number;
   lengthMm?: number;
   segments?: Segment[];
@@ -86,12 +88,33 @@ function transformPoint(p: Vec2, pose: Pose2D): Vec2 {
   };
 }
 
+function evalCubicBezier(p0: Vec2, p1: Vec2, p2: Vec2, p3: Vec2, t: number): Vec2 {
+  const u = 1 - t;
+  const u2 = u * u;
+  const u3 = u2 * u;
+  const t2 = t * t;
+  const t3 = t2 * t;
+  return {
+    x: u3 * p0.x + 3 * u2 * t * p1.x + 3 * u * t2 * p2.x + t3 * p3.x,
+    y: u3 * p0.y + 3 * u2 * t * p1.y + 3 * u * t2 * p2.y + t3 * p3.y,
+  };
+}
+
 function transformSegment(seg: Segment, pose: Pose2D): Segment {
   if (seg.type === "line") {
     return {
       type: "line",
       start: transformPoint(seg.start, pose),
       end: transformPoint(seg.end, pose),
+    };
+  }
+  if (seg.type === "bezier") {
+    return {
+      type: "bezier",
+      p0: transformPoint(seg.p0, pose),
+      p1: transformPoint(seg.p1, pose),
+      p2: transformPoint(seg.p2, pose),
+      p3: transformPoint(seg.p3, pose),
     };
   }
   return {
@@ -106,6 +129,9 @@ function transformSegment(seg: Segment, pose: Pose2D): Segment {
 function segmentToSvgPath(seg: Segment): string {
   if (seg.type === "line") {
     return `M ${seg.start.x.toFixed(3)} ${(-seg.start.y).toFixed(3)} L ${seg.end.x.toFixed(3)} ${(-seg.end.y).toFixed(3)}`;
+  }
+  if (seg.type === "bezier") {
+    return `M ${seg.p0.x.toFixed(3)} ${(-seg.p0.y).toFixed(3)} C ${seg.p1.x.toFixed(3)} ${(-seg.p1.y).toFixed(3)}, ${seg.p2.x.toFixed(3)} ${(-seg.p2.y).toFixed(3)}, ${seg.p3.x.toFixed(3)} ${(-seg.p3.y).toFixed(3)}`;
   }
   const p0 = arcPoint(seg.center, seg.radiusMm, seg.startDeg);
   const p1 = arcPoint(seg.center, seg.radiusMm, seg.startDeg + seg.sweepDeg);
@@ -138,6 +164,14 @@ function expandSegmentBounds(b: Bounds, seg: Segment): void {
   if (seg.type === "line") {
     expandBounds(b, seg.start.x, seg.start.y);
     expandBounds(b, seg.end.x, seg.end.y);
+    return;
+  }
+  if (seg.type === "bezier") {
+    const steps = 16;
+    for (let i = 0; i <= steps; i++) {
+      const p = evalCubicBezier(seg.p0, seg.p1, seg.p2, seg.p3, i / steps);
+      expandBounds(b, p.x, p.y);
+    }
     return;
   }
   const steps = Math.max(4, Math.ceil(Math.abs(seg.sweepDeg) / 5));
@@ -236,6 +270,27 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
   const placedMap = new Map<string, PlacedTrack>();
   const trackEls: string[] = [];
 
+  const pushTrackPath = (d: string, color: string, structure?: string): void => {
+    if (structure === "BRIDGE") {
+      trackEls.push(
+        `<path d="${d}" fill="none" stroke="#94a3b8" stroke-width="6.5" stroke-linecap="round" opacity="0.45"/>`
+      );
+      trackEls.push(
+        `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/>`
+      );
+      return;
+    }
+    if (structure === "TUNNEL" || structure === "HIDDEN") {
+      trackEls.push(
+        `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.2" stroke-dasharray="8 6" stroke-linecap="round" opacity="0.55"/>`
+      );
+      return;
+    }
+    trackEls.push(
+      `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/>`
+    );
+  };
+
   for (const pt of layout.tracks) {
     placedMap.set(pt.id, pt);
     const item = lookup.get(pt.trackRef);
@@ -243,9 +298,7 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
       for (const seg of pt.segments) {
         const ts = transformSegment(seg, pt.pose);
         expandSegmentBounds(bounds, ts);
-        trackEls.push(
-          `<path d="${segmentToSvgPath(ts)}" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>`
-        );
+        pushTrackPath(segmentToSvgPath(ts), "#0f172a", pt.structure);
       }
       continue;
     }
@@ -255,7 +308,7 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
       const d = pts
         .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(2)} ${(-p.y).toFixed(2)}`)
         .join(" ");
-      trackEls.push(`<path d="${d}" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>`);
+      pushTrackPath(d, "#0f172a", pt.structure);
       continue;
     }
     if (pt.lengthMm && item?.kind === "STRAIGHT") {
@@ -264,9 +317,7 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
         pt.pose
       );
       expandSegmentBounds(bounds, seg);
-      trackEls.push(
-        `<path d="${segmentToSvgPath(seg)}" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>`
-      );
+      pushTrackPath(segmentToSvgPath(seg), "#0f172a", pt.structure);
       continue;
     }
     if (!item) continue;
@@ -276,9 +327,7 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
       for (const seg of p.segments) {
         const ts = transformSegment(seg, pt.pose);
         expandSegmentBounds(bounds, ts);
-        trackEls.push(
-          `<path d="${segmentToSvgPath(ts)}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/>`
-        );
+        pushTrackPath(segmentToSvgPath(ts), color, pt.structure);
       }
     }
   }

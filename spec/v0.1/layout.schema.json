@@ -149,7 +149,7 @@
     "customTracks": {
       "type": "array",
       "items": { "$ref": "track-system.schema.json#/$defs/trackItem" },
-      "description": "Self-contained custom track definitions (custom:<article>) embedded in the layout."
+      "description": "Self-contained custom track definitions (custom:<article>) embedded in the layout, also enabling standalone layouts from CAD/OMRIF imports without external catalogs."
     },
     "tracks": {
       "type": "array",
@@ -185,6 +185,45 @@
           "locked": {
             "type": "boolean",
             "description": "True if automatic grade smoothing must preserve this exact height."
+          }
+        }
+      }
+    },
+    "clearances": {
+      "type": "array",
+      "description": "Optional vertical clearance check points where an upper track crosses over a lower track (e.g. bridges, flyovers, and tunnels).",
+      "items": {
+        "type": "object",
+        "required": ["upperTrackId", "lowerTrackId", "at", "clearanceMm"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional unique identifier for this vertical clearance check point."
+          },
+          "upperTrackId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Placed track ID of the upper (overpassing) track."
+          },
+          "lowerTrackId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Placed track ID of the lower (underpassing) track."
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/vec2",
+            "description": "World 2D crossing point in millimeters where vertical clearance is measured."
+          },
+          "clearanceMm": {
+            "type": "number",
+            "description": "Available vertical clearance in millimeters between lower railhead and upper track underside."
+          },
+          "minRequiredMm": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional minimum required clearance in millimeters (e.g. per NEM 102 structure gauge)."
           }
         }
       }
@@ -279,6 +318,11 @@
           "minLength": 1,
           "description": "Instance ID unique within layout.tracks (e.g. t1, t2)."
         },
+        "guid": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional globally unique identifier stable across re-exports so downstream control software preserves block and address bindings."
+        },
         "trackRef": {
           "$ref": "common.schema.json#/$defs/globalId",
           "description": "Global ID referencing a track catalog item (e.g. minitrix-n:14954) or customTracks entry."
@@ -287,9 +331,24 @@
           "$ref": "common.schema.json#/$defs/pose2d",
           "description": "World position (mm) and heading rotation (deg CCW) of the track's local origin."
         },
+        "levelId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional reference to a named level id in layout.levels[]."
+        },
         "zMm": {
           "type": "number",
           "description": "Optional railhead elevation at the track's local origin in millimeters relative to base level 0 mm."
+        },
+        "portHeightsMm": {
+          "type": "object",
+          "description": "Optional explicit railhead elevations in millimeters keyed by port ID (e.g. { a: 0, b: 2.5 }) for graded tracks without requiring interpolation.",
+          "additionalProperties": { "type": "number" }
+        },
+        "structure": {
+          "type": "string",
+          "enum": ["SURFACE", "BRIDGE", "TUNNEL", "HIDDEN"],
+          "description": "Optional vertical/visibility classification of this placed track: SURFACE, BRIDGE, TUNNEL, or HIDDEN."
         },
         "segments": {
           "type": "array",
@@ -408,6 +467,11 @@
               "name": {
                 "type": "string",
                 "description": "Human-readable block name."
+              },
+              "lengthMm": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Optional precomputed drivable block length in millimeters for train-length and braking-distance checks without catalog lookups."
               },
               "feedbackAddress": {
                 "type": "integer",

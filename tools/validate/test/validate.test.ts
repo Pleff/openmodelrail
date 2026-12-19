@@ -245,6 +245,103 @@ test("rejects id mismatch against catalog:article", () => {
   assert.ok(errs.some((e) => e.message.includes("expected id 'my-cat:1'")));
 });
 
+test("validates cubic bezier track geometry and rejects drift or length mismatch", () => {
+  const okErrs: Array<{ file: string; message: string }> = [];
+  checkTrackGeometry(
+    {
+      id: "custom:flex-bezier",
+      article: "flex-bezier",
+      kind: "OTHER",
+      geometry: {
+        ports: [
+          { id: "a", x: 0, y: 0, headingDeg: 180 },
+          { id: "b", x: 100, y: 20, headingDeg: 0 },
+        ],
+        paths: [
+          {
+            from: "a",
+            to: "b",
+            lengthMm: 102.39,
+            segments: [
+              {
+                type: "bezier",
+                p0: { x: 0, y: 0 },
+                p1: { x: 35, y: 0 },
+                p2: { x: 65, y: 20 },
+                p3: { x: 100, y: 20 },
+              },
+            ],
+          },
+        ],
+      },
+    },
+    "bezier.omrail.json",
+    okErrs
+  );
+  assert.equal(okErrs.length, 0, JSON.stringify(okErrs));
+
+  const badErrs: Array<{ file: string; message: string }> = [];
+  checkTrackGeometry(
+    {
+      id: "custom:flex-bezier-bad",
+      article: "flex-bezier-bad",
+      kind: "OTHER",
+      geometry: {
+        ports: [
+          { id: "a", x: 0, y: 0, headingDeg: 180 },
+          { id: "b", x: 100, y: 20, headingDeg: 0 },
+        ],
+        paths: [
+          {
+            from: "a",
+            to: "b",
+            lengthMm: 95,
+            segments: [
+              {
+                type: "bezier",
+                p0: { x: 0, y: 0 },
+                p1: { x: 35, y: 0 },
+                p2: { x: 65, y: 20 },
+                p3: { x: 103, y: 20 },
+              },
+            ],
+          },
+        ],
+      },
+    },
+    "bezier-bad.omrail.json",
+    badErrs
+  );
+  assert.ok(badErrs.some((e) => e.message.includes("end drift 3.000 mm")));
+  assert.ok(badErrs.some((e) => e.message.includes("differs from segment sum")));
+});
+
+test("rejects duplicate guid, unknown levelId, heightPoints trackId, and invalid clearances in layout", () => {
+  const errs: Array<{ file: string; message: string }> = [];
+  checkLayout(
+    {
+      levels: [{ id: "L0", name: "Base", heightMm: 0 }],
+      tracks: [
+        { id: "t1", guid: "g-1", levelId: "L0", trackRef: "minitrix-n:14904" },
+        { id: "t2", guid: "g-1", levelId: "L99", trackRef: "minitrix-n:14904" },
+      ],
+      heightPoints: [{ trackId: "t-missing", heightMm: 10 }],
+      clearances: [
+        { upperTrackId: "t1", lowerTrackId: "t-unknown", at: { x: 50, y: 0 }, clearanceMm: 35 },
+        { upperTrackId: "t1", lowerTrackId: "t1", at: { x: 50, y: 0 }, clearanceMm: 35 },
+      ],
+    },
+    "layout.omrail.json",
+    new Set(["minitrix-n:14904"]),
+    errs
+  );
+  assert.ok(errs.some((e) => e.message.includes("duplicate guid 'g-1'")));
+  assert.ok(errs.some((e) => e.message.includes("unknown levelId 'L99'")));
+  assert.ok(errs.some((e) => e.message.includes("heightPoints[0]: unknown trackId 't-missing'")));
+  assert.ok(errs.some((e) => e.message.includes("unknown lowerTrackId 't-unknown'")));
+  assert.ok(errs.some((e) => e.message.includes("upperTrackId and lowerTrackId must differ")));
+});
+
 test("all json omrail-example blocks in docs/v0.1/*.md pass schema and semantic validation", () => {
   const docsDir = path.join(REPO_ROOT, "docs", "v0.1");
   const ajv = createAjv(SPEC_DIR);

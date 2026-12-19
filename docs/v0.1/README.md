@@ -181,13 +181,15 @@ Every field below is also documented inline via `"description"` in [`common.sche
 | `arcSegment.radiusMm` | number > 0 | yes | Arc centerline radius in mm. |
 | `arcSegment.startDeg` | number | yes | Polar angle from `center` to start point (deg, `0` = `+x`, CCW positive). |
 | `arcSegment.sweepDeg` | number | yes | Signed angular sweep in deg (`> 0` = CCW/left, `< 0` = CW/right). |
+| `bezierSegment.type` | `"bezier"` | yes | Discriminator for cubic Bézier curve segment (flex tracks & transition curves). |
+| `bezierSegment.p0`, `p1`, `p2`, `p3` | `vec2` | yes | Start endpoint (`p0`), first/second control handles (`p1`, `p2`), and end endpoint (`p3`) in local mm. |
 | `port.id` | string | yes | Unique port ID within track item (`a`, `b`, `c`, `d`, or `t0`/`t15` for turntables). |
 | `port.x`, `port.y` | number | yes | Local port coordinates on track centerline in mm. |
 | `port.headingDeg` | number | yes | **Outward** direction in degrees (direction in which the next connected track continues). |
 | `path.id` | string | no | Optional path ID (e.g. `p0`, `p1`). |
 | `path.from`, `path.to` | string | yes | Start/end port IDs (`from === to` for stubs or turntable bridge `paths[0]`). |
 | `path.lengthMm` | number >= 0 | yes | Total centerline length in mm (sum of segment lengths). |
-| `path.segments` | `segment[]` | yes | Ordered connected `line`/`arc` primitives. |
+| `path.segments` | `segment[]` | yes | Ordered connected `line`/`arc`/`bezier` primitives. |
 | `trackState.id` | string | yes | Unique switch state ID (e.g. `straight`, `diverging`). |
 | `trackState.name` | string | no | Human-readable label for the switch position. |
 | `trackState.activePaths` | int[] | yes | 0-based indices into `geometry.paths` active in this switch state. |

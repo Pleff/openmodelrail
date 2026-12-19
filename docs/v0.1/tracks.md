@@ -13,11 +13,11 @@ Track catalogs serve two different audiences:
 
 Therefore, every `trackItem` carries **both**:
 * **`parametric`** — purely numeric dimensions with SI suffixes (`*Mm`, `*Deg`).
-* **`geometry`** — canonical `ports` (connection points with outward `headingDeg`), `paths` (sequences of `line` and `arc` segments), and optional `states` (switchable combinations of path indices for turnouts and slips).
+* **`geometry`** — canonical `ports` (connection points with outward `headingDeg`), `paths` (sequences of `line`, `arc`, and `bezier` segments), and optional `states` (switchable combinations of path indices for turnouts and slips).
 
 ---
 
-## Geometry Math (`line`, `arc`, `ports`, `states`)
+## Geometry Math (`line`, `arc`, `bezier`, `ports`, `states`)
 
 ### `line` segment
 A straight segment from `start` to `end`:
@@ -35,6 +35,15 @@ A circular arc centered at `center` with radius `radiusMm`:
   end   = (center.x + r * cos(startDeg + sweepDeg), center.y + r * sin(startDeg + sweepDeg))
   length = r * |toRadians(sweepDeg)|
   ```
+
+### `bezier` segment
+A cubic Bézier curve defined by four control points `p0`, `p1`, `p2`, `p3` (ideal for flex tracks and transition curves):
+```text
+B(t) = (1-t)^3 * p0 + 3*(1-t)^2*t * p1 + 3*(1-t)*t^2 * p2 + t^3 * p3   (t in [0, 1])
+```
+* Start endpoint is `p0`, end endpoint is `p3`; start tangent points along `p1 - p0`, end tangent along `p3 - p2`.
+* In SVG (Y-down), map directly to `M p0.x -p0.y C p1.x -p1.y, p2.x -p2.y, p3.x -p3.y`.
+* Arc length is verified numerically (64 uniform samples along `t ∈ [0, 1]`).
 
 ### Snapping Two Tracks Together
 To snap **port `a`** of track `T2` onto **port `b`** of an already placed track `T1`:

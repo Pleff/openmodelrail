@@ -34,6 +34,18 @@ jobs:
       - name: Validate all data files
         run: npm run validate
 
+      - name: Install omrif-convert dependencies
+        working-directory: tools/omrif-convert
+        run: npm ci
+
+      - name: Typecheck omrif-convert
+        working-directory: tools/omrif-convert
+        run: npm run typecheck
+
+      - name: Test omrif-convert
+        working-directory: tools/omrif-convert
+        run: npm test
+
   build-site:
     runs-on: ubuntu-latest
     defaults:

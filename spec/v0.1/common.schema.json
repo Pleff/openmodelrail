@@ -238,11 +238,40 @@
         }
       }
     },
+    "bezierSegment": {
+      "type": "object",
+      "description": "Cubic Bezier centerline segment defined by four control points p0..p3 in local millimeters (ideal for flex tracks and transition curves).",
+      "required": ["type", "p0", "p1", "p2", "p3"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "bezier",
+          "description": "Segment discriminator fixed to 'bezier'."
+        },
+        "p0": {
+          "$ref": "#/$defs/vec2",
+          "description": "Start endpoint of the cubic Bezier curve in local millimeters."
+        },
+        "p1": {
+          "$ref": "#/$defs/vec2",
+          "description": "First cubic Bezier control handle in local millimeters."
+        },
+        "p2": {
+          "$ref": "#/$defs/vec2",
+          "description": "Second cubic Bezier control handle in local millimeters."
+        },
+        "p3": {
+          "$ref": "#/$defs/vec2",
+          "description": "End endpoint of the cubic Bezier curve in local millimeters."
+        }
+      }
+    },
     "segment": {
-      "description": "One geometric primitive along a track centerline path (line or circular arc).",
+      "description": "One geometric primitive along a track centerline path (line, circular arc, or cubic Bezier curve).",
       "oneOf": [
         { "$ref": "#/$defs/lineSegment" },
-        { "$ref": "#/$defs/arcSegment" }
+        { "$ref": "#/$defs/arcSegment" },
+        { "$ref": "#/$defs/bezierSegment" }
       ]
     },
     "port": {

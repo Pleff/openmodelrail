@@ -15,9 +15,9 @@
 
 - **4-Schichten-Schema (`spec/v0.1/`):**
   1. `common.schema.json` – Globale IDs, Einheiten (`mm`, `deg`, `km/h`), Quellenregister (`sources`), Feld-Provenienz (`prov`), Sicherheitsstufen (`certainty`), Mehrsprachigkeit (`lang`/`i18n`), Erweiterungen (`extensions`) und kanonische 2D-Geometrie (`ports`/`paths`/`states`).
-  2. `track-system.schema.json` & `compatibility.schema.json` – Gleiskataloge mit *parametrischen* Angaben **und** exakt berechneter Anschluss-/Pfadgeometrie, Elektrik (Herzstück, Antriebe), Zubehör, Fremdformat-Aliasen und Verträglichkeitsmatrix.
+  2. `track-system.schema.json` & `compatibility.schema.json` – Gleiskataloge mit *parametrischen* Angaben **und** exakt berechneter Anschluss-/Pfadgeometrie (Geraden, Kreisbögen, kubische Bézier-Kurven), Elektrik (Herzstück, Antriebe), Zubehör, Fremdformat-Aliasen und Verträglichkeitsmatrix.
   3. `vehicle-catalog.schema.json` & `digital-hardware.schema.json` – Rollendes Material (Sets/Verbände, Digitalfunktionen mit sprachneutraler `role`) sowie Decoder/CVs, Rückmelder, Signalsysteme und Zentralen.
-  4. `layout.schema.json` – Anlagenaustausch (Gleise, Verbindungen, Ebenen, Digital-Ebene mit Trennstellen/Blöcken/Meldern/Weichen/Signalen/Fahrstraßen, Züge und optionale Szenerie).
+  4. `layout.schema.json` – Anlagenaustausch (Gleise inkl. `guid`, `levelId`, `portHeightsMm`, `structure`, Verbindungen, Durchfahrtshöhen `clearances`, Digital-Ebene mit Blöcken inkl. `lengthMm`/Meldern/Weichen/Signalen/Fahrstraßen, Züge und optionale Szenerie).
 - **Startdaten (`data/`):**
   - 7 Spur-N-Gleissysteme (**371 Artikel**) + Kompatibilitätsmatrix.
   - 2 Spur-N-Fahrzeugkataloge (**2.162 Artikel**) mit Quellenregister und Feld-Provenienz.
@@ -28,6 +28,7 @@
   - **Niedrigschwelliges Melde-Formular** direkt am Artikel (öffnet ein vorausgefülltes GitHub-Issue oder exportiert einen JSON-Bericht – ohne Git-Kenntnisse).
   - Statische API (`api/v0.1/index.json` mit SHA-256-Prüfsummen) und KI-Einstieg (`llms.txt`).
 - **Unabhängiger Validator (`tools/validate/`):** Node.js + TypeScript (`ajv` Draft 2020-12) prüft Schema-Konformität, Referenzen und geometrische Kontinuität zwischen `ports` und `paths`.
+- **OMRIF-Konverter (`tools/omrif-convert/`):** Bidirektionaler Konverter zwischen **OMRIF v1.0** (z. B. AnyRail-Export) und `omrail`-Layouts.
 
 ## Hinweise zu Datenbeiträgen & Lizenzen
 

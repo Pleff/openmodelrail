@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmodelrail.org/schema/v0.1/compatibility.schema.json",
+  "title": "OpenModelRail Track Compatibility Matrix (v0.1)",
+  "description": "Describes physical and electrical interoperability between pairs of track systems.",
+  "type": "object",
+  "required": ["omrail", "kind", "id", "lang", "pairs"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "omrail": { "$ref": "common.schema.json#/$defs/version" },
+    "kind": { "const": "track-compatibility" },
+    "id": { "$ref": "common.schema.json#/$defs/slug" },
+    "lang": { "$ref": "common.schema.json#/$defs/langTag" },
+    "license": { "type": "string" },
+    "note": { "type": "string" },
+    "pairs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["systemA", "systemB", "compatibility"],
+        "additionalProperties": false,
+        "properties": {
+          "systemA": { "$ref": "common.schema.json#/$defs/slug" },
+          "systemB": { "$ref": "common.schema.json#/$defs/slug" },
+          "compatibility": {
+            "type": "string",
+            "enum": ["DIRECT", "ADAPTER", "INCOMPATIBLE"]
+          },
+          "adapterArticles": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "adapterNote": { "type": "string" },
+          "note": { "type": "string" },
+          "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" }
+        }
+      }
+    },
+    "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+  }
+}

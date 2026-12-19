@@ -1,0 +1,3034 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "kind": "track-system",
+  "id": "peco-code80-n",
+  "name": "Peco Code 80 Spur N (Setrack + Streamline)",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Peco",
+  "scale": "N",
+  "scaleRatio": 160,
+  "gaugeMm": 9,
+  "powerSystem": "2L-DC",
+  "trackSpacingMm": 35.5,
+  "railProfile": "Code 80 (2,0 mm)",
+  "buildHeightMm": 3.2,
+  "ballast": {
+    "integrated": false
+  },
+  "joiner": "Peco SL-310 (auch für Code 55)",
+  "features": [
+    "Setrack: festes Gleissystem mit 22,5°-Teilung, Radien R1–R4 (228 / 263,5 / 298,5 / 333,4 mm), Standardlänge 87 mm",
+    "Streamline: Flexgleis (Holz- und Betonschwellen) und Weichen mit 12° bzw. 8° Herzstückwinkel, Electrofrog oder Insulfrog",
+    "Direkt mit Peco Code 55 verbindbar – gleiche Schienenoberkante und Verbinder (Herstellerangabe)"
+  ],
+  "accessories": {
+    "feeder": {
+      "article": "PL-82",
+      "name": "Schienenverbinder mit Anschlussdraht (4 Paar)"
+    },
+    "isolator": {
+      "article": "SL-311",
+      "name": "Isolier-Schienenverbinder (Packung)",
+      "packSize": 12
+    },
+    "turnoutDrive": {
+      "article": "PL-10",
+      "name": "Weichenantrieb Peco PL-10"
+    }
+  },
+  "sources": {
+    "src-manufacturer": {
+      "type": "MANUFACTURER",
+      "title": "Manufacturer catalog / technical specification"
+    },
+    "src-derived": {
+      "type": "DERIVED",
+      "title": "Derived geometrically from manufacturer dimensions"
+    },
+    "src-assumed": {
+      "type": "ASSUMED",
+      "title": "Assumed / approximated value (needs verification)"
+    }
+  },
+  "items": [
+    {
+      "id": "peco-code80-n:ST-1",
+      "article": "ST-1",
+      "name": "Gerade 87 mm (Standard)",
+      "kind": "STRAIGHT",
+      "group": "Setrack",
+      "parametric": {
+        "lengthMm": 87
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 87,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 87,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 87,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "peco-code80-n:ST-11",
+      "article": "ST-11",
+      "name": "Gerade 174 mm (doppelt)",
+      "kind": "STRAIGHT",
+      "group": "Setrack",
+      "parametric": {
+        "lengthMm": 174
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 174,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 174,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 174,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "peco-code80-n:ST-2",
+      "article": "ST-2",
+      "name": "Gerade 58 mm (kurz)",
+      "kind": "STRAIGHT",
+      "group": "Setrack",
+      "parametric": {
+        "lengthMm": 58
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 58,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 58,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 58,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "peco-code80-n:ST-10",
+      "article": "ST-10",
+      "name": "Anschlussgleis 87 mm (verdrahtet)",
+      "kind": "STRAIGHT",
+      "group": "Setrack",
+      "parametric": {
+        "lengthMm": 87
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 87,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 87,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 87,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "functionSymbol": "FEEDER"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Wie ST-1, mit angelöteten Anschlussdrähten."
+    },
+    {
+      "id": "peco-code80-n:ST-4",
+      "article": "ST-4",
+      "name": "Bogen R1 11,25° (228 mm, halb)",
+      "kind": "CURVE",
+      "group": "Setrack",
+      "parametric": {
+        "radiusMm": 228,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 44.480593,
+            "y": 4.380956,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 44.767695,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 228
+                },
+                "radiusMm": 228,
+                "startDeg": -90,
+                "sweepDeg": 11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "peco-code80-n:ST-3",
+      "article": "ST-3",
+      "name": "Bogen R1 22,5° (228 mm)",
+      "kind": "CURVE",
+      "group": "Setrack",
+      "parametric": {
+        "radiusMm": 228,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 87.251823,
+            "y": 17.355467,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 89.535391,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 228
+                },
+                "radiusMm": 228,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "peco-code80-n:ST-12",
+      "article": "ST-12",
+      "name": "Bogen R1 45° (228 mm, doppelt)",
+      "kind": "CURVE",
+      "group": "Setrack",
+      "parametric": {
+        "radiusMm": 228,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 161.220346,
+            "y": 66.779654,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 179.070781,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 228
+                },
+                "radiusMm": 228,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "peco-code80-n:ST-14",
+      "article": "ST-14",
+      "name": "Bogen R2 22,5° (263,5 mm)",
+      "kind": "CURVE",
+      "group": "Setrack",
+      "parametric": {
+        "radiusMm": 263.5,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 100.837084,
+            "y": 20.057743,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 103.476208,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 263.5
+                },
+                "radiusMm": 263.5,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "peco-code80-n:ST-15",
+      "article": "ST-15",
+      "name": "Bogen R2 45° (263,5 mm, doppelt)",
+      "kind": "CURVE",
+      "group": "Setrack",
+      "parametric": {
+        "radiusMm": 263.5,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 186.322637,
+            "y": 77.177363,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 206.952416,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 263.5
+                },
+                "radiusMm": 263.5,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "peco-code80-n:ST-16",
+      "article": "ST-16",
+      "name": "Bogen R3 22,5° (298,5 mm)",
+      "kind": "CURVE",
+      "group": "Setrack",
+      "parametric": {
+        "radiusMm": 298.5,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 114.231005,
+            "y": 22.72196,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 117.220676,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 298.5
+                },
+                "radiusMm": 298.5,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "peco-code80-n:ST-17",
+      "article": "ST-17",
+      "name": "Bogen R3 45° (298,5 mm, doppelt)",
+      "kind": "CURVE",
+      "group": "Setrack",
+      "parametric": {
+        "radiusMm": 298.5,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 211.071374,
+            "y": 87.428626,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 234.441352,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 298.5
+                },
+                "radiusMm": 298.5,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "peco-code80-n:ST-18",
+      "article": "ST-18",
+      "name": "Bogen R4 22,5° (333,4 mm)",
+      "kind": "CURVE",
+      "group": "Setrack",
+      "parametric": {
+        "radiusMm": 333.4,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 127.586656,
+            "y": 25.378564,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 130.925874,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 333.4
+                },
+                "radiusMm": 333.4,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "peco-code80-n:ST-19",
+      "article": "ST-19",
+      "name": "Bogen R4 45° (333,4 mm, doppelt)",
+      "kind": "CURVE",
+      "group": "Setrack",
+      "parametric": {
+        "radiusMm": 333.4,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 235.749401,
+            "y": 97.650599,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 261.851748,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 333.4
+                },
+                "radiusMm": 333.4,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "peco-code80-n:ST-6",
+      "article": "ST-6",
+      "name": "Weiche links R1 22,5° (87 mm)",
+      "kind": "TURNOUT",
+      "group": "Setrack",
+      "hand": "LEFT",
+      "mirrorArticle": "ST-5",
+      "parametric": {
+        "lengthMm": 87,
+        "radiusMm": 228,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 87,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 87.251823,
+            "y": 17.355467,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 87,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 87,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 89.535391,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 228
+                },
+                "radiusMm": 228,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge 87 mm, Radius 228 mm, 22,5° (Herstellerangaben) – Abzweig wie ein Bogen ST-3, mit Federweiche (Insulfrog)."
+    },
+    {
+      "id": "peco-code80-n:ST-5",
+      "article": "ST-5",
+      "name": "Weiche rechts R1 22,5° (87 mm)",
+      "kind": "TURNOUT",
+      "group": "Setrack",
+      "hand": "RIGHT",
+      "mirrorArticle": "ST-6",
+      "parametric": {
+        "lengthMm": 87,
+        "radiusMm": 228,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 87,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 87.251823,
+            "y": -17.355467,
+            "headingDeg": -22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 87,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 87,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 89.535391,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -228
+                },
+                "radiusMm": 228,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge 87 mm, Radius 228 mm, 22,5° (Herstellerangaben) – Abzweig wie ein Bogen ST-3, mit Federweiche (Insulfrog)."
+    },
+    {
+      "id": "peco-code80-n:ST-50",
+      "article": "ST-50",
+      "name": "Kreuzung kurz rechts 22,5° (87 mm)",
+      "kind": "CROSSING",
+      "group": "Setrack",
+      "parametric": {
+        "lengthMm": 87,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 87,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 3.31124,
+            "y": -16.646729,
+            "headingDeg": 202.5
+          },
+          {
+            "id": "d",
+            "x": 83.68876,
+            "y": 16.646729,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 87,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 87,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 87,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 3.31124,
+                  "y": -16.646729
+                },
+                "end": {
+                  "x": 83.68876,
+                  "y": 16.646729
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Länge 87 mm, Kreuzungswinkel 22,5° (Herstellerangaben); passt zur Weiche ST-5. Die genaue Lage des Kreuzungspunkts nennt Peco nicht – hier mittig angenommen."
+    },
+    {
+      "id": "peco-code80-n:ST-51",
+      "article": "ST-51",
+      "name": "Kreuzung kurz links 22,5° (87 mm)",
+      "kind": "CROSSING",
+      "group": "Setrack",
+      "parametric": {
+        "lengthMm": 87,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 87,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 3.31124,
+            "y": -16.646729,
+            "headingDeg": 202.5
+          },
+          {
+            "id": "d",
+            "x": 83.68876,
+            "y": 16.646729,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 87,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 87,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 87,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 3.31124,
+                  "y": -16.646729
+                },
+                "end": {
+                  "x": 83.68876,
+                  "y": 16.646729
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Länge 87 mm, Kreuzungswinkel 22,5° (Herstellerangaben); passt zur Weiche ST-6. Die genaue Lage des Kreuzungspunkts nennt Peco nicht – hier mittig angenommen."
+    },
+    {
+      "id": "peco-code80-n:ST-8",
+      "article": "ST-8",
+      "name": "Prellbock zum Aufstecken",
+      "kind": "BUFFER",
+      "group": "Sondergleise",
+      "parametric": {
+        "lengthMm": 20
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "a",
+            "lengthMm": 20,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 20,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-assumed",
+      "certainty": "ASSUMED",
+      "note": "Fertiger Prellbock, wird auf das Gleisende gesteckt (2 Stück je Packung). Im Plan als 20 mm langes Stück angenommen."
+    },
+    {
+      "id": "peco-code80-n:SL-300",
+      "article": "SL-300",
+      "name": "Flexgleis Code 80, Holzschwellen (Stange 914 mm)",
+      "kind": "STRAIGHT",
+      "group": "Variable Gleise",
+      "parametric": {
+        "lengthMm": 200
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 914,
+        "minRadiusMm": 230
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Frei verlegbar: Länge, Bogen oder „Verbinden mit …“ in der Auswahl. Stückliste in Stangen à 914 mm."
+    },
+    {
+      "id": "peco-code80-n:SL-303",
+      "article": "SL-303",
+      "name": "Flexgleis Code 80, Betonschwellen (Stange 914 mm)",
+      "kind": "STRAIGHT",
+      "group": "Variable Gleise",
+      "parametric": {
+        "lengthMm": 200
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 914,
+        "minRadiusMm": 230
+      },
+      "externalRefs": {
+        "replaces": [
+          "SL-302"
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Wie SL-300, mit Betonschwellen (früher SL-302). Stückliste in Stangen à 914 mm."
+    },
+    {
+      "id": "peco-code80-n:SL-E396",
+      "article": "SL-E396",
+      "name": "Weiche mittel links (123,7 mm, R457)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "hand": "LEFT",
+      "mirrorArticle": "SL-E395",
+      "parametric": {
+        "lengthMm": 123.7,
+        "radiusMm": 457,
+        "angleDeg": 12,
+        "branchExtensionMm": 29.33
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 123.7,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 123.704712,
+            "y": 16.084596,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 123.7,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 123.7,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 125.043856,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 457
+                },
+                "radiusMm": 457,
+                "startDeg": -90,
+                "sweepDeg": 12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 95.015643,
+                  "y": 9.986546
+                },
+                "end": {
+                  "x": 123.704712,
+                  "y": 16.084596
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFLICTING",
+      "note": "Länge 123,7 mm, Radius 457 mm, Herzstückwinkel 12° (Herstellerangaben). Geometrie angenähert: Bogen R457 bis 12°, danach gerade bis zum Weichenende. Auch als Insulfrog (SL-396). Antrieb z. B. PL-10. Einige Händler nennen 14° statt 12°."
+    },
+    {
+      "id": "peco-code80-n:SL-396",
+      "article": "SL-396",
+      "name": "Weiche mittel links (Insulfrog, 123,7 mm, R457)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "hand": "LEFT",
+      "mirrorArticle": "SL-395",
+      "parametric": {
+        "lengthMm": 123.7,
+        "radiusMm": 457,
+        "angleDeg": 12,
+        "branchExtensionMm": 29.33
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 123.7,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 123.704712,
+            "y": 16.084596,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 123.7,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 123.7,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 125.043856,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 457
+                },
+                "radiusMm": 457,
+                "startDeg": -90,
+                "sweepDeg": 12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 95.015643,
+                  "y": 9.986546
+                },
+                "end": {
+                  "x": 123.704712,
+                  "y": 16.084596
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFLICTING",
+      "note": "Insulfrog-Ausführung von SL-E396 (isoliertes Herzstück), gleiche Geometrie. Länge 123,7 mm, Radius 457 mm, Herzstückwinkel 12° (Herstellerangaben). Geometrie angenähert: Bogen R457 bis 12°, danach gerade bis zum Weichenende. Antrieb z. B. PL-10. Einige Händler nennen 14° statt 12°."
+    },
+    {
+      "id": "peco-code80-n:SL-E395",
+      "article": "SL-E395",
+      "name": "Weiche mittel rechts (123,7 mm, R457)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "hand": "RIGHT",
+      "mirrorArticle": "SL-E396",
+      "parametric": {
+        "lengthMm": 123.7,
+        "radiusMm": 457,
+        "angleDeg": 12,
+        "branchExtensionMm": 29.33
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 123.7,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 123.704712,
+            "y": -16.084596,
+            "headingDeg": -12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 123.7,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 123.7,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 125.043856,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -457
+                },
+                "radiusMm": 457,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 95.015643,
+                  "y": -9.986546
+                },
+                "end": {
+                  "x": 123.704712,
+                  "y": -16.084596
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFLICTING",
+      "note": "Länge 123,7 mm, Radius 457 mm, Herzstückwinkel 12° (Herstellerangaben). Geometrie angenähert: Bogen R457 bis 12°, danach gerade bis zum Weichenende. Auch als Insulfrog (SL-395). Antrieb z. B. PL-10. Einige Händler nennen 14° statt 12°."
+    },
+    {
+      "id": "peco-code80-n:SL-395",
+      "article": "SL-395",
+      "name": "Weiche mittel rechts (Insulfrog, 123,7 mm, R457)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "hand": "RIGHT",
+      "mirrorArticle": "SL-396",
+      "parametric": {
+        "lengthMm": 123.7,
+        "radiusMm": 457,
+        "angleDeg": 12,
+        "branchExtensionMm": 29.33
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 123.7,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 123.704712,
+            "y": -16.084596,
+            "headingDeg": -12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 123.7,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 123.7,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 125.043856,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -457
+                },
+                "radiusMm": 457,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 95.015643,
+                  "y": -9.986546
+                },
+                "end": {
+                  "x": 123.704712,
+                  "y": -16.084596
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFLICTING",
+      "note": "Insulfrog-Ausführung von SL-E395 (isoliertes Herzstück), gleiche Geometrie. Länge 123,7 mm, Radius 457 mm, Herzstückwinkel 12° (Herstellerangaben). Geometrie angenähert: Bogen R457 bis 12°, danach gerade bis zum Weichenende. Antrieb z. B. PL-10. Einige Händler nennen 14° statt 12°."
+    },
+    {
+      "id": "peco-code80-n:SL-E389",
+      "article": "SL-E389",
+      "name": "Weiche groß links (160,0 mm, R914)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "hand": "LEFT",
+      "mirrorArticle": "SL-E388",
+      "parametric": {
+        "lengthMm": 160,
+        "radiusMm": 914,
+        "angleDeg": 8,
+        "branchExtensionMm": 33.12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 160,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 160.001893,
+            "y": 13.504398,
+            "headingDeg": 8
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 160,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 160,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 160.738475,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 914
+                },
+                "radiusMm": 914,
+                "startDeg": -90,
+                "sweepDeg": 8
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 127.204214,
+                  "y": 8.894985
+                },
+                "end": {
+                  "x": 160.001893,
+                  "y": 13.504398
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge 160,0 mm, Radius 914 mm, Herzstückwinkel 8° (Herstellerangaben). Geometrie angenähert: Bogen R914 bis 8°, danach gerade bis zum Weichenende. Auch als Insulfrog (SL-389). Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code80-n:SL-389",
+      "article": "SL-389",
+      "name": "Weiche groß links (Insulfrog, 160,0 mm, R914)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "hand": "LEFT",
+      "mirrorArticle": "SL-388",
+      "parametric": {
+        "lengthMm": 160,
+        "radiusMm": 914,
+        "angleDeg": 8,
+        "branchExtensionMm": 33.12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 160,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 160.001893,
+            "y": 13.504398,
+            "headingDeg": 8
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 160,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 160,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 160.738475,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 914
+                },
+                "radiusMm": 914,
+                "startDeg": -90,
+                "sweepDeg": 8
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 127.204214,
+                  "y": 8.894985
+                },
+                "end": {
+                  "x": 160.001893,
+                  "y": 13.504398
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Insulfrog-Ausführung von SL-E389 (isoliertes Herzstück), gleiche Geometrie. Länge 160,0 mm, Radius 914 mm, Herzstückwinkel 8° (Herstellerangaben). Geometrie angenähert: Bogen R914 bis 8°, danach gerade bis zum Weichenende. Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code80-n:SL-E388",
+      "article": "SL-E388",
+      "name": "Weiche groß rechts (160,0 mm, R914)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "hand": "RIGHT",
+      "mirrorArticle": "SL-E389",
+      "parametric": {
+        "lengthMm": 160,
+        "radiusMm": 914,
+        "angleDeg": 8,
+        "branchExtensionMm": 33.12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 160,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 160.001893,
+            "y": -13.504398,
+            "headingDeg": -8
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 160,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 160,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 160.738475,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -914
+                },
+                "radiusMm": 914,
+                "startDeg": 90,
+                "sweepDeg": -8
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 127.204214,
+                  "y": -8.894985
+                },
+                "end": {
+                  "x": 160.001893,
+                  "y": -13.504398
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge 160,0 mm, Radius 914 mm, Herzstückwinkel 8° (Herstellerangaben). Geometrie angenähert: Bogen R914 bis 8°, danach gerade bis zum Weichenende. Auch als Insulfrog (SL-388). Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code80-n:SL-388",
+      "article": "SL-388",
+      "name": "Weiche groß rechts (Insulfrog, 160,0 mm, R914)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "hand": "RIGHT",
+      "mirrorArticle": "SL-389",
+      "parametric": {
+        "lengthMm": 160,
+        "radiusMm": 914,
+        "angleDeg": 8,
+        "branchExtensionMm": 33.12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 160,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 160.001893,
+            "y": -13.504398,
+            "headingDeg": -8
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 160,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 160,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 160.738475,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -914
+                },
+                "radiusMm": 914,
+                "startDeg": 90,
+                "sweepDeg": -8
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 127.204214,
+                  "y": -8.894985
+                },
+                "end": {
+                  "x": 160.001893,
+                  "y": -13.504398
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Insulfrog-Ausführung von SL-E388 (isoliertes Herzstück), gleiche Geometrie. Länge 160,0 mm, Radius 914 mm, Herzstückwinkel 8° (Herstellerangaben). Geometrie angenähert: Bogen R914 bis 8°, danach gerade bis zum Weichenende. Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code80-n:SL-E387",
+      "article": "SL-E387",
+      "name": "Bogenweiche links (160 mm, R457/R914)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "hand": "LEFT",
+      "mirrorArticle": "SL-E386",
+      "parametric": {
+        "radiusMm": 457,
+        "angleDeg": 18,
+        "outerRadiusMm": 914,
+        "outerAngleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 158.714434,
+            "y": 13.885714,
+            "headingDeg": 10
+          },
+          {
+            "id": "c",
+            "x": 141.220766,
+            "y": 22.367172,
+            "headingDeg": 18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 159.523094,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 914
+                },
+                "radiusMm": 914,
+                "startDeg": -90,
+                "sweepDeg": 10
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 143.570784,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 457
+                },
+                "radiusMm": 457,
+                "startDeg": -90,
+                "sweepDeg": 18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Bogenweiche: Länge 160 mm (ein Händler: 157 mm), Innenbogen R457, Außenbogen R914, Herzstückwinkel 8° (Herstellerangaben). Geometrie angenähert: innen R457 über 18°, außen R914 über 10° – bitte am Gleis prüfen. Auch als Insulfrog (SL-387). Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code80-n:SL-387",
+      "article": "SL-387",
+      "name": "Bogenweiche links (Insulfrog, 160 mm, R457/R914)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "hand": "LEFT",
+      "mirrorArticle": "SL-386",
+      "parametric": {
+        "radiusMm": 457,
+        "angleDeg": 18,
+        "outerRadiusMm": 914,
+        "outerAngleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 158.714434,
+            "y": 13.885714,
+            "headingDeg": 10
+          },
+          {
+            "id": "c",
+            "x": 141.220766,
+            "y": 22.367172,
+            "headingDeg": 18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 159.523094,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 914
+                },
+                "radiusMm": 914,
+                "startDeg": -90,
+                "sweepDeg": 10
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 143.570784,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 457
+                },
+                "radiusMm": 457,
+                "startDeg": -90,
+                "sweepDeg": 18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Insulfrog-Ausführung von SL-E387 (isoliertes Herzstück), gleiche Geometrie. Bogenweiche: Länge 160 mm (ein Händler: 157 mm), Innenbogen R457, Außenbogen R914, Herzstückwinkel 8° (Herstellerangaben). Geometrie angenähert: innen R457 über 18°, außen R914 über 10° – bitte am Gleis prüfen. Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code80-n:SL-E386",
+      "article": "SL-E386",
+      "name": "Bogenweiche rechts (160 mm, R457/R914)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "hand": "RIGHT",
+      "mirrorArticle": "SL-E387",
+      "parametric": {
+        "radiusMm": 457,
+        "angleDeg": 18,
+        "outerRadiusMm": 914,
+        "outerAngleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 158.714434,
+            "y": -13.885714,
+            "headingDeg": -10
+          },
+          {
+            "id": "c",
+            "x": 141.220766,
+            "y": -22.367172,
+            "headingDeg": -18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 159.523094,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -914
+                },
+                "radiusMm": 914,
+                "startDeg": 90,
+                "sweepDeg": -10
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 143.570784,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -457
+                },
+                "radiusMm": 457,
+                "startDeg": 90,
+                "sweepDeg": -18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Bogenweiche: Länge 160 mm (ein Händler: 157 mm), Innenbogen R457, Außenbogen R914, Herzstückwinkel 8° (Herstellerangaben). Geometrie angenähert: innen R457 über 18°, außen R914 über 10° – bitte am Gleis prüfen. Auch als Insulfrog (SL-386). Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code80-n:SL-386",
+      "article": "SL-386",
+      "name": "Bogenweiche rechts (Insulfrog, 160 mm, R457/R914)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "hand": "RIGHT",
+      "mirrorArticle": "SL-387",
+      "parametric": {
+        "radiusMm": 457,
+        "angleDeg": 18,
+        "outerRadiusMm": 914,
+        "outerAngleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 158.714434,
+            "y": -13.885714,
+            "headingDeg": -10
+          },
+          {
+            "id": "c",
+            "x": 141.220766,
+            "y": -22.367172,
+            "headingDeg": -18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 159.523094,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -914
+                },
+                "radiusMm": 914,
+                "startDeg": 90,
+                "sweepDeg": -10
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 143.570784,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -457
+                },
+                "radiusMm": 457,
+                "startDeg": 90,
+                "sweepDeg": -18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Insulfrog-Ausführung von SL-E386 (isoliertes Herzstück), gleiche Geometrie. Bogenweiche: Länge 160 mm (ein Händler: 157 mm), Innenbogen R457, Außenbogen R914, Herzstückwinkel 8° (Herstellerangaben). Geometrie angenähert: innen R457 über 18°, außen R914 über 10° – bitte am Gleis prüfen. Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code80-n:SL-E397",
+      "article": "SL-E397",
+      "name": "Y-Weiche mittel (127 mm, R762)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "parametric": {
+        "wye": true,
+        "lengthMm": 127,
+        "radiusMm": 762,
+        "angleDeg": 8
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 127,
+            "y": 7.019979,
+            "headingDeg": 4
+          },
+          {
+            "id": "c",
+            "x": 127,
+            "y": -7.019979,
+            "headingDeg": -4
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 127.223526,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 762
+                },
+                "radiusMm": 762,
+                "startDeg": -90,
+                "sweepDeg": 4
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 53.154433,
+                  "y": 1.856194
+                },
+                "end": {
+                  "x": 127,
+                  "y": 7.019979
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 127.223526,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -762
+                },
+                "radiusMm": 762,
+                "startDeg": 90,
+                "sweepDeg": -4
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 53.154433,
+                  "y": -1.856194
+                },
+                "end": {
+                  "x": 127,
+                  "y": -7.019979
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Symmetrische Y-Weiche: Länge 127 mm, Radius 762 mm, Herzstückwinkel 8° (Herstellerangaben) – jeder Strang biegt um 4° ab. Auch als Insulfrog (SL-397)."
+    },
+    {
+      "id": "peco-code80-n:SL-397",
+      "article": "SL-397",
+      "name": "Y-Weiche mittel (Insulfrog, 127 mm, R762)",
+      "kind": "TURNOUT",
+      "group": "Streamline",
+      "parametric": {
+        "wye": true,
+        "lengthMm": 127,
+        "radiusMm": 762,
+        "angleDeg": 8
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 127,
+            "y": 7.019979,
+            "headingDeg": 4
+          },
+          {
+            "id": "c",
+            "x": 127,
+            "y": -7.019979,
+            "headingDeg": -4
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 127.223526,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 762
+                },
+                "radiusMm": 762,
+                "startDeg": -90,
+                "sweepDeg": 4
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 53.154433,
+                  "y": 1.856194
+                },
+                "end": {
+                  "x": 127,
+                  "y": 7.019979
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 127.223526,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -762
+                },
+                "radiusMm": 762,
+                "startDeg": 90,
+                "sweepDeg": -4
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 53.154433,
+                  "y": -1.856194
+                },
+                "end": {
+                  "x": 127,
+                  "y": -7.019979
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Insulfrog-Ausführung von SL-E397 (isoliertes Herzstück), gleiche Geometrie. Symmetrische Y-Weiche: Länge 127 mm, Radius 762 mm, Herzstückwinkel 8° (Herstellerangaben) – jeder Strang biegt um 4° ab."
+    },
+    {
+      "id": "peco-code80-n:SL-393",
+      "article": "SL-393",
+      "name": "Kreuzung kurz 25° (91 mm)",
+      "kind": "CROSSING",
+      "group": "Streamline",
+      "parametric": {
+        "lengthMm": 91,
+        "angleDeg": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 91,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 4.262996,
+            "y": -19.229131,
+            "headingDeg": 205
+          },
+          {
+            "id": "d",
+            "x": 86.737004,
+            "y": 19.229131,
+            "headingDeg": 25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 91,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 91,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 91,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 4.262996,
+                  "y": -19.229131
+                },
+                "end": {
+                  "x": 86.737004,
+                  "y": 19.229131
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFLICTING",
+      "note": "Länge 91 mm, Kreuzungswinkel 25° (Herstellerangaben; manche Händler nennen die Code-55-Werte 104 mm/20°). Nur als Insulfrog."
+    },
+    {
+      "id": "peco-code80-n:SL-394",
+      "article": "SL-394",
+      "name": "Kreuzung lang 8° (187 mm)",
+      "kind": "CROSSING",
+      "group": "Streamline",
+      "parametric": {
+        "lengthMm": 187,
+        "angleDeg": 8
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 187,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0.909936,
+            "y": -13.012685,
+            "headingDeg": 188
+          },
+          {
+            "id": "d",
+            "x": 186.090064,
+            "y": 13.012685,
+            "headingDeg": 8
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 187,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 187,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 187,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0.909936,
+                  "y": -13.012685
+                },
+                "end": {
+                  "x": 186.090064,
+                  "y": 13.012685
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge 187 mm, Kreuzungswinkel 8° (Herstellerangaben). Mit zwei großen Weichen SL-E388/SL-E389 entsteht eine Abzweigung über das Nachbargleis. Nur als Insulfrog."
+    },
+    {
+      "id": "peco-code80-n:NB-55",
+      "article": "NB-55",
+      "name": "Drehscheibe NB-55 Bausatz (Brücke 151 mm)",
+      "kind": "TURNTABLE",
+      "group": "Drehscheiben",
+      "noRepeat": true,
+      "parametric": {
+        "bridgeLengthMm": 151,
+        "pitDiameterMm": 155,
+        "outerDiameterMm": 155,
+        "pitDepthMm": 25,
+        "stepDeg": 0,
+        "minSpacingDeg": 7.5,
+        "maxExits": 36,
+        "includedExits": 36
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "t0",
+            "x": 77.5,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "t15",
+            "x": 74.859252,
+            "y": 20.058476,
+            "headingDeg": 15
+          },
+          {
+            "id": "t30",
+            "x": 67.116969,
+            "y": 38.75,
+            "headingDeg": 30
+          },
+          {
+            "id": "t180",
+            "x": -77.5,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 151,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -75.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 75.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 77.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 75.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "t15",
+            "to": "t15",
+            "lengthMm": 2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 74.859252,
+                  "y": 20.058476
+                },
+                "end": {
+                  "x": 72.9274,
+                  "y": 19.540838
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "t30",
+            "to": "t30",
+            "lengthMm": 2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 67.116969,
+                  "y": 38.75
+                },
+                "end": {
+                  "x": 65.384918,
+                  "y": 37.75
+                }
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -77.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": -75.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "turntable": {
+        "bridgeLengthMm": 151,
+        "pitDiameterMm": 155,
+        "outerDiameterMm": 155,
+        "pitDepthMm": 25,
+        "stepDeg": 0,
+        "minSpacingDeg": 7.5,
+        "maxExits": 36,
+        "includedExits": 36,
+        "defaultExitsDeg": [
+          0,
+          15,
+          30,
+          180
+        ],
+        "squarePlate": false
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Hand-Drehscheibe (Bausatz, optional motorisierbar) mit frei steckbaren Abgängen direkt am Grubenrand. Einbau-Ø 155 mm."
+    }
+  ]
+}

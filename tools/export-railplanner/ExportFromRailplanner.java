@@ -1,0 +1,1214 @@
+import de.gleisplaner.core.catalog.Catalog;
+import de.gleisplaner.core.catalog.ConnectorDef;
+import de.gleisplaner.core.catalog.Look;
+import de.gleisplaner.core.catalog.PathDef;
+import de.gleisplaner.core.catalog.TrackKind;
+import de.gleisplaner.core.catalog.TrackType;
+import de.gleisplaner.core.catalog.TrackTypeFactory;
+import de.gleisplaner.core.catalog.TurntableSpec;
+import de.gleisplaner.core.geometry.Segment;
+import de.gleisplaner.core.geometry.Vec2;
+import de.gleisplaner.core.json.MiniJson;
+import de.gleisplaner.core.plan.CustomTrack;
+
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+
+/**
+ * Reproducible exporter from railplanner (track-core) resources and test plans
+ * into OpenModelRail (omrail) v0.1 JSON files.
+ *
+ * Usage:
+ *   java -cp <track-core.jar> ExportFromRailplanner.java <railplannerRoot> <openmodelrailRoot>
+ */
+public final class ExportFromRailplanner {
+
+    private static final String OMRAIL_VERSION = "0.1.0";
+    private static final String SCHEMA_BASE = "https://openmodelrail.org/schema/v0.1/";
+
+    private static final List<String> TRACK_CATALOGS = List.of(
+            "minitrix-n",
+            "minitrix-beton-n",
+            "fleischmann-n",
+            "fleischmann-piccolo-n",
+            "peco-code55-n",
+            "peco-code80-n",
+            "kato-unitrack-n"
+    );
+
+    private static final List<String> VEHICLE_CATALOGS = List.of(
+            "minitrix-n",
+            "fleischmann-n"
+    );
+
+    private static final Set<String> NON_PARAMETRIC_KEYS = Set.of(
+            "article", "price", "kind", "name", "group", "hand", "mirror", "note",
+            "source", "certainty", "symbol", "look", "flex", "adjust", "bedCut",
+            "replaces", "driveIncluded", "noRepeat", "code"
+    );
+
+    public static void main(String[] args) throws Exception {
+        if (args.length != 2) {
+            System.err.println("Usage: ExportFromRailplanner <railplannerRoot> <openmodelrailRoot>");
+            System.exit(1);
+        }
+        Path railplannerRoot = Path.of(args[0]).toAbsolutePath().normalize();
+        Path outRoot = Path.of(args[1]).toAbsolutePath().normalize();
+        Path resRoot = railplannerRoot.resolve("track-core/src/main/resources");
+
+        Map<String, Map<String, Map<String, List<String>>>> aliasesByCatalog = loadAliases(resRoot.resolve("import-aliases.tsv"));
+
+        Map<String, Catalog> loadedCatalogs = new LinkedHashMap<>();
+        int totalTrackItems = 0;
+        for (String id : TRACK_CATALOGS) {
+            Path srcPath = resRoot.resolve("catalogs/" + id + ".json");
+            String rawJson = Files.readString(srcPath, StandardCharsets.UTF_8);
+            Catalog catalog = Catalog.parse(rawJson);
+            loadedCatalogs.put(id, catalog);
+            @SuppressWarnings("unchecked")
+            Map<String, Object> rawRoot = (Map<String, Object>) MiniJson.parse(rawJson);
+            Map<String, Object> exported = exportTrackCatalog(catalog, rawRoot, aliasesByCatalog.getOrDefault(id, Map.of()));
+            writeJson(outRoot.resolve("data/tracks/" + id + ".omrail.json"), exported);
+            totalTrackItems += catalog.types().size();
+        }
+        System.out.printf("Exported %d track catalogs (%d items).%n", TRACK_CATALOGS.size(), totalTrackItems);
+
+        exportCompatibility(resRoot.resolve("catalogs/compat.json"), outRoot.resolve("data/tracks/compatibility.omrail.json"));
+        System.out.println("Exported track compatibility matrix.");
+
+        int totalVehicles = 0;
+        for (String id : VEHICLE_CATALOGS) {
+            Path srcPath = resRoot.resolve("vehicles/" + id + ".json");
+            String rawJson = Files.readString(srcPath, StandardCharsets.UTF_8);
+            @SuppressWarnings("unchecked")
+            Map<String, Object> rawRoot = (Map<String, Object>) MiniJson.parse(rawJson);
+            Map<String, Object> exported = exportVehicleCatalog(rawRoot);
+            @SuppressWarnings("unchecked")
+            List<?> articles = (List<?>) exported.get("articles");
+            totalVehicles += articles.size();
+            writeJson(outRoot.resolve("data/vehicles/" + id + ".omrail.json"), exported);
+        }
+        System.out.printf("Exported %d vehicle catalogs (%d articles).%n", VEHICLE_CATALOGS.size(), totalVehicles);
+
+        exportLayout(
+                railplannerRoot.resolve("testplans/05-digital-run-trains.json"),
+                outRoot.resolve("data/layouts/demo-digital-oval.omrail.json"),
+                "demo-digital-oval",
+                List.of("topology", "digital", "rolling-stock"),
+                loadedCatalogs
+        );
+        exportLayout(
+                railplannerRoot.resolve("testplans/01-track-mixed-custom.json"),
+                outRoot.resolve("data/layouts/demo-mixed-tracks.omrail.json"),
+                "demo-mixed-tracks",
+                List.of("topology"),
+                loadedCatalogs
+        );
+        System.out.println("Exported 2 reference layouts.");
+    }
+
+    /** catalogId -> article -> formatKey -> list of legacy/external article codes */
+    private static Map<String, Map<String, Map<String, List<String>>>> loadAliases(Path tsvPath) throws IOException {
+        Map<String, Map<String, Map<String, List<String>>>> result = new LinkedHashMap<>();
+        if (!Files.exists(tsvPath)) return result;
+        for (String rawLine : Files.readAllLines(tsvPath, StandardCharsets.UTF_8)) {
+            String line = rawLine.trim();
+            if (line.isEmpty() || line.startsWith("#")) continue;
+            String[] parts = line.split("\t");
+            if (parts.length < 4) continue;
+            String scope = parts[0].trim();
+            if ("anyrail-lib".equals(scope)) continue;
+            String catalogId = parts[1].trim();
+            String fromCode = parts[2].trim();
+            String[] targets = parts[3].split(",");
+            String[] formats = "*".equals(scope) ? new String[]{"legacy"} : scope.split(",");
+            for (String targetRaw : targets) {
+                String target = targetRaw.trim();
+                if (target.isEmpty()) continue;
+                for (String fmtRaw : formats) {
+                    String fmt = fmtRaw.trim();
+                    result.computeIfAbsent(catalogId, k -> new LinkedHashMap<>())
+                            .computeIfAbsent(target, k -> new LinkedHashMap<>())
+                            .computeIfAbsent(fmt, k -> new ArrayList<>());
+                    List<String> list = result.get(catalogId).get(target).get(fmt);
+                    if (!list.contains(fromCode)) list.add(fromCode);
+                }
+            }
+        }
+        return result;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> exportTrackCatalog(
+            Catalog catalog,
+            Map<String, Object> rawRoot,
+            Map<String, Map<String, List<String>>> catalogAliases
+    ) {
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("$schema", SCHEMA_BASE + "track-system.schema.json");
+        out.put("omrail", OMRAIL_VERSION);
+        out.put("kind", "track-system");
+        out.put("id", catalog.id());
+        out.put("name", catalog.name());
+        out.put("lang", "de");
+        out.put("license", "CC0-1.0");
+
+        Catalog.Info info = catalog.info();
+        if (info != null && info.maker() != null) {
+            out.put("maker", info.maker());
+        }
+        out.put("scale", mapScaleCode(catalog.scale()));
+        out.put("scaleRatio", parseScaleRatio(catalog.scale()));
+        out.put("gaugeMm", round(catalog.gaugeMm()));
+        out.put("powerSystem", "2L-DC");
+        if (catalog.trackSpacingMm() > 0) {
+            out.put("trackSpacingMm", round(catalog.trackSpacingMm()));
+        }
+        if (info != null) {
+            if (info.profile() != null) out.put("railProfile", info.profile());
+            out.put("buildHeightMm", round(info.buildMm()));
+            Catalog.Trackbed tb = catalog.trackbed();
+            if (tb != null) {
+                Map<String, Object> ballast = new LinkedHashMap<>();
+                ballast.put("integrated", true);
+                ballast.put("heightMm", round(tb.heightMm()));
+                ballast.put("widthMm", round(tb.widthMm()));
+                if (tb.note() != null) ballast.put("note", tb.note());
+                out.put("ballast", ballast);
+            } else if (info.bedMm() != null) {
+                Map<String, Object> ballast = new LinkedHashMap<>();
+                ballast.put("integrated", info.bedMm() > 0);
+                ballast.put("heightMm", round(info.bedMm()));
+                out.put("ballast", ballast);
+            } else {
+                Map<String, Object> ballast = new LinkedHashMap<>();
+                ballast.put("integrated", false);
+                out.put("ballast", ballast);
+            }
+            if (info.joiner() != null) out.put("joiner", info.joiner());
+            if (info.features() != null && !info.features().isEmpty()) {
+                out.put("features", info.features());
+            }
+        }
+
+        if (!catalog.accessories().isEmpty()) {
+            Map<String, Object> accOut = new LinkedHashMap<>();
+            catalog.accessories().forEach((k, v) -> {
+                Map<String, Object> a = new LinkedHashMap<>();
+                a.put("article", v.article());
+                a.put("name", v.name());
+                if (v.pack() > 1) a.put("packSize", v.pack());
+                accOut.put(k, a);
+            });
+            out.put("accessories", accOut);
+        }
+
+        Map<String, Map<String, Object>> rawItemsByArticle = new LinkedHashMap<>();
+        List<Object> rawItems = (List<Object>) rawRoot.get("items");
+        for (Object o : rawItems) {
+            Map<String, Object> it = (Map<String, Object>) o;
+            rawItemsByArticle.put((String) it.get("article"), it);
+        }
+
+        Set<String> usedSourceTypes = new LinkedHashSet<>();
+        if (info != null && info.sources() != null) {
+            for (Catalog.SourceNote sn : info.sources()) {
+                usedSourceTypes.add(sn.source());
+            }
+        }
+        for (TrackType tt : catalog.types()) {
+            Catalog.Provenance prov = catalog.provenance(tt.article());
+            if (prov != null) usedSourceTypes.add(prov.source());
+        }
+
+        Map<String, Object> sources = new LinkedHashMap<>();
+        for (String st : usedSourceTypes) {
+            sources.put(sourceIdForType(st), buildTrackSourceEntry(st));
+        }
+        if (!sources.isEmpty()) {
+            out.put("sources", sources);
+        }
+
+        List<Object> itemsOut = new ArrayList<>();
+        for (TrackType tt : catalog.types()) {
+            Map<String, Object> rawItem = rawItemsByArticle.get(tt.article());
+            itemsOut.add(exportTrackItem(
+                    catalog.id(),
+                    tt,
+                    rawItem,
+                    catalog.provenance(tt.article()),
+                    catalog.flex(tt.article()),
+                    catalog.adjust(tt.article()),
+                    catalog.bedCut(tt.article()),
+                    catalog.code(tt.article()),
+                    catalog.driveIncluded(tt.article()),
+                    catalog.noRepeat(tt.article()),
+                    catalogAliases.get(tt.article())
+            ));
+        }
+        out.put("items", itemsOut);
+        return out;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> exportTrackItem(
+            String catalogId,
+            TrackType tt,
+            Map<String, Object> rawItem,
+            Catalog.Provenance prov,
+            Catalog.FlexSpec flex,
+            Catalog.AdjustSpec adjust,
+            Catalog.BedCut bedCut,
+            String code,
+            boolean driveIncluded,
+            boolean noRepeat,
+            Map<String, List<String>> itemAliases
+    ) {
+        Map<String, Object> item = new LinkedHashMap<>();
+        item.put("id", catalogId + ":" + tt.article());
+        item.put("article", tt.article());
+        item.put("name", tt.name());
+        item.put("kind", mapTrackKind(tt.kind(), rawItem));
+        if (tt.group() != null && !tt.group().isBlank()) item.put("group", tt.group());
+        if (tt.hand() != null) item.put("hand", tt.hand());
+        if (tt.mirror() != null) item.put("mirrorArticle", tt.mirror());
+        if (tt.isDouble()) item.put("doubleTrack", true);
+        if (noRepeat) item.put("noRepeat", true);
+
+        if (rawItem != null) {
+            Map<String, Object> parametric = extractParametric(rawItem);
+            if (!parametric.isEmpty()) item.put("parametric", parametric);
+        }
+
+        item.put("geometry", buildTrackGeometry(tt));
+
+        if (flex != null) {
+            Map<String, Object> f = new LinkedHashMap<>();
+            f.put("pieceLengthMm", round(flex.pieceLengthMm()));
+            f.put("minRadiusMm", round(flex.minRadiusMm()));
+            item.put("flex", f);
+        }
+        if (adjust != null) {
+            Map<String, Object> a = new LinkedHashMap<>();
+            a.put("minLengthMm", round(adjust.minMm()));
+            a.put("maxLengthMm", round(adjust.maxMm()));
+            item.put("adjustable", a);
+        }
+        if (tt.turntable() != null) {
+            item.put("turntable", buildTurntable(tt.turntable()));
+        }
+        if (bedCut != null) {
+            Map<String, Object> bc = new LinkedHashMap<>();
+            bc.put("side", bedCut.side());
+            if (Double.isFinite(bedCut.lengthMm())) bc.put("lengthMm", round(bedCut.lengthMm()));
+            item.put("bedCut", bc);
+        }
+
+        Map<String, Object> electric = buildElectricSpec(tt, driveIncluded);
+        if (!electric.isEmpty()) item.put("electric", electric);
+
+        if (tt.look() != null) {
+            item.put("structure", buildStructureSpec(tt.look()));
+        }
+
+        Map<String, Object> extRefs = new LinkedHashMap<>();
+        if (code != null && !code.isBlank()) extRefs.put("manufacturerCode", code);
+        if (rawItem != null && rawItem.get("replaces") instanceof List<?> replaces && !replaces.isEmpty()) {
+            List<String> list = new ArrayList<>();
+            for (Object r : replaces) list.add(String.valueOf(r));
+            extRefs.put("replaces", list);
+        }
+        if (itemAliases != null && !itemAliases.isEmpty()) {
+            itemAliases.forEach((fmt, codes) -> {
+                if (codes.size() == 1) extRefs.put(fmt, codes.get(0));
+                else extRefs.put(fmt, codes);
+            });
+        }
+        if (!extRefs.isEmpty()) item.put("externalRefs", extRefs);
+
+        if (prov != null) {
+            item.put("src", sourceIdForType(prov.source()));
+            item.put("certainty", prov.certainty());
+        }
+        if (tt.note() != null && !tt.note().isBlank()) item.put("note", tt.note());
+        return item;
+    }
+
+    private static String mapTrackKind(TrackKind kind, Map<String, Object> rawItem) {
+        if (kind == TrackKind.TURNOUT && rawItem != null && Boolean.TRUE.equals(rawItem.get("threeWay"))) {
+            return "THREE_WAY";
+        }
+        return kind.name();
+    }
+
+    private static Map<String, Object> extractParametric(Map<String, Object> rawItem) {
+        Map<String, Object> p = new LinkedHashMap<>();
+        rawItem.forEach((k, v) -> {
+            if (NON_PARAMETRIC_KEYS.contains(k)) return;
+            if (v instanceof Number n) {
+                p.put(renameParamKey(k), round(n.doubleValue()));
+            } else if (v instanceof Boolean b) {
+                p.put(k, b);
+            } else if (v instanceof String s) {
+                p.put(k, s);
+            }
+        });
+        return p;
+    }
+
+    private static String renameParamKey(String key) {
+        return switch (key) {
+            case "length" -> "lengthMm";
+            case "length2" -> "length2Mm";
+            case "radius" -> "radiusMm";
+            case "radius2" -> "radius2Mm";
+            case "outerRadius" -> "outerRadiusMm";
+            case "innerRadius" -> "innerRadiusMm";
+            case "leftRadius" -> "leftRadiusMm";
+            case "rightRadius" -> "rightRadiusMm";
+            case "angle" -> "angleDeg";
+            case "angle2" -> "angle2Deg";
+            case "outerAngle" -> "outerAngleDeg";
+            case "innerAngle" -> "innerAngleDeg";
+            case "leftAngle" -> "leftAngleDeg";
+            case "rightAngle" -> "rightAngleDeg";
+            case "branchExtension" -> "branchExtensionMm";
+            case "innerStraight" -> "innerStraightMm";
+            case "bridgeLength" -> "bridgeLengthMm";
+            case "pitDiameter" -> "pitDiameterMm";
+            case "outerDiameter" -> "outerDiameterMm";
+            case "pitDepth" -> "pitDepthMm";
+            case "crossAt" -> "crossAtMm";
+            case "crossAt2" -> "crossAt2Mm";
+            case "stagger" -> "staggerMm";
+            default -> key;
+        };
+    }
+
+    private static Map<String, Object> buildTrackGeometry(TrackType tt) {
+        Map<String, Object> geo = new LinkedHashMap<>();
+        List<Object> ports = new ArrayList<>();
+        for (ConnectorDef c : tt.connectors()) {
+            Map<String, Object> p = new LinkedHashMap<>();
+            p.put("id", c.id());
+            p.put("x", round(c.pos().x()));
+            p.put("y", round(c.pos().y()));
+            p.put("headingDeg", round(c.dirDeg()));
+            ports.add(p);
+        }
+        geo.put("ports", ports);
+
+        List<Object> paths = new ArrayList<>();
+        int idx = 0;
+        for (PathDef pd : tt.paths()) {
+            Map<String, Object> p = new LinkedHashMap<>();
+            p.put("id", "p" + idx++);
+            p.put("from", pd.from());
+            p.put("to", pd.to());
+            p.put("lengthMm", round(pd.length()));
+            List<Object> segs = new ArrayList<>();
+            for (Segment seg : pd.segments()) {
+                segs.add(exportSegment(seg));
+            }
+            p.put("segments", segs);
+            paths.add(p);
+        }
+        geo.put("paths", paths);
+
+        List<Object> states = buildTrackStates(tt);
+        if (!states.isEmpty()) {
+            geo.put("states", states);
+        }
+        return geo;
+    }
+
+    private static List<Object> buildTrackStates(TrackType tt) {
+        List<Object> states = new ArrayList<>();
+        int n = tt.paths().size();
+        if (tt.kind() == TrackKind.TURNOUT && n >= 2) {
+            if (n == 2) {
+                states.add(stateObj("straight", "Straight / Main", List.of(0)));
+                states.add(stateObj("diverging", "Diverging / Branch", List.of(1)));
+            } else {
+                for (int i = 0; i < n; i++) {
+                    PathDef pd = tt.paths().get(i);
+                    states.add(stateObj("path-" + i, pd.from() + " to " + pd.to(), List.of(i)));
+                }
+            }
+        } else if (tt.kind() == TrackKind.DOUBLE_SLIP && n == 4) {
+            states.add(stateObj("straight", "Straight (both routes)", List.of(0, 1)));
+            states.add(stateObj("curved", "Diverging (both slip routes)", List.of(2, 3)));
+            for (int i = 0; i < n; i++) {
+                PathDef pd = tt.paths().get(i);
+                states.add(stateObj(pd.from() + "-" + pd.to(), pd.from() + " to " + pd.to(), List.of(i)));
+            }
+        }
+        return states;
+    }
+
+    private static Map<String, Object> stateObj(String id, String name, List<Integer> activePaths) {
+        Map<String, Object> s = new LinkedHashMap<>();
+        s.put("id", id);
+        s.put("name", name);
+        s.put("activePaths", activePaths);
+        return s;
+    }
+
+    private static Map<String, Object> exportSegment(Segment seg) {
+        Map<String, Object> s = new LinkedHashMap<>();
+        if (seg instanceof Segment.Line l) {
+            s.put("type", "line");
+            s.put("start", vec2(l.start()));
+            s.put("end", vec2(l.end()));
+        } else if (seg instanceof Segment.Arc a) {
+            s.put("type", "arc");
+            s.put("center", vec2(a.center()));
+            s.put("radiusMm", round(a.radius()));
+            s.put("startDeg", round(a.startDeg()));
+            s.put("sweepDeg", round(a.sweepDeg()));
+        } else {
+            throw new IllegalArgumentException("Unsupported segment type: " + seg.getClass());
+        }
+        return s;
+    }
+
+    private static Map<String, Object> vec2(Vec2 v) {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("x", round(v.x()));
+        m.put("y", round(v.y()));
+        return m;
+    }
+
+    private static Map<String, Object> buildTurntable(TurntableSpec ts) {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("bridgeLengthMm", round(ts.bridgeLengthMm()));
+        m.put("pitDiameterMm", round(ts.pitDiameterMm()));
+        m.put("outerDiameterMm", round(ts.outerDiameterMm()));
+        m.put("pitDepthMm", round(ts.pitDepthMm()));
+        m.put("stepDeg", round(ts.stepDeg()));
+        m.put("minSpacingDeg", round(ts.minSpacingDeg()));
+        m.put("maxExits", ts.maxExits());
+        m.put("includedExits", ts.includedExits());
+        List<Object> defaults = new ArrayList<>();
+        for (Double d : ts.defaultExitsDeg()) defaults.add(round(d));
+        m.put("defaultExitsDeg", defaults);
+        m.put("squarePlate", ts.squarePlate());
+        if (ts.extensionArticle() != null && !ts.extensionArticle().isBlank()) {
+            m.put("extensionArticle", ts.extensionArticle());
+            m.put("extensionPack", ts.extensionPack());
+        }
+        return m;
+    }
+
+    private static Map<String, Object> buildElectricSpec(TrackType tt, boolean driveIncluded) {
+        Map<String, Object> e = new LinkedHashMap<>();
+        if (tt.note() != null && tt.note().toLowerCase(Locale.ROOT).contains("polarisiert")) {
+            e.put("frogType", "POLARIZED");
+        }
+        if (driveIncluded) {
+            e.put("driveIncluded", true);
+        }
+        if (tt.kind() == TrackKind.TURNOUT) {
+            e.put("driveAddresses", tt.paths().size() > 2 ? 2 : 1);
+        } else if (tt.kind() == TrackKind.DOUBLE_SLIP) {
+            e.put("driveAddresses", 2);
+        }
+        if (tt.symbol() != null) {
+            String sym = switch (tt.symbol().toLowerCase(Locale.ROOT)) {
+                case "feeder" -> "FEEDER";
+                case "isolator" -> "ISOLATOR";
+                case "uncoupler" -> "UNCOUPLER";
+                case "contact" -> "CONTACT";
+                case "sensor" -> "SENSOR";
+                default -> null;
+            };
+            if (sym != null) e.put("functionSymbol", sym);
+        }
+        return e;
+    }
+
+    private static Map<String, Object> buildStructureSpec(Look look) {
+        Map<String, Object> s = new LinkedHashMap<>();
+        s.put("kind", look.kind());
+        if (look.color() != null) s.put("colorHex", look.color());
+        if (look.road() != null) s.put("roadWidthMm", round(look.road()));
+        if (look.barriers() != null) s.put("barriers", look.barriers());
+        return s;
+    }
+
+    private static String sourceIdForType(String sourceType) {
+        return "src-" + sourceType.toLowerCase(Locale.ROOT).replace('_', '-');
+    }
+
+    private static Map<String, Object> buildTrackSourceEntry(String sourceType) {
+        Map<String, Object> s = new LinkedHashMap<>();
+        s.put("type", sourceType);
+        String title = switch (sourceType) {
+            case "MANUFACTURER" -> "Manufacturer catalog / technical specification";
+            case "DEALER" -> "Retailer / dealer specification";
+            case "FORUM" -> "Model railway community forum report";
+            case "DERIVED" -> "Derived geometrically from manufacturer dimensions";
+            case "ASSUMED" -> "Assumed / approximated value (needs verification)";
+            default -> "Other reference source";
+        };
+        s.put("title", title);
+        return s;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void exportCompatibility(Path srcPath, Path dstPath) throws IOException {
+        Map<String, Object> raw = (Map<String, Object>) MiniJson.parse(Files.readString(srcPath, StandardCharsets.UTF_8));
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("$schema", SCHEMA_BASE + "compatibility.schema.json");
+        out.put("omrail", OMRAIL_VERSION);
+        out.put("kind", "track-compatibility");
+        out.put("id", "spur-n-compatibility");
+        out.put("lang", "de");
+        out.put("license", "CC0-1.0");
+        if (raw.get("note") instanceof String note) out.put("note", note);
+
+        List<Object> pairsOut = new ArrayList<>();
+        for (Object o : (List<Object>) raw.get("pairs")) {
+            Map<String, Object> p = (Map<String, Object>) o;
+            Map<String, Object> po = new LinkedHashMap<>();
+            po.put("systemA", p.get("a"));
+            po.put("systemB", p.get("b"));
+            String kind = String.valueOf(p.get("kind")).toLowerCase(Locale.ROOT);
+            po.put("compatibility", switch (kind) {
+                case "direct" -> "DIRECT";
+                case "adapter" -> "ADAPTER";
+                case "none" -> "INCOMPATIBLE";
+                default -> throw new IllegalArgumentException("Unknown compatibility kind: " + kind);
+            });
+            if (p.get("adapter") instanceof String adapter && !adapter.isBlank()) {
+                po.put("adapterNote", adapter);
+            }
+            if (p.get("note") instanceof String pNote && !pNote.isBlank()) {
+                po.put("note", pNote);
+            }
+            pairsOut.add(po);
+        }
+        out.put("pairs", pairsOut);
+        writeJson(dstPath, out);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> exportVehicleCatalog(Map<String, Object> rawRoot) {
+        String id = (String) rawRoot.get("id");
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("$schema", SCHEMA_BASE + "vehicle-catalog.schema.json");
+        out.put("omrail", OMRAIL_VERSION);
+        out.put("kind", "vehicle-catalog");
+        out.put("id", id);
+        out.put("name", rawRoot.get("name"));
+        out.put("lang", "de");
+        out.put("license", "CC0-1.0");
+        if (rawRoot.get("maker") instanceof String maker) out.put("maker", maker);
+        out.put("scale", "N");
+        out.put("scaleRatio", 160);
+        out.put("gaugeMm", 9.0);
+        out.put("powerSystem", "2L-DC");
+        if (rawRoot.get("note") instanceof String note) out.put("note", note);
+        if (rawRoot.get("defaults") instanceof Map<?, ?> def && !def.isEmpty()) {
+            out.put("defaults", def);
+        }
+
+        // Sources (intentionally omit priceNote for CC0 hygiene)
+        Map<String, Object> sourcesOut = new LinkedHashMap<>();
+        Map<String, Object> rawSources = (Map<String, Object>) rawRoot.getOrDefault("sources", Map.of());
+        rawSources.forEach((k, v) -> {
+            Map<String, Object> s = (Map<String, Object>) v;
+            Map<String, Object> so = new LinkedHashMap<>();
+            String type = String.valueOf(s.get("type"));
+            if ("USER_REPORT".equals(type)) type = "COMMUNITY_REPORT";
+            else if ("USER_MEASURED".equals(type)) type = "COMMUNITY_MEASURED";
+            so.put("type", type);
+            if (s.get("kind") instanceof String sk) so.put("kind", sk);
+            so.put("title", s.get("title"));
+            if (s.get("maker") instanceof String sm) so.put("maker", sm);
+            if (s.get("date") != null) so.put("date", String.valueOf(s.get("date")));
+            if (s.get("url") instanceof String su) so.put("url", su);
+            if (s.get("file") instanceof String sf) so.put("file", sf);
+            sourcesOut.put(k, so);
+        });
+        out.put("sources", sourcesOut);
+
+        List<Object> articlesOut = new ArrayList<>();
+        for (Object o : (List<Object>) rawRoot.get("articles")) {
+            Map<String, Object> a = (Map<String, Object>) o;
+            articlesOut.add(exportVehicleArticle(id, a));
+        }
+        out.put("articles", articlesOut);
+        return out;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> exportVehicleArticle(String catalogId, Map<String, Object> a) {
+        String art = String.valueOf(a.get("article"));
+        Map<String, Object> ao = new LinkedHashMap<>();
+        ao.put("id", catalogId + ":" + art);
+        ao.put("article", art);
+        ao.put("name", a.get("name"));
+
+        if (a.get("ean") != null) {
+            String ean = String.valueOf(a.get("ean")).replaceAll("[\\s-]", "");
+            if (ean.matches("[0-9]{8,14}")) ao.put("ean", ean);
+        }
+        if (a.get("family") instanceof String fam && !fam.isBlank()) ao.put("family", fam);
+        if (a.get("status") instanceof String st && !st.isBlank()) ao.put("status", st);
+        if (a.get("setLengthMm") instanceof Number sl) ao.put("setLengthMm", round(sl.doubleValue()));
+        if (Boolean.TRUE.equals(a.get("fixed"))) ao.put("fixedConsist", true);
+        if (Boolean.TRUE.equals(a.get("perUnit"))) ao.put("soldPerUnit", true);
+        if (a.get("complements") instanceof List<?> cl && !cl.isEmpty()) {
+            ao.put("complements", cl);
+        }
+
+        List<Object> unitsOut = new ArrayList<>();
+        for (Object uo : (List<Object>) a.get("units")) {
+            unitsOut.add(exportVehicleUnit((Map<String, Object>) uo));
+        }
+        ao.put("units", unitsOut);
+
+        ao.put("src", a.get("src"));
+
+        // Strip price provenance entries for CC0 hygiene
+        if (a.get("prov") instanceof Map<?, ?> pm && !pm.isEmpty()) {
+            Map<String, Object> provOut = new LinkedHashMap<>();
+            ((Map<String, Object>) pm).forEach((k, v) -> {
+                if ("price".equals(k)) return;
+                String sid = v instanceof Map<?, ?> vm ? String.valueOf(vm.get("src")) : String.valueOf(v);
+                provOut.put(k, sid);
+            });
+            if (!provOut.isEmpty()) ao.put("prov", provOut);
+        }
+
+        if (a.get("certainty") instanceof String cert) ao.put("certainty", cert);
+        if (a.get("docs") instanceof List<?> dl && !dl.isEmpty()) ao.put("docs", dl);
+        return ao;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> exportVehicleUnit(Map<String, Object> u) {
+        Map<String, Object> uo = new LinkedHashMap<>();
+        if (u.get("name") instanceof String name && !name.isBlank()) uo.put("name", name);
+        if (u.get("kind") instanceof String kind) uo.put("kind", kind);
+        if (u.get("category") instanceof String cat) uo.put("category", cat);
+        if (u.get("traction") instanceof String tr) uo.put("traction", tr);
+        if (u.get("railway") instanceof String rw) uo.put("railway", rw);
+        if (u.get("era") instanceof String era) uo.put("era", era);
+        if (u.get("lengthMm") instanceof Number ln) uo.put("lengthMm", round(ln.doubleValue()));
+        if (u.get("count") instanceof Number cnt) uo.put("count", cnt.intValue());
+        if (u.get("vmaxKmh") instanceof Number vm && vm.intValue() > 0) uo.put("vmaxKmh", vm.intValue());
+        if (u.get("minRadiusMm") instanceof Number mr && mr.doubleValue() > 0) uo.put("minRadiusMm", round(mr.doubleValue()));
+        if (u.get("coupler") instanceof String cp) uo.put("coupler", cp);
+        if (u.get("lights") instanceof String lt) uo.put("lights", lt);
+        if (u.get("contents") instanceof List<?> ct && !ct.isEmpty()) uo.put("contents", ct);
+
+        if (u.get("digital") instanceof Map<?, ?> dm && !dm.isEmpty()) {
+            Map<String, Object> d = (Map<String, Object>) dm;
+            Map<String, Object> digOut = new LinkedHashMap<>();
+            if (d.get("variant") instanceof String var) digOut.put("variant", var);
+            if (d.get("iface") instanceof String iface) digOut.put("interface", iface);
+            if (d.get("protocols") instanceof List<?> pl && !pl.isEmpty()) digOut.put("protocols", pl);
+            if (d.get("sound") instanceof Boolean sound) digOut.put("sound", sound);
+            if (d.get("functions") instanceof List<?> fl && !fl.isEmpty()) {
+                List<Object> fnOut = new ArrayList<>();
+                for (int i = 0; i < fl.size(); i++) {
+                    Object raw = fl.get(i);
+                    if (raw == null) continue;
+                    String label = String.valueOf(raw).trim();
+                    if (label.isEmpty()) continue;
+                    Map<String, Object> fn = new LinkedHashMap<>();
+                    fn.put("key", i);
+                    fn.put("label", label);
+                    fn.put("role", inferFunctionRole(label));
+                    fnOut.add(fn);
+                }
+                if (!fnOut.isEmpty()) digOut.put("functions", fnOut);
+            }
+            if (!digOut.isEmpty()) uo.put("digital", digOut);
+        }
+        return uo;
+    }
+
+    private static String inferFunctionRole(String label) {
+        String s = label.toLowerCase(Locale.ROOT);
+        if (s.contains("spitzensignal") || s.contains("spitzenlicht") || s.contains("stirnbeleuchtung")
+                || s.contains("dreilicht") || s.contains("headlight")) return "HEADLIGHT";
+        if (s.contains("schlusslicht") || s.contains("schlusssignal")) return "REAR_LIGHT";
+        if (s.contains("führerstand")) return "CAB_LIGHT";
+        if (s.contains("innenbeleuchtung")) return "INTERIOR_LIGHT";
+        if (s.contains("rangiergang")) return "SHUNTING_MODE";
+        if (s.contains("rangierlicht") || s.contains("rangiersignal")) return "SHUNTING_LIGHT";
+        if (s.contains("direktsteuerung") || s.contains("abv") || s.contains("anfahr")) return "DIRECT_CONTROL";
+        if (s.contains("fahrgeräusch") || s.contains("betriebsgeräusch") || s.contains("motorgeräusch")) return "SOUND_MASTER";
+        if (s.contains("signalhorn") || s.contains("horn") || s.contains("typhon") || s.contains("makrofon")) return "HORN";
+        if (s.contains("pfiff") || s.contains("pfeife")) return "WHISTLE";
+        if (s.contains("glocke") || s.contains("läutewerk")) return "BELL";
+        if (s.contains("bremsquietschen") || s.contains("bremse")) return "BRAKE_SQUEAL";
+        if (s.contains("bahnhofsansage") || s.contains("ansage") || s.contains("durchsage")) return "STATION_ANNOUNCEMENT";
+        if (s.contains("kupplung")) return "COUPLER";
+        if (s.contains("rauch") || s.contains("dampf")) return "SMOKE";
+        if (s.contains("stromabnehmer") || s.contains("pantograph")) return "PANTOGRAPH";
+        return "OTHER";
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void exportLayout(
+            Path planPath,
+            Path dstPath,
+            String layoutId,
+            List<String> profiles,
+            Map<String, Catalog> loadedCatalogs
+    ) throws IOException {
+        Map<String, Object> plan = (Map<String, Object>) MiniJson.parse(Files.readString(planPath, StandardCharsets.UTF_8));
+        Map<String, Object> info = plan.get("info") instanceof Map<?, ?> im ? (Map<String, Object>) im : Map.of();
+
+        List<String> catalogRefs = new ArrayList<>();
+        if (plan.get("catalogs") instanceof List<?> cl && !cl.isEmpty()) {
+            for (Object c : cl) catalogRefs.add(String.valueOf(c));
+        } else if (plan.get("catalogId") instanceof String cid) {
+            catalogRefs.add(cid);
+        }
+
+        List<Catalog> usedCatalogs = new ArrayList<>();
+        for (String cid : catalogRefs) {
+            Catalog c = loadedCatalogs.get(cid);
+            if (c != null) usedCatalogs.add(c);
+        }
+        Catalog merged = usedCatalogs.isEmpty() ? null : Catalog.merge(usedCatalogs);
+
+        // Export custom tracks
+        List<Object> customTracksOut = new ArrayList<>();
+        Set<String> customArticles = new LinkedHashSet<>();
+        if (plan.get("custom") instanceof List<?> customList && !customList.isEmpty()) {
+            for (Object co : customList) {
+                Map<String, Object> cm = (Map<String, Object>) co;
+                CustomTrack ct = new CustomTrack(
+                        (String) cm.get("id"),
+                        (String) cm.get("kind"),
+                        (String) cm.get("name"),
+                        numOrNull(cm.get("length")),
+                        numOrNull(cm.get("radius")),
+                        numOrNull(cm.get("angle")),
+                        numOrNull(cm.get("branchExtension")),
+                        numOrNull(cm.get("bedWidth")),
+                        numOrNull(cm.get("bedHeight")),
+                        numOrNull(cm.get("railHeight")),
+                        numOrNull(cm.get("radius2")),
+                        numOrNull(cm.get("angle2")),
+                        numOrNull(cm.get("length2")),
+                        numOrNull(cm.get("crossAt")),
+                        numOrNull(cm.get("crossAt2")),
+                        numOrNull(cm.get("stagger")),
+                        numOrNull(cm.get("pitDiameter")),
+                        numOrNull(cm.get("outerDiameter")),
+                        numOrNull(cm.get("stepDeg")),
+                        numOrNull(cm.get("pitDepth"))
+                );
+                for (Map<String, Object> itemMap : ct.catalogItems()) {
+                    TrackType tt = TrackTypeFactory.create(itemMap);
+                    customArticles.add(tt.article());
+                    customTracksOut.add(exportTrackItem(
+                            "custom", tt, itemMap, null, null, null, null, null, false, false, null
+                    ));
+                }
+            }
+        }
+
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("$schema", SCHEMA_BASE + "layout.schema.json");
+        out.put("omrail", OMRAIL_VERSION);
+        out.put("kind", "layout");
+        out.put("id", layoutId);
+        out.put("name", info.get("name") instanceof String n ? n : layoutId);
+        if (info.get("description") instanceof String d && !d.isBlank()) out.put("description", d);
+        out.put("lang", "de");
+        out.put("license", "CC0-1.0");
+        Map<String, Object> createdBy = new LinkedHashMap<>();
+        createdBy.put("app", "railplanner");
+        createdBy.put("version", "0.44.0");
+        out.put("createdBy", createdBy);
+        out.put("scale", "N");
+        out.put("scaleRatio", 160);
+        out.put("gaugeMm", 9.0);
+        out.put("powerSystem", "2L-DC");
+        out.put("profiles", profiles);
+        out.put("catalogRefs", catalogRefs);
+
+        if (plan.get("board") instanceof Map<?, ?> bm) {
+            out.put("board", bm);
+        }
+        if (plan.get("levels") instanceof List<?> lv && !lv.isEmpty()) {
+            List<Object> levelsOut = new ArrayList<>();
+            for (Object lo : lv) {
+                Map<String, Object> lm = (Map<String, Object>) lo;
+                Map<String, Object> loOut = new LinkedHashMap<>();
+                if (lm.get("id") instanceof String lid) loOut.put("id", lid);
+                loOut.put("name", lm.get("name"));
+                loOut.put("heightMm", round(((Number) lm.get("heightMm")).doubleValue()));
+                levelsOut.add(loOut);
+            }
+            out.put("levels", levelsOut);
+        }
+        if (!customTracksOut.isEmpty()) {
+            out.put("customTracks", customTracksOut);
+        }
+
+        List<Object> tracksOut = new ArrayList<>();
+        for (Object to : (List<Object>) plan.get("tracks")) {
+            Map<String, Object> t = (Map<String, Object>) to;
+            String art = String.valueOf(t.get("article"));
+            String trackRef;
+            if (customArticles.contains(art)) {
+                trackRef = "custom:" + art;
+            } else if (merged != null) {
+                trackRef = merged.sourceOf(art).id() + ":" + art;
+            } else {
+                trackRef = catalogRefs.get(0) + ":" + art;
+            }
+            Map<String, Object> pt = new LinkedHashMap<>();
+            pt.put("id", t.get("id"));
+            pt.put("trackRef", trackRef);
+            Map<String, Object> pose = new LinkedHashMap<>();
+            pose.put("x", round(((Number) t.get("x")).doubleValue()));
+            pose.put("y", round(((Number) t.get("y")).doubleValue()));
+            pose.put("headingDeg", round(((Number) t.get("rotDeg")).doubleValue()));
+            pt.put("pose", pose);
+            if (t.get("bendDeg") instanceof Number bend && Math.abs(bend.doubleValue()) > 1e-9) {
+                pt.put("bendDeg", round(bend.doubleValue()));
+            }
+            if (t.get("lengthMm") instanceof Number len && len.doubleValue() > 0) {
+                pt.put("lengthMm", round(len.doubleValue()));
+            }
+            if (t.get("points") instanceof List<?> pts && !pts.isEmpty()) {
+                List<Object> fp = new ArrayList<>();
+                for (Object pto : pts) {
+                    Map<String, Object> pm = (Map<String, Object>) pto;
+                    Map<String, Object> vec = new LinkedHashMap<>();
+                    vec.put("x", round(((Number) pm.get("x")).doubleValue()));
+                    vec.put("y", round(((Number) pm.get("y")).doubleValue()));
+                    fp.add(vec);
+                }
+                pt.put("flexPoints", fp);
+                if (t.get("endDeg") instanceof Number ed) pt.put("flexEndHeadingDeg", round(ed.doubleValue()));
+            }
+            if (t.get("group") instanceof String g && !g.isBlank()) pt.put("group", g);
+            tracksOut.add(pt);
+        }
+        out.put("tracks", tracksOut);
+
+        if (plan.get("connections") instanceof List<?> conns && !conns.isEmpty()) {
+            List<Object> connsOut = new ArrayList<>();
+            for (Object co : conns) {
+                Map<String, Object> cm = (Map<String, Object>) co;
+                Map<String, Object> c = new LinkedHashMap<>();
+                c.put("a", exportTrackEnd((Map<String, Object>) cm.get("a")));
+                c.put("b", exportTrackEnd((Map<String, Object>) cm.get("b")));
+                connsOut.add(c);
+            }
+            out.put("connections", connsOut);
+        }
+
+        if (plan.get("heightPoints") instanceof List<?> hps && !hps.isEmpty()) {
+            List<Object> hpOut = new ArrayList<>();
+            for (Object hpo : hps) {
+                Map<String, Object> hm = (Map<String, Object>) hpo;
+                Map<String, Object> h = new LinkedHashMap<>();
+                h.put("trackId", hm.get("trackId"));
+                if (hm.get("z") instanceof Number z) h.put("heightMm", round(z.doubleValue()));
+                else if (hm.get("heightMm") instanceof Number z2) h.put("heightMm", round(z2.doubleValue()));
+                if (hm.get("id") != null) h.put("id", hm.get("id"));
+                if (hm.get("s") instanceof Number s) h.put("offsetMm", round(s.doubleValue()));
+                if (hm.get("path") instanceof Number p) h.put("pathIndex", p.intValue());
+                hpOut.add(h);
+            }
+            out.put("heightPoints", hpOut);
+        }
+
+        if (profiles.contains("digital") && plan.get("digital") instanceof Map<?, ?> dm) {
+            out.put("digital", exportDigitalLayer((Map<String, Object>) dm));
+        }
+
+        if (profiles.contains("rolling-stock") && plan.get("trains") instanceof List<?> trs && !trs.isEmpty()) {
+            List<Object> trainsOut = new ArrayList<>();
+            for (Object tro : trs) {
+                Map<String, Object> tm = (Map<String, Object>) tro;
+                Map<String, Object> tr = new LinkedHashMap<>();
+                tr.put("id", tm.get("id"));
+                tr.put("name", tm.get("name"));
+                if (tm.get("dccAddress") instanceof Number addr) tr.put("dccAddress", addr.intValue());
+                tr.put("vehicles", tm.get("vehicles"));
+                if (tm.get("flipped") instanceof List<?> fl && !fl.isEmpty()) tr.put("flippedIndices", fl);
+                if (tm.get("schedule") instanceof Map<?, ?> sched) tr.put("schedule", sched);
+                trainsOut.add(tr);
+            }
+            out.put("trains", trainsOut);
+        }
+
+        writeJson(dstPath, out);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> exportDigitalLayer(Map<String, Object> dm) {
+        Map<String, Object> out = new LinkedHashMap<>();
+        Set<String> singleKeys = new LinkedHashSet<>();
+        if (dm.get("singles") instanceof List<?> singles) {
+            for (Object so : singles) {
+                singleKeys.add(jointKey((Map<String, Object>) so));
+            }
+        }
+        if (dm.get("isolations") instanceof List<?> isos && !isos.isEmpty()) {
+            List<Object> isosOut = new ArrayList<>();
+            for (Object io : isos) {
+                Map<String, Object> jm = (Map<String, Object>) io;
+                Map<String, Object> j = new LinkedHashMap<>();
+                j.put("a", exportTrackEnd((Map<String, Object>) jm.get("a")));
+                j.put("b", exportTrackEnd((Map<String, Object>) jm.get("b")));
+                j.put("rails", singleKeys.contains(jointKey(jm)) ? "SINGLE" : "BOTH");
+                isosOut.add(j);
+            }
+            out.put("isolations", isosOut);
+        }
+        if (dm.get("feeders") instanceof List<?> feeders && !feeders.isEmpty()) {
+            out.put("feeders", feeders);
+        }
+        if (dm.get("blocks") instanceof List<?> blocks && !blocks.isEmpty()) {
+            List<Object> bOut = new ArrayList<>();
+            for (Object bo : blocks) {
+                Map<String, Object> bm = (Map<String, Object>) bo;
+                Map<String, Object> b = new LinkedHashMap<>();
+                b.put("anchorTrackId", bm.get("anchor"));
+                if (bm.get("name") instanceof String n) b.put("name", n);
+                if (bm.get("feedback") instanceof Number fb) b.put("feedbackAddress", fb.intValue());
+                bOut.add(b);
+            }
+            out.put("blocks", bOut);
+        }
+        if (dm.get("turnouts") instanceof List<?> turnouts && !turnouts.isEmpty()) {
+            List<Object> tOut = new ArrayList<>();
+            for (Object to : turnouts) {
+                Map<String, Object> tm = (Map<String, Object>) to;
+                Map<String, Object> t = new LinkedHashMap<>();
+                t.put("trackId", tm.get("trackId"));
+                if (tm.get("address") instanceof Number addr) t.put("address", addr.intValue());
+                if (tm.get("motor") instanceof Boolean motor) t.put("motor", motor);
+                tOut.add(t);
+            }
+            out.put("turnouts", tOut);
+        }
+        if (dm.get("signals") instanceof List<?> signals && !signals.isEmpty()) {
+            List<Object> sOut = new ArrayList<>();
+            for (Object so : signals) {
+                Map<String, Object> sm = (Map<String, Object>) so;
+                Map<String, Object> s = new LinkedHashMap<>();
+                s.put("id", sm.get("id"));
+                s.put("at", exportTrackEnd((Map<String, Object>) sm.get("at")));
+                s.put("signalSystem", "de-hv:system");
+                s.put("signalType", switch (String.valueOf(sm.get("type"))) {
+                    case "HAUPT", "HAUPT2" -> "MAIN";
+                    case "VOR" -> "DISTANT";
+                    case "SPERR" -> "SHUNT";
+                    default -> String.valueOf(sm.get("type"));
+                });
+                if (sm.get("style") instanceof String st) {
+                    s.put("style", "FORM".equals(st) ? "SEMAPHORE" : "LIGHT");
+                }
+                if (Boolean.TRUE.equals(sm.get("distant"))) s.put("distantOnMast", true);
+                if (sm.get("address") instanceof Number addr) s.put("address", addr.intValue());
+                if (sm.get("name") instanceof String n) s.put("name", n);
+                sOut.add(s);
+            }
+            out.put("signals", sOut);
+        }
+        if (dm.get("routes") instanceof List<?> routes && !routes.isEmpty()) {
+            List<Object> rOut = new ArrayList<>();
+            for (Object ro : routes) {
+                Map<String, Object> rm = (Map<String, Object>) ro;
+                Map<String, Object> r = new LinkedHashMap<>();
+                r.put("id", rm.get("id"));
+                if (rm.get("name") instanceof String n) r.put("name", n);
+                r.put("from", exportTrackEnd((Map<String, Object>) rm.get("from")));
+                r.put("to", exportTrackEnd((Map<String, Object>) rm.get("to")));
+                List<Object> settingsOut = new ArrayList<>();
+                if (rm.get("settings") instanceof List<?> stgs) {
+                    for (Object stgo : stgs) {
+                        Map<String, Object> sm = (Map<String, Object>) stgo;
+                        Map<String, Object> st = new LinkedHashMap<>();
+                        st.put("trackId", sm.get("trackId"));
+                        st.put("pathIndex", ((Number) sm.get("path")).intValue());
+                        settingsOut.add(st);
+                    }
+                }
+                r.put("settings", settingsOut);
+                rOut.add(r);
+            }
+            out.put("routes", rOut);
+        }
+        return out;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static String jointKey(Map<String, Object> joint) {
+        Map<String, Object> a = (Map<String, Object>) joint.get("a");
+        Map<String, Object> b = (Map<String, Object>) joint.get("b");
+        String ka = a.get("trackId") + "/" + a.get("connector");
+        String kb = b.get("trackId") + "/" + b.get("connector");
+        return ka.compareTo(kb) <= 0 ? ka + "|" + kb : kb + "|" + ka;
+    }
+
+    private static Map<String, Object> exportTrackEnd(Map<String, Object> end) {
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("trackId", end.get("trackId"));
+        m.put("port", end.get("connector"));
+        return m;
+    }
+
+    private static Double numOrNull(Object o) {
+        return o instanceof Number n ? n.doubleValue() : null;
+    }
+
+    private static String mapScaleCode(String raw) {
+        if (raw == null) return "OTHER";
+        return switch (raw.trim()) {
+            case "1:160", "N" -> "N";
+            case "1:87", "H0", "HO" -> "H0";
+            case "1:120", "TT" -> "TT";
+            case "1:220", "Z" -> "Z";
+            case "1:45", "1:43.5", "0", "O" -> "0";
+            case "1:32", "1" -> "1";
+            case "1:22.5", "G", "IIm" -> "G";
+            default -> "OTHER";
+        };
+    }
+
+    private static int parseScaleRatio(String raw) {
+        if (raw == null) return 160;
+        int idx = raw.indexOf(':');
+        if (idx >= 0) {
+            try {
+                return Integer.parseInt(raw.substring(idx + 1).trim());
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return switch (mapScaleCode(raw)) {
+            case "Z" -> 220;
+            case "N" -> 160;
+            case "TT" -> 120;
+            case "H0" -> 87;
+            case "0" -> 45;
+            case "1" -> 32;
+            default -> 160;
+        };
+    }
+
+    private static double round(double v) {
+        if (!Double.isFinite(v)) throw new IllegalArgumentException("Non-finite number: " + v);
+        BigDecimal bd = BigDecimal.valueOf(v).setScale(6, RoundingMode.HALF_UP).stripTrailingZeros();
+        double r = bd.doubleValue();
+        return r == 0.0 ? 0.0 : r;
+    }
+
+    private static void writeJson(Path path, Object value) throws IOException {
+        Files.createDirectories(path.getParent());
+        StringBuilder sb = new StringBuilder();
+        writeValue(sb, value, 0);
+        sb.append('\n');
+        Files.writeString(path, sb.toString(), StandardCharsets.UTF_8);
+    }
+
+    private static void writeValue(StringBuilder sb, Object v, int indent) {
+        if (v == null) {
+            sb.append("null");
+        } else if (v instanceof Boolean b) {
+            sb.append(b ? "true" : "false");
+        } else if (v instanceof Number n) {
+            if (n instanceof Integer || n instanceof Long) {
+                sb.append(n);
+            } else {
+                double d = n.doubleValue();
+                if (d == Math.rint(d) && Math.abs(d) < 1e15) {
+                    long lv = (long) d;
+                    sb.append(lv);
+                } else {
+                    sb.append(BigDecimal.valueOf(d).setScale(6, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString());
+                }
+            }
+        } else if (v instanceof String s) {
+            writeString(sb, s);
+        } else if (v instanceof List<?> list) {
+            if (list.isEmpty()) {
+                sb.append("[]");
+                return;
+            }
+            sb.append("[\n");
+            for (int i = 0; i < list.size(); i++) {
+                appendIndent(sb, indent + 2);
+                writeValue(sb, list.get(i), indent + 2);
+                if (i + 1 < list.size()) sb.append(',');
+                sb.append('\n');
+            }
+            appendIndent(sb, indent);
+            sb.append(']');
+        } else if (v instanceof Map<?, ?> map) {
+            if (map.isEmpty()) {
+                sb.append("{}");
+                return;
+            }
+            sb.append("{\n");
+            int i = 0;
+            for (Map.Entry<?, ?> e : map.entrySet()) {
+                appendIndent(sb, indent + 2);
+                writeString(sb, String.valueOf(e.getKey()));
+                sb.append(": ");
+                writeValue(sb, e.getValue(), indent + 2);
+                if (++i < map.size()) sb.append(',');
+                sb.append('\n');
+            }
+            appendIndent(sb, indent);
+            sb.append('}');
+        } else {
+            throw new IllegalArgumentException("Unsupported JSON value type: " + v.getClass());
+        }
+    }
+
+    private static void writeString(StringBuilder sb, String s) {
+        sb.append('"');
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            switch (c) {
+                case '"' -> sb.append("\\\"");
+                case '\\' -> sb.append("\\\\");
+                case '\b' -> sb.append("\\b");
+                case '\f' -> sb.append("\\f");
+                case '\n' -> sb.append("\\n");
+                case '\r' -> sb.append("\\r");
+                case '\t' -> sb.append("\\t");
+                default -> {
+                    if (c < 0x20) {
+                        sb.append(String.format(Locale.ROOT, "\\u%04x", (int) c));
+                    } else {
+                        sb.append(c);
+                    }
+                }
+            }
+        }
+        sb.append('"');
+    }
+
+    private static void appendIndent(StringBuilder sb, int spaces) {
+        for (int i = 0; i < spaces; i++) sb.append(' ');
+    }
+}

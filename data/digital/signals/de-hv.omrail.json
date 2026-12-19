@@ -1,0 +1,104 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "de-hv",
+  "name": "Deutsches H/V-Signalsystem (DB)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "German H/V Signal System (DB)"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "SIGNAL_SYSTEM",
+  "sources": {
+    "db-eso": {
+      "type": "OTHER",
+      "kind": "MANUAL",
+      "title": "Eisenbahn-Signalordnung (ESO) / DB Signalbuch (Ril 301)"
+    }
+  },
+  "items": [
+    {
+      "type": "signal-system",
+      "id": "de-hv:system",
+      "name": "H/V-Signalsystem",
+      "country": "DE",
+      "era": "III-VI",
+      "src": "db-eso",
+      "signalTypes": [
+        {
+          "code": "MAIN",
+          "name": "Hauptsignal (Hp)",
+          "aspects": [
+            {
+              "code": "Hp0",
+              "name": "Halt",
+              "meaning": "STOP",
+              "speedLimitKmh": 0,
+              "lights": "red"
+            },
+            {
+              "code": "Hp1",
+              "name": "Fahrt",
+              "meaning": "PROCEED",
+              "lights": "green"
+            },
+            {
+              "code": "Hp2",
+              "name": "Langsamfahrt",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 40,
+              "lights": "green+yellow"
+            }
+          ]
+        },
+        {
+          "code": "DISTANT",
+          "name": "Vorsignal (Vr)",
+          "aspects": [
+            {
+              "code": "Vr0",
+              "name": "Halt erwarten",
+              "meaning": "EXPECT_STOP",
+              "lights": "yellow+yellow"
+            },
+            {
+              "code": "Vr1",
+              "name": "Fahrt erwarten",
+              "meaning": "EXPECT_PROCEED",
+              "lights": "green+green"
+            },
+            {
+              "code": "Vr2",
+              "name": "Langsamfahrt erwarten",
+              "meaning": "EXPECT_SLOW",
+              "speedLimitKmh": 40,
+              "lights": "green+yellow"
+            }
+          ]
+        },
+        {
+          "code": "SHUNT",
+          "name": "Sperrsignal (Sh)",
+          "aspects": [
+            {
+              "code": "Sh0",
+              "name": "Halt! Fahrverbot",
+              "meaning": "SHUNT_STOP",
+              "speedLimitKmh": 0,
+              "lights": "red+red"
+            },
+            {
+              "code": "Sh1",
+              "name": "Fahrverbot aufgehoben",
+              "meaning": "SHUNT_PROCEED",
+              "lights": "white+white"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

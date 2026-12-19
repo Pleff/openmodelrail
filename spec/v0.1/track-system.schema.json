@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "title": "OpenModelRail Track System Catalog (v0.1)",
+  "description": "Defines a model railway track system including parametric dimensions and canonical port/path/state geometry.",
+  "type": "object",
+  "required": ["omrail", "kind", "id", "name", "lang", "scale", "scaleRatio", "gaugeMm", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "omrail": { "$ref": "common.schema.json#/$defs/version" },
+    "kind": { "const": "track-system" },
+    "id": { "$ref": "common.schema.json#/$defs/slug" },
+    "name": { "type": "string", "minLength": 1 },
+    "lang": { "$ref": "common.schema.json#/$defs/langTag" },
+    "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
+    "license": { "type": "string" },
+    "maker": { "type": "string" },
+    "scale": { "$ref": "common.schema.json#/$defs/scaleCode" },
+    "scaleRatio": { "type": "number", "exclusiveMinimum": 0 },
+    "gaugeMm": { "type": "number", "exclusiveMinimum": 0 },
+    "powerSystem": { "$ref": "common.schema.json#/$defs/powerSystem" },
+    "trackSpacingMm": { "type": "number", "exclusiveMinimum": 0 },
+    "railProfile": { "type": "string" },
+    "buildHeightMm": { "type": "number", "minimum": 0 },
+    "ballast": {
+      "type": "object",
+      "required": ["integrated"],
+      "additionalProperties": false,
+      "properties": {
+        "integrated": { "type": "boolean" },
+        "heightMm": { "type": "number", "minimum": 0 },
+        "widthMm": { "type": "number", "minimum": 0 },
+        "note": { "type": "string" }
+      }
+    },
+    "joiner": { "type": "string" },
+    "features": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "accessories": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["article", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "article": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "packSize": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "sources": { "$ref": "common.schema.json#/$defs/sourcesMap" },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/trackItem" }
+    },
+    "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+  },
+  "$defs": {
+    "trackKind": {
+      "type": "string",
+      "enum": [
+        "STRAIGHT",
+        "CURVE",
+        "TURNOUT",
+        "CROSSING",
+        "DOUBLE_SLIP",
+        "SINGLE_SLIP",
+        "THREE_WAY",
+        "BUFFER",
+        "TURNTABLE",
+        "OTHER"
+      ]
+    },
+    "flexSpec": {
+      "type": "object",
+      "required": ["pieceLengthMm", "minRadiusMm"],
+      "additionalProperties": false,
+      "properties": {
+        "pieceLengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "minRadiusMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "adjustableSpec": {
+      "type": "object",
+      "required": ["minLengthMm", "maxLengthMm"],
+      "additionalProperties": false,
+      "properties": {
+        "minLengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "maxLengthMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "turntableSpec": {
+      "type": "object",
+      "required": [
+        "bridgeLengthMm",
+        "pitDiameterMm",
+        "outerDiameterMm",
+        "pitDepthMm",
+        "stepDeg",
+        "minSpacingDeg",
+        "maxExits",
+        "includedExits",
+        "defaultExitsDeg",
+        "squarePlate"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bridgeLengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "pitDiameterMm": { "type": "number", "exclusiveMinimum": 0 },
+        "outerDiameterMm": { "type": "number", "exclusiveMinimum": 0 },
+        "pitDepthMm": { "type": "number", "minimum": 0 },
+        "stepDeg": { "type": "number", "minimum": 0 },
+        "minSpacingDeg": { "type": "number", "minimum": 0 },
+        "maxExits": { "type": "integer", "minimum": 1 },
+        "includedExits": { "type": "integer", "minimum": 0 },
+        "defaultExitsDeg": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "number" }
+        },
+        "squarePlate": { "type": "boolean" },
+        "extensionArticle": { "type": "string", "minLength": 1 },
+        "extensionPack": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "bedCutSpec": {
+      "type": "object",
+      "required": ["side"],
+      "additionalProperties": false,
+      "properties": {
+        "side": { "type": "string", "enum": ["LEFT", "RIGHT"] },
+        "lengthMm": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "electricSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "frogType": {
+          "type": "string",
+          "enum": ["INSULATED", "POLARIZED", "CONDUCTIVE", "UNIFROG", "NONE"]
+        },
+        "driveIncluded": { "type": "boolean" },
+        "driveAddresses": { "type": "integer", "minimum": 0 },
+        "functionSymbol": {
+          "type": "string",
+          "enum": ["FEEDER", "ISOLATOR", "UNCOUPLER", "CONTACT", "SENSOR"]
+        },
+        "powerRouting": { "type": "boolean" }
+      }
+    },
+    "structureSpec": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["TRUSS_BRIDGE", "GIRDER_BRIDGE", "DECK_BRIDGE", "VIADUCT", "LEVEL_CROSSING"]
+        },
+        "colorHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "roadWidthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "barriers": { "type": "boolean" }
+      }
+    },
+    "trackItem": {
+      "type": "object",
+      "required": ["id", "article", "name", "kind", "geometry"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/globalId" },
+        "article": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
+        "kind": { "$ref": "#/$defs/trackKind" },
+        "group": { "type": "string" },
+        "hand": { "type": "string", "enum": ["LEFT", "RIGHT", "SYMMETRIC"] },
+        "mirrorArticle": { "type": "string" },
+        "doubleTrack": { "type": "boolean" },
+        "noRepeat": { "type": "boolean" },
+        "parametric": {
+          "type": "object",
+          "additionalProperties": {
+            "type": ["number", "boolean", "string"]
+          }
+        },
+        "geometry": { "$ref": "common.schema.json#/$defs/trackGeometry" },
+        "flex": { "$ref": "#/$defs/flexSpec" },
+        "adjustable": { "$ref": "#/$defs/adjustableSpec" },
+        "turntable": { "$ref": "#/$defs/turntableSpec" },
+        "bedCut": { "$ref": "#/$defs/bedCutSpec" },
+        "electric": { "$ref": "#/$defs/electricSpec" },
+        "structure": { "$ref": "#/$defs/structureSpec" },
+        "externalRefs": { "$ref": "common.schema.json#/$defs/externalRefs" },
+        "src": { "type": "string", "minLength": 1 },
+        "certainty": { "$ref": "common.schema.json#/$defs/certainty" },
+        "note": { "type": "string" },
+        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+      }
+    }
+  }
+}

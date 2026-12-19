@@ -1,0 +1,76 @@
+# OpenModelRail (`omrail`)
+
+**OpenModelRail (`omrail`)** is an open, machine- and AI-readable data standard and curated baseline dataset for model railway software — covering **track systems**, **rolling stock**, **digital control hardware**, and **layout exchange**.
+
+> **Status:** `v0.1` (early draft / baseline seeded with Spur N / 1:160 data)  
+> **Deutsche Einführung:** [README.de.md](README.de.md)
+
+## Why OpenModelRail?
+
+Modern model railway planners, layout controllers, decoder programmers, inventory apps, and AI-assisted hobby projects all need accurate, structured reference data — yet existing formats are fragmented across proprietary CAD tools and tool-specific XML dialects.
+
+OpenModelRail provides:
+
+1. **JSON + JSON Schema (Draft 2020-12)** — validate and generate types in any language (TypeScript, Python, Java, Rust, C#).
+2. **Dual track geometry** — every track item carries both *parametric* dimensions (for maintenance & BOMs) and *canonical `geometry.ports` / `geometry.paths` / `geometry.states`* (exact lines & circular arcs), so consumers never have to re-implement vendor-specific turnout math.
+3. **Field-level provenance** — every catalog ships a `sources` register, per-field `prov` references, and explicit `certainty` levels (`CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`).
+4. **Scale & power-system agnostic** — ready for `Z`, `N`, `TT`, `H0`, `0`, `1`, `G`, `2L-DC`, `3L-AC`, `BATTERY` (seeded with Spur N).
+5. **Extensible without breaking** — every major object accepts an `extensions` namespace, and layouts declare explicit `profiles`.
+
+## 4-Layer Architecture
+
+| Layer | Schema | Purpose |
+| --- | --- | --- |
+| **0. Common** | [`spec/v0.1/common.schema.json`](spec/v0.1/common.schema.json) | Global IDs (`maker:article`), SI units (`mm`, `deg`, `km/h`), `sources`/`prov`/`certainty`, `lang`/`i18n`, `extensions`, canonical 2D geometry (`port`, `path`, `segment`, `trackState`) |
+| **1. Infrastructure** | [`spec/v0.1/track-system.schema.json`](spec/v0.1/track-system.schema.json)<br>[`spec/v0.1/compatibility.schema.json`](spec/v0.1/compatibility.schema.json) | Track systems, accessories, electrical frog/drive properties, structures, external tool aliases, and inter-system compatibility matrix |
+| **2. Rolling Stock & Digital** | [`spec/v0.1/vehicle-catalog.schema.json`](spec/v0.1/vehicle-catalog.schema.json)<br>[`spec/v0.1/digital-hardware.schema.json`](spec/v0.1/digital-hardware.schema.json) | Vehicles, divisible sets vs. fixed consists, semantic digital function roles (`F0..F68`), decoders & CVs, feedback modules, signal systems, command stations |
+| **3. Layout Exchange** | [`spec/v0.1/layout.schema.json`](spec/v0.1/layout.schema.json) | Track topology, custom tracks, connections, elevation points, digital layer (isolations, feeders, blocks, turnouts, signals, routes), trains, and optional scenery |
+
+## File & Naming Conventions
+
+- **File extension:** `*.omrail.json`
+- **Global IDs:** `<system-or-maker>:<article>` (e.g. `minitrix-n:14954`, `de-hv:MAIN`)
+- **Schema URIs:** `https://openmodelrail.org/schema/v0.1/<name>.schema.json`
+- **Localization:** Technical keys and enums are in English. Human-readable strings (`name`, `note`, `features`) are stored in the document's primary `lang` (BCP 47, e.g. `"de"` or `"en"`), with optional `i18n` overlays for translations. Standardized concepts (e.g. function `role`, `era` per NEM 800, `coupler`) remain language-neutral.
+
+## Repository Layout
+
+```text
+openmodelrail/
+├── spec/v0.1/                    # JSON Schema Draft 2020-12 definitions (MIT)
+├── data/                         # Curated baseline datasets (CC0 1.0, no retail prices)
+│   ├── tracks/                   # Track catalogs + compatibility matrix
+│   ├── vehicles/                 # Rolling stock catalogs (with provenance & function roles)
+│   ├── digital/                  # Signal systems, baseline decoder CVs, feedback templates
+│   └── layouts/                  # Reference layouts in the exchange format
+├── tools/
+│   ├── validate/                 # Node.js + TypeScript schema & geometry validator (MIT)
+│   └── export-railplanner/       # Reproducible exporter from railplanner/track-core (MIT)
+└── .github/workflows/validate.yml
+```
+
+## Quickstart: Validate Data
+
+Requires Node.js >= 20.
+
+```bash
+cd tools/validate
+npm ci
+npm run typecheck
+npm test
+npm run validate
+```
+
+On Windows PowerShell (where `npm.ps1` may be restricted), use `npm.cmd` instead of `npm`.
+
+## Contributing & Data Hygiene
+
+- **Pure facts & measurements only in `data/`:** Do not include retail prices (they age quickly and vary by market) or copyrighted catalog prose.
+- **Cite your source:** Add an entry to `sources` and link it via `src` (and `prov` for individual field overrides). Use `COMMUNITY_MEASURED` with `certainty: "MEASURED"` for self-measured items.
+- **Pull requests** are automatically validated by GitHub Actions (schema compliance, ID/source integrity, and port-to-path geometric continuity within `0.5 mm`).
+
+## Licensing
+
+- `data/`: **CC0 1.0 Universal** ([`LICENSE-DATA`](LICENSE-DATA))
+- `spec/` and `tools/`: **MIT License** ([`LICENSE-CODE`](LICENSE-CODE))
+- Overview: [`LICENSE`](LICENSE)

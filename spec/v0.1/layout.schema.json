@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmodelrail.org/schema/v0.1/layout.schema.json",
+  "title": "OpenModelRail Layout Exchange Format (v0.1)",
+  "description": "Portable layout exchange format bridging track planners, 3D viewers, and layout control software via modular profiles.",
+  "type": "object",
+  "required": ["omrail", "kind", "id", "name", "lang", "scale", "scaleRatio", "gaugeMm", "profiles", "tracks"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "omrail": { "$ref": "common.schema.json#/$defs/version" },
+    "kind": { "const": "layout" },
+    "id": { "$ref": "common.schema.json#/$defs/slug" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "lang": { "$ref": "common.schema.json#/$defs/langTag" },
+    "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
+    "license": { "type": "string" },
+    "createdBy": {
+      "type": "object",
+      "required": ["app"],
+      "additionalProperties": false,
+      "properties": {
+        "app": { "type": "string", "minLength": 1 },
+        "version": { "type": "string" }
+      }
+    },
+    "scale": { "$ref": "common.schema.json#/$defs/scaleCode" },
+    "scaleRatio": { "type": "number", "exclusiveMinimum": 0 },
+    "gaugeMm": { "type": "number", "exclusiveMinimum": 0 },
+    "powerSystem": { "$ref": "common.schema.json#/$defs/powerSystem" },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["topology", "digital", "rolling-stock", "scenery", "construction"]
+      }
+    },
+    "catalogRefs": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/slug" }
+    },
+    "board": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "heightMm"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string", "minLength": 1 },
+          "heightMm": { "type": "number" }
+        }
+      }
+    },
+    "customTracks": {
+      "type": "array",
+      "items": { "$ref": "track-system.schema.json#/$defs/trackItem" }
+    },
+    "tracks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/placedTrack" }
+    },
+    "connections": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/connection" }
+    },
+    "heightPoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trackId", "heightMm"],
+        "additionalProperties": true,
+        "properties": {
+          "trackId": { "type": "string", "minLength": 1 },
+          "port": { "type": "string" },
+          "heightMm": { "type": "number" },
+          "locked": { "type": "boolean" }
+        }
+      }
+    },
+    "digital": { "$ref": "#/$defs/digitalLayer" },
+    "trains": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/train" }
+    },
+    "scenery": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+  },
+  "$defs": {
+    "trackEnd": {
+      "type": "object",
+      "required": ["trackId", "port"],
+      "additionalProperties": false,
+      "properties": {
+        "trackId": { "type": "string", "minLength": 1 },
+        "port": { "type": "string", "minLength": 1 }
+      }
+    },
+    "placedTrack": {
+      "type": "object",
+      "required": ["id", "trackRef", "pose"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "trackRef": { "$ref": "common.schema.json#/$defs/globalId" },
+        "pose": { "$ref": "common.schema.json#/$defs/pose2d" },
+        "bendDeg": { "type": "number" },
+        "lengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "flexPoints": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/vec2" }
+        },
+        "flexEndHeadingDeg": { "type": "number" },
+        "turntableExitsDeg": {
+          "type": "array",
+          "items": { "type": "number" }
+        },
+        "turntableBridgeDeg": { "type": "number" },
+        "group": { "type": "string" },
+        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "required": ["a", "b"],
+      "additionalProperties": false,
+      "properties": {
+        "a": { "$ref": "#/$defs/trackEnd" },
+        "b": { "$ref": "#/$defs/trackEnd" }
+      }
+    },
+    "isolation": {
+      "type": "object",
+      "required": ["a", "b", "rails"],
+      "additionalProperties": false,
+      "properties": {
+        "a": { "$ref": "#/$defs/trackEnd" },
+        "b": { "$ref": "#/$defs/trackEnd" },
+        "rails": { "type": "string", "enum": ["SINGLE", "BOTH"] }
+      }
+    },
+    "digitalLayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "isolations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/isolation" }
+        },
+        "feeders": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["anchorTrackId"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "anchorTrackId": { "type": "string", "minLength": 1 },
+              "name": { "type": "string" },
+              "feedbackAddress": { "type": "integer", "minimum": 1 },
+              "feedbackBus": { "type": "string" }
+            }
+          }
+        },
+        "turnouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["trackId"],
+            "additionalProperties": false,
+            "properties": {
+              "trackId": { "type": "string", "minLength": 1 },
+              "address": { "type": "integer", "minimum": 1 },
+              "motor": { "type": "boolean" },
+              "decoderRef": { "$ref": "common.schema.json#/$defs/globalId" }
+            }
+          }
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "at", "signalType"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "at": { "$ref": "#/$defs/trackEnd" },
+              "signalSystem": { "$ref": "common.schema.json#/$defs/globalId" },
+              "signalType": { "type": "string", "minLength": 1 },
+              "style": { "type": "string", "enum": ["SEMAPHORE", "LIGHT"] },
+              "distantOnMast": { "type": "boolean" },
+              "address": { "type": "integer", "minimum": 1 },
+              "name": { "type": "string" }
+            }
+          }
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "from", "to", "settings"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "name": { "type": "string" },
+              "from": { "$ref": "#/$defs/trackEnd" },
+              "to": { "$ref": "#/$defs/trackEnd" },
+              "settings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["trackId", "pathIndex"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "trackId": { "type": "string", "minLength": 1 },
+                    "pathIndex": { "type": "integer", "minimum": 0 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "train": {
+      "type": "object",
+      "required": ["id", "name", "vehicles"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "dccAddress": { "type": "integer", "minimum": 1, "maximum": 10239 },
+        "vehicles": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "flippedIndices": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "schedule": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+      }
+    }
+  }
+}

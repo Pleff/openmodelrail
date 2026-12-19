@@ -1,0 +1,565 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { Ajv2020 } from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+import type { ValidateFunction } from "ajv";
+
+const SCHEMA_BASE = "https://openmodelrail.org/schema/v0.1/";
+const GEOMETRY_TOLERANCE_MM = 0.5;
+
+const KIND_TO_SCHEMA: Record<string, string> = {
+  "track-system": `${SCHEMA_BASE}track-system.schema.json`,
+  "track-compatibility": `${SCHEMA_BASE}compatibility.schema.json`,
+  "vehicle-catalog": `${SCHEMA_BASE}vehicle-catalog.schema.json`,
+  "digital-catalog": `${SCHEMA_BASE}digital-hardware.schema.json`,
+  layout: `${SCHEMA_BASE}layout.schema.json`,
+};
+
+export interface ValidationIssue {
+  file: string;
+  message: string;
+}
+
+export interface ValidationSummary {
+  files: number;
+  trackCatalogs: number;
+  trackItems: number;
+  compatibilityFiles: number;
+  vehicleCatalogs: number;
+  vehicleArticles: number;
+  digitalCatalogs: number;
+  digitalItems: number;
+  layouts: number;
+  errors: ValidationIssue[];
+}
+
+interface Vec2 {
+  x: number;
+  y: number;
+}
+
+interface Segment {
+  type: "line" | "arc";
+  start?: Vec2;
+  end?: Vec2;
+  center?: Vec2;
+  radiusMm?: number;
+  startDeg?: number;
+  sweepDeg?: number;
+}
+
+interface PortDef {
+  id: string;
+  x: number;
+  y: number;
+  headingDeg: number;
+}
+
+interface PathDef {
+  id?: string;
+  from: string;
+  to: string;
+  lengthMm: number;
+  segments: Segment[];
+}
+
+interface TrackItemDoc {
+  id: string;
+  article: string;
+  kind?: string;
+  mirrorArticle?: string;
+  src?: string;
+  geometry: {
+    ports: PortDef[];
+    paths: PathDef[];
+    states?: Array<{ id: string; activePaths: number[] }>;
+  };
+}
+
+function segmentStart(seg: Segment): Vec2 {
+  if (seg.type === "line" && seg.start) return seg.start;
+  if (seg.type === "arc" && seg.center && seg.radiusMm !== undefined && seg.startDeg !== undefined) {
+    const rad = (seg.startDeg * Math.PI) / 180;
+    return {
+      x: seg.center.x + seg.radiusMm * Math.cos(rad),
+      y: seg.center.y + seg.radiusMm * Math.sin(rad),
+    };
+  }
+  throw new Error("Invalid segment");
+}
+
+function segmentEnd(seg: Segment): Vec2 {
+  if (seg.type === "line" && seg.end) return seg.end;
+  if (
+    seg.type === "arc" &&
+    seg.center &&
+    seg.radiusMm !== undefined &&
+    seg.startDeg !== undefined &&
+    seg.sweepDeg !== undefined
+  ) {
+    const rad = ((seg.startDeg + seg.sweepDeg) * Math.PI) / 180;
+    return {
+      x: seg.center.x + seg.radiusMm * Math.cos(rad),
+      y: seg.center.y + seg.radiusMm * Math.sin(rad),
+    };
+  }
+  throw new Error("Invalid segment");
+}
+
+function distance(a: Vec2, b: Vec2): number {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+export function createAjv(specDir: string): Ajv2020 {
+  const ajv = new Ajv2020({ allErrors: true, strict: false });
+  addFormats.default(ajv);
+  const schemaFiles = fs.readdirSync(specDir).filter((f) => f.endsWith(".schema.json")).sort();
+  for (const file of schemaFiles) {
+    const raw = JSON.parse(fs.readFileSync(path.join(specDir, file), "utf8"));
+    ajv.addSchema(raw);
+  }
+  return ajv;
+}
+
+function collectDataFiles(dir: string): string[] {
+  const out: string[] = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...collectDataFiles(full));
+    } else if (entry.isFile() && entry.name.endsWith(".omrail.json")) {
+      out.push(full);
+    }
+  }
+  return out.sort();
+}
+
+export function validateDocumentSchema(
+  ajv: Ajv2020,
+  doc: unknown,
+  fileLabel: string
+): ValidationIssue[] {
+  if (typeof doc !== "object" || doc === null || Array.isArray(doc)) {
+    return [{ file: fileLabel, message: "Root value must be a JSON object." }];
+  }
+  const kind = (doc as Record<string, unknown>).kind;
+  if (typeof kind !== "string" || !(kind in KIND_TO_SCHEMA)) {
+    return [{ file: fileLabel, message: `Unknown or missing document kind: ${String(kind)}` }];
+  }
+  const validate = ajv.getSchema(KIND_TO_SCHEMA[kind]) as ValidateFunction | undefined;
+  if (!validate) {
+    return [{ file: fileLabel, message: `Schema not loaded for kind '${kind}'.` }];
+  }
+  const ok = validate(doc);
+  if (ok) return [];
+  return (validate.errors ?? []).map((err) => ({
+    file: fileLabel,
+    message: `${err.instancePath || "/"}: ${err.message ?? "schema validation error"}`,
+  }));
+}
+
+export function checkTrackGeometry(
+  item: TrackItemDoc,
+  fileLabel: string,
+  errors: ValidationIssue[]
+): void {
+  const portMap = new Map<string, PortDef>();
+  for (const p of item.geometry.ports) {
+    if (portMap.has(p.id)) {
+      errors.push({ file: fileLabel, message: `${item.id}: duplicate port '${p.id}'` });
+    }
+    portMap.set(p.id, p);
+  }
+  for (let i = 0; i < item.geometry.paths.length; i++) {
+    const pathDef = item.geometry.paths[i];
+    const fromPort = portMap.get(pathDef.from);
+    const toPort = portMap.get(pathDef.to);
+    if (!fromPort) {
+      errors.push({
+        file: fileLabel,
+        message: `${item.id} path[${i}]: missing port '${pathDef.from}'`,
+      });
+      continue;
+    }
+    if (!toPort) {
+      errors.push({
+        file: fileLabel,
+        message: `${item.id} path[${i}]: missing port '${pathDef.to}'`,
+      });
+      continue;
+    }
+    const segs = pathDef.segments;
+    const firstStart = segmentStart(segs[0]);
+    const lastEnd = segmentEnd(segs[segs.length - 1]);
+
+    if (pathDef.from === pathDef.to) {
+      // Turntable bridge (path[0]) rotates freely across the pit center and does not attach to a fixed rim port.
+      const isTurntableBridge = item.kind === "TURNTABLE" && i === 0;
+      if (!isTurntableBridge) {
+        // Dead-end stub (buffer stop or turntable approach apron): one end must attach to the named port.
+        const attachErr = Math.min(distance(firstStart, fromPort), distance(lastEnd, fromPort));
+        if (attachErr > GEOMETRY_TOLERANCE_MM) {
+          errors.push({
+            file: fileLabel,
+            message: `${item.id} path[${i}] (stub ${pathDef.from}): attach drift ${attachErr.toFixed(3)} mm > ${GEOMETRY_TOLERANCE_MM} mm`,
+          });
+        }
+      }
+    } else {
+      const dForward = distance(firstStart, fromPort) + distance(lastEnd, toPort);
+      const dReverse = distance(firstStart, toPort) + distance(lastEnd, fromPort);
+      const startErr = dForward <= dReverse ? distance(firstStart, fromPort) : distance(firstStart, toPort);
+      const endErr = dForward <= dReverse ? distance(lastEnd, toPort) : distance(lastEnd, fromPort);
+
+      if (startErr > GEOMETRY_TOLERANCE_MM) {
+        errors.push({
+          file: fileLabel,
+          message: `${item.id} path[${i}] (${pathDef.from}->${pathDef.to}): start drift ${startErr.toFixed(3)} mm > ${GEOMETRY_TOLERANCE_MM} mm`,
+        });
+      }
+      if (endErr > GEOMETRY_TOLERANCE_MM) {
+        errors.push({
+          file: fileLabel,
+          message: `${item.id} path[${i}] (${pathDef.from}->${pathDef.to}): end drift ${endErr.toFixed(3)} mm > ${GEOMETRY_TOLERANCE_MM} mm`,
+        });
+      }
+    }
+    for (let s = 1; s < segs.length; s++) {
+      const gap = distance(segmentEnd(segs[s - 1]), segmentStart(segs[s]));
+      if (gap > GEOMETRY_TOLERANCE_MM) {
+        errors.push({
+          file: fileLabel,
+          message: `${item.id} path[${i}]: segment gap ${gap.toFixed(3)} mm between segment ${s - 1} and ${s}`,
+        });
+      }
+    }
+  }
+  if (item.geometry.states) {
+    for (const st of item.geometry.states) {
+      for (const idx of st.activePaths) {
+        if (idx < 0 || idx >= item.geometry.paths.length) {
+          errors.push({
+            file: fileLabel,
+            message: `${item.id} state '${st.id}': path index ${idx} out of bounds`,
+          });
+        }
+      }
+    }
+  }
+}
+
+export function checkTrackCatalog(
+  doc: Record<string, unknown>,
+  fileLabel: string,
+  errors: ValidationIssue[]
+): Set<string> {
+  const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
+  const items = doc.items as TrackItemDoc[];
+  const ids = new Set<string>();
+  const articles = new Map<string, TrackItemDoc>();
+
+  for (const item of items) {
+    if (ids.has(item.id)) {
+      errors.push({ file: fileLabel, message: `Duplicate track item id '${item.id}'` });
+    }
+    ids.add(item.id);
+    if (articles.has(item.article)) {
+      errors.push({ file: fileLabel, message: `Duplicate track article '${item.article}'` });
+    }
+    articles.set(item.article, item);
+    if (item.src && !(item.src in sources)) {
+      errors.push({ file: fileLabel, message: `${item.id}: unknown source key '${item.src}'` });
+    }
+    checkTrackGeometry(item, fileLabel, errors);
+  }
+  for (const item of items) {
+    if (item.mirrorArticle) {
+      const mirror = articles.get(item.mirrorArticle);
+      if (!mirror) {
+        errors.push({
+          file: fileLabel,
+          message: `${item.id}: mirrorArticle '${item.mirrorArticle}' not found in catalog`,
+        });
+      } else if (mirror.mirrorArticle && mirror.mirrorArticle !== item.article) {
+        errors.push({
+          file: fileLabel,
+          message: `${item.id}: asymmetric mirrorArticle '${item.mirrorArticle}' points to '${mirror.mirrorArticle}'`,
+        });
+      }
+    }
+  }
+  return ids;
+}
+
+export function checkVehicleCatalog(
+  doc: Record<string, unknown>,
+  fileLabel: string,
+  errors: ValidationIssue[]
+): void {
+  const sources = doc.sources as Record<string, unknown>;
+  const articles = doc.articles as Array<{
+    id: string;
+    article: string;
+    src: string;
+    prov?: Record<string, string>;
+    docs?: string[];
+  }>;
+  const ids = new Set<string>();
+  const artNos = new Set<string>();
+  for (const art of articles) {
+    if (ids.has(art.id)) {
+      errors.push({ file: fileLabel, message: `Duplicate vehicle id '${art.id}'` });
+    }
+    ids.add(art.id);
+    if (artNos.has(art.article)) {
+      errors.push({ file: fileLabel, message: `Duplicate vehicle article '${art.article}'` });
+    }
+    artNos.add(art.article);
+    if (!(art.src in sources)) {
+      errors.push({ file: fileLabel, message: `${art.id}: unknown src '${art.src}'` });
+    }
+    if (art.prov) {
+      for (const [field, srcKey] of Object.entries(art.prov)) {
+        if (!(srcKey in sources)) {
+          errors.push({
+            file: fileLabel,
+            message: `${art.id}: prov['${field}'] references unknown source '${srcKey}'`,
+          });
+        }
+      }
+    }
+    if (art.docs) {
+      for (const docKey of art.docs) {
+        if (!(docKey in sources)) {
+          errors.push({
+            file: fileLabel,
+            message: `${art.id}: doc '${docKey}' not found in sources`,
+          });
+        }
+      }
+    }
+  }
+}
+
+export function checkDigitalCatalog(
+  doc: Record<string, unknown>,
+  fileLabel: string,
+  errors: ValidationIssue[]
+): void {
+  const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
+  const items = doc.items as Array<{ id: string; src?: string }>;
+  const ids = new Set<string>();
+  for (const item of items) {
+    if (ids.has(item.id)) {
+      errors.push({ file: fileLabel, message: `Duplicate digital item id '${item.id}'` });
+    }
+    ids.add(item.id);
+    if (item.src && !(item.src in sources)) {
+      errors.push({ file: fileLabel, message: `${item.id}: unknown source key '${item.src}'` });
+    }
+  }
+}
+
+export function checkLayout(
+  doc: Record<string, unknown>,
+  fileLabel: string,
+  knownTrackIds: Set<string>,
+  errors: ValidationIssue[]
+): void {
+  const customTracks = (doc.customTracks as TrackItemDoc[] | undefined) ?? [];
+  const localTrackIds = new Set<string>(knownTrackIds);
+  for (const ct of customTracks) {
+    localTrackIds.add(ct.id);
+    checkTrackGeometry(ct, fileLabel, errors);
+  }
+  const tracks = doc.tracks as Array<{ id: string; trackRef: string }>;
+  const placedIds = new Set<string>();
+  for (const t of tracks) {
+    if (placedIds.has(t.id)) {
+      errors.push({ file: fileLabel, message: `Duplicate placed track id '${t.id}'` });
+    }
+    placedIds.add(t.id);
+    if (!localTrackIds.has(t.trackRef)) {
+      errors.push({ file: fileLabel, message: `track '${t.id}': unresolved trackRef '${t.trackRef}'` });
+    }
+  }
+  const checkEnd = (ctx: string, end: { trackId: string; port: string }) => {
+    if (!placedIds.has(end.trackId) && !end.trackId.startsWith("#")) {
+      errors.push({ file: fileLabel, message: `${ctx}: unknown trackId '${end.trackId}'` });
+    }
+  };
+  const conns = (doc.connections as Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string } }> | undefined) ?? [];
+  for (let i = 0; i < conns.length; i++) {
+    checkEnd(`connections[${i}].a`, conns[i].a);
+    checkEnd(`connections[${i}].b`, conns[i].b);
+  }
+  const digital = doc.digital as Record<string, unknown> | undefined;
+  if (digital) {
+    const isos = (digital.isolations as Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string } }> | undefined) ?? [];
+    isos.forEach((iso, i) => {
+      checkEnd(`digital.isolations[${i}].a`, iso.a);
+      checkEnd(`digital.isolations[${i}].b`, iso.b);
+    });
+    const feeders = (digital.feeders as string[] | undefined) ?? [];
+    feeders.forEach((fid, i) => {
+      if (!placedIds.has(fid)) errors.push({ file: fileLabel, message: `digital.feeders[${i}]: unknown trackId '${fid}'` });
+    });
+    const blocks = (digital.blocks as Array<{ anchorTrackId: string }> | undefined) ?? [];
+    blocks.forEach((b, i) => {
+      if (!placedIds.has(b.anchorTrackId)) {
+        errors.push({ file: fileLabel, message: `digital.blocks[${i}]: unknown anchorTrackId '${b.anchorTrackId}'` });
+      }
+    });
+    const turnouts = (digital.turnouts as Array<{ trackId: string }> | undefined) ?? [];
+    turnouts.forEach((t, i) => {
+      if (!placedIds.has(t.trackId)) {
+        errors.push({ file: fileLabel, message: `digital.turnouts[${i}]: unknown trackId '${t.trackId}'` });
+      }
+    });
+    const signals = (digital.signals as Array<{ id: string; at: { trackId: string; port: string } }> | undefined) ?? [];
+    signals.forEach((s) => checkEnd(`digital.signals['${s.id}'].at`, s.at));
+    const routes = (digital.routes as Array<{
+      id: string;
+      from: { trackId: string; port: string };
+      to: { trackId: string; port: string };
+      settings: Array<{ trackId: string }>;
+    }> | undefined) ?? [];
+    routes.forEach((r) => {
+      checkEnd(`digital.routes['${r.id}'].from`, r.from);
+      checkEnd(`digital.routes['${r.id}'].to`, r.to);
+      r.settings.forEach((st, i) => {
+        if (!placedIds.has(st.trackId)) {
+          errors.push({ file: fileLabel, message: `digital.routes['${r.id}'].settings[${i}]: unknown trackId '${st.trackId}'` });
+        }
+      });
+    });
+  }
+}
+
+export function validateRepository(repoRoot: string): ValidationSummary {
+  const specDir = path.join(repoRoot, "spec", "v0.1");
+  const dataDir = path.join(repoRoot, "data");
+  const ajv = createAjv(specDir);
+  const files = collectDataFiles(dataDir);
+
+  const summary: ValidationSummary = {
+    files: files.length,
+    trackCatalogs: 0,
+    trackItems: 0,
+    compatibilityFiles: 0,
+    vehicleCatalogs: 0,
+    vehicleArticles: 0,
+    digitalCatalogs: 0,
+    digitalItems: 0,
+    layouts: 0,
+    errors: [],
+  };
+
+  const trackCatalogIds = new Set<string>();
+  const allTrackItemIds = new Set<string>();
+  const compatDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
+  const layoutDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
+
+  for (const absPath of files) {
+    const rel = path.relative(repoRoot, absPath).replace(/\\/g, "/");
+    let doc: Record<string, unknown>;
+    try {
+      doc = JSON.parse(fs.readFileSync(absPath, "utf8")) as Record<string, unknown>;
+    } catch (e) {
+      summary.errors.push({ file: rel, message: `JSON parse error: ${(e as Error).message}` });
+      continue;
+    }
+
+    const schemaErrs = validateDocumentSchema(ajv, doc, rel);
+    if (schemaErrs.length > 0) {
+      summary.errors.push(...schemaErrs);
+      continue;
+    }
+
+    switch (doc.kind) {
+      case "track-system": {
+        summary.trackCatalogs++;
+        const items = doc.items as TrackItemDoc[];
+        summary.trackItems += items.length;
+        trackCatalogIds.add(String(doc.id));
+        const ids = checkTrackCatalog(doc, rel, summary.errors);
+        for (const id of ids) allTrackItemIds.add(id);
+        break;
+      }
+      case "track-compatibility": {
+        summary.compatibilityFiles++;
+        compatDocs.push({ file: rel, doc });
+        break;
+      }
+      case "vehicle-catalog": {
+        summary.vehicleCatalogs++;
+        summary.vehicleArticles += (doc.articles as unknown[]).length;
+        checkVehicleCatalog(doc, rel, summary.errors);
+        break;
+      }
+      case "digital-catalog": {
+        summary.digitalCatalogs++;
+        summary.digitalItems += (doc.items as unknown[]).length;
+        checkDigitalCatalog(doc, rel, summary.errors);
+        break;
+      }
+      case "layout": {
+        summary.layouts++;
+        layoutDocs.push({ file: rel, doc });
+        break;
+      }
+    }
+  }
+
+  for (const { file, doc } of compatDocs) {
+    const pairs = doc.pairs as Array<{ systemA: string; systemB: string }>;
+    const seen = new Set<string>();
+    for (const pair of pairs) {
+      if (!trackCatalogIds.has(pair.systemA)) {
+        summary.errors.push({ file, message: `Unknown systemA '${pair.systemA}'` });
+      }
+      if (!trackCatalogIds.has(pair.systemB)) {
+        summary.errors.push({ file, message: `Unknown systemB '${pair.systemB}'` });
+      }
+      const key = [pair.systemA, pair.systemB].sort().join("|");
+      if (seen.has(key)) {
+        summary.errors.push({ file, message: `Duplicate compatibility pair '${pair.systemA}' <-> '${pair.systemB}'` });
+      }
+      seen.add(key);
+    }
+  }
+
+  for (const { file, doc } of layoutDocs) {
+    checkLayout(doc, file, allTrackItemIds, summary.errors);
+  }
+
+  return summary;
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+  const summary = validateRepository(repoRoot);
+
+  console.log("=== OpenModelRail v0.1 Validation Summary ===");
+  console.log(`Files validated      : ${summary.files}`);
+  console.log(`Track catalogs       : ${summary.trackCatalogs} (${summary.trackItems} items)`);
+  console.log(`Compatibility files  : ${summary.compatibilityFiles}`);
+  console.log(`Vehicle catalogs     : ${summary.vehicleCatalogs} (${summary.vehicleArticles} articles)`);
+  console.log(`Digital catalogs     : ${summary.digitalCatalogs} (${summary.digitalItems} items)`);
+  console.log(`Layouts              : ${summary.layouts}`);
+  console.log(`Errors               : ${summary.errors.length}`);
+
+  if (summary.errors.length > 0) {
+    console.error("\nValidation errors:");
+    for (const err of summary.errors.slice(0, 50)) {
+      console.error(`  [${err.file}] ${err.message}`);
+    }
+    if (summary.errors.length > 50) {
+      console.error(`  ... and ${summary.errors.length - 50} more errors.`);
+    }
+    process.exit(1);
+  }
+}

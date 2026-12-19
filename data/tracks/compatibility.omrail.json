@@ -1,0 +1,152 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/compatibility.schema.json",
+  "omrail": "0.1.0",
+  "kind": "track-compatibility",
+  "id": "spur-n-compatibility",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "note": "Verträglichkeit je Katalogpaar (gilt in beide Richtungen). kind: direct = Standard-Schienenverbinder, adapter = Übergangsgleis bzw. -verbinder nötig, none = nicht mischbar. Höhenunterschied ergibt sich aus info.buildMm.",
+  "pairs": [
+    {
+      "systemA": "minitrix-n",
+      "systemB": "fleischmann-n",
+      "compatibility": "DIRECT",
+      "note": "Gleiches Raster und Profil; Standard-Schienenverbinder."
+    },
+    {
+      "systemA": "minitrix-n",
+      "systemB": "peco-code55-n",
+      "compatibility": "DIRECT",
+      "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Code 55 liegt etwas tiefer."
+    },
+    {
+      "systemA": "fleischmann-n",
+      "systemB": "peco-code55-n",
+      "compatibility": "DIRECT",
+      "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Code 55 liegt etwas tiefer."
+    },
+    {
+      "systemA": "fleischmann-piccolo-n",
+      "systemB": "minitrix-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Übergangsgleis 9117 oder Bettung am Gleisende entfernen und Standardverbinder",
+      "note": "Gleis mit und ohne Bettung: am Übergang unterfüttern."
+    },
+    {
+      "systemA": "fleischmann-piccolo-n",
+      "systemB": "fleischmann-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Übergangsgleis 9117 oder Bettung am Gleisende entfernen und Standardverbinder 22213",
+      "note": "Gleis mit und ohne Bettung: am Übergang unterfüttern."
+    },
+    {
+      "systemA": "fleischmann-piccolo-n",
+      "systemB": "peco-code55-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Übergangsgleis 9117 oder Bettung am Gleisende entfernen und Peco-Verbinder SL-310",
+      "note": "Gleis mit und ohne Bettung: am Übergang unterfüttern."
+    },
+    {
+      "systemA": "kato-unitrack-n",
+      "systemB": "minitrix-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Kato-Übergangsgleis 20-045",
+      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern."
+    },
+    {
+      "systemA": "kato-unitrack-n",
+      "systemB": "fleischmann-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Kato-Übergangsgleis 20-045",
+      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern."
+    },
+    {
+      "systemA": "kato-unitrack-n",
+      "systemB": "fleischmann-piccolo-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Kato-Übergangsgleis 20-045 (piccolo-Seite: Verbinder ohne Bettung)",
+      "note": "Unitrack liegt deutlich höher – piccolo unterfüttern."
+    },
+    {
+      "systemA": "kato-unitrack-n",
+      "systemB": "peco-code55-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Kato-Übergangsgleis 20-045 und Peco-Verbinder SL-310",
+      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern."
+    },
+    {
+      "systemA": "peco-code80-n",
+      "systemB": "peco-code55-n",
+      "compatibility": "DIRECT",
+      "note": "Gleiche Schienenoberkante und Verbinder SL-310 – Peco verbindet Code 80 und Code 55 ohne Ausgleich."
+    },
+    {
+      "systemA": "peco-code80-n",
+      "systemB": "minitrix-n",
+      "compatibility": "DIRECT",
+      "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Peco liegt etwas tiefer."
+    },
+    {
+      "systemA": "peco-code80-n",
+      "systemB": "fleischmann-n",
+      "compatibility": "DIRECT",
+      "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Peco liegt etwas tiefer."
+    },
+    {
+      "systemA": "fleischmann-piccolo-n",
+      "systemB": "peco-code80-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Übergangsgleis 9117 oder Bettung am Gleisende entfernen und Peco-Verbinder SL-310",
+      "note": "Gleis mit und ohne Bettung: am Übergang unterfüttern."
+    },
+    {
+      "systemA": "kato-unitrack-n",
+      "systemB": "peco-code80-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Kato-Übergangsgleis 20-045 und Peco-Verbinder SL-310",
+      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern."
+    },
+    {
+      "systemA": "minitrix-beton-n",
+      "systemB": "minitrix-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Übergangsgleis 14590",
+      "note": "Code 60 auf Code 80: das Übergangsgleis gleicht die Profilhöhe aus."
+    },
+    {
+      "systemA": "minitrix-beton-n",
+      "systemB": "fleischmann-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Übergangsgleis 14590 (Fleischmann ohne Bettung hat das Minitrix-Profil)",
+      "note": "Code 60 auf Code 80: das Übergangsgleis gleicht die Profilhöhe aus."
+    },
+    {
+      "systemA": "minitrix-beton-n",
+      "systemB": "fleischmann-piccolo-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Übergangsgleis 14590 und Übergangsgleis 9117",
+      "note": "Gleis mit und ohne Bettung und unterschiedliche Profile – am Übergang unterfüttern."
+    },
+    {
+      "systemA": "minitrix-beton-n",
+      "systemB": "peco-code55-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Übergangsgleis 14590 und Peco-Verbinder SL-310",
+      "note": "Peco Code 55 hat einen tiefer eingebetteten Code-80-Fuß – Übergang über 14590."
+    },
+    {
+      "systemA": "minitrix-beton-n",
+      "systemB": "peco-code80-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Übergangsgleis 14590 und Peco-Verbinder SL-310",
+      "note": "Code 60 auf Code 80: das Übergangsgleis gleicht die Profilhöhe aus."
+    },
+    {
+      "systemA": "minitrix-beton-n",
+      "systemB": "kato-unitrack-n",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Kato-Übergangsgleis 20-045 und Übergangsgleis 14590",
+      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern."
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+import assert from "node:assert/strict";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+import {
+  checkLayout,
+  checkTrackGeometry,
+  checkVehicleCatalog,
+  createAjv,
+  validateDocumentSchema,
+  validateRepository,
+} from "../src/validate.js";
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const SPEC_DIR = path.join(REPO_ROOT, "spec", "v0.1");
+
+test("all v0.1 JSON schemas compile cleanly", () => {
+  const ajv = createAjv(SPEC_DIR);
+  for (const name of [
+    "common",
+    "track-system",
+    "compatibility",
+    "vehicle-catalog",
+    "digital-hardware",
+    "layout",
+  ]) {
+    const schema = ajv.getSchema(`https://openmodelrail.org/schema/v0.1/${name}.schema.json`);
+    assert.ok(schema !== undefined || name === "common", `Missing schema: ${name}`);
+  }
+});
+
+test("all repository data files pass schema, semantic, and geometry validation", () => {
+  const summary = validateRepository(REPO_ROOT);
+  assert.equal(summary.errors.length, 0, JSON.stringify(summary.errors.slice(0, 10), null, 2));
+  assert.equal(summary.trackCatalogs, 7);
+  assert.equal(summary.compatibilityFiles, 1);
+  assert.equal(summary.vehicleCatalogs, 2);
+  assert.equal(summary.digitalCatalogs, 3);
+  assert.equal(summary.layouts, 2);
+});
+
+test("rejects unknown document kind", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const errs = validateDocumentSchema(ajv, { omrail: "0.1.0", kind: "unknown" }, "bad.omrail.json");
+  assert.equal(errs.length, 1);
+  assert.match(errs[0].message, /Unknown or missing document kind/);
+});
+
+test("rejects broken port reference in track geometry", () => {
+  const errs: Array<{ file: string; message: string }> = [];
+  checkTrackGeometry(
+    {
+      id: "test:bad-port",
+      article: "bad-port",
+      geometry: {
+        ports: [{ id: "a", x: 0, y: 0, headingDeg: 180 }],
+        paths: [
+          {
+            from: "a",
+            to: "missing",
+            lengthMm: 100,
+            segments: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }],
+          },
+        ],
+      },
+    },
+    "test.omrail.json",
+    errs
+  );
+  assert.ok(errs.some((e) => e.message.includes("missing port 'missing'")));
+});
+
+test("rejects dangling src reference in vehicle catalog", () => {
+  const errs: Array<{ file: string; message: string }> = [];
+  checkVehicleCatalog(
+    {
+      sources: { known: { type: "MANUFACTURER", title: "Catalog" } },
+      articles: [{ id: "test:1", article: "1", src: "does-not-exist" }],
+    },
+    "veh.omrail.json",
+    errs
+  );
+  assert.ok(errs.some((e) => e.message.includes("unknown src 'does-not-exist'")));
+});
+
+test("rejects invalid era in vehicle catalog schema", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const errs = validateDocumentSchema(
+    ajv,
+    {
+      omrail: "0.1.0",
+      kind: "vehicle-catalog",
+      id: "test",
+      name: "Test",
+      lang: "en",
+      scale: "N",
+      scaleRatio: 160,
+      sources: { s1: { type: "ASSUMED", title: "Test" } },
+      articles: [
+        {
+          id: "test:1",
+          article: "1",
+          name: "Bad Era Loco",
+          src: "s1",
+          units: [{ kind: "LOCO", lengthMm: 100, era: "IX" }],
+        },
+      ],
+    },
+    "bad-era.omrail.json"
+  );
+  assert.ok(errs.length > 0);
+});
+
+test("rejects broken trackId in layout digital block", () => {
+  const errs: Array<{ file: string; message: string }> = [];
+  checkLayout(
+    {
+      tracks: [{ id: "t1", trackRef: "minitrix-n:14904" }],
+      digital: {
+        blocks: [{ anchorTrackId: "t-missing", name: "Ghost Block" }],
+      },
+    },
+    "layout.omrail.json",
+    new Set(["minitrix-n:14904"]),
+    errs
+  );
+  assert.ok(errs.some((e) => e.message.includes("unknown anchorTrackId 't-missing'")));
+});
+
+test("rejects drifted through-path endpoint in track geometry", () => {
+  const errs: Array<{ file: string; message: string }> = [];
+  checkTrackGeometry(
+    {
+      id: "test:drifted",
+      article: "drifted",
+      kind: "STRAIGHT",
+      geometry: {
+        ports: [
+          { id: "a", x: 0, y: 0, headingDeg: 180 },
+          { id: "b", x: 100, y: 0, headingDeg: 0 },
+        ],
+        paths: [
+          {
+            from: "a",
+            to: "b",
+            lengthMm: 102,
+            segments: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 102, y: 0 } }],
+          },
+        ],
+      },
+    },
+    "test.omrail.json",
+    errs
+  );
+  assert.ok(errs.some((e) => e.message.includes("end drift 2.000 mm")));
+});

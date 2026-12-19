@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
+  "title": "OpenModelRail Vehicle Catalog (v0.1)",
+  "description": "Defines rolling stock catalogs with multi-unit sets, field-level provenance, physical traits for automation, and semantic digital function roles.",
+  "type": "object",
+  "required": ["omrail", "kind", "id", "name", "lang", "scale", "scaleRatio", "sources", "articles"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "omrail": { "$ref": "common.schema.json#/$defs/version" },
+    "kind": { "const": "vehicle-catalog" },
+    "id": { "$ref": "common.schema.json#/$defs/slug" },
+    "name": { "type": "string", "minLength": 1 },
+    "lang": { "$ref": "common.schema.json#/$defs/langTag" },
+    "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
+    "license": { "type": "string" },
+    "maker": { "type": "string" },
+    "scale": { "$ref": "common.schema.json#/$defs/scaleCode" },
+    "scaleRatio": { "type": "number", "exclusiveMinimum": 0 },
+    "gaugeMm": { "type": "number", "exclusiveMinimum": 0 },
+    "powerSystem": { "$ref": "common.schema.json#/$defs/powerSystem" },
+    "note": { "type": "string" },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "coupler": { "type": "string" }
+      }
+    },
+    "sources": { "$ref": "common.schema.json#/$defs/sourcesMap" },
+    "articles": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/vehicleArticle" }
+    },
+    "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+  },
+  "$defs": {
+    "functionRole": {
+      "type": "string",
+      "enum": [
+        "HEADLIGHT",
+        "REAR_LIGHT",
+        "CAB_LIGHT",
+        "INTERIOR_LIGHT",
+        "SHUNTING_MODE",
+        "SHUNTING_LIGHT",
+        "DIRECT_CONTROL",
+        "SOUND_MASTER",
+        "HORN",
+        "WHISTLE",
+        "BELL",
+        "BRAKE_SQUEAL",
+        "STATION_ANNOUNCEMENT",
+        "COUPLER",
+        "SMOKE",
+        "PANTOGRAPH",
+        "AUX",
+        "OTHER"
+      ]
+    },
+    "digitalFunction": {
+      "type": "object",
+      "required": ["key", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "integer", "minimum": 0, "maximum": 68 },
+        "label": { "type": "string", "minLength": 1 },
+        "role": { "$ref": "#/$defs/functionRole" },
+        "momentary": { "type": "boolean" },
+        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" }
+      }
+    },
+    "digitalSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "variant": {
+          "type": "string",
+          "enum": ["ANALOG", "INTERFACE", "DECODER", "DECODER_SOUND"]
+        },
+        "interface": { "type": "string" },
+        "protocols": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "sound": { "type": "boolean" },
+        "decoderRef": { "$ref": "common.schema.json#/$defs/globalId" },
+        "functions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/digitalFunction" }
+        }
+      }
+    },
+    "physicsSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "weightGrams": { "type": "number", "exclusiveMinimum": 0 },
+        "wheelArrangement": { "type": "string" },
+        "bogieSpacingMm": { "type": "number", "exclusiveMinimum": 0 },
+        "overhangMm": { "type": "number", "minimum": 0 },
+        "widthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "heightMm": { "type": "number", "exclusiveMinimum": 0 },
+        "pickupAxles": { "type": "integer", "minimum": 0 },
+        "tractionTires": { "type": "integer", "minimum": 0 },
+        "pickupOffsetFrontMm": { "type": "number", "minimum": 0 },
+        "pickupOffsetRearMm": { "type": "number", "minimum": 0 },
+        "magnetPositionMm": { "type": "number", "minimum": 0 }
+      }
+    },
+    "vehicleUnit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["LOCO", "RAILCAR", "CAR", "CARSET"]
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "STEAM",
+            "DIESEL",
+            "ELECTRIC",
+            "RAILCAR",
+            "PASSENGER",
+            "BAGGAGE",
+            "BOX",
+            "OPEN",
+            "TANK",
+            "HOPPER",
+            "FLAT",
+            "FREIGHTMIX",
+            "MAINTENANCE",
+            "OTHER"
+          ]
+        },
+        "traction": {
+          "type": "string",
+          "enum": ["STEAM", "DIESEL", "ELECTRIC", "HYBRID", "BATTERY", "NONE"]
+        },
+        "railway": { "type": "string" },
+        "era": {
+          "type": "string",
+          "pattern": "^(I|II|III|IV|V|VI)[a-d]?(-(I|II|III|IV|V|VI)[a-d]?)?$"
+        },
+        "lengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "count": { "type": "integer", "minimum": 1, "default": 1 },
+        "vmaxKmh": { "type": "integer", "exclusiveMinimum": 0 },
+        "minRadiusMm": { "type": "number", "exclusiveMinimum": 0 },
+        "coupler": { "type": "string" },
+        "lights": { "type": "string" },
+        "contents": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "physics": { "$ref": "#/$defs/physicsSpec" },
+        "digital": { "$ref": "#/$defs/digitalSpec" }
+      }
+    },
+    "vehicleArticle": {
+      "type": "object",
+      "required": ["id", "article", "name", "units", "src"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/globalId" },
+        "article": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
+        "ean": { "type": "string", "pattern": "^[0-9]{8,14}$" },
+        "family": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["AVAILABLE", "NEW", "SOLD_OUT", "CLUB", "DISCONTINUED"]
+        },
+        "setLengthMm": { "type": "number", "exclusiveMinimum": 0 },
+        "fixedConsist": { "type": "boolean" },
+        "soldPerUnit": { "type": "boolean" },
+        "complements": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "units": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/vehicleUnit" }
+        },
+        "src": { "type": "string", "minLength": 1 },
+        "prov": { "$ref": "common.schema.json#/$defs/provenanceMap" },
+        "certainty": { "$ref": "common.schema.json#/$defs/certainty" },
+        "docs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+      }
+    }
+  }
+}

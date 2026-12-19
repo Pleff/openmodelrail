@@ -1,0 +1,37 @@
+# OpenModelRail (`omrail`) – Deutsche Einführung
+
+**OpenModelRail (`omrail`)** ist ein offenes, maschinen- und KI-lesbares Austauschformat sowie eine kuratierte Datenbasis für Modellbahn-Software – für **Gleissysteme**, **rollendes Material**, **Digital-Hardware/Signale** und den **Austausch ganzer Anlagen**.
+
+Die technische Spezifikation und das Git-Repository sind auf Englisch gehalten, damit internationale Entwickler und KI-Werkzeuge das Format direkt nutzen können. Die englische Übersicht findest du in [README.md](README.md).
+
+## Was steckt in v0.1?
+
+- **4-Schichten-Schema (`spec/v0.1/`):**
+  1. `common.schema.json` – Globale IDs, Einheiten (`mm`, `deg`, `km/h`), Quellenregister (`sources`), Feld-Provenienz (`prov`), Sicherheitsstufen (`certainty`), Mehrsprachigkeit (`lang`/`i18n`), Erweiterungen (`extensions`) und kanonische 2D-Geometrie (`ports`/`paths`/`states`).
+  2. `track-system.schema.json` & `compatibility.schema.json` – Gleiskataloge mit *parametrischen* Angaben **und** exakt berechneter Anschluss-/Pfadgeometrie, Elektrik (Herzstück, Antriebe), Zubehör, Fremdformat-Aliasen und Verträglichkeitsmatrix.
+  3. `vehicle-catalog.schema.json` & `digital-hardware.schema.json` – Rollendes Material (Sets/Verbände, Digitalfunktionen mit sprachneutraler `role`) sowie Decoder/CVs, Rückmelder, Signalsysteme und Zentralen.
+  4. `layout.schema.json` – Anlagenaustausch (Gleise, Verbindungen, Ebenen, Digital-Ebene mit Trennstellen/Blöcken/Meldern/Weichen/Signalen/Fahrstraßen, Züge und optionale Szenerie).
+- **Startdaten (`data/`):**
+  - 7 Spur-N-Gleissysteme (`minitrix-n`, `minitrix-beton-n`, `fleischmann-n`, `fleischmann-piccolo-n`, `peco-code55-n`, `peco-code80-n`, `kato-unitrack-n`) + Kompatibilitätsmatrix.
+  - 2 Spur-N-Fahrzeugkataloge (`minitrix-n`, `fleischmann-n`) mit Quellenregister und Feld-Provenienz.
+  - Erste Digital-Referenzen (DB-H/V-Signalsystem, NMRA-DCC-Basis-CVs, Belegtmelder-Vorlagen).
+  - 2 Referenz-Anlagen im `omrail`-Format.
+- **Unabhängiger Validator (`tools/validate/`):** Node.js + TypeScript (`ajv` Draft 2020-12) prüft Schema-Konformität, Referenzen und geometrische Kontinuität zwischen `ports` und `paths`.
+
+## Hinweise zu Datenbeiträgen & Lizenzen
+
+- **`data/` steht unter CC0 1.0** (frei nutzbar, auch für andere Open-Source-, kommerzielle oder KI-Projekte). Daher enthalten die Datensätze **keine Handelspreise/UVP** und keine kopierten Hersteller-Werbetexte.
+- **`spec/` und `tools/` stehen unter der MIT-Lizenz.**
+- Jede Angabe sollte nachvollziehbar über `sources` / `src` (bzw. `prov` pro Feld) belegt sein. Selbst nachgemessene Werte erhalten `type: "COMMUNITY_MEASURED"` und `certainty: "MEASURED"`.
+
+## Lokal prüfen
+
+```bash
+cd tools/validate
+npm ci
+npm run typecheck
+npm test
+npm run validate
+```
+
+Unter Windows PowerShell ggf. `npm.cmd` statt `npm` verwenden.

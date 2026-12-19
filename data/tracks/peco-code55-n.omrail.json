@@ -1,0 +1,2058 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "kind": "track-system",
+  "id": "peco-code55-n",
+  "name": "Peco Streamline Code 55 Spur N",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Peco",
+  "scale": "N",
+  "scaleRatio": 160,
+  "gaugeMm": 9,
+  "powerSystem": "2L-DC",
+  "trackSpacingMm": 27.5,
+  "railProfile": "Code 55 (1,4 mm sichtbar)",
+  "buildHeightMm": 3.2,
+  "ballast": {
+    "integrated": false
+  },
+  "joiner": "Peco SL-310 (wie Code 80)",
+  "features": [
+    "Finescale-Gleis: Schienenfuß in die Schwellen eingelassen, filigranes Schwellenbild",
+    "Weichen mit 10° Herzstückwinkel (Electrofrog/Unifrog), Gleisabstand 27,5 mm (wie die Scherenkreuzung SL-E383F)",
+    "Vor allem Flexgleis – frei verlegbar"
+  ],
+  "accessories": {
+    "turnoutDrive": {
+      "article": "PL-10",
+      "name": "Weichenantrieb Peco PL-10"
+    },
+    "isolator": {
+      "article": "SL-311",
+      "name": "Isolier-Schienenverbinder (Packung)",
+      "packSize": 24
+    }
+  },
+  "sources": {
+    "src-forum": {
+      "type": "FORUM",
+      "title": "Model railway community forum report"
+    },
+    "src-manufacturer": {
+      "type": "MANUFACTURER",
+      "title": "Manufacturer catalog / technical specification"
+    },
+    "src-derived": {
+      "type": "DERIVED",
+      "title": "Derived geometrically from manufacturer dimensions"
+    },
+    "src-assumed": {
+      "type": "ASSUMED",
+      "title": "Assumed / approximated value (needs verification)"
+    }
+  },
+  "items": [
+    {
+      "id": "peco-code55-n:SL-300F",
+      "article": "SL-300F",
+      "name": "Flexgleis Code 55, Holzschwellen (Stange 914 mm)",
+      "kind": "STRAIGHT",
+      "group": "Variable Gleise",
+      "parametric": {
+        "lengthMm": 200
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 914,
+        "minRadiusMm": 230
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Peco Streamline baut die Strecke aus Flexgleis: Länge, Bogen oder „Verbinden mit …“ in der Auswahl. Stückliste in Stangen à 914 mm."
+    },
+    {
+      "id": "peco-code55-n:SL-302F",
+      "article": "SL-302F",
+      "name": "Flexgleis Code 55, Betonschwellen (Stange 914 mm)",
+      "kind": "STRAIGHT",
+      "group": "Variable Gleise",
+      "parametric": {
+        "lengthMm": 200
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 914,
+        "minRadiusMm": 230
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Wie SL-300F, aber mit Betonschwellen. Frei verlegbar: Länge, Bogen oder „Verbinden mit …“ in der Auswahl. Stückliste in Stangen à 914 mm."
+    },
+    {
+      "id": "peco-code55-n:SL-E392F",
+      "article": "SL-E392F",
+      "name": "Weiche klein links (123 mm, R305)",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "LEFT",
+      "mirrorArticle": "SL-E391F",
+      "parametric": {
+        "lengthMm": 123,
+        "radiusMm": 305,
+        "angleDeg": 10,
+        "branchExtensionMm": 71.12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 123,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 123.002222,
+            "y": 16.983494,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 123,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 123,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 124.352542,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 305
+                },
+                "radiusMm": 305,
+                "startDeg": -90,
+                "sweepDeg": 10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 52.962694,
+                  "y": 4.633635
+                },
+                "end": {
+                  "x": 123.002222,
+                  "y": 16.983494
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Weiche klein: Länge 123 mm, Herzstückwinkel 10°, Radius 305 mm (Herstellerangaben). Geometrie angenähert: Bogen R305 bis 10°, danach gerade bis zum Weichenende. Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code55-n:SL-E391F",
+      "article": "SL-E391F",
+      "name": "Weiche klein rechts (123 mm, R305)",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "RIGHT",
+      "mirrorArticle": "SL-E392F",
+      "parametric": {
+        "lengthMm": 123,
+        "radiusMm": 305,
+        "angleDeg": 10,
+        "branchExtensionMm": 71.12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 123,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 123.002222,
+            "y": -16.983494,
+            "headingDeg": -10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 123,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 123,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 124.352542,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -305
+                },
+                "radiusMm": 305,
+                "startDeg": 90,
+                "sweepDeg": -10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 52.962694,
+                  "y": -4.633635
+                },
+                "end": {
+                  "x": 123.002222,
+                  "y": -16.983494
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Weiche klein: Länge 123 mm, Herzstückwinkel 10°, Radius 305 mm (Herstellerangaben). Geometrie angenähert: Bogen R305 bis 10°, danach gerade bis zum Weichenende. Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code55-n:SL-U396F",
+      "article": "SL-U396F",
+      "name": "Weiche mittel links (137 mm, R457)",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "LEFT",
+      "mirrorArticle": "SL-U395F",
+      "parametric": {
+        "lengthMm": 137,
+        "radiusMm": 457,
+        "angleDeg": 10,
+        "branchExtensionMm": 58.53
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 137,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 136.998015,
+            "y": 17.106485,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 137,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 137,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 138.291547,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 457
+                },
+                "radiusMm": 457,
+                "startDeg": -90,
+                "sweepDeg": 10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 79.357217,
+                  "y": 6.942857
+                },
+                "end": {
+                  "x": 136.998015,
+                  "y": 17.106485
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "legacy": [
+          "SL-E396F",
+          "SL-396F"
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Weiche mittel: Länge 137 mm, Herzstückwinkel 10°, Radius 457 mm (Herstellerangaben). Geometrie angenähert: Bogen R457 bis 10°, danach gerade bis zum Weichenende. Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code55-n:SL-U395F",
+      "article": "SL-U395F",
+      "name": "Weiche mittel rechts (137 mm, R457)",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "RIGHT",
+      "mirrorArticle": "SL-U396F",
+      "parametric": {
+        "lengthMm": 137,
+        "radiusMm": 457,
+        "angleDeg": 10,
+        "branchExtensionMm": 58.53
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 137,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 136.998015,
+            "y": -17.106485,
+            "headingDeg": -10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 137,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 137,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 138.291547,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -457
+                },
+                "radiusMm": 457,
+                "startDeg": 90,
+                "sweepDeg": -10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 79.357217,
+                  "y": -6.942857
+                },
+                "end": {
+                  "x": 136.998015,
+                  "y": -17.106485
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "legacy": [
+          "SL-E395F",
+          "SL-395F"
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Weiche mittel: Länge 137 mm, Herzstückwinkel 10°, Radius 457 mm (Herstellerangaben). Geometrie angenähert: Bogen R457 bis 10°, danach gerade bis zum Weichenende. Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code55-n:SL-E389F",
+      "article": "SL-E389F",
+      "name": "Weiche groß links (164 mm, R914)",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "LEFT",
+      "mirrorArticle": "SL-E388F",
+      "parametric": {
+        "lengthMm": 164,
+        "radiusMm": 914,
+        "angleDeg": 10,
+        "branchExtensionMm": 5.37
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 164,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 164.002852,
+            "y": 14.818204,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 164,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 164,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 164.893094,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 914
+                },
+                "radiusMm": 914,
+                "startDeg": -90,
+                "sweepDeg": 10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 158.714434,
+                  "y": 13.885714
+                },
+                "end": {
+                  "x": 164.002852,
+                  "y": 14.818204
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Weiche groß: Länge 164 mm, Herzstückwinkel 10°, Radius 914 mm (Herstellerangaben). Geometrie angenähert: Bogen R914 bis 10°, danach gerade bis zum Weichenende. Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code55-n:SL-E388F",
+      "article": "SL-E388F",
+      "name": "Weiche groß rechts (164 mm, R914)",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "RIGHT",
+      "mirrorArticle": "SL-E389F",
+      "parametric": {
+        "lengthMm": 164,
+        "radiusMm": 914,
+        "angleDeg": 10,
+        "branchExtensionMm": 5.37
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 164,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 164.002852,
+            "y": -14.818204,
+            "headingDeg": -10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 164,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 164,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 164.893094,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -914
+                },
+                "radiusMm": 914,
+                "startDeg": 90,
+                "sweepDeg": -10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 158.714434,
+                  "y": -13.885714
+                },
+                "end": {
+                  "x": 164.002852,
+                  "y": -14.818204
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Weiche groß: Länge 164 mm, Herzstückwinkel 10°, Radius 914 mm (Herstellerangaben). Geometrie angenähert: Bogen R914 bis 10°, danach gerade bis zum Weichenende. Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code55-n:SL-E387F",
+      "article": "SL-E387F",
+      "name": "Bogenweiche links (160 mm, R457/R914)",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "LEFT",
+      "mirrorArticle": "SL-E386F",
+      "parametric": {
+        "radiusMm": 457,
+        "angleDeg": 20,
+        "outerRadiusMm": 914,
+        "outerAngleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 158.714434,
+            "y": 13.885714,
+            "headingDeg": 10
+          },
+          {
+            "id": "c",
+            "x": 156.303205,
+            "y": 27.560472,
+            "headingDeg": 20
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 159.523094,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 914
+                },
+                "radiusMm": 914,
+                "startDeg": -90,
+                "sweepDeg": 10
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 159.523094,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 457
+                },
+                "radiusMm": 457,
+                "startDeg": -90,
+                "sweepDeg": 20
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Bogenweiche: Länge 160 mm, Innenbogen R457, Außenbogen R914, Herzstückwinkel 10° (Herstellerangaben). Geometrie angenähert: innen R457 über 20°, außen R914 über 10° – bitte am Gleis prüfen. Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code55-n:SL-E386F",
+      "article": "SL-E386F",
+      "name": "Bogenweiche rechts (160 mm, R457/R914)",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "hand": "RIGHT",
+      "mirrorArticle": "SL-E387F",
+      "parametric": {
+        "radiusMm": 457,
+        "angleDeg": 20,
+        "outerRadiusMm": 914,
+        "outerAngleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 158.714434,
+            "y": -13.885714,
+            "headingDeg": -10
+          },
+          {
+            "id": "c",
+            "x": 156.303205,
+            "y": -27.560472,
+            "headingDeg": -20
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 159.523094,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -914
+                },
+                "radiusMm": 914,
+                "startDeg": 90,
+                "sweepDeg": -10
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 159.523094,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -457
+                },
+                "radiusMm": 457,
+                "startDeg": 90,
+                "sweepDeg": -20
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Bogenweiche: Länge 160 mm, Innenbogen R457, Außenbogen R914, Herzstückwinkel 10° (Herstellerangaben). Geometrie angenähert: innen R457 über 20°, außen R914 über 10° – bitte am Gleis prüfen. Antrieb z. B. PL-10."
+    },
+    {
+      "id": "peco-code55-n:SL-E397F",
+      "article": "SL-E397F",
+      "name": "Y-Weiche mittel (127 mm, R762)",
+      "kind": "TURNOUT",
+      "group": "Weiche",
+      "parametric": {
+        "wye": true,
+        "lengthMm": 127,
+        "radiusMm": 762,
+        "angleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 127,
+            "y": 8.200344,
+            "headingDeg": 5
+          },
+          {
+            "id": "c",
+            "x": 127,
+            "y": -8.200344,
+            "headingDeg": -5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 127.315802,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 762
+                },
+                "radiusMm": 762,
+                "startDeg": -90,
+                "sweepDeg": 5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 66.412676,
+                  "y": 2.89964
+                },
+                "end": {
+                  "x": 127,
+                  "y": 8.200344
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 127.315802,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -762
+                },
+                "radiusMm": 762,
+                "startDeg": 90,
+                "sweepDeg": -5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 66.412676,
+                  "y": -2.89964
+                },
+                "end": {
+                  "x": 127,
+                  "y": -8.200344
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              1
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Symmetrische Y-Weiche: Länge 127 mm, Radius 762 mm, Herzstückwinkel 10° (Herstellerangaben) – jeder Strang biegt um 5° ab. Geometrie angenähert: Bogen R762 bis 5°, danach gerade bis zum Weichenende."
+    },
+    {
+      "id": "peco-code55-n:SL-E399F",
+      "article": "SL-E399F",
+      "name": "Dreiwegweiche asymmetrisch (153 mm, R457)",
+      "kind": "THREE_WAY",
+      "group": "Weiche",
+      "parametric": {
+        "threeWay": true,
+        "lengthMm": 153,
+        "radiusMm": 457,
+        "angleDeg": 10,
+        "branchExtensionMm": 45.33,
+        "staggerMm": 29,
+        "staggerSide": "LEFT",
+        "levelEnds": false
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 153,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 152.998553,
+            "y": 14.814329,
+            "headingDeg": 10
+          },
+          {
+            "id": "d",
+            "x": 123.998553,
+            "y": -14.814329,
+            "headingDeg": -10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 153,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 153,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 154.091547,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 29,
+                  "y": 457
+                },
+                "radiusMm": 457,
+                "startDeg": -90,
+                "sweepDeg": 10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 108.357217,
+                  "y": 6.942857
+                },
+                "end": {
+                  "x": 152.998553,
+                  "y": 14.814329
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 125.091547,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -457
+                },
+                "radiusMm": 457,
+                "startDeg": 90,
+                "sweepDeg": -10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 79.357217,
+                  "y": -6.942857
+                },
+                "end": {
+                  "x": 123.998553,
+                  "y": -14.814329
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "path-0",
+            "name": "a to b",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "path-1",
+            "name": "a to c",
+            "activePaths": [
+              1
+            ]
+          },
+          {
+            "id": "path-2",
+            "name": "a to d",
+            "activePaths": [
+              2
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 2
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Asymmetrische Dreiwegweiche, Electrofrog. Länge 153 mm, Radius 457 mm, Herzstückwinkel 10° (Herstellerangaben, peco-uk.com, Artikel SLE399F). Die linke Zunge liegt 29 mm weiter hinten als die rechte; der rechte Abzweig endet bei 124 mm, der linke am Weichenende – beides am Peco-Planblatt SL-E399F abgemessen (Stellschwellen bei 27 und 56 mm). Geometrie angenähert: je Bogen R457 bis 10°, danach gerade. Zwei Antriebe. Eine Insulfrog- oder Unifrog-Ausführung führt Peco nicht."
+    },
+    {
+      "id": "peco-code55-n:SL-E394F",
+      "article": "SL-E394F",
+      "name": "Kreuzung lang 10° (154 mm)",
+      "kind": "CROSSING",
+      "group": "Kreuzung",
+      "parametric": {
+        "lengthMm": 154,
+        "angleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 154,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.169803,
+            "y": -13.37091,
+            "headingDeg": 190
+          },
+          {
+            "id": "d",
+            "x": 152.830197,
+            "y": 13.37091,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 154,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 154,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 154,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.169803,
+                  "y": -13.37091
+                },
+                "end": {
+                  "x": 152.830197,
+                  "y": 13.37091
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "wintrack": "SL-E380F"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge 154 mm, Kreuzungswinkel 10° (Herstellerangaben); auch als SL-394F (Insulfrog). Mit zwei Weichen gleicher Größe entsteht eine Abzweigung über das Nachbargleis."
+    },
+    {
+      "id": "peco-code55-n:SL-E393F",
+      "article": "SL-E393F",
+      "name": "Kreuzung kurz 20° (104 mm)",
+      "kind": "CROSSING",
+      "group": "Kreuzung",
+      "parametric": {
+        "lengthMm": 104,
+        "angleDeg": 20
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 104,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 3.135984,
+            "y": -17.785047,
+            "headingDeg": 200
+          },
+          {
+            "id": "d",
+            "x": 100.864016,
+            "y": 17.785047,
+            "headingDeg": 20
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 104,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 104,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 104,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 3.135984,
+                  "y": -17.785047
+                },
+                "end": {
+                  "x": 100.864016,
+                  "y": 17.785047
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge 104 mm, Kreuzungswinkel 20° (Herstellerangaben)."
+    },
+    {
+      "id": "peco-code55-n:SL-E390F",
+      "article": "SL-E390F",
+      "name": "Doppelkreuzungsweiche 10° (154 mm)",
+      "kind": "DOUBLE_SLIP",
+      "group": "Kreuzung",
+      "parametric": {
+        "lengthMm": 154,
+        "angleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 154,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.169803,
+            "y": -13.37091,
+            "headingDeg": 190
+          },
+          {
+            "id": "d",
+            "x": 152.830197,
+            "y": 13.37091,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 154,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 154,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 154,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.169803,
+                  "y": -13.37091
+                },
+                "end": {
+                  "x": 152.830197,
+                  "y": 13.37091
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 153.608876,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 880.114027
+                },
+                "radiusMm": 880.114027,
+                "startDeg": -90,
+                "sweepDeg": 10
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 153.608876,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 154,
+                  "y": -880.114027
+                },
+                "radiusMm": 880.114027,
+                "startDeg": 100,
+                "sweepDeg": -10
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              1
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              2
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              3
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 2
+      },
+      "externalRefs": {
+        "wintrack": "SL-E380F",
+        "winrail": [
+          "SL-380F",
+          "SL-E380F"
+        ]
+      },
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Länge 154 mm, Kreuzungswinkel 10° (Herstellerangaben); auch als SL-390F (Insulfrog). Bögen aus der Länge errechnet (ca. R880)."
+    },
+    {
+      "id": "peco-code55-n:SL-E380F",
+      "article": "SL-E380F",
+      "name": "Einfache Kreuzungsweiche 10° (154 mm)",
+      "kind": "DOUBLE_SLIP",
+      "group": "Kreuzung",
+      "parametric": {
+        "singleSlip": true,
+        "lengthMm": 154,
+        "angleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 154,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.169803,
+            "y": -13.37091,
+            "headingDeg": 190
+          },
+          {
+            "id": "d",
+            "x": 152.830197,
+            "y": 13.37091,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 154,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 154,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 154,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.169803,
+                  "y": -13.37091
+                },
+                "end": {
+                  "x": 152.830197,
+                  "y": 13.37091
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 153.608876,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 880.114027
+                },
+                "radiusMm": 880.114027,
+                "startDeg": -90,
+                "sweepDeg": 10
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 2
+      },
+      "externalRefs": {
+        "wintrack": "SL-E380F",
+        "winrail": [
+          "SL-380F",
+          "SL-E380F"
+        ]
+      },
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Länge 154 mm, Kreuzungswinkel 10° (Herstellerangaben); auch als SL-380F (Insulfrog). Ein Bogen a→d (ca. R880); um 180° gedreht liegt er auf der anderen Seite."
+    },
+    {
+      "id": "peco-code55-n:SL-E383F",
+      "article": "SL-E383F",
+      "name": "Scherenkreuzung (271 mm)",
+      "kind": "DOUBLE_SLIP",
+      "group": "Kreuzung",
+      "parametric": {
+        "scissors": true,
+        "lengthMm": 271,
+        "spacing": 27.5,
+        "angleDeg": 10,
+        "radiusMm": 511
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 271,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": 27.5,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 271,
+            "y": 27.5,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 271,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 271,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 271,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 27.5
+                },
+                "end": {
+                  "x": 271,
+                  "y": 27.5
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 272.95176,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 12.813168,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 12.813168,
+                  "y": 511
+                },
+                "radiusMm": 511,
+                "startDeg": -90,
+                "sweepDeg": 10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 101.547387,
+                  "y": 7.763238
+                },
+                "end": {
+                  "x": 169.452613,
+                  "y": 19.736762
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 258.186832,
+                  "y": -483.5
+                },
+                "radiusMm": 511,
+                "startDeg": 100,
+                "sweepDeg": -10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 258.186832,
+                  "y": 27.5
+                },
+                "end": {
+                  "x": 271,
+                  "y": 27.5
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 272.95176,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 27.5
+                },
+                "end": {
+                  "x": 12.813168,
+                  "y": 27.5
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 12.813168,
+                  "y": -483.5
+                },
+                "radiusMm": 511,
+                "startDeg": 90,
+                "sweepDeg": -10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 101.547387,
+                  "y": 19.736762
+                },
+                "end": {
+                  "x": 169.452613,
+                  "y": 7.763238
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 258.186832,
+                  "y": 511
+                },
+                "radiusMm": 511,
+                "startDeg": -100,
+                "sweepDeg": 10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 258.186832,
+                  "y": 0
+                },
+                "end": {
+                  "x": 271,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              0,
+              1
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              0
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              1
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              2
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              3
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 2
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Scherenkreuzung: Länge 271 mm, Herzstückwinkel 10°, Radius 511 mm (Herstellerangaben). Gleisabstand 27,5 mm nach Nutzermeldung (vom Hersteller nicht angegeben); damit passen R511 und 271 mm zusammen (je ca. 13 mm gerade Zungenenden)."
+    },
+    {
+      "id": "peco-code55-n:SL-340",
+      "article": "SL-340",
+      "name": "Prellbock (Schienenbauart)",
+      "kind": "BUFFER",
+      "group": "Sondergleise",
+      "parametric": {
+        "lengthMm": 20
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "a",
+            "lengthMm": 20,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 20,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-assumed",
+      "certainty": "ASSUMED",
+      "note": "Bausatz zum Aufstecken auf das Gleisende (2 Stück je Packung). Im Plan als 20 mm langes Gleisstück mit Prellbock angenommen."
+    }
+  ]
+}

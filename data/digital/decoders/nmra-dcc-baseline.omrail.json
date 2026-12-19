@@ -1,0 +1,157 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "nmra-dcc-baseline",
+  "name": "NMRA DCC Baseline Loco Decoder Reference",
+  "lang": "en",
+  "i18n": {
+    "de": {
+      "name": "NMRA-DCC-Basisreferenz für Lokdecoder"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "DECODER",
+  "sources": {
+    "nmra-s922": {
+      "type": "OTHER",
+      "kind": "MANUAL",
+      "title": "NMRA S-9.2.2 DCC Configuration Variables",
+      "url": "https://www.nmra.org/sites/default/files/standards/sandrp/DCC/S/s-9.2.2_decoder_cvs_2012.07.pdf"
+    }
+  },
+  "items": [
+    {
+      "type": "decoder",
+      "id": "nmra:dcc-baseline-loco",
+      "article": "dcc-baseline-loco",
+      "name": "Generic NMRA DCC Baseline Locomotive Decoder",
+      "category": "LOCO",
+      "protocols": ["DCC"],
+      "src": "nmra-s922",
+      "certainty": "CONFIRMED",
+      "cvs": [
+        {
+          "cv": 1,
+          "name": "Primary Address",
+          "description": "Short locomotive address (1-127).",
+          "defaultValue": 3,
+          "min": 1,
+          "max": 127
+        },
+        {
+          "cv": 2,
+          "name": "Vstart",
+          "description": "Starting voltage at speed step 1.",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 255
+        },
+        {
+          "cv": 3,
+          "name": "Acceleration Rate",
+          "description": "Acceleration inertia rate.",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 255
+        },
+        {
+          "cv": 4,
+          "name": "Deceleration Rate",
+          "description": "Braking inertia rate.",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 255
+        },
+        {
+          "cv": 5,
+          "name": "Vhigh",
+          "description": "Maximum motor voltage at highest speed step (0 = decoder default).",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 255
+        },
+        {
+          "cv": 6,
+          "name": "Vmid",
+          "description": "Mid-range motor voltage (0 = linear interpolation).",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 255
+        },
+        {
+          "cv": 7,
+          "name": "Manufacturer Version No.",
+          "description": "Firmware or hardware version identifier.",
+          "min": 0,
+          "max": 255,
+          "readOnly": true
+        },
+        {
+          "cv": 8,
+          "name": "Manufacturer ID",
+          "description": "NMRA-assigned manufacturer identifier.",
+          "min": 0,
+          "max": 255,
+          "readOnly": true
+        },
+        {
+          "cv": 17,
+          "name": "Extended Address (High Byte)",
+          "description": "Upper byte of the 14-bit extended locomotive address.",
+          "defaultValue": 192,
+          "min": 192,
+          "max": 231
+        },
+        {
+          "cv": 18,
+          "name": "Extended Address (Low Byte)",
+          "description": "Lower byte of the 14-bit extended locomotive address.",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 255
+        },
+        {
+          "cv": 29,
+          "name": "Configuration Data #1",
+          "description": "Core DCC decoder operating configuration flags.",
+          "defaultValue": 6,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            {
+              "bit": 0,
+              "name": "Direction",
+              "description": "0 = normal direction, 1 = reversed direction."
+            },
+            {
+              "bit": 1,
+              "name": "FL / Speed Steps",
+              "description": "0 = 14 speed steps, 1 = 28/128 speed steps."
+            },
+            {
+              "bit": 2,
+              "name": "Power Source Conversion",
+              "description": "0 = digital only, 1 = allow analog DC operation."
+            },
+            {
+              "bit": 3,
+              "name": "Bi-Directional Communications",
+              "description": "0 = RailCom disabled, 1 = RailCom enabled."
+            },
+            {
+              "bit": 4,
+              "name": "Speed Table",
+              "description": "0 = CV2/CV5/CV6, 1 = user speed table (CV67-CV94)."
+            },
+            {
+              "bit": 5,
+              "name": "Address Mode",
+              "description": "0 = primary address (CV1), 1 = extended address (CV17/CV18)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

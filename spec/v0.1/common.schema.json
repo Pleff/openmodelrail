@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmodelrail.org/schema/v0.1/common.schema.json",
+  "title": "OpenModelRail Common Definitions (v0.1)",
+  "description": "Shared primitives, identifiers, provenance, localization, extension, and canonical 2D geometry definitions for OpenModelRail (omrail) v0.1.",
+  "$defs": {
+    "version": {
+      "type": "string",
+      "pattern": "^0\\.1(\\.[0-9]+)?$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "globalId": {
+      "type": "string",
+      "description": "Globally unique identifier formatted as <namespace>:<local-id> (e.g. minitrix-n:14954).",
+      "pattern": "^[a-z0-9][a-z0-9-]*:[A-Za-z0-9._/-]+$"
+    },
+    "langTag": {
+      "type": "string",
+      "description": "BCP 47 language tag (e.g. de, en, en-US, fr).",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "scaleCode": {
+      "type": "string",
+      "enum": ["Z", "N", "TT", "H0", "HO", "OO", "S", "0", "O", "1", "G", "IIm", "OTHER"]
+    },
+    "powerSystem": {
+      "type": "string",
+      "enum": ["2L-DC", "3L-AC", "2L-AC", "BATTERY", "NONE"]
+    },
+    "certainty": {
+      "type": "string",
+      "enum": ["CONFIRMED", "MEASURED", "CONFLICTING", "ASSUMED"]
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": [
+        "MANUFACTURER",
+        "DEALER",
+        "FORUM",
+        "COMMUNITY_REPORT",
+        "COMMUNITY_MEASURED",
+        "DERIVED",
+        "ASSUMED",
+        "OTHER"
+      ]
+    },
+    "sourceKind": {
+      "type": "string",
+      "enum": ["CATALOG", "PRICE_LIST", "PRODUCT_PAGE", "MANUAL", "DATABASE", "MEASUREMENT"]
+    },
+    "sourceEntry": {
+      "type": "object",
+      "required": ["type", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "$ref": "#/$defs/sourceType" },
+        "kind": { "$ref": "#/$defs/sourceKind" },
+        "title": { "type": "string", "minLength": 1 },
+        "maker": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "file": { "type": "string", "minLength": 1 }
+      }
+    },
+    "sourcesMap": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/sourceEntry" }
+    },
+    "provenanceMap": {
+      "type": "object",
+      "description": "Maps JSON field paths (e.g. units[0].lengthMm) to a key in the document's sources map.",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "i18nMap": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/langTag" },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "note": { "type": "string" },
+          "features": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Vendor- or app-specific extension namespace (recommended: reverse-domain or app slug keys).",
+      "additionalProperties": true
+    },
+    "externalRefs": {
+      "type": "object",
+      "description": "Cross-references to external tools, CAD libraries, or legacy article numbers.",
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "string", "minLength": 1 },
+          {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "minItems": 1
+          }
+        ]
+      }
+    },
+    "vec2": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "pose2d": {
+      "type": "object",
+      "required": ["x", "y", "headingDeg"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "headingDeg": { "type": "number" }
+      }
+    },
+    "lineSegment": {
+      "type": "object",
+      "required": ["type", "start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "line" },
+        "start": { "$ref": "#/$defs/vec2" },
+        "end": { "$ref": "#/$defs/vec2" }
+      }
+    },
+    "arcSegment": {
+      "type": "object",
+      "required": ["type", "center", "radiusMm", "startDeg", "sweepDeg"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "arc" },
+        "center": { "$ref": "#/$defs/vec2" },
+        "radiusMm": { "type": "number", "exclusiveMinimum": 0 },
+        "startDeg": { "type": "number" },
+        "sweepDeg": { "type": "number" }
+      }
+    },
+    "segment": {
+      "oneOf": [
+        { "$ref": "#/$defs/lineSegment" },
+        { "$ref": "#/$defs/arcSegment" }
+      ]
+    },
+    "port": {
+      "type": "object",
+      "required": ["id", "x", "y", "headingDeg"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "headingDeg": { "type": "number" }
+      }
+    },
+    "path": {
+      "type": "object",
+      "required": ["from", "to", "lengthMm", "segments"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "from": { "type": "string", "minLength": 1 },
+        "to": { "type": "string", "minLength": 1 },
+        "lengthMm": { "type": "number", "minimum": 0 },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/segment" }
+        }
+      }
+    },
+    "trackState": {
+      "type": "object",
+      "required": ["id", "activePaths"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "activePaths": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "trackGeometry": {
+      "type": "object",
+      "required": ["ports", "paths"],
+      "additionalProperties": false,
+      "properties": {
+        "ports": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/port" }
+        },
+        "paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/path" }
+        },
+        "states": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/trackState" }
+        }
+      }
+    }
+  }
+}

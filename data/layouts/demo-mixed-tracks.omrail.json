@@ -1,0 +1,1046 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/layout.schema.json",
+  "omrail": "0.1.0",
+  "kind": "layout",
+  "id": "demo-mixed-tracks",
+  "name": "01 Gleisbau, Katalogmix & Eigene Gleise",
+  "description": "Gemischte Kataloge (Minitrix + Peco Code 55), Flexgleis, eigenes Gleis, Gleisgruppen, Ebene und Steigungshinweis.",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "createdBy": {
+    "app": "railplanner",
+    "version": "0.44.0"
+  },
+  "scale": "N",
+  "scaleRatio": 160,
+  "gaugeMm": 9,
+  "powerSystem": "2L-DC",
+  "profiles": [
+    "topology"
+  ],
+  "catalogRefs": [
+    "minitrix-n",
+    "peco-code55-n"
+  ],
+  "board": {
+    "x": -350,
+    "y": -150,
+    "width": 1400,
+    "depth": 900,
+    "outline": null
+  },
+  "levels": [
+    {
+      "id": "L2",
+      "name": "Oberstrecke",
+      "heightMm": 60
+    }
+  ],
+  "customTracks": [
+    {
+      "id": "custom:E-g150",
+      "article": "E-g150",
+      "name": "Eigen-Gerade 150 mm",
+      "kind": "STRAIGHT",
+      "group": "Eigene Gleise",
+      "parametric": {
+        "lengthMm": 150
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 150,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 150,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 150,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t3",
+      "trackRef": "minitrix-n:14904",
+      "pose": {
+        "x": 208.4,
+        "y": 0,
+        "headingDeg": 0
+      }
+    },
+    {
+      "id": "t4",
+      "trackRef": "minitrix-n:14904",
+      "pose": {
+        "x": 312.6,
+        "y": 0,
+        "headingDeg": 0
+      }
+    },
+    {
+      "id": "t5",
+      "trackRef": "minitrix-n:14912",
+      "pose": {
+        "x": 416.8,
+        "y": 0,
+        "headingDeg": 0
+      }
+    },
+    {
+      "id": "t6",
+      "trackRef": "minitrix-n:14912",
+      "pose": {
+        "x": 514.1,
+        "y": 26.071456,
+        "headingDeg": 30
+      }
+    },
+    {
+      "id": "t7",
+      "trackRef": "minitrix-n:14912",
+      "pose": {
+        "x": 585.328544,
+        "y": 97.3,
+        "headingDeg": 60
+      }
+    },
+    {
+      "id": "t8",
+      "trackRef": "minitrix-n:14912",
+      "pose": {
+        "x": 611.4,
+        "y": 194.6,
+        "headingDeg": 90
+      }
+    },
+    {
+      "id": "t9",
+      "trackRef": "minitrix-n:14912",
+      "pose": {
+        "x": 585.328544,
+        "y": 291.9,
+        "headingDeg": 120
+      }
+    },
+    {
+      "id": "t10",
+      "trackRef": "minitrix-n:14912",
+      "pose": {
+        "x": 514.1,
+        "y": 363.128544,
+        "headingDeg": 150
+      }
+    },
+    {
+      "id": "t11",
+      "trackRef": "minitrix-n:14904",
+      "pose": {
+        "x": 416.8,
+        "y": 389.2,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t12",
+      "trackRef": "minitrix-n:14904",
+      "pose": {
+        "x": 312.6,
+        "y": 389.2,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t13",
+      "trackRef": "minitrix-n:14904",
+      "pose": {
+        "x": 208.4,
+        "y": 389.2,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t14",
+      "trackRef": "minitrix-n:14904",
+      "pose": {
+        "x": 104.2,
+        "y": 389.2,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t15",
+      "trackRef": "minitrix-n:14912",
+      "pose": {
+        "x": 0,
+        "y": 389.2,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t16",
+      "trackRef": "minitrix-n:14912",
+      "pose": {
+        "x": -97.3,
+        "y": 363.128544,
+        "headingDeg": -150
+      }
+    },
+    {
+      "id": "t17",
+      "trackRef": "minitrix-n:14912",
+      "pose": {
+        "x": -168.528544,
+        "y": 291.9,
+        "headingDeg": -120
+      }
+    },
+    {
+      "id": "t18",
+      "trackRef": "minitrix-n:14912",
+      "pose": {
+        "x": -194.6,
+        "y": 194.6,
+        "headingDeg": -90
+      }
+    },
+    {
+      "id": "t19",
+      "trackRef": "minitrix-n:14912",
+      "pose": {
+        "x": -168.528544,
+        "y": 97.3,
+        "headingDeg": -60
+      }
+    },
+    {
+      "id": "t20",
+      "trackRef": "minitrix-n:14912",
+      "pose": {
+        "x": -97.3,
+        "y": 26.071456,
+        "headingDeg": -30
+      }
+    },
+    {
+      "id": "t25",
+      "trackRef": "minitrix-n:14922",
+      "pose": {
+        "x": 416.8,
+        "y": -33.6,
+        "headingDeg": 0
+      }
+    },
+    {
+      "id": "t26",
+      "trackRef": "minitrix-n:14922",
+      "pose": {
+        "x": 530.9,
+        "y": -3.026997,
+        "headingDeg": 30
+      }
+    },
+    {
+      "id": "t27",
+      "trackRef": "minitrix-n:14922",
+      "pose": {
+        "x": 614.426997,
+        "y": 80.5,
+        "headingDeg": 60
+      }
+    },
+    {
+      "id": "t28",
+      "trackRef": "minitrix-n:14922",
+      "pose": {
+        "x": 645,
+        "y": 194.6,
+        "headingDeg": 90
+      }
+    },
+    {
+      "id": "t29",
+      "trackRef": "minitrix-n:14922",
+      "pose": {
+        "x": 614.426997,
+        "y": 308.7,
+        "headingDeg": 120
+      }
+    },
+    {
+      "id": "t30",
+      "trackRef": "minitrix-n:14922",
+      "pose": {
+        "x": 530.9,
+        "y": 392.226997,
+        "headingDeg": 150
+      }
+    },
+    {
+      "id": "t31",
+      "trackRef": "minitrix-n:14904",
+      "pose": {
+        "x": 416.8,
+        "y": 422.8,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t32",
+      "trackRef": "minitrix-n:14904",
+      "pose": {
+        "x": 312.6,
+        "y": 422.8,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t33",
+      "trackRef": "minitrix-n:14904",
+      "pose": {
+        "x": 208.4,
+        "y": 422.8,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t34",
+      "trackRef": "minitrix-n:14904",
+      "pose": {
+        "x": 104.2,
+        "y": 422.8,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t35",
+      "trackRef": "minitrix-n:14922",
+      "pose": {
+        "x": 0,
+        "y": 422.8,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t36",
+      "trackRef": "minitrix-n:14922",
+      "pose": {
+        "x": -114.1,
+        "y": 392.226997,
+        "headingDeg": -150
+      }
+    },
+    {
+      "id": "t37",
+      "trackRef": "minitrix-n:14922",
+      "pose": {
+        "x": -197.626997,
+        "y": 308.7,
+        "headingDeg": -120
+      }
+    },
+    {
+      "id": "t38",
+      "trackRef": "minitrix-n:14922",
+      "pose": {
+        "x": -228.2,
+        "y": 194.6,
+        "headingDeg": -90
+      }
+    },
+    {
+      "id": "t39",
+      "trackRef": "minitrix-n:14922",
+      "pose": {
+        "x": -197.626997,
+        "y": 80.5,
+        "headingDeg": -60
+      }
+    },
+    {
+      "id": "t40",
+      "trackRef": "minitrix-n:14922",
+      "pose": {
+        "x": -114.1,
+        "y": -3.026997,
+        "headingDeg": -30
+      }
+    },
+    {
+      "id": "t1",
+      "trackRef": "minitrix-n:14955",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "headingDeg": 0
+      }
+    },
+    {
+      "id": "t41",
+      "trackRef": "minitrix-n:14955",
+      "pose": {
+        "x": 220.92342,
+        "y": -33.613966,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t42",
+      "trackRef": "minitrix-n:14906",
+      "pose": {
+        "x": 0,
+        "y": -33.6,
+        "headingDeg": 0
+      }
+    },
+    {
+      "id": "t43",
+      "trackRef": "minitrix-n:14906",
+      "pose": {
+        "x": 54.2,
+        "y": -33.6,
+        "headingDeg": 0
+      }
+    },
+    {
+      "id": "t44",
+      "trackRef": "minitrix-n:14909",
+      "pose": {
+        "x": 208.4,
+        "y": 0,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t45",
+      "trackRef": "minitrix-n:14908",
+      "pose": {
+        "x": 174.8,
+        "y": 0,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t46",
+      "trackRef": "minitrix-n:14903",
+      "pose": {
+        "x": 146.9,
+        "y": 0,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t47",
+      "trackRef": "minitrix-n:14903",
+      "pose": {
+        "x": 129.7,
+        "y": 0,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t48",
+      "trackRef": "minitrix-n:14906",
+      "pose": {
+        "x": 416.8,
+        "y": -33.6,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t49",
+      "trackRef": "minitrix-n:14906",
+      "pose": {
+        "x": 362.6,
+        "y": -33.6,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t50",
+      "trackRef": "minitrix-n:14906",
+      "pose": {
+        "x": 308.4,
+        "y": -33.6,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t51",
+      "trackRef": "minitrix-n:14909",
+      "pose": {
+        "x": 254.2,
+        "y": -33.6,
+        "headingDeg": 180
+      }
+    },
+    {
+      "id": "t52",
+      "trackRef": "peco-code55-n:SL-300F",
+      "pose": {
+        "x": 200,
+        "y": -70,
+        "headingDeg": 0
+      },
+      "flexPoints": [
+        {
+          "x": 220,
+          "y": 0
+        }
+      ],
+      "flexEndHeadingDeg": 0
+    },
+    {
+      "id": "t53",
+      "trackRef": "custom:E-g150",
+      "pose": {
+        "x": 420,
+        "y": -70,
+        "headingDeg": 0
+      }
+    },
+    {
+      "id": "t54",
+      "trackRef": "minitrix-n:14991",
+      "pose": {
+        "x": 570,
+        "y": -70,
+        "headingDeg": 0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "a": {
+        "trackId": "t3",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t4",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t4",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t5",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t5",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t6",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t6",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t7",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t7",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t8",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t8",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t9",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t9",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t10",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t10",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t11",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t11",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t12",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t12",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t13",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t13",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t14",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t14",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t15",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t15",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t16",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t16",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t17",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t17",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t18",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t18",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t19",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t19",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t20",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t25",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t26",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t26",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t27",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t27",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t28",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t28",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t29",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t29",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t30",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t30",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t31",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t31",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t32",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t32",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t33",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t33",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t34",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t34",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t35",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t35",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t36",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t36",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t37",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t37",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t38",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t38",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t39",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t39",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t40",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t1",
+        "port": "a"
+      },
+      "b": {
+        "trackId": "t20",
+        "port": "b"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t1",
+        "port": "c"
+      },
+      "b": {
+        "trackId": "t41",
+        "port": "c"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t40",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t42",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t42",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t43",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t41",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t43",
+        "port": "b"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t3",
+        "port": "a"
+      },
+      "b": {
+        "trackId": "t44",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t44",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t45",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t45",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t46",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t46",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t47",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t1",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t47",
+        "port": "b"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t25",
+        "port": "a"
+      },
+      "b": {
+        "trackId": "t48",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t48",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t49",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t49",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t50",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t50",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t51",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t41",
+        "port": "a"
+      },
+      "b": {
+        "trackId": "t51",
+        "port": "b"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t52",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t53",
+        "port": "a"
+      }
+    },
+    {
+      "a": {
+        "trackId": "t53",
+        "port": "b"
+      },
+      "b": {
+        "trackId": "t54",
+        "port": "a"
+      }
+    }
+  ],
+  "heightPoints": [
+    {
+      "trackId": "t3",
+      "heightMm": 0,
+      "id": "h1",
+      "offsetMm": 0,
+      "pathIndex": 0
+    },
+    {
+      "trackId": "t5",
+      "heightMm": 14,
+      "id": "h2",
+      "offsetMm": 50,
+      "pathIndex": 0
+    }
+  ]
+}

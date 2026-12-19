@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "title": "OpenModelRail Digital Hardware & Signal Catalog (v0.1)",
+  "description": "Covers decoders with CV definitions, occupancy feedback modules, signal systems, and command stations.",
+  "type": "object",
+  "required": ["omrail", "kind", "id", "name", "lang", "domain", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "omrail": { "$ref": "common.schema.json#/$defs/version" },
+    "kind": { "const": "digital-catalog" },
+    "id": { "$ref": "common.schema.json#/$defs/slug" },
+    "name": { "type": "string", "minLength": 1 },
+    "lang": { "$ref": "common.schema.json#/$defs/langTag" },
+    "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
+    "license": { "type": "string" },
+    "maker": { "type": "string" },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "DECODER",
+        "FEEDBACK",
+        "SIGNAL_SYSTEM",
+        "SIGNAL_HARDWARE",
+        "COMMAND_STATION",
+        "ACCESSORY_DECODER"
+      ]
+    },
+    "sources": { "$ref": "common.schema.json#/$defs/sourcesMap" },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/decoderItem" },
+          { "$ref": "#/$defs/feedbackModuleItem" },
+          { "$ref": "#/$defs/signalSystemItem" },
+          { "$ref": "#/$defs/commandStationItem" }
+        ]
+      }
+    },
+    "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+  },
+  "$defs": {
+    "cvBit": {
+      "type": "object",
+      "required": ["bit", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "bit": { "type": "integer", "minimum": 0, "maximum": 7 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" }
+      }
+    },
+    "cvDefinition": {
+      "type": "object",
+      "required": ["cv", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "cv": { "type": "integer", "minimum": 1, "maximum": 1024 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "defaultValue": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "min": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "max": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "readOnly": { "type": "boolean" },
+        "bitmask": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/cvBit" }
+        }
+      }
+    },
+    "decoderItem": {
+      "type": "object",
+      "required": ["type", "id", "article", "name", "category", "protocols"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "decoder" },
+        "id": { "$ref": "common.schema.json#/$defs/globalId" },
+        "article": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
+        "maker": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["LOCO", "FUNCTION", "SOUND", "TURNOUT", "SIGNAL", "SERVO"]
+        },
+        "interface": { "type": "string" },
+        "protocols": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "dimensionsMm": {
+          "type": "object",
+          "required": ["length", "width", "height"],
+          "additionalProperties": false,
+          "properties": {
+            "length": { "type": "number", "exclusiveMinimum": 0 },
+            "width": { "type": "number", "exclusiveMinimum": 0 },
+            "height": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "maxMotorCurrentMa": { "type": "integer", "exclusiveMinimum": 0 },
+        "maxTotalCurrentMa": { "type": "integer", "exclusiveMinimum": 0 },
+        "auxOutputs": { "type": "integer", "minimum": 0 },
+        "nmraManufacturerId": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "cvs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/cvDefinition" }
+        },
+        "src": { "type": "string", "minLength": 1 },
+        "certainty": { "$ref": "common.schema.json#/$defs/certainty" },
+        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+      }
+    },
+    "feedbackModuleItem": {
+      "type": "object",
+      "required": ["type", "id", "article", "name", "bus", "detectionMethod", "channels"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "feedback-module" },
+        "id": { "$ref": "common.schema.json#/$defs/globalId" },
+        "article": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
+        "maker": { "type": "string" },
+        "bus": {
+          "type": "string",
+          "enum": ["S88", "S88N", "LOCONET", "BIDIB", "RBUS", "CAN", "LCC", "XPRESSNET", "MQTT", "OTHER"]
+        },
+        "detectionMethod": {
+          "type": "string",
+          "enum": ["CURRENT", "RAILCOM", "HALL", "REED", "OPTICAL", "CONTACT", "AXLE_COUNTER"]
+        },
+        "channels": { "type": "integer", "minimum": 1 },
+        "powerSystem": { "$ref": "common.schema.json#/$defs/powerSystem" },
+        "isolatedGroups": { "type": "integer", "minimum": 1 },
+        "src": { "type": "string", "minLength": 1 },
+        "certainty": { "$ref": "common.schema.json#/$defs/certainty" },
+        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+      }
+    },
+    "signalAspect": {
+      "type": "object",
+      "required": ["code", "name", "meaning"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "meaning": {
+          "type": "string",
+          "enum": ["STOP", "PROCEED", "PROCEED_SLOW", "EXPECT_STOP", "EXPECT_PROCEED", "EXPECT_SLOW", "SHUNT_STOP", "SHUNT_PROCEED", "OTHER"]
+        },
+        "speedLimitKmh": { "type": "integer", "minimum": 0 },
+        "lights": { "type": "string" },
+        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" }
+      }
+    },
+    "signalSystemItem": {
+      "type": "object",
+      "required": ["type", "id", "name", "country", "signalTypes"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "signal-system" },
+        "id": { "$ref": "common.schema.json#/$defs/globalId" },
+        "name": { "type": "string", "minLength": 1 },
+        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
+        "country": { "type": "string", "minLength": 2, "maxLength": 3 },
+        "era": { "type": "string" },
+        "signalTypes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["code", "name", "aspects"],
+            "additionalProperties": false,
+            "properties": {
+              "code": { "type": "string", "minLength": 1 },
+              "name": { "type": "string", "minLength": 1 },
+              "aspects": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/$defs/signalAspect" }
+              }
+            }
+          }
+        },
+        "src": { "type": "string", "minLength": 1 },
+        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+      }
+    },
+    "commandStationItem": {
+      "type": "object",
+      "required": ["type", "id", "article", "name", "trackProtocols", "feedbackBuses", "hostProtocols"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "command-station" },
+        "id": { "$ref": "common.schema.json#/$defs/globalId" },
+        "article": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "i18n": { "$ref": "common.schema.json#/$defs/i18nMap" },
+        "maker": { "type": "string" },
+        "trackProtocols": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "feedbackBuses": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "hostProtocols": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "maxCurrentMa": { "type": "integer", "exclusiveMinimum": 0 },
+        "src": { "type": "string", "minLength": 1 },
+        "certainty": { "$ref": "common.schema.json#/$defs/certainty" },
+        "extensions": { "$ref": "common.schema.json#/$defs/extensions" }
+      }
+    }
+  }
+}

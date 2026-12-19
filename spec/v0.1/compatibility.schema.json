@@ -54,10 +54,22 @@
             "enum": ["DIRECT", "ADAPTER", "INCOMPATIBLE"],
             "description": "DIRECT = standard rail joiner; ADAPTER = transition track/joiner required; INCOMPATIBLE = cannot be mixed."
           },
-          "adapterArticles": {
+          "reasons": {
             "type": "array",
-            "items": { "type": "string", "minLength": 1 },
-            "description": "Optional list of adapter track or joiner article numbers needed for the transition."
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["POWER_SYSTEM", "PROFILE_HEIGHT", "BALLAST_HEIGHT", "JOINER", "GAUGE"]
+            },
+            "description": "Structured technical reasons why an adapter is required or why two track systems are incompatible."
+          },
+          "adapterRefs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "common.schema.json#/$defs/globalId" },
+            "description": "Optional fully-qualified global IDs of transition tracks or adapters (e.g. n-kato-unitrack:20-045) bridging the two systems."
           },
           "adapterNote": {
             "type": "string",

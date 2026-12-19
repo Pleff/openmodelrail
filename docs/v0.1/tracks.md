@@ -138,7 +138,8 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `omrail`, `kind`, `id`, `lang`, `license`, `note`, `extensions` | — | see above | `kind` is fixed to `"track-compatibility"`. |
 | `pairs[].systemA`, `pairs[].systemB` | slug | yes | Unordered symmetric pair of track system catalog IDs. |
 | `pairs[].compatibility` | enum | yes | `DIRECT` (standard joiner), `ADAPTER` (transition track/joiner), `INCOMPATIBLE`. |
-| `pairs[].adapterArticles` | string[] | no | Optional adapter track/joiner article numbers. |
+| `pairs[].reasons` | enum[] | no | Structured reasons for `ADAPTER`/`INCOMPATIBLE`: `POWER_SYSTEM`, `PROFILE_HEIGHT`, `BALLAST_HEIGHT`, `JOINER`, `GAUGE`. |
+| `pairs[].adapterRefs` | `globalId[]` | no | Fully-qualified global IDs of transition tracks/adapters (e.g. `n-kato-unitrack:20-045`). |
 | `pairs[].adapterNote` | string | no | Factual instructions for building the transition. |
 | `pairs[].note` | string | no | Extra remarks (height offset derives from each system's `buildHeightMm`). |
 | `pairs[].i18n` | `i18nMap` | no | Optional translated pair notes. |
@@ -306,7 +307,8 @@ Describes how two track systems connect (order-independent symmetric pairs):
       "systemA": "n-kato-unitrack",
       "systemB": "n-minitrix",
       "compatibility": "ADAPTER",
-      "adapterArticles": ["20-045"],
+      "reasons": ["BALLAST_HEIGHT"],
+      "adapterRefs": ["n-kato-unitrack:20-045"],
       "adapterNote": "Use Kato adapter track 20-045 and shim the lower system."
     }
   ]

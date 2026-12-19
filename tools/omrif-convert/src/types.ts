@@ -72,14 +72,24 @@ export interface OmrailPlacedTrack {
   pose: Pose2D;
   levelId?: string;
   portHeightsMm?: Record<string, number>;
-  structure?: "SURFACE" | "BRIDGE" | "TUNNEL" | "HIDDEN";
+  structure?: "SURFACE" | "BRIDGE" | "TUNNEL";
+  hidden?: boolean;
   segments?: OmrailSegment[];
 }
 
 export interface OmrailBlock {
   id: string;
   trackIds?: string[];
-  sections?: Array<{ trackId: string; pathId?: string; fromMm: number; toMm: number }>;
+  sections?: Array<{
+    id?: string;
+    trackId: string;
+    pathId?: string;
+    fromMm: number;
+    toMm: number;
+    feedbackAddress?: number;
+    feedbackBus?: string;
+    role?: "ENTER" | "BRAKE" | "IN" | "OCCUPANCY";
+  }>;
   name?: string;
   feedbackAddress?: number;
   feedbackBus?: string;
@@ -129,7 +139,7 @@ export interface OmrailLayoutDoc {
     turnouts?: Array<{ trackId: string; address?: number; motorized?: boolean; decoderRef?: string }>;
     signals?: Array<{
       id: string;
-      at: OmrailTrackEnd;
+      at: { trackId: string; port?: string; pathId?: string; offsetMm?: number; direction?: "FORWARD" | "REVERSE" | "BOTH" };
       signalSystem?: string;
       signalType: string;
       style?: "SEMAPHORE" | "LIGHT";

@@ -276,7 +276,7 @@ function build(): void {
           );
           const len =
             typeof a.setLengthMm === "number" ? a.setLengthMm : Math.round(sumUnits * 100) / 100;
-          const isUnsplit = Boolean(a.unsplitSet);
+          const isUnsplit = units.length === 0;
           const category = isUnsplit ? a.category : u0.category;
           const eras = (isUnsplit ? a.eras : u0.eras) as string[] | undefined;
           const railways = (isUnsplit ? a.railways : u0.railways) as string[] | undefined;
@@ -290,6 +290,7 @@ function build(): void {
             ...(a.ean ? { ean: a.ean } : {}),
             kind: isUnsplit ? "SET" : (u0.kind ?? "OTHER"),
             ...(category ? { category } : {}),
+            ...(u0.traction ? { traction: u0.traction } : {}),
             ...(eras?.length ? { eras } : {}),
             ...(railways?.length ? { railways } : {}),
             lengthMm: len,

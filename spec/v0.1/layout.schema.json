@@ -463,6 +463,98 @@
         }
       }
     },
+    "trackLocation": {
+      "type": "object",
+      "description": "Unified location on a placed track anchored either at a port or at an arc-length offset along a path.",
+      "required": ["trackId"],
+      "anyOf": [
+        { "required": ["port"] },
+        { "required": ["offsetMm"] }
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "trackId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ID of the placed track where this element is located."
+        },
+        "port": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional port ID on trackId when anchored at a track end."
+        },
+        "pathId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional stable path ID on trackId along which offsetMm is measured."
+        },
+        "offsetMm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Optional arc-length distance in millimeters from the path start port."
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["FORWARD", "REVERSE", "BOTH"],
+          "description": "Optional applicable travel direction relative to the referenced path (FORWARD, REVERSE, or BOTH)."
+        }
+      }
+    },
+    "accessoryCommand": {
+      "type": "object",
+      "description": "Single digital accessory output command used in turnout stateCommands or signal aspectCommands.",
+      "required": ["address", "output"],
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Digital accessory decoder address targeted by this command."
+        },
+        "output": {
+          "type": "string",
+          "enum": ["STRAIGHT", "DIVERGING", "RED", "GREEN", "ON", "OFF"],
+          "description": "Output state/command sent to the accessory address (STRAIGHT, DIVERGING, RED, GREEN, ON, or OFF)."
+        },
+        "bus": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional accessory bus or command station identifier."
+        }
+      }
+    },
+    "trainVehicle": {
+      "type": "object",
+      "description": "One rolling-stock position in a train consist referencing a vehicle article (and optionally a specific unit, instance, orientation, or decoder address).",
+      "required": ["ref"],
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Global vehicle article ID (e.g. n-minitrix:16981)."
+        },
+        "unitId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional stable unit identifier matching units[].id inside the referenced article."
+        },
+        "instanceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional user-defined inventory/instance identifier distinguishing identical physical models."
+        },
+        "reversed": {
+          "type": "boolean",
+          "description": "True if this unit is physically oriented backwards relative to the train's forward direction."
+        },
+        "dccAddress": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10239,
+          "description": "Optional individual DCC address for this locomotive/vehicle (e.g. in double-headed consists)."
+        }
+      }
+    },
     "placedTrack": {
       "type": "object",
       "description": "One placed track instance referencing a catalog or custom track type.",
@@ -499,8 +591,12 @@
         },
         "structure": {
           "type": "string",
-          "enum": ["SURFACE", "BRIDGE", "TUNNEL", "HIDDEN"],
-          "description": "Optional vertical/visibility classification of this placed track: SURFACE, BRIDGE, TUNNEL, or HIDDEN."
+          "enum": ["SURFACE", "BRIDGE", "TUNNEL"],
+          "description": "Optional structural form of this placed track: SURFACE, BRIDGE, or TUNNEL (independent of hidden visibility)."
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "True if this placed track is concealed below scenery or inside a hidden/staging yard (independent of bridge or tunnel structure)."
         },
         "segments": {
           "type": "array",
@@ -612,6 +708,11 @@
                   "required": ["trackId", "fromMm", "toMm"],
                   "additionalProperties": false,
                   "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Optional stable section identifier unique within the block."
+                    },
                     "trackId": {
                       "type": "string",
                       "minLength": 1,
@@ -631,6 +732,21 @@
                       "type": "number",
                       "exclusiveMinimum": 0,
                       "description": "End offset in millimeters from the path start (must exceed fromMm)."
+                    },
+                    "feedbackAddress": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Optional detector channel/address monitoring this specific section (must not conflict with block-level feedbackAddress)."
+                    },
+                    "feedbackBus": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Optional feedback bus name for this section detector (e.g. S88N, LOCONET, BIDIB)."
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": ["ENTER", "BRAKE", "IN", "OCCUPANCY"],
+                      "description": "Optional operational detector role within the block (ENTER, BRAKE, IN, or OCCUPANCY)."
                     }
                   }
                 }
@@ -676,13 +792,57 @@
               "decoderRef": {
                 "$ref": "common.schema.json#/$defs/globalId",
                 "description": "Optional global ID referencing an accessory decoder in a digital-catalog."
+              },
+              "drives": {
+                "type": "array",
+                "minItems": 1,
+                "description": "Optional list of physical switch drives and individual addresses (e.g. for three-way switches with two non-consecutive addresses).",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "address"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Drive identifier unique within this turnout entry."
+                    },
+                    "address": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Digital accessory address assigned to this individual drive."
+                    },
+                    "bus": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Optional accessory bus identifier for this drive."
+                    },
+                    "decoderRef": {
+                      "$ref": "common.schema.json#/$defs/globalId",
+                      "description": "Optional global ID referencing an accessory decoder in a digital-catalog for this drive."
+                    },
+                    "inverted": {
+                      "type": "boolean",
+                      "description": "True if straight/diverging outputs are electrically inverted on this drive."
+                    }
+                  }
+                }
+              },
+              "stateCommands": {
+                "type": "object",
+                "description": "Optional mapping from track geometry state ID (geometry.states[].id) to the accessory commands required to reach it.",
+                "additionalProperties": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "$ref": "#/$defs/accessoryCommand" }
+                }
               }
             }
           }
         },
         "signals": {
           "type": "array",
-          "description": "Trackside signals placed relative to a track end.",
+          "description": "Trackside signals placed relative to a track location.",
           "items": {
             "type": "object",
             "required": ["id", "at", "signalType"],
@@ -694,8 +854,8 @@
                 "description": "Unique signal instance identifier within the layout."
               },
               "at": {
-                "$ref": "#/$defs/trackEnd",
-                "description": "Signal location and orientation: applies to trains traveling along trackId toward port."
+                "$ref": "#/$defs/trackLocation",
+                "description": "Signal location and orientation along a track port or path offset."
               },
               "signalSystem": {
                 "$ref": "common.schema.json#/$defs/globalId",
@@ -720,9 +880,57 @@
                 "minimum": 1,
                 "description": "Primary digital accessory address controlling the signal aspects."
               },
+              "aspectCommands": {
+                "type": "object",
+                "description": "Optional mapping from signal aspect code (e.g. Hp0, Hp1, Hp2) to the accessory commands that display it.",
+                "additionalProperties": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "$ref": "#/$defs/accessoryCommand" }
+                }
+              },
               "name": {
                 "type": "string",
                 "description": "Trackside designation label (e.g. A1, E1, N2)."
+              }
+            }
+          }
+        },
+        "stoppingPoints": {
+          "type": "array",
+          "description": "Operational stopping points (platforms, halts, staging positions) referenced by schedules independent of scenery.",
+          "items": {
+            "type": "object",
+            "required": ["id", "at"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable stopping point identifier unique within the layout (e.g. sp-p1)."
+              },
+              "name": {
+                "type": "string",
+                "description": "Human-readable stopping point label (e.g. Platform 1)."
+              },
+              "blockId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Optional occupancy block ID containing this stopping point."
+              },
+              "at": {
+                "$ref": "#/$defs/trackLocation",
+                "description": "Exact stopping position and travel direction along a track port or path offset."
+              },
+              "align": {
+                "type": "string",
+                "enum": ["FRONT", "CENTER", "REAR"],
+                "description": "Optional train alignment reference at the stopping point: FRONT (head), CENTER (midpoint), or REAR (tail)."
+              },
+              "buildingId": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Optional scenery.buildings[].id linking this operational stop to a platform structure."
               }
             }
           }
@@ -752,6 +960,17 @@
                 "$ref": "#/$defs/trackEnd",
                 "description": "Exit track end where a train leaves the route."
               },
+              "trackIds": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 },
+                "description": "Optional ordered list of traversed track IDs disambiguating the route when flank-protection turnouts lie outside the path."
+              },
+              "maxSpeedKmh": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "description": "Optional route-imposed maximum speed limit in km/h (distinct from rolling-stock vmaxKmh)."
+              },
               "settings": {
                 "type": "array",
                 "description": "Required switch positions along the route.",
@@ -774,6 +993,27 @@
                       "type": "string",
                       "minLength": 1,
                       "description": "Optional specific path ID traversed through the turnout (must be active in stateId)."
+                    }
+                  }
+                }
+              },
+              "signals": {
+                "type": "array",
+                "description": "Optional signal aspects required when this route is locked.",
+                "items": {
+                  "type": "object",
+                  "required": ["signalId", "aspect"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "signalId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "ID of a signal in digital.signals controlled by this route."
+                    },
+                    "aspect": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Signal aspect code requested for this route (e.g. Hp1, Hp2, Sh1)."
                     }
                   }
                 }
@@ -807,17 +1047,12 @@
         },
         "vehicles": {
           "type": "array",
-          "items": { "$ref": "common.schema.json#/$defs/globalId" },
-          "description": "Ordered front-to-rear list of global vehicle IDs (optional /n suffix selects 1-based unit inside a set)."
-        },
-        "flippedIndices": {
-          "type": "array",
-          "items": { "type": "integer", "minimum": 0 },
-          "description": "0-based indices into vehicles[] that are physically reversed relative to the train's forward direction."
+          "items": { "$ref": "#/$defs/trainVehicle" },
+          "description": "Ordered front-to-rear list of vehicles in this train consist, carrying orientation and optional unit/instance/address metadata."
         },
         "schedule": {
           "type": "object",
-          "description": "Optional automated operating schedule referencing blocks or tracks.",
+          "description": "Optional automated operating schedule referencing stopping points, blocks, or tracks.",
           "required": ["mode", "stops"],
           "additionalProperties": false,
           "properties": {
@@ -840,11 +1075,17 @@
               "items": {
                 "type": "object",
                 "anyOf": [
+                  { "required": ["stoppingPointId"] },
                   { "required": ["blockId"] },
                   { "required": ["trackId"] }
                 ],
                 "additionalProperties": false,
                 "properties": {
+                  "stoppingPointId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Optional ID of a stopping point in digital.stoppingPoints."
+                  },
                   "blockId": {
                     "type": "string",
                     "minLength": 1,

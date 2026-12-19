@@ -340,7 +340,8 @@ test("imports official OMRIFSchema.v1.0.json document (Y-down, coord, direction,
   assert.equal(omrail.tracks[0].guid, "11111111-2222-4333-8444-555555555555");
   assert.equal(omrail.tracks[0].pose.y, 300); // Y flipped: (60 - 30) * 10
   assert.deepEqual(omrail.tracks[0].portHeightsMm, { a: 0, b: 5 });
-  assert.equal(omrail.tracks[1].structure, "TUNNEL");
+  assert.equal(omrail.tracks[1].structure, undefined);
+  assert.equal(omrail.tracks[1].hidden, true);
   assert.equal(omrail.tracks[2].structure, "BRIDGE");
   assert.equal(omrail.customTracks?.[1].geometry.paths[0].segments[0].type, "bezier");
   assert.equal(omrail.digital?.blocks?.[0].name, "Block Nord");

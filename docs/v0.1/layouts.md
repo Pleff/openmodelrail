@@ -15,7 +15,7 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | --- | --- | --- |
 | `topology` | `tracks`, `connections`, `customTracks`, `levels`, `heightPoints`, `board` | All planners, 3D viewers, controllers |
 | `digital` | `digital` (`isolations`, `feeders`, `blocks`, `turnouts`, `signals`, `routes`) | Layout control software (hand-off from planner!) |
-| `rolling-stock` | `trains` (global vehicle IDs, `dccAddress`, `flippedIndices`, `schedule`) | Control software, simulators |
+| `rolling-stock` | `trains` (structured `trainVehicle[]` references, `dccAddress`, `schedule`) | Control software, simulators |
 | `scenery` | `scenery` (`terrain`, `buildings`, `roads`, `areas`) | Planners, 3D viewers |
 | `construction` | Optional substructure/benchwork metadata (via `extensions` or future profile) | Woodworking / 3D printing tools |
 
@@ -42,11 +42,12 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 * **`digital`:**
   * `isolations`: rail cuts at a joint with `rails: "SINGLE" | "BOTH"` and optional `railSide: "LEFT" | "RIGHT" | "UNKNOWN"` (facing from `a` toward `b` for single-rail cuts).
   * `feeders`: list of `trackId`s wired to track bus power.
-  * `blocks`: logical blocks listing full `trackIds[]` and/or sub-track **`sections[]`** (`{ trackId, pathId?, fromMm, toMm }`, e.g. multiple occupancy detectors along one long flex track), plus `id`, optional `name`, `feedbackAddress`, `feedbackBus`.
-  * `turnouts`: `trackId`, accessory `address`, `motorized` boolean, optional `decoderRef`.
-  * `signals`: `id`, `at: { trackId, port }`, `signalSystem` (e.g. `"de-hv:system"`), `signalType`, `style` (`"SEMAPHORE" | "LIGHT"`), `distantOnMast`, `address`, `name`.
-  * `routes`: named routes from `from` to `to` with turnout `settings: [{ trackId, stateId, pathId? }]`.
-* **`trains`:** Consists referencing **global vehicle IDs** (e.g. `["n-minitrix:12264"]`), optional `dccAddress` (`1..10239`), `flippedIndices`, and `schedule`.
+  * `blocks`: logical blocks listing full `trackIds[]` and/or sub-track **`sections[]`** (`{ id?, trackId, pathId?, fromMm, toMm, feedbackAddress?, feedbackBus?, role? }`, e.g. multiple occupancy detectors `ENTER`/`BRAKE`/`IN` along one station track). Block-level and section-level `feedbackAddress` must not both be set on the same block.
+  * `turnouts`: `trackId`, accessory `address`, `motorized` boolean, optional `decoderRef`, optional `drives[]` (`{ id, address, bus?, decoderRef?, inverted? }`) for multi-drive switches (e.g. three-way turnouts), and optional `stateCommands` mapping `stateId → accessoryCommand[]`.
+  * `signals`: `id`, `at` (`trackLocation`: `{ trackId, port }` or `{ trackId, pathId?, offsetMm, direction? }`), `signalSystem` (e.g. `"de-hv:system"`), `signalType`, `style`, `distantOnMast`, `address`, optional `aspectCommands` (`aspect → accessoryCommand[]`), `name`.
+  * `stoppingPoints`: operational halts `{ id, name?, blockId?, at: trackLocation, align?: "FRONT"|"CENTER"|"REAR", buildingId? }` decoupled from scenery so schedules run even without `scenery`.
+  * `routes`: named routes from `from` to `to` with turnout `settings`, optional ordered `trackIds[]`, optional `maxSpeedKmh`, and optional `signals: [{ signalId, aspect }]`.
+* **`trains`:** Consists referencing structured **`vehicles[]`** objects (`{ ref, unitId?, instanceId?, reversed?, dccAddress? }`), optional lead `dccAddress` (`1..10239`), and `schedule`.
 
 ---
 
@@ -85,7 +86,8 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `tracks[].pose` | `pose2d` | yes | World position (`x`, `y` in mm) and CCW rotation (`headingDeg`). |
 | `tracks[].levelId` | string | no | Optional reference to a named level `id` in `layout.levels[]`. |
 | `tracks[].portHeightsMm` | map<number> | no | Optional explicit railhead elevation in mm keyed by port ID. **Precedence:** `portHeightsMm` > `levels[].heightMm` (via `levelId`) > `0 mm`. |
-| `tracks[].structure` | enum | no | Optional vertical/visibility class: `SURFACE`, `BRIDGE`, `TUNNEL`, `HIDDEN`. |
+| `tracks[].structure` | enum | no | Optional structural form: `SURFACE`, `BRIDGE`, or `TUNNEL` (independent of `hidden`). |
+| `tracks[].hidden` | boolean | no | `true` if concealed below scenery or inside a hidden/staging yard (allows e.g. a hidden bridge). |
 | `tracks[].segments` | `segment[]` | no | Optional resolved `line`/`arc`/`bezier` centerline segments (local mm) overriding catalog geometry for flex, bent, or adjustable tracks. |
 | `tracks[].turntableExitsDeg` | number[] | no | Active local rim exit angles (deg) on a placed turntable. |
 | `tracks[].turntableBridgeDeg` | number | no | Current local rotation angle (deg) of the turntable bridge. |
@@ -93,16 +95,25 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 
 ### `digital` Layer (`digitalLayer`)
 
+Shared helper types:
+* **`trackLocation`**: anchor a trackside item at a port (`trackId`, `port`) or along a path (`trackId`, optional `pathId`, `offsetMm`), with optional `direction` (`"FORWARD" | "REVERSE" | "BOTH"`). Used by `signals[].at` and `stoppingPoints[].at`.
+* **`accessoryCommand`**: single decoder switching command with `address`, `output` (`"STRAIGHT" | "DIVERGING" | "RED" | "GREEN" | "ON" | "OFF"`), and optional `bus`. Used by `turnouts[].stateCommands` and `signals[].aspectCommands`.
+
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `isolations[]` | object | no | `{ a: trackEnd, b: trackEnd, rails: "SINGLE" \| "BOTH", railSide?: "LEFT" \| "RIGHT" \| "UNKNOWN" }` (`railSide` faces from `a` toward `b`). |
 | `feeders[]` | string[] | no | List of `trackId`s connected to track bus power feeds. |
 | `blocks[]` | object | no | `{ id, trackIds?, sections?, name?, feedbackAddress?, feedbackBus? }` — at least one of `trackIds` or `sections` is required. |
-| `blocks[].sections[]` | object[] | no | Sub-track intervals `{ trackId, pathId?, fromMm, toMm }` (`fromMm < toMm`) along horizontal centerline. |
-| `turnouts[]` | object | no | `{ trackId, address?, motorized?, decoderRef? }`. |
-| `signals[]` | object | no | `{ id, at: trackEnd, signalSystem?, signalType, style?: "SEMAPHORE" \| "LIGHT", distantOnMast?, address?, name? }`. **`at` applies to trains traveling along `trackId` toward `port`.** |
-| `routes[]` | object | no | `{ id, name?, from: trackEnd, to: trackEnd, settings }` — interlocked train route. |
+| `blocks[].sections[]` | object[] | no | Sub-track intervals `{ id?, trackId, pathId?, fromMm, toMm, feedbackAddress?, feedbackBus?, role? }` (`fromMm < toMm`; detector `role`: `ENTER`, `BRAKE`, `IN`, `OCCUPANCY`). |
+| `turnouts[]` | object | no | `{ trackId, address?, motorized?, decoderRef?, drives?, stateCommands? }`. |
+| `drives` (`turnouts[].drives[]`) | object[] | no | Individual switch drives with `id`, `address`, optional `bus`, optional `decoderRef`, and optional `inverted` (true when straight/diverging outputs are swapped) for multi-drive turnouts. |
+| `turnouts[].stateCommands` | map<`accessoryCommand[]`> | no | Maps `geometry.states[].id` to accessory output commands. |
+| `signals[]` | object | no | `{ id, at: trackLocation, signalSystem?, signalType, style?: "SEMAPHORE" \| "LIGHT", distantOnMast?, address?, aspectCommands?, name? }`. |
+| `signals[].aspectCommands` | map<`accessoryCommand[]`> | no | Maps signal aspect code (e.g. `Hp0`, `Hp1`, `Hp2`) to accessory output commands. |
+| `stoppingPoints[]` | object[] | no | Operational stopping points with `id`, optional `name`, optional `blockId`, `at` (`trackLocation`), optional `align` (`"FRONT" | "CENTER" | "REAR"`), and optional `buildingId` linking to `scenery.buildings[].id`. |
+| `routes[]` | object | no | `{ id, name?, from: trackEnd, to: trackEnd, trackIds?, maxSpeedKmh?, settings, signals? }` — interlocked train route (`maxSpeedKmh` is route speed limit). |
 | `settings` | object[] | yes | Required switch positions `{ trackId, stateId, pathId? }` along a route (`stateId` references `geometry.states[].id`; optional `pathId` must be active in `stateId`). |
+| `routes[].signals[]` | object[] | no | Required signal aspects when the route is locked: `signalId` (references `digital.signals[].id`) and `aspect` (e.g. `Hp1`, `Hp2`, `Sh1`). |
 
 ### `trains[]` Object
 
@@ -111,9 +122,8 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `id` | string | yes | Unique train ID within the layout. |
 | `name` | string | yes | Display name of the train consist. |
 | `dccAddress` | int `1..10239` | no | DCC locomotive address of the lead decoder. |
-| `vehicles` | `globalId[]` | yes | Ordered front-to-rear global vehicle IDs (optional `/n` 1-based unit suffix). |
-| `flippedIndices` | int[] | no | 0-based indices into `vehicles[]` physically reversed relative to forward travel. |
-| `schedule` | object | no | Automated operating schedule with `mode` (`"STOP"`, `"LOOP"`, `"SHUTTLE"`), optional `autoSwitches`, optional `allowReverse`, and `stops` (`blockId`, `trackId`, `name`, `dwellSeconds`, `speedPercent`). |
+| `vehicles` | `trainVehicle[]` | yes | Ordered front-to-rear list of `{ ref, unitId?, instanceId?, reversed?, dccAddress? }` (`ref`: global vehicle ID; `unitId`: matches `units[].id`; `instanceId`: user exemplar ID; `reversed`: oriented backwards; `dccAddress`: individual decoder address for double-heading). |
+| `schedule` | object | no | Automated operating schedule with `mode` (`"STOP"`, `"LOOP"`, `"SHUTTLE"`), optional `autoSwitches`, optional `allowReverse`, and `stops` (`stoppingPointId`, `blockId`, `trackId`, `name`, `dwellSeconds`, `speedPercent`). |
 | `extensions` | object | no | App-specific extension data. |
 
 ### `scenery` Layer (Universal, Vendor-Neutral)
@@ -304,7 +314,7 @@ This example embeds both a `custom:` straight track and a cubic `bezier` flex tr
       "id": "z1",
       "name": "Local Train",
       "dccAddress": 3,
-      "vehicles": ["n-minitrix:12264"],
+      "vehicles": [{ "ref": "n-minitrix:12264" }],
       "schedule": {
         "mode": "STOP",
         "stops": [

@@ -52,6 +52,7 @@ export interface PlacedTrack {
   trackRef: string;
   pose: Pose2D;
   structure?: string;
+  hidden?: boolean;
   segments?: Segment[];
 }
 
@@ -66,11 +67,20 @@ export interface LayoutDoc {
     blocks?: Array<{
       id: string;
       trackIds?: string[];
-      sections?: Array<{ trackId: string; pathId?: string; fromMm: number; toMm: number }>;
+      sections?: Array<{
+        id?: string;
+        trackId: string;
+        pathId?: string;
+        fromMm: number;
+        toMm: number;
+        feedbackAddress?: number;
+        feedbackBus?: string;
+        role?: string;
+      }>;
       name?: string;
       feedbackAddress?: number;
     }>;
-    signals?: Array<{ id: string; at: { trackId: string; port: string }; signalType: string; name?: string }>;
+    signals?: Array<{ id: string; at: { trackId: string; port?: string; pathId?: string; offsetMm?: number; direction?: string }; signalType: string; name?: string }>;
   };
   scenery?: {
     terrain?: {
@@ -287,17 +297,17 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
   const placedMap = new Map<string, PlacedTrack>();
   const trackEls: string[] = [];
 
-  const pushTrackPath = (d: string, color: string, structure?: string): void => {
+  const pushTrackPath = (d: string, color: string, structure?: string, hidden?: boolean): void => {
     if (structure === "BRIDGE") {
       trackEls.push(
-        `<path d="${d}" fill="none" stroke="#94a3b8" stroke-width="6.5" stroke-linecap="round" opacity="0.45"/>`
+        `<path d="${d}" fill="none" stroke="#94a3b8" stroke-width="6.5" stroke-linecap="round" opacity="0.45"${hidden ? ' stroke-dasharray="8 6"' : ""}/>`
       );
       trackEls.push(
-        `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/>`
+        `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round"${hidden ? ' stroke-dasharray="8 6" opacity="0.55"' : ""}/>`
       );
       return;
     }
-    if (structure === "TUNNEL" || structure === "HIDDEN") {
+    if (structure === "TUNNEL" || hidden) {
       trackEls.push(
         `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.2" stroke-dasharray="8 6" stroke-linecap="round" opacity="0.55"/>`
       );
@@ -315,7 +325,7 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
       for (const seg of pt.segments) {
         const ts = transformSegment(seg, pt.pose);
         expandSegmentBounds(bounds, ts);
-        pushTrackPath(segmentToSvgPath(ts), "#0f172a", pt.structure);
+        pushTrackPath(segmentToSvgPath(ts), "#0f172a", pt.structure, pt.hidden);
       }
       continue;
     }
@@ -326,7 +336,7 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
       for (const seg of p.segments) {
         const ts = transformSegment(seg, pt.pose);
         expandSegmentBounds(bounds, ts);
-        pushTrackPath(segmentToSvgPath(ts), color, pt.structure);
+        pushTrackPath(segmentToSvgPath(ts), color, pt.structure, pt.hidden);
       }
     }
   }
@@ -397,7 +407,7 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
 
   if (layout.digital?.signals) {
     for (const sig of layout.digital.signals) {
-      const p = worldPort(sig.at.trackId, sig.at.port);
+      const p = sig.at.port ? worldPort(sig.at.trackId, sig.at.port) : worldPort(sig.at.trackId, "a");
       if (p) {
         overlayEls.push(
           `<circle cx="${p.x.toFixed(1)}" cy="${(-p.y - 14).toFixed(1)}" r="6" fill="#15803d" stroke="#ffffff" stroke-width="2"/>`

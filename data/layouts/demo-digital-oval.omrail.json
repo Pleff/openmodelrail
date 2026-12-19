@@ -1064,19 +1064,45 @@
             "stateId": "straight",
             "pathId": "p0"
           }
+        ],
+        "signals": [
+          {
+            "signalId": "sig1",
+            "aspect": "Hp1"
+          }
         ]
+      }
+    ],
+    "stoppingPoints": [
+      {
+        "id": "sp-p1",
+        "name": "Bahnsteig 1",
+        "blockId": "blk2",
+        "at": {
+          "trackId": "t12",
+          "offsetMm": 52.1,
+          "direction": "FORWARD"
+        },
+        "align": "CENTER",
+        "buildingId": "gb1"
       }
     ]
   },
   "trains": [
     {
       "id": "z1",
-      "name": "Personenzug",
+      "name": "Kesselwagenzug",
       "dccAddress": 3,
       "vehicles": [
-        "n-minitrix:12264",
-        "n-minitrix:15363",
-        "n-minitrix:15363"
+        {
+          "ref": "n-minitrix:12264"
+        },
+        {
+          "ref": "n-minitrix:15363"
+        },
+        {
+          "ref": "n-minitrix:15363"
+        }
       ],
       "schedule": {
         "mode": "LOOP",
@@ -1084,9 +1110,8 @@
         "allowReverse": false,
         "stops": [
           {
+            "stoppingPointId": "sp-p1",
             "blockId": "blk2",
-            "trackId": "t12",
-            "name": "Bahnsteig 1",
             "dwellSeconds": 5,
             "speedPercent": 75
           }
@@ -1098,7 +1123,9 @@
       "name": "Triebzug",
       "dccAddress": 12,
       "vehicles": [
-        "n-minitrix:12388"
+        {
+          "ref": "n-minitrix:12388"
+        }
       ]
     }
   ],

@@ -411,7 +411,7 @@ test("rejects unresolved vehicle id and unknown blockId in layout schedule", () 
       trains: [
         {
           id: "z1",
-          vehicles: ["n-minitrix:99999"],
+          vehicles: [{ ref: "n-minitrix:99999" }],
           schedule: { mode: "STOP", stops: [{ blockId: "blk-missing" }] },
         },
       ],
@@ -788,7 +788,7 @@ test("validates appearance spans, steam rules, and livery schema", () => {
         class: "BR 01",
         name: "Express steam loco",
         kind: "LOCO",
-        category: "STEAM",
+        category: "EXPRESS",
         traction: "STEAM",
         axleFormula: "2'C1' h2",
         lengthMm: 23940,
@@ -1298,4 +1298,260 @@ test("data/**/*.omrail.json note and description fields contain no railplanner U
 
   walk(dataDir);
   assert.equal(hits.length, 0, `Found railplanner-specific notes:\n${hits.join("\n")}`);
+});
+
+test("Fachreview-03: all 6 acceptance cases and new schema/semantic constraints", () => {
+  const ajv = createAjv(SPEC_DIR);
+
+  // 1. Railbus 16981: known units without individual lengthMm + setLengthMm valid; missing setLengthMm rejected
+  const vehDoc = {
+    omrail: "0.1.0",
+    kind: "vehicle-catalog",
+    id: "n-test",
+    name: "Test",
+    lang: "de",
+    scale: "N",
+    scaleRatio: 160,
+    sources: { s1: { type: "MANUFACTURER", title: "Spec" } },
+    articles: [
+      {
+        id: "n-test:16981",
+        article: "16981",
+        name: "VT 98 + VS 98",
+        setLengthMm: 175,
+        fixedConsist: false,
+        units: [
+          { id: "motor", kind: "RAILCAR", traction: "DIESEL", powered: true, runningNumber: "VT 98 9719" },
+          { id: "control", kind: "CAR", category: "CONTROL_TRAILER", traction: "NONE", powered: false, runningNumber: "VS 98 004" },
+        ],
+        src: "s1",
+      },
+      {
+        id: "n-test:dummy",
+        article: "dummy",
+        name: "Unmotorisierte Diesellok",
+        units: [
+          { id: "loco", kind: "LOCO", traction: "DIESEL", powered: false, lengthMm: 110 },
+        ],
+        src: "s1",
+      },
+    ],
+  };
+  const vehSchemaErrs = validateDocumentSchema(ajv, vehDoc, "veh-f3.omrail.json");
+  assert.equal(vehSchemaErrs.length, 0, JSON.stringify(vehSchemaErrs));
+  const vehSemErrs: Array<{ file: string; message: string; code?: string }> = [];
+  const vehIds = checkVehicleCatalog(vehDoc, "veh-f3.omrail.json", vehSemErrs);
+  assert.equal(vehSemErrs.length, 0, JSON.stringify(vehSemErrs));
+
+  const missingLenDoc = {
+    ...vehDoc,
+    articles: [{ id: "n-test:bad", article: "bad", name: "No length", units: [{ id: "u1", kind: "LOCO" }], src: "s1" }],
+  };
+  const missingLenErrs: Array<{ file: string; message: string; code?: string }> = [];
+  checkVehicleCatalog(missingLenDoc, "veh-bad.omrail.json", missingLenErrs);
+  assert.ok(missingLenErrs.some((e) => e.code === "E_MISSING_LENGTH"));
+
+  // Legacy unsplitSet rejected by schema
+  const legacyUnsplit = {
+    ...vehDoc,
+    articles: [{ id: "n-test:old", article: "old", name: "Old", unsplitSet: true, setLengthMm: 120, src: "s1" }],
+  };
+  assert.ok(validateDocumentSchema(ajv, legacyUnsplit, "old.omrail.json").length > 0);
+
+  // 2..5: Double-heading, three-way switch, 3-detector block + stoppingPoints without scenery, signal routes
+  const threeWayItem = {
+    id: "n-test:3way",
+    article: "3way",
+    kind: "THREE_WAY",
+    geometry: {
+      ports: [
+        { id: "a", x: 0, y: 0, headingDeg: 180 },
+        { id: "b", x: 100, y: 0, headingDeg: 0 },
+        { id: "c", x: 100, y: 20, headingDeg: 15 },
+        { id: "d", x: 100, y: -20, headingDeg: -15 },
+      ],
+      paths: [
+        { id: "straight", from: "a", to: "b", lengthMm: 100, segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }] },
+        { id: "left", from: "a", to: "c", lengthMm: 102, segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 100, y: 20 } }] },
+        { id: "right", from: "a", to: "d", lengthMm: 102, segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 100, y: -20 } }] },
+      ],
+      states: [
+        { id: "straight", activePaths: ["straight"] },
+        { id: "left", activePaths: ["left"] },
+        { id: "right", activePaths: ["right"] },
+      ],
+    },
+  };
+  const straightItem = {
+    id: "n-test:s300",
+    article: "s300",
+    kind: "STRAIGHT",
+    geometry: {
+      ports: [
+        { id: "a", x: 0, y: 0, headingDeg: 180 },
+        { id: "b", x: 300, y: 0, headingDeg: 0 },
+      ],
+      paths: [
+        { id: "p0", from: "a", to: "b", lengthMm: 300, segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 300, y: 0 } }] },
+      ],
+    },
+  };
+  const layoutDoc = {
+    omrail: "0.1.0",
+    kind: "layout",
+    id: "f3-layout",
+    name: "Fachreview 03",
+    lang: "de",
+    scale: "N",
+    scaleRatio: 160,
+    gaugeMm: 9,
+    profiles: { required: ["topology", "digital", "rolling-stock"] },
+    tracks: [
+      { id: "t1", trackRef: "n-test:3way", pose: { x: 0, y: 0, headingDeg: 0 }, structure: "BRIDGE", hidden: true },
+      { id: "t2", trackRef: "n-test:s300", pose: { x: 100, y: 0, headingDeg: 0 } },
+    ],
+    digital: {
+      blocks: [
+        {
+          id: "blk-st1",
+          sections: [
+            { id: "enter", trackId: "t2", fromMm: 0, toMm: 80, feedbackAddress: 10, role: "ENTER" },
+            { id: "brake", trackId: "t2", fromMm: 80, toMm: 220, feedbackAddress: 11, role: "BRAKE" },
+            { id: "in", trackId: "t2", fromMm: 220, toMm: 300, feedbackAddress: 12, role: "IN" },
+          ],
+        },
+      ],
+      turnouts: [
+        {
+          trackId: "t1",
+          drives: [
+            { id: "left", address: 17 },
+            { id: "right", address: 42, inverted: true },
+          ],
+          stateCommands: {
+            straight: [
+              { address: 17, output: "STRAIGHT" },
+              { address: 42, output: "STRAIGHT" },
+            ],
+            left: [
+              { address: 17, output: "DIVERGING" },
+              { address: 42, output: "STRAIGHT" },
+            ],
+            right: [
+              { address: 17, output: "STRAIGHT" },
+              { address: 42, output: "DIVERGING" },
+            ],
+          },
+        },
+      ],
+      signals: [
+        {
+          id: "sig-exit",
+          at: { trackId: "t2", offsetMm: 295, direction: "FORWARD" },
+          signalType: "MAIN",
+          aspectCommands: {
+            Hp0: [{ address: 201, output: "RED" }],
+            Hp1: [{ address: 201, output: "GREEN" }],
+            Hp2: [
+              { address: 201, output: "GREEN" },
+              { address: 202, output: "GREEN" },
+            ],
+          },
+        },
+      ],
+      stoppingPoints: [
+        { id: "sp-fwd", name: "Gl. 1 Ost", blockId: "blk-st1", at: { trackId: "t2", offsetMm: 280, direction: "FORWARD" }, align: "FRONT" },
+        { id: "sp-rev", name: "Gl. 1 West", blockId: "blk-st1", at: { trackId: "t2", offsetMm: 20, direction: "REVERSE" }, align: "FRONT" },
+      ],
+      routes: [
+        {
+          id: "r-hp1",
+          from: { trackId: "t1", port: "a" },
+          to: { trackId: "t2", port: "b" },
+          trackIds: ["t1", "t2"],
+          maxSpeedKmh: 100,
+          settings: [{ trackId: "t1", stateId: "straight", pathId: "straight" }],
+          signals: [{ signalId: "sig-exit", aspect: "Hp1" }],
+        },
+        {
+          id: "r-hp2",
+          from: { trackId: "t1", port: "a" },
+          to: { trackId: "t2", port: "b" },
+          maxSpeedKmh: 40,
+          settings: [{ trackId: "t1", stateId: "left", pathId: "left" }],
+          signals: [{ signalId: "sig-exit", aspect: "Hp2" }],
+        },
+      ],
+    },
+    trains: [
+      {
+        id: "z-double",
+        name: "Doppeltraktion",
+        vehicles: [
+          { ref: "n-test:dummy", instanceId: "lok-a", dccAddress: 10, reversed: false },
+          { ref: "n-test:dummy", instanceId: "lok-b", dccAddress: 11, reversed: true },
+        ],
+        schedule: { mode: "SHUTTLE", stops: [{ stoppingPointId: "sp-fwd" }, { stoppingPointId: "sp-rev" }] },
+      },
+      {
+        id: "z-single-vt98",
+        name: "Solofahrt VT 98",
+        vehicles: [{ ref: "n-test:16981", unitId: "motor", dccAddress: 20 }],
+      },
+    ],
+  };
+
+  assert.equal(validateDocumentSchema(ajv, layoutDoc, "f3.omrail.json").length, 0);
+  const layErrs: Array<{ file: string; message: string; code?: string }> = [];
+  const vehArticles = new Map(vehDoc.articles.map((a) => [a.id, a]));
+  checkLayout(
+    layoutDoc,
+    "f3.omrail.json",
+    new Set(["n-test:3way", "n-test:s300"]),
+    layErrs,
+    vehIds,
+    new Map([
+      ["n-test:3way", threeWayItem],
+      ["n-test:s300", straightItem],
+    ]),
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    vehArticles
+  );
+  assert.equal(layErrs.length, 0, JSON.stringify(layErrs));
+
+  // Negative semantic checks: conflicting block feedback, unknown stateCommand, unknown signal, unknown unitId
+  const badLayout = structuredClone(layoutDoc) as Record<string, any>;
+  badLayout.digital.blocks[0].feedbackAddress = 99;
+  badLayout.digital.turnouts[0].stateCommands.invalid = [{ address: 17, output: "ON" }];
+  badLayout.digital.routes[0].signals = [{ signalId: "sig-missing", aspect: "Hp1" }];
+  badLayout.trains[1].vehicles[0].unitId = "nonexistent";
+  const badErrs: Array<{ file: string; message: string; code?: string }> = [];
+  checkLayout(
+    badLayout,
+    "bad.omrail.json",
+    new Set(["n-test:3way", "n-test:s300"]),
+    badErrs,
+    vehIds,
+    new Map([
+      ["n-test:3way", threeWayItem],
+      ["n-test:s300", straightItem],
+    ]),
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    vehArticles
+  );
+  assert.ok(badErrs.some((e) => e.code === "E_CONFLICTING_BLOCK_FEEDBACK"));
+  assert.ok(badErrs.some((e) => e.code === "E_UNKNOWN_STATE_ID"));
+  assert.ok(badErrs.some((e) => e.code === "E_UNKNOWN_SIGNAL_ID"));
+  assert.ok(badErrs.some((e) => e.code === "E_UNKNOWN_UNIT_ID"));
+
+  // Legacy structure: "HIDDEN" rejected by schema
+  const badHidden = structuredClone(layoutDoc) as Record<string, any>;
+  badHidden.tracks[0].structure = "HIDDEN";
+  assert.ok(validateDocumentSchema(ajv, badHidden, "hidden.omrail.json").length > 0);
 });

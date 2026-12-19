@@ -472,14 +472,14 @@ function inferTrackKind(part: OmrifPart, epCount: number, segs: OmrailSegment[])
   return "OTHER";
 }
 
-function inferStructure(raw?: string): "SURFACE" | "BRIDGE" | "TUNNEL" | "HIDDEN" | undefined {
-  if (!raw) return undefined;
+function inferStructureAndHidden(raw?: string): { structure?: "SURFACE" | "BRIDGE" | "TUNNEL"; hidden?: boolean } {
+  if (!raw) return {};
   const u = raw.trim().toUpperCase();
-  if (u === "SURFACE" || u === "BRIDGE" || u === "TUNNEL" || u === "HIDDEN") return u;
-  if (u.includes("TUNNEL")) return "TUNNEL";
-  if (u.includes("BRIDGE") || u.includes("BRUECKE") || u.includes("BRÜCKE")) return "BRIDGE";
-  if (u.includes("HIDDEN") || u.includes("VERDECKT")) return "HIDDEN";
-  return undefined;
+  if (u === "SURFACE" || u === "BRIDGE" || u === "TUNNEL") return { structure: u };
+  if (u === "HIDDEN" || u.includes("HIDDEN") || u.includes("VERDECKT")) return { hidden: true };
+  if (u.includes("TUNNEL")) return { structure: "TUNNEL" };
+  if (u.includes("BRIDGE") || u.includes("BRUECKE") || u.includes("BRÜCKE")) return { structure: "BRIDGE" };
+  return {};
 }
 
 function chainSegmentsBetween(
@@ -720,11 +720,8 @@ function convertOfficialOmrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToO
     };
     customTracks.push(customItem);
 
-    const structure: OmrailPlacedTrack["structure"] = pa?.bridge
-      ? "BRIDGE"
-      : pa?.hidden
-        ? "TUNNEL"
-        : undefined;
+    const structure: OmrailPlacedTrack["structure"] = pa?.bridge ? "BRIDGE" : undefined;
+    const hidden = pa?.hidden ? true : undefined;
 
     tracks.push({
       id: sanitizedTrackId,
@@ -733,6 +730,7 @@ function convertOfficialOmrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToO
       pose: { x: origin.x, y: origin.y, headingDeg: 0 },
       ...(hasPortHeights ? { portHeightsMm } : {}),
       ...(structure ? { structure } : {}),
+      ...(hidden ? { hidden } : {}),
     });
   }
 
@@ -949,7 +947,7 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
       ...(part.partno ? { externalRefs: { omrif: part.partno } } : {}),
     });
 
-    const structure = inferStructure(part.structure ?? part.layer);
+    const { structure, hidden } = inferStructureAndHidden(part.structure ?? part.layer);
     tracks.push({
       id: sanitizedTrackId,
       ...(part.guid ? { guid: part.guid } : {}),
@@ -957,6 +955,7 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
       pose: { x: origin.x, y: origin.y, headingDeg: 0 },
       ...(hasPortHeights ? { portHeightsMm } : {}),
       ...(structure ? { structure } : {}),
+      ...(hidden ? { hidden } : {}),
     });
 
     if (part.section !== undefined) {
@@ -1293,7 +1292,7 @@ export function omrailToOmrifWithReport(
       name: item?.name ?? pt.trackRef,
       type: item?.kind ?? "OTHER",
       partno: item?.article ?? pt.trackRef,
-      ...(pt.structure ? { structure: pt.structure } : {}),
+      ...(pt.structure ? { structure: pt.structure } : pt.hidden ? { structure: "HIDDEN" } : {}),
       endpoints: epIds,
       drawing,
       ...(routes.length > 0 ? { routes } : {}),

@@ -350,12 +350,13 @@ function synthesizeGenericAppearance(
   };
 }
 
-function defaultLengthFor(category: string, kind: string): number {
-  if (category === "STEAM") return 21500;
-  if (category === "ELECTRIC" || kind === "LOCO") return 18000;
-  if (category === "DIESEL") return 16400;
+function defaultLengthFor(category: string, kind: string, traction: string): number {
+  if (traction === "STEAM" || category === "STEAM") return 21500;
+  if (traction === "ELECTRIC" || category === "ELECTRIC") return 18000;
+  if (traction === "DIESEL" || category === "DIESEL") return 16400;
+  if (kind === "LOCO") return 18000;
   if (category === "RAILCAR" || kind === "RAILCAR") return 20000;
-  if (category === "PASSENGER") return 26400;
+  if (category === "PASSENGER" || category === "CONTROL_TRAILER") return 26400;
   if (category === "BAGGAGE") return 21000;
   return 11500;
 }
@@ -375,7 +376,7 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
   const freightSubtype = inferFreightSubtype(category, name);
   const lengthMm =
     proto?.lengthMm ??
-    (unit?.lengthMm ? Math.round(unit.lengthMm * scaleRatio) : defaultLengthFor(category, kind));
+    (unit?.lengthMm ? Math.round(unit.lengthMm * scaleRatio) : defaultLengthFor(category, kind, traction));
 
   const explicitAppearance = unit?.appearance ?? article?.appearance;
   const isPrototypeSpecific = Boolean(explicitAppearance || proto?.appearance);
@@ -398,9 +399,15 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
     ? "STEAM"
     : isElectric
       ? "ELECTRIC"
-      : category === "PASSENGER" || category === "BAGGAGE" || category === "RAILCAR" || category === "DIESEL"
-        ? category
-        : freightSubtype;
+      : category === "PASSENGER" || category === "CONTROL_TRAILER"
+        ? "PASSENGER"
+        : category === "BAGGAGE"
+          ? "BAGGAGE"
+          : kind === "RAILCAR" || category === "RAILCAR"
+            ? "RAILCAR"
+            : traction === "DIESEL" || category === "DIESEL"
+              ? "DIESEL"
+              : freightSubtype;
   const baseLivery =
     explicitLivery ??
     inferredLivery ??

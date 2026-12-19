@@ -747,8 +747,7 @@ public final class ExportFromRailplanner {
         boolean isUnsplitSet = rawUnits.size() == 1 && "CARSET".equals(u0.get("kind")) && u0Count == 1;
 
         if (isUnsplitSet) {
-            ao.put("unsplitSet", true);
-            if (u0.get("category") instanceof String cat) ao.put("category", cat);
+            if (u0.get("category") instanceof String cat && !Set.of("STEAM", "DIESEL", "ELECTRIC", "RAILCAR").contains(cat)) ao.put("category", cat);
             if (u0.get("railway") instanceof String rw && !rw.isBlank()) ao.put("railways", List.of(rw));
             if (u0.get("era") instanceof String era && !era.isBlank()) ao.put("eras", List.of(era));
             if (u0.get("coupler") instanceof String cp) ao.put("coupler", cp);
@@ -1003,7 +1002,7 @@ public final class ExportFromRailplanner {
         if (protoRef != null) uo.put("prototypeRef", protoRef);
         uo.put("kind", effectiveKind);
         Object cat = u.getOrDefault("category", base.get("category"));
-        if (cat instanceof String c) uo.put("category", c);
+        if (cat instanceof String c && !Set.of("STEAM", "DIESEL", "ELECTRIC", "RAILCAR").contains(c)) uo.put("category", c);
         Object tr = u.getOrDefault("traction", base.get("traction"));
         if (tr instanceof String t) uo.put("traction", t);
         Object rw = u.getOrDefault("railway", base.get("railway"));
@@ -1344,17 +1343,25 @@ public final class ExportFromRailplanner {
                 tr.put("id", tm.get("id"));
                 tr.put("name", tm.get("name"));
                 if (tm.get("dccAddress") instanceof Number addr) tr.put("dccAddress", addr.intValue());
-                List<String> resolvedVehicles = new ArrayList<>();
-                for (Object vo : (List<Object>) tm.get("vehicles")) {
-                    String rawRef = String.valueOf(vo);
+                Set<Integer> flippedSet = new java.util.HashSet<>();
+                if (tm.get("flipped") instanceof List<?> fl) {
+                    for (Object fx : fl) {
+                        if (fx instanceof Number fn) flippedSet.add(fn.intValue());
+                    }
+                }
+                List<Map<String, Object>> resolvedVehicles = new ArrayList<>();
+                List<?> rawVehs = (List<?>) tm.get("vehicles");
+                for (int vi = 0; vi < rawVehs.size(); vi++) {
+                    String rawRef = String.valueOf(rawVehs.get(vi));
                     int slash = rawRef.indexOf('/');
                     String baseArt = slash < 0 ? rawRef : rawRef.substring(0, slash);
-                    String suffix = slash < 0 ? "" : rawRef.substring(slash);
                     String gid = vehicleArticleToId.get(baseArt);
-                    resolvedVehicles.add(gid != null ? gid + suffix : rawRef);
+                    Map<String, Object> tv = new LinkedHashMap<>();
+                    tv.put("ref", gid != null ? gid : rawRef);
+                    if (flippedSet.contains(vi)) tv.put("reversed", true);
+                    resolvedVehicles.add(tv);
                 }
                 tr.put("vehicles", resolvedVehicles);
-                if (tm.get("flipped") instanceof List<?> fl && !fl.isEmpty()) tr.put("flippedIndices", fl);
                 if (tm.get("schedule") instanceof Map<?, ?> schedRaw) {
                     tr.put("schedule", exportSchedule((Map<String, Object>) schedRaw, buildingById, trackPos, trackToBlock));
                 }

@@ -285,13 +285,23 @@
     },
     "vehicleUnit": {
       "type": "object",
-      "description": "One explicit physical rolling-stock unit standing on the rails (no count multiplier).",
-      "required": ["kind", "lengthMm"],
+      "description": "One explicit physical rolling-stock unit standing on the rails (no count multiplier). Individual lengthMm may be omitted when setLengthMm is given on the parent article.",
+      "required": ["kind"],
       "additionalProperties": false,
       "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "Optional stable unit identifier unique within this article (e.g. motor, control, u1)."
+        },
         "name": {
           "type": "string",
           "description": "Optional unit-specific name if it differs from the parent article name (e.g. VT 98 motor unit)."
+        },
+        "runningNumber": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Printed prototype road/running number on this model variant (e.g. VT 98 9719), distinct from article number and user inventory ID."
         },
         "prototypeRef": {
           "$ref": "common.schema.json#/$defs/globalId",
@@ -303,11 +313,15 @@
         },
         "category": {
           "$ref": "common.schema.json#/$defs/vehicleCategory",
-          "description": "Detailed body/service category used for filtering and silhouette rendering."
+          "description": "Detailed body/service category independent of kind and traction, used for filtering and silhouette rendering."
         },
         "traction": {
           "$ref": "common.schema.json#/$defs/tractionType",
-          "description": "Propulsion type (NONE for unpowered trailers and cars)."
+          "description": "Propulsion type of the prototype/unit (NONE for unpowered trailers and cars)."
+        },
+        "powered": {
+          "type": "boolean",
+          "description": "True if this physical model unit is motorized with traction drive; false for unpowered dummy locomotives, trailers, or control cars."
         },
         "axleFormula": {
           "$ref": "common.schema.json#/$defs/axleFormula",
@@ -369,11 +383,11 @@
     },
     "vehicleArticle": {
       "type": "object",
-      "description": "One manufacturer article number containing explicit physical vehicle units (or an unsplitSet with total setLengthMm).",
+      "description": "One manufacturer article number containing explicit physical vehicle units and/or a total coupled setLengthMm when individual unit lengths or composition are unknown.",
       "required": ["id", "article", "name", "src"],
       "anyOf": [
         { "required": ["units"] },
-        { "required": ["unsplitSet", "setLengthMm"] }
+        { "required": ["setLengthMm"] }
       ],
       "additionalProperties": false,
       "properties": {
@@ -408,29 +422,30 @@
           "$ref": "common.schema.json#/$defs/globalId",
           "description": "Optional article-level global ID referencing a prototype-catalog item (e.g. de-rail:br-601). Explicit model fields always override inherited prototype values."
         },
-        "unsplitSet": {
-          "type": "boolean",
-          "description": "True when individual car lengths in a multi-car set are unknown; units is omitted and total length is stored in setLengthMm."
+        "unitCount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional known number of physical vehicle units in the set when individual units are omitted or only partially listed."
         },
         "category": {
           "$ref": "common.schema.json#/$defs/vehicleCategory",
-          "description": "Article-level service category used for unsplitSet articles."
+          "description": "Article-level service category used when units are omitted or share a common body/service type."
         },
         "railways": {
           "$ref": "common.schema.json#/$defs/railwayList",
-          "description": "Article-level prototype railway operator(s) used for unsplitSet articles (e.g. [\"DB\", \"ÖBB\"])."
+          "description": "Article-level prototype railway operator(s) used when units are omitted or share the same operators (e.g. [\"DB\", \"ÖBB\"])."
         },
         "eras": {
           "$ref": "common.schema.json#/$defs/eraList",
-          "description": "Article-level NEM 800 model railway era(s) used for unsplitSet articles (e.g. [\"III\", \"IV\"])."
+          "description": "Article-level NEM 800 model railway era(s) used when units are omitted or share the same eras (e.g. [\"III\", \"IV\"])."
         },
         "coupler": {
           "type": "string",
-          "description": "Article-level coupler standard used for unsplitSet articles."
+          "description": "Article-level coupler standard used when units are omitted or share the same coupler."
         },
         "lighting": {
           "$ref": "#/$defs/lightingSpec",
-          "description": "Article-level structured physical lighting hardware specification used for unsplitSet articles."
+          "description": "Article-level structured physical lighting hardware specification used when units are omitted."
         },
         "appearance": {
           "$ref": "common.schema.json#/$defs/appearanceSpec",
@@ -443,11 +458,11 @@
         "setLengthMm": {
           "type": "number",
           "exclusiveMinimum": 0,
-          "description": "Total coupled length over buffers in millimeters; required for unsplitSet articles, otherwise only set when coupled length differs from sum(units[].lengthMm)."
+          "description": "Total coupled length over buffers in millimeters; required when units are omitted or any unit lacks lengthMm, otherwise set when coupled length differs from sum(units[].lengthMm)."
         },
         "fixedConsist": {
           "type": "boolean",
-          "description": "True if the units are permanently/close-coupled as one indivisible trainset."
+          "description": "True if the units are operationally indivisible as one fixed trainset (false when units can run or be uncoupled separately)."
         },
         "complements": {
           "type": "array",
@@ -458,7 +473,7 @@
           "type": "array",
           "minItems": 1,
           "items": { "$ref": "#/$defs/vehicleUnit" },
-          "description": "Explicit list of every physical vehicle unit in this article (omitted only for unsplitSet articles)."
+          "description": "Explicit list of physical vehicle units in this article (may be omitted when only total setLengthMm is known)."
         },
         "src": {
           "type": "string",

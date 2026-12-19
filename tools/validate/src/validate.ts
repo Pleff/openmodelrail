@@ -516,7 +516,7 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
   "ean",
   "family",
   "prototypeRef",
-  "unsplitSet",
+  "unitCount",
   "category",
   "railways",
   "eras",
@@ -533,7 +533,7 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
 const VEHICLE_TOP_LIGHTING_PROV_RE =
   /^lighting\.(technology|headlights|rearLights|directional|cab|interior|features)$/;
 const VEHICLE_UNIT_PROV_RE =
-  /^units\[(\d+)\]\.(name|prototypeRef|kind|category|traction|axleFormula|railways|eras|lengthMm|vmaxKmh|minRadiusMm|coupler|lighting|appearance|livery|contents)$/;
+  /^units\[(\d+)\]\.(id|name|runningNumber|prototypeRef|kind|category|traction|powered|axleFormula|railways|eras|lengthMm|vmaxKmh|minRadiusMm|coupler|lighting|appearance|livery|contents)$/;
 const VEHICLE_LIGHTING_PROV_RE =
   /^units\[(\d+)\]\.lighting\.(technology|headlights|rearLights|directional|cab|interior|features)$/;
 const VEHICLE_DIGITAL_PROV_RE =
@@ -648,10 +648,10 @@ export function checkVehicleCatalog(
     article: string;
     src: string;
     prototypeRef?: string;
-    unsplitSet?: boolean;
+    setLengthMm?: number;
     prov?: Record<string, string>;
     docs?: string[];
-    units?: Array<{ prototypeRef?: string }>;
+    units?: Array<{ id?: string; prototypeRef?: string; lengthMm?: number }>;
   }>;
   const ids = new Set<string>();
   const artNos = new Set<string>();
@@ -672,8 +672,39 @@ export function checkVehicleCatalog(
       errors.push({ file: fileLabel, message: `${art.id}: unknown src '${art.src}'` });
     }
     const unitCount = Array.isArray(art.units) ? art.units.length : 0;
-    if (!art.unsplitSet && unitCount < 1) {
-      errors.push({ file: fileLabel, message: `${art.id}: missing units[] for non-unsplitSet article` });
+    if (unitCount === 0) {
+      if (art.setLengthMm === undefined) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_MISSING_LENGTH",
+          message: `${art.id}: missing both units[] and setLengthMm`,
+        });
+      }
+    } else {
+      const seenUnitIds = new Set<string>();
+      for (let i = 0; i < art.units!.length; i++) {
+        const u = art.units![i];
+        if (u.id) {
+          if (seenUnitIds.has(u.id)) {
+            errors.push({
+              file: fileLabel,
+              severity: "error",
+              code: "E_DUPLICATE_UNIT_ID",
+              message: `${art.id}.units[${i}]: duplicate unit id '${u.id}'`,
+            });
+          }
+          seenUnitIds.add(u.id);
+        }
+        if (u.lengthMm === undefined && art.setLengthMm === undefined) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_MISSING_LENGTH",
+            message: `${art.id}.units[${i}]: lengthMm is required when article has no setLengthMm`,
+          });
+        }
+      }
     }
     if (knownPrototypeIds) {
       if (art.prototypeRef && !knownPrototypeIds.has(art.prototypeRef)) {
@@ -764,7 +795,8 @@ export function checkLayout(
   knownCatalogRevisions?: Map<string, string>,
   warnings?: ValidationIssue[],
   catalogChecksums?: Map<string, string>,
-  loadedCatalogIds?: Set<string>
+  loadedCatalogIds?: Set<string>,
+  knownVehicleArticles?: Map<string, { units?: Array<{ id?: string }> }>
 ): void {
   const customTracks = (doc.customTracks as TrackItemDoc[] | undefined) ?? [];
   const localTrackIds = new Set<string>(knownTrackIds);
@@ -1066,8 +1098,70 @@ export function checkLayout(
       }
     }
   }
+  const checkTrackLocation = (
+    ctx: string,
+    loc: { trackId: string; port?: string; pathId?: string; offsetMm?: number; direction?: string }
+  ) => {
+    const placed = placedMap.get(loc.trackId);
+    if (!placed) {
+      errors.push({ file: fileLabel, message: `${ctx}: unknown trackId '${loc.trackId}'` });
+      return;
+    }
+    if (loc.port !== undefined) {
+      checkEnd(ctx, { trackId: loc.trackId, port: loc.port });
+      return;
+    }
+    if (loc.offsetMm === undefined) {
+      errors.push({ file: fileLabel, message: `${ctx}: either port or offsetMm is required` });
+      return;
+    }
+    const eff = effectiveMap.get(loc.trackId);
+    if (eff && eff.paths.length > 0) {
+      if (loc.pathId !== undefined) {
+        const pathObj = eff.paths.find((p) => p.id === loc.pathId);
+        if (!pathObj) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_UNKNOWN_PATH_ID",
+            message: `${ctx}: unknown pathId '${loc.pathId}' on track '${loc.trackId}'`,
+          });
+        } else if (loc.offsetMm > pathObj.lengthMm + 0.5) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_OFFSET_OUT_OF_RANGE",
+            message: `${ctx}: offsetMm (${loc.offsetMm}) exceeds path '${loc.pathId}' length ${pathObj.lengthMm.toFixed(2)} mm`,
+          });
+        }
+      } else if (eff.paths.length === 1) {
+        const pathObj = eff.paths[0];
+        if (loc.offsetMm > pathObj.lengthMm + 0.5) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_OFFSET_OUT_OF_RANGE",
+            message: `${ctx}: offsetMm (${loc.offsetMm}) exceeds track '${loc.trackId}' length ${pathObj.lengthMm.toFixed(2)} mm`,
+          });
+        }
+      } else {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_AMBIGUOUS_PATH_ID",
+          message: `${ctx}: pathId is required when track '${loc.trackId}' has multiple paths (${eff.paths.length})`,
+        });
+      }
+    }
+  };
+
+  const sceneryBuildings = new Set<string>(
+    (((doc.scenery as { buildings?: Array<{ id: string }> } | undefined)?.buildings) ?? []).map((b) => b.id)
+  );
   const digital = doc.digital as Record<string, unknown> | undefined;
   const blockIds = new Set<string>();
+  const signalIds = new Set<string>();
+  const stoppingPointIds = new Set<string>();
   if (digital) {
     const isos = (digital.isolations as Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string } }> | undefined) ?? [];
     isos.forEach((iso, i) => {
@@ -1081,7 +1175,16 @@ export function checkLayout(
     const blocks = (digital.blocks as Array<{
       id: string;
       trackIds?: string[];
-      sections?: Array<{ trackId: string; pathId?: string; fromMm: number; toMm: number }>;
+      sections?: Array<{
+        id?: string;
+        trackId: string;
+        pathId?: string;
+        fromMm: number;
+        toMm: number;
+        feedbackAddress?: number;
+        feedbackBus?: string;
+        role?: string;
+      }>;
       feedbackAddress?: number;
     }> | undefined) ?? [];
     const blockTrackSets = new Map<string, { id: string; addr?: number }>();
@@ -1095,7 +1198,26 @@ export function checkLayout(
           errors.push({ file: fileLabel, message: `digital.blocks['${b.id}'].trackIds[${j}]: unknown trackId '${tid}'` });
         }
       });
+      const seenSecIds = new Set<string>();
+      const hasSectionFeedback = (b.sections ?? []).some((s) => s.feedbackAddress !== undefined);
+      if (b.feedbackAddress !== undefined && hasSectionFeedback) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_CONFLICTING_BLOCK_FEEDBACK",
+          message: `digital.blocks['${b.id}']: cannot define both block-level feedbackAddress and section-level feedbackAddress`,
+        });
+      }
       (b.sections ?? []).forEach((sec, j) => {
+        if (sec.id) {
+          if (seenSecIds.has(sec.id)) {
+            errors.push({
+              file: fileLabel,
+              message: `digital.blocks['${b.id}'].sections[${j}]: duplicate section id '${sec.id}'`,
+            });
+          }
+          seenSecIds.add(sec.id);
+        }
         const placed = placedMap.get(sec.trackId);
         if (!placed) {
           errors.push({ file: fileLabel, message: `digital.blocks['${b.id}'].sections[${j}]: unknown trackId '${sec.trackId}'` });
@@ -1171,23 +1293,104 @@ export function checkLayout(
         }
       }
     });
-    const turnouts = (digital.turnouts as Array<{ trackId: string }> | undefined) ?? [];
+    const turnouts = (digital.turnouts as Array<{
+      trackId: string;
+      drives?: Array<{ id: string; address: number }>;
+      stateCommands?: Record<string, unknown>;
+    }> | undefined) ?? [];
     turnouts.forEach((t, i) => {
-      if (!placedIds.has(t.trackId)) {
+      const placed = placedMap.get(t.trackId);
+      if (!placed) {
         errors.push({ file: fileLabel, message: `digital.turnouts[${i}]: unknown trackId '${t.trackId}'` });
+        return;
+      }
+      if (t.drives) {
+        const seenDrives = new Set<string>();
+        for (let d = 0; d < t.drives.length; d++) {
+          const did = t.drives[d].id;
+          if (seenDrives.has(did)) {
+            errors.push({
+              file: fileLabel,
+              severity: "error",
+              code: "E_DUPLICATE_DRIVE_ID",
+              message: `digital.turnouts[${i}].drives[${d}]: duplicate drive id '${did}'`,
+            });
+          }
+          seenDrives.add(did);
+        }
+      }
+      if (t.stateCommands) {
+        const item = localTrackItems.get(placed.trackRef);
+        if (item?.geometry.states) {
+          const validStates = new Set(item.geometry.states.map((st) => st.id));
+          for (const stateId of Object.keys(t.stateCommands)) {
+            if (!validStates.has(stateId)) {
+              errors.push({
+                file: fileLabel,
+                severity: "error",
+                code: "E_UNKNOWN_STATE_ID",
+                message: `digital.turnouts[${i}].stateCommands['${stateId}']: unknown stateId on track '${t.trackId}' (${placed.trackRef})`,
+              });
+            }
+          }
+        }
       }
     });
-    const signals = (digital.signals as Array<{ id: string; at: { trackId: string; port: string } }> | undefined) ?? [];
-    signals.forEach((s) => checkEnd(`digital.signals['${s.id}'].at`, s.at));
+    const signals = (digital.signals as Array<{
+      id: string;
+      at: { trackId: string; port?: string; pathId?: string; offsetMm?: number; direction?: string };
+    }> | undefined) ?? [];
+    signals.forEach((s, i) => {
+      if (signalIds.has(s.id)) {
+        errors.push({ file: fileLabel, message: `digital.signals[${i}]: duplicate signal id '${s.id}'` });
+      }
+      signalIds.add(s.id);
+      checkTrackLocation(`digital.signals['${s.id}'].at`, s.at);
+    });
+    const stoppingPoints = (digital.stoppingPoints as Array<{
+      id: string;
+      blockId?: string;
+      at: { trackId: string; port?: string; pathId?: string; offsetMm?: number; direction?: string };
+      buildingId?: string;
+    }> | undefined) ?? [];
+    stoppingPoints.forEach((sp, i) => {
+      if (stoppingPointIds.has(sp.id)) {
+        errors.push({ file: fileLabel, message: `digital.stoppingPoints[${i}]: duplicate stopping point id '${sp.id}'` });
+      }
+      stoppingPointIds.add(sp.id);
+      checkTrackLocation(`digital.stoppingPoints['${sp.id}'].at`, sp.at);
+      if (sp.blockId && !blockIds.has(sp.blockId)) {
+        errors.push({
+          file: fileLabel,
+          message: `digital.stoppingPoints['${sp.id}'].blockId: unknown blockId '${sp.blockId}'`,
+        });
+      }
+      if (sp.buildingId && sceneryBuildings.size > 0 && !sceneryBuildings.has(sp.buildingId)) {
+        errors.push({
+          file: fileLabel,
+          message: `digital.stoppingPoints['${sp.id}'].buildingId: unknown buildingId '${sp.buildingId}'`,
+        });
+      }
+    });
     const routes = (digital.routes as Array<{
       id: string;
       from: { trackId: string; port: string };
       to: { trackId: string; port: string };
+      trackIds?: string[];
       settings: Array<{ trackId: string; stateId: string; pathId?: string }>;
+      signals?: Array<{ signalId: string; aspect: string }>;
     }> | undefined) ?? [];
     routes.forEach((r) => {
       checkEnd(`digital.routes['${r.id}'].from`, r.from);
       checkEnd(`digital.routes['${r.id}'].to`, r.to);
+      (r.trackIds ?? []).forEach((tid, i) => {
+        if (!placedIds.has(tid)) {
+          errors.push({
+            file: fileLabel,
+            message: `digital.routes['${r.id}'].trackIds[${i}]: unknown trackId '${tid}'`,
+          });
+        }
+      });
       r.settings.forEach((st, i) => {
         const placed = placedMap.get(st.trackId);
         if (!placed) {
@@ -1214,31 +1417,58 @@ export function checkLayout(
           }
         }
       });
+      (r.signals ?? []).forEach((sigRef, i) => {
+        if (!signalIds.has(sigRef.signalId)) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_UNKNOWN_SIGNAL_ID",
+            message: `digital.routes['${r.id}'].signals[${i}]: unknown signalId '${sigRef.signalId}'`,
+          });
+        }
+      });
     });
   }
 
   const trains = (doc.trains as Array<{
     id: string;
-    vehicles?: string[];
-    schedule?: { stops?: Array<{ blockId?: string; trackId?: string }> };
+    vehicles?: Array<{ ref: string; unitId?: string; instanceId?: string; reversed?: boolean; dccAddress?: number }>;
+    schedule?: { stops?: Array<{ stoppingPointId?: string; blockId?: string; trackId?: string }> };
   }> | undefined) ?? [];
   for (const tr of trains) {
-    if (knownVehicleIds && tr.vehicles) {
+    if (tr.vehicles) {
       for (let i = 0; i < tr.vehicles.length; i++) {
-        const ref = tr.vehicles[i];
-        const slash = ref.indexOf("/");
-        const baseId = slash < 0 ? ref : ref.slice(0, slash);
-        if (!knownVehicleIds.has(baseId)) {
+        const v = tr.vehicles[i];
+        if (knownVehicleIds && !knownVehicleIds.has(v.ref)) {
           errors.push({
             file: fileLabel,
-            message: `trains['${tr.id}'].vehicles[${i}]: unresolved vehicle id '${ref}'`,
+            message: `trains['${tr.id}'].vehicles[${i}]: unresolved vehicle id '${v.ref}'`,
           });
+        } else if (v.unitId && knownVehicleArticles) {
+          const art = knownVehicleArticles.get(v.ref);
+          const validUnits = new Set((art?.units ?? []).map((u) => u.id).filter(Boolean));
+          if (art && !validUnits.has(v.unitId)) {
+            errors.push({
+              file: fileLabel,
+              severity: "error",
+              code: "E_UNKNOWN_UNIT_ID",
+              message: `trains['${tr.id}'].vehicles[${i}]: unknown unitId '${v.unitId}' in article '${v.ref}'`,
+            });
+          }
         }
       }
     }
     const stops = tr.schedule?.stops ?? [];
     for (let i = 0; i < stops.length; i++) {
       const stop = stops[i];
+      if (stop.stoppingPointId && !stoppingPointIds.has(stop.stoppingPointId)) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_UNKNOWN_STOPPING_POINT_ID",
+          message: `trains['${tr.id}'].schedule.stops[${i}]: unknown stoppingPointId '${stop.stoppingPointId}'`,
+        });
+      }
       if (stop.blockId && !blockIds.has(stop.blockId)) {
         errors.push({
           file: fileLabel,
@@ -1320,6 +1550,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   const allTrackItems = new Map<string, TrackItemDoc>();
   const allPrototypeIds = new Set<string>();
   const allVehicleIds = new Set<string>();
+  const allVehicleArticles = new Map<string, { units?: Array<{ id?: string }> }>();
   const compatDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const vehicleDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const layoutDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
@@ -1404,7 +1635,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   }
 
   for (const { file, doc } of compatDocs) {
-    const pairs = doc.pairs as Array<{ systemA: string; systemB: string }>;
+    const pairs = doc.pairs as Array<{ systemA: string; systemB: string; adapterRefs?: string[] }>;
     const seen = new Set<string>();
     for (const pair of pairs) {
       if (!trackCatalogIds.has(pair.systemA)) {
@@ -1412,6 +1643,16 @@ export function validateRepository(repoRoot: string): ValidationSummary {
       }
       if (!trackCatalogIds.has(pair.systemB)) {
         summary.errors.push({ file, message: `Unknown systemB '${pair.systemB}'` });
+      }
+      for (const ref of pair.adapterRefs ?? []) {
+        if (!allTrackItemIds.has(ref)) {
+          summary.errors.push({
+            file,
+            severity: "error",
+            code: "E_UNKNOWN_ADAPTER_REF",
+            message: `Unknown adapterRef '${ref}' for pair '${pair.systemA}' <-> '${pair.systemB}'`,
+          });
+        }
       }
       const key = [pair.systemA, pair.systemB].sort().join("|");
       if (seen.has(key)) {
@@ -1424,6 +1665,9 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   for (const { file, doc } of vehicleDocs) {
     const vids = checkVehicleCatalog(doc, file, summary.errors, allPrototypeIds);
     for (const vid of vids) allVehicleIds.add(vid);
+    for (const art of (doc.articles as Array<{ id: string; units?: Array<{ id?: string }> }>)) {
+      allVehicleArticles.set(art.id, art);
+    }
   }
 
   for (const { file, doc } of layoutDocs) {
@@ -1437,7 +1681,8 @@ export function validateRepository(repoRoot: string): ValidationSummary {
       catalogRevisions,
       summary.warnings,
       catalogChecksums,
-      loadedCatalogIds
+      loadedCatalogIds,
+      allVehicleArticles
     );
   }
 

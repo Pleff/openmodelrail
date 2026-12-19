@@ -161,6 +161,8 @@ interface CompatDoc {
     systemA: string;
     systemB: string;
     compatibility: string;
+    reasons?: string[];
+    adapterRefs?: string[];
     adapterNote?: string;
     note?: string;
   }>;
@@ -213,7 +215,7 @@ interface VehicleCatalogDoc {
     ean?: string;
     family?: string;
     prototypeRef?: string;
-    unsplitSet?: boolean;
+    unitCount?: number;
     category?: string;
     railways?: string[];
     eras?: string[];
@@ -229,11 +231,14 @@ interface VehicleCatalogDoc {
     certainty?: string;
     docs?: string[];
     units?: Array<{
+      id?: string;
       name?: string;
+      runningNumber?: string;
       prototypeRef?: string;
       kind?: string;
       category?: string;
       traction?: string;
+      powered?: boolean;
       axleFormula?: string;
       railways?: string[];
       eras?: string[];
@@ -702,12 +707,17 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       }
       ${
         compatPairs.length > 0
-          ? `<div class="section-block"><h3>${esc(t("compatibility"))}</h3><table class="data-table"><thead><tr><th>System</th><th>Status</th><th>Adapter / Note</th></tr></thead><tbody>` +
+          ? `<div class="section-block"><h3>${esc(t("compatibility"))}</h3><table class="data-table"><thead><tr><th>System</th><th>Status</th><th>Reasons / Adapter / Note</th></tr></thead><tbody>` +
             compatPairs
               .map((p) => {
                 const other = p.systemA === catalogId ? p.systemB : p.systemA;
                 const cls = p.compatibility === "DIRECT" ? "pill-ok" : p.compatibility === "ADAPTER" ? "pill-warn" : "pill-err";
-                return `<tr><td class="mono">${esc(other)}</td><td><span class="pill ${cls}">${esc(p.compatibility)}</span></td><td>${esc(p.adapterNote ?? p.note ?? "")}</td></tr>`;
+                const reasonsHtml = (p.reasons ?? []).map((r) => `<span class="pill" style="margin-right:4px;font-size:10.5px">${esc(r)}</span>`).join("");
+                const adaptersHtml = (p.adapterRefs ?? [])
+                  .map((ref) => `<button type="button" class="btn-link mono" data-jump-track="${esc(ref)}" style="margin-right:6px;font-size:12px">${esc(ref)}</button>`)
+                  .join("");
+                const detail = [reasonsHtml, adaptersHtml, esc(p.adapterNote ?? p.note ?? "")].filter(Boolean).join(" ");
+                return `<tr><td class="mono">${esc(other)}</td><td><span class="pill ${cls}">${esc(p.compatibility)}</span></td><td>${detail}</td></tr>`;
               })
               .join("") +
             `</tbody></table></div>`
@@ -876,7 +886,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     if (!v) return;
     const units = v.units ?? [];
     const u0 = units[0] ?? {};
-    const isUnsplit = Boolean(v.unsplitSet);
+    const isUnsplit = units.length === 0;
     const activeProtoRef = u0.prototypeRef ?? v.prototypeRef;
     const proto = activeProtoRef ? prototypeMap.get(activeProtoRef) : undefined;
     const visual = resolveVehicleVisual({
@@ -893,6 +903,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           { path: "ean", label: "EAN / GTIN", current: v.ean ?? "" },
           { path: "family", label: "Model family", current: v.family ?? "" },
           { path: "setLengthMm", label: "Total set length (mm)", current: v.setLengthMm !== undefined ? String(v.setLengthMm) : "" },
+          { path: "unitCount", label: "Unit count", current: v.unitCount !== undefined ? String(v.unitCount) : "" },
           { path: "category", label: "Category", current: v.category ?? "" },
           { path: "railways", label: "Railways", current: (v.railways ?? []).join(", ") },
           { path: "eras", label: "Eras", current: (v.eras ?? []).join(", ") },
@@ -902,7 +913,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           { path: "lighting.rearLights", label: "Rear lights", current: v.lighting?.rearLights ?? "" },
           { path: "lighting.cab", label: "Cab lighting", current: v.lighting?.cab ?? "" },
           { path: "lighting.interior", label: "Interior lighting", current: v.lighting?.interior ?? "" },
-          { path: "units", label: "Split into individual units", current: "unsplitSet" },
+          { path: "units", label: "Split into individual units", current: "unknown units" },
         ]
       : [
           { path: "name", label: "Name", current: v.name },
@@ -911,10 +922,13 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           { path: "setLengthMm", label: "Set length override (mm)", current: v.setLengthMm !== undefined ? String(v.setLengthMm) : "" },
           { path: "fixedConsist", label: "Fixed consist", current: v.fixedConsist !== undefined ? String(v.fixedConsist) : "" },
           { path: "complements", label: "Complements", current: (v.complements ?? []).join(", ") },
+          { path: "units[0].id", label: "Unit 1 ID", current: u0.id ?? "" },
+          { path: "units[0].runningNumber", label: "Unit 1 running number", current: u0.runningNumber ?? "" },
           { path: "units[0].kind", label: "Unit 1 kind", current: u0.kind ?? "" },
           { path: "units[0].prototypeRef", label: "Prototype reference", current: activeProtoRef ?? "" },
           { path: "units[0].category", label: "Unit 1 category", current: u0.category ?? "" },
           { path: "units[0].traction", label: "Unit 1 traction", current: u0.traction ?? "" },
+          { path: "units[0].powered", label: "Unit 1 motorized", current: u0.powered !== undefined ? String(u0.powered) : "" },
           { path: "units[0].railways", label: "Railways", current: (u0.railways ?? []).join(", ") },
           { path: "units[0].eras", label: "Eras", current: (u0.eras ?? []).join(", ") },
           { path: "units[0].lengthMm", label: "Length over buffers (mm)", current: u0.lengthMm !== undefined ? String(u0.lengthMm) : "" },
@@ -954,10 +968,10 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     const unitRows = units
       .map(
         (u, idx) => `<tr>
-          <td class="mono">#${idx + 1}</td>
-          <td>${esc(u.name ?? v.name)}${u.contents?.length ? `<div style="font-size:11.5px;color:var(--muted)">${esc(u.contents.join("; "))}</div>` : ""}</td>
-          <td class="mono">${esc(u.kind ?? "")} / ${esc(u.category ?? "")}${u.traction ? `<div style="font-size:11px;color:var(--muted)">${esc(u.traction)}</div>` : ""}</td>
-          <td class="mono">${esc(u.lengthMm ?? "")} mm</td>
+          <td class="mono">${esc(u.id ?? `#${idx + 1}`)}</td>
+          <td>${esc(u.name ?? v.name)}${u.runningNumber ? `<div class="mono" style="font-size:11.5px;color:var(--muted)">${esc(u.runningNumber)}</div>` : ""}${u.contents?.length ? `<div style="font-size:11.5px;color:var(--muted)">${esc(u.contents.join("; "))}</div>` : ""}</td>
+          <td class="mono">${esc([u.kind, u.category].filter(Boolean).join(" / "))}${u.traction ? `<div style="font-size:11px;color:var(--muted)">${esc(u.traction)}${u.powered === false ? " · unpowered" : u.powered === true ? " · powered" : ""}</div>` : ""}</td>
+          <td class="mono">${u.lengthMm !== undefined ? `${esc(u.lengthMm)} mm` : "—"}</td>
           <td>${esc((u.railways ?? []).join(" / "))} ${u.eras?.length ? `(${esc(u.eras.join(", "))})` : ""}</td>
         </tr>`
       )
@@ -1010,6 +1024,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           kvRow("ean", valOrMuted(v.ean), "ean", true, "vehicle"),
           kvRow("family", valOrMuted(v.family), "family", true, "vehicle"),
           kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true, "vehicle"),
+          kvRow("unitCount", valOrMuted(v.unitCount), "unitCount", true, "vehicle"),
           kvRow("category", valOrMuted(v.category), "category", true, "vehicle"),
           kvRow("railways", unsplitRailwaysDisplay, "railways", false, "vehicle"),
           kvRow("eras", unsplitErasDisplay, "eras", true, "vehicle"),

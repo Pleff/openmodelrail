@@ -167,7 +167,7 @@ Instead of flat monochrome vectors, prototypes can describe their **real-world p
       "aliases": ["218"],
       "name": "Diesel-hydraulic universal locomotive BR 218",
       "kind": "LOCO",
-      "category": "DIESEL",
+      "category": "UNIVERSAL",
       "traction": "DIESEL",
       "axleFormula": "B'B'",
       "lengthMm": 16400,

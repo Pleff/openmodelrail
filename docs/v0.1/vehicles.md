@@ -15,11 +15,7 @@ Every catalog article represents what is sold under one manufacturer article num
 
 There is **no** `count` or `quantity` field — parsers simply iterate over `article.units`.
 
-To reference a specific car inside a multi-unit article (e.g., in a layout train consist), append a 1-based unit index:
-
-```text
-n-fleischmann:6260006/2
-```
+To reference a specific unit inside a multi-unit article (e.g., in a layout train consist), use `{ "ref": "n-minitrix:16981", "unitId": "motor" }`.
 
 For CC0 1.0 hygiene and longevity, **commercial/ephemeral fields (`price`, `status`, `soldPerUnit`) are intentionally excluded**.
 
@@ -27,9 +23,9 @@ For CC0 1.0 hygiene and longevity, **commercial/ephemeral fields (`price`, `stat
 
 ## Core Enums
 
-* **`unit.kind`:** `LOCO`, `RAILCAR`, `CAR` (every element in `units[]` is a single physical vehicle; multi-car sets whose individual car lengths are unknown omit `units` and set `unsplitSet: true` + `setLengthMm`).
-* **`unit.category`:** `STEAM`, `DIESEL`, `ELECTRIC`, `RAILCAR`, `PASSENGER`, `BAGGAGE`, `BOX`, `OPEN`, `TANK`, `HOPPER`, `FLAT`, `FREIGHTMIX`, `MAINTENANCE`, `OTHER`
-* **`unit.traction`:** `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE`
+* **`unit.kind`:** `LOCO`, `RAILCAR`, `CAR` (every element in `units[]` is a single physical vehicle; when individual car composition is unknown, omit `units` and provide `setLengthMm` plus optional `unitCount`).
+* **`unit.category`:** Body/service category independent of `kind` and `traction`: `EXPRESS`, `FREIGHT`, `UNIVERSAL`, `SHUNTING`, `REGIONAL`, `HIGH_SPEED`, `PASSENGER`, `CONTROL_TRAILER`, `BAGGAGE`, `DINING`, `SLEEPING`, `BOX`, `OPEN`, `TANK`, `HOPPER`, `FLAT`, `FREIGHTMIX`, `MAINTENANCE`, `OTHER`.
+* **`unit.traction`:** `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE` (prototype/unit propulsion type; use `powered: false` for unmotorized dummy locomotives or trailers).
 * **`unit.eras`:** Array of NEM 800 era codes, e.g. `["III"]`, `["IVa"]`, `["V", "VI"]` (unique entries, at least one when present)
 * **`equipmentState` (`digital.decoder`, `digital.sound`, `lighting.interior`, `lighting.cab`):** Unified enum `NONE`, `PREPARED`, `INSTALLED` defined in `common.schema.json` (`NONE` = not present/unprepared; `PREPARED` = socket/enclosure/wiring prepared for retrofit; `INSTALLED` = factory-installed).
 * **`digital.functions[].role`:** Language-neutral semantics so control software understands functions regardless of label language:
@@ -83,14 +79,14 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `ean` | string | no | EAN/GTIN barcode digits (8–14 digits, no separators). |
 | `family` | string | no | Model family/tooling identifier linking variants sharing the same body mold. |
 | `prototypeRef` | `globalId` | no | Optional link to a [`prototype-catalog`](prototypes.md) entry (e.g. `de-rail:br-601`). Explicit model fields always override inherited prototype values. |
-| `unsplitSet` | boolean | no | `true` when individual car lengths in a multi-car set are unknown (`units` is omitted, total length is in `setLengthMm`). |
-| `category`, `railways`, `eras`, `coupler`, `lighting` | — | no | Article-level metadata used on `unsplitSet` articles (otherwise placed on each unit). |
+| `unitCount` | int >= 1 | no | Optional known number of physical vehicle units in the set when `units` is omitted or only partially listed. |
+| `category`, `railways`, `eras`, `coupler`, `lighting` | — | no | Article-level metadata used when `units` is omitted or shared across units. |
 | `appearance` | `appearanceSpec` | no | Optional article-level parametric 2D/3D body proportions (defined in `common.schema.json`) overriding linked prototype appearance. |
 | `livery` | `livery` | no | Optional article-level color scheme (`body`, `secondary?`, `roof?`, `chassis?`, `wheels?`, `stripe?`, `label?`) overriding the linked prototype livery. |
-| `setLengthMm` | number > 0 | no | Required for `unsplitSet`; otherwise only set when coupled length differs from `sum(units[].lengthMm)`. |
-| `fixedConsist` | boolean | no | `true` for permanently/close-coupled indivisible trainsets. |
+| `setLengthMm` | number > 0 | no | Required when `units` is omitted or any unit lacks `lengthMm`; otherwise set when coupled length differs from `sum(units[].lengthMm)`. |
+| `fixedConsist` | boolean | no | `true` for operationally indivisible fixed trainsets (`false` when units can be uncoupled and run separately). |
 | `complements` | string[] | no | Article numbers of base trainsets/packs this expansion article complements. |
-| `units` | `vehicleUnit[]` | conditional | Explicit list of every physical unit on the rails (omitted only when `unsplitSet: true`). |
+| `units` | `vehicleUnit[]` | conditional | Explicit list of physical units on the rails (may be omitted when only total `setLengthMm` is known). |
 | `src` | string | yes | Default source key in `sources`. |
 | `prov` | `provenanceMap` | no | Field-level source overrides (e.g. `units[0].lengthMm` → source key). |
 | `certainty` | enum | no | `CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`. |
@@ -101,15 +97,18 @@ The validator enforces that every `prov` key is a valid schema path and every un
 
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
+| `id` | string | no | Optional stable unit identifier unique within the article (e.g. `motor`, `control`, `u1`). |
 | `name` | string | no | Optional unit-specific name (e.g. `VT 98 motor unit`). |
+| `runningNumber` | string | no | Printed prototype road/running number on this model variant (e.g. `VT 98 9719`), distinct from article number and user inventory ID. |
 | `prototypeRef` | `globalId` | no | Optional link to a [`prototype-catalog`](prototypes.md) entry (e.g. `de-rail:br-218`). Explicit unit fields always override inherited prototype values. |
 | `kind` | enum | yes | `LOCO`, `RAILCAR`, `CAR`. |
-| `category` | enum | no | Body/service class (`STEAM`, `DIESEL`, `ELECTRIC`, `RAILCAR`, `PASSENGER`, `BAGGAGE`, `BOX`, `OPEN`, `TANK`, `HOPPER`, `FLAT`, `FREIGHTMIX`, `MAINTENANCE`, `OTHER`). |
+| `category` | enum | no | Body/service class independent of `kind` and `traction` (`EXPRESS`, `FREIGHT`, `UNIVERSAL`, `SHUNTING`, `REGIONAL`, `HIGH_SPEED`, `PASSENGER`, `CONTROL_TRAILER`, `BAGGAGE`, `DINING`, `SLEEPING`, `BOX`, `OPEN`, `TANK`, `HOPPER`, `FLAT`, `FREIGHTMIX`, `MAINTENANCE`, `OTHER`). |
 | `traction` | enum | no | `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE` (shared `tractionType` enum). |
+| `powered` | boolean | no | `true` if motorized with traction drive; `false` for unpowered dummy locomotives, trailers, or control cars. |
 | `axleFormula` | string | no | Standard UIC wheel arrangement (e.g. `Bo'Bo'`, `2'C1'`, `B'B'`) overriding linked prototype `axleFormula` when set. |
 | `railways` | string[] | no | Model-specific prototype railway operator(s)/administration(s) (e.g. `["DB"]`, `["MRCE", "SBB Cargo"]`), using shared `railwayList` from `common.schema.json`. Identical to `prototype-catalog`; overrides linked prototype `railways` when set. |
 | `eras` | string[] | no | Model-specific NEM 800 era code(s) (e.g. `["III"]`, `["V", "VI"]`), using shared `eraList` from `common.schema.json`. Identical to `prototype-catalog`; overrides linked prototype `eras` when set. |
-| `lengthMm` | number > 0 | yes | Length over buffers of this single physical unit in mm. |
+| `lengthMm` | number > 0 | conditional | Length over buffers of this single physical unit in mm (may be omitted when `setLengthMm` is given on the parent article). |
 | `vmaxKmh` | int > 0 | no | Prototype maximum operating speed in km/h (omitted on linked models when identical to the prototype). |
 | `minRadiusMm` | number > 0 | no | Minimum traversable track centerline radius in mm. |
 | `coupler` | string | no | Coupler/pocket standard overriding `defaults.coupler`. |
@@ -207,9 +206,10 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
       "certainty": "MEASURED",
       "units": [
         {
+          "id": "loco",
           "kind": "LOCO",
-          "category": "DIESEL",
           "traction": "DIESEL",
+          "powered": true,
           "railways": ["DB"],
           "eras": ["IV"],
           "axleFormula": "B'B'",
@@ -247,17 +247,19 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
       "id": "demo-vehicles-n:12002",
       "article": "12002",
       "name": "2-Unit Railcar VT 98 + VS 98",
-      "fixedConsist": true,
+      "setLengthMm": 175,
+      "fixedConsist": false,
       "src": "cat-2025",
       "units": [
         {
+          "id": "motor",
           "name": "VT 98 motor unit",
+          "runningNumber": "VT 98 9719",
           "kind": "RAILCAR",
-          "category": "RAILCAR",
           "traction": "DIESEL",
+          "powered": true,
           "railways": ["DB"],
           "eras": ["III", "IV"],
-          "lengthMm": 87,
           "vmaxKmh": 90,
           "digital": {
             "decoder": "PREPARED",
@@ -265,13 +267,15 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
           }
         },
         {
+          "id": "control",
           "name": "VS 98 control trailer",
-          "kind": "RAILCAR",
-          "category": "RAILCAR",
+          "runningNumber": "VS 98 004",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
           "traction": "NONE",
+          "powered": false,
           "railways": ["DB"],
           "eras": ["III", "IV"],
-          "lengthMm": 87,
           "vmaxKmh": 90
         }
       ]

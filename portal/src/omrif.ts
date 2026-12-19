@@ -30,9 +30,9 @@ export interface BrowserLayoutDoc extends LayoutDoc {
   digital?: {
     isolations?: Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string }; rails: string; railSide?: string }>;
     feeders?: string[];
-    blocks?: Array<{ id: string; trackIds?: string[]; sections?: Array<{ trackId: string; pathId?: string; fromMm: number; toMm: number }>; name?: string; feedbackAddress?: number; feedbackBus?: string }>;
+    blocks?: Array<{ id: string; trackIds?: string[]; sections?: Array<{ id?: string; trackId: string; pathId?: string; fromMm: number; toMm: number; feedbackAddress?: number; feedbackBus?: string; role?: string }>; name?: string; feedbackAddress?: number; feedbackBus?: string }>;
     turnouts?: Array<{ trackId: string; address?: number; motorized?: boolean; decoderRef?: string }>;
-    signals?: Array<{ id: string; at: { trackId: string; port: string }; signalType: string; name?: string }>;
+    signals?: Array<{ id: string; at: { trackId: string; port?: string; pathId?: string; offsetMm?: number; direction?: string }; signalType: string; name?: string }>;
   };
 }
 

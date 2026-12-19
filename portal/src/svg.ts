@@ -1,0 +1,344 @@
+export interface Vec2 {
+  x: number;
+  y: number;
+}
+
+export interface Pose2D {
+  x: number;
+  y: number;
+  headingDeg: number;
+}
+
+export type Segment =
+  | { type: "line"; start: Vec2; end: Vec2 }
+  | { type: "arc"; center: Vec2; radiusMm: number; startDeg: number; sweepDeg: number };
+
+export interface PortDef {
+  id: string;
+  x: number;
+  y: number;
+  headingDeg: number;
+}
+
+export interface PathDef {
+  id?: string;
+  from: string;
+  to: string;
+  lengthMm: number;
+  segments: Segment[];
+}
+
+export interface TrackItem {
+  id: string;
+  article: string;
+  name: string;
+  kind: string;
+  geometry: {
+    ports: PortDef[];
+    paths: PathDef[];
+    states?: Array<{ id: string; name?: string; activePaths: number[] }>;
+  };
+}
+
+export interface PlacedTrack {
+  id: string;
+  trackRef: string;
+  pose: Pose2D;
+  bendDeg?: number;
+  lengthMm?: number;
+  flexPoints?: Vec2[];
+}
+
+export interface LayoutDoc {
+  id: string;
+  name: string;
+  board?: { x: number; y: number; width: number; depth: number };
+  tracks: PlacedTrack[];
+  customTracks?: TrackItem[];
+  digital?: {
+    isolations?: Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string }; rails: string }>;
+    blocks?: Array<{ anchorTrackId: string; name?: string; feedbackAddress?: number }>;
+    signals?: Array<{ id: string; at: { trackId: string; port: string }; signalType: string; name?: string }>;
+  };
+}
+
+function escapeAttr(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function degToRad(deg: number): number {
+  return (deg * Math.PI) / 180;
+}
+
+function arcPoint(center: Vec2, radius: number, deg: number): Vec2 {
+  const r = degToRad(deg);
+  return { x: center.x + radius * Math.cos(r), y: center.y + radius * Math.sin(r) };
+}
+
+function transformPoint(p: Vec2, pose: Pose2D): Vec2 {
+  const r = degToRad(pose.headingDeg);
+  const c = Math.cos(r);
+  const s = Math.sin(r);
+  return {
+    x: pose.x + p.x * c - p.y * s,
+    y: pose.y + p.x * s + p.y * c,
+  };
+}
+
+function transformSegment(seg: Segment, pose: Pose2D): Segment {
+  if (seg.type === "line") {
+    return {
+      type: "line",
+      start: transformPoint(seg.start, pose),
+      end: transformPoint(seg.end, pose),
+    };
+  }
+  return {
+    type: "arc",
+    center: transformPoint(seg.center, pose),
+    radiusMm: seg.radiusMm,
+    startDeg: seg.startDeg + pose.headingDeg,
+    sweepDeg: seg.sweepDeg,
+  };
+}
+
+function segmentToSvgPath(seg: Segment): string {
+  if (seg.type === "line") {
+    return `M ${seg.start.x.toFixed(3)} ${(-seg.start.y).toFixed(3)} L ${seg.end.x.toFixed(3)} ${(-seg.end.y).toFixed(3)}`;
+  }
+  const p0 = arcPoint(seg.center, seg.radiusMm, seg.startDeg);
+  const p1 = arcPoint(seg.center, seg.radiusMm, seg.startDeg + seg.sweepDeg);
+  const largeArc = Math.abs(seg.sweepDeg) > 180 ? 1 : 0;
+  // Because SVG Y is inverted relative to math Y, CCW (positive sweepDeg) maps to sweepFlag = 0.
+  const sweepFlag = seg.sweepDeg >= 0 ? 0 : 1;
+  return `M ${p0.x.toFixed(3)} ${(-p0.y).toFixed(3)} A ${seg.radiusMm.toFixed(3)} ${seg.radiusMm.toFixed(3)} 0 ${largeArc} ${sweepFlag} ${p1.x.toFixed(3)} ${(-p1.y).toFixed(3)}`;
+}
+
+interface Bounds {
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+}
+
+function createBounds(): Bounds {
+  return { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity };
+}
+
+function expandBounds(b: Bounds, x: number, y: number): void {
+  const sy = -y;
+  if (x < b.minX) b.minX = x;
+  if (x > b.maxX) b.maxX = x;
+  if (sy < b.minY) b.minY = sy;
+  if (sy > b.maxY) b.maxY = sy;
+}
+
+function expandSegmentBounds(b: Bounds, seg: Segment): void {
+  if (seg.type === "line") {
+    expandBounds(b, seg.start.x, seg.start.y);
+    expandBounds(b, seg.end.x, seg.end.y);
+    return;
+  }
+  const steps = Math.max(4, Math.ceil(Math.abs(seg.sweepDeg) / 5));
+  for (let i = 0; i <= steps; i++) {
+    const a = seg.startDeg + (seg.sweepDeg * i) / steps;
+    const p = arcPoint(seg.center, seg.radiusMm, a);
+    expandBounds(b, p.x, p.y);
+  }
+}
+
+export function renderTrackSvg(item: TrackItem, activeStateIndex?: number): string {
+  const bounds = createBounds();
+  const { ports, paths, states } = item.geometry;
+  const activeSet =
+    activeStateIndex !== undefined && states && states[activeStateIndex]
+      ? new Set(states[activeStateIndex].activePaths)
+      : null;
+
+  for (const p of paths) {
+    for (const seg of p.segments) expandSegmentBounds(bounds, seg);
+  }
+  for (const port of ports) expandBounds(bounds, port.x, port.y);
+
+  if (!Number.isFinite(bounds.minX)) {
+    return `<svg viewBox="-10 -10 20 20" xmlns="http://www.w3.org/2000/svg"></svg>`;
+  }
+
+  const w = Math.max(20, bounds.maxX - bounds.minX);
+  const h = Math.max(10, bounds.maxY - bounds.minY);
+  const pad = Math.max(14, Math.max(w, h) * 0.14);
+  const vbX = bounds.minX - pad;
+  const vbY = bounds.minY - pad;
+  const vbW = w + pad * 2;
+  const vbH = h + pad * 2;
+  const stroke = Math.max(1.4, Math.min(4.2, Math.max(vbW, vbH) * 0.015));
+  const fontSize = Math.max(6, Math.min(18, Math.max(vbW, vbH) * 0.055));
+
+  const pathEls: string[] = [];
+  // Draw inactive paths first so active paths stand out on top
+  paths.forEach((p, idx) => {
+    const isActive = activeSet === null || activeSet.has(idx);
+    if (!isActive) {
+      const d = p.segments.map(segmentToSvgPath).join(" ");
+      pathEls.push(
+        `<path d="${d}" fill="none" stroke="#94a3b8" stroke-width="${(stroke * 0.9).toFixed(2)}" stroke-dasharray="${(stroke * 2.2).toFixed(1)} ${(stroke * 1.6).toFixed(1)}" stroke-linecap="round"/>`
+      );
+    }
+  });
+  paths.forEach((p, idx) => {
+    const isActive = activeSet === null || activeSet.has(idx);
+    if (isActive) {
+      const d = p.segments.map(segmentToSvgPath).join(" ");
+      // Subtle ballast bed line behind rail centerline
+      pathEls.push(
+        `<path d="${d}" fill="none" stroke="#cbd5e1" stroke-width="${(stroke * 3.1).toFixed(2)}" stroke-linecap="round" opacity="0.55"/>`
+      );
+      pathEls.push(
+        `<path d="${d}" fill="none" stroke="${activeSet ? "#1d4ed8" : "#0f172a"}" stroke-width="${stroke.toFixed(2)}" stroke-linecap="round"/>`
+      );
+    }
+  });
+
+  const portEls: string[] = [];
+  const tickLen = Math.max(4, Math.min(14, Math.max(vbW, vbH) * 0.045));
+  const rDot = Math.max(1.8, stroke * 0.85);
+  for (const port of ports) {
+    const hr = degToRad(port.headingDeg);
+    const tx = port.x + Math.cos(hr) * tickLen;
+    const ty = port.y + Math.sin(hr) * tickLen;
+    const lx = port.x + Math.cos(hr) * (tickLen + fontSize * 0.85);
+    const ly = port.y + Math.sin(hr) * (tickLen + fontSize * 0.85);
+    portEls.push(
+      `<line x1="${port.x.toFixed(2)}" y1="${(-port.y).toFixed(2)}" x2="${tx.toFixed(2)}" y2="${(-ty).toFixed(2)}" stroke="#1d4ed8" stroke-width="${(stroke * 0.45).toFixed(2)}"/>`
+    );
+    portEls.push(
+      `<circle cx="${port.x.toFixed(2)}" cy="${(-port.y).toFixed(2)}" r="${rDot.toFixed(2)}" fill="#ffffff" stroke="#1d4ed8" stroke-width="${(stroke * 0.5).toFixed(2)}"/>`
+    );
+    portEls.push(
+      `<text x="${lx.toFixed(2)}" y="${(-ly + fontSize * 0.32).toFixed(2)}" font-size="${fontSize.toFixed(1)}" font-family="ui-monospace, monospace" font-weight="700" fill="#1e3a8a" text-anchor="middle">${escapeAttr(port.id)}</text>`
+    );
+  }
+
+  return `<svg viewBox="${vbX.toFixed(2)} ${vbY.toFixed(2)} ${vbW.toFixed(2)} ${vbH.toFixed(2)}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttr(item.name)}">
+    ${pathEls.join("\n    ")}
+    ${portEls.join("\n    ")}
+  </svg>`;
+}
+
+export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem>): string {
+  const bounds = createBounds();
+  if (layout.board) {
+    expandBounds(bounds, layout.board.x, layout.board.y);
+    expandBounds(bounds, layout.board.x + layout.board.width, layout.board.y + layout.board.depth);
+  }
+
+  const placedMap = new Map<string, PlacedTrack>();
+  const trackEls: string[] = [];
+
+  for (const pt of layout.tracks) {
+    placedMap.set(pt.id, pt);
+    const item = lookup.get(pt.trackRef);
+    if (pt.flexPoints && pt.flexPoints.length > 0) {
+      const pts = [{ x: 0, y: 0 }, ...pt.flexPoints].map((p) => transformPoint(p, pt.pose));
+      pts.forEach((p) => expandBounds(bounds, p.x, p.y));
+      const d = pts
+        .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(2)} ${(-p.y).toFixed(2)}`)
+        .join(" ");
+      trackEls.push(`<path d="${d}" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>`);
+      continue;
+    }
+    if (pt.lengthMm && item?.kind === "STRAIGHT") {
+      const seg = transformSegment(
+        { type: "line", start: { x: 0, y: 0 }, end: { x: pt.lengthMm, y: 0 } },
+        pt.pose
+      );
+      expandSegmentBounds(bounds, seg);
+      trackEls.push(
+        `<path d="${segmentToSvgPath(seg)}" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>`
+      );
+      continue;
+    }
+    if (!item) continue;
+    const isCustom = pt.trackRef.startsWith("custom:");
+    const color = isCustom ? "#7c3aed" : item.kind === "TURNOUT" || item.kind === "DOUBLE_SLIP" ? "#1d4ed8" : "#0f172a";
+    for (const p of item.geometry.paths) {
+      for (const seg of p.segments) {
+        const ts = transformSegment(seg, pt.pose);
+        expandSegmentBounds(bounds, ts);
+        trackEls.push(
+          `<path d="${segmentToSvgPath(ts)}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/>`
+        );
+      }
+    }
+  }
+
+  const worldPort = (trackId: string, portId: string): Vec2 | null => {
+    const pt = placedMap.get(trackId);
+    if (!pt) return null;
+    const item = lookup.get(pt.trackRef);
+    const port = item?.geometry.ports.find((p) => p.id === portId);
+    if (!port) return { x: pt.pose.x, y: pt.pose.y };
+    return transformPoint({ x: port.x, y: port.y }, pt.pose);
+  };
+
+  const overlayEls: string[] = [];
+  if (layout.board) {
+    const { x, y, width, depth } = layout.board;
+    overlayEls.unshift(
+      `<rect x="${x.toFixed(1)}" y="${(-(y + depth)).toFixed(1)}" width="${width.toFixed(1)}" height="${depth.toFixed(1)}" fill="#ffffff" fill-opacity="0.7" stroke="#94a3b8" stroke-width="2" stroke-dasharray="10 6"/>`
+    );
+  }
+
+  if (layout.digital?.isolations) {
+    for (const iso of layout.digital.isolations) {
+      const p = worldPort(iso.a.trackId, iso.a.port);
+      if (p) {
+        overlayEls.push(
+          `<circle cx="${p.x.toFixed(1)}" cy="${(-p.y).toFixed(1)}" r="7" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>`
+        );
+      }
+    }
+  }
+
+  if (layout.digital?.signals) {
+    for (const sig of layout.digital.signals) {
+      const p = worldPort(sig.at.trackId, sig.at.port);
+      if (p) {
+        overlayEls.push(
+          `<circle cx="${p.x.toFixed(1)}" cy="${(-p.y - 14).toFixed(1)}" r="6" fill="#15803d" stroke="#ffffff" stroke-width="2"/>`
+        );
+        if (sig.name) {
+          overlayEls.push(
+            `<text x="${p.x.toFixed(1)}" y="${(-p.y - 25).toFixed(1)}" font-size="18" font-family="ui-monospace, monospace" font-weight="700" fill="#14532d" text-anchor="middle">${escapeAttr(sig.name)}</text>`
+          );
+        }
+      }
+    }
+  }
+
+  if (layout.digital?.blocks) {
+    for (const b of layout.digital.blocks) {
+      const pt = placedMap.get(b.anchorTrackId);
+      if (pt && b.name) {
+        overlayEls.push(
+          `<text x="${pt.pose.x.toFixed(1)}" y="${(-pt.pose.y + 26).toFixed(1)}" font-size="18" font-family="system-ui, sans-serif" font-weight="600" fill="#1d4ed8" text-anchor="middle">${escapeAttr(b.name)}</text>`
+        );
+      }
+    }
+  }
+
+  if (!Number.isFinite(bounds.minX)) {
+    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"></svg>`;
+  }
+
+  const pad = 45;
+  const vbX = bounds.minX - pad;
+  const vbY = bounds.minY - pad;
+  const vbW = bounds.maxX - bounds.minX + pad * 2;
+  const vbH = bounds.maxY - bounds.minY + pad * 2;
+
+  return `<svg viewBox="${vbX.toFixed(1)} ${vbY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttr(layout.name)}">
+    ${overlayEls.join("\n    ")}
+    ${trackEls.join("\n    ")}
+  </svg>`;
+}

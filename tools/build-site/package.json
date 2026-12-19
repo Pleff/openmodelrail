@@ -1,0 +1,17 @@
+{
+  "name": "@openmodelrail/build-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Builds the OpenModelRail static API, search index, llms.txt, and interactive web portal into dist/.",
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p ../../portal/tsconfig.json --noEmit",
+    "build": "tsx src/build.ts",
+    "test": "node --import tsx --test test/build.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.2"
+  }
+}

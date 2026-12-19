@@ -1,0 +1,94 @@
+name: "Data Correction / Fehler melden"
+description: "Report an incorrect or missing value in an existing track, vehicle, digital, or compatibility entry."
+title: "[Data] "
+labels: ["data-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **OpenModelRail (`omrail`)**!
+        Please share **facts and measurements only** (no retail prices or copied catalog prose) and cite a source so maintainers can verify the correction under CC0 1.0.
+
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain / Bereich
+      options:
+        - track
+        - vehicle
+        - digital
+        - compatibility
+    validations:
+      required: true
+
+  - type: input
+    id: catalog
+    attributes:
+      label: Catalog ID / Katalog
+      placeholder: "e.g. minitrix-n, fleischmann-n, kato-unitrack-n"
+    validations:
+      required: true
+
+  - type: input
+    id: article
+    attributes:
+      label: Article / ID
+      placeholder: "e.g. 14954 or 12264"
+    validations:
+      required: true
+
+  - type: input
+    id: field
+    attributes:
+      label: Field path / Feld
+      description: "Field path to correct (e.g. units[0].lengthMm, units[0].digital.iface, parametric.radiusMm)."
+      placeholder: "units[0].lengthMm"
+    validations:
+      required: true
+
+  - type: input
+    id: current_value
+    attributes:
+      label: Current value / Aktueller Wert
+      placeholder: "optional"
+
+  - type: input
+    id: proposed_value
+    attributes:
+      label: Proposed value / Vorgeschlagener Wert
+      placeholder: "e.g. 112.6"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: source_type
+    attributes:
+      label: Source type / Quellenart
+      options:
+        - MANUFACTURER
+        - COMMUNITY_MEASURED
+        - COMMUNITY_REPORT
+        - DEALER
+        - OTHER
+    validations:
+      required: true
+
+  - type: input
+    id: source_title
+    attributes:
+      label: Source title / Beleg
+      placeholder: "e.g. Manual p. 4, or caliper measurement of my own model"
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Source URL / Link (optional)
+      placeholder: "https://..."
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / Bemerkungen
+      placeholder: "Additional details, measurement method, or context."

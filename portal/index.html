@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenModelRail (omrail) – Offene Modellbahn-Datenplattform</title>
+  <meta name="description" content="Open, machine- and AI-readable data standard for model railway track systems, rolling stock, digital hardware, and layout exchange." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">om</div>
+        <div>
+          <h1>OpenModelRail <span class="badge-version">v0.1</span></h1>
+          <p class="subtitle" data-i18n="subtitle">Offene Datenbasis für Gleise, Fahrzeuge, Digitaltechnik &amp; Anlagen</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="btn-report-missing" data-i18n="reportMissing">Fehlenden Artikel vorschlagen</button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Catalog sections">
+      <button type="button" class="tab active" role="tab" data-tab="tracks" aria-selected="true" data-i18n="tabTracks">Gleise</button>
+      <button type="button" class="tab" role="tab" data-tab="vehicles" aria-selected="false" data-i18n="tabVehicles">Fahrzeuge</button>
+      <button type="button" class="tab" role="tab" data-tab="digital" aria-selected="false" data-i18n="tabDigital">Digital &amp; Signale</button>
+      <button type="button" class="tab" role="tab" data-tab="layouts" aria-selected="false" data-i18n="tabLayouts">Anlagen</button>
+      <button type="button" class="tab" role="tab" data-tab="api" aria-selected="false" data-i18n="tabApi">API &amp; KI</button>
+    </nav>
+  </header>
+
+  <main class="main-shell">
+    <div id="status-bar" class="status-bar" hidden></div>
+
+    <!-- Tracks View -->
+    <section id="view-tracks" class="view active" role="tabpanel">
+      <div class="filter-bar">
+        <input type="search" id="track-search" data-i18n-placeholder="searchTrack" placeholder="Artikel, Name, Code oder Alias suchen…" />
+        <select id="track-catalog-filter" aria-label="Catalog"></select>
+        <select id="track-kind-filter" aria-label="Track kind"></select>
+        <span class="count-pill" id="track-count">0</span>
+      </div>
+      <div class="master-detail">
+        <div class="list-pane" id="track-list" role="listbox" aria-label="Track items"></div>
+        <div class="detail-pane" id="track-detail"></div>
+      </div>
+    </section>
+
+    <!-- Vehicles View -->
+    <section id="view-vehicles" class="view" role="tabpanel" hidden>
+      <div class="filter-bar">
+        <input type="search" id="vehicle-search" data-i18n-placeholder="searchVehicle" placeholder="Artikel, EAN, Name oder Bahnverwaltung suchen…" />
+        <select id="vehicle-catalog-filter" aria-label="Catalog"></select>
+        <select id="vehicle-kind-filter" aria-label="Vehicle kind"></select>
+        <select id="vehicle-category-filter" aria-label="Category"></select>
+        <select id="vehicle-era-filter" aria-label="Era"></select>
+        <select id="vehicle-digital-filter" aria-label="Digital variant"></select>
+        <span class="count-pill" id="vehicle-count">0</span>
+      </div>
+      <div class="master-detail">
+        <div class="list-pane" id="vehicle-list" role="listbox" aria-label="Vehicles"></div>
+        <div class="detail-pane" id="vehicle-detail"></div>
+      </div>
+    </section>
+
+    <!-- Digital View -->
+    <section id="view-digital" class="view" role="tabpanel" hidden>
+      <div class="digital-grid" id="digital-content"></div>
+    </section>
+
+    <!-- Layouts View -->
+    <section id="view-layouts" class="view" role="tabpanel" hidden>
+      <div class="filter-bar">
+        <label class="inline-label" for="layout-select" data-i18n="selectLayout">Anlage wählen:</label>
+        <select id="layout-select"></select>
+        <span class="count-pill" id="layout-meta"></span>
+      </div>
+      <div id="layout-content"></div>
+    </section>
+
+    <!-- API & AI View -->
+    <section id="view-api" class="view" role="tabpanel" hidden>
+      <div id="api-content" class="api-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>OpenModelRail (`omrail`) v0.1</strong> ·
+      <span data-i18n="licenseNote">Daten: CC0 1.0 · Spec &amp; Tools: MIT</span>
+    </div>
+    <div class="footer-links">
+      <a href="./api/v0.1/index.json" target="_blank" rel="noopener">index.json</a>
+      <a href="./llms.txt" target="_blank" rel="noopener">llms.txt</a>
+      <a href="./schema/v0.1/common.schema.json" target="_blank" rel="noopener">Schemas</a>
+      <a href="https://github.com/Pleff/openmodelrail" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <!-- Reporting Modal -->
+  <dialog id="report-dialog" class="modal" aria-labelledby="report-dialog-title">
+    <form method="dialog" id="report-form" class="modal-form">
+      <div class="modal-header">
+        <h2 id="report-dialog-title" data-i18n="reportTitle">Datenmeldung erstellen</h2>
+        <button type="button" class="btn-icon" id="report-close" aria-label="Close">×</button>
+      </div>
+      <p class="modal-hint" data-i18n="reportHint">Nur Fakten und Maße mit Beleg (keine Handelspreise, keine kopierten Werbetexte). Alle Daten stehen unter CC0 1.0.</p>
+      <input type="hidden" id="rep-mode" value="correction" />
+      <div class="form-grid">
+        <label>
+          <span data-i18n="repDomain">Bereich</span>
+          <select id="rep-domain" required>
+            <option value="track">track</option>
+            <option value="vehicle">vehicle</option>
+            <option value="digital">digital</option>
+            <option value="compatibility">compatibility</option>
+          </select>
+        </label>
+        <label>
+          <span data-i18n="repCatalog">Katalog</span>
+          <input id="rep-catalog" type="text" required placeholder="minitrix-n" />
+        </label>
+        <label>
+          <span data-i18n="repArticle">Artikelnummer / ID</span>
+          <input id="rep-article" type="text" required placeholder="14954" />
+        </label>
+        <label id="rep-scale-wrap" hidden>
+          <span data-i18n="repScale">Spurweite</span>
+          <select id="rep-scale">
+            <option value="N">N</option>
+            <option value="H0">H0</option>
+            <option value="TT">TT</option>
+            <option value="Z">Z</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="G">G</option>
+            <option value="OTHER">OTHER</option>
+          </select>
+        </label>
+        <label id="rep-maker-wrap" hidden>
+          <span data-i18n="repMaker">Hersteller</span>
+          <input id="rep-maker" type="text" placeholder="Minitrix" />
+        </label>
+        <label id="rep-name-wrap" hidden>
+          <span data-i18n="repName">Bezeichnung</span>
+          <input id="rep-name" type="text" />
+        </label>
+        <label id="rep-field-wrap">
+          <span data-i18n="repField">Feldpfad</span>
+          <input id="rep-field" type="text" list="rep-field-list" placeholder="units[0].lengthMm" />
+          <datalist id="rep-field-list"></datalist>
+        </label>
+        <label id="rep-current-wrap">
+          <span data-i18n="repCurrent">Aktueller Wert</span>
+          <input id="rep-current" type="text" readonly />
+        </label>
+        <label class="span-2">
+          <span id="rep-proposed-label" data-i18n="repProposed">Vorgeschlagener Wert / Daten</span>
+          <textarea id="rep-proposed" rows="2" required></textarea>
+        </label>
+        <label>
+          <span data-i18n="repSourceType">Quellenart</span>
+          <select id="rep-source-type" required>
+            <option value="MANUFACTURER">MANUFACTURER</option>
+            <option value="COMMUNITY_MEASURED">COMMUNITY_MEASURED</option>
+            <option value="COMMUNITY_REPORT">COMMUNITY_REPORT</option>
+            <option value="DEALER">DEALER</option>
+            <option value="OTHER">OTHER</option>
+          </select>
+        </label>
+        <label>
+          <span data-i18n="repSourceTitle">Beleg / Quelle</span>
+          <input id="rep-source-title" type="text" required placeholder="Anleitung S. 4 / eigene Messung" />
+        </label>
+        <label class="span-2">
+          <span data-i18n="repSourceUrl">Quellen-URL (optional)</span>
+          <input id="rep-source-url" type="url" placeholder="https://..." />
+        </label>
+        <label class="span-2">
+          <span data-i18n="repComment">Bemerkung (optional)</span>
+          <textarea id="rep-comment" rows="2"></textarea>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="rep-open-issue" data-i18n="openGithubIssue">GitHub-Issue öffnen</button>
+        <button type="button" class="btn" id="rep-copy-json" data-i18n="copyReportJson">JSON kopieren</button>
+        <button type="button" class="btn" id="rep-download-json" data-i18n="downloadReportJson">JSON speichern</button>
+        <button type="button" class="btn btn-primary" id="rep-send-endpoint" hidden data-i18n="sendToServer">An Server senden</button>
+      </div>
+      <p id="rep-feedback" class="rep-feedback" hidden></p>
+    </form>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

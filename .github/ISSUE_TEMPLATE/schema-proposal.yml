@@ -1,0 +1,49 @@
+name: "Schema / Format Proposal"
+description: "Propose a change or extension to one of the OpenModelRail JSON Schemas."
+title: "[Schema] "
+labels: ["schema"]
+body:
+  - type: dropdown
+    id: target_schema
+    attributes:
+      label: Target schema
+      options:
+        - common.schema.json
+        - track-system.schema.json
+        - compatibility.schema.json
+        - vehicle-catalog.schema.json
+        - digital-hardware.schema.json
+        - layout.schema.json
+        - new schema
+    validations:
+      required: true
+
+  - type: dropdown
+    id: use_case
+    attributes:
+      label: Primary use case
+      multiple: true
+      options:
+        - Track planning / CAD
+        - Layout control / Automation
+        - Decoder programming / CVs
+        - 3D visualization
+        - Inventory / Collection
+        - AI / MCP integration
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal & rationale
+      description: "Describe the missing field, constraint, or structural change and why it should be part of core OpenModelRail (rather than extensions)."
+    validations:
+      required: true
+
+  - type: textarea
+    id: example_json
+    attributes:
+      label: Example JSON (optional)
+      render: json

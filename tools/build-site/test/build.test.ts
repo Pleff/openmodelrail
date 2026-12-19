@@ -1,0 +1,59 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const DIST = path.join(REPO_ROOT, "dist");
+
+test("dist contains core portal, API, llms.txt, and schema files", () => {
+  for (const rel of [
+    "index.html",
+    "styles.css",
+    "js/app.js",
+    "js/svg.js",
+    "js/report.js",
+    "js/i18n.js",
+    "llms.txt",
+    ".nojekyll",
+    "api/v0.1/index.json",
+    "data/search-index.json",
+    "schema/v0.1/common.schema.json",
+    "schema/v0.1/track-system.schema.json",
+    "schema/v0.1/compatibility.schema.json",
+    "schema/v0.1/vehicle-catalog.schema.json",
+    "schema/v0.1/digital-hardware.schema.json",
+    "schema/v0.1/layout.schema.json",
+  ]) {
+    assert.ok(fs.existsSync(path.join(DIST, rel)), `Missing dist/${rel}`);
+  }
+});
+
+test("api index counts match repository baseline and all URLs resolve", () => {
+  const index = JSON.parse(fs.readFileSync(path.join(DIST, "api/v0.1/index.json"), "utf8"));
+  assert.equal(index.tracks.length, 7);
+  assert.equal(index.compatibility.length, 1);
+  assert.equal(index.vehicles.length, 2);
+  assert.equal(index.digital.length, 3);
+  assert.equal(index.layouts.length, 2);
+
+  const allEntries = [
+    ...index.tracks,
+    ...index.compatibility,
+    ...index.vehicles,
+    ...index.digital,
+    ...index.layouts,
+  ];
+  for (const e of allEntries) {
+    assert.ok(e.sha256 && e.sha256.length === 64, `Invalid sha256 for ${e.id}`);
+    const target = path.join(DIST, e.url.replace(/^\.\//, ""));
+    assert.ok(fs.existsSync(target), `Broken URL ${e.url} in index.json`);
+  }
+
+  const search = JSON.parse(fs.readFileSync(path.join(DIST, "data/search-index.json"), "utf8"));
+  assert.equal(search.tracks.length, 371);
+  assert.equal(search.vehicles.length, 2162);
+  assert.equal(search.digital.length, 5);
+  assert.equal(search.layouts.length, 2);
+});

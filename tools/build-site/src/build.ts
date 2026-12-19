@@ -1,0 +1,281 @@
+import { execFileSync } from "node:child_process";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const SPEC_DIR = path.join(REPO_ROOT, "spec", "v0.1");
+const DATA_DIR = path.join(REPO_ROOT, "data");
+const PORTAL_DIR = path.join(REPO_ROOT, "portal");
+const DIST_DIR = path.join(REPO_ROOT, "dist");
+
+function sha256(buf: Buffer): string {
+  return crypto.createHash("sha256").update(buf).digest("hex");
+}
+
+function copyFileEnsureDir(src: string, dst: string): Buffer {
+  fs.mkdirSync(path.dirname(dst), { recursive: true });
+  const buf = fs.readFileSync(src);
+  fs.writeFileSync(dst, buf);
+  return buf;
+}
+
+function collectFiles(dir: string, suffix: string): string[] {
+  const out: string[] = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...collectFiles(full, suffix));
+    else if (entry.isFile() && entry.name.endsWith(suffix)) out.push(full);
+  }
+  return out.sort();
+}
+
+function build(): void {
+  fs.rmSync(DIST_DIR, { recursive: true, force: true });
+  fs.mkdirSync(DIST_DIR, { recursive: true });
+
+  // 1. Copy JSON Schemas
+  const schemas: Record<string, string> = {};
+  for (const abs of collectFiles(SPEC_DIR, ".schema.json")) {
+    const name = path.basename(abs);
+    const dst = path.join(DIST_DIR, "schema", "v0.1", name);
+    copyFileEnsureDir(abs, dst);
+    schemas[name.replace(".schema.json", "")] = `./schema/v0.1/${name}`;
+  }
+
+  // 2. Copy data files into static API and assemble index + search index
+  const tracks: Array<Record<string, unknown>> = [];
+  const compatibility: Array<Record<string, unknown>> = [];
+  const vehicles: Array<Record<string, unknown>> = [];
+  const digital: Array<Record<string, unknown>> = [];
+  const layouts: Array<Record<string, unknown>> = [];
+
+  const searchTracks: Array<Record<string, unknown>> = [];
+  const searchVehicles: Array<Record<string, unknown>> = [];
+  const searchDigital: Array<Record<string, unknown>> = [];
+  const searchLayouts: Array<Record<string, unknown>> = [];
+
+  for (const abs of collectFiles(DATA_DIR, ".omrail.json")) {
+    const rel = path.relative(DATA_DIR, abs).replace(/\\/g, "/");
+    const dst = path.join(DIST_DIR, "api", "v0.1", rel);
+    const buf = copyFileEnsureDir(abs, dst);
+    const url = `./api/v0.1/${rel}`;
+    const hash = sha256(buf);
+    const doc = JSON.parse(buf.toString("utf8")) as Record<string, unknown>;
+
+    switch (doc.kind) {
+      case "track-system": {
+        const items = doc.items as Array<Record<string, unknown>>;
+        tracks.push({
+          id: doc.id,
+          name: doc.name,
+          maker: doc.maker,
+          scale: doc.scale,
+          gaugeMm: doc.gaugeMm,
+          itemCount: items.length,
+          bytes: buf.length,
+          url,
+          sha256: hash,
+        });
+        for (const it of items) {
+          const ext = (it.externalRefs as Record<string, unknown> | undefined) ?? {};
+          const aliases: string[] = [];
+          for (const [k, v] of Object.entries(ext)) {
+            if (k === "manufacturerCode") continue;
+            if (Array.isArray(v)) v.forEach((x) => aliases.push(String(x)));
+            else if (typeof v === "string") aliases.push(v);
+          }
+          searchTracks.push({
+            catalogId: doc.id,
+            id: it.id,
+            article: it.article,
+            name: it.name,
+            kind: it.kind,
+            ...(it.group ? { group: it.group } : {}),
+            ...(it.hand ? { hand: it.hand } : {}),
+            ...(typeof ext.manufacturerCode === "string" ? { code: ext.manufacturerCode } : {}),
+            ...(aliases.length > 0 ? { aliases } : {}),
+            ...(it.certainty ? { certainty: it.certainty } : {}),
+          });
+        }
+        break;
+      }
+      case "track-compatibility": {
+        const pairs = doc.pairs as Array<unknown>;
+        compatibility.push({
+          id: doc.id,
+          name: doc.id,
+          pairCount: pairs.length,
+          bytes: buf.length,
+          url,
+          sha256: hash,
+        });
+        break;
+      }
+      case "vehicle-catalog": {
+        const articles = doc.articles as Array<Record<string, unknown>>;
+        vehicles.push({
+          id: doc.id,
+          name: doc.name,
+          maker: doc.maker,
+          scale: doc.scale,
+          articleCount: articles.length,
+          bytes: buf.length,
+          url,
+          sha256: hash,
+        });
+        for (const a of articles) {
+          const units = a.units as Array<Record<string, unknown>>;
+          const u0 = units[0] ?? {};
+          const dig = (u0.digital as Record<string, unknown> | undefined) ?? {};
+          const len =
+            typeof a.setLengthMm === "number"
+              ? a.setLengthMm
+              : typeof u0.lengthMm === "number"
+                ? u0.lengthMm
+                : 0;
+          searchVehicles.push({
+            catalogId: doc.id,
+            id: a.id,
+            article: a.article,
+            name: a.name,
+            ...(a.ean ? { ean: a.ean } : {}),
+            kind: u0.kind ?? "OTHER",
+            ...(u0.category ? { category: u0.category } : {}),
+            ...(u0.era ? { era: u0.era } : {}),
+            ...(u0.railway ? { railway: u0.railway } : {}),
+            lengthMm: len,
+            ...(dig.variant ? { digitalVariant: dig.variant } : {}),
+            ...(dig.sound !== undefined ? { sound: dig.sound } : {}),
+            ...(a.certainty ? { certainty: a.certainty } : {}),
+          });
+        }
+        break;
+      }
+      case "digital-catalog": {
+        const items = doc.items as Array<Record<string, unknown>>;
+        digital.push({
+          id: doc.id,
+          name: doc.name,
+          domain: doc.domain,
+          itemCount: items.length,
+          bytes: buf.length,
+          url,
+          sha256: hash,
+        });
+        for (const it of items) {
+          searchDigital.push({
+            catalogId: doc.id,
+            domain: doc.domain,
+            id: it.id,
+            type: it.type,
+            ...(it.article ? { article: it.article } : {}),
+            name: it.name,
+            ...(it.maker ? { maker: it.maker } : {}),
+          });
+        }
+        break;
+      }
+      case "layout": {
+        const placed = doc.tracks as Array<unknown>;
+        layouts.push({
+          id: doc.id,
+          name: doc.name,
+          scale: doc.scale,
+          profiles: doc.profiles,
+          trackCount: placed.length,
+          bytes: buf.length,
+          url,
+          sha256: hash,
+        });
+        searchLayouts.push({
+          id: doc.id,
+          name: doc.name,
+          scale: doc.scale,
+          profiles: doc.profiles,
+          trackCount: placed.length,
+          url,
+        });
+        break;
+      }
+    }
+  }
+
+  const indexObj = {
+    omrail: "0.1.0",
+    generatedAt: new Date().toISOString(),
+    licenseData: "CC0-1.0",
+    licenseSpec: "MIT",
+    schemas,
+    tracks,
+    compatibility,
+    vehicles,
+    digital,
+    layouts,
+  };
+  fs.mkdirSync(path.join(DIST_DIR, "api", "v0.1"), { recursive: true });
+  fs.writeFileSync(path.join(DIST_DIR, "api", "v0.1", "index.json"), JSON.stringify(indexObj, null, 2) + "\n", "utf8");
+
+  const searchIndexObj = {
+    tracks: searchTracks,
+    vehicles: searchVehicles,
+    digital: searchDigital,
+    layouts: searchLayouts,
+  };
+  fs.mkdirSync(path.join(DIST_DIR, "data"), { recursive: true });
+  fs.writeFileSync(path.join(DIST_DIR, "data", "search-index.json"), JSON.stringify(searchIndexObj) + "\n", "utf8");
+
+  // 3. Generate llms.txt
+  const llmsLines = [
+    "# OpenModelRail (omrail) v0.1",
+    "",
+    "> Open, machine- and AI-readable data standard and CC0 1.0 dataset for model railway track systems, rolling stock, digital hardware (decoders, CVs, feedback modules, signal systems), and layout exchange.",
+    "",
+    "## Key Conventions for AI & Developers",
+    "- Units: millimeters (`mm`), degrees (`deg`), kilometers per hour (`km/h`).",
+    "- Global IDs: `<namespace>:<local-id>` (e.g., `minitrix-n:14954`, `de-hv:system`).",
+    "- Track items include both `parametric` specs and canonical `geometry.ports` / `geometry.paths` (`line` and `arc` segments) / `geometry.states`.",
+    "- Vehicle catalogs include field-level provenance (`sources` register + `prov` overrides + `certainty`) and semantic digital function roles (`F0..F68`).",
+    "- Data license: CC0 1.0 Universal (no retail prices included). Spec & tools license: MIT.",
+    "",
+    "## Entry Points",
+    "- [API Manifest (JSON)](./api/v0.1/index.json): Complete catalog index with counts, URLs, and SHA-256 checksums.",
+    "- [Search Index (JSON)](./data/search-index.json): Compact client-side index across all tracks, vehicles, digital items, and layouts.",
+    "",
+    "## JSON Schemas (Draft 2020-12)",
+    ...Object.entries(schemas).map(([k, u]) => `- [${k}](${u})`),
+    "",
+    "## Track Systems",
+    ...tracks.map((tr) => `- [${tr.name}](${tr.url}): ${tr.itemCount} items (${tr.scale}, ${tr.gaugeMm} mm)`),
+    ...compatibility.map((c) => `- [Track Compatibility Matrix](${c.url}): ${c.pairCount} system pairs`),
+    "",
+    "## Vehicle Catalogs",
+    ...vehicles.map((v) => `- [${v.name}](${v.url}): ${v.articleCount} articles`),
+    "",
+    "## Digital Hardware & Signals",
+    ...digital.map((d) => `- [${d.name}](${d.url}): ${d.itemCount} items (${d.domain})`),
+    "",
+    "## Reference Layouts",
+    ...layouts.map((l) => `- [${l.name}](${l.url}): ${l.trackCount} tracks`),
+    "",
+  ];
+  fs.writeFileSync(path.join(DIST_DIR, "llms.txt"), llmsLines.join("\n"), "utf8");
+
+  // 4. Copy portal static assets & compile portal TypeScript
+  copyFileEnsureDir(path.join(PORTAL_DIR, "index.html"), path.join(DIST_DIR, "index.html"));
+  copyFileEnsureDir(path.join(PORTAL_DIR, "styles.css"), path.join(DIST_DIR, "styles.css"));
+  fs.writeFileSync(path.join(DIST_DIR, ".nojekyll"), "", "utf8");
+
+  const tscBin = path.join(REPO_ROOT, "tools", "build-site", "node_modules", "typescript", "bin", "tsc");
+  execFileSync(process.execPath, [tscBin, "-p", path.join(PORTAL_DIR, "tsconfig.json")], { stdio: "inherit" });
+
+  console.log(
+    `Built dist/: ${tracks.length} track catalogs (${searchTracks.length} items), ` +
+      `${vehicles.length} vehicle catalogs (${searchVehicles.length} articles), ` +
+      `${digital.length} digital catalogs (${searchDigital.length} items), ${layouts.length} layouts.`
+  );
+}
+
+build();

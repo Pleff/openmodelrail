@@ -1,0 +1,93 @@
+name: "Missing Article / Fehlender Artikel"
+description: "Suggest a track piece, vehicle, decoder, feedback module, or signal system not yet in OpenModelRail."
+title: "[New] "
+labels: ["missing-article"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest a missing item for **OpenModelRail (`omrail`)**. All data entries are published under **CC0 1.0** — please provide factual specifications only (no retail prices or copyrighted marketing copy).
+
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain / Bereich
+      options:
+        - track
+        - vehicle
+        - digital
+        - compatibility
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scale
+    attributes:
+      label: Scale / Spurweite
+      options:
+        - N
+        - H0
+        - TT
+        - Z
+        - "0"
+        - "1"
+        - G
+        - OTHER
+    validations:
+      required: true
+
+  - type: input
+    id: maker
+    attributes:
+      label: Manufacturer / Hersteller
+      placeholder: "e.g. Minitrix, Fleischmann, Kato, Peco, ESU, Zimo"
+    validations:
+      required: true
+
+  - type: input
+    id: catalog
+    attributes:
+      label: Catalog ID / Katalog (if existing)
+      placeholder: "e.g. minitrix-n or new catalog name"
+
+  - type: input
+    id: article
+    attributes:
+      label: Article number / Artikelnummer
+      placeholder: "e.g. 14904"
+    validations:
+      required: true
+
+  - type: input
+    id: article_name
+    attributes:
+      label: Name / Bezeichnung
+      placeholder: "e.g. Gerade 104,2 mm"
+    validations:
+      required: true
+
+  - type: textarea
+    id: specs
+    attributes:
+      label: Known specifications / Bekannte Daten
+      description: "Dimensions (mm, deg), era, railway, EAN, decoder interface, protocols, CV list, etc."
+      placeholder: |
+        lengthMm: ...
+        radiusMm: ...
+        ean: ...
+    validations:
+      required: true
+
+  - type: input
+    id: source_title
+    attributes:
+      label: Source title / Beleg
+      placeholder: "e.g. Manufacturer catalog 2026 or own measurement"
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Source URL / Link (optional)
+      placeholder: "https://..."

@@ -2,7 +2,8 @@
 
 **OpenModelRail (`omrail`)** ist ein offenes, maschinen- und KI-lesbares Austauschformat sowie eine kuratierte Datenbasis für Modellbahn-Software – für **Gleissysteme**, **rollendes Material**, **Digital-Hardware/Signale** und den **Austausch ganzer Anlagen**.
 
-Die technische Spezifikation und das Git-Repository sind auf Englisch gehalten, damit internationale Entwickler und KI-Werkzeuge das Format direkt nutzen können. Die englische Übersicht findest du in [README.md](README.md).
+* **Web-Portal & statische API:** <https://pleff.github.io/openmodelrail/> *(einmalig in GitHub unter Settings → Pages → Source: GitHub Actions aktivieren)*
+* **Englische Übersicht:** [README.md](README.md) · **Mitmachen:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Was steckt in v0.1?
 
@@ -12,26 +13,30 @@ Die technische Spezifikation und das Git-Repository sind auf Englisch gehalten, 
   3. `vehicle-catalog.schema.json` & `digital-hardware.schema.json` – Rollendes Material (Sets/Verbände, Digitalfunktionen mit sprachneutraler `role`) sowie Decoder/CVs, Rückmelder, Signalsysteme und Zentralen.
   4. `layout.schema.json` – Anlagenaustausch (Gleise, Verbindungen, Ebenen, Digital-Ebene mit Trennstellen/Blöcken/Meldern/Weichen/Signalen/Fahrstraßen, Züge und optionale Szenerie).
 - **Startdaten (`data/`):**
-  - 7 Spur-N-Gleissysteme (`minitrix-n`, `minitrix-beton-n`, `fleischmann-n`, `fleischmann-piccolo-n`, `peco-code55-n`, `peco-code80-n`, `kato-unitrack-n`) + Kompatibilitätsmatrix.
-  - 2 Spur-N-Fahrzeugkataloge (`minitrix-n`, `fleischmann-n`) mit Quellenregister und Feld-Provenienz.
+  - 7 Spur-N-Gleissysteme (**371 Artikel**) + Kompatibilitätsmatrix.
+  - 2 Spur-N-Fahrzeugkataloge (**2.162 Artikel**) mit Quellenregister und Feld-Provenienz.
   - Erste Digital-Referenzen (DB-H/V-Signalsystem, NMRA-DCC-Basis-CVs, Belegtmelder-Vorlagen).
   - 2 Referenz-Anlagen im `omrail`-Format.
+- **Interaktives Web-Portal (`portal/` + `tools/build-site/`):**
+  - Katalog-Browser auf **Deutsch & Englisch** mit **2D-SVG-Gleisvorschau** (inkl. umschaltbarer Weichen-/DKW-Schaltzustände), **Anlagen-Karte**, Fahrzeug-/Funktions-/Provenienz-Ansicht, Signalbildern & CV-Tabellen.
+  - **Niedrigschwelliges Melde-Formular** direkt am Artikel (öffnet ein vorausgefülltes GitHub-Issue oder exportiert einen JSON-Bericht – ohne Git-Kenntnisse).
+  - Statische API (`api/v0.1/index.json` mit SHA-256-Prüfsummen) und KI-Einstieg (`llms.txt`).
 - **Unabhängiger Validator (`tools/validate/`):** Node.js + TypeScript (`ajv` Draft 2020-12) prüft Schema-Konformität, Referenzen und geometrische Kontinuität zwischen `ports` und `paths`.
 
 ## Hinweise zu Datenbeiträgen & Lizenzen
 
 - **`data/` steht unter CC0 1.0** (frei nutzbar, auch für andere Open-Source-, kommerzielle oder KI-Projekte). Daher enthalten die Datensätze **keine Handelspreise/UVP** und keine kopierten Hersteller-Werbetexte.
-- **`spec/` und `tools/` stehen unter der MIT-Lizenz.**
+- **`spec/`, `portal/` und `tools/` stehen unter der MIT-Lizenz.**
 - Jede Angabe sollte nachvollziehbar über `sources` / `src` (bzw. `prov` pro Feld) belegt sein. Selbst nachgemessene Werte erhalten `type: "COMMUNITY_MEASURED"` und `certainty: "MEASURED"`.
 
-## Lokal prüfen
+## Lokal prüfen & Portal bauen
 
 ```bash
 cd tools/validate
-npm ci
-npm run typecheck
-npm test
-npm run validate
+npm ci && npm run typecheck && npm test && npm run validate
+
+cd ../build-site
+npm ci && npm run typecheck && npm run build && npm test
 ```
 
 Unter Windows PowerShell ggf. `npm.cmd` statt `npm` verwenden.

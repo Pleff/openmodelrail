@@ -3,7 +3,8 @@
 **OpenModelRail (`omrail`)** is an open, machine- and AI-readable data standard and curated baseline dataset for model railway software — covering **track systems**, **rolling stock**, **digital control hardware**, and **layout exchange**.
 
 > **Status:** `v0.1` (early draft / baseline seeded with Spur N / 1:160 data)  
-> **Deutsche Einführung:** [README.de.md](README.de.md)
+> **Web Portal & Static API:** <https://pleff.github.io/openmodelrail/> *(enable GitHub Pages → Source: GitHub Actions)*  
+> **Deutsche Einführung:** [README.de.md](README.de.md) · **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Why OpenModelRail?
 
@@ -16,6 +17,7 @@ OpenModelRail provides:
 3. **Field-level provenance** — every catalog ships a `sources` register, per-field `prov` references, and explicit `certainty` levels (`CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`).
 4. **Scale & power-system agnostic** — ready for `Z`, `N`, `TT`, `H0`, `0`, `1`, `G`, `2L-DC`, `3L-AC`, `BATTERY` (seeded with Spur N).
 5. **Extensible without breaking** — every major object accepts an `extensions` namespace, and layouts declare explicit `profiles`.
+6. **AI & Web Ready** — built with a static REST-like manifest (`api/v0.1/index.json` with SHA-256 checksums), `llms.txt` discovery file, and an interactive DE/EN catalog & reporting portal.
 
 ## 4-Layer Architecture
 
@@ -29,7 +31,7 @@ OpenModelRail provides:
 ## File & Naming Conventions
 
 - **File extension:** `*.omrail.json`
-- **Global IDs:** `<system-or-maker>:<article>` (e.g. `minitrix-n:14954`, `de-hv:MAIN`)
+- **Global IDs:** `<system-or-maker>:<article>` (e.g. `minitrix-n:14954`, `de-hv:system`)
 - **Schema URIs:** `https://openmodelrail.org/schema/v0.1/<name>.schema.json`
 - **Localization:** Technical keys and enums are in English. Human-readable strings (`name`, `note`, `features`) are stored in the document's primary `lang` (BCP 47, e.g. `"de"` or `"en"`), with optional `i18n` overlays for translations. Standardized concepts (e.g. function `role`, `era` per NEM 800, `coupler`) remain language-neutral.
 
@@ -43,34 +45,46 @@ openmodelrail/
 │   ├── vehicles/                 # Rolling stock catalogs (with provenance & function roles)
 │   ├── digital/                  # Signal systems, baseline decoder CVs, feedback templates
 │   └── layouts/                  # Reference layouts in the exchange format
+├── portal/                       # Interactive DE/EN catalog, SVG preview & reporting portal (MIT)
 ├── tools/
 │   ├── validate/                 # Node.js + TypeScript schema & geometry validator (MIT)
+│   ├── build-site/               # Builds dist/: portal + api/v0.1/index.json + llms.txt (MIT)
 │   └── export-railplanner/       # Reproducible exporter from railplanner/track-core (MIT)
-└── .github/workflows/validate.yml
+└── .github/
+    ├── ISSUE_TEMPLATE/           # Forms for data corrections, missing items & schema proposals
+    └── workflows/                # CI validation + GitHub Pages deployment
 ```
 
-## Quickstart: Validate Data
+## Quickstart: Validate & Build Locally
 
-Requires Node.js >= 20.
+Requires Node.js >= 20. (On Windows PowerShell, use `npm.cmd` instead of `npm`.)
 
 ```bash
+# Validate schemas, references, and port/path geometry
 cd tools/validate
 npm ci
 npm run typecheck
 npm test
 npm run validate
-```
 
-On Windows PowerShell (where `npm.ps1` may be restricted), use `npm.cmd` instead of `npm`.
+# Build the web portal, static API, search index, and llms.txt into dist/
+cd ../build-site
+npm ci
+npm run typecheck
+npm run build
+npm test
+```
 
 ## Contributing & Data Hygiene
 
-- **Pure facts & measurements only in `data/`:** Do not include retail prices (they age quickly and vary by market) or copyrighted catalog prose.
-- **Cite your source:** Add an entry to `sources` and link it via `src` (and `prov` for individual field overrides). Use `COMMUNITY_MEASURED` with `certainty: "MEASURED"` for self-measured items.
-- **Pull requests** are automatically validated by GitHub Actions (schema compliance, ID/source integrity, and port-to-path geometric continuity within `0.5 mm`).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+- **No Git required:** Use **"Fehler melden"** in the web portal or open a structured GitHub Issue.
+- **Pure facts & measurements only in `data/`:** No retail prices or copyrighted catalog prose.
+- **Cite your source:** Add an entry to `sources` and link it via `src` / `prov`. Use `COMMUNITY_MEASURED` with `certainty: "MEASURED"` for self-measured items.
 
 ## Licensing
 
 - `data/`: **CC0 1.0 Universal** ([`LICENSE-DATA`](LICENSE-DATA))
-- `spec/` and `tools/`: **MIT License** ([`LICENSE-CODE`](LICENSE-CODE))
+- `spec/`, `portal/`, and `tools/`: **MIT License** ([`LICENSE-CODE`](LICENSE-CODE))
 - Overview: [`LICENSE`](LICENSE)

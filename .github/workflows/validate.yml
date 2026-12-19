@@ -33,3 +33,31 @@ jobs:
 
       - name: Validate all data files
         run: npm run validate
+
+  build-site:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/build-site
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/build-site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck site builder and portal
+        run: npm run typecheck
+
+      - name: Build static portal and API
+        run: npm run build
+
+      - name: Test built dist/ artifacts
+        run: npm test

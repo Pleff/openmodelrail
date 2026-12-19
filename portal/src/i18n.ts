@@ -1,0 +1,133 @@
+export type Lang = "de" | "en";
+
+const DICT: Record<string, { de: string; en: string }> = {
+  subtitle: {
+    de: "Offene Datenbasis für Gleise, Fahrzeuge, Digitaltechnik & Anlagen",
+    en: "Open data standard for tracks, rolling stock, digital hardware & layouts",
+  },
+  reportMissing: { de: "Fehlenden Artikel vorschlagen", en: "Suggest missing item" },
+  reportError: { de: "Fehler melden", en: "Report error" },
+  copyJson: { de: "JSON kopieren", en: "Copy JSON" },
+  copied: { de: "Kopiert!", en: "Copied!" },
+  downloadJson: { de: "JSON", en: "JSON" },
+  tabTracks: { de: "Gleise", en: "Tracks" },
+  tabVehicles: { de: "Fahrzeuge", en: "Vehicles" },
+  tabDigital: { de: "Digital & Signale", en: "Digital & Signals" },
+  tabLayouts: { de: "Anlagen", en: "Layouts" },
+  tabApi: { de: "API & KI", en: "API & AI" },
+  searchTrack: {
+    de: "Artikel, Name, Code oder Alias suchen…",
+    en: "Search article, name, code or alias…",
+  },
+  searchVehicle: {
+    de: "Artikel, EAN, Name oder Bahnverwaltung suchen…",
+    en: "Search article, EAN, name or railway…",
+  },
+  allCatalogs: { de: "Alle Kataloge", en: "All catalogs" },
+  allKinds: { de: "Alle Arten", en: "All kinds" },
+  allCategories: { de: "Alle Gattungen", en: "All categories" },
+  allEras: { de: "Alle Epochen", en: "All eras" },
+  allDigital: { de: "Alle Ausführungen", en: "All digital variants" },
+  selectItem: { de: "Bitte links einen Eintrag auswählen.", en: "Select an item on the left." },
+  noResults: { de: "Keine Treffer.", en: "No matching items." },
+  truncatedHint: {
+    de: "Zeige erste {n} von {total} Treffern – bitte Suche oder Filter eingrenzen.",
+    en: "Showing first {n} of {total} results — refine search or filters.",
+  },
+  geometryState: { de: "Schaltzustand:", en: "State:" },
+  parametric: { de: "Parametrische Maße", en: "Parametric dimensions" },
+  electric: { de: "Elektrik & Funktion", en: "Electrical & features" },
+  externalRefs: { de: "Fremdformat-Aliase & Codes", en: "External aliases & codes" },
+  compatibility: { de: "Kompatibilität", en: "Compatibility" },
+  units: { de: "Einheiten", en: "Units" },
+  digitalFunctions: { de: "Digitalfunktionen", en: "Digital functions" },
+  provenance: { de: "Quellen & Feld-Provenienz", en: "Sources & field provenance" },
+  field: { de: "Feld", en: "Field" },
+  source: { de: "Quelle", en: "Source" },
+  role: { de: "Rolle", en: "Role" },
+  label: { de: "Bezeichnung", en: "Label" },
+  key: { de: "Taste", en: "Key" },
+  selectLayout: { de: "Anlage wählen:", en: "Select layout:" },
+  profiles: { de: "Profile", en: "Profiles" },
+  digitalLayer: { de: "Digital-Ebene", en: "Digital layer" },
+  trains: { de: "Züge", en: "Trains" },
+  isolations: { de: "Trennstellen", en: "Isolations" },
+  feeders: { de: "Einspeisungen", en: "Feeders" },
+  blocks: { de: "Blöcke", en: "Blocks" },
+  turnouts: { de: "Weichen", en: "Turnouts" },
+  signals: { de: "Signale", en: "Signals" },
+  licenseNote: {
+    de: "Daten: CC0 1.0 · Spec & Tools: MIT",
+    en: "Data: CC0 1.0 · Spec & Tools: MIT",
+  },
+  reportTitle: { de: "Datenmeldung erstellen", en: "Create data report" },
+  reportTitleMissing: { de: "Fehlenden Artikel vorschlagen", en: "Suggest missing article" },
+  reportHint: {
+    de: "Nur Fakten und Maße mit Beleg (keine Handelspreise, keine kopierten Werbetexte). Alle Daten stehen unter CC0 1.0.",
+    en: "Facts and measurements with a source only (no retail prices or copied catalog prose). All data is CC0 1.0.",
+  },
+  repDomain: { de: "Bereich", en: "Domain" },
+  repCatalog: { de: "Katalog", en: "Catalog" },
+  repArticle: { de: "Artikelnummer / ID", en: "Article / ID" },
+  repScale: { de: "Spurweite", en: "Scale" },
+  repMaker: { de: "Hersteller", en: "Manufacturer" },
+  repName: { de: "Bezeichnung", en: "Name" },
+  repField: { de: "Feldpfad", en: "Field path" },
+  repCurrent: { de: "Aktueller Wert", en: "Current value" },
+  repProposed: { de: "Vorgeschlagener Wert", en: "Proposed value" },
+  repSpecs: { de: "Bekannte Daten (Maße, Epoche, Digital …)", en: "Known specs (dimensions, era, digital …)" },
+  repSourceType: { de: "Quellenart", en: "Source type" },
+  repSourceTitle: { de: "Beleg / Quelle", en: "Source title" },
+  repSourceUrl: { de: "Quellen-URL (optional)", en: "Source URL (optional)" },
+  repComment: { de: "Bemerkung (optional)", en: "Notes (optional)" },
+  openGithubIssue: { de: "GitHub-Issue öffnen", en: "Open GitHub issue" },
+  copyReportJson: { de: "JSON kopieren", en: "Copy JSON" },
+  downloadReportJson: { de: "JSON speichern", en: "Save JSON" },
+  sendToServer: { de: "An Server senden", en: "Send to server" },
+  sentOk: { de: "Meldung erfolgreich gesendet.", en: "Report sent successfully." },
+  sentErr: { de: "Senden fehlgeschlagen: ", en: "Failed to send: " },
+};
+
+let currentLang: Lang = "de";
+try {
+  const saved = localStorage.getItem("omrail-lang");
+  if (saved === "de" || saved === "en") currentLang = saved;
+} catch {
+  // ignore storage errors
+}
+
+export function getLang(): Lang {
+  return currentLang;
+}
+
+export function setLang(lang: Lang): void {
+  currentLang = lang;
+  try {
+    localStorage.setItem("omrail-lang", lang);
+  } catch {
+    // ignore
+  }
+  document.documentElement.lang = lang;
+}
+
+export function t(key: string, vars?: Record<string, string | number>): string {
+  const entry = DICT[key];
+  let text = entry ? entry[currentLang] : key;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      text = text.replace(`{${k}}`, String(v));
+    }
+  }
+  return text;
+}
+
+export function applyStaticTranslations(): void {
+  document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (key) el.textContent = t(key);
+  });
+  document.querySelectorAll<HTMLInputElement>("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.dataset.i18nPlaceholder;
+    if (key) el.placeholder = t(key);
+  });
+}

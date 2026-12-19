@@ -1,6 +1,5 @@
 import type {
   OmrailBlock,
-  OmrailClearance,
   OmrailLayoutDoc,
   OmrailPath,
   OmrailPlacedTrack,
@@ -9,7 +8,6 @@ import type {
   OmrailTrackEnd,
   OmrailTrackItem,
   OmrailTrackKind,
-  OmrifClearancePoint,
   OmrifConnection,
   OmrifDocument,
   OmrifDrawingPrimitive,
@@ -733,9 +731,6 @@ function convertOfficialOmrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToO
       ...(pa?.guid ? { guid: pa.guid } : {}),
       trackRef,
       pose: { x: origin.x, y: origin.y, headingDeg: 0 },
-      ...(hasPortHeights && ports[0] && portHeightsMm[ports[0].id] !== undefined
-        ? { zMm: portHeightsMm[ports[0].id] }
-        : {}),
       ...(hasPortHeights ? { portHeightsMm } : {}),
       ...(structure ? { structure } : {}),
     });
@@ -759,28 +754,6 @@ function convertOfficialOmrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToO
       id: `sec-${sanitizeSlug(secKey, String(blocks.length + 1))}`,
       trackIds: Array.from(trackIds),
       ...(sec.name ? { name: sec.name } : {}),
-      ...(sec.length !== undefined && sec.length > 0 ? { lengthMm: round(sec.length * factor, 2) } : {}),
-    });
-  }
-
-  const clearances: OmrailClearance[] = [];
-  for (const vc of layout.vclearancepoints ?? []) {
-    const p1 = vc.part1 !== undefined ? partIdToTrackId.get(String(vc.part1)) : undefined;
-    const p2 = vc.part2 !== undefined ? partIdToTrackId.get(String(vc.part2)) : undefined;
-    if (!p1 || !p2 || p1 === p2 || !Array.isArray(vc.pos) || vc.pos.length < 2) continue;
-    const z1 = partAvgZ.get(p1) ?? 0;
-    const z2 = partAvgZ.get(p2) ?? 0;
-    const upperTrackId = z1 >= z2 ? p1 : p2;
-    const lowerTrackId = z1 >= z2 ? p2 : p1;
-    clearances.push({
-      ...(vc.id ? { id: vc.id } : {}),
-      upperTrackId,
-      lowerTrackId,
-      at: {
-        x: round(vc.pos[0] * factor),
-        y: round((boardDepthRaw - vc.pos[1]) * factor),
-      },
-      clearanceMm: round(vc.clearance * factor, 2),
     });
   }
 
@@ -813,7 +786,6 @@ function convertOfficialOmrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToO
     customTracks,
     tracks,
     ...(connections.length > 0 ? { connections } : {}),
-    ...(clearances.length > 0 ? { clearances } : {}),
     ...(blocks.length > 0 ? { digital: { blocks } } : {}),
   };
 }
@@ -981,9 +953,6 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
       ...(part.guid ? { guid: part.guid } : {}),
       trackRef,
       pose: { x: origin.x, y: origin.y, headingDeg: 0 },
-      ...(hasPortHeights && ports[0] && portHeightsMm[ports[0].id] !== undefined
-        ? { zMm: portHeightsMm[ports[0].id] }
-        : {}),
       ...(hasPortHeights ? { portHeightsMm } : {}),
       ...(structure ? { structure } : {}),
     });
@@ -1025,28 +994,6 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
       id: sanitizeSlug(secKey, `blk${blocks.length + 1}`),
       trackIds: Array.from(trackIds),
       ...(sec.name ? { name: sec.name } : {}),
-      ...(sec.length !== undefined && sec.length > 0 ? { lengthMm: round(sec.length * scaleFactor, 2) } : {}),
-    });
-  }
-
-  const clearances: OmrailClearance[] = [];
-  for (const vc of layout.vclearancepoints ?? []) {
-    const upperRef = vc.upperTrackId ?? vc.upper;
-    const lowerRef = vc.lowerTrackId ?? vc.lower;
-    if (!upperRef || !lowerRef) continue;
-    const upperTrackId = partIdToTrackId.get(upperRef);
-    const lowerTrackId = partIdToTrackId.get(lowerRef);
-    if (!upperTrackId || !lowerTrackId || upperTrackId === lowerTrackId) continue;
-    const ax = vc.at ? vc.at.x : vc.x;
-    const ay = vc.at ? vc.at.y : vc.y;
-    if (ax === undefined || ay === undefined) continue;
-    clearances.push({
-      ...(vc.id ? { id: vc.id } : {}),
-      upperTrackId,
-      lowerTrackId,
-      at: { x: round(ax * scaleFactor), y: round(ay * scaleFactor) },
-      clearanceMm: round(vc.clearance * scaleFactor, 2),
-      ...(vc.minRequired !== undefined ? { minRequiredMm: round(vc.minRequired * scaleFactor, 2) } : {}),
     });
   }
 
@@ -1088,7 +1035,6 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
     customTracks,
     tracks,
     ...(connections.length > 0 ? { connections } : {}),
-    ...(clearances.length > 0 ? { clearances } : {}),
     ...(blocks.length > 0 ? { digital: { blocks } } : {}),
   };
 }
@@ -1132,6 +1078,10 @@ export function omrailToOmrif(
   const parts: OmrifPart[] = [];
   const trackPortToEpId = new Map<string, string>();
   const trackLengthMap = new Map<string, number>();
+  const levelHeights = new Map<string, number>();
+  for (const lvl of layoutDoc.levels ?? []) {
+    if (lvl.id) levelHeights.set(lvl.id, lvl.heightMm);
+  }
 
   for (const pt of layoutDoc.tracks) {
     const item = combinedLookup.get(pt.trackRef);
@@ -1143,7 +1093,7 @@ export function omrailToOmrif(
       for (const port of item.geometry.ports) {
         const epId = `${pt.id}:${port.id}`;
         const worldPos = transformPoint({ x: port.x, y: port.y }, pt.pose);
-        const z = pt.portHeightsMm?.[port.id] ?? pt.zMm;
+        const z = pt.portHeightsMm?.[port.id] ?? (pt.levelId ? levelHeights.get(pt.levelId) : undefined);
         endpoints.push({
           id: epId,
           x: worldPos.x,
@@ -1223,25 +1173,11 @@ export function omrailToOmrif(
   const sections: OmrifSection[] = [];
   for (const blk of layoutDoc.digital?.blocks ?? []) {
     const computedLen = blk.trackIds.reduce((sum, tid) => sum + (trackLengthMap.get(tid) ?? 0), 0);
-    const len = blk.lengthMm ?? (computedLen > 0 ? round(computedLen, 2) : undefined);
     sections.push({
       id: blk.id,
       ...(blk.name ? { name: blk.name } : {}),
-      ...(len !== undefined ? { length: len } : {}),
+      ...(computedLen > 0 ? { length: round(computedLen, 2) } : {}),
       parts: [...blk.trackIds],
-    });
-  }
-
-  const vclearancepoints: OmrifClearancePoint[] = [];
-  for (const cl of layoutDoc.clearances ?? []) {
-    vclearancepoints.push({
-      ...(cl.id ? { id: cl.id } : {}),
-      upper: cl.upperTrackId,
-      lower: cl.lowerTrackId,
-      x: round(cl.at.x),
-      y: round(cl.at.y),
-      clearance: round(cl.clearanceMm, 2),
-      ...(cl.minRequiredMm !== undefined ? { minRequired: round(cl.minRequiredMm, 2) } : {}),
     });
   }
 
@@ -1260,7 +1196,6 @@ export function omrailToOmrif(
       connections,
       parts,
       ...(sections.length > 0 ? { sections } : {}),
-      ...(vclearancepoints.length > 0 ? { vclearancepoints } : {}),
     },
   };
 }

@@ -137,8 +137,7 @@ test("imports synthetic OMRIF v1.0 layout with line, arc, bezier, turnout, z-hei
   assert.equal(omrail.tracks[0].guid, "guid-p1");
   assert.deepEqual(omrail.tracks[0].portHeightsMm, { a: 0, b: 2 });
   assert.equal(omrail.tracks[4].structure, "BRIDGE");
-  assert.equal(omrail.digital?.blocks?.[0].lengthMm, 202.39);
-  assert.equal(omrail.clearances?.[0].clearanceMm, 36);
+  assert.equal(omrail.digital?.blocks?.[0].name, "Main Block");
   assert.ok(omrail.customTracks?.[1].geometry.paths[0].segments[0].type === "bezier");
   assert.equal(omrail.customTracks?.[2].kind, "TURNOUT");
   assert.equal(omrail.customTracks?.[2].geometry.paths.length, 2);
@@ -191,7 +190,7 @@ test("converts cm and inch units accurately into millimeters", () => {
   assert.equal(cmOut.board?.widthMm, 1000);
   assert.equal(cmOut.customTracks?.[0].geometry.paths[0].lengthMm, 100);
   assert.equal(cmOut.tracks[0].portHeightsMm?.b, 20);
-  assert.equal(cmOut.digital?.blocks?.[0].lengthMm, 100);
+  assert.deepEqual(cmOut.digital?.blocks?.[0].trackIds, ["t-c1"]);
 
   const inDoc: OmrifDocument = {
     version: "1.0",
@@ -345,8 +344,5 @@ test("imports official OMRIFSchema.v1.0.json document (Y-down, coord, direction,
   assert.equal(omrail.tracks[2].structure, "BRIDGE");
   assert.equal(omrail.customTracks?.[1].geometry.paths[0].segments[0].type, "bezier");
   assert.equal(omrail.digital?.blocks?.[0].name, "Block Nord");
-  assert.equal(omrail.digital?.blocks?.[0].lengthMm, 202.4);
-  assert.equal(omrail.clearances?.[0].upperTrackId, "t-12");
-  assert.equal(omrail.clearances?.[0].lowerTrackId, "t-10");
-  assert.equal(omrail.clearances?.[0].clearanceMm, 40);
+  assert.deepEqual(omrail.digital?.blocks?.[0].trackIds, ["t-10", "t-11"]);
 });

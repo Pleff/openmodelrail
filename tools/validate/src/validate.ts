@@ -514,22 +514,6 @@ export function checkLayout(
       errors.push({ file: fileLabel, message: `heightPoints[${i}]: unknown trackId '${hp.trackId}'` });
     }
   }
-  const clearances = (doc.clearances as Array<{ upperTrackId: string; lowerTrackId: string }> | undefined) ?? [];
-  for (let i = 0; i < clearances.length; i++) {
-    const cl = clearances[i];
-    if (!placedIds.has(cl.upperTrackId)) {
-      errors.push({ file: fileLabel, message: `clearances[${i}]: unknown upperTrackId '${cl.upperTrackId}'` });
-    }
-    if (!placedIds.has(cl.lowerTrackId)) {
-      errors.push({ file: fileLabel, message: `clearances[${i}]: unknown lowerTrackId '${cl.lowerTrackId}'` });
-    }
-    if (cl.upperTrackId === cl.lowerTrackId) {
-      errors.push({
-        file: fileLabel,
-        message: `clearances[${i}]: upperTrackId and lowerTrackId must differ ('${cl.upperTrackId}')`,
-      });
-    }
-  }
   const groups = (doc.groups as Array<{ id: string; trackIds: string[] }> | undefined) ?? [];
   const groupIds = new Set<string>();
   for (let i = 0; i < groups.length; i++) {

@@ -86,11 +86,6 @@
         "enum": ["topology", "digital", "rolling-stock", "scenery", "construction"]
       }
     },
-    "catalogRefs": {
-      "type": "array",
-      "items": { "$ref": "common.schema.json#/$defs/slug" },
-      "description": "Track catalog slugs referenced by tracks[].trackRef (excluding customTracks)."
-    },
     "board": {
       "type": "object",
       "description": "Bounding footprint of the physical baseboard/table in world millimeters.",
@@ -195,25 +190,16 @@
     },
     "heightPoints": {
       "type": "array",
-      "description": "Fixed railhead elevation constraints interpolated along connected track paths.",
+      "description": "Fixed railhead elevation constraints interpolated along connected track paths (design intent for planners).",
       "items": {
         "type": "object",
         "required": ["trackId", "heightMm"],
         "additionalProperties": false,
         "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1,
-            "description": "Optional unique identifier for this elevation constraint (e.g. h1)."
-          },
           "trackId": {
             "type": "string",
             "minLength": 1,
             "description": "ID of the placed track where this elevation constraint is anchored."
-          },
-          "port": {
-            "type": "string",
-            "description": "Optional port ID on trackId where heightMm applies."
           },
           "pathIndex": {
             "type": "integer",
@@ -228,49 +214,6 @@
           "heightMm": {
             "type": "number",
             "description": "Railhead elevation in millimeters relative to base level 0 mm."
-          },
-          "locked": {
-            "type": "boolean",
-            "description": "True if automatic grade smoothing must preserve this exact height."
-          }
-        }
-      }
-    },
-    "clearances": {
-      "type": "array",
-      "description": "Optional vertical clearance check points where an upper track crosses over a lower track (e.g. bridges, flyovers, and tunnels).",
-      "items": {
-        "type": "object",
-        "required": ["upperTrackId", "lowerTrackId", "at", "clearanceMm"],
-        "additionalProperties": false,
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1,
-            "description": "Optional unique identifier for this vertical clearance check point."
-          },
-          "upperTrackId": {
-            "type": "string",
-            "minLength": 1,
-            "description": "Placed track ID of the upper (overpassing) track."
-          },
-          "lowerTrackId": {
-            "type": "string",
-            "minLength": 1,
-            "description": "Placed track ID of the lower (underpassing) track."
-          },
-          "at": {
-            "$ref": "common.schema.json#/$defs/vec2",
-            "description": "World 2D crossing point in millimeters where vertical clearance is measured."
-          },
-          "clearanceMm": {
-            "type": "number",
-            "description": "Available vertical clearance in millimeters between lower railhead and upper track underside."
-          },
-          "minRequiredMm": {
-            "type": "number",
-            "minimum": 0,
-            "description": "Optional minimum required clearance in millimeters (e.g. per NEM 102 structure gauge)."
           }
         }
       }
@@ -383,13 +326,9 @@
           "minLength": 1,
           "description": "Optional reference to a named level id in layout.levels[]."
         },
-        "zMm": {
-          "type": "number",
-          "description": "Optional railhead elevation at the track's local origin in millimeters relative to base level 0 mm."
-        },
         "portHeightsMm": {
           "type": "object",
-          "description": "Optional explicit railhead elevations in millimeters keyed by port ID (e.g. { a: 0, b: 2.5 }) for graded tracks without requiring interpolation.",
+          "description": "Optional explicit railhead elevations in millimeters keyed by port ID (e.g. { a: 0, b: 2.5 }). Precedence: portHeightsMm > levels[].heightMm (via levelId) > 0 mm.",
           "additionalProperties": { "type": "number" }
         },
         "structure": {
@@ -401,25 +340,7 @@
           "type": "array",
           "minItems": 1,
           "items": { "$ref": "common.schema.json#/$defs/segment" },
-          "description": "Optional resolved centerline geometry (line/arc segments in local mm) for flex or bent tracks so consumers need no spline algorithm."
-        },
-        "bendDeg": {
-          "type": "number",
-          "description": "Optional gentle curvature applied to a straight piece preserving centerline length (positive = left)."
-        },
-        "lengthMm": {
-          "type": "number",
-          "exclusiveMinimum": 0,
-          "description": "Configured length in millimeters for telescoping adjustable straights."
-        },
-        "flexPoints": {
-          "type": "array",
-          "items": { "$ref": "common.schema.json#/$defs/vec2" },
-          "description": "Control points in local track coordinates (mm, starting from origin) defining a flex-track path."
-        },
-        "flexEndHeadingDeg": {
-          "type": "number",
-          "description": "Optional constrained exit tangent heading in local degrees at the end of a flex track."
+          "description": "Optional resolved centerline geometry (line, arc, or cubic Bezier segments in local mm) overriding catalog geometry for flex, bent, or adjustable tracks."
         },
         "turntableExitsDeg": {
           "type": "array",
@@ -510,11 +431,6 @@
               "name": {
                 "type": "string",
                 "description": "Human-readable block name."
-              },
-              "lengthMm": {
-                "type": "number",
-                "exclusiveMinimum": 0,
-                "description": "Optional precomputed drivable block length in millimeters for train-length and braking-distance checks without catalog lookups."
               },
               "feedbackAddress": {
                 "type": "integer",

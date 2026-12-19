@@ -66,7 +66,6 @@ const DICT: Record<string, { de: string; en: string }> = {
   levels: { de: "Ebenen", en: "Levels" },
   groups: { de: "Gruppen", en: "Groups" },
   heightPoints: { de: "Höhenpunkte", en: "Height points" },
-  clearances: { de: "Durchfahrtshöhen", en: "Clearances" },
   licenseNote: {
     de: "Daten: CC0 1.0 · Spec & Tools: MIT",
     en: "Data: CC0 1.0 · Spec & Tools: MIT",

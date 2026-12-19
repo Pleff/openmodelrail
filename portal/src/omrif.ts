@@ -26,13 +26,11 @@ export interface BrowserLayoutDoc extends LayoutDoc {
   scaleRatio: number;
   gaugeMm: number;
   profiles: string[];
-  catalogRefs?: string[];
   connections?: Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string } }>;
-  clearances?: Array<{ id?: string; upperTrackId: string; lowerTrackId: string; at: Vec2; clearanceMm: number; minRequiredMm?: number }>;
   digital?: {
     isolations?: Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string }; rails: string }>;
     feeders?: string[];
-    blocks?: Array<{ id: string; trackIds: string[]; name?: string; lengthMm?: number; feedbackAddress?: number; feedbackBus?: string }>;
+    blocks?: Array<{ id: string; trackIds: string[]; name?: string; feedbackAddress?: number; feedbackBus?: string }>;
     turnouts?: Array<{ trackId: string; address?: number; motorized?: boolean; decoderRef?: string }>;
     signals?: Array<{ id: string; at: { trackId: string; port: string }; signalType: string; name?: string }>;
   };
@@ -594,7 +592,6 @@ export function omrifToOmrail(omrifDoc: Record<string, unknown>, nameHint?: stri
       ...(guid ? { guid } : {}),
       trackRef: ref,
       pose: { x: origin.x, y: origin.y, headingDeg: 0 },
-      ...(hasZ && ports[0] && portHeightsMm[ports[0].id] !== undefined ? { zMm: portHeightsMm[ports[0].id] } : {}),
       ...(hasZ ? { portHeightsMm } : {}),
       ...(structure ? { structure } : {}),
     });
@@ -615,7 +612,7 @@ export function omrifToOmrail(omrifDoc: Record<string, unknown>, nameHint?: stri
     if (a && b) connections.push({ a, b });
   }
 
-  const blocks: Array<{ id: string; trackIds: string[]; name?: string; lengthMm?: number }> = [];
+  const blocks: Array<{ id: string; trackIds: string[]; name?: string }> = [];
   for (const rawSec of (layout.sections as Array<Record<string, unknown>>) ?? []) {
     const sk = String(rawSec.id);
     const set = secToTracks.get(sk) ?? new Set<string>();
@@ -625,38 +622,7 @@ export function omrifToOmrail(omrifDoc: Record<string, unknown>, nameHint?: stri
       id: `sec-${sanitizeSlug(sk, String(blocks.length + 1))}`,
       trackIds: Array.from(set),
       ...(typeof rawSec.name === "string" && rawSec.name ? { name: rawSec.name } : {}),
-      ...(typeof rawSec.length === "number" && rawSec.length > 0 ? { lengthMm: round(rawSec.length * factor, 2) } : {}),
     });
-  }
-
-  const clearances: Array<{ upperTrackId: string; lowerTrackId: string; at: Vec2; clearanceMm: number }> = [];
-  for (const vc of (layout.vclearancepoints as Array<Record<string, unknown>>) ?? []) {
-    if (isOfficial) {
-      const p1 = partToTrackId.get(String(vc.part1));
-      const p2 = partToTrackId.get(String(vc.part2));
-      const pos = vc.pos as number[] | undefined;
-      if (!p1 || !p2 || p1 === p2 || !Array.isArray(pos) || pos.length < 2) continue;
-      const z1 = partAvgZ.get(p1) ?? 0;
-      const z2 = partAvgZ.get(p2) ?? 0;
-      clearances.push({
-        upperTrackId: z1 >= z2 ? p1 : p2,
-        lowerTrackId: z1 >= z2 ? p2 : p1,
-        at: { x: round(pos[0] * factor), y: round((boardDepthRaw - pos[1]) * factor) },
-        clearanceMm: round(Number(vc.clearance) * factor, 2),
-      });
-    } else {
-      const u = partToTrackId.get(String(vc.upper ?? vc.upperTrackId));
-      const l = partToTrackId.get(String(vc.lower ?? vc.lowerTrackId));
-      const ax = (vc.at as Vec2 | undefined)?.x ?? (vc.x as number | undefined);
-      const ay = (vc.at as Vec2 | undefined)?.y ?? (vc.y as number | undefined);
-      if (!u || !l || u === l || ax === undefined || ay === undefined) continue;
-      clearances.push({
-        upperTrackId: u,
-        lowerTrackId: l,
-        at: { x: round(ax * factor), y: round(ay * factor) },
-        clearanceMm: round(Number(vc.clearance) * factor, 2),
-      });
-    }
   }
 
   widthsMm.sort((a, b) => a - b);
@@ -687,7 +653,6 @@ export function omrifToOmrail(omrifDoc: Record<string, unknown>, nameHint?: stri
     customTracks,
     tracks,
     ...(connections.length > 0 ? { connections } : {}),
-    ...(clearances.length > 0 ? { clearances } : {}),
     ...(blocks.length > 0 ? { digital: { blocks } } : {}),
   };
 }
@@ -767,7 +732,7 @@ export function omrailToOmrif(layoutDoc: BrowserLayoutDoc, lookup: Map<string, T
   const sections = (layoutDoc.digital?.blocks ?? []).map((b) => ({
     id: b.id,
     ...(b.name ? { name: b.name } : {}),
-    length: b.lengthMm ?? round(b.trackIds.reduce((s, id) => s + (trackLen.get(id) ?? 0), 0), 2),
+    length: round(b.trackIds.reduce((s, id) => s + (trackLen.get(id) ?? 0), 0), 2),
     parts: b.trackIds,
   }));
 

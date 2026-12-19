@@ -996,11 +996,9 @@ async function showLayout(url: string): Promise<void> {
       scale: string;
       gaugeMm: number;
       profiles: string[];
-      catalogRefs?: string[];
       levels?: Array<{ id?: string; name: string; heightMm: number }>;
       groups?: Array<{ id: string; name: string; colorHex?: string; trackIds: string[] }>;
-      heightPoints?: Array<{ id?: string; trackId: string; heightMm: number }>;
-      clearances?: Array<{ id?: string; upperTrackId: string; lowerTrackId: string; clearanceMm: number }>;
+      heightPoints?: Array<{ trackId: string; heightMm: number }>;
       digital?: {
         isolations?: Array<unknown>;
         feeders?: string[];
@@ -1020,7 +1018,14 @@ async function showLayout(url: string): Promise<void> {
 
   const lookup = new Map<string, TrackItem>();
   for (const ct of layout.customTracks ?? []) lookup.set(ct.id, ct);
-  for (const ref of layout.catalogRefs ?? []) {
+  const catalogSlugs = Array.from(
+    new Set(
+      layout.tracks
+        .map((tr) => tr.trackRef.split(":")[0])
+        .filter((ns) => ns && ns !== "custom")
+    )
+  ).sort();
+  for (const ref of catalogSlugs) {
     const entry = apiIndex.tracks.find((c) => c.id === ref);
     if (!entry) continue;
     const catDoc = await fetchJson<TrackCatalogDoc>(entry.url);
@@ -1037,7 +1042,7 @@ async function showLayout(url: string): Promise<void> {
           <h2>${esc(layout.name)}</h2>
           <div class="pill-row">
             ${layout.profiles.map((p) => `<span class="pill">${esc(p)}</span>`).join("")}
-            ${(layout.catalogRefs ?? []).map((c) => `<span class="pill pill-mono">${esc(c)}</span>`).join("")}
+            ${catalogSlugs.map((c) => `<span class="pill pill-mono">${esc(c)}</span>`).join("")}
           </div>
           ${layout.description ? `<p style="font-size:13px;color:var(--muted);margin:8px 0 0">${esc(layout.description)}</p>` : ""}
         </div>
@@ -1051,8 +1056,7 @@ async function showLayout(url: string): Promise<void> {
       ${
         (layout.levels?.length ?? 0) > 0 ||
         (layout.groups?.length ?? 0) > 0 ||
-        (layout.heightPoints?.length ?? 0) > 0 ||
-        (layout.clearances?.length ?? 0) > 0
+        (layout.heightPoints?.length ?? 0) > 0
           ? `<div class="api-grid" style="margin-bottom:14px">
               ${
                 layout.levels && layout.levels.length > 0
@@ -1083,13 +1087,12 @@ async function showLayout(url: string): Promise<void> {
                   : ""
               }
               ${
-                (layout.heightPoints?.length ?? 0) > 0 || (layout.clearances?.length ?? 0) > 0
+                layout.heightPoints && layout.heightPoints.length > 0
                   ? `<div>
-                      <h3>${esc(t("heightPoints"))} / ${esc(t("clearances"))}</h3>
+                      <h3>${esc(t("heightPoints"))}</h3>
                       <table class="kv-table">
                         <tbody>
-                          ${layout.heightPoints?.length ? `<tr><th>${esc(t("heightPoints"))}</th><td class="mono">${layout.heightPoints.length}</td></tr>` : ""}
-                          ${layout.clearances?.length ? `<tr><th>${esc(t("clearances"))}</th><td class="mono">${layout.clearances.length}</td></tr>` : ""}
+                          <tr><th>${esc(t("heightPoints"))}</th><td class="mono">${layout.heightPoints.length}</td></tr>
                         </tbody>
                       </table>
                     </div>`

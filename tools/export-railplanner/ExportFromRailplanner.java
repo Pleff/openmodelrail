@@ -938,7 +938,6 @@ public final class ExportFromRailplanner {
         out.put("gaugeMm", 9.0);
         out.put("powerSystem", "2L-DC");
         out.put("profiles", profiles);
-        out.put("catalogRefs", catalogRefs);
 
         if (plan.get("board") instanceof Map<?, ?> bm) {
             Map<String, Object> boardOut = new LinkedHashMap<>();
@@ -1015,33 +1014,20 @@ public final class ExportFromRailplanner {
             pose.put("headingDeg", round(trot));
             pt.put("pose", pose);
             Double bend = t.get("bendDeg") instanceof Number bn && Math.abs(bn.doubleValue()) > 1e-9 ? bn.doubleValue() : null;
-            if (bend != null) {
-                pt.put("bendDeg", round(bend));
-            }
             Double len = t.get("lengthMm") instanceof Number ln && ln.doubleValue() > 0 ? ln.doubleValue() : null;
-            if (len != null) {
-                pt.put("lengthMm", round(len));
-            }
             List<de.gleisplaner.core.plan.PlacedTrack.FlexPt> flexPts = null;
             Double flexEnd = t.get("endDeg") instanceof Number ed ? ed.doubleValue() : null;
             if (t.get("points") instanceof List<?> pts && !pts.isEmpty()) {
-                List<Object> fp = new ArrayList<>();
                 flexPts = new ArrayList<>();
                 for (Object pto : pts) {
                     Map<String, Object> pm = (Map<String, Object>) pto;
                     double px = ((Number) pm.get("x")).doubleValue();
                     double py = ((Number) pm.get("y")).doubleValue();
                     flexPts.add(new de.gleisplaner.core.plan.PlacedTrack.FlexPt(px, py));
-                    Map<String, Object> vec = new LinkedHashMap<>();
-                    vec.put("x", round(px));
-                    vec.put("y", round(py));
-                    fp.add(vec);
                 }
-                pt.put("flexPoints", fp);
-                if (flexEnd != null) pt.put("flexEndHeadingDeg", round(flexEnd));
             }
-            // Emit exact resolved line/arc segments for flex or bent tracks so consumers need no spline math
-            if (merged != null && !customArticles.contains(art) && (flexPts != null || bend != null)) {
+            // Emit exact resolved line/arc segments for flex, bent, or adjustable tracks (single canonical override)
+            if (merged != null && !customArticles.contains(art) && (flexPts != null || bend != null || len != null)) {
                 try {
                     de.gleisplaner.core.plan.PlacedTrack coreTrack = new de.gleisplaner.core.plan.PlacedTrack(
                             tid, art, tx, ty, trot, bend, null, flexPts, flexEnd, null, null, null, len
@@ -1081,7 +1067,6 @@ public final class ExportFromRailplanner {
                 h.put("trackId", hm.get("trackId"));
                 if (hm.get("z") instanceof Number z) h.put("heightMm", round(z.doubleValue()));
                 else if (hm.get("heightMm") instanceof Number z2) h.put("heightMm", round(z2.doubleValue()));
-                if (hm.get("id") != null) h.put("id", hm.get("id"));
                 if (hm.get("s") instanceof Number s) h.put("offsetMm", round(s.doubleValue()));
                 if (hm.get("path") instanceof Number p) h.put("pathIndex", p.intValue());
                 hpOut.add(h);
@@ -1264,7 +1249,7 @@ public final class ExportFromRailplanner {
             for (Object bo : blocks) {
                 Map<String, Object> bm = (Map<String, Object>) bo;
                 String anchor = String.valueOf(bm.get("anchor"));
-                Set<String> visited = new java.util.TreeSet<>();
+                Set<String> visited = new java.util.LinkedHashSet<>();
                 java.util.ArrayDeque<String> q = new java.util.ArrayDeque<>();
                 visited.add(anchor);
                 q.add(anchor);

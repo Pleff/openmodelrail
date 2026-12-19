@@ -316,7 +316,7 @@ test("validates cubic bezier track geometry and rejects drift or length mismatch
   assert.ok(badErrs.some((e) => e.message.includes("differs from segment sum")));
 });
 
-test("rejects duplicate guid, unknown levelId, heightPoints trackId, and invalid clearances in layout", () => {
+test("rejects duplicate guid, unknown levelId, and unknown heightPoints trackId in layout", () => {
   const errs: Array<{ file: string; message: string }> = [];
   checkLayout(
     {
@@ -326,10 +326,6 @@ test("rejects duplicate guid, unknown levelId, heightPoints trackId, and invalid
         { id: "t2", guid: "g-1", levelId: "L99", trackRef: "minitrix-n:14904" },
       ],
       heightPoints: [{ trackId: "t-missing", heightMm: 10 }],
-      clearances: [
-        { upperTrackId: "t1", lowerTrackId: "t-unknown", at: { x: 50, y: 0 }, clearanceMm: 35 },
-        { upperTrackId: "t1", lowerTrackId: "t1", at: { x: 50, y: 0 }, clearanceMm: 35 },
-      ],
     },
     "layout.omrail.json",
     new Set(["minitrix-n:14904"]),
@@ -338,8 +334,6 @@ test("rejects duplicate guid, unknown levelId, heightPoints trackId, and invalid
   assert.ok(errs.some((e) => e.message.includes("duplicate guid 'g-1'")));
   assert.ok(errs.some((e) => e.message.includes("unknown levelId 'L99'")));
   assert.ok(errs.some((e) => e.message.includes("heightPoints[0]: unknown trackId 't-missing'")));
-  assert.ok(errs.some((e) => e.message.includes("unknown lowerTrackId 't-unknown'")));
-  assert.ok(errs.some((e) => e.message.includes("upperTrackId and lowerTrackId must differ")));
 });
 
 test("rejects duplicate group id and unknown trackId in layout groups", () => {

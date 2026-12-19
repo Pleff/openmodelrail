@@ -183,11 +183,6 @@ export function validateOmrailClient(doc: Record<string, unknown>): string[] {
       if (!placedIds.has(c.a.trackId) && !c.a.trackId.startsWith("#")) errs.push(`connection: unknown trackId '${c.a.trackId}'.`);
       if (!placedIds.has(c.b.trackId) && !c.b.trackId.startsWith("#")) errs.push(`connection: unknown trackId '${c.b.trackId}'.`);
     }
-    for (const cl of (doc.clearances as Array<{ upperTrackId: string; lowerTrackId: string }> | undefined) ?? []) {
-      if (!placedIds.has(cl.upperTrackId)) errs.push(`clearance: unknown upperTrackId '${cl.upperTrackId}'.`);
-      if (!placedIds.has(cl.lowerTrackId)) errs.push(`clearance: unknown lowerTrackId '${cl.lowerTrackId}'.`);
-      if (cl.upperTrackId === cl.lowerTrackId) errs.push(`clearance: upperTrackId and lowerTrackId must differ ('${cl.upperTrackId}').`);
-    }
     const groupIds = new Set<string>();
     for (const g of (doc.groups as Array<{ id: string; trackIds: string[] }> | undefined) ?? []) {
       if (groupIds.has(g.id)) errs.push(`group: duplicate id '${g.id}'.`);
@@ -359,7 +354,12 @@ async function processInput(raw: string, baseName: string, resultEl: HTMLElement
     const lookup = new Map<string, TrackItem>();
     for (const ct of layout.customTracks ?? []) lookup.set(ct.id, ct);
     const catalogUrls = host.getTrackCatalogUrls();
-    for (const cid of layout.catalogRefs ?? []) {
+    const neededCatalogs = new Set<string>();
+    for (const tr of layout.tracks) {
+      const ns = tr.trackRef.split(":")[0];
+      if (ns && ns !== "custom") neededCatalogs.add(ns);
+    }
+    for (const cid of neededCatalogs) {
       const entry = catalogUrls.find((c) => c.id === cid);
       if (entry) {
         try {
@@ -377,7 +377,6 @@ async function processInput(raw: string, baseName: string, resultEl: HTMLElement
         <span class="pill">${esc(layout.tracks.length)} tracks</span>
         <span class="pill">${esc(layout.connections?.length ?? 0)} connections</span>
         <span class="pill">${esc(layout.digital?.blocks?.length ?? 0)} blocks</span>
-        ${layout.clearances?.length ? `<span class="pill">${esc(layout.clearances.length)} clearances</span>` : ""}
       </div>
     `;
     if (isOmrif) {

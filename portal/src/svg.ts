@@ -46,10 +46,7 @@ export interface PlacedTrack {
   trackRef: string;
   pose: Pose2D;
   structure?: string;
-  bendDeg?: number;
-  lengthMm?: number;
   segments?: Segment[];
-  flexPoints?: Vec2[];
 }
 
 export interface LayoutDoc {
@@ -302,24 +299,6 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
       }
       continue;
     }
-    if (pt.flexPoints && pt.flexPoints.length > 0) {
-      const pts = [{ x: 0, y: 0 }, ...pt.flexPoints].map((p) => transformPoint(p, pt.pose));
-      pts.forEach((p) => expandBounds(bounds, p.x, p.y));
-      const d = pts
-        .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(2)} ${(-p.y).toFixed(2)}`)
-        .join(" ");
-      pushTrackPath(d, "#0f172a", pt.structure);
-      continue;
-    }
-    if (pt.lengthMm && item?.kind === "STRAIGHT") {
-      const seg = transformSegment(
-        { type: "line", start: { x: 0, y: 0 }, end: { x: pt.lengthMm, y: 0 } },
-        pt.pose
-      );
-      expandSegmentBounds(bounds, seg);
-      pushTrackPath(segmentToSvgPath(seg), "#0f172a", pt.structure);
-      continue;
-    }
     if (!item) continue;
     const isCustom = pt.trackRef.startsWith("custom:");
     const color = isCustom ? "#7c3aed" : item.kind === "TURNOUT" || item.kind === "DOUBLE_SLIP" ? "#1d4ed8" : "#0f172a";
@@ -369,7 +348,7 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
         );
         if (sig.name) {
           overlayEls.push(
-            `<text x="${p.x.toFixed(1)}" y="${(-p.y - 25).toFixed(1)}" font-size="18" font-family="ui-monospace, monospace" font-weight="700" fill="#14532d" text-anchor="middle">${escapeAttr(sig.name)}</text>`
+            `<text x="${p.x.toFixed(1)}" y="${(-p.y - 25).toFixed(1)}" font-size="18" font-family="ui-monospace, monospace" font-weight="700" fill="#14532d" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">${escapeAttr(sig.name)}</text>`
           );
         }
       }
@@ -377,12 +356,19 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
   }
 
   if (layout.digital?.blocks) {
+    const placedLabels: Array<{ x: number; y: number }> = [];
     for (const b of layout.digital.blocks) {
       const firstId = b.trackIds[0];
       const pt = firstId ? placedMap.get(firstId) : undefined;
       if (pt && b.name) {
+        const lx = pt.pose.x;
+        let ly = -pt.pose.y + 26;
+        while (placedLabels.some((pl) => Math.abs(pl.x - lx) < 110 && Math.abs(pl.y - ly) < 24)) {
+          ly += 24;
+        }
+        placedLabels.push({ x: lx, y: ly });
         overlayEls.push(
-          `<text x="${pt.pose.x.toFixed(1)}" y="${(-pt.pose.y + 26).toFixed(1)}" font-size="18" font-family="system-ui, sans-serif" font-weight="600" fill="#1d4ed8" text-anchor="middle">${escapeAttr(b.name)}</text>`
+          `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="18" font-family="system-ui, sans-serif" font-weight="600" fill="#1d4ed8" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">${escapeAttr(b.name)}</text>`
         );
       }
     }

@@ -71,29 +71,17 @@ export interface OmrailPlacedTrack {
   trackRef: string;
   pose: Pose2D;
   levelId?: string;
-  zMm?: number;
   portHeightsMm?: Record<string, number>;
   structure?: "SURFACE" | "BRIDGE" | "TUNNEL" | "HIDDEN";
   segments?: OmrailSegment[];
-  lengthMm?: number;
 }
 
 export interface OmrailBlock {
   id: string;
   trackIds: string[];
   name?: string;
-  lengthMm?: number;
   feedbackAddress?: number;
   feedbackBus?: string;
-}
-
-export interface OmrailClearance {
-  id?: string;
-  upperTrackId: string;
-  lowerTrackId: string;
-  at: Vec2;
-  clearanceMm: number;
-  minRequiredMm?: number;
 }
 
 export interface OmrailLayoutDoc {
@@ -111,13 +99,11 @@ export interface OmrailLayoutDoc {
   gaugeMm: number;
   powerSystem?: string;
   profiles: Array<"topology" | "digital" | "rolling-stock" | "scenery" | "construction">;
-  catalogRefs?: string[];
   board?: { xMm: number; yMm: number; widthMm: number; depthMm: number; outline?: Vec2[] };
   levels?: Array<{ id?: string; name: string; heightMm: number }>;
   customTracks?: OmrailTrackItem[];
   tracks: OmrailPlacedTrack[];
   connections?: Array<{ a: OmrailTrackEnd; b: OmrailTrackEnd }>;
-  clearances?: OmrailClearance[];
   digital?: {
     isolations?: Array<{ a: OmrailTrackEnd; b: OmrailTrackEnd; rails: "SINGLE" | "BOTH" }>;
     feeders?: string[];

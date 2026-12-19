@@ -214,8 +214,9 @@
           "description": "Digital track protocols supported by the factory decoder (e.g. DCC, mfx, MM, RailCom)."
         },
         "sound": {
-          "type": "boolean",
-          "description": "True if a sound decoder and speaker are factory-installed."
+          "type": "string",
+          "enum": ["NONE", "PREPARED", "BUILTIN"],
+          "description": "Factory sound equipment: NONE = no sound; PREPARED = speaker or sound enclosure factory-prepared for retrofit; BUILTIN = sound decoder and speaker factory-installed."
         },
         "decoderRef": {
           "$ref": "common.schema.json#/$defs/globalId",

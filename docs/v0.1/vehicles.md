@@ -31,7 +31,7 @@ For CC0 1.0 hygiene and longevity, **commercial/ephemeral fields (`price`, `stat
 * **`unit.category`:** `STEAM`, `DIESEL`, `ELECTRIC`, `RAILCAR`, `PASSENGER`, `BAGGAGE`, `BOX`, `OPEN`, `TANK`, `HOPPER`, `FLAT`, `FREIGHTMIX`, `MAINTENANCE`, `OTHER`
 * **`unit.traction`:** `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE`
 * **`unit.eras`:** Array of NEM 800 era codes, e.g. `["III"]`, `["IVa"]`, `["V", "VI"]` (unique entries, at least one when present)
-* **`digital.decoder`:** `NONE`, `INTERFACE`, `BUILTIN` (orthogonal to `digital.sound: boolean`)
+* **`digital.decoder`:** `NONE`, `INTERFACE`, `BUILTIN` (orthogonal to `digital.sound`: `NONE`, `PREPARED`, `BUILTIN`)
 * **`digital.functions[].role`:** Language-neutral semantics so control software understands functions regardless of label language:
   `HEADLIGHT`, `REAR_LIGHT`, `CAB_LIGHT`, `INTERIOR_LIGHT`, `SHUNTING_MODE`, `SHUNTING_LIGHT`, `DIRECT_CONTROL`, `SOUND_MASTER`, `HORN`, `WHISTLE`, `BELL`, `BRAKE_SQUEAL`, `STATION_ANNOUNCEMENT`, `COUPLER`, `SMOKE`, `PANTOGRAPH`, `AUX`, `OTHER`.
 
@@ -232,7 +232,7 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
             "decoder": "BUILTIN",
             "interface": "Next18",
             "protocols": ["DCC", "RailCom"],
-            "sound": true,
+            "sound": "BUILTIN",
             "functions": [
               { "key": 0, "label": "Headlight", "role": "HEADLIGHT" },
               { "key": 1, "label": "Engine sound", "role": "SOUND_MASTER" },

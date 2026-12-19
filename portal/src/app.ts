@@ -76,7 +76,7 @@ interface SearchVehicle {
   lengthMm: number;
   prototypeRef?: string;
   digitalDecoder?: string;
-  sound?: boolean;
+  sound?: "NONE" | "PREPARED" | "BUILTIN";
   certainty?: string;
 }
 
@@ -250,7 +250,7 @@ interface VehicleCatalogDoc {
         decoder?: string;
         interface?: string;
         protocols?: string[];
-        sound?: boolean;
+        sound?: "NONE" | "PREPARED" | "BUILTIN";
         decoderRef?: string;
         functions?: Array<{ key: number; label: string; role?: string }>;
       };
@@ -717,7 +717,7 @@ function renderVehicleList(): void {
             ${v.scale ? `<span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(v.scale)}</span>` : ""}
             <span>${esc(v.lengthMm)} mm</span>
             ${v.railways?.length ? `<span>${esc(v.railways.join(" / "))}</span>` : ""}
-            ${v.digitalDecoder ? `<span>${esc(v.digitalDecoder)}${v.sound ? " + SOUND" : ""}</span>` : ""}
+            ${v.digitalDecoder ? `<span>${esc(v.digitalDecoder)}${v.sound === "BUILTIN" ? " + SOUND" : v.sound === "PREPARED" ? " (SOUND PREP)" : ""}</span>` : v.sound === "BUILTIN" ? `<span>SOUND</span>` : v.sound === "PREPARED" ? `<span>SOUND PREP</span>` : ""}
           </div>
         </button>`
       )
@@ -844,7 +844,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           { path: "units[0].digital.decoder", label: "Decoder equipment", current: u0.digital?.decoder ?? "" },
           { path: "units[0].digital.interface", label: "Decoder interface", current: u0.digital?.interface ?? "" },
           { path: "units[0].digital.protocols", label: "Digital protocols", current: (u0.digital?.protocols ?? []).join(", ") },
-          { path: "units[0].digital.sound", label: "Sound built-in", current: u0.digital?.sound !== undefined ? String(u0.digital.sound) : "" },
+          { path: "units[0].digital.sound", label: "Sound equipment", current: u0.digital?.sound ?? "" },
           { path: "units[0].digital.functions", label: "Function keys (F0..F68)", current: `${(u0.digital?.functions ?? []).length} functions` },
           { path: "units[0].physics.weightGrams", label: "Weight (g)", current: String(u0.physics?.weightGrams ?? "") },
           { path: "units[0].axleFormula", label: "Axle formula", current: String(u0.axleFormula ?? "") },

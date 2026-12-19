@@ -1032,11 +1032,11 @@ public final class ExportFromRailplanner {
             if (d.get("iface") instanceof String iface) digOut.put("interface", iface);
             if (d.get("protocols") instanceof List<?> pl && !pl.isEmpty()) digOut.put("protocols", pl);
             if (d.get("sound") instanceof Boolean sound) {
-                digOut.put("sound", sound);
+                digOut.put("sound", sound ? "BUILTIN" : "NONE");
             } else if ("DECODER_SOUND".equals(variant)) {
-                digOut.put("sound", true);
+                digOut.put("sound", "BUILTIN");
             } else if ("DECODER".equals(variant)) {
-                digOut.put("sound", false);
+                digOut.put("sound", "NONE");
             }
             if (d.get("functions") instanceof List<?> fl && !fl.isEmpty()) {
                 List<Object> fnOut = new ArrayList<>();

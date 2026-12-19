@@ -269,6 +269,56 @@ test("validates structured lightingSpec and rejects empty lighting or legacy lig
   assert.ok(legacyLightsErrs.length > 0);
 });
 
+test("validates digital.sound enum and rejects boolean values", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const base = {
+    omrail: "0.1.0",
+    kind: "vehicle-catalog",
+    id: "test",
+    name: "Test",
+    lang: "en",
+    scale: "N",
+    scaleRatio: 160,
+    sources: { s1: { type: "ASSUMED", title: "Test" } },
+  };
+  for (const val of ["NONE", "PREPARED", "BUILTIN"]) {
+    const errs = validateDocumentSchema(
+      ajv,
+      {
+        ...base,
+        articles: [
+          {
+            id: `test:${val.toLowerCase()}`,
+            article: val,
+            name: `Sound ${val}`,
+            src: "s1",
+            units: [{ kind: "LOCO", lengthMm: 100, digital: { decoder: "INTERFACE", sound: val } }],
+          },
+        ],
+      },
+      `sound-${val}.omrail.json`
+    );
+    assert.equal(errs.length, 0);
+  }
+  const boolErrs = validateDocumentSchema(
+    ajv,
+    {
+      ...base,
+      articles: [
+        {
+          id: "test:bool",
+          article: "bool",
+          name: "Legacy Boolean Sound",
+          src: "s1",
+          units: [{ kind: "LOCO", lengthMm: 100, digital: { decoder: "BUILTIN", sound: true } }],
+        },
+      ],
+    },
+    "sound-bool.omrail.json"
+  );
+  assert.ok(boolErrs.length > 0);
+});
+
 test("rejects broken trackId in layout digital block", () => {
   const errs: Array<{ file: string; message: string }> = [];
   checkLayout(

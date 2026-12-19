@@ -6,6 +6,7 @@ import test from "node:test";
 import {
   checkDigitalCatalog,
   checkLayout,
+  checkPrototypeCatalog,
   checkTrackCatalog,
   checkTrackGeometry,
   checkVehicleCatalog,
@@ -23,6 +24,7 @@ test("all v0.1 JSON schemas compile cleanly", () => {
     "common",
     "track-system",
     "compatibility",
+    "prototype-catalog",
     "vehicle-catalog",
     "digital-hardware",
     "layout",
@@ -37,6 +39,8 @@ test("all repository data files pass schema, semantic, and geometry validation",
   assert.equal(summary.errors.length, 0, JSON.stringify(summary.errors.slice(0, 10), null, 2));
   assert.equal(summary.trackCatalogs, 8);
   assert.equal(summary.compatibilityFiles, 1);
+  assert.equal(summary.prototypeCatalogs, 1);
+  assert.ok(summary.prototypeItems >= 19, `Expected >= 19 prototypes, got ${summary.prototypeItems}`);
   assert.equal(summary.vehicleCatalogs, 2);
   assert.equal(summary.digitalCatalogs, 3);
   assert.equal(summary.layouts, 2);
@@ -376,6 +380,46 @@ test("rejects mismatched heightGrid size and duplicate scenery IDs", () => {
   assert.ok(errs.some((e) => e.message.includes("scenery.areas[1]: duplicate id 'a1'")));
 });
 
+test("validates prototype-catalog invariants and unresolved vehicle prototypeRef", () => {
+  const protoErrs: Array<{ file: string; message: string }> = [];
+  checkPrototypeCatalog(
+    {
+      id: "de-rail",
+      sources: { s1: { type: "OTHER", title: "Ref" } },
+      prototypes: [
+        { id: "wrong:br-103", code: "br-103", builtFrom: 1975, builtTo: 1970, src: "missing" },
+      ],
+    },
+    "proto.omrail.json",
+    protoErrs
+  );
+  assert.ok(protoErrs.some((e) => e.message.includes("expected id 'de-rail:br-103'")));
+  assert.ok(protoErrs.some((e) => e.message.includes("unknown source key 'missing'")));
+  assert.ok(protoErrs.some((e) => e.message.includes("builtFrom (1975) > builtTo (1970)")));
+
+  const vehErrs: Array<{ file: string; message: string }> = [];
+  checkVehicleCatalog(
+    {
+      id: "test-cat",
+      sources: { s1: { type: "ASSUMED", title: "Test" } },
+      articles: [
+        {
+          id: "test-cat:1",
+          article: "1",
+          src: "s1",
+          prototypeRef: "de-rail:missing-article",
+          units: [{ kind: "LOCO", lengthMm: 100, prototypeRef: "de-rail:missing-unit" }],
+        },
+      ],
+    },
+    "veh.omrail.json",
+    vehErrs,
+    new Set(["de-rail:br-103"])
+  );
+  assert.ok(vehErrs.some((e) => e.message.includes("unresolved prototypeRef 'de-rail:missing-article'")));
+  assert.ok(vehErrs.some((e) => e.message.includes("unresolved prototypeRef 'de-rail:missing-unit'")));
+});
+
 test("all json omrail-example blocks in docs/v0.1/*.md pass schema and semantic validation", () => {
   const docsDir = path.join(REPO_ROOT, "docs", "v0.1");
   const ajv = createAjv(SPEC_DIR);
@@ -406,6 +450,8 @@ test("all json omrail-example blocks in docs/v0.1/*.md pass schema and semantic 
       errors.push(...validateDocumentSchema(ajv, doc, label));
       if (doc.kind === "track-system") {
         checkTrackCatalog(doc, label, errors);
+      } else if (doc.kind === "prototype-catalog") {
+        checkPrototypeCatalog(doc, label, errors);
       } else if (doc.kind === "vehicle-catalog") {
         checkVehicleCatalog(doc, label, errors);
       } else if (doc.kind === "digital-catalog") {

@@ -82,6 +82,7 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `i18n` | `i18nMap` | no | Optional translated name/note. |
 | `ean` | string | no | EAN/GTIN barcode digits (8–14 digits, no separators). |
 | `family` | string | no | Model family/tooling identifier linking variants sharing the same body mold. |
+| `prototypeRef` | `globalId` | no | Optional link to a [`prototype-catalog`](prototypes.md) entry (e.g. `de-rail:br-601`). Explicit model fields always override inherited prototype values. |
 | `unsplitSet` | boolean | no | `true` when individual car lengths in a multi-car set are unknown (`units` is omitted, total length is in `setLengthMm`). |
 | `category`, `railway`, `era`, `coupler`, `lights` | — | no | Article-level metadata used on `unsplitSet` articles (otherwise placed on each unit). |
 | `setLengthMm` | number > 0 | no | Required for `unsplitSet`; otherwise only set when coupled length differs from `sum(units[].lengthMm)`. |
@@ -99,6 +100,7 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `name` | string | no | Optional unit-specific name (e.g. `VT 98 motor unit`). |
+| `prototypeRef` | `globalId` | no | Optional link to a [`prototype-catalog`](prototypes.md) entry (e.g. `de-rail:br-218`). Explicit unit fields always override inherited prototype values. |
 | `kind` | enum | yes | `LOCO`, `RAILCAR`, `CAR`. |
 | `category` | enum | no | Body/service class (`STEAM`, `DIESEL`, `ELECTRIC`, `RAILCAR`, `PASSENGER`, `BAGGAGE`, `BOX`, `OPEN`, `TANK`, `HOPPER`, `FLAT`, `FREIGHTMIX`, `MAINTENANCE`, `OTHER`). |
 | `traction` | enum | no | `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE`. |

@@ -249,6 +249,10 @@
           "type": "string",
           "description": "Optional unit-specific name if it differs from the parent article name (e.g. VT 98 motor unit)."
         },
+        "prototypeRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Optional global ID referencing a prototype-catalog item (e.g. de-rail:br-103). Explicit unit fields always override inherited prototype values."
+        },
         "kind": {
           "type": "string",
           "enum": ["LOCO", "RAILCAR", "CAR"],
@@ -362,6 +366,10 @@
         "family": {
           "type": "string",
           "description": "Optional model family/tooling identifier grouping liveries or variants sharing the same body mold."
+        },
+        "prototypeRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Optional article-level global ID referencing a prototype-catalog item (e.g. de-rail:br-601). Explicit model fields always override inherited prototype values."
         },
         "unsplitSet": {
           "type": "boolean",

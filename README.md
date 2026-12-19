@@ -21,7 +21,7 @@ OpenModelRail provides:
 
 ## Format Documentation
 
-* **Human-readable handbook (EN):** [`docs/v0.1/README.md`](docs/v0.1/README.md) — [Tracks](docs/v0.1/tracks.md) · [Vehicles](docs/v0.1/vehicles.md) · [Digital & Signals](docs/v0.1/digital.md) · [Layouts](docs/v0.1/layouts.md)
+* **Human-readable handbook (EN):** [`docs/v0.1/README.md`](docs/v0.1/README.md) — [Tracks](docs/v0.1/tracks.md) · [Vehicles](docs/v0.1/vehicles.md) · [Prototypes](docs/v0.1/prototypes.md) · [Digital & Signals](docs/v0.1/digital.md) · [Layouts](docs/v0.1/layouts.md)
 * **Deutsche Kurzübersicht:** [`docs/v0.1/README.de.md`](docs/v0.1/README.de.md)
 * **Interactive guide & coordinate diagram:** Web Portal → **Format & Docs** tab
 
@@ -31,7 +31,7 @@ OpenModelRail provides:
 | --- | --- | --- |
 | **0. Common** | [`spec/v0.1/common.schema.json`](spec/v0.1/common.schema.json) | Global IDs (`maker:article`), SI units (`mm`, `deg`, `km/h`), `sources`/`prov`/`certainty`, `lang`/`i18n`, `extensions`, canonical 2D geometry (`port`, `path`, `segment`, `trackState`) |
 | **1. Infrastructure** | [`spec/v0.1/track-system.schema.json`](spec/v0.1/track-system.schema.json)<br>[`spec/v0.1/compatibility.schema.json`](spec/v0.1/compatibility.schema.json) | Track systems, accessories, electrical frog/drive properties, structures, external tool aliases, and inter-system compatibility matrix |
-| **2. Rolling Stock & Digital** | [`spec/v0.1/vehicle-catalog.schema.json`](spec/v0.1/vehicle-catalog.schema.json)<br>[`spec/v0.1/digital-hardware.schema.json`](spec/v0.1/digital-hardware.schema.json) | Vehicles, divisible sets vs. fixed consists, semantic digital function roles (`F0..F68`), decoders & CVs, feedback modules, signal systems, command stations |
+| **2. Rolling Stock & Digital** | [`spec/v0.1/prototype-catalog.schema.json`](spec/v0.1/prototype-catalog.schema.json)<br>[`spec/v0.1/vehicle-catalog.schema.json`](spec/v0.1/vehicle-catalog.schema.json)<br>[`spec/v0.1/digital-hardware.schema.json`](spec/v0.1/digital-hardware.schema.json) | Real-world prototype classes & SVG silhouettes, models with `prototypeRef` overrides, semantic digital function roles (`F0..F68`), decoders & CVs, feedback modules, signal systems, command stations |
 | **3. Layout Exchange** | [`spec/v0.1/layout.schema.json`](spec/v0.1/layout.schema.json) | Track topology, custom tracks, connections, levels/groups/heightPoints, digital layer (isolations, feeders, blocks, turnouts, signals, routes), trains, and universal scenery (`terrain`, `buildings`, `roads`, `areas`) |
 
 ## File & Naming Conventions

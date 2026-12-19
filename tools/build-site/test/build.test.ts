@@ -21,6 +21,7 @@ test("dist contains core portal, API, llms.txt, and schema files", () => {
     "docs/v0.1/README.md",
     "docs/v0.1/README.de.md",
     "docs/v0.1/tracks.md",
+    "docs/v0.1/prototypes.md",
     "docs/v0.1/vehicles.md",
     "docs/v0.1/digital.md",
     "docs/v0.1/layouts.md",
@@ -31,6 +32,7 @@ test("dist contains core portal, API, llms.txt, and schema files", () => {
     "schema/v0.1/common.schema.json",
     "schema/v0.1/track-system.schema.json",
     "schema/v0.1/compatibility.schema.json",
+    "schema/v0.1/prototype-catalog.schema.json",
     "schema/v0.1/vehicle-catalog.schema.json",
     "schema/v0.1/digital-hardware.schema.json",
     "schema/v0.1/layout.schema.json",
@@ -43,6 +45,7 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   const index = JSON.parse(fs.readFileSync(path.join(DIST, "api/v0.1/index.json"), "utf8"));
   assert.equal(index.tracks.length, 8);
   assert.equal(index.compatibility.length, 1);
+  assert.equal(index.prototypes.length, 1);
   assert.equal(index.vehicles.length, 2);
   assert.equal(index.digital.length, 3);
   assert.equal(index.layouts.length, 2);
@@ -50,6 +53,7 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   const allEntries = [
     ...index.tracks,
     ...index.compatibility,
+    ...index.prototypes,
     ...index.vehicles,
     ...index.digital,
     ...index.layouts,
@@ -62,6 +66,7 @@ test("api index counts match repository baseline and all URLs resolve", () => {
 
   const search = JSON.parse(fs.readFileSync(path.join(DIST, "data/search-index.json"), "utf8"));
   assert.equal(search.tracks.length, 409);
+  assert.ok(search.prototypes.length >= 19);
   assert.equal(search.vehicles.length, 2162);
   assert.equal(search.digital.length, 5);
   assert.equal(search.layouts.length, 2);

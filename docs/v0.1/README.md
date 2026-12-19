@@ -12,6 +12,7 @@
 | **[2. Rolling Stock](vehicles.md)** | Explicit `units[]` model, `fixedConsist` vs. divisible sets, semantic `F0..F68` function roles, optional `physics`, field-level `prov` | [`vehicle-catalog.schema.json`](../../spec/v0.1/vehicle-catalog.schema.json) |
 | **[3. Digital Hardware & Signals](digital.md)** | Decoders & CVs (with bitmasks), occupancy feedback modules, signal systems & aspects, command stations | [`digital-hardware.schema.json`](../../spec/v0.1/digital-hardware.schema.json) |
 | **[4. Layout Exchange](layouts.md)** | Modular `profiles`, `customTracks`, placed tracks & connections, digital layer (blocks/signals/routes), trains, scenery | [`layout.schema.json`](../../spec/v0.1/layout.schema.json) |
+| **[5. Prototypes & Silhouettes](prototypes.md)** | Scale-free real-world classes, `axleFormula`, `lengthMm`, `vmaxKmh`, `silhouette` side profiles, `prototypeRef` override rule | [`prototype-catalog.schema.json`](../../spec/v0.1/prototype-catalog.schema.json) |
 
 All fenced ```` ```json omrail-example ```` blocks in these chapters are **automatically validated** by `tools/validate` on every commit.
 
@@ -39,7 +40,7 @@ OpenModelRail separates static reference catalogs from layout instances so every
 | --- | --- | --- |
 | `$schema` | no | URL or path to the JSON Schema (e.g. `https://openmodelrail.org/schema/v0.1/track-system.schema.json`). |
 | `omrail` | **yes** | Format version string, e.g. `"0.1.0"`. |
-| `kind` | **yes** | Discriminator: `"track-system"`, `"track-compatibility"`, `"vehicle-catalog"`, `"digital-catalog"`, or `"layout"`. |
+| `kind` | **yes** | Discriminator: `"track-system"`, `"track-compatibility"`, `"prototype-catalog"`, `"vehicle-catalog"`, `"digital-catalog"`, or `"layout"`. |
 | `id` | **yes** | URL-safe lowercase slug (`^[a-z0-9][a-z0-9-]*$`), e.g. `"minitrix-n"`. |
 | `name` | most kinds | Human-readable name in the document's primary language (`lang`). |
 | `lang` | **yes** | BCP 47 language tag (e.g. `"de"`, `"en"`, `"en-US"`). |

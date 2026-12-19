@@ -18,6 +18,7 @@ export interface ToolsHost {
 const KNOWN_KINDS = new Set([
   "track-system",
   "track-compatibility",
+  "prototype-catalog",
   "vehicle-catalog",
   "digital-catalog",
   "layout",

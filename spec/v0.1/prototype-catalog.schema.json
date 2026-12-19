@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
+  "title": "OpenModelRail Prototype Rolling Stock Catalog (v0.1)",
+  "description": "Scale- and manufacturer-independent reference catalog of real-world railway prototypes with technical specs and abstract side-profile SVG silhouettes.",
+  "type": "object",
+  "required": ["omrail", "kind", "id", "name", "lang", "prototypes"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "omrail": {
+      "$ref": "common.schema.json#/$defs/version",
+      "description": "OpenModelRail schema version (e.g. 0.1.0)."
+    },
+    "kind": {
+      "const": "prototype-catalog",
+      "description": "Document type discriminator fixed to 'prototype-catalog'."
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug",
+      "description": "Unique prototype catalog slug used as namespace prefix for prototype IDs (e.g. de-rail)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name of this prototype rolling stock catalog."
+    },
+    "lang": {
+      "$ref": "common.schema.json#/$defs/langTag",
+      "description": "Primary BCP 47 language tag for human-readable labels and notes."
+    },
+    "i18n": {
+      "$ref": "common.schema.json#/$defs/i18nMap",
+      "description": "Optional translations for catalog name or notes."
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier for this dataset (recommended: CC0-1.0)."
+    },
+    "note": {
+      "type": "string",
+      "description": "Scope note summarizing prototype coverage and reference conventions."
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sourcesMap",
+      "description": "Register of reference sources cited by prototype src entries."
+    },
+    "prototypes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/prototypeItem" },
+      "description": "List of real-world locomotive, railcar, or car prototypes defined in this catalog."
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/extensions",
+      "description": "Optional app-specific extension data."
+    }
+  },
+  "$defs": {
+    "silhouetteWheel": {
+      "type": "object",
+      "description": "Single wheel circle resting on the standard railhead baseline (y = 54 in a 200x60 viewBox).",
+      "required": ["cx", "r"],
+      "additionalProperties": false,
+      "properties": {
+        "cx": {
+          "type": "number",
+          "description": "Horizontal center coordinate of the wheel in silhouette viewBox units."
+        },
+        "r": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Wheel radius in silhouette viewBox units (center Y equals railhead baseline minus r)."
+        }
+      }
+    },
+    "silhouette": {
+      "type": "object",
+      "description": "Abstract, license-free side-profile vector silhouette usable across all scales, liveries, and manufacturers.",
+      "required": ["viewBox", "bodyPath"],
+      "additionalProperties": false,
+      "properties": {
+        "viewBox": {
+          "type": "string",
+          "minLength": 5,
+          "description": "SVG viewBox defining the silhouette coordinate frame (standard convention: '0 0 200 60' with railhead at y = 54)."
+        },
+        "bodyPath": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SVG path 'd' attribute describing the main vehicle body outline (can be tinted for liveries)."
+        },
+        "detailPaths": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Optional SVG path 'd' accents for roof lines, pantographs, chimneys, domes, windows, or buffers."
+        },
+        "wheels": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/silhouetteWheel" },
+          "description": "Optional wheel circles positioned along the railhead baseline (y = 54)."
+        }
+      }
+    },
+    "prototypeItem": {
+      "type": "object",
+      "description": "One real-world railway prototype class shared across scales and model manufacturers.",
+      "required": ["id", "code", "class", "name", "kind", "traction", "axleFormula"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Globally unique prototype ID formatted as '<catalog-id>:<code>' (e.g. de-rail:br-103)."
+        },
+        "code": {
+          "$ref": "common.schema.json#/$defs/slug",
+          "description": "URL-safe lowercase identifier unique within this catalog (e.g. br-103)."
+        },
+        "class": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Primary class designation (e.g. BR 103.1, BR 218, V 200)."
+        },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Alternative or historical class designations (e.g. E 03, BR 220, VT 11.5)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable name or short description of the prototype class."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/i18nMap",
+          "description": "Optional translated name or notes."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["LOCO", "RAILCAR", "CAR"],
+          "description": "Primary physical rolling-stock class of the prototype."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "STEAM",
+            "DIESEL",
+            "ELECTRIC",
+            "RAILCAR",
+            "PASSENGER",
+            "BAGGAGE",
+            "BOX",
+            "OPEN",
+            "TANK",
+            "HOPPER",
+            "FLAT",
+            "FREIGHTMIX",
+            "MAINTENANCE",
+            "OTHER"
+          ],
+          "description": "Detailed body/service category used for filtering and fallback silhouette selection."
+        },
+        "traction": {
+          "type": "string",
+          "enum": ["STEAM", "DIESEL", "ELECTRIC", "HYBRID", "BATTERY", "NONE"],
+          "description": "Real-world propulsion type (NONE for unpowered cars)."
+        },
+        "axleFormula": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Standard UIC wheel arrangement notation (e.g. Co'Co', Bo'Bo', B'B', 2'C1' h2)."
+        },
+        "lengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Real-world prototype length over buffers in millimeters (divide by scaleRatio for ideal model length)."
+        },
+        "vmaxKmh": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "description": "Prototype maximum operating speed in km/h."
+        },
+        "powerKw": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Continuous or nominal prototype power output in kilowatts."
+        },
+        "weightTonnes": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Approximate prototype service mass in metric tonnes."
+        },
+        "builtFrom": {
+          "type": "integer",
+          "minimum": 1800,
+          "maximum": 2100,
+          "description": "First year of series production."
+        },
+        "builtTo": {
+          "type": "integer",
+          "minimum": 1800,
+          "maximum": 2100,
+          "description": "Last year of series production."
+        },
+        "eras": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(I|II|III|IV|V|VI)[a-d]?(-(I|II|III|IV|V|VI)[a-d]?)?$"
+          },
+          "description": "NEM 800 eras in which this prototype operated in regular service."
+        },
+        "railways": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Notable prototype operators/administrations (e.g. DB, DR, DB AG, ÖBB, SBB)."
+        },
+        "wikidataId": {
+          "type": "string",
+          "pattern": "^Q[1-9][0-9]*$",
+          "description": "Optional verified Wikidata entity ID for cross-linking (e.g. Q564955)."
+        },
+        "silhouette": {
+          "$ref": "#/$defs/silhouette",
+          "description": "Optional abstract side-profile SVG silhouette for this prototype class."
+        },
+        "src": {
+          "type": "string",
+          "description": "Optional key into catalog sources register."
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty",
+          "description": "Confidence level for the recorded prototype specifications."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional factual note on variants, rebuilds, or tender types."
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
+      }
+    }
+  }
+}

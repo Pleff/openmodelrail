@@ -11,6 +11,7 @@ const GEOMETRY_TOLERANCE_MM = 0.5;
 const KIND_TO_SCHEMA: Record<string, string> = {
   "track-system": `${SCHEMA_BASE}track-system.schema.json`,
   "track-compatibility": `${SCHEMA_BASE}compatibility.schema.json`,
+  "prototype-catalog": `${SCHEMA_BASE}prototype-catalog.schema.json`,
   "vehicle-catalog": `${SCHEMA_BASE}vehicle-catalog.schema.json`,
   "digital-catalog": `${SCHEMA_BASE}digital-hardware.schema.json`,
   layout: `${SCHEMA_BASE}layout.schema.json`,
@@ -26,6 +27,8 @@ export interface ValidationSummary {
   trackCatalogs: number;
   trackItems: number;
   compatibilityFiles: number;
+  prototypeCatalogs: number;
+  prototypeItems: number;
   vehicleCatalogs: number;
   vehicleArticles: number;
   digitalCatalogs: number;
@@ -347,6 +350,7 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
   "name",
   "ean",
   "family",
+  "prototypeRef",
   "unsplitSet",
   "category",
   "railway",
@@ -360,7 +364,7 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
 ]);
 
 const VEHICLE_UNIT_PROV_RE =
-  /^units\[(\d+)\]\.(name|kind|category|traction|railway|era|lengthMm|vmaxKmh|minRadiusMm|coupler|lights|contents)$/;
+  /^units\[(\d+)\]\.(name|prototypeRef|kind|category|traction|railway|era|lengthMm|vmaxKmh|minRadiusMm|coupler|lights|contents)$/;
 const VEHICLE_DIGITAL_PROV_RE =
   /^units\[(\d+)\]\.digital\.(decoder|interface|protocols|sound|decoderRef|functions)$/;
 
@@ -372,20 +376,63 @@ function isValidVehicleProvKey(field: string, unitCount: number): boolean {
   return Number.isInteger(idx) && idx >= 0 && idx < unitCount;
 }
 
-export function checkVehicleCatalog(
+export function checkPrototypeCatalog(
   doc: Record<string, unknown>,
   fileLabel: string,
   errors: ValidationIssue[]
+): Set<string> {
+  const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
+  const items = doc.prototypes as Array<{
+    id: string;
+    code: string;
+    src?: string;
+    builtFrom?: number;
+    builtTo?: number;
+  }>;
+  const ids = new Set<string>();
+  const codes = new Set<string>();
+  for (const item of items) {
+    const expectedId = `${String(doc.id)}:${item.code}`;
+    if (item.id !== expectedId) {
+      errors.push({ file: fileLabel, message: `${item.id}: expected id '${expectedId}'` });
+    }
+    if (ids.has(item.id)) {
+      errors.push({ file: fileLabel, message: `Duplicate prototype id '${item.id}'` });
+    }
+    ids.add(item.id);
+    if (codes.has(item.code)) {
+      errors.push({ file: fileLabel, message: `Duplicate prototype code '${item.code}'` });
+    }
+    codes.add(item.code);
+    if (item.src && !(item.src in sources)) {
+      errors.push({ file: fileLabel, message: `${item.id}: unknown source key '${item.src}'` });
+    }
+    if (item.builtFrom !== undefined && item.builtTo !== undefined && item.builtFrom > item.builtTo) {
+      errors.push({
+        file: fileLabel,
+        message: `${item.id}: builtFrom (${item.builtFrom}) > builtTo (${item.builtTo})`,
+      });
+    }
+  }
+  return ids;
+}
+
+export function checkVehicleCatalog(
+  doc: Record<string, unknown>,
+  fileLabel: string,
+  errors: ValidationIssue[],
+  knownPrototypeIds?: Set<string>
 ): Set<string> {
   const sources = doc.sources as Record<string, unknown>;
   const articles = doc.articles as Array<{
     id: string;
     article: string;
     src: string;
+    prototypeRef?: string;
     unsplitSet?: boolean;
     prov?: Record<string, string>;
     docs?: string[];
-    units?: unknown[];
+    units?: Array<{ prototypeRef?: string }>;
   }>;
   const ids = new Set<string>();
   const artNos = new Set<string>();
@@ -408,6 +455,22 @@ export function checkVehicleCatalog(
     const unitCount = Array.isArray(art.units) ? art.units.length : 0;
     if (!art.unsplitSet && unitCount < 1) {
       errors.push({ file: fileLabel, message: `${art.id}: missing units[] for non-unsplitSet article` });
+    }
+    if (knownPrototypeIds) {
+      if (art.prototypeRef && !knownPrototypeIds.has(art.prototypeRef)) {
+        errors.push({
+          file: fileLabel,
+          message: `${art.id}: unresolved prototypeRef '${art.prototypeRef}'`,
+        });
+      }
+      (art.units ?? []).forEach((u, idx) => {
+        if (u.prototypeRef && !knownPrototypeIds.has(u.prototypeRef)) {
+          errors.push({
+            file: fileLabel,
+            message: `${art.id}.units[${idx}]: unresolved prototypeRef '${u.prototypeRef}'`,
+          });
+        }
+      });
     }
     if (art.prov) {
       for (const [field, srcKey] of Object.entries(art.prov)) {
@@ -665,6 +728,8 @@ export function validateRepository(repoRoot: string): ValidationSummary {
     trackCatalogs: 0,
     trackItems: 0,
     compatibilityFiles: 0,
+    prototypeCatalogs: 0,
+    prototypeItems: 0,
     vehicleCatalogs: 0,
     vehicleArticles: 0,
     digitalCatalogs: 0,
@@ -675,8 +740,10 @@ export function validateRepository(repoRoot: string): ValidationSummary {
 
   const trackCatalogIds = new Set<string>();
   const allTrackItemIds = new Set<string>();
+  const allPrototypeIds = new Set<string>();
   const allVehicleIds = new Set<string>();
   const compatDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
+  const vehicleDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const layoutDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
 
   for (const absPath of files) {
@@ -710,11 +777,17 @@ export function validateRepository(repoRoot: string): ValidationSummary {
         compatDocs.push({ file: rel, doc });
         break;
       }
+      case "prototype-catalog": {
+        summary.prototypeCatalogs++;
+        summary.prototypeItems += (doc.prototypes as unknown[]).length;
+        const pids = checkPrototypeCatalog(doc, rel, summary.errors);
+        for (const pid of pids) allPrototypeIds.add(pid);
+        break;
+      }
       case "vehicle-catalog": {
         summary.vehicleCatalogs++;
         summary.vehicleArticles += (doc.articles as unknown[]).length;
-        const vids = checkVehicleCatalog(doc, rel, summary.errors);
-        for (const vid of vids) allVehicleIds.add(vid);
+        vehicleDocs.push({ file: rel, doc });
         break;
       }
       case "digital-catalog": {
@@ -749,6 +822,11 @@ export function validateRepository(repoRoot: string): ValidationSummary {
     }
   }
 
+  for (const { file, doc } of vehicleDocs) {
+    const vids = checkVehicleCatalog(doc, file, summary.errors, allPrototypeIds);
+    for (const vid of vids) allVehicleIds.add(vid);
+  }
+
   for (const { file, doc } of layoutDocs) {
     checkLayout(doc, file, allTrackItemIds, summary.errors, allVehicleIds);
   }
@@ -765,6 +843,7 @@ if (isMain) {
   console.log(`Files validated      : ${summary.files}`);
   console.log(`Track catalogs       : ${summary.trackCatalogs} (${summary.trackItems} items)`);
   console.log(`Compatibility files  : ${summary.compatibilityFiles}`);
+  console.log(`Prototype catalogs   : ${summary.prototypeCatalogs} (${summary.prototypeItems} prototypes)`);
   console.log(`Vehicle catalogs     : ${summary.vehicleCatalogs} (${summary.vehicleArticles} articles)`);
   console.log(`Digital catalogs     : ${summary.digitalCatalogs} (${summary.digitalItems} items)`);
   console.log(`Layouts              : ${summary.layouts}`);

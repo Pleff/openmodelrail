@@ -433,3 +433,128 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
     ${trackEls.join("\n    ")}
   </svg>`;
 }
+
+export interface PrototypeSilhouette {
+  viewBox: string;
+  bodyPath: string;
+  detailPaths?: string[];
+  wheels?: Array<{ cx: number; r: number }>;
+}
+
+const GENERIC_SILHOUETTES: Record<string, PrototypeSilhouette> = {
+  STEAM: {
+    viewBox: "0 0 200 60",
+    bodyPath: "M 18 44 L 22 24 L 94 24 L 94 15 L 122 15 L 122 44 Z M 126 44 L 126 24 L 182 24 L 182 44 Z",
+    detailPaths: ["M 28 24 L 28 15 L 34 15 L 34 24", "M 56 24 A 5 5 0 0 1 66 24", "M 98 20 L 116 20 L 116 29 L 98 29 Z", "M 12 42 L 18 42 M 182 42 L 188 42"],
+    wheels: [{ cx: 30, r: 4 }, { cx: 52, r: 7 }, { cx: 70, r: 7 }, { cx: 88, r: 7 }, { cx: 138, r: 4.5 }, { cx: 170, r: 4.5 }],
+  },
+  ELECTRIC: {
+    viewBox: "0 0 200 60",
+    bodyPath: "M 22 44 L 26 20 L 174 20 L 178 44 Z",
+    detailPaths: ["M 48 20 L 60 10 L 72 20 M 54 10 L 66 10", "M 128 20 L 140 10 L 152 20 M 134 10 L 146 10", "M 30 25 L 46 25 L 46 31 L 30 31 Z", "M 154 25 L 170 25 L 170 31 L 154 31 Z", "M 15 42 L 22 42 M 178 42 L 185 42"],
+    wheels: [{ cx: 48, r: 5 }, { cx: 68, r: 5 }, { cx: 132, r: 5 }, { cx: 152, r: 5 }],
+  },
+  DIESEL: {
+    viewBox: "0 0 200 60",
+    bodyPath: "M 24 44 L 28 22 L 172 22 L 176 44 Z",
+    detailPaths: ["M 34 27 L 50 27 L 50 32 L 34 32 Z", "M 150 27 L 166 27 L 166 32 L 150 32 Z", "M 62 29 L 138 29", "M 16 42 L 24 42 M 176 42 L 184 42"],
+    wheels: [{ cx: 48, r: 5 }, { cx: 68, r: 5 }, { cx: 132, r: 5 }, { cx: 152, r: 5 }],
+  },
+  RAILCAR: {
+    viewBox: "0 0 200 60",
+    bodyPath: "M 18 44 Q 20 22 46 20 L 174 20 Q 182 20 182 28 L 182 44 Z",
+    detailPaths: ["M 32 27 L 50 27 L 50 33 L 32 33 Z", "M 62 27 L 166 27 L 166 33 L 62 33 Z", "M 12 42 L 18 42 M 182 42 L 188 42"],
+    wheels: [{ cx: 46, r: 4.6 }, { cx: 66, r: 4.6 }, { cx: 134, r: 4.6 }, { cx: 154, r: 4.6 }],
+  },
+  PASSENGER: {
+    viewBox: "0 0 200 60",
+    bodyPath: "M 18 45 L 18 22 Q 18 18 24 18 L 176 18 Q 182 18 182 22 L 182 45 Z",
+    detailPaths: [
+      "M 26 25 L 40 25 L 40 33 L 26 33 Z",
+      "M 46 25 L 60 25 L 60 33 L 46 33 Z",
+      "M 66 25 L 80 25 L 80 33 L 66 33 Z",
+      "M 86 25 L 100 25 L 100 33 L 86 33 Z",
+      "M 106 25 L 120 25 L 120 33 L 106 33 Z",
+      "M 126 25 L 140 25 L 140 33 L 126 33 Z",
+      "M 146 25 L 160 25 L 160 33 L 146 33 Z",
+      "M 166 25 L 174 25 L 174 33 L 166 33 Z",
+      "M 12 43 L 18 43 M 182 43 L 188 43",
+    ],
+    wheels: [{ cx: 40, r: 4.2 }, { cx: 56, r: 4.2 }, { cx: 144, r: 4.2 }, { cx: 160, r: 4.2 }],
+  },
+  TANK: {
+    viewBox: "0 0 200 60",
+    bodyPath: "M 26 42 L 174 42 L 174 45 L 26 45 Z M 40 22 L 160 22 A 10 10 0 0 1 160 42 L 40 42 A 10 10 0 0 1 40 22 Z",
+    detailPaths: ["M 92 17 L 108 17 L 108 22 L 92 22 Z", "M 20 43 L 26 43 M 174 43 L 180 43"],
+    wheels: [{ cx: 50, r: 4.2 }, { cx: 66, r: 4.2 }, { cx: 134, r: 4.2 }, { cx: 150, r: 4.2 }],
+  },
+  BOX: {
+    viewBox: "0 0 200 60",
+    bodyPath: "M 28 45 L 28 21 L 172 21 L 172 45 Z",
+    detailPaths: ["M 84 21 L 84 45 M 116 21 L 116 45 M 28 21 Q 100 16 172 21", "M 22 43 L 28 43 M 172 43 L 178 43"],
+    wheels: [{ cx: 52, r: 4.2 }, { cx: 148, r: 4.2 }],
+  },
+  OPEN: {
+    viewBox: "0 0 200 60",
+    bodyPath: "M 28 45 L 28 31 L 172 31 L 172 45 Z",
+    detailPaths: ["M 52 31 L 52 45 M 76 31 L 76 45 M 100 31 L 100 45 M 124 31 L 124 45 M 148 31 L 148 45", "M 22 43 L 28 43 M 172 43 L 178 43"],
+    wheels: [{ cx: 52, r: 4.2 }, { cx: 148, r: 4.2 }],
+  },
+  HOPPER: {
+    viewBox: "0 0 200 60",
+    bodyPath: "M 32 42 L 26 22 L 174 22 L 168 42 L 142 46 L 58 46 Z",
+    detailPaths: ["M 68 22 L 68 44 M 100 22 L 100 46 M 132 22 L 132 44", "M 20 43 L 28 43 M 172 43 L 180 43"],
+    wheels: [{ cx: 48, r: 4.2 }, { cx: 64, r: 4.2 }, { cx: 136, r: 4.2 }, { cx: 152, r: 4.2 }],
+  },
+  FLAT: {
+    viewBox: "0 0 200 60",
+    bodyPath: "M 22 45 L 22 39 L 178 39 L 178 45 Z",
+    detailPaths: ["M 16 42 L 22 42 M 178 42 L 184 42"],
+    wheels: [{ cx: 46, r: 4.2 }, { cx: 62, r: 4.2 }, { cx: 138, r: 4.2 }, { cx: 154, r: 4.2 }],
+  },
+};
+
+export function renderVehicleSilhouetteSvg(opts: {
+  silhouette?: PrototypeSilhouette;
+  kind?: string;
+  category?: string;
+  traction?: string;
+  label?: string;
+}): string {
+  const pickGeneric = (): PrototypeSilhouette => {
+    const cat = (opts.category ?? "").toUpperCase();
+    const tr = (opts.traction ?? "").toUpperCase();
+    const kind = (opts.kind ?? "").toUpperCase();
+    if (cat === "STEAM" || tr === "STEAM") return GENERIC_SILHOUETTES.STEAM;
+    if (cat === "ELECTRIC" || (kind === "LOCO" && tr === "ELECTRIC")) return GENERIC_SILHOUETTES.ELECTRIC;
+    if (cat === "DIESEL" || (kind === "LOCO" && tr === "DIESEL")) return GENERIC_SILHOUETTES.DIESEL;
+    if (cat === "RAILCAR" || kind === "RAILCAR") return GENERIC_SILHOUETTES.RAILCAR;
+    if (cat === "PASSENGER" || cat === "BAGGAGE") return GENERIC_SILHOUETTES.PASSENGER;
+    if (cat === "TANK") return GENERIC_SILHOUETTES.TANK;
+    if (cat === "OPEN") return GENERIC_SILHOUETTES.OPEN;
+    if (cat === "HOPPER") return GENERIC_SILHOUETTES.HOPPER;
+    if (cat === "FLAT") return GENERIC_SILHOUETTES.FLAT;
+    return GENERIC_SILHOUETTES.BOX;
+  };
+  const sil = opts.silhouette ?? pickGeneric();
+  const isSpecific = Boolean(opts.silhouette);
+  const bodyFill = isSpecific ? "#1e3a8a" : "#475569";
+  const detailStroke = isSpecific ? "#93c5fd" : "#e2e8f0";
+  const wheelEls = (sil.wheels ?? [])
+    .map(
+      (w) =>
+        `<circle cx="${w.cx}" cy="${(54 - w.r).toFixed(1)}" r="${w.r}" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>` +
+        `<circle cx="${w.cx}" cy="${(54 - w.r).toFixed(1)}" r="${(w.r * 0.32).toFixed(1)}" fill="#cbd5e1"/>`
+    )
+    .join("");
+  const detailEls = (sil.detailPaths ?? [])
+    .map((d) => `<path d="${escapeAttr(d)}" fill="none" stroke="${detailStroke}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>`)
+    .join("");
+
+  return `<svg viewBox="${escapeAttr(sil.viewBox)}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttr(opts.label ?? "Vehicle silhouette")}" style="max-height:115px">
+    <line x1="2" y1="54" x2="198" y2="54" stroke="#94a3b8" stroke-width="1.5"/>
+    <path d="${escapeAttr(sil.bodyPath)}" fill="${bodyFill}" fill-opacity="0.9" stroke="#0f172a" stroke-width="1.1" stroke-linejoin="round"/>
+    ${detailEls}
+    ${wheelEls}
+  </svg>`;
+}

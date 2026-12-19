@@ -63,11 +63,13 @@ function build(): void {
   // 2. Copy data files into static API and assemble index + search index
   const tracks: Array<Record<string, unknown>> = [];
   const compatibility: Array<Record<string, unknown>> = [];
+  const prototypes: Array<Record<string, unknown>> = [];
   const vehicles: Array<Record<string, unknown>> = [];
   const digital: Array<Record<string, unknown>> = [];
   const layouts: Array<Record<string, unknown>> = [];
 
   const searchTracks: Array<Record<string, unknown>> = [];
+  const searchPrototypes: Array<Record<string, unknown>> = [];
   const searchVehicles: Array<Record<string, unknown>> = [];
   const searchDigital: Array<Record<string, unknown>> = [];
   const searchLayouts: Array<Record<string, unknown>> = [];
@@ -131,6 +133,30 @@ function build(): void {
         });
         break;
       }
+      case "prototype-catalog": {
+        const items = doc.prototypes as Array<Record<string, unknown>>;
+        prototypes.push({
+          id: doc.id,
+          name: doc.name,
+          itemCount: items.length,
+          bytes: buf.length,
+          url,
+          sha256: hash,
+        });
+        for (const p of items) {
+          searchPrototypes.push({
+            catalogId: doc.id,
+            id: p.id,
+            code: p.code,
+            class: p.class,
+            name: p.name,
+            kind: p.kind,
+            traction: p.traction,
+            axleFormula: p.axleFormula,
+          });
+        }
+        break;
+      }
       case "vehicle-catalog": {
         const articles = doc.articles as Array<Record<string, unknown>>;
         vehicles.push({
@@ -168,6 +194,7 @@ function build(): void {
             ...(era ? { era } : {}),
             ...(railway ? { railway } : {}),
             lengthMm: len,
+            ...(u0.prototypeRef || a.prototypeRef ? { prototypeRef: u0.prototypeRef ?? a.prototypeRef } : {}),
             ...(dig.decoder ? { digitalDecoder: dig.decoder } : {}),
             ...(dig.sound !== undefined ? { sound: dig.sound } : {}),
             ...(a.certainty ? { certainty: a.certainty } : {}),
@@ -233,6 +260,7 @@ function build(): void {
     schemas,
     tracks,
     compatibility,
+    prototypes,
     vehicles,
     digital,
     layouts,
@@ -242,6 +270,7 @@ function build(): void {
 
   const searchIndexObj = {
     tracks: searchTracks,
+    prototypes: searchPrototypes,
     vehicles: searchVehicles,
     digital: searchDigital,
     layouts: searchLayouts,
@@ -275,6 +304,9 @@ function build(): void {
     "## Track Systems",
     ...tracks.map((tr) => `- [${tr.name}](${tr.url}): ${tr.itemCount} items (${tr.scale}, ${tr.gaugeMm} mm)`),
     ...compatibility.map((c) => `- [Track Compatibility Matrix](${c.url}): ${c.pairCount} system pairs`),
+    "",
+    "## Prototype Rolling Stock",
+    ...prototypes.map((p) => `- [${p.name}](${p.url}): ${p.itemCount} prototypes`),
     "",
     "## Vehicle Catalogs",
     ...vehicles.map((v) => `- [${v.name}](${v.url}): ${v.articleCount} articles`),

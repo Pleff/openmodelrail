@@ -8,7 +8,7 @@
 ## Format-Dokumentation (menschenlesbar + Beispiele)
 
 * **Deutsches Format-Handbuch:** [`docs/v0.1/README.de.md`](docs/v0.1/README.de.md)
-* **Vollständige Kapitel (EN, automatisch validierte JSON-Beispiele):** [Übersicht](docs/v0.1/README.md) · [Gleise](docs/v0.1/tracks.md) · [Fahrzeuge](docs/v0.1/vehicles.md) · [Digital & Signale](docs/v0.1/digital.md) · [Anlagen](docs/v0.1/layouts.md)
+* **Vollständige Kapitel (EN, automatisch validierte JSON-Beispiele):** [Übersicht](docs/v0.1/README.md) · [Gleise](docs/v0.1/tracks.md) · [Fahrzeuge](docs/v0.1/vehicles.md) · [Vorbilder](docs/v0.1/prototypes.md) · [Digital & Signale](docs/v0.1/digital.md) · [Anlagen](docs/v0.1/layouts.md)
 * **Im Browser:** Web-Portal → Tab **„Format & Doku“** (inkl. Koordinatensystem-Grafik & Kopier-Buttons)
 
 ## Was steckt in v0.1?
@@ -16,10 +16,11 @@
 - **4-Schichten-Schema (`spec/v0.1/`):**
   1. `common.schema.json` – Globale IDs, Einheiten (`mm`, `deg`, `km/h`), Quellenregister (`sources`), Feld-Provenienz (`prov`), Sicherheitsstufen (`certainty`), Mehrsprachigkeit (`lang`/`i18n`), Erweiterungen (`extensions`) und kanonische 2D-Geometrie (`ports`/`paths`/`states`).
   2. `track-system.schema.json` & `compatibility.schema.json` – Gleiskataloge mit *parametrischen* Angaben **und** exakt berechneter Anschluss-/Pfadgeometrie (Geraden, Kreisbögen, kubische Bézier-Kurven), Elektrik (Herzstück, Antriebe), Zubehör, Fremdformat-Aliasen und Verträglichkeitsmatrix.
-  3. `vehicle-catalog.schema.json` & `digital-hardware.schema.json` – Rollendes Material (Sets/Verbände, Digitalfunktionen mit sprachneutraler `role`) sowie Decoder/CVs, Rückmelder, Signalsysteme und Zentralen.
+  3. `prototype-catalog.schema.json`, `vehicle-catalog.schema.json` & `digital-hardware.schema.json` – Vorbild-Baureihen inkl. abstrakter SVG-Seitenansichten, Rollendes Material (mit optionaler `prototypeRef`-Verknüpfung; Modell überschreibt Vorbild) sowie Decoder/CVs, Rückmelder, Signalsysteme und Zentralen.
   4. `layout.schema.json` – Anlagenaustausch (Gleise inkl. `guid`, `levelId`, `portHeightsMm`, `structure`, `segments`, Ebenen `levels`, Höhenpunkte `heightPoints`, Gruppen `groups`, Verbindungen, Digital-Ebene mit Blöcken/Meldern/Weichen/Signalen/Fahrstraßen, Züge und universelle Szenerie: `terrain` mit `contours`/`heightGrid`, `buildings`, `roads`, `areas`).
 - **Startdaten (`data/`):**
   - 8 Gleissysteme (**409 Artikel**): 7 Spur-N-Systeme (`2L-DC`) + **Märklin C-Gleis H0 (`3L-AC`, 38 Artikel)** + Kompatibilitätsmatrix.
+  - 1 Vorbild-Katalog (`de-rail`: **19 deutsche Baureihen** mit Achsfolge, LüP, Vmax & SVG-Seitenansichten).
   - 2 Spur-N-Fahrzeugkataloge (**2.162 Artikel**) mit Quellenregister und Feld-Provenienz.
   - Erste Digital-Referenzen (DB-H/V-Signalsystem, NMRA-DCC-Basis-CVs, Belegtmelder-Vorlagen).
   - 2 Referenz-Anlagen im `omrail`-Format.

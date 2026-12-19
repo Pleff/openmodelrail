@@ -1,7 +1,14 @@
 import { renderDocsTab } from "./docs.js";
 import { applyStaticTranslations, getLang, setLang, t } from "./i18n.js";
 import { initReportModal, openReportModal, type ReportFieldOption } from "./report.js";
-import { renderLayoutSvg, renderTrackSvg, type LayoutDoc, type TrackItem } from "./svg.js";
+import {
+  renderLayoutSvg,
+  renderTrackSvg,
+  renderVehicleSilhouetteSvg,
+  type LayoutDoc,
+  type PrototypeSilhouette,
+  type TrackItem,
+} from "./svg.js";
 import { renderToolsTab } from "./tools.js";
 
 interface ApiIndexEntry {
@@ -27,6 +34,7 @@ interface ApiIndex {
   schemas: Record<string, string>;
   tracks: ApiIndexEntry[];
   compatibility: ApiIndexEntry[];
+  prototypes?: ApiIndexEntry[];
   vehicles: ApiIndexEntry[];
   digital: ApiIndexEntry[];
   layouts: ApiIndexEntry[];
@@ -118,9 +126,39 @@ interface CompatDoc {
   }>;
 }
 
+interface PrototypeItem {
+  id: string;
+  code: string;
+  class: string;
+  aliases?: string[];
+  name: string;
+  kind: string;
+  category?: string;
+  traction: string;
+  axleFormula: string;
+  lengthMm?: number;
+  vmaxKmh?: number;
+  powerKw?: number;
+  weightTonnes?: number;
+  builtFrom?: number;
+  builtTo?: number;
+  eras?: string[];
+  railways?: string[];
+  wikidataId?: string;
+  silhouette?: PrototypeSilhouette;
+  note?: string;
+}
+
+interface PrototypeCatalogDoc {
+  id: string;
+  name: string;
+  prototypes: PrototypeItem[];
+}
+
 interface VehicleCatalogDoc {
   id: string;
   name: string;
+  scaleRatio?: number;
   sources: Record<string, SourceEntry>;
   articles: Array<{
     id: string;
@@ -128,6 +166,7 @@ interface VehicleCatalogDoc {
     name: string;
     ean?: string;
     family?: string;
+    prototypeRef?: string;
     unsplitSet?: boolean;
     category?: string;
     railway?: string;
@@ -143,6 +182,7 @@ interface VehicleCatalogDoc {
     docs?: string[];
     units?: Array<{
       name?: string;
+      prototypeRef?: string;
       kind?: string;
       category?: string;
       traction?: string;
@@ -171,6 +211,21 @@ const MAX_LIST = 250;
 let apiIndex: ApiIndex;
 let searchIndex: SearchIndex;
 const jsonCache = new Map<string, unknown>();
+const prototypeMap = new Map<string, PrototypeItem>();
+let prototypesLoaded = false;
+
+async function ensurePrototypesLoaded(): Promise<void> {
+  if (prototypesLoaded) return;
+  prototypesLoaded = true;
+  for (const entry of apiIndex.prototypes ?? []) {
+    try {
+      const pDoc = await fetchJson<PrototypeCatalogDoc>(entry.url);
+      for (const p of pDoc.prototypes) prototypeMap.set(p.id, p);
+    } catch {
+      // ignore offline or missing prototype catalog
+    }
+  }
+}
 
 let selectedTrackId: string | null = null;
 let selectedTrackStateIdx: number | undefined = undefined;
@@ -619,12 +674,15 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
   const entry = apiIndex.vehicles.find((c) => c.id === catalogId);
   if (!entry) return;
   try {
+    await ensurePrototypesLoaded();
     const doc = await fetchJson<VehicleCatalogDoc>(entry.url);
     const v = doc.articles.find((a) => a.id === vehicleId);
     if (!v) return;
     const units = v.units ?? [];
     const u0 = units[0] ?? {};
     const isUnsplit = Boolean(v.unsplitSet);
+    const activeProtoRef = u0.prototypeRef ?? v.prototypeRef;
+    const proto = activeProtoRef ? prototypeMap.get(activeProtoRef) : undefined;
 
     const fields: ReportFieldOption[] = isUnsplit
       ? [
@@ -647,6 +705,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           { path: "fixedConsist", label: "Fixed consist", current: v.fixedConsist !== undefined ? String(v.fixedConsist) : "" },
           { path: "complements", label: "Complements", current: (v.complements ?? []).join(", ") },
           { path: "units[0].kind", label: "Unit 1 kind", current: u0.kind ?? "" },
+          { path: "units[0].prototypeRef", label: "Prototype reference", current: activeProtoRef ?? "" },
           { path: "units[0].category", label: "Unit 1 category", current: u0.category ?? "" },
           { path: "units[0].traction", label: "Unit 1 traction", current: u0.traction ?? "" },
           { path: "units[0].railway", label: "Railway", current: u0.railway ?? "" },
@@ -709,6 +768,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           kvRow("family", valOrMuted(v.family), "family", true),
           kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true),
           kvRow("fixedConsist", valOrMuted(v.fixedConsist), "fixedConsist", true),
+          kvRow("prototypeRef", valOrMuted(activeProtoRef), u0.prototypeRef ? "units[0].prototypeRef" : "prototypeRef", true),
           kvRow("lengthMm", valOrMuted(u0.lengthMm, " mm"), "units[0].lengthMm", true),
           kvRow("vmaxKmh", valOrMuted(u0.vmaxKmh, " km/h"), "units[0].vmaxKmh", true),
           kvRow("minRadiusMm", valOrMuted(u0.minRadiusMm, " mm"), "units[0].minRadiusMm", true),
@@ -776,6 +836,70 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           <button type="button" class="btn btn-sm btn-primary" id="btn-report-vehicle">${esc(t("reportError"))}</button>
         </div>
       </div>
+
+      <div class="svg-box">
+        ${renderVehicleSilhouetteSvg({
+          silhouette: proto?.silhouette,
+          kind: isUnsplit ? "CAR" : u0.kind,
+          category: isUnsplit ? v.category : (u0.category ?? proto?.category),
+          traction: u0.traction ?? proto?.traction,
+          label: proto ? `${proto.class} — ${v.name}` : v.name,
+        })}
+        <div class="pill-row" style="margin-top:6px">
+          <span class="pill ${proto?.silhouette ? "pill-accent" : ""}">${esc(
+            proto?.silhouette
+              ? `${t("prototypeSilhouetteBadge")}: ${proto.class}`
+              : t("genericSilhouetteBadge")
+          )}</span>
+          ${proto ? `<span class="pill pill-mono">${esc(proto.axleFormula)}</span>` : ""}
+        </div>
+      </div>
+
+      ${
+        proto
+          ? `<div class="section-block">
+              <h3>${esc(t("prototypeSection"))} <span class="pill pill-mono">${esc(proto.id)}</span></h3>
+              <p style="font-size:12px;color:var(--muted);margin:0 0 6px">${esc(t("prototypeOverrideNote"))}</p>
+              <table class="kv-table">
+                <tbody>
+                  ${kvRow("class", esc(proto.class), undefined, true)}
+                  ${proto.aliases?.length ? kvRow("aliases", esc(proto.aliases.join(", ")), undefined, true) : ""}
+                  ${kvRow("axleFormula", esc(proto.axleFormula), undefined, true)}
+                  ${
+                    proto.lengthMm !== undefined
+                      ? kvRow(
+                          "lengthMm (prototype)",
+                          `${esc(proto.lengthMm)} mm${
+                            doc.scaleRatio
+                              ? ` · <span style="color:var(--muted)">${esc(t("idealModelLength"))}: ${(proto.lengthMm / doc.scaleRatio).toFixed(1)} mm</span>`
+                              : ""
+                          }`,
+                          undefined,
+                          true
+                        )
+                      : ""
+                  }
+                  ${proto.vmaxKmh !== undefined ? kvRow("vmaxKmh", `${esc(proto.vmaxKmh)} km/h`, undefined, true) : ""}
+                  ${proto.powerKw !== undefined ? kvRow("powerKw", `${esc(proto.powerKw)} kW`, undefined, true) : ""}
+                  ${proto.weightTonnes !== undefined ? kvRow("weightTonnes", `${esc(proto.weightTonnes)} t`, undefined, true) : ""}
+                  ${
+                    proto.builtFrom !== undefined
+                      ? kvRow("built", `${esc(proto.builtFrom)}${proto.builtTo ? `–${esc(proto.builtTo)}` : "–"}`, undefined, true)
+                      : ""
+                  }
+                  ${proto.eras?.length ? kvRow("eras", esc(proto.eras.join(", ")), undefined, true) : ""}
+                  ${proto.railways?.length ? kvRow("railways", esc(proto.railways.join(", "))) : ""}
+                  ${
+                    proto.wikidataId
+                      ? kvRow("wikidata", `<a href="https://www.wikidata.org/wiki/${esc(proto.wikidataId)}" target="_blank" rel="noopener noreferrer">${esc(proto.wikidataId)}</a>`)
+                      : ""
+                  }
+                  ${proto.note ? kvRow("note", esc(proto.note)) : ""}
+                </tbody>
+              </table>
+            </div>`
+          : ""
+      }
 
       <table class="kv-table"><tbody>${specRows}</tbody></table>
 

@@ -693,6 +693,12 @@ public final class ExportFromRailplanner {
             if (ean.matches("[0-9]{8,14}")) ao.put("ean", ean);
         }
         if (a.get("family") instanceof String fam && !fam.isBlank()) ao.put("family", fam);
+        String artName = String.valueOf(a.get("name"));
+        boolean isRailcarExpansion = artName.toLowerCase(Locale.ROOT).contains("ergänzungsset");
+        if (!isRailcarExpansion) {
+            if (P_BR601.matcher(artName).find()) ao.put("prototypeRef", "de-rail:br-601");
+            else if (P_ICE1.matcher(artName).find()) ao.put("prototypeRef", "de-rail:ice-1");
+        }
         boolean fixedConsist = Boolean.TRUE.equals(a.get("fixed"));
         if (fixedConsist) ao.put("fixedConsist", true);
         if (a.get("complements") instanceof List<?> cl && !cl.isEmpty()) {
@@ -725,7 +731,9 @@ public final class ExportFromRailplanner {
                 for (int k = 0; k < cnt; k++) {
                     boolean includeMeta = (k == 0);
                     boolean includeDigital = (k == 0) || (!fixedConsist && "LOCO".equals(effKind));
-                    Map<String, Object> uExp = exportVehicleUnit(u, u0, effKind, includeMeta, includeDigital);
+                    Map<String, Object> uExp = exportVehicleUnit(
+                            String.valueOf(a.get("name")), u, u0, effKind, includeMeta, includeDigital
+                    );
                     if (uExp.get("lengthMm") instanceof Number uLen) sumLen += uLen.doubleValue();
                     unitsOut.add(uExp);
                 }
@@ -761,8 +769,57 @@ public final class ExportFromRailplanner {
         return ao;
     }
 
+    private static final java.util.regex.Pattern P_BR01 = java.util.regex.Pattern.compile("\\b(BR\\s*0?1|001\\s*\\d{3}|01\\s*\\d{3})\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR44 = java.util.regex.Pattern.compile("\\b(BR\\s*0?44|BR\\s*043)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR50 = java.util.regex.Pattern.compile("\\b(BR\\s*0?50|BR\\s*05[1-3])\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR52 = java.util.regex.Pattern.compile("\\bBR\\s*0?52\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR86 = java.util.regex.Pattern.compile("\\bBR\\s*0?86\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR103 = java.util.regex.Pattern.compile("\\b(BR\\s*103|E\\s*03)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR110 = java.util.regex.Pattern.compile("\\b(BR\\s*110|E\\s*10|BR\\s*112|BR\\s*113|BR\\s*115)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR120 = java.util.regex.Pattern.compile("\\bBR\\s*120\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR140 = java.util.regex.Pattern.compile("\\b(BR\\s*140|E\\s*40|BR\\s*139)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR185 = java.util.regex.Pattern.compile("\\b(BR\\s*185|BR\\s*146)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR193 = java.util.regex.Pattern.compile("\\b(BR\\s*193|Vectron)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_E94 = java.util.regex.Pattern.compile("\\b(E\\s*94|BR\\s*194|BR\\s*254)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR218 = java.util.regex.Pattern.compile("\\bBR\\s*218\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_V100 = java.util.regex.Pattern.compile("\\b(V\\s*100|BR\\s*211|BR\\s*212|BR\\s*213)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_V160 = java.util.regex.Pattern.compile("\\b(V\\s*160|BR\\s*216|BR\\s*215)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_V200 = java.util.regex.Pattern.compile("\\b(V\\s*200|BR\\s*220|BR\\s*221)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_V60 = java.util.regex.Pattern.compile("\\b(V\\s*60|BR\\s*260|BR\\s*261|BR\\s*360|BR\\s*362|BR\\s*363)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_BR601 = java.util.regex.Pattern.compile("\\b(BR\\s*601|VT\\s*11\\.5)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern P_ICE1 = java.util.regex.Pattern.compile("\\b(ICE\\s*1|BR\\s*401)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+
+    private static String inferPrototypeRef(String name, String kind, String traction) {
+        if (name == null || !"LOCO".equals(kind)) return null;
+        if ("STEAM".equals(traction) || traction == null) {
+            if (P_BR01.matcher(name).find()) return "de-rail:br-01";
+            if (P_BR44.matcher(name).find()) return "de-rail:br-44";
+            if (P_BR50.matcher(name).find()) return "de-rail:br-50";
+            if (P_BR52.matcher(name).find()) return "de-rail:br-52";
+            if (P_BR86.matcher(name).find()) return "de-rail:br-86";
+        }
+        if ("ELECTRIC".equals(traction) || traction == null) {
+            if (P_BR103.matcher(name).find()) return "de-rail:br-103";
+            if (P_BR110.matcher(name).find()) return "de-rail:br-110";
+            if (P_BR120.matcher(name).find()) return "de-rail:br-120";
+            if (P_BR140.matcher(name).find()) return "de-rail:br-140";
+            if (P_BR185.matcher(name).find()) return "de-rail:br-185";
+            if (P_BR193.matcher(name).find()) return "de-rail:br-193";
+            if (P_E94.matcher(name).find()) return "de-rail:e-94";
+        }
+        if ("DIESEL".equals(traction) || traction == null) {
+            if (P_BR218.matcher(name).find()) return "de-rail:br-218";
+            if (P_V100.matcher(name).find()) return "de-rail:v-100";
+            if (P_V160.matcher(name).find()) return "de-rail:v-160";
+            if (P_V200.matcher(name).find()) return "de-rail:v-200";
+            if (P_V60.matcher(name).find()) return "de-rail:v-60";
+        }
+        return null;
+    }
+
     @SuppressWarnings("unchecked")
     private static Map<String, Object> exportVehicleUnit(
+            String articleName,
             Map<String, Object> u,
             Map<String, Object> base,
             String effectiveKind,
@@ -770,7 +827,12 @@ public final class ExportFromRailplanner {
             boolean includeDigital
     ) {
         Map<String, Object> uo = new LinkedHashMap<>();
-        if (u.get("name") instanceof String name && !name.isBlank()) uo.put("name", name);
+        String unitName = u.get("name") instanceof String nm && !nm.isBlank() ? nm : null;
+        if (unitName != null) uo.put("name", unitName);
+        Object trObj = u.getOrDefault("traction", base.get("traction"));
+        String trStr = trObj instanceof String t ? t : null;
+        String protoRef = inferPrototypeRef(unitName != null ? unitName : articleName, effectiveKind, trStr);
+        if (protoRef != null) uo.put("prototypeRef", protoRef);
         uo.put("kind", effectiveKind);
         Object cat = u.getOrDefault("category", base.get("category"));
         if (cat instanceof String c) uo.put("category", c);

@@ -66,6 +66,14 @@ const DICT: Record<string, { de: string; en: string }> = {
   levels: { de: "Ebenen", en: "Levels" },
   groups: { de: "Gruppen", en: "Groups" },
   heightPoints: { de: "Höhenpunkte", en: "Height points" },
+  prototypeSection: { de: "Vorbilddaten (Referenz)", en: "Prototype specs (reference)" },
+  prototypeSilhouetteBadge: { de: "Vorbild-Silhouette", en: "Prototype silhouette" },
+  genericSilhouetteBadge: { de: "Typ-Silhouette (generisch)", en: "Generic type silhouette" },
+  idealModelLength: { de: "Soll-Modelllänge (Vorbild / Maßstab)", en: "Ideal scaled length (prototype / scale)" },
+  prototypeOverrideNote: {
+    de: "Explizite Modellwerte oben überschreiben die Vorbilddaten.",
+    en: "Explicit model fields above always override inherited prototype values.",
+  },
   licenseNote: {
     de: "Daten: CC0 1.0 · Spec & Tools: MIT",
     en: "Data: CC0 1.0 · Spec & Tools: MIT",

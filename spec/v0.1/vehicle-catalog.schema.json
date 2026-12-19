@@ -174,12 +174,11 @@
           "description": "True if headlights/tail lights switch automatically with the direction of travel."
         },
         "cab": {
-          "type": "boolean",
-          "description": "True if driver cab lighting is factory-installed."
+          "$ref": "common.schema.json#/$defs/equipmentState",
+          "description": "Driver cab lighting state: NONE, PREPARED (retrofit-ready), or INSTALLED at factory."
         },
         "interior": {
-          "type": "string",
-          "enum": ["NONE", "PREPARED", "INSTALLED"],
+          "$ref": "common.schema.json#/$defs/equipmentState",
           "description": "Passenger/coach interior lighting state: NONE, PREPARED (retrofit-ready), or INSTALLED at factory."
         },
         "features": {
@@ -200,9 +199,8 @@
       "additionalProperties": false,
       "properties": {
         "decoder": {
-          "type": "string",
-          "enum": ["NONE", "INTERFACE", "BUILTIN"],
-          "description": "Factory decoder equipment: NONE = analog without socket; INTERFACE = decoder socket only; BUILTIN = factory-installed decoder."
+          "$ref": "common.schema.json#/$defs/equipmentState",
+          "description": "Factory decoder equipment: NONE = analog without socket; PREPARED = decoder socket/interface only; INSTALLED = factory-installed decoder."
         },
         "interface": {
           "type": "string",
@@ -214,9 +212,8 @@
           "description": "Digital track protocols supported by the factory decoder (e.g. DCC, mfx, MM, RailCom)."
         },
         "sound": {
-          "type": "string",
-          "enum": ["NONE", "PREPARED", "BUILTIN"],
-          "description": "Factory sound equipment: NONE = no sound; PREPARED = speaker or sound enclosure factory-prepared for retrofit; BUILTIN = sound decoder and speaker factory-installed."
+          "$ref": "common.schema.json#/$defs/equipmentState",
+          "description": "Factory sound equipment: NONE = no sound; PREPARED = speaker or sound enclosure factory-prepared for retrofit; INSTALLED = sound decoder and speaker factory-installed."
         },
         "decoderRef": {
           "$ref": "common.schema.json#/$defs/globalId",

@@ -31,7 +31,7 @@ For CC0 1.0 hygiene and longevity, **commercial/ephemeral fields (`price`, `stat
 * **`unit.category`:** `STEAM`, `DIESEL`, `ELECTRIC`, `RAILCAR`, `PASSENGER`, `BAGGAGE`, `BOX`, `OPEN`, `TANK`, `HOPPER`, `FLAT`, `FREIGHTMIX`, `MAINTENANCE`, `OTHER`
 * **`unit.traction`:** `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE`
 * **`unit.eras`:** Array of NEM 800 era codes, e.g. `["III"]`, `["IVa"]`, `["V", "VI"]` (unique entries, at least one when present)
-* **`digital.decoder`:** `NONE`, `INTERFACE`, `BUILTIN` (orthogonal to `digital.sound`: `NONE`, `PREPARED`, `BUILTIN`)
+* **`equipmentState` (`digital.decoder`, `digital.sound`, `lighting.interior`, `lighting.cab`):** Unified enum `NONE`, `PREPARED`, `INSTALLED` defined in `common.schema.json` (`NONE` = not present/unprepared; `PREPARED` = socket/enclosure/wiring prepared for retrofit; `INSTALLED` = factory-installed).
 * **`digital.functions[].role`:** Language-neutral semantics so control software understands functions regardless of label language:
   `HEADLIGHT`, `REAR_LIGHT`, `CAB_LIGHT`, `INTERIOR_LIGHT`, `SHUNTING_MODE`, `SHUNTING_LIGHT`, `DIRECT_CONTROL`, `SOUND_MASTER`, `HORN`, `WHISTLE`, `BELL`, `BRAKE_SQUEAL`, `STATION_ANNOUNCEMENT`, `COUPLER`, `SMOKE`, `PANTOGRAPH`, `AUX`, `OTHER`.
 
@@ -130,7 +130,7 @@ Models **physical lighting hardware** independent of decoder configuration (also
 | `headlights` | enum | Physical front headlight arrangement: `NONE`, `SINGLE`, `DUAL`, `TRIPLE`, `QUAD`, or `GENERIC`. |
 | `rearLights` | enum | Physical rear/tail light equipment: `NONE`, `PREPARED`, `SINGLE_WHITE`, `DUAL_WHITE`, `SINGLE_RED`, `DUAL_RED`, or `GENERIC`. |
 | `directional` | boolean | `true` if headlights/tail lights switch automatically with the direction of travel. |
-| `cab` | boolean | `true` if driver cab lighting is factory-installed. |
+| `cab` | enum | Driver cab lighting state: `NONE`, `PREPARED` (retrofit-ready), or `INSTALLED` (shared `equipmentState`). |
 | `interior` | enum | Passenger/coach interior lighting: `NONE`, `PREPARED` (retrofit-ready), or `INSTALLED`. |
 | `features` | enum[] | Unique additional hardware lighting features: `HIGH_BEAM`, `PASSING_LIGHT`, `RUNNING_GEAR`, `FIREBOX`, `ENGINE_ROOM`, `DESTINATION_DISPLAY`. |
 
@@ -229,10 +229,10 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
             "pickupAxles": 4
           },
           "digital": {
-            "decoder": "BUILTIN",
+            "decoder": "INSTALLED",
             "interface": "Next18",
             "protocols": ["DCC", "RailCom"],
-            "sound": "BUILTIN",
+            "sound": "INSTALLED",
             "functions": [
               { "key": 0, "label": "Headlight", "role": "HEADLIGHT" },
               { "key": 1, "label": "Engine sound", "role": "SOUND_MASTER" },
@@ -260,7 +260,7 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
           "lengthMm": 87,
           "vmaxKmh": 90,
           "digital": {
-            "decoder": "INTERFACE",
+            "decoder": "PREPARED",
             "interface": "Next18"
           }
         },

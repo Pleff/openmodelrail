@@ -647,6 +647,11 @@
       "uniqueItems": true,
       "items": { "type": "string", "minLength": 1 },
       "description": "One or more prototype railway operators/administrations (e.g. [\"DB\", \"ÖBB\"])."
+    },
+    "equipmentState": {
+      "type": "string",
+      "enum": ["NONE", "PREPARED", "INSTALLED"],
+      "description": "Standard equipment state: NONE = not present/unprepared; PREPARED = socket/enclosure/wiring prepared for retrofit; INSTALLED = factory-installed."
     }
   }
 }

@@ -75,8 +75,8 @@ interface SearchVehicle {
   railways?: string[];
   lengthMm: number;
   prototypeRef?: string;
-  digitalDecoder?: string;
-  sound?: "NONE" | "PREPARED" | "BUILTIN";
+  digitalDecoder?: EquipmentState;
+  sound?: EquipmentState;
   certainty?: string;
 }
 
@@ -106,13 +106,15 @@ interface SearchIndex {
   vehicles: SearchVehicle[];
 }
 
+type EquipmentState = "NONE" | "PREPARED" | "INSTALLED";
+
 interface LightingSpec {
   technology?: "LED" | "BULB";
   headlights?: string;
   rearLights?: string;
   directional?: boolean;
-  cab?: boolean;
-  interior?: string;
+  cab?: EquipmentState;
+  interior?: EquipmentState;
   features?: string[];
 }
 
@@ -247,10 +249,10 @@ interface VehicleCatalogDoc {
       contents?: string[];
       physics?: Record<string, unknown>;
       digital?: {
-        decoder?: string;
+        decoder?: EquipmentState;
         interface?: string;
         protocols?: string[];
-        sound?: "NONE" | "PREPARED" | "BUILTIN";
+        sound?: EquipmentState;
         decoderRef?: string;
         functions?: Array<{ key: number; label: string; role?: string }>;
       };
@@ -288,7 +290,7 @@ function formatLighting(l?: LightingSpec): string {
     parts.push(`${l.headlights ?? "—"} / ${l.rearLights ?? "—"}`);
   }
   if (l.directional) parts.push("directional");
-  if (l.cab) parts.push("cab");
+  if (l.cab) parts.push(`cab: ${l.cab}`);
   if (l.interior) parts.push(`interior: ${l.interior}`);
   if (l.features?.length) parts.push(l.features.join(", "));
   return parts.join(" · ");
@@ -717,7 +719,7 @@ function renderVehicleList(): void {
             ${v.scale ? `<span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(v.scale)}</span>` : ""}
             <span>${esc(v.lengthMm)} mm</span>
             ${v.railways?.length ? `<span>${esc(v.railways.join(" / "))}</span>` : ""}
-            ${v.digitalDecoder ? `<span>${esc(v.digitalDecoder)}${v.sound === "BUILTIN" ? " + SOUND" : v.sound === "PREPARED" ? " (SOUND PREP)" : ""}</span>` : v.sound === "BUILTIN" ? `<span>SOUND</span>` : v.sound === "PREPARED" ? `<span>SOUND PREP</span>` : ""}
+            ${v.digitalDecoder ? `<span>${esc(v.digitalDecoder)}${v.sound === "INSTALLED" ? " + SOUND" : v.sound === "PREPARED" ? " (SOUND PREP)" : ""}</span>` : v.sound === "INSTALLED" ? `<span>SOUND</span>` : v.sound === "PREPARED" ? `<span>SOUND PREP</span>` : ""}
           </div>
         </button>`
       )
@@ -813,6 +815,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           { path: "lighting", label: "Lighting", current: formatLighting(v.lighting) },
           { path: "lighting.headlights", label: "Headlights", current: v.lighting?.headlights ?? "" },
           { path: "lighting.rearLights", label: "Rear lights", current: v.lighting?.rearLights ?? "" },
+          { path: "lighting.cab", label: "Cab lighting", current: v.lighting?.cab ?? "" },
           { path: "lighting.interior", label: "Interior lighting", current: v.lighting?.interior ?? "" },
           { path: "units", label: "Split into individual units", current: "unsplitSet" },
         ]
@@ -838,7 +841,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           { path: "units[0].lighting.headlights", label: "Headlights", current: u0.lighting?.headlights ?? "" },
           { path: "units[0].lighting.rearLights", label: "Rear lights", current: u0.lighting?.rearLights ?? "" },
           { path: "units[0].lighting.directional", label: "Directional lighting", current: u0.lighting?.directional !== undefined ? String(u0.lighting.directional) : "" },
-          { path: "units[0].lighting.cab", label: "Cab lighting", current: u0.lighting?.cab !== undefined ? String(u0.lighting.cab) : "" },
+          { path: "units[0].lighting.cab", label: "Cab lighting", current: u0.lighting?.cab ?? "" },
           { path: "units[0].lighting.interior", label: "Interior lighting", current: u0.lighting?.interior ?? "" },
           { path: "units[0].contents", label: "Set contents", current: (u0.contents ?? []).join("; ") },
           { path: "units[0].digital.decoder", label: "Decoder equipment", current: u0.digital?.decoder ?? "" },

@@ -956,7 +956,7 @@ public final class ExportFromRailplanner {
         else if (Pattern.compile("schlusslicht\\s+nachrüstbar").matcher(lower).find()) out.put("rearLights", "PREPARED");
 
         if (Pattern.compile("fahrtrichtung\\s+wechselnd|lichtwechsel").matcher(lower).find()) out.put("directional", true);
-        if (lower.contains("führerstand")) out.put("cab", true);
+        if (lower.contains("führerstand")) out.put("cab", "INSTALLED");
 
         if (Pattern.compile("innenbeleuchtung\\s+eingebaut").matcher(lower).find()) out.put("interior", "INSTALLED");
         else if (Pattern.compile("innenbeleuchtung.*nachrüstbar").matcher(lower).find()) out.put("interior", "PREPARED");
@@ -1023,8 +1023,8 @@ public final class ExportFromRailplanner {
             if (variant != null) {
                 String decoder = switch (variant) {
                     case "ANALOG" -> "NONE";
-                    case "INTERFACE" -> "INTERFACE";
-                    case "DECODER", "DECODER_SOUND" -> "BUILTIN";
+                    case "INTERFACE" -> "PREPARED";
+                    case "DECODER", "DECODER_SOUND" -> "INSTALLED";
                     default -> null;
                 };
                 if (decoder != null) digOut.put("decoder", decoder);
@@ -1032,9 +1032,9 @@ public final class ExportFromRailplanner {
             if (d.get("iface") instanceof String iface) digOut.put("interface", iface);
             if (d.get("protocols") instanceof List<?> pl && !pl.isEmpty()) digOut.put("protocols", pl);
             if (d.get("sound") instanceof Boolean sound) {
-                digOut.put("sound", sound ? "BUILTIN" : "NONE");
+                digOut.put("sound", sound ? "INSTALLED" : "NONE");
             } else if ("DECODER_SOUND".equals(variant)) {
-                digOut.put("sound", "BUILTIN");
+                digOut.put("sound", "INSTALLED");
             } else if ("DECODER".equals(variant)) {
                 digOut.put("sound", "NONE");
             }

@@ -92,7 +92,7 @@ const EXAMPLE_VEHICLE = JSON.stringify(
         eras: ["III"],
         lengthMm: 87,
         digital: {
-          decoder: "INTERFACE",
+          decoder: "PREPARED",
           interface: "Next18",
           functions: [{ key: 0, label: "Headlight", role: "HEADLIGHT" }],
         },

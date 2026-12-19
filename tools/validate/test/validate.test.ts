@@ -219,7 +219,7 @@ test("validates structured lightingSpec and rejects empty lighting or legacy lig
                 headlights: "TRIPLE",
                 rearLights: "DUAL_RED",
                 directional: true,
-                cab: true,
+                cab: "INSTALLED",
                 interior: "INSTALLED",
                 features: ["HIGH_BEAM", "ENGINE_ROOM"],
               },
@@ -269,7 +269,7 @@ test("validates structured lightingSpec and rejects empty lighting or legacy lig
   assert.ok(legacyLightsErrs.length > 0);
 });
 
-test("validates digital.sound enum and rejects boolean values", () => {
+test("validates unified equipmentState enum across decoder, sound, interior, and cab", () => {
   const ajv = createAjv(SPEC_DIR);
   const base = {
     omrail: "0.1.0",
@@ -281,7 +281,7 @@ test("validates digital.sound enum and rejects boolean values", () => {
     scaleRatio: 160,
     sources: { s1: { type: "ASSUMED", title: "Test" } },
   };
-  for (const val of ["NONE", "PREPARED", "BUILTIN"]) {
+  for (const val of ["NONE", "PREPARED", "INSTALLED"]) {
     const errs = validateDocumentSchema(
       ajv,
       {
@@ -290,33 +290,49 @@ test("validates digital.sound enum and rejects boolean values", () => {
           {
             id: `test:${val.toLowerCase()}`,
             article: val,
-            name: `Sound ${val}`,
+            name: `Equip ${val}`,
             src: "s1",
-            units: [{ kind: "LOCO", lengthMm: 100, digital: { decoder: "INTERFACE", sound: val } }],
+            units: [
+              {
+                kind: "LOCO",
+                lengthMm: 100,
+                lighting: { cab: val, interior: val },
+                digital: { decoder: val, sound: val },
+              },
+            ],
           },
         ],
       },
-      `sound-${val}.omrail.json`
+      `equip-${val}.omrail.json`
     );
     assert.equal(errs.length, 0);
   }
-  const boolErrs = validateDocumentSchema(
-    ajv,
-    {
-      ...base,
-      articles: [
-        {
-          id: "test:bool",
-          article: "bool",
-          name: "Legacy Boolean Sound",
-          src: "s1",
-          units: [{ kind: "LOCO", lengthMm: 100, digital: { decoder: "BUILTIN", sound: true } }],
-        },
-      ],
-    },
-    "sound-bool.omrail.json"
-  );
-  assert.ok(boolErrs.length > 0);
+  const legacyCases = [
+    { name: "builtin-decoder", digital: { decoder: "BUILTIN" } },
+    { name: "interface-decoder", digital: { decoder: "INTERFACE" } },
+    { name: "builtin-sound", digital: { sound: "BUILTIN" } },
+    { name: "bool-sound", digital: { decoder: "INSTALLED", sound: true } },
+    { name: "bool-cab", lighting: { cab: true } },
+  ];
+  for (const tc of legacyCases) {
+    const errs = validateDocumentSchema(
+      ajv,
+      {
+        ...base,
+        articles: [
+          {
+            id: `test:${tc.name}`,
+            article: tc.name,
+            name: tc.name,
+            src: "s1",
+            units: [{ kind: "LOCO", lengthMm: 100, ...("digital" in tc ? { digital: tc.digital } : {}), ...("lighting" in tc ? { lighting: tc.lighting } : {}) }],
+          },
+        ],
+      },
+      `${tc.name}.omrail.json`
+    );
+    assert.ok(errs.length > 0, `Expected schema rejection for ${tc.name}`);
+  }
 });
 
 test("rejects broken trackId in layout digital block", () => {

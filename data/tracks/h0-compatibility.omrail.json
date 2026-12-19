@@ -1,0 +1,30 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/compatibility.schema.json",
+  "omrail": "0.1.0",
+  "kind": "track-compatibility",
+  "id": "h0-compatibility",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "note": "Verträglichkeit der H0-Gleissysteme (gilt in beide Richtungen). compatibility: DIRECT = Standard-Schienenverbinder, ADAPTER = Übergangsgleis bzw. -verbinder nötig, INCOMPATIBLE = nicht mischbar.",
+  "pairs": [
+    {
+      "systemA": "h0-piko-a",
+      "systemB": "h0-roco-line",
+      "compatibility": "ADAPTER",
+      "adapterNote": "Übergangsschienenverbinder Code 100 (2,5 mm) ↔ Code 83 (2,1 mm)",
+      "note": "Beide 2L-DC ohne Bettung; 0,4 mm Profil-/0,5 mm Bauhöhenunterschied am Übergang ausgleichen."
+    },
+    {
+      "systemA": "h0-maerklin-c",
+      "systemB": "h0-piko-a",
+      "compatibility": "INCOMPATIBLE",
+      "note": "3L-AC Mittelleiter mit Bettung vs. 2L-DC Zweileiter ohne Bettung."
+    },
+    {
+      "systemA": "h0-maerklin-c",
+      "systemB": "h0-roco-line",
+      "compatibility": "INCOMPATIBLE",
+      "note": "3L-AC Mittelleiter mit Bettung vs. 2L-DC Zweileiter ohne Bettung."
+    }
+  ]
+}

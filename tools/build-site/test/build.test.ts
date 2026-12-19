@@ -46,8 +46,8 @@ test("dist contains core portal, API, llms.txt, and schema files", () => {
 
 test("api index counts match repository baseline and all URLs resolve", () => {
   const index = JSON.parse(fs.readFileSync(path.join(DIST, "api/v0.1/index.json"), "utf8"));
-  assert.equal(index.tracks.length, 8);
-  assert.equal(index.compatibility.length, 1);
+  assert.equal(index.tracks.length, 11);
+  assert.equal(index.compatibility.length, 2);
   assert.equal(index.prototypes.length, 2);
   assert.equal(index.vehicles.length, 3);
   assert.equal(index.digital.length, 3);
@@ -68,7 +68,7 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   }
 
   const search = JSON.parse(fs.readFileSync(path.join(DIST, "data/search-index.json"), "utf8"));
-  assert.equal(search.tracks.length, 409);
+  assert.equal(search.tracks.length, 483);
   assert.ok(search.prototypes.length >= 55);
   assert.equal(search.vehicles.length, 2885);
   assert.equal(search.digital.length, 5);

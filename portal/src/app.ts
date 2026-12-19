@@ -492,11 +492,12 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
     const item = doc.items.find((i) => i.id === itemId);
     if (!item) return;
 
-    const compatEntry = apiIndex.compatibility[0];
-    const compatDoc = compatEntry ? await fetchJson<CompatDoc>(compatEntry.url) : null;
-    const compatPairs = compatDoc
-      ? compatDoc.pairs.filter((p) => p.systemA === catalogId || p.systemB === catalogId)
-      : [];
+    const compatDocs = await Promise.all(
+      apiIndex.compatibility.map((entry) => fetchJson<CompatDoc>(entry.url))
+    );
+    const compatPairs = compatDocs.flatMap((d) =>
+      d.pairs.filter((p) => p.systemA === catalogId || p.systemB === catalogId)
+    );
 
     const states = item.geometry.states ?? [];
     if (selectedTrackStateIdx === undefined && states.length > 0) {

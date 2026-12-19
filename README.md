@@ -18,7 +18,7 @@ OpenModelRail provides:
 1. **JSON + JSON Schema (Draft 2020-12)** — validate and generate types in any language (TypeScript, Python, Java, Rust, C#).
 2. **Dual track geometry** — every track item carries both *parametric* dimensions (for maintenance & BOMs) and *canonical `geometry.ports` / `geometry.paths` / `geometry.states`* (exact lines, circular arcs, and cubic Bézier curves), so consumers never have to re-implement vendor-specific turnout math.
 3. **Field-level provenance** — every catalog ships a `sources` register, per-field `prov` references, and explicit `certainty` levels (`CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`).
-4. **Scale & power-system agnostic** — seeded with **7 Spur N (`2L-DC`)** catalogs and **Märklin C-Track H0 (`3L-AC`, 38 items)**, ready for `Z`, `TT`, `0`, `1`, `G`, and `BATTERY`.
+4. **Scale & power-system agnostic** — seeded with **11 track catalogs (483 items: 7× Spur N `2L-DC`, 3× H0 incl. Märklin C `3L-AC`, Piko A & Roco Line `2L-DC`, and Märklin Spur Z `2L-DC`)**, ready for `TT`, `0`, `1`, `G`, and `BATTERY`.
 5. **Extensible without breaking** — every major object accepts an `extensions` namespace, and layouts declare explicit `profiles`.
 6. **AI & Web Ready** — built with a static REST-like manifest (`api/v0.1/index.json` with SHA-256 checksums), `llms.txt` discovery file, and an interactive DE/EN catalog & reporting portal.
 

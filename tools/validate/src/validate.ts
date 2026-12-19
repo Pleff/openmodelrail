@@ -78,7 +78,7 @@ export interface TrackItemDoc {
   id: string;
   article: string;
   kind?: string;
-  mirrorArticle?: string;
+  mirrorRef?: string;
   src?: string;
   geometry: {
     ports: PortDef[];
@@ -324,7 +324,8 @@ export function checkTrackCatalog(
   const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
   const items = doc.items as TrackItemDoc[];
   const ids = new Set<string>();
-  const articles = new Map<string, TrackItemDoc>();
+  const itemsById = new Map<string, TrackItemDoc>();
+  const articles = new Set<string>();
 
   for (const item of items) {
     const expectedId = `${String(doc.id)}:${item.article}`;
@@ -335,27 +336,28 @@ export function checkTrackCatalog(
       errors.push({ file: fileLabel, message: `Duplicate track item id '${item.id}'` });
     }
     ids.add(item.id);
+    itemsById.set(item.id, item);
     if (articles.has(item.article)) {
       errors.push({ file: fileLabel, message: `Duplicate track article '${item.article}'` });
     }
-    articles.set(item.article, item);
+    articles.add(item.article);
     if (item.src && !(item.src in sources)) {
       errors.push({ file: fileLabel, message: `${item.id}: unknown source key '${item.src}'` });
     }
     checkTrackGeometry(item, fileLabel, errors);
   }
   for (const item of items) {
-    if (item.mirrorArticle) {
-      const mirror = articles.get(item.mirrorArticle);
+    if (item.mirrorRef) {
+      const mirror = itemsById.get(item.mirrorRef);
       if (!mirror) {
         errors.push({
           file: fileLabel,
-          message: `${item.id}: mirrorArticle '${item.mirrorArticle}' not found in catalog`,
+          message: `${item.id}: mirrorRef '${item.mirrorRef}' not found in catalog`,
         });
-      } else if (mirror.mirrorArticle && mirror.mirrorArticle !== item.article) {
+      } else if (mirror.mirrorRef && mirror.mirrorRef !== item.id) {
         errors.push({
           file: fileLabel,
-          message: `${item.id}: asymmetric mirrorArticle '${item.mirrorArticle}' points to '${mirror.mirrorArticle}'`,
+          message: `${item.id}: asymmetric mirrorRef '${item.mirrorRef}' points to '${mirror.mirrorRef}'`,
         });
       }
     }

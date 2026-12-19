@@ -112,7 +112,6 @@ function build(): void {
             article: it.article,
             name: it.name,
             kind: it.kind,
-            ...(it.group ? { group: it.group } : {}),
             ...(it.hand ? { hand: it.hand } : {}),
             ...(typeof ext.manufacturerCode === "string" ? { code: ext.manufacturerCode } : {}),
             ...(aliases.length > 0 ? { aliases } : {}),

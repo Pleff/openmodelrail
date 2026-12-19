@@ -468,6 +468,68 @@ test("rejects id mismatch against catalog:article", () => {
   assert.ok(errs.some((e) => e.message.includes("expected id 'my-cat:1'")));
 });
 
+test("rejects group and bare mirrorRef on track items, and checks mirrorRef symmetry", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const geom = {
+    ports: [
+      { id: "a", x: 0, y: 0, headingDeg: 180 },
+      { id: "b", x: 100, y: 0, headingDeg: 0 },
+    ],
+    paths: [{ id: "main", from: "a", to: "b", lengthMm: 100, segments: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }] }],
+  };
+  const base = {
+    omrail: "0.1.0",
+    kind: "track-system",
+    id: "n-test",
+    name: "Test",
+    lang: "en",
+    scale: "N",
+    scaleRatio: 160,
+    gaugeMm: 9,
+  };
+  const groupErrs = validateDocumentSchema(
+    ajv,
+    { ...base, items: [{ id: "n-test:1", article: "1", name: "T1", kind: "STRAIGHT", group: "Gerade", geometry: geom }] },
+    "bad-group.omrail.json"
+  );
+  assert.ok(groupErrs.length > 0);
+
+  const bareMirrorErrs = validateDocumentSchema(
+    ajv,
+    { ...base, items: [{ id: "n-test:1", article: "1", name: "T1", kind: "TURNOUT", mirrorRef: "2", geometry: geom }] },
+    "bare-mirror.omrail.json"
+  );
+  assert.ok(bareMirrorErrs.length > 0);
+
+  const okErrs = validateDocumentSchema(
+    ajv,
+    {
+      ...base,
+      items: [
+        { id: "n-test:1", article: "1", name: "WL", kind: "TURNOUT", mirrorRef: "n-test:2", geometry: geom },
+        { id: "n-test:2", article: "2", name: "WR", kind: "TURNOUT", mirrorRef: "n-test:1", geometry: geom },
+      ],
+    },
+    "ok-mirror.omrail.json"
+  );
+  assert.equal(okErrs.length, 0);
+
+  const semErrs: Array<{ file: string; message: string }> = [];
+  checkTrackCatalog(
+    {
+      id: "n-test",
+      items: [
+        { id: "n-test:1", article: "1", kind: "TURNOUT", mirrorRef: "n-test:2", geometry: geom },
+        { id: "n-test:2", article: "2", kind: "TURNOUT", mirrorRef: "n-test:3", geometry: geom },
+      ],
+    },
+    "asym-mirror.omrail.json",
+    semErrs
+  );
+  assert.ok(semErrs.some((e) => e.message.includes("asymmetric mirrorRef")));
+  assert.ok(semErrs.some((e) => e.message.includes("mirrorRef 'n-test:3' not found")));
+});
+
 test("validates cubic bezier track geometry and rejects drift or length mismatch", () => {
   const okErrs: Array<{ file: string; message: string }> = [];
   checkTrackGeometry(

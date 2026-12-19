@@ -311,9 +311,8 @@ public final class ExportFromRailplanner {
         item.put("article", tt.article());
         item.put("name", tt.name());
         item.put("kind", mapTrackKind(tt.kind(), rawItem));
-        if (tt.group() != null && !tt.group().isBlank()) item.put("group", tt.group());
         if (tt.hand() != null) item.put("hand", tt.hand());
-        if (tt.mirror() != null) item.put("mirrorArticle", tt.mirror());
+        if (tt.mirror() != null && !tt.mirror().isBlank()) item.put("mirrorRef", catalogId + ":" + tt.mirror());
 
         if (rawItem != null) {
             Map<String, Object> parametric = extractParametric(rawItem);

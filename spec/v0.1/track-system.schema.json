@@ -388,18 +388,14 @@
           "$ref": "#/$defs/trackKind",
           "description": "Track element category (STRAIGHT, CURVE, TURNOUT, CROSSING, DOUBLE_SLIP, etc.)."
         },
-        "group": {
-          "type": "string",
-          "description": "Optional catalog grouping label (e.g. concrete sleepers, switches, bridges)."
-        },
         "hand": {
           "type": "string",
           "enum": ["LEFT", "RIGHT", "SYMMETRIC"],
           "description": "Branch orientation of a turnout or curved turnout viewed from port 'a'."
         },
-        "mirrorArticle": {
-          "type": "string",
-          "description": "Article number of the mirror-image counterpart within the same catalog (e.g. right turnout matching left turnout)."
+        "mirrorRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Global ID of the mirror-image counterpart (e.g. n-minitrix:14955 matching left turnout n-minitrix:14954)."
         },
         "parametric": {
           "type": "object",

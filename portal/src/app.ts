@@ -54,7 +54,6 @@ interface SearchTrack {
   article: string;
   name: string;
   kind: string;
-  group?: string;
   hand?: string;
   code?: string;
   aliases?: string[];
@@ -140,9 +139,8 @@ interface TrackCatalogDoc {
   sources?: Record<string, SourceEntry>;
   items: Array<
     TrackItem & {
-      group?: string;
       hand?: string;
-      mirrorArticle?: string;
+      mirrorRef?: string;
       parametric?: Record<string, number>;
       flex?: Record<string, number>;
       adjustable?: Record<string, number>;
@@ -471,9 +469,8 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
     const fields: ReportFieldOption[] = [
       { path: "name", label: "Name", current: item.name },
       { path: "kind", label: "Kind", current: item.kind },
-      { path: "group", label: "Group", current: item.group ?? "" },
       { path: "hand", label: "Hand", current: item.hand ?? "" },
-      { path: "mirrorArticle", label: "Mirror article", current: item.mirrorArticle ?? "" },
+      { path: "mirrorRef", label: "Mirror counterpart", current: item.mirrorRef ?? "" },
       { path: "note", label: "Note", current: item.note ?? "" },
       ...Object.entries(item.parametric ?? {}).map(([k, v]) => ({
         path: `parametric.${k}`,
@@ -508,9 +505,15 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       kvRow("catalog", `${esc(doc.id)} (${esc(doc.scale)}, ${esc(doc.gaugeMm)} mm)`, undefined, true),
       kvRow("name", valOrMuted(item.name), "name"),
       kvRow("kind", valOrMuted(item.kind), "kind", true),
-      kvRow("group", valOrMuted(item.group), "group"),
       kvRow("hand", valOrMuted(item.hand), "hand", true),
-      kvRow("mirrorArticle", valOrMuted(item.mirrorArticle), "mirrorArticle", true),
+      kvRow(
+        "mirrorRef",
+        item.mirrorRef
+          ? `<button type="button" class="btn-link mono" data-jump-track="${esc(item.mirrorRef)}">${esc(item.mirrorRef)}</button>`
+          : valOrMuted(undefined),
+        "mirrorRef",
+        true
+      ),
       kvRow("note", valOrMuted(item.note), "note"),
       ...Object.entries(item.parametric ?? {}).map(([k, v]) =>
         kvRow(k, esc(v), `parametric.${k}`, true)
@@ -667,6 +670,17 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
 
     document.getElementById("btn-report-track")?.addEventListener("click", () => openTrackReport());
     wireFieldReportButtons(pane, openTrackReport);
+    pane.querySelectorAll<HTMLButtonElement>("[data-jump-track]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ref = btn.dataset.jumpTrack!;
+        const target = searchIndex.tracks.find((x) => x.id === ref);
+        if (!target) return;
+        selectedTrackId = target.id;
+        selectedTrackStateIdx = undefined;
+        renderTrackList();
+        void showTrackDetail(target.catalogId, target.id);
+      });
+    });
   } catch (e) {
     setStatus((e as Error).message);
   }

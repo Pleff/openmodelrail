@@ -115,9 +115,8 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `name` | string | yes | Display name in catalog `lang`. |
 | `i18n` | `i18nMap` | no | Optional translated name/note. |
 | `kind` | enum | yes | `STRAIGHT`, `CURVE`, `TURNOUT`, `CROSSING`, `DOUBLE_SLIP`, `SINGLE_SLIP`, `THREE_WAY`, `BUFFER`, `TURNTABLE`, `OTHER`. |
-| `group` | string | no | Optional catalog grouping label (e.g. concrete sleepers, bridges). |
 | `hand` | enum | no | Branch orientation viewed from port `a`: `LEFT`, `RIGHT`, `SYMMETRIC`. |
-| `mirrorArticle` | string | no | Article number of the mirror-image counterpart in the same catalog. |
+| `mirrorRef` | `globalId` | no | Global ID of the mirror-image counterpart (e.g. `n-minitrix:14955`). |
 | `parametric` | map<number> | no | Nominal unit-suffixed numeric specs (`lengthMm`, `radiusMm`, `angleDeg`, `branchExtensionMm`, etc.). |
 | `geometry` | `trackGeometry` | yes | Canonical `ports`, `paths`, and optional `states`. |
 | `flex` | object | no | `{ pieceLengthMm, minRadiusMm }` for flexible tracks. |

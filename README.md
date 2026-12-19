@@ -19,6 +19,12 @@ OpenModelRail provides:
 5. **Extensible without breaking** — every major object accepts an `extensions` namespace, and layouts declare explicit `profiles`.
 6. **AI & Web Ready** — built with a static REST-like manifest (`api/v0.1/index.json` with SHA-256 checksums), `llms.txt` discovery file, and an interactive DE/EN catalog & reporting portal.
 
+## Format Documentation
+
+* **Human-readable handbook (EN):** [`docs/v0.1/README.md`](docs/v0.1/README.md) — [Tracks](docs/v0.1/tracks.md) · [Vehicles](docs/v0.1/vehicles.md) · [Digital & Signals](docs/v0.1/digital.md) · [Layouts](docs/v0.1/layouts.md)
+* **Deutsche Kurzübersicht:** [`docs/v0.1/README.de.md`](docs/v0.1/README.de.md)
+* **Interactive guide & coordinate diagram:** Web Portal → **Format & Docs** tab
+
 ## 4-Layer Architecture
 
 | Layer | Schema | Purpose |

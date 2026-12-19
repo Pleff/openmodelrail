@@ -701,6 +701,38 @@ code, pre, .mono {
   margin: 0;
 }
 
+.docs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.docs-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+@media (max-width: 820px) {
+  .docs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.docs-svg-diagram svg {
+  max-height: 240px;
+}
+
 .list-truncated {
   padding: 10px 12px;
   font-size: 12px;

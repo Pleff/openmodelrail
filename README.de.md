@@ -5,6 +5,12 @@
 * **Web-Portal & statische API:** <https://pleff.github.io/openmodelrail/> *(einmalig in GitHub unter Settings → Pages → Source: GitHub Actions aktivieren)*
 * **Englische Übersicht:** [README.md](README.md) · **Mitmachen:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
+## Format-Dokumentation (menschenlesbar + Beispiele)
+
+* **Deutsches Format-Handbuch:** [`docs/v0.1/README.de.md`](docs/v0.1/README.de.md)
+* **Vollständige Kapitel (EN, automatisch validierte JSON-Beispiele):** [Übersicht](docs/v0.1/README.md) · [Gleise](docs/v0.1/tracks.md) · [Fahrzeuge](docs/v0.1/vehicles.md) · [Digital & Signale](docs/v0.1/digital.md) · [Anlagen](docs/v0.1/layouts.md)
+* **Im Browser:** Web-Portal → Tab **„Format & Doku“** (inkl. Koordinatensystem-Grafik & Kopier-Buttons)
+
 ## Was steckt in v0.1?
 
 - **4-Schichten-Schema (`spec/v0.1/`):**

@@ -1,0 +1,23 @@
+# OpenModelRail (`omrail`) v0.1 – Format-Handbuch (Deutsch)
+
+Dieses Dokument bietet einen kompakten deutschen Einstieg in das offene Austauschformat **OpenModelRail (`omrail`) v0.1**. Die vollständigen Kapitel mit validierten JSON-Beispielen sind auf Englisch verfasst (damit internationale Entwickler und KI-Tools sie direkt nutzen können):
+
+* **[Englische Gesamtübersicht](README.md)** – Aufbau, IDs, Koordinatensystem, Mehrsprachigkeit, Quellen & Erweiterungen
+* **[1. Gleissysteme & Kompatibilität](tracks.md)** – Parametrische Maße, kanonische `ports`/`paths`/`states`, Bogenmathematik, Elektrik & Übergänge
+* **[2. Rollendes Material](vehicles.md)** – Explizite `units[]`, feste Verbände (`fixedConsist`), Digitalfunktionen (`F0..F68` mit semantischer `role`), `physics` & Feld-Provenienz (`prov`)
+* **[3. Digital-Hardware & Signale](digital.md)** – Decoder & CVs (mit Bitmasken), Rückmelder, Signalsysteme & Zentralen
+* **[4. Anlagenaustausch](layouts.md)** – Profile (`topology`, `digital`, `rolling-stock`, `scenery`, `construction`), Verbindungen, Blöcke, Signale, Fahrstraßen & Züge
+
+> Alle ```` ```json omrail-example ````-Blöcke in den englischen Kapiteln werden bei jedem Commit automatisch durch `tools/validate` gegen die JSON Schemas in [`spec/v0.1/`](../../spec/v0.1/) und die Geometrie-Invarianten geprüft.
+
+## Das Wichtigste in 60 Sekunden
+
+1. **4 Schichten:** *Common* (Grundlagen & Geometrie) → *Infrastruktur* (Gleise & Kompatibilität) → *Fahrzeuge & Digital-Hardware* → *Layout* (Anlagenaustausch).
+2. **Globale IDs:** `<namespace>:<artikel>`, z. B. `minitrix-n:14954` oder `de-hv:system`. Eine einzelne Einheit eines Sets adressiert man mit `/n` (ab 1), z. B. `fleischmann-n:6260006/2`.
+3. **Einheiten & Koordinaten:** Immer in **`mm`**, **`deg`**, **`km/h`**, **`g`**, **`mA`**. Mathematisches 2D-Koordinatensystem (`+x` rechts, `+y` oben, positive Winkel gegen den Uhrzeigersinn). Für SVG/Canvas: `svgY = -y`, Bogenrichtung `sweepFlag = sweepDeg >= 0 ? 0 : 1`.
+4. **Doppelte Gleisgeometrie:** Jedes Gleisstück speichert sowohl **parametrische Werte** (für Pflege & Stücklisten) als auch **kanonische `ports`/`paths`/`states`** (exakte Geraden und Kreisbögen). Fremde Gleisplaner müssen also keine herstellerspezifischen Weichenformeln nachbauen.
+5. **Explizite Fahrzeugeinheiten:** Es gibt **kein** `count`-Feld mehr. Ein 4-teiliger Triebzug besitzt genau **4 Einträge** in `units[]` (`fixedConsist: true`). Keine Handelspreise, kein `status`, kein `soldPerUnit` – reine technische Fakten unter **CC0 1.0**.
+6. **Nachvollziehbarkeit:** Jede Datei bringt ihr Quellenregister (`sources`) mit. Artikel verweisen via `src`, einzelne abweichende Felder via `prov` (z. B. `units[0].digital.interface`) auf den jeweiligen Beleg.
+7. **Erweiterbarkeit:** Eigene App-Felder gehören sauber gekapselt in `"extensions": { "meine-app": { ... } }`, damit das Kernformat stabil bleibt.
+
+Tipp: Im **[interaktiven OpenModelRail-Portal](https://pleff.github.io/openmodelrail/)** findest du unter **„Format & Doku“** eine grafische Darstellung des Koordinatensystems sowie alle Beispiele direkt zum Kopieren.

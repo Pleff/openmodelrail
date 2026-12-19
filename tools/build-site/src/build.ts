@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const SPEC_DIR = path.join(REPO_ROOT, "spec", "v0.1");
+const DOCS_DIR = path.join(REPO_ROOT, "docs", "v0.1");
 const DATA_DIR = path.join(REPO_ROOT, "data");
 const PORTAL_DIR = path.join(REPO_ROOT, "portal");
 const DIST_DIR = path.join(REPO_ROOT, "dist");
@@ -36,13 +37,27 @@ function build(): void {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   fs.mkdirSync(DIST_DIR, { recursive: true });
 
-  // 1. Copy JSON Schemas
+  // 1. Copy JSON Schemas & Markdown Documentation
   const schemas: Record<string, string> = {};
   for (const abs of collectFiles(SPEC_DIR, ".schema.json")) {
     const name = path.basename(abs);
     const dst = path.join(DIST_DIR, "schema", "v0.1", name);
     copyFileEnsureDir(abs, dst);
     schemas[name.replace(".schema.json", "")] = `./schema/v0.1/${name}`;
+  }
+
+  const docs: Record<string, string> = {};
+  for (const abs of collectFiles(DOCS_DIR, ".md")) {
+    const name = path.basename(abs);
+    const dst = path.join(DIST_DIR, "docs", "v0.1", name);
+    copyFileEnsureDir(abs, dst);
+    const key =
+      name === "README.md"
+        ? "overview"
+        : name === "README.de.md"
+          ? "overviewDe"
+          : name.replace(".md", "");
+    docs[key] = `./docs/v0.1/${name}`;
   }
 
   // 2. Copy data files into static API and assemble index + search index
@@ -208,6 +223,7 @@ function build(): void {
     generatedAt: new Date().toISOString(),
     licenseData: "CC0-1.0",
     licenseSpec: "MIT",
+    docs,
     schemas,
     tracks,
     compatibility,
@@ -243,6 +259,9 @@ function build(): void {
     "## Entry Points",
     "- [API Manifest (JSON)](./api/v0.1/index.json): Complete catalog index with counts, URLs, and SHA-256 checksums.",
     "- [Search Index (JSON)](./data/search-index.json): Compact client-side index across all tracks, vehicles, digital items, and layouts.",
+    "",
+    "## Human-Readable Format Documentation",
+    ...Object.entries(docs).map(([k, u]) => `- [${k}](${u})`),
     "",
     "## JSON Schemas (Draft 2020-12)",
     ...Object.entries(schemas).map(([k, u]) => `- [${k}](${u})`),

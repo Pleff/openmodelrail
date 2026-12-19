@@ -1,3 +1,4 @@
+import { renderDocsTab } from "./docs.js";
 import { applyStaticTranslations, getLang, setLang, t } from "./i18n.js";
 import { initReportModal, openReportModal, type ReportFieldOption } from "./report.js";
 import { renderLayoutSvg, renderTrackSvg, type LayoutDoc, type TrackItem } from "./svg.js";
@@ -1094,6 +1095,7 @@ function wireTabs(): void {
       });
       if (target === "digital") void loadDigitalTab();
       if (target === "layouts") void loadLayoutsTab();
+      if (target === "docs") renderDocsTab();
       if (target === "api") renderApiTab();
     });
   });
@@ -1158,6 +1160,7 @@ async function init(): Promise<void> {
           const vItem = searchIndex.vehicles.find((x) => x.id === selectedVehicleId);
           if (vItem) void showVehicleDetail(vItem.catalogId, vItem.id);
         }
+        renderDocsTab();
       }
     });
   });

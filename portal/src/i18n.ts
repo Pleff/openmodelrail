@@ -14,6 +14,7 @@ const DICT: Record<string, { de: string; en: string }> = {
   tabVehicles: { de: "Fahrzeuge", en: "Vehicles" },
   tabDigital: { de: "Digital & Signale", en: "Digital & Signals" },
   tabLayouts: { de: "Anlagen", en: "Layouts" },
+  tabDocs: { de: "Format & Doku", en: "Format & Docs" },
   tabApi: { de: "API & KI", en: "API & AI" },
   searchTrack: {
     de: "Artikel, Name, Code oder Alias suchen…",

@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import {
+  checkDigitalCatalog,
   checkLayout,
+  checkTrackCatalog,
   checkTrackGeometry,
   checkVehicleCatalog,
   createAjv,
@@ -196,4 +199,48 @@ test("rejects unresolved vehicle id and dangling buildingId in layout", () => {
   );
   assert.ok(errs.some((e) => e.message.includes("unresolved vehicle id 'minitrix-n:99999'")));
   assert.ok(errs.some((e) => e.message.includes("unknown buildingId 'gb-missing'")));
+});
+
+test("all json omrail-example blocks in docs/v0.1/*.md pass schema and semantic validation", () => {
+  const docsDir = path.join(REPO_ROOT, "docs", "v0.1");
+  const ajv = createAjv(SPEC_DIR);
+  const mdFiles = fs.readdirSync(docsDir).filter((f) => f.endsWith(".md")).sort();
+
+  const knownTrackIds = new Set<string>();
+  const knownVehicleIds = new Set<string>();
+  for (const rel of ["data/tracks/minitrix-n.omrail.json"]) {
+    const d = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, rel), "utf8"));
+    for (const it of d.items) knownTrackIds.add(it.id);
+  }
+  for (const rel of ["data/vehicles/minitrix-n.omrail.json"]) {
+    const d = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, rel), "utf8"));
+    for (const a of d.articles) knownVehicleIds.add(a.id);
+  }
+
+  const re = /```json omrail-example\r?\n([\s\S]*?)```/g;
+  const errors: Array<{ file: string; message: string }> = [];
+  let exampleCount = 0;
+
+  for (const file of mdFiles) {
+    const content = fs.readFileSync(path.join(docsDir, file), "utf8");
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(content)) !== null) {
+      exampleCount++;
+      const label = `docs/v0.1/${file}#${exampleCount}`;
+      const doc = JSON.parse(m[1]) as Record<string, unknown>;
+      errors.push(...validateDocumentSchema(ajv, doc, label));
+      if (doc.kind === "track-system") {
+        checkTrackCatalog(doc, label, errors);
+      } else if (doc.kind === "vehicle-catalog") {
+        checkVehicleCatalog(doc, label, errors);
+      } else if (doc.kind === "digital-catalog") {
+        checkDigitalCatalog(doc, label, errors);
+      } else if (doc.kind === "layout") {
+        checkLayout(doc, label, knownTrackIds, errors, knownVehicleIds);
+      }
+    }
+  }
+
+  assert.ok(exampleCount >= 6, `Expected at least 6 omrail-example blocks, found ${exampleCount}`);
+  assert.equal(errors.length, 0, JSON.stringify(errors, null, 2));
 });

@@ -146,6 +146,38 @@
         }
       }
     },
+    "groups": {
+      "type": "array",
+      "description": "Named logical track groups independent of elevation levels (e.g. Hidden Yard, Main Station). A track may belong to multiple groups simultaneously.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "trackIds"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Unique group identifier within the layout (e.g. gr1)."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Human-readable group name (e.g. Main Oval, Hidden Yard)."
+          },
+          "colorHex": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "description": "Optional display accent color as 6-digit hex code (e.g. #2563eb)."
+          },
+          "trackIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 },
+            "description": "List of placed track IDs belonging to this group."
+          }
+        }
+      }
+    },
     "customTracks": {
       "type": "array",
       "items": { "$ref": "track-system.schema.json#/$defs/trackItem" },
@@ -167,8 +199,13 @@
       "items": {
         "type": "object",
         "required": ["trackId", "heightMm"],
-        "additionalProperties": true,
+        "additionalProperties": false,
         "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional unique identifier for this elevation constraint (e.g. h1)."
+          },
           "trackId": {
             "type": "string",
             "minLength": 1,
@@ -177,6 +214,16 @@
           "port": {
             "type": "string",
             "description": "Optional port ID on trackId where heightMm applies."
+          },
+          "pathIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Optional 0-based path index on trackId along which offsetMm is measured (default 0)."
+          },
+          "offsetMm": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional arc-length distance in millimeters from the path start port to this elevation point."
           },
           "heightMm": {
             "type": "number",
@@ -382,10 +429,6 @@
         "turntableBridgeDeg": {
           "type": "number",
           "description": "Current local rotation angle of the turntable bridge in degrees."
-        },
-        "group": {
-          "type": "string",
-          "description": "Optional logical group identifier bundling related tracks together."
         },
         "extensions": {
           "$ref": "common.schema.json#/$defs/extensions",

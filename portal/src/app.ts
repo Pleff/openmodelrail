@@ -997,6 +997,10 @@ async function showLayout(url: string): Promise<void> {
       gaugeMm: number;
       profiles: string[];
       catalogRefs?: string[];
+      levels?: Array<{ id?: string; name: string; heightMm: number }>;
+      groups?: Array<{ id: string; name: string; colorHex?: string; trackIds: string[] }>;
+      heightPoints?: Array<{ id?: string; trackId: string; heightMm: number }>;
+      clearances?: Array<{ id?: string; upperTrackId: string; lowerTrackId: string; clearanceMm: number }>;
       digital?: {
         isolations?: Array<unknown>;
         feeders?: string[];
@@ -1043,6 +1047,57 @@ async function showLayout(url: string): Promise<void> {
       </div>
 
       <div class="svg-box svg-layout">${renderLayoutSvg(layout, lookup)}</div>
+
+      ${
+        (layout.levels?.length ?? 0) > 0 ||
+        (layout.groups?.length ?? 0) > 0 ||
+        (layout.heightPoints?.length ?? 0) > 0 ||
+        (layout.clearances?.length ?? 0) > 0
+          ? `<div class="api-grid" style="margin-bottom:14px">
+              ${
+                layout.levels && layout.levels.length > 0
+                  ? `<div>
+                      <h3>${esc(t("levels"))}</h3>
+                      <table class="kv-table">
+                        <tbody>${layout.levels
+                          .map(
+                            (lvl) =>
+                              `<tr><th>${esc(lvl.name)}${lvl.id ? ` <span class="mono" style="font-weight:400">(${esc(lvl.id)})</span>` : ""}</th><td class="mono">${esc(lvl.heightMm)} mm</td></tr>`
+                          )
+                          .join("")}</tbody>
+                      </table>
+                    </div>`
+                  : ""
+              }
+              ${
+                layout.groups && layout.groups.length > 0
+                  ? `<div>
+                      <h3>${esc(t("groups"))}</h3>
+                      <div class="pill-row">${layout.groups
+                        .map(
+                          (g) =>
+                            `<span class="pill" style="${g.colorHex ? `border-left:4px solid ${esc(g.colorHex)};padding-left:7px` : ""}">${esc(g.name)} <span class="mono">(${g.trackIds.length})</span></span>`
+                        )
+                        .join("")}</div>
+                    </div>`
+                  : ""
+              }
+              ${
+                (layout.heightPoints?.length ?? 0) > 0 || (layout.clearances?.length ?? 0) > 0
+                  ? `<div>
+                      <h3>${esc(t("heightPoints"))} / ${esc(t("clearances"))}</h3>
+                      <table class="kv-table">
+                        <tbody>
+                          ${layout.heightPoints?.length ? `<tr><th>${esc(t("heightPoints"))}</th><td class="mono">${layout.heightPoints.length}</td></tr>` : ""}
+                          ${layout.clearances?.length ? `<tr><th>${esc(t("clearances"))}</th><td class="mono">${layout.clearances.length}</td></tr>` : ""}
+                        </tbody>
+                      </table>
+                    </div>`
+                  : ""
+              }
+            </div>`
+          : ""
+      }
 
       <div class="api-grid">
         ${

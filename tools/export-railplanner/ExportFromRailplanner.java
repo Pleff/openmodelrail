@@ -963,6 +963,27 @@ public final class ExportFromRailplanner {
             }
             out.put("levels", levelsOut);
         }
+        if (plan.get("groups") instanceof List<?> grps && !grps.isEmpty()) {
+            List<Object> groupsOut = new ArrayList<>();
+            for (Object go : grps) {
+                Map<String, Object> gm = (Map<String, Object>) go;
+                Map<String, Object> gOut = new LinkedHashMap<>();
+                gOut.put("id", gm.get("id"));
+                gOut.put("name", gm.get("name"));
+                if (gm.get("color") instanceof String c && c.matches("#[0-9a-fA-F]{6}")) {
+                    gOut.put("colorHex", c.toLowerCase(Locale.ROOT));
+                }
+                List<String> tids = new ArrayList<>();
+                if (gm.get("trackIds") instanceof List<?> rawTids) {
+                    for (Object tid : rawTids) {
+                        if (tid != null && !String.valueOf(tid).isBlank()) tids.add(String.valueOf(tid));
+                    }
+                }
+                gOut.put("trackIds", tids);
+                groupsOut.add(gOut);
+            }
+            out.put("groups", groupsOut);
+        }
         if (!customTracksOut.isEmpty()) {
             out.put("customTracks", customTracksOut);
         }
@@ -1036,7 +1057,6 @@ public final class ExportFromRailplanner {
                 } catch (RuntimeException ignored) {
                 }
             }
-            if (t.get("group") instanceof String g && !g.isBlank()) pt.put("group", g);
             tracksOut.add(pt);
         }
         out.put("tracks", tracksOut);

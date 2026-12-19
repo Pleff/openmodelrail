@@ -342,6 +342,24 @@ test("rejects duplicate guid, unknown levelId, heightPoints trackId, and invalid
   assert.ok(errs.some((e) => e.message.includes("upperTrackId and lowerTrackId must differ")));
 });
 
+test("rejects duplicate group id and unknown trackId in layout groups", () => {
+  const errs: Array<{ file: string; message: string }> = [];
+  checkLayout(
+    {
+      tracks: [{ id: "t1", trackRef: "minitrix-n:14904" }],
+      groups: [
+        { id: "gr1", name: "Main", trackIds: ["t1", "t-missing"] },
+        { id: "gr1", name: "Dup", trackIds: ["t1"] },
+      ],
+    },
+    "layout.omrail.json",
+    new Set(["minitrix-n:14904"]),
+    errs
+  );
+  assert.ok(errs.some((e) => e.message.includes("unknown trackId 't-missing'")));
+  assert.ok(errs.some((e) => e.message.includes("duplicate group id 'gr1'")));
+});
+
 test("all json omrail-example blocks in docs/v0.1/*.md pass schema and semantic validation", () => {
   const docsDir = path.join(REPO_ROOT, "docs", "v0.1");
   const ajv = createAjv(SPEC_DIR);

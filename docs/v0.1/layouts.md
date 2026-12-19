@@ -23,6 +23,7 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 
 * **`catalogRefs`:** List of track system IDs used by `tracks[].trackRef` (e.g. `["minitrix-n", "peco-code55-n"]`).
 * **`board`:** Rectangular bounding area `{ xMm, yMm, widthMm, depthMm }` plus optional polygon `outline`.
+* **`levels` & `groups`:** Named elevation levels (`heightMm` relative to `0 mm`) and independent logical track groups (`id`, `name`, optional `colorHex`, `trackIds[]`; a track may belong to multiple groups).
 * **`customTracks`:** Embedded `trackItem` definitions using the `custom:` namespace so layouts with homemade/custom geometry stay 100% self-contained.
 * **`tracks`:** Placed instances referencing a `trackRef` plus `pose: { x, y, headingDeg }`. Optional fields handle bent straights (`bendDeg`), adjustable straights (`lengthMm`), flex tracks (`flexPoints`, `flexEndHeadingDeg`), and turntables (`turntableExitsDeg`, `turntableBridgeDeg`).
 * **`connections`:** Explicit graph edges connecting `{ trackId, port }` pairs.
@@ -51,10 +52,11 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `catalogRefs` | slug[] | no | External track system IDs referenced by `tracks[].trackRef`. |
 | `board` | object | no | `{ xMm, yMm, widthMm, depthMm, outline? }` — baseboard footprint in world mm (`outline` is optional polygon `vec2[]`). |
 | `levels` | object[] | no | Named elevation levels `{ id?, name, heightMm }` relative to `0 mm`. |
+| `groups` | object[] | no | Named logical track groups `{ id, name, colorHex?, trackIds[] }` independent of elevation levels (a track may belong to multiple groups). |
 | `customTracks` | `trackItem[]` | no | Embedded self-contained custom track definitions (`custom:<article>`). |
 | `tracks` | `placedTrack[]` | yes | All placed track instances. |
 | `connections` | `connection[]` | no | Explicit `{ a: trackEnd, b: trackEnd }` joint edges. |
-| `heightPoints` | object[] | no | Elevation constraints with `trackId`, optional `port`, `heightMm`, and optional `locked` (`true` prevents automatic grade smoothing). |
+| `heightPoints` | object[] | no | Elevation constraints (`additionalProperties: false`): `id`, `trackId`, `port`, `pathIndex` (0-based), `offsetMm` (distance from path start), `heightMm`, and `locked` (`true` prevents automatic grade smoothing). |
 | `clearances` | object[] | no | Optional vertical clearance check points where an upper track crosses over a lower track: `{ id?, upperTrackId, lowerTrackId, at, clearanceMm, minRequiredMm? }`. |
 | `digital` | `digitalLayer` | no | Wiring, occupancy blocks, signals, turnouts, and routes. |
 | `trains` | `train[]` | no | Configured train consists, DCC addresses, and schedules. |
@@ -81,7 +83,6 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `tracks[].flexEndHeadingDeg` | number | no | Optional constrained exit heading (local deg) at flex-track end. |
 | `tracks[].turntableExitsDeg` | number[] | no | Active local rim exit angles (deg) on a placed turntable. |
 | `tracks[].turntableBridgeDeg` | number | no | Current local rotation angle (deg) of the turntable bridge. |
-| `tracks[].group` | string | no | Optional logical group ID bundling related tracks together. |
 | `tracks[].extensions` | object | no | App-specific extension data. |
 
 ### `digital` Layer (`digitalLayer`)
@@ -133,6 +134,9 @@ This example embeds both a `custom:` straight track and a cubic `bezier` flex tr
   "levels": [
     { "id": "L0", "name": "Base Level", "heightMm": 0 },
     { "id": "L1", "name": "Overpass Level", "heightMm": 45 }
+  ],
+  "groups": [
+    { "id": "gr1", "name": "Station Main", "colorHex": "#2563eb", "trackIds": ["t1", "t2"] }
   ],
   "customTracks": [
     {
@@ -225,6 +229,9 @@ This example embeds both a `custom:` straight track and a cubic `bezier` flex tr
       "a": { "trackId": "t1", "port": "b" },
       "b": { "trackId": "t2", "port": "a" }
     }
+  ],
+  "heightPoints": [
+    { "id": "h1", "trackId": "t2", "pathIndex": 0, "offsetMm": 50, "heightMm": 1.25 }
   ],
   "clearances": [
     {

@@ -188,6 +188,14 @@ export function validateOmrailClient(doc: Record<string, unknown>): string[] {
       if (!placedIds.has(cl.lowerTrackId)) errs.push(`clearance: unknown lowerTrackId '${cl.lowerTrackId}'.`);
       if (cl.upperTrackId === cl.lowerTrackId) errs.push(`clearance: upperTrackId and lowerTrackId must differ ('${cl.upperTrackId}').`);
     }
+    const groupIds = new Set<string>();
+    for (const g of (doc.groups as Array<{ id: string; trackIds: string[] }> | undefined) ?? []) {
+      if (groupIds.has(g.id)) errs.push(`group: duplicate id '${g.id}'.`);
+      groupIds.add(g.id);
+      for (const tid of g.trackIds ?? []) {
+        if (!placedIds.has(tid)) errs.push(`group '${g.id}': unknown trackId '${tid}'.`);
+      }
+    }
   }
   return errs;
 }

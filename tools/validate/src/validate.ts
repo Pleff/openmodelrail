@@ -530,6 +530,24 @@ export function checkLayout(
       });
     }
   }
+  const groups = (doc.groups as Array<{ id: string; trackIds: string[] }> | undefined) ?? [];
+  const groupIds = new Set<string>();
+  for (let i = 0; i < groups.length; i++) {
+    const g = groups[i];
+    if (groupIds.has(g.id)) {
+      errors.push({ file: fileLabel, message: `groups[${i}]: duplicate group id '${g.id}'` });
+    }
+    groupIds.add(g.id);
+    for (let j = 0; j < g.trackIds.length; j++) {
+      const tid = g.trackIds[j];
+      if (!placedIds.has(tid)) {
+        errors.push({
+          file: fileLabel,
+          message: `groups['${g.id}'].trackIds[${j}]: unknown trackId '${tid}'`,
+        });
+      }
+    }
+  }
   const digital = doc.digital as Record<string, unknown> | undefined;
   const blockIds = new Set<string>();
   if (digital) {

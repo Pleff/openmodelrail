@@ -76,7 +76,6 @@ export interface OmrailPlacedTrack {
   structure?: "SURFACE" | "BRIDGE" | "TUNNEL" | "HIDDEN";
   segments?: OmrailSegment[];
   lengthMm?: number;
-  group?: string;
 }
 
 export interface OmrailBlock {

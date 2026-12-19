@@ -1,8 +1,11 @@
 # OpenModelRail (`omrail`)
 
+> [!WARNING]
+> **Under Development (Pre-release Draft)** — Schemas, field names, catalog IDs, and data structures are actively evolving and **may change without notice**. Please do not rely on this draft as a stable production API yet.
+
 **OpenModelRail (`omrail`)** is an open, machine- and AI-readable data standard and curated baseline dataset for model railway software — covering **track systems**, **rolling stock**, **digital control hardware**, and **layout exchange**.
 
-> **Status:** `v0.1` (early draft / baseline seeded with Spur N / 1:160 data)  
+> **Status:** `v0.1` (Under Development — unstable draft; breaking changes expected)  
 > **Web Portal & Static API:** <https://pleff.github.io/openmodelrail/> *(enable GitHub Pages → Source: GitHub Actions)*  
 > **Deutsche Einführung:** [README.de.md](README.de.md) · **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
 

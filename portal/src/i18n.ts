@@ -5,6 +5,14 @@ const DICT: Record<string, { de: string; en: string }> = {
     de: "Offene Datenbasis für Gleise, Fahrzeuge, Digitaltechnik & Anlagen",
     en: "Open data standard for tracks, rolling stock, digital hardware & layouts",
   },
+  devBadge: {
+    de: "In Entwicklung",
+    en: "Under Development",
+  },
+  devBanner: {
+    de: "In Entwicklung (Entwurf v0.1) – Schemas, Feldnamen und Datenstruktur können sich noch jederzeit ohne Vorankündigung ändern.",
+    en: "Under Development (Draft v0.1) — Schemas, field names, and data structures are still evolving and may change without notice.",
+  },
   reportMissing: { de: "Fehlenden Artikel vorschlagen", en: "Suggest missing item" },
   reportError: { de: "Fehler melden", en: "Report error" },
   copyJson: { de: "JSON kopieren", en: "Copy JSON" },

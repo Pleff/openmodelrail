@@ -1,5 +1,8 @@
 # OpenModelRail (`omrail`) – Deutsche Einführung
 
+> [!WARNING]
+> **In Entwicklung (Vorab-Entwurf)** – Schemas, Feldnamen, Katalog-IDs und Datenstrukturen befinden sich noch im aktiven Umbau und **können sich jederzeit ohne Vorankündigung ändern**. Bitte noch nicht als stabile Produktiv-Schnittstelle einbinden.
+
 **OpenModelRail (`omrail`)** ist ein offenes, maschinen- und KI-lesbares Austauschformat sowie eine kuratierte Datenbasis für Modellbahn-Software – für **Gleissysteme**, **rollendes Material**, **Digital-Hardware/Signale** und den **Austausch ganzer Anlagen**.
 
 * **Web-Portal & statische API:** <https://pleff.github.io/openmodelrail/> *(einmalig in GitHub unter Settings → Pages → Source: GitHub Actions aktivieren)*
@@ -21,7 +24,7 @@
 - **Startdaten (`data/`):**
   - 8 Gleissysteme (**409 Artikel**): 7 Spur-N-Systeme (`2L-DC`) + **Märklin C-Gleis H0 (`3L-AC`, 38 Artikel)** + Kompatibilitätsmatrix.
   - 2 Vorbild-Kataloge (`de-rail` + `ch-at-rail`: **55 Baureihen** mit Achsfolge, LüP, Vmax & SVG-Seitenansichten).
-  - 2 Spur-N-Fahrzeugkataloge (**2.162 Artikel**) mit Quellenregister und Feld-Provenienz.
+  - 3 Fahrzeugkataloge (**2.885 Artikel**: 2× Spur N + 1× Märklin H0) mit Quellenregister und Feld-Provenienz.
   - Erste Digital-Referenzen (DB-H/V-Signalsystem, NMRA-DCC-Basis-CVs, Belegtmelder-Vorlagen).
   - 2 Referenz-Anlagen im `omrail`-Format.
 - **Interaktives Web-Portal (`portal/` + `tools/build-site/`):**

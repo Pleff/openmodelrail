@@ -1,5 +1,8 @@
 # OpenModelRail (`omrail`) v0.1 – Format-Handbuch (Deutsch)
 
+> [!WARNING]
+> **In Entwicklung (Entwurf v0.1)** – Schemas, Feldnamen, Katalog-IDs und Datenstrukturen befinden sich noch im aktiven Umbau und **können sich jederzeit ohne Vorankündigung ändern**. Bitte noch nicht als stabile Produktiv-Schnittstelle verwenden.
+
 Dieses Dokument bietet einen kompakten deutschen Einstieg in das offene Austauschformat **OpenModelRail (`omrail`) v0.1**. Die vollständigen Kapitel mit validierten JSON-Beispielen sind auf Englisch verfasst (damit internationale Entwickler und KI-Tools sie direkt nutzen können):
 
 * **[Englische Gesamtübersicht](README.md)** – Aufbau, IDs, Koordinatensystem, Mehrsprachigkeit, Quellen & Erweiterungen

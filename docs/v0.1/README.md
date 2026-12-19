@@ -1,5 +1,8 @@
 # OpenModelRail (`omrail`) v0.1 — Format Specification
 
+> [!WARNING]
+> **Under Development (Draft v0.1)** — Schemas, field names, catalog IDs, and data structures are still evolving and **may change without notice**. Do not rely on this draft as a stable contract yet.
+
 > **Human-readable handbook** for the **OpenModelRail (`omrail`) v0.1** open data standard.  
 > **Machine-readable schemas:** [`spec/v0.1/`](../../spec/v0.1/) (JSON Schema Draft 2020-12)  
 > **Deutsche Übersicht:** [README.de.md](README.de.md)

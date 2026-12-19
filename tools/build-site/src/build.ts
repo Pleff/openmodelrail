@@ -355,6 +355,7 @@ function build(): void {
 
   const indexObj = {
     omrail: "0.1.0",
+    status: "under-development",
     generatedAt: new Date().toISOString(),
     licenseData: "CC0-1.0",
     licenseSpec: "MIT",
@@ -391,6 +392,8 @@ function build(): void {
     "# OpenModelRail (omrail) v0.1",
     "",
     "> Open, machine- and AI-readable data standard and CC0 1.0 dataset for model railway track systems, rolling stock, digital hardware (decoders, CVs, feedback modules, signal systems), and layout exchange.",
+    ">",
+    "> Status: UNDER DEVELOPMENT (Draft v0.1) — Schemas, field names, and catalog IDs may still change without notice.",
     "",
     "## Key Conventions for AI & Developers",
     "- Units: millimeters (`mm`), degrees (`deg`), kilometers per hour (`km/h`).",

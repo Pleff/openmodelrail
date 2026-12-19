@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.1",
+  "revision": "2026.12.20.1",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -6550,6 +6550,81 @@
     "vmax-baureihe": {
       "type": "DERIVED",
       "title": "Vmax aus der Baureihe des Vorbilds (tools/vehicles/vmax-baureihen.json)"
+    },
+    "rq-baureihe": {
+      "type": "DERIVED",
+      "title": "Baureihe aus Artikelbezeichnung und Katalogkontext, Abgleich mit Vorbild-ID",
+      "url": "https://github.com/Pleff/openmodelrail/blob/b74c5bd5c3f9b39cd2f2f7e4829aa1a3e60e2cab/data/vehicles/n-minitrix.omrail.json"
+    },
+    "rq-art-16582": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-minitrix:16582",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_16582.html?shareSocial=1"
+    },
+    "rq-art-16585": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-minitrix:16585",
+      "url": "https://www.menzels-lokschuppen.de/trix-16585-k-w-st-e-dampflok-g12-ep-1"
+    },
+    "rq-art-16005": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-minitrix:16005",
+      "url": "https://www.modellbahn-fokus.de/product/N/Minitrix/E-Lok/2-276-0-005001-293642-0-de-14-4-2-0-0-0-0-trix/index.html"
+    },
+    "rq-art-16031": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-minitrix:16031",
+      "url": "https://gleis11-muenchen-shop.mhi.de/PRODUKTE/Dampflokomotive-Baureihe-003.htm?ProdNr=MINITRIX_16031&a=article&p=1036"
+    },
+    "rq-art-16388": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-minitrix:16388",
+      "url": "https://berlinski-dortmund-shop.mhi.de/PRODUKTE/Dampflokomotive-Baureihe-038.htm?ProdNr=MINITRIX_16388&a=article&p=1036"
+    },
+    "rq-art-16691": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-minitrix:16691",
+      "url": "https://spur-n.digital/MT16691.php"
+    },
+    "rq-art-16701": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-minitrix:16701",
+      "url": "https://www.marklin.gr/media/pdf/Catalogs/TRIX/13-2.pdf#page=71"
+    },
+    "rq-art-16240": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-minitrix:16240",
+      "url": "https://citytoys.de/Minitrix_Neuheiten_2024.pdf#page=37"
+    },
+    "rq-br-248": {
+      "type": "DERIVED",
+      "title": "BR 248 – Zweikraftbetrieb als HYBRID",
+      "url": "https://dampflok-bilder.jimdofree.com/deutsche-diesellokomotiven/deutsche-bahn/vectron-de-dm/"
+    },
+    "rq-art-16248": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-minitrix:16248",
+      "url": "https://www.lokmuseum.de/shopartikel.php?SArt=10033415"
+    },
+    "rq-art-16249": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-minitrix:16249",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_16249.html"
+    },
+    "rq-br-249": {
+      "type": "DERIVED",
+      "title": "BR 249 – Zweikraftbetrieb als HYBRID",
+      "url": "https://dampflok-bilder.jimdofree.com/deutsche-diesellokomotiven/deutsche-bahn/vectron-de-dm/"
+    },
+    "rq-art-16873": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-minitrix:16873",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_16873.html"
+    },
+    "rq-nummer": {
+      "type": "DERIVED",
+      "title": "Betriebsnummer aus dem vorhandenen Artikelnamen",
+      "url": "https://github.com/Pleff/openmodelrail/blob/b74c5bd5c3f9b39cd2f2f7e4829aa1a3e60e2cab/data/vehicles/n-minitrix.omrail.json"
     }
   },
   "articles": [
@@ -6872,7 +6947,9 @@
                 "role": "SHUNTING_MODE"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:g-12",
+          "minRadiusMm": 192
         }
       ],
       "src": "minitrix-neuheiten-2017",
@@ -6884,7 +6961,9 @@
         "units[0].kind": "minitrix-einzelrecherche",
         "units[0].lighting": "minitrix-einzelrecherche",
         "units[0].traction": "minitrix-einzelrecherche",
-        "units[0].vmaxKmh": "minitrix-einzelrecherche"
+        "units[0].vmaxKmh": "minitrix-einzelrecherche",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].minRadiusMm": "rq-art-16582"
       },
       "docs": [
         "trix-anleitung-16582"
@@ -6899,7 +6978,7 @@
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
-            "K.P.E.V."
+            "K.W.St.E."
           ],
           "eras": [
             "I"
@@ -6914,13 +6993,20 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next14"
-          }
+          },
+          "prototypeRef": "rail-plus:g-12",
+          "runningNumber": "1930",
+          "powered": true
         }
       ],
       "src": "minitrix-einzelrecherche",
       "prov": {
         "units[0].digital.decoder": "trix-16585",
-        "units[0].lighting": "trix-16585"
+        "units[0].lighting": "trix-16585",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-art-16585",
+        "units[0].powered": "rq-art-16585",
+        "units[0].railways": "rq-art-16585"
       },
       "docs": [
         "trix-anleitung-16585"
@@ -13721,7 +13807,10 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "14pol"
-          }
+          },
+          "prototypeRef": "rail-plus:bb-22200",
+          "runningNumber": "BB 22270",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2018",
@@ -13730,7 +13819,10 @@
         "units[0].digital.interface": "trix-16005",
         "units[0].digital.decoder": "trix-16005",
         "units[0].lighting": "trix-16005",
-        "units[0].vmaxKmh": "minitrix-einzelrecherche"
+        "units[0].vmaxKmh": "minitrix-einzelrecherche",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-art-16005",
+        "units[0].powered": "rq-art-16005"
       },
       "docs": [
         "trix-anleitung-16005"
@@ -13796,13 +13888,15 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "14pol"
-          }
+          },
+          "prototypeRef": "rail-plus:ns-1600"
         }
       ],
       "src": "minitrix-einzelrecherche",
       "prov": {
         "units[0].digital.interface": "trix-16009",
-        "units[0].digital.decoder": "trix-16009"
+        "units[0].digital.decoder": "trix-16009",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16009"
@@ -14140,7 +14234,9 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "prototypeRef": "de-rail:br-03",
+          "runningNumber": "003 268-0"
         }
       ],
       "src": "minitrix-neuheiten-2019",
@@ -14148,7 +14244,9 @@
         "units[0].digital.functions": "trix-16031",
         "units[0].digital.protocols": "trix-16031",
         "units[0].digital.decoder": "trix-16031",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-art-16031"
       },
       "docs": [
         "trix-anleitung-16031"
@@ -15134,14 +15232,18 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "prototypeRef": "de-rail:br-150",
+          "runningNumber": "150 012-3"
         }
       ],
       "src": "minitrix-neuheiten-2017",
       "prov": {
         "units[0].digital.functions": "trix-16155",
         "units[0].digital.decoder": "trix-16155",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       },
       "docs": [
         "trix-anleitung-16155"
@@ -17840,7 +17942,10 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "prototypeRef": "de-rail:br-38",
+          "runningNumber": "038 357-0",
+          "powered": true
         }
       ],
       "src": "minitrix-herbstneuheiten-2021",
@@ -17848,7 +17953,10 @@
         "units[0].digital.functions": "trix-16388",
         "units[0].digital.protocols": "trix-16388",
         "units[0].digital.decoder": "trix-16388",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-art-16388",
+        "units[0].powered": "rq-art-16388"
       },
       "docs": [
         "trix-anleitung-16388"
@@ -19168,7 +19276,9 @@
                 "role": "PANTOGRAPH"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:bb-9200",
+          "runningNumber": "BB 9291"
         }
       ],
       "src": "minitrix-neuheiten-2018",
@@ -19178,7 +19288,9 @@
         "units[0].digital.protocols": "trix-16691",
         "units[0].digital.decoder": "trix-16691",
         "units[0].lighting": "minitrix-einzelrecherche",
-        "units[0].vmaxKmh": "minitrix-einzelrecherche"
+        "units[0].vmaxKmh": "minitrix-einzelrecherche",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-art-16691"
       },
       "docs": [
         "trix-anleitung-16691"
@@ -19314,7 +19426,8 @@
                 "role": "PANTOGRAPH"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:bb-9200"
         }
       ],
       "src": "minitrix-neuheiten-2019",
@@ -19322,7 +19435,8 @@
         "units[0].digital.functions": "trix-16692",
         "units[0].digital.protocols": "trix-16692",
         "units[0].digital.decoder": "trix-16692",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16692"
@@ -19467,7 +19581,8 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:bb-9200"
         }
       ],
       "src": "minitrix-neuheiten-2022",
@@ -19475,7 +19590,8 @@
         "units[0].digital.functions": "trix-16693",
         "units[0].digital.protocols": "trix-16693",
         "units[0].digital.decoder": "trix-16693",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16693"
@@ -19620,7 +19736,8 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:bb-9200"
         }
       ],
       "src": "minitrix-herbstneuheiten-2022",
@@ -19628,7 +19745,8 @@
         "units[0].digital.functions": "trix-16694",
         "units[0].digital.protocols": "trix-16694",
         "units[0].digital.decoder": "trix-16694",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16694"
@@ -19657,14 +19775,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next14"
-          }
+          },
+          "prototypeRef": "rail-plus:bb-67400"
         }
       ],
       "src": "minitrix-herbstneuheiten-2016",
       "prov": {
         "units[0].digital.decoder": "trix-16703",
         "units[0].lighting": "trix-16703",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16703"
@@ -23648,14 +23768,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "14pol"
-          }
+          },
+          "prototypeRef": "rail-plus:bb-9200"
         }
       ],
       "src": "minitrix-neuheiten-2023",
       "prov": {
         "units[0].digital.interface": "trix-16695",
         "units[0].digital.decoder": "trix-16695",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16695"
@@ -24562,7 +24684,8 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "OWN"
-          }
+          },
+          "prototypeRef": "rail-plus:br-285"
         }
       ],
       "src": "minitrix-neuheiten-2010",
@@ -24570,7 +24693,8 @@
         "units[0].digital.interface": "trix-12284",
         "units[0].digital.decoder": "trix-12284",
         "units[0].lighting": "trix-12284",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-12284"
@@ -24668,7 +24792,8 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "OWN"
-          }
+          },
+          "prototypeRef": "rail-plus:bb-22200"
         }
       ],
       "src": "minitrix-neuheiten-2012",
@@ -24676,7 +24801,8 @@
         "units[0].digital.interface": "trix-12295",
         "units[0].digital.decoder": "trix-12295",
         "units[0].lighting": "trix-12295",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-12295"
@@ -25128,7 +25254,8 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "14pol"
-          }
+          },
+          "prototypeRef": "rail-plus:ns-1600"
         }
       ],
       "src": "minitrix-neuheiten-2013",
@@ -25136,7 +25263,8 @@
         "units[0].digital.interface": "trix-16002",
         "units[0].digital.decoder": "trix-16002",
         "units[0].lighting": "trix-16002",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16002"
@@ -25236,7 +25364,8 @@
               "SX"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "rail-plus:bb-22200"
         }
       ],
       "src": "minitrix-neuheiten-2014",
@@ -25244,7 +25373,8 @@
         "units[0].digital.protocols": "trix-16004",
         "units[0].digital.decoder": "trix-16004",
         "units[0].lighting": "trix-16004",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       }
     },
     {
@@ -25272,7 +25402,8 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "14pol"
-          }
+          },
+          "prototypeRef": "rail-plus:ns-1600"
         }
       ],
       "src": "minitrix-neuheiten-2025",
@@ -25280,7 +25411,8 @@
         "units[0].digital.interface": "trix-16007",
         "units[0].digital.decoder": "trix-16007",
         "units[0].lighting": "trix-16007",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16007"
@@ -27340,7 +27472,7 @@
       "units": [
         {
           "kind": "LOCO",
-          "traction": "ELECTRIC",
+          "traction": "HYBRID",
           "eras": [
             "VI"
           ],
@@ -27503,7 +27635,10 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:br-248",
+          "runningNumber": "248 040",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2024",
@@ -27511,7 +27646,11 @@
         "units[0].digital.functions": "trix-16240",
         "units[0].digital.protocols": "trix-16240",
         "units[0].digital.decoder": "trix-16240",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-art-16240",
+        "units[0].powered": "rq-art-16240",
+        "units[0].traction": "rq-br-248"
       },
       "docs": [
         "trix-anleitung-16240"
@@ -27524,7 +27663,7 @@
       "units": [
         {
           "kind": "LOCO",
-          "traction": "ELECTRIC",
+          "traction": "HYBRID",
           "railways": [
             "RP"
           ],
@@ -27690,7 +27829,10 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:br-248",
+          "runningNumber": "248 002-8",
+          "powered": true
         }
       ],
       "src": "minitrix-herbstneuheiten-2022",
@@ -27698,7 +27840,11 @@
         "units[0].digital.functions": "trix-16248",
         "units[0].digital.protocols": "trix-16248",
         "units[0].digital.decoder": "trix-16248",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-art-16248",
+        "units[0].powered": "rq-art-16248",
+        "units[0].traction": "rq-br-248"
       },
       "docs": [
         "trix-anleitung-16248"
@@ -27711,7 +27857,7 @@
       "units": [
         {
           "kind": "LOCO",
-          "traction": "ELECTRIC",
+          "traction": "HYBRID",
           "railways": [
             "DB AG"
           ],
@@ -27876,14 +28022,21 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:br-249",
+          "runningNumber": "249 002",
+          "minRadiusMm": 192
         }
       ],
       "src": "minitrix-neuheiten-2025",
       "prov": {
         "units[0].digital.functions": "trix-16249",
         "units[0].digital.protocols": "trix-16249",
-        "units[0].digital.decoder": "trix-16249"
+        "units[0].digital.decoder": "trix-16249",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-art-16249",
+        "units[0].minRadiusMm": "rq-art-16249",
+        "units[0].traction": "rq-br-249"
       },
       "docs": [
         "trix-anleitung-16249"
@@ -29302,14 +29455,16 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:br-285"
         }
       ],
       "src": "minitrix-neuheiten-2015",
       "prov": {
         "units[0].digital.functions": "trix-16641",
         "units[0].digital.decoder": "trix-16641",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16641"
@@ -29818,7 +29973,9 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next14"
-          }
+          },
+          "prototypeRef": "rail-plus:bb-67400",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2013",
@@ -29826,7 +29983,9 @@
         "units[0].digital.decoder": "trix-16701",
         "units[0].eras": "trix-16701",
         "units[0].lighting": "trix-16701",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].powered": "rq-art-16701"
       },
       "docs": [
         "trix-anleitung-16701"
@@ -29855,7 +30014,8 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next14"
-          }
+          },
+          "prototypeRef": "rail-plus:bb-67400"
         }
       ],
       "src": "minitrix-neuheiten-2013",
@@ -29863,7 +30023,8 @@
         "units[0].digital.decoder": "trix-16702",
         "units[0].eras": "trix-16702",
         "units[0].lighting": "trix-16702",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16702"
@@ -29997,7 +30158,8 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:bb-67400"
         }
       ],
       "src": "minitrix-neuheiten-2024",
@@ -30005,7 +30167,8 @@
         "units[0].digital.functions": "trix-16707",
         "units[0].digital.protocols": "trix-16707",
         "units[0].digital.decoder": "trix-16707",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16707"
@@ -32333,7 +32496,10 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:br-186",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "minitrix-neuheiten-2016",
@@ -32343,7 +32509,10 @@
         "units[0].digital.protocols": "trix-16873",
         "units[0].digital.decoder": "trix-16873",
         "units[0].lighting": "minitrix-einzelrecherche",
-        "units[0].vmaxKmh": "minitrix-einzelrecherche"
+        "units[0].vmaxKmh": "minitrix-einzelrecherche",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].powered": "rq-art-16873",
+        "units[0].minRadiusMm": "rq-art-16873"
       },
       "docs": [
         "trix-anleitung-16873"
@@ -32519,14 +32688,16 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:br-186"
         }
       ],
       "src": "minitrix-neuheiten-2017",
       "prov": {
         "units[0].digital.functions": "trix-16874",
         "units[0].digital.decoder": "trix-16874",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16874"
@@ -32672,7 +32843,8 @@
                 "role": "COUPLER"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:br-186"
         }
       ],
       "src": "minitrix-neuheiten-2019",
@@ -32680,7 +32852,8 @@
         "units[0].digital.functions": "trix-16875",
         "units[0].digital.protocols": "trix-16875",
         "units[0].digital.decoder": "trix-16875",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16875"
@@ -32845,7 +33018,8 @@
                 "role": "STATION_ANNOUNCEMENT"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:br-186"
         }
       ],
       "src": "minitrix-neuheiten-2024",
@@ -32853,7 +33027,8 @@
         "units[0].digital.functions": "trix-16877",
         "units[0].digital.protocols": "trix-16877",
         "units[0].digital.decoder": "trix-16877",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       },
       "docs": [
         "trix-anleitung-16877"
@@ -34182,14 +34357,18 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "182 007-5"
         }
       ],
       "src": "minitrix-neuheiten-2017",
       "prov": {
         "units[0].digital.functions": "trix-16957",
         "units[0].digital.decoder": "trix-16957",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       },
       "docs": [
         "trix-anleitung-16957"

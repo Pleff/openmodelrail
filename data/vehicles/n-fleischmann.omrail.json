@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.1",
+  "revision": "2026.12.20.1",
   "kind": "vehicle-catalog",
   "id": "n-fleischmann",
   "name": "N – Fleischmann Fahrzeuge (Neuheiten ab 2018)",
@@ -176,6 +176,41 @@
     "vmax-baureihe": {
       "type": "DERIVED",
       "title": "Vmax aus der Baureihe des Vorbilds (tools/vehicles/vmax-baureihen.json)"
+    },
+    "rq-baureihe": {
+      "type": "DERIVED",
+      "title": "Baureihe aus Artikelbezeichnung und Katalogkontext, Abgleich mit Vorbild-ID",
+      "url": "https://github.com/Pleff/openmodelrail/blob/b74c5bd5c3f9b39cd2f2f7e4829aa1a3e60e2cab/data/vehicles/n-fleischmann.omrail.json"
+    },
+    "rq-art-707005": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-fleischmann:707005",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/707005-dampflokomotive-der-gattung-pt-23-kbaystsb.html"
+    },
+    "rq-pt23": {
+      "type": "MANUFACTURER",
+      "title": "Fleischmann Neuheiten 2022 – Pt 2/3, Vorbildgeschwindigkeit",
+      "url": "https://www.fleischmann.de/documents/uploads/service/downloads/Kataloge/20220114_FLM_Neuheitenkatalog_2022_DE.pdf#page=7"
+    },
+    "rq-art-707008": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-fleischmann:707008",
+      "url": "https://www.modellbahn-scheierlein.de/de/Modellbahn/Fleischmann-Spur-N/Fleischmann-Dampfloks--N/fleischmann-707008-dampflokomotive-gattung-pt-2-3-k-bay-sts-b.html"
+    },
+    "rq-nummer": {
+      "type": "DERIVED",
+      "title": "Betriebsnummer aus dem vorhandenen Artikelnamen",
+      "url": "https://github.com/Pleff/openmodelrail/blob/b74c5bd5c3f9b39cd2f2f7e4829aa1a3e60e2cab/data/vehicles/n-fleischmann.omrail.json"
+    },
+    "rq-art-739277": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-fleischmann:739277",
+      "url": "https://www.bahnorama.ch/data/downloads/Fleischmann/archiv/Fleischmann_Neuheiten_2022.pdf#page=26"
+    },
+    "rq-art-742010": {
+      "type": "OTHER",
+      "title": "Artikelabgleich n-fleischmann:742010",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/triebzuge/742010-dieseltriebzug-642-057-3-db-ag.html"
     }
   },
   "articles": [
@@ -195,18 +230,22 @@
             "I"
           ],
           "lengthMm": 58,
-          "vmaxKmh": 75,
+          "vmaxKmh": 65,
           "lighting": {
             "technology": "LED"
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:pt-2-3",
+          "powered": true
         }
       ],
       "src": "fleischmann-neuheiten-2019",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "rq-pt23",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].powered": "rq-art-707005"
       }
     },
     {
@@ -225,18 +264,22 @@
             "I"
           ],
           "lengthMm": 58,
-          "vmaxKmh": 75,
+          "vmaxKmh": 65,
           "lighting": {
             "technology": "LED"
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:pt-2-3",
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "rq-pt23",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].minRadiusMm": "rq-art-707008"
       }
     },
     {
@@ -255,7 +298,7 @@
             "I"
           ],
           "lengthMm": 58,
-          "vmaxKmh": 75,
+          "vmaxKmh": 65,
           "lighting": {
             "technology": "LED"
           },
@@ -265,12 +308,14 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "rail-plus:pt-2-3"
         }
       ],
       "src": "fleischmann-neuheiten-2019",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "rq-pt23",
+        "units[0].prototypeRef": "rq-baureihe"
       }
     },
     {
@@ -289,7 +334,7 @@
             "I"
           ],
           "lengthMm": 58,
-          "vmaxKmh": 75,
+          "vmaxKmh": 65,
           "lighting": {
             "technology": "LED"
           },
@@ -299,12 +344,14 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "rail-plus:pt-2-3"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "rq-pt23",
+        "units[0].prototypeRef": "rq-baureihe"
       }
     },
     {
@@ -325,12 +372,14 @@
           "vmaxKmh": 40,
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:gtl-4-4"
         }
       ],
       "src": "fleischmann-neuheiten-2019",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       }
     },
     {
@@ -351,12 +400,14 @@
           "vmaxKmh": 40,
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:gtl-4-4"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       }
     },
     {
@@ -377,12 +428,14 @@
           "vmaxKmh": 40,
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:gtl-4-4"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       }
     },
     {
@@ -576,12 +629,14 @@
           "vmaxKmh": 65,
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-56-20"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       }
     },
     {
@@ -639,12 +694,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-44",
+          "runningNumber": "44 089"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -670,12 +729,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-86",
+          "runningNumber": "86 261"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -698,12 +761,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-38",
+          "runningNumber": "38 3713"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -729,12 +796,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-56-20"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       }
     },
     {
@@ -800,12 +869,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-44",
+          "runningNumber": "44 089"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -835,12 +908,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-86",
+          "runningNumber": "86 261"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -867,12 +944,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-38",
+          "runningNumber": "38 3713"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -1217,12 +1298,14 @@
           "vmaxKmh": 100,
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-62"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       }
     },
     {
@@ -1248,12 +1331,14 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "rail-plus:br-62"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe"
       }
     },
     {
@@ -1278,12 +1363,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-64",
+          "runningNumber": "64 311"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -1312,12 +1401,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "de-rail:br-64",
+          "runningNumber": "64 311"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -1339,12 +1432,16 @@
           "vmaxKmh": 90,
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-64",
+          "runningNumber": "64 518"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -1370,12 +1467,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "de-rail:br-64",
+          "runningNumber": "64 518"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -1605,12 +1706,16 @@
           "vmaxKmh": 90,
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-24",
+          "runningNumber": "24 017"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -1664,12 +1769,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "de-rail:br-24",
+          "runningNumber": "24 017"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -1753,12 +1862,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-44",
+          "runningNumber": "44 1325"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -1854,12 +1967,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-44",
+          "runningNumber": "44 1325"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -2198,12 +2315,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-86",
+          "runningNumber": "86 201"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -2259,12 +2380,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-86",
+          "runningNumber": "86 049"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -2449,12 +2574,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-52",
+          "runningNumber": "52 5365"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -2674,12 +2803,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-86",
+          "runningNumber": "86 201"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -2743,12 +2876,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-86",
+          "runningNumber": "86 049"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -2931,12 +3068,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-52",
+          "runningNumber": "52 5365"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -3788,12 +3929,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-86",
+          "runningNumber": "086 400-9"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -3823,12 +3968,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-86",
+          "runningNumber": "086 400-9"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -3905,12 +4054,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-86",
+          "runningNumber": "86 1435-6"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -3940,12 +4093,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-86",
+          "runningNumber": "86 1435-6"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -4197,12 +4354,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-44",
+          "runningNumber": "44 1281-3"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -4357,12 +4518,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-44",
+          "runningNumber": "44 1281-3"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -4629,12 +4794,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-52",
+          "runningNumber": "52 5354-7"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -4656,12 +4825,16 @@
           "vmaxKmh": 100,
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-62",
+          "runningNumber": "62 1007-4"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -4740,12 +4913,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-44",
+          "runningNumber": "44 0104-8"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -4854,12 +5031,16 @@
           "vmaxKmh": 90,
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-64",
+          "runningNumber": "64 1455-1"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -5020,12 +5201,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-52",
+          "runningNumber": "52 5354-7"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -5051,12 +5236,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-62",
+          "runningNumber": "62 1007-4"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -5147,12 +5336,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-44",
+          "runningNumber": "44 0104-8"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -5277,12 +5470,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-64",
+          "runningNumber": "64 1455-1"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -5426,12 +5623,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:v-100",
+          "runningNumber": "211 236-5"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -5461,12 +5662,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "de-rail:v-100",
+          "runningNumber": "211 236-5"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -6491,12 +6696,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-110",
+          "runningNumber": "110 439-7"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -6525,12 +6734,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "de-rail:br-110",
+          "runningNumber": "110 439-7"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -6811,12 +7024,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:br-210",
+          "runningNumber": "210 007-1"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -6896,12 +7113,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:dr-106",
+          "runningNumber": "106 382-5"
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -6986,12 +7207,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:v-100",
+          "runningNumber": "211 319-9"
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -7416,12 +7641,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-210",
+          "runningNumber": "210 007-1"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -7513,12 +7742,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:dr-106",
+          "runningNumber": "106 382-5"
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -7615,12 +7848,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:v-100",
+          "runningNumber": "211 319-9"
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -8055,12 +8292,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-103",
+          "runningNumber": "103 244-0"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -8089,12 +8330,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "de-rail:br-103",
+          "runningNumber": "103 244-0"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -8203,12 +8448,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:e-94",
+          "runningNumber": "194 178-0"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -8333,12 +8582,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:e-94",
+          "runningNumber": "194 178-0"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -8363,12 +8616,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:e-94",
+          "runningNumber": "254 017-7"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -8393,12 +8650,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-103",
+          "runningNumber": "103 232-5"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -8454,12 +8715,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-143",
+          "runningNumber": "243 354-8"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -8541,10 +8806,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:skoda-80e",
+          "runningNumber": "230 003-6"
         }
       ],
-      "src": "fleischmann-neuheiten-2025"
+      "src": "fleischmann-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
+      }
     },
     {
       "id": "n-fleischmann:7560049",
@@ -8592,12 +8863,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-140",
+          "runningNumber": "140 047-2"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -8760,12 +9035,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-141",
+          "runningNumber": "141 152-9"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -8791,12 +9070,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:skoda-80e",
+          "runningNumber": "372 001-8"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -8822,12 +9105,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:skoda-80e",
+          "runningNumber": "372 008-3"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -8912,12 +9199,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:e-94",
+          "runningNumber": "254 017-7"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -8946,12 +9237,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-103",
+          "runningNumber": "103 232-5"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -9015,12 +9310,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-143",
+          "runningNumber": "243 354-8"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -9114,10 +9413,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:skoda-80e",
+          "runningNumber": "230 003-6"
         }
       ],
-      "src": "fleischmann-neuheiten-2025"
+      "src": "fleischmann-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
+      }
     },
     {
       "id": "n-fleischmann:7570049",
@@ -9173,12 +9478,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-140",
+          "runningNumber": "140 047-2"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -9365,12 +9674,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-141",
+          "runningNumber": "141 152-9"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -9400,12 +9713,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:skoda-80e",
+          "runningNumber": "372 001-8"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -9435,12 +9752,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:skoda-80e",
+          "runningNumber": "372 008-3"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -9587,12 +9908,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-103-0",
+          "runningNumber": "103 002-2"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -9621,12 +9946,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-103-0",
+          "runningNumber": "103 002-2"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -11185,12 +11514,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-151",
+          "runningNumber": "151 077-5"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -11215,12 +11548,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-101",
+          "runningNumber": "101 003-2"
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -11245,12 +11582,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-103",
+          "runningNumber": "103 233-3"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -11355,12 +11696,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1044",
+          "runningNumber": "1044 107-9"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -11442,12 +11787,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1044",
+          "runningNumber": "1044 282-0"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -11497,12 +11846,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-110",
+          "runningNumber": "110 504-8"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -11527,12 +11880,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:re-465",
+          "runningNumber": "465 008-1"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -11617,12 +11974,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-151",
+          "runningNumber": "151 077-5"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -11651,12 +12012,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-101",
+          "runningNumber": "101 003-2"
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -11685,12 +12050,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-103",
+          "runningNumber": "103 233-3"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -11811,12 +12180,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1044",
+          "runningNumber": "1044 107-9"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -11910,12 +12283,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1044",
+          "runningNumber": "1044 282-0"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -11973,12 +12350,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-110",
+          "runningNumber": "110 504-8"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -12004,12 +12385,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:re-465",
+          "runningNumber": "465 008-1"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -12803,13 +13188,17 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:re-460",
+          "runningNumber": "460 058-1"
         }
       ],
       "src": "fleischmann-winterneuheiten-2019-20",
       "prov": {
         "name": "fleischmann-neuheiten-2020",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -12838,13 +13227,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:re-460",
+          "runningNumber": "460 058-1"
         }
       ],
       "src": "fleischmann-winterneuheiten-2019-20",
       "prov": {
         "name": "fleischmann-neuheiten-2020",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -13428,12 +13821,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-110",
+          "runningNumber": "110 469-4"
         }
       ],
       "src": "fleischmann-winterneuheiten-2018-19",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -13460,12 +13857,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-110",
+          "runningNumber": "110 469-4"
         }
       ],
       "src": "fleischmann-winterneuheiten-2018-19",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -13490,12 +13891,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:re-4-4-ii",
+          "runningNumber": "420 294-1"
         }
       ],
       "src": "fleischmann-neuheiten-2020",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -13524,12 +13929,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:re-4-4-ii",
+          "runningNumber": "420 294-1"
         }
       ],
       "src": "fleischmann-neuheiten-2020",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -13728,12 +14137,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-101",
+          "runningNumber": "101 013-1"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -13762,12 +14175,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-101",
+          "runningNumber": "101 013-1"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -13824,12 +14241,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-2016",
+          "runningNumber": "2016 043-9"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -14114,12 +14535,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-2016",
+          "runningNumber": "2016 015-7"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -14243,12 +14668,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-2016",
+          "runningNumber": "2016 043-9"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -14601,12 +15030,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-2016",
+          "runningNumber": "2016 015-7"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -14748,12 +15181,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-151",
+          "runningNumber": "151 062-7"
         }
       ],
       "src": "fleischmann-winterneuheiten-2019-20",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -14782,12 +15219,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-151",
+          "runningNumber": "151 062-7"
         }
       ],
       "src": "fleischmann-winterneuheiten-2019-20",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -14908,12 +15349,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 318-3"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-art-739277"
       }
     },
     {
@@ -14939,12 +15384,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 736-6"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -14970,12 +15419,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 258-1"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15004,12 +15457,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-1293",
+          "runningNumber": "1293 200-2"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15038,12 +15495,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 759-8"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15072,13 +15533,17 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 525-3"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
         "units[0].railways": "fleischmann-winterneuheiten-2020-21",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15104,12 +15569,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 776-2"
         }
       ],
       "src": "fleischmann-winterneuheiten-2020-21",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15138,12 +15607,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 497-5"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15172,12 +15645,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 623-6"
         }
       ],
       "src": "fleischmann-neuheiten-2020",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15203,12 +15680,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 658-2"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15286,12 +15767,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 839-8"
         }
       ],
       "src": "fleischmann-neuheiten-2020",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15373,12 +15858,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 206-0"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15404,12 +15893,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-1293",
+          "runningNumber": "1293 018-8"
         }
       ],
       "src": "fleischmann-neuheiten-2019",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15490,12 +15983,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 301-9"
         }
       ],
       "src": "fleischmann-winterneuheiten-2019-20",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15521,12 +16018,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 627-7"
         }
       ],
       "src": "fleischmann-winterneuheiten-2020-21",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15552,12 +16053,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 521-2"
         }
       ],
       "src": "fleischmann-neuheiten-2020",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15582,12 +16087,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 318-3"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15609,12 +16118,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 736-6"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15636,12 +16149,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 258-1"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15666,12 +16183,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-1293",
+          "runningNumber": "1293 200-2"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15696,12 +16217,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 759-8"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15726,13 +16251,17 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 525-3"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
         "units[0].railways": "fleischmann-winterneuheiten-2020-21",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15754,12 +16283,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 776-2"
         }
       ],
       "src": "fleischmann-winterneuheiten-2020-21",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15784,12 +16317,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 497-5"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15814,12 +16351,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 623-6"
         }
       ],
       "src": "fleischmann-neuheiten-2020",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15841,12 +16382,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 658-2"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -15939,12 +16484,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 521-2"
         }
       ],
       "src": "fleischmann-neuheiten-2020",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16038,12 +16587,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 206-0"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16073,12 +16626,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-1293",
+          "runningNumber": "1293 018-8"
         }
       ],
       "src": "fleischmann-neuheiten-2019",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16171,12 +16728,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 301-9"
         }
       ],
       "src": "fleischmann-winterneuheiten-2019-20",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16206,12 +16767,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 627-7"
         }
       ],
       "src": "fleischmann-winterneuheiten-2020-21",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16238,12 +16803,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 839-8"
         }
       ],
       "src": "fleischmann-neuheiten-2020",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16299,12 +16868,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-101",
+          "runningNumber": "101 019-8"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16357,12 +16930,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:br-146-2",
+          "runningNumber": "146 216-7"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16416,12 +16993,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 818-2"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16501,12 +17082,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "PluX22"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 181-9"
         }
       ],
       "src": "roco-fleischmann-sommerneuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16676,12 +17261,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-1144",
+          "runningNumber": "1144 279-7"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16707,12 +17296,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "182 536-3"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16735,12 +17328,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 110-4"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16797,12 +17394,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-1216",
+          "runningNumber": "1216 227-9"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16858,12 +17459,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-139",
+          "runningNumber": "139 558-1"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -16950,12 +17555,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 195-9"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17029,12 +17638,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 451-2"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17059,12 +17672,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:re-460",
+          "runningNumber": "460 100-1"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17089,12 +17706,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:re-460",
+          "runningNumber": "460 078-9"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17147,12 +17768,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 696-2"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17230,12 +17855,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:skoda-80e",
+          "runningNumber": "372 007-5"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17260,12 +17889,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 212-2"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17322,12 +17955,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:skoda-80e",
+          "runningNumber": "180 015-0"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17350,12 +17987,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 459-5"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17380,12 +18021,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-143",
+          "runningNumber": "243 822-4"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17410,12 +18055,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "182 505-8"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17471,12 +18120,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "182 573-6"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17502,12 +18155,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-185",
+          "runningNumber": "185 402-5"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17530,12 +18187,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 452-0"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17558,12 +18219,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:br-187",
+          "runningNumber": "187 316-5"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17619,12 +18284,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 088-6"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17650,12 +18319,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-185",
+          "runningNumber": "185 704-5"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17708,12 +18381,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 568-3"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17738,12 +18415,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 203-1"
         }
       ],
       "src": "roco-fleischmann-messeneuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17800,12 +18481,16 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-1293",
+          "runningNumber": "1293 164-0"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17830,12 +18515,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-143",
+          "runningNumber": "143 352-2"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17916,12 +18605,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-101",
+          "runningNumber": "101 139-4"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -17974,12 +18667,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "de-rail:br-101",
+          "runningNumber": "101 110-5"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -18043,12 +18740,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-101",
+          "runningNumber": "101 019-8"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -18109,12 +18810,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-146-2",
+          "runningNumber": "146 216-7"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -18176,12 +18881,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 818-2"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -18273,12 +18982,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 181-9"
         }
       ],
       "src": "roco-fleischmann-sommerneuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -18472,12 +19185,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-1144",
+          "runningNumber": "1144 279-7"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -18507,12 +19224,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "182 536-3"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -18539,12 +19260,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 110-4"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -18609,12 +19334,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-1216",
+          "runningNumber": "1216 227-9"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -18678,12 +19407,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-139",
+          "runningNumber": "139 558-1"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -18782,12 +19515,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 195-9"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -18873,12 +19610,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 451-2"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -18907,12 +19648,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:re-460",
+          "runningNumber": "460 100-1"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -18941,12 +19686,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:re-460",
+          "runningNumber": "460 078-9"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19007,12 +19756,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 696-2"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19102,12 +19855,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:skoda-80e",
+          "runningNumber": "372 007-5"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19136,12 +19893,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 212-2"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19206,12 +19967,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:skoda-80e",
+          "runningNumber": "180 015-0"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19238,12 +20003,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 459-5"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19272,12 +20041,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-143",
+          "runningNumber": "243 822-4"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19306,12 +20079,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "182 505-8"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19375,12 +20152,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "182 573-6"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19410,12 +20191,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-185",
+          "runningNumber": "185 402-5"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19442,12 +20227,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 452-0"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19474,12 +20263,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-187",
+          "runningNumber": "187 316-5"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19543,12 +20336,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 088-6"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19578,12 +20375,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-185",
+          "runningNumber": "185 704-5"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19644,12 +20445,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "193 568-3"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19678,12 +20483,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 203-1"
         }
       ],
       "src": "roco-fleischmann-messeneuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19748,12 +20557,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-1293",
+          "runningNumber": "1293 164-0"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19782,12 +20595,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-143",
+          "runningNumber": "143 352-2"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19880,12 +20697,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-101",
+          "runningNumber": "101 139-4"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19946,12 +20767,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-101",
+          "runningNumber": "101 110-5"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -19976,12 +20801,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 225-4"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -20006,12 +20835,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 199-1"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -20040,12 +20873,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 225-4"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -20074,12 +20911,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1116",
+          "runningNumber": "1116 199-1"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -20104,12 +20945,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-1216",
+          "runningNumber": "1216 012-5"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -20138,12 +20983,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:rh-1216",
+          "runningNumber": "1216 012-5"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -21491,12 +22340,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-642",
+          "runningNumber": "642 057-3"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-art-742010"
       }
     },
     {
@@ -21521,12 +22374,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-642",
+          "runningNumber": "642 331-2"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -21555,12 +22412,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "rail-plus:br-642",
+          "runningNumber": "642 057-3"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -21589,12 +22450,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "rail-plus:br-642",
+          "runningNumber": "642 331-2"
         }
       ],
       "src": "fleischmann-neuheiten-2023",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -22470,12 +23335,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-642",
+          "runningNumber": "642 039-1"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -22500,12 +23369,16 @@
           },
           "digital": {
             "decoder": "PREPARED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-642",
+          "runningNumber": "642 213-2"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -22830,12 +23703,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-642",
+          "runningNumber": "642 039-1"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {
@@ -22864,12 +23741,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-642",
+          "runningNumber": "642 213-2"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].runningNumber": "rq-nummer"
       }
     },
     {

@@ -120,14 +120,14 @@ test("rejects broken trackId in layout digital block", () => {
     {
       tracks: [{ id: "t1", trackRef: "minitrix-n:14904" }],
       digital: {
-        blocks: [{ anchorTrackId: "t-missing", name: "Ghost Block" }],
+        blocks: [{ id: "blk1", trackIds: ["t-missing"], name: "Ghost Block" }],
       },
     },
     "layout.omrail.json",
     new Set(["minitrix-n:14904"]),
     errs
   );
-  assert.ok(errs.some((e) => e.message.includes("unknown anchorTrackId 't-missing'")));
+  assert.ok(errs.some((e) => e.message.includes("unknown trackId 't-missing'")));
 });
 
 test("rejects drifted through-path endpoint in track geometry", () => {
@@ -162,6 +162,7 @@ test("rejects stale prov field path in vehicle catalog", () => {
   const errs: Array<{ file: string; message: string }> = [];
   checkVehicleCatalog(
     {
+      id: "test",
       sources: { known: { type: "MANUFACTURER", title: "Catalog" } },
       articles: [
         {
@@ -169,26 +170,27 @@ test("rejects stale prov field path in vehicle catalog", () => {
           article: "1",
           src: "known",
           units: [{ kind: "LOCO", lengthMm: 100 }],
-          prov: { "units[0].digital.iface": "known" },
+          prov: { "units[0].digital.variant": "known" },
         },
       ],
     },
     "veh.omrail.json",
     errs
   );
-  assert.ok(errs.some((e) => e.message.includes("invalid prov field path 'units[0].digital.iface'")));
+  assert.ok(errs.some((e) => e.message.includes("invalid prov field path 'units[0].digital.variant'")));
 });
 
-test("rejects unresolved vehicle id and dangling buildingId in layout", () => {
+test("rejects unresolved vehicle id and unknown blockId in layout schedule", () => {
   const errs: Array<{ file: string; message: string }> = [];
   checkLayout(
     {
       tracks: [{ id: "t1", trackRef: "minitrix-n:14904" }],
+      digital: { blocks: [{ id: "blk1", trackIds: ["t1"] }] },
       trains: [
         {
           id: "z1",
           vehicles: ["minitrix-n:99999"],
-          schedule: { stops: [{ buildingId: "gb-missing" }] },
+          schedule: { mode: "STOP", stops: [{ blockId: "blk-missing" }] },
         },
       ],
     },
@@ -198,7 +200,49 @@ test("rejects unresolved vehicle id and dangling buildingId in layout", () => {
     new Set(["minitrix-n:12264"])
   );
   assert.ok(errs.some((e) => e.message.includes("unresolved vehicle id 'minitrix-n:99999'")));
-  assert.ok(errs.some((e) => e.message.includes("unknown buildingId 'gb-missing'")));
+  assert.ok(errs.some((e) => e.message.includes("unknown blockId 'blk-missing'")));
+});
+
+test("rejects path lengthMm mismatch against segments", () => {
+  const errs: Array<{ file: string; message: string }> = [];
+  checkTrackGeometry(
+    {
+      id: "test:bad-len",
+      article: "bad-len",
+      kind: "STRAIGHT",
+      geometry: {
+        ports: [
+          { id: "a", x: 0, y: 0, headingDeg: 180 },
+          { id: "b", x: 100, y: 0, headingDeg: 0 },
+        ],
+        paths: [
+          {
+            from: "a",
+            to: "b",
+            lengthMm: 95,
+            segments: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }],
+          },
+        ],
+      },
+    },
+    "track.omrail.json",
+    errs
+  );
+  assert.ok(errs.some((e) => e.message.includes("lengthMm 95 differs from segment sum 100.000 mm")));
+});
+
+test("rejects id mismatch against catalog:article", () => {
+  const errs: Array<{ file: string; message: string }> = [];
+  checkVehicleCatalog(
+    {
+      id: "my-cat",
+      sources: { known: { type: "ASSUMED", title: "Test" } },
+      articles: [{ id: "wrong:1", article: "1", src: "known", units: [{ kind: "CAR", lengthMm: 50 }] }],
+    },
+    "veh.omrail.json",
+    errs
+  );
+  assert.ok(errs.some((e) => e.message.includes("expected id 'my-cat:1'")));
 });
 
 test("all json omrail-example blocks in docs/v0.1/*.md pass schema and semantic validation", () => {

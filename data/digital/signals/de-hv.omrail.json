@@ -37,20 +37,20 @@
               "name": "Halt",
               "meaning": "STOP",
               "speedLimitKmh": 0,
-              "lights": "red"
+              "lights": ["red"]
             },
             {
               "code": "Hp1",
               "name": "Fahrt",
               "meaning": "PROCEED",
-              "lights": "green"
+              "lights": ["green"]
             },
             {
               "code": "Hp2",
               "name": "Langsamfahrt",
               "meaning": "PROCEED_SLOW",
               "speedLimitKmh": 40,
-              "lights": "green+yellow"
+              "lights": ["green", "yellow"]
             }
           ]
         },
@@ -62,20 +62,20 @@
               "code": "Vr0",
               "name": "Halt erwarten",
               "meaning": "EXPECT_STOP",
-              "lights": "yellow+yellow"
+              "lights": ["yellow", "yellow"]
             },
             {
               "code": "Vr1",
               "name": "Fahrt erwarten",
               "meaning": "EXPECT_PROCEED",
-              "lights": "green+green"
+              "lights": ["green", "green"]
             },
             {
               "code": "Vr2",
               "name": "Langsamfahrt erwarten",
               "meaning": "EXPECT_SLOW",
               "speedLimitKmh": 40,
-              "lights": "green+yellow"
+              "lights": ["green", "yellow"]
             }
           ]
         },
@@ -88,13 +88,13 @@
               "name": "Halt! Fahrverbot",
               "meaning": "SHUNT_STOP",
               "speedLimitKmh": 0,
-              "lights": "red+red"
+              "lights": ["red", "red"]
             },
             {
               "code": "Sh1",
               "name": "Fahrverbot aufgehoben",
               "meaning": "SHUNT_PROCEED",
-              "lights": "white+white"
+              "lights": ["white", "white"]
             }
           ]
         }

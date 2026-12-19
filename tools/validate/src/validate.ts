@@ -107,6 +107,16 @@ function segmentEnd(seg: Segment): Vec2 {
   throw new Error("Invalid segment");
 }
 
+function segmentLength(seg: Segment): number {
+  if (seg.type === "line" && seg.start && seg.end) {
+    return distance(seg.start, seg.end);
+  }
+  if (seg.type === "arc" && seg.radiusMm !== undefined && seg.sweepDeg !== undefined) {
+    return seg.radiusMm * Math.abs((seg.sweepDeg * Math.PI) / 180);
+  }
+  throw new Error("Invalid segment");
+}
+
 function distance(a: Vec2, b: Vec2): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
 }
@@ -235,6 +245,13 @@ export function checkTrackGeometry(
         });
       }
     }
+    const computedLen = segs.reduce((sum, seg) => sum + segmentLength(seg), 0);
+    if (Math.abs(pathDef.lengthMm - computedLen) > 0.25) {
+      errors.push({
+        file: fileLabel,
+        message: `${item.id} path[${i}]: lengthMm ${pathDef.lengthMm} differs from segment sum ${computedLen.toFixed(3)} mm`,
+      });
+    }
   }
   if (item.geometry.states) {
     for (const st of item.geometry.states) {
@@ -261,6 +278,10 @@ export function checkTrackCatalog(
   const articles = new Map<string, TrackItemDoc>();
 
   for (const item of items) {
+    const expectedId = `${String(doc.id)}:${item.article}`;
+    if (item.id !== expectedId) {
+      errors.push({ file: fileLabel, message: `${item.id}: expected id '${expectedId}'` });
+    }
     if (ids.has(item.id)) {
       errors.push({ file: fileLabel, message: `Duplicate track item id '${item.id}'` });
     }
@@ -297,6 +318,12 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
   "name",
   "ean",
   "family",
+  "unsplitSet",
+  "category",
+  "railway",
+  "era",
+  "coupler",
+  "lights",
   "setLengthMm",
   "fixedConsist",
   "certainty",
@@ -306,7 +333,7 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
 const VEHICLE_UNIT_PROV_RE =
   /^units\[(\d+)\]\.(name|kind|category|traction|railway|era|lengthMm|vmaxKmh|minRadiusMm|coupler|lights|contents)$/;
 const VEHICLE_DIGITAL_PROV_RE =
-  /^units\[(\d+)\]\.digital\.(variant|interface|protocols|sound|decoderRef|functions)$/;
+  /^units\[(\d+)\]\.digital\.(decoder|interface|protocols|sound|decoderRef|functions)$/;
 
 function isValidVehicleProvKey(field: string, unitCount: number): boolean {
   if (ALLOWED_VEHICLE_TOP_PROV.has(field)) return true;
@@ -326,6 +353,7 @@ export function checkVehicleCatalog(
     id: string;
     article: string;
     src: string;
+    unsplitSet?: boolean;
     prov?: Record<string, string>;
     docs?: string[];
     units?: unknown[];
@@ -333,6 +361,10 @@ export function checkVehicleCatalog(
   const ids = new Set<string>();
   const artNos = new Set<string>();
   for (const art of articles) {
+    const expectedId = `${String(doc.id)}:${art.article}`;
+    if (art.id !== expectedId) {
+      errors.push({ file: fileLabel, message: `${art.id}: expected id '${expectedId}'` });
+    }
     if (ids.has(art.id)) {
       errors.push({ file: fileLabel, message: `Duplicate vehicle id '${art.id}'` });
     }
@@ -344,7 +376,10 @@ export function checkVehicleCatalog(
     if (!(art.src in sources)) {
       errors.push({ file: fileLabel, message: `${art.id}: unknown src '${art.src}'` });
     }
-    const unitCount = Array.isArray(art.units) ? art.units.length : 1;
+    const unitCount = Array.isArray(art.units) ? art.units.length : 0;
+    if (!art.unsplitSet && unitCount < 1) {
+      errors.push({ file: fileLabel, message: `${art.id}: missing units[] for non-unsplitSet article` });
+    }
     if (art.prov) {
       for (const [field, srcKey] of Object.entries(art.prov)) {
         if (!isValidVehicleProvKey(field, unitCount)) {
@@ -429,6 +464,7 @@ export function checkLayout(
     checkEnd(`connections[${i}].b`, conns[i].b);
   }
   const digital = doc.digital as Record<string, unknown> | undefined;
+  const blockIds = new Set<string>();
   if (digital) {
     const isos = (digital.isolations as Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string } }> | undefined) ?? [];
     isos.forEach((iso, i) => {
@@ -439,11 +475,17 @@ export function checkLayout(
     feeders.forEach((fid, i) => {
       if (!placedIds.has(fid)) errors.push({ file: fileLabel, message: `digital.feeders[${i}]: unknown trackId '${fid}'` });
     });
-    const blocks = (digital.blocks as Array<{ anchorTrackId: string }> | undefined) ?? [];
+    const blocks = (digital.blocks as Array<{ id: string; trackIds: string[] }> | undefined) ?? [];
     blocks.forEach((b, i) => {
-      if (!placedIds.has(b.anchorTrackId)) {
-        errors.push({ file: fileLabel, message: `digital.blocks[${i}]: unknown anchorTrackId '${b.anchorTrackId}'` });
+      if (blockIds.has(b.id)) {
+        errors.push({ file: fileLabel, message: `digital.blocks[${i}]: duplicate block id '${b.id}'` });
       }
+      blockIds.add(b.id);
+      b.trackIds.forEach((tid, j) => {
+        if (!placedIds.has(tid)) {
+          errors.push({ file: fileLabel, message: `digital.blocks['${b.id}'].trackIds[${j}]: unknown trackId '${tid}'` });
+        }
+      });
     });
     const turnouts = (digital.turnouts as Array<{ trackId: string }> | undefined) ?? [];
     turnouts.forEach((t, i) => {
@@ -470,16 +512,10 @@ export function checkLayout(
     });
   }
 
-  const scenery = doc.scenery as { buildings?: Array<{ id?: string }> } | undefined;
-  const buildingIds = new Set<string>();
-  for (const b of scenery?.buildings ?? []) {
-    if (typeof b.id === "string") buildingIds.add(b.id);
-  }
-
   const trains = (doc.trains as Array<{
     id: string;
     vehicles?: string[];
-    schedule?: { stops?: Array<{ buildingId?: string }> };
+    schedule?: { stops?: Array<{ blockId?: string; trackId?: string }> };
   }> | undefined) ?? [];
   for (const tr of trains) {
     if (knownVehicleIds && tr.vehicles) {
@@ -497,11 +533,17 @@ export function checkLayout(
     }
     const stops = tr.schedule?.stops ?? [];
     for (let i = 0; i < stops.length; i++) {
-      const bid = stops[i].buildingId;
-      if (bid && !buildingIds.has(bid)) {
+      const stop = stops[i];
+      if (stop.blockId && !blockIds.has(stop.blockId)) {
         errors.push({
           file: fileLabel,
-          message: `trains['${tr.id}'].schedule.stops[${i}]: unknown buildingId '${bid}'`,
+          message: `trains['${tr.id}'].schedule.stops[${i}]: unknown blockId '${stop.blockId}'`,
+        });
+      }
+      if (stop.trackId && !placedIds.has(stop.trackId)) {
+        errors.push({
+          file: fileLabel,
+          message: `trains['${tr.id}'].schedule.stops[${i}]: unknown trackId '${stop.trackId}'`,
         });
       }
     }

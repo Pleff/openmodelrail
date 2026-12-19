@@ -86,7 +86,7 @@
         "heightMm": {
           "type": "number",
           "minimum": 0,
-          "description": "Height of the integrated ballast body in millimeters."
+          "description": "Height of the integrated ballast body alone in millimeters (excluding rail height; compare buildHeightMm)."
         },
         "widthMm": {
           "type": "number",
@@ -396,10 +396,6 @@
         "mirrorArticle": {
           "type": "string",
           "description": "Article number of the mirror-image counterpart within the same catalog (e.g. right turnout matching left turnout)."
-        },
-        "doubleTrack": {
-          "type": "boolean",
-          "description": "True for double-track pieces carrying two independent parallel tracks (ports a-b and c-d)."
         },
         "parametric": {
           "type": "object",

@@ -149,10 +149,10 @@
       "description": "Factory digital/decoder configuration of a vehicle unit.",
       "additionalProperties": false,
       "properties": {
-        "variant": {
+        "decoder": {
           "type": "string",
-          "enum": ["ANALOG", "INTERFACE", "DECODER", "DECODER_SOUND"],
-          "description": "ANALOG = no socket; INTERFACE = decoder socket only; DECODER = built-in non-sound decoder; DECODER_SOUND = built-in sound decoder."
+          "enum": ["NONE", "INTERFACE", "BUILTIN"],
+          "description": "Factory decoder equipment: NONE = analog without socket; INTERFACE = decoder socket only; BUILTIN = factory-installed decoder."
         },
         "interface": {
           "type": "string",
@@ -251,8 +251,8 @@
         },
         "kind": {
           "type": "string",
-          "enum": ["LOCO", "RAILCAR", "CAR", "CARSET"],
-          "description": "Primary rolling-stock class of this unit."
+          "enum": ["LOCO", "RAILCAR", "CAR"],
+          "description": "Primary physical rolling-stock class of this unit."
         },
         "category": {
           "type": "string",
@@ -328,8 +328,12 @@
     },
     "vehicleArticle": {
       "type": "object",
-      "description": "One manufacturer article number containing one or more explicit physical vehicle units.",
-      "required": ["id", "article", "name", "units", "src"],
+      "description": "One manufacturer article number containing explicit physical vehicle units (or an unsplitSet with total setLengthMm).",
+      "required": ["id", "article", "name", "src"],
+      "anyOf": [
+        { "required": ["units"] },
+        { "required": ["unsplitSet", "setLengthMm"] }
+      ],
       "additionalProperties": false,
       "properties": {
         "id": {
@@ -359,10 +363,51 @@
           "type": "string",
           "description": "Optional model family/tooling identifier grouping liveries or variants sharing the same body mold."
         },
+        "unsplitSet": {
+          "type": "boolean",
+          "description": "True when individual car lengths in a multi-car set are unknown; units is omitted and total length is stored in setLengthMm."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "STEAM",
+            "DIESEL",
+            "ELECTRIC",
+            "RAILCAR",
+            "PASSENGER",
+            "BAGGAGE",
+            "BOX",
+            "OPEN",
+            "TANK",
+            "HOPPER",
+            "FLAT",
+            "FREIGHTMIX",
+            "MAINTENANCE",
+            "OTHER"
+          ],
+          "description": "Article-level service category used for unsplitSet articles."
+        },
+        "railway": {
+          "type": "string",
+          "description": "Article-level prototype railway operator used for unsplitSet articles."
+        },
+        "era": {
+          "type": "string",
+          "pattern": "^(I|II|III|IV|V|VI)[a-d]?(-(I|II|III|IV|V|VI)[a-d]?)?$",
+          "description": "Article-level NEM 800 era or range used for unsplitSet articles."
+        },
+        "coupler": {
+          "type": "string",
+          "description": "Article-level coupler standard used for unsplitSet articles."
+        },
+        "lights": {
+          "type": "string",
+          "description": "Article-level lighting description used for unsplitSet articles."
+        },
         "setLengthMm": {
           "type": "number",
           "exclusiveMinimum": 0,
-          "description": "Total coupled length over buffers of a multi-unit article in millimeters."
+          "description": "Total coupled length over buffers in millimeters; required for unsplitSet articles, otherwise only set when coupled length differs from sum(units[].lengthMm)."
         },
         "fixedConsist": {
           "type": "boolean",
@@ -377,7 +422,7 @@
           "type": "array",
           "minItems": 1,
           "items": { "$ref": "#/$defs/vehicleUnit" },
-          "description": "Explicit list of every physical vehicle unit in this article (units.length = exact unit count)."
+          "description": "Explicit list of every physical vehicle unit in this article (omitted only for unsplitSet articles)."
         },
         "src": {
           "type": "string",

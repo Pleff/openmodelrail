@@ -43,6 +43,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | `auxOutputs` | int >= 0 | no | Number of auxiliary function outputs. |
 | `nmraManufacturerId` | int `0..255` | no | NMRA-assigned manufacturer ID reported by CV8. |
 | `cvs[].cv` | int `1..1024` | yes | CV register number. |
+| `cvs[].bank` | object | no | Optional indexed CV bank selector `{ cv31?, cv32? }` (`0..255` each) for modern multi-bank decoders. |
 | `cvs[].name` | string | yes | Human-readable CV name. |
 | `cvs[].description` | string | no | Functional explanation of the CV. |
 | `cvs[].defaultValue` | int `0..255` | no | Factory default byte value. |
@@ -71,7 +72,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | `country` | string (2–3 chars) | yes | ISO country code (e.g. `DE`, `AT`, `CH`). |
 | `era` | string | no | Prototypical era range (e.g. `III-VI`). |
 | `signalTypes` | object[] | yes | Signal categories with `code`, `name`, and `aspects`. `code` is referenced by `layout.digital.signals[].signalType`. |
-| `aspects` | object[] | yes | Indications inside each signal type (`code`, `name`, `meaning`, `speedLimitKmh`, `lights`, `i18n`). `meaning` is language-neutral (`STOP`, `PROCEED`, `PROCEED_SLOW`, `EXPECT_STOP`, `EXPECT_PROCEED`, `EXPECT_SLOW`, `SHUNT_STOP`, `SHUNT_PROCEED`, `OTHER`); `lights` uses `+`-separated colors (`green+yellow`). |
+| `aspects` | object[] | yes | Indications inside each signal type (`code`, `name`, `meaning`, `speedLimitKmh`, `lights`, `i18n`). `meaning` is language-neutral (`STOP`, `PROCEED`, `PROCEED_SLOW`, `EXPECT_STOP`, `EXPECT_PROCEED`, `EXPECT_SLOW`, `SHUNT_STOP`, `SHUNT_PROCEED`, `OTHER`); `lights` is an ordered array of lamp colors (`["green", "yellow"]`). |
 
 ### `command-station` Item
 
@@ -129,6 +130,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
         },
         {
           "cv": 29,
+          "bank": { "cv31": 16, "cv32": 0 },
           "name": "Configuration Data #1",
           "defaultValue": 6,
           "min": 0,

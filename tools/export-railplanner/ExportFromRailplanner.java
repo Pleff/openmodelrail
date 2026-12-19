@@ -196,14 +196,16 @@ public final class ExportFromRailplanner {
             if (tb != null) {
                 Map<String, Object> ballast = new LinkedHashMap<>();
                 ballast.put("integrated", true);
-                ballast.put("heightMm", round(tb.heightMm()));
+                if (info.bedMm() != null && info.bedMm() > 0) {
+                    ballast.put("heightMm", round(info.bedMm()));
+                }
                 ballast.put("widthMm", round(tb.widthMm()));
                 if (tb.note() != null) ballast.put("note", tb.note());
                 out.put("ballast", ballast);
             } else if (info.bedMm() != null) {
                 Map<String, Object> ballast = new LinkedHashMap<>();
                 ballast.put("integrated", info.bedMm() > 0);
-                ballast.put("heightMm", round(info.bedMm()));
+                if (info.bedMm() > 0) ballast.put("heightMm", round(info.bedMm()));
                 out.put("ballast", ballast);
             } else {
                 Map<String, Object> ballast = new LinkedHashMap<>();
@@ -297,7 +299,6 @@ public final class ExportFromRailplanner {
         if (tt.group() != null && !tt.group().isBlank()) item.put("group", tt.group());
         if (tt.hand() != null) item.put("hand", tt.hand());
         if (tt.mirror() != null) item.put("mirrorArticle", tt.mirror());
-        if (tt.isDouble()) item.put("doubleTrack", true);
 
         if (rawItem != null) {
             Map<String, Object> parametric = extractParametric(rawItem);
@@ -686,28 +687,49 @@ public final class ExportFromRailplanner {
             if (ean.matches("[0-9]{8,14}")) ao.put("ean", ean);
         }
         if (a.get("family") instanceof String fam && !fam.isBlank()) ao.put("family", fam);
-        if (a.get("setLengthMm") instanceof Number sl) ao.put("setLengthMm", round(sl.doubleValue()));
         boolean fixedConsist = Boolean.TRUE.equals(a.get("fixed"));
         if (fixedConsist) ao.put("fixedConsist", true);
         if (a.get("complements") instanceof List<?> cl && !cl.isEmpty()) {
             ao.put("complements", cl);
         }
 
-        // Option B: expand multi-unit entries into explicit physical unit objects (no count field)
         List<Object> rawUnits = (List<Object>) a.get("units");
         Map<String, Object> u0 = (Map<String, Object>) rawUnits.get(0);
-        List<Object> unitsOut = new ArrayList<>();
-        for (Object uo : rawUnits) {
-            Map<String, Object> u = (Map<String, Object>) uo;
-            int cnt = u.get("count") instanceof Number c ? Math.max(1, c.intValue()) : 1;
-            String effKind = u.get("kind") instanceof String uk ? uk : String.valueOf(u0.get("kind"));
-            for (int k = 0; k < cnt; k++) {
-                boolean includeMeta = (k == 0);
-                boolean includeDigital = (k == 0) || (!fixedConsist && "LOCO".equals(effKind));
-                unitsOut.add(exportVehicleUnit(u, u0, includeMeta, includeDigital));
+        int u0Count = u0.get("count") instanceof Number c0 ? Math.max(1, c0.intValue()) : 1;
+        boolean isUnsplitSet = rawUnits.size() == 1 && "CARSET".equals(u0.get("kind")) && u0Count == 1;
+
+        if (isUnsplitSet) {
+            ao.put("unsplitSet", true);
+            if (u0.get("category") instanceof String cat) ao.put("category", cat);
+            if (u0.get("railway") instanceof String rw) ao.put("railway", rw);
+            if (u0.get("era") instanceof String era) ao.put("era", era);
+            if (u0.get("coupler") instanceof String cp) ao.put("coupler", cp);
+            if (u0.get("lights") instanceof String lt) ao.put("lights", lt);
+            Object lenObj = a.get("setLengthMm") instanceof Number sln ? sln : u0.get("lengthMm");
+            if (lenObj instanceof Number ln) ao.put("setLengthMm", round(ln.doubleValue()));
+        } else {
+            // Option B: expand multi-unit entries into explicit physical unit objects (no count field)
+            List<Object> unitsOut = new ArrayList<>();
+            double sumLen = 0.0;
+            for (Object uo : rawUnits) {
+                Map<String, Object> u = (Map<String, Object>) uo;
+                int cnt = u.get("count") instanceof Number c ? Math.max(1, c.intValue()) : 1;
+                String effKind = u.get("kind") instanceof String uk ? uk : String.valueOf(u0.get("kind"));
+                if ("CARSET".equals(effKind)) effKind = "CAR";
+                for (int k = 0; k < cnt; k++) {
+                    boolean includeMeta = (k == 0);
+                    boolean includeDigital = (k == 0) || (!fixedConsist && "LOCO".equals(effKind));
+                    Map<String, Object> uExp = exportVehicleUnit(u, u0, effKind, includeMeta, includeDigital);
+                    if (uExp.get("lengthMm") instanceof Number uLen) sumLen += uLen.doubleValue();
+                    unitsOut.add(uExp);
+                }
             }
+            // Only emit setLengthMm if it differs meaningfully from sum(units[].lengthMm)
+            if (a.get("setLengthMm") instanceof Number sl && Math.abs(sl.doubleValue() - sumLen) > 0.5) {
+                ao.put("setLengthMm", round(sl.doubleValue()));
+            }
+            ao.put("units", unitsOut);
         }
-        ao.put("units", unitsOut);
 
         ao.put("src", a.get("src"));
 
@@ -716,7 +738,12 @@ public final class ExportFromRailplanner {
             Map<String, Object> provOut = new LinkedHashMap<>();
             ((Map<String, Object>) pm).forEach((k, v) -> {
                 if ("price".equals(k) || "status".equals(k) || "soldPerUnit".equals(k)) return;
-                String mappedKey = k.replace(".digital.iface", ".digital.interface");
+                String mappedKey = k.replace(".digital.iface", ".digital.interface")
+                        .replace(".digital.variant", ".digital.decoder");
+                if (isUnsplitSet) {
+                    if ("units[0].lengthMm".equals(mappedKey)) mappedKey = "setLengthMm";
+                    else if (mappedKey.startsWith("units[0].")) mappedKey = mappedKey.substring("units[0].".length());
+                }
                 String sid = v instanceof Map<?, ?> vm ? String.valueOf(vm.get("src")) : String.valueOf(v);
                 provOut.put(mappedKey, sid);
             });
@@ -732,13 +759,13 @@ public final class ExportFromRailplanner {
     private static Map<String, Object> exportVehicleUnit(
             Map<String, Object> u,
             Map<String, Object> base,
+            String effectiveKind,
             boolean includeContents,
             boolean includeDigital
     ) {
         Map<String, Object> uo = new LinkedHashMap<>();
         if (u.get("name") instanceof String name && !name.isBlank()) uo.put("name", name);
-        Object kind = u.getOrDefault("kind", base.get("kind"));
-        if (kind instanceof String k) uo.put("kind", k);
+        uo.put("kind", effectiveKind);
         Object cat = u.getOrDefault("category", base.get("category"));
         if (cat instanceof String c) uo.put("category", c);
         Object tr = u.getOrDefault("traction", base.get("traction"));
@@ -762,10 +789,25 @@ public final class ExportFromRailplanner {
         if (includeDigital && u.get("digital") instanceof Map<?, ?> dm && !dm.isEmpty()) {
             Map<String, Object> d = (Map<String, Object>) dm;
             Map<String, Object> digOut = new LinkedHashMap<>();
-            if (d.get("variant") instanceof String var) digOut.put("variant", var);
+            String variant = d.get("variant") instanceof String vs ? vs : null;
+            if (variant != null) {
+                String decoder = switch (variant) {
+                    case "ANALOG" -> "NONE";
+                    case "INTERFACE" -> "INTERFACE";
+                    case "DECODER", "DECODER_SOUND" -> "BUILTIN";
+                    default -> null;
+                };
+                if (decoder != null) digOut.put("decoder", decoder);
+            }
             if (d.get("iface") instanceof String iface) digOut.put("interface", iface);
             if (d.get("protocols") instanceof List<?> pl && !pl.isEmpty()) digOut.put("protocols", pl);
-            if (d.get("sound") instanceof Boolean sound) digOut.put("sound", sound);
+            if (d.get("sound") instanceof Boolean sound) {
+                digOut.put("sound", sound);
+            } else if ("DECODER_SOUND".equals(variant)) {
+                digOut.put("sound", true);
+            } else if ("DECODER".equals(variant)) {
+                digOut.put("sound", false);
+            }
             if (d.get("functions") instanceof List<?> fl && !fl.isEmpty()) {
                 List<Object> fnOut = new ArrayList<>();
                 for (int i = 0; i < fl.size(); i++) {
@@ -920,9 +962,15 @@ public final class ExportFromRailplanner {
         }
 
         List<Object> tracksOut = new ArrayList<>();
+        Map<String, double[]> trackPos = new LinkedHashMap<>();
         for (Object to : (List<Object>) plan.get("tracks")) {
             Map<String, Object> t = (Map<String, Object>) to;
+            String tid = String.valueOf(t.get("id"));
             String art = String.valueOf(t.get("article"));
+            double tx = ((Number) t.get("x")).doubleValue();
+            double ty = ((Number) t.get("y")).doubleValue();
+            double trot = ((Number) t.get("rotDeg")).doubleValue();
+            trackPos.put(tid, new double[]{tx, ty});
             String trackRef;
             if (customArticles.contains(art)) {
                 trackRef = "custom:" + art;
@@ -932,30 +980,55 @@ public final class ExportFromRailplanner {
                 trackRef = catalogRefs.get(0) + ":" + art;
             }
             Map<String, Object> pt = new LinkedHashMap<>();
-            pt.put("id", t.get("id"));
+            pt.put("id", tid);
             pt.put("trackRef", trackRef);
             Map<String, Object> pose = new LinkedHashMap<>();
-            pose.put("x", round(((Number) t.get("x")).doubleValue()));
-            pose.put("y", round(((Number) t.get("y")).doubleValue()));
-            pose.put("headingDeg", round(((Number) t.get("rotDeg")).doubleValue()));
+            pose.put("x", round(tx));
+            pose.put("y", round(ty));
+            pose.put("headingDeg", round(trot));
             pt.put("pose", pose);
-            if (t.get("bendDeg") instanceof Number bend && Math.abs(bend.doubleValue()) > 1e-9) {
-                pt.put("bendDeg", round(bend.doubleValue()));
+            Double bend = t.get("bendDeg") instanceof Number bn && Math.abs(bn.doubleValue()) > 1e-9 ? bn.doubleValue() : null;
+            if (bend != null) {
+                pt.put("bendDeg", round(bend));
             }
-            if (t.get("lengthMm") instanceof Number len && len.doubleValue() > 0) {
-                pt.put("lengthMm", round(len.doubleValue()));
+            Double len = t.get("lengthMm") instanceof Number ln && ln.doubleValue() > 0 ? ln.doubleValue() : null;
+            if (len != null) {
+                pt.put("lengthMm", round(len));
             }
+            List<de.gleisplaner.core.plan.PlacedTrack.FlexPt> flexPts = null;
+            Double flexEnd = t.get("endDeg") instanceof Number ed ? ed.doubleValue() : null;
             if (t.get("points") instanceof List<?> pts && !pts.isEmpty()) {
                 List<Object> fp = new ArrayList<>();
+                flexPts = new ArrayList<>();
                 for (Object pto : pts) {
                     Map<String, Object> pm = (Map<String, Object>) pto;
+                    double px = ((Number) pm.get("x")).doubleValue();
+                    double py = ((Number) pm.get("y")).doubleValue();
+                    flexPts.add(new de.gleisplaner.core.plan.PlacedTrack.FlexPt(px, py));
                     Map<String, Object> vec = new LinkedHashMap<>();
-                    vec.put("x", round(((Number) pm.get("x")).doubleValue()));
-                    vec.put("y", round(((Number) pm.get("y")).doubleValue()));
+                    vec.put("x", round(px));
+                    vec.put("y", round(py));
                     fp.add(vec);
                 }
                 pt.put("flexPoints", fp);
-                if (t.get("endDeg") instanceof Number ed) pt.put("flexEndHeadingDeg", round(ed.doubleValue()));
+                if (flexEnd != null) pt.put("flexEndHeadingDeg", round(flexEnd));
+            }
+            // Emit exact resolved line/arc segments for flex or bent tracks so consumers need no spline math
+            if (merged != null && !customArticles.contains(art) && (flexPts != null || bend != null)) {
+                try {
+                    de.gleisplaner.core.plan.PlacedTrack coreTrack = new de.gleisplaner.core.plan.PlacedTrack(
+                            tid, art, tx, ty, trot, bend, null, flexPts, flexEnd, null, null, null, len
+                    );
+                    TrackType resolved = merged.typeOf(coreTrack);
+                    if (!resolved.paths().isEmpty()) {
+                        List<Object> segsOut = new ArrayList<>();
+                        for (Segment seg : resolved.paths().getFirst().segments()) {
+                            segsOut.add(exportSegment(seg));
+                        }
+                        if (!segsOut.isEmpty()) pt.put("segments", segsOut);
+                    }
+                } catch (RuntimeException ignored) {
+                }
             }
             if (t.get("group") instanceof String g && !g.isBlank()) pt.put("group", g);
             tracksOut.add(pt);
@@ -990,8 +1063,20 @@ public final class ExportFromRailplanner {
             out.put("heightPoints", hpOut);
         }
 
+        // Map trackId -> blockId while exporting digital layer so schedules can reference blockId cleanly
+        Map<String, String> trackToBlock = new LinkedHashMap<>();
         if (profiles.contains("digital") && plan.get("digital") instanceof Map<?, ?> dm) {
-            out.put("digital", exportDigitalLayer((Map<String, Object>) dm));
+            List<Map<String, Object>> connsList = plan.get("connections") instanceof List<?> cl
+                    ? (List<Map<String, Object>>) cl : List.of();
+            out.put("digital", exportDigitalLayer((Map<String, Object>) dm, connsList, trackToBlock));
+        }
+
+        Map<String, Map<String, Object>> buildingById = new LinkedHashMap<>();
+        if (plan.get("buildings") instanceof List<?> rawBlds) {
+            for (Object bo : rawBlds) {
+                Map<String, Object> bm = (Map<String, Object>) bo;
+                buildingById.put(String.valueOf(bm.get("id")), bm);
+            }
         }
 
         if (profiles.contains("rolling-stock") && plan.get("trains") instanceof List<?> trs && !trs.isEmpty()) {
@@ -1013,21 +1098,22 @@ public final class ExportFromRailplanner {
                 }
                 tr.put("vehicles", resolvedVehicles);
                 if (tm.get("flipped") instanceof List<?> fl && !fl.isEmpty()) tr.put("flippedIndices", fl);
-                if (tm.get("schedule") instanceof Map<?, ?> sched) tr.put("schedule", sched);
+                if (tm.get("schedule") instanceof Map<?, ?> schedRaw) {
+                    tr.put("schedule", exportSchedule((Map<String, Object>) schedRaw, buildingById, trackPos, trackToBlock));
+                }
                 trainsOut.add(tr);
             }
             out.put("trains", trainsOut);
         }
 
-        if (profiles.contains("scenery") && plan.get("buildings") instanceof List<?> blds && !blds.isEmpty()) {
+        if (profiles.contains("scenery") && !buildingById.isEmpty()) {
             List<Object> buildingsOut = new ArrayList<>();
-            for (Object bo : blds) {
-                Map<String, Object> bm = (Map<String, Object>) bo;
+            for (Map<String, Object> bm : buildingById.values()) {
                 Map<String, Object> b = new LinkedHashMap<>();
                 b.put("id", bm.get("id"));
                 if (bm.get("name") instanceof String n) b.put("name", n);
                 if (bm.get("kind") instanceof String k) b.put("kind", k);
-                if (bm.get("points") instanceof List<?> pts) b.put("points", pts);
+                if (bm.get("points") instanceof List<?> pts) b.put("footprint", pts);
                 if (bm.get("heightMm") instanceof Number h) b.put("heightMm", round(h.doubleValue()));
                 if (bm.get("station") instanceof String st) b.put("station", st);
                 buildingsOut.add(b);
@@ -1041,7 +1127,75 @@ public final class ExportFromRailplanner {
     }
 
     @SuppressWarnings("unchecked")
-    private static Map<String, Object> exportDigitalLayer(Map<String, Object> dm) {
+    private static Map<String, Object> exportSchedule(
+            Map<String, Object> raw,
+            Map<String, Map<String, Object>> buildingById,
+            Map<String, double[]> trackPos,
+            Map<String, String> trackToBlock
+    ) {
+        Map<String, Object> s = new LinkedHashMap<>();
+        String mode = raw.get("end") instanceof String e ? e : "STOP";
+        s.put("mode", mode);
+        if (raw.get("autoSwitches") instanceof Boolean asw) s.put("autoSwitches", asw);
+        if (raw.get("allowReverse") instanceof Boolean rev) s.put("allowReverse", rev);
+        List<Object> stopsOut = new ArrayList<>();
+        if (raw.get("stops") instanceof List<?> rawStops) {
+            for (Object so : rawStops) {
+                Map<String, Object> sm = (Map<String, Object>) so;
+                Map<String, Object> st = new LinkedHashMap<>();
+                String bid = sm.get("buildingId") instanceof String b ? b : null;
+                Map<String, Object> bldg = bid != null ? buildingById.get(bid) : null;
+                String nearestTrack = findNearestTrack(bldg, trackPos);
+                String blockId = nearestTrack != null ? trackToBlock.get(nearestTrack) : null;
+                if (blockId != null) {
+                    st.put("blockId", blockId);
+                    if (nearestTrack != null) st.put("trackId", nearestTrack);
+                } else if (nearestTrack != null) {
+                    st.put("trackId", nearestTrack);
+                }
+                if (bldg != null && bldg.get("name") instanceof String bName) st.put("name", bName);
+                if (sm.get("dwellSeconds") instanceof Number dw) st.put("dwellSeconds", dw.intValue());
+                if (sm.get("speedPercent") instanceof Number sp) st.put("speedPercent", sp.intValue());
+                if (st.containsKey("blockId") || st.containsKey("trackId")) {
+                    stopsOut.add(st);
+                }
+            }
+        }
+        s.put("stops", stopsOut);
+        return s;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static String findNearestTrack(Map<String, Object> bldg, Map<String, double[]> trackPos) {
+        if (bldg == null || !(bldg.get("points") instanceof List<?> pts) || pts.isEmpty()) return null;
+        double cx = 0, cy = 0;
+        for (Object po : pts) {
+            Map<String, Object> p = (Map<String, Object>) po;
+            cx += ((Number) p.get("x")).doubleValue();
+            cy += ((Number) p.get("y")).doubleValue();
+        }
+        cx /= pts.size();
+        cy /= pts.size();
+        String best = null;
+        double bestD2 = Double.POSITIVE_INFINITY;
+        for (Map.Entry<String, double[]> e : trackPos.entrySet()) {
+            double dx = e.getValue()[0] - cx;
+            double dy = e.getValue()[1] - cy;
+            double d2 = dx * dx + dy * dy;
+            if (d2 < bestD2) {
+                bestD2 = d2;
+                best = e.getKey();
+            }
+        }
+        return best;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> exportDigitalLayer(
+            Map<String, Object> dm,
+            List<Map<String, Object>> connections,
+            Map<String, String> trackToBlock
+    ) {
         Map<String, Object> out = new LinkedHashMap<>();
         Set<String> singleKeys = new LinkedHashSet<>();
         if (dm.get("singles") instanceof List<?> singles) {
@@ -1049,14 +1203,17 @@ public final class ExportFromRailplanner {
                 singleKeys.add(jointKey((Map<String, Object>) so));
             }
         }
+        Set<String> isolatedKeys = new LinkedHashSet<>();
         if (dm.get("isolations") instanceof List<?> isos && !isos.isEmpty()) {
             List<Object> isosOut = new ArrayList<>();
             for (Object io : isos) {
                 Map<String, Object> jm = (Map<String, Object>) io;
+                String jk = jointKey(jm);
+                isolatedKeys.add(jk);
                 Map<String, Object> j = new LinkedHashMap<>();
                 j.put("a", exportTrackEnd((Map<String, Object>) jm.get("a")));
                 j.put("b", exportTrackEnd((Map<String, Object>) jm.get("b")));
-                j.put("rails", singleKeys.contains(jointKey(jm)) ? "SINGLE" : "BOTH");
+                j.put("rails", singleKeys.contains(jk) ? "SINGLE" : "BOTH");
                 isosOut.add(j);
             }
             out.put("isolations", isosOut);
@@ -1065,11 +1222,37 @@ public final class ExportFromRailplanner {
             out.put("feeders", feeders);
         }
         if (dm.get("blocks") instanceof List<?> blocks && !blocks.isEmpty()) {
+            // Build undirected adjacency graph excluding isolated joints
+            Map<String, Set<String>> adj = new LinkedHashMap<>();
+            for (Map<String, Object> conn : connections) {
+                if (isolatedKeys.contains(jointKey(conn))) continue;
+                Map<String, Object> a = (Map<String, Object>) conn.get("a");
+                Map<String, Object> b = (Map<String, Object>) conn.get("b");
+                String ta = String.valueOf(a.get("trackId"));
+                String tb = String.valueOf(b.get("trackId"));
+                adj.computeIfAbsent(ta, k -> new LinkedHashSet<>()).add(tb);
+                adj.computeIfAbsent(tb, k -> new LinkedHashSet<>()).add(ta);
+            }
             List<Object> bOut = new ArrayList<>();
+            int idx = 1;
             for (Object bo : blocks) {
                 Map<String, Object> bm = (Map<String, Object>) bo;
+                String anchor = String.valueOf(bm.get("anchor"));
+                Set<String> visited = new java.util.TreeSet<>();
+                java.util.ArrayDeque<String> q = new java.util.ArrayDeque<>();
+                visited.add(anchor);
+                q.add(anchor);
+                while (!q.isEmpty()) {
+                    String cur = q.poll();
+                    for (String nxt : adj.getOrDefault(cur, Set.of())) {
+                        if (visited.add(nxt)) q.add(nxt);
+                    }
+                }
+                String blkId = "blk" + idx++;
+                for (String tid : visited) trackToBlock.putIfAbsent(tid, blkId);
                 Map<String, Object> b = new LinkedHashMap<>();
-                b.put("anchorTrackId", bm.get("anchor"));
+                b.put("id", blkId);
+                b.put("trackIds", new ArrayList<>(visited));
                 if (bm.get("name") instanceof String n) b.put("name", n);
                 if (bm.get("feedback") instanceof Number fb) b.put("feedbackAddress", fb.intValue());
                 bOut.add(b);

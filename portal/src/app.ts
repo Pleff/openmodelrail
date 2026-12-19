@@ -55,7 +55,7 @@ interface SearchVehicle {
   era?: string;
   railway?: string;
   lengthMm: number;
-  digitalVariant?: string;
+  digitalDecoder?: string;
   sound?: boolean;
   certainty?: string;
 }
@@ -90,7 +90,6 @@ interface TrackCatalogDoc {
       group?: string;
       hand?: string;
       mirrorArticle?: string;
-      doubleTrack?: boolean;
       parametric?: Record<string, number>;
       flex?: Record<string, number>;
       adjustable?: Record<string, number>;
@@ -126,6 +125,12 @@ interface VehicleCatalogDoc {
     name: string;
     ean?: string;
     family?: string;
+    unsplitSet?: boolean;
+    category?: string;
+    railway?: string;
+    era?: string;
+    coupler?: string;
+    lights?: string;
     setLengthMm?: number;
     fixedConsist?: boolean;
     complements?: string[];
@@ -133,7 +138,7 @@ interface VehicleCatalogDoc {
     prov?: Record<string, string>;
     certainty?: string;
     docs?: string[];
-    units: Array<{
+    units?: Array<{
       name?: string;
       kind?: string;
       category?: string;
@@ -148,7 +153,7 @@ interface VehicleCatalogDoc {
       contents?: string[];
       physics?: Record<string, unknown>;
       digital?: {
-        variant?: string;
+        decoder?: string;
         interface?: string;
         protocols?: string[];
         sound?: boolean;
@@ -397,7 +402,7 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
           <div class="pill-row">
             <span class="pill">${esc(item.kind)}</span>
             ${item.hand ? `<span class="pill">${esc(item.hand)}</span>` : ""}
-            ${item.doubleTrack ? `<span class="pill">DOUBLE TRACK</span>` : ""}
+            ${item.geometry.ports.length === 4 && item.geometry.paths.length === 2 ? `<span class="pill">DOUBLE TRACK</span>` : ""}
             ${certaintyBadge(item.certainty)}
             ${doc.railProfile ? `<span class="pill">${esc(doc.railProfile)}</span>` : ""}
             ${doc.buildHeightMm !== undefined ? `<span class="pill">${esc(doc.buildHeightMm)} mm</span>` : ""}
@@ -513,7 +518,7 @@ function renderVehicleList(): void {
     if (kind && v.kind !== kind) return false;
     if (category && v.category !== category) return false;
     if (era && v.era !== era) return false;
-    if (digital && v.digitalVariant !== digital) return false;
+    if (digital && v.digitalDecoder !== digital) return false;
     if (!q) return true;
     return (
       v.article.toLowerCase().includes(q) ||
@@ -544,7 +549,7 @@ function renderVehicleList(): void {
             <span>${esc(v.catalogId)}</span>
             <span>${esc(v.lengthMm)} mm</span>
             ${v.railway ? `<span>${esc(v.railway)}</span>` : ""}
-            ${v.digitalVariant ? `<span>${esc(v.digitalVariant)}</span>` : ""}
+            ${v.digitalDecoder ? `<span>${esc(v.digitalDecoder)}${v.sound ? " + SOUND" : ""}</span>` : ""}
           </div>
         </button>`
       )
@@ -613,36 +618,51 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     const doc = await fetchJson<VehicleCatalogDoc>(entry.url);
     const v = doc.articles.find((a) => a.id === vehicleId);
     if (!v) return;
-    const u0 = v.units[0] ?? {};
+    const units = v.units ?? [];
+    const u0 = units[0] ?? {};
+    const isUnsplit = Boolean(v.unsplitSet);
 
-    const fields: ReportFieldOption[] = [
-      { path: "name", label: "Name", current: v.name },
-      { path: "ean", label: "EAN / GTIN", current: v.ean ?? "" },
-      { path: "family", label: "Model family", current: v.family ?? "" },
-      { path: "setLengthMm", label: "Set length (mm)", current: v.setLengthMm !== undefined ? String(v.setLengthMm) : "" },
-      { path: "fixedConsist", label: "Fixed consist", current: v.fixedConsist !== undefined ? String(v.fixedConsist) : "" },
-      { path: "complements", label: "Complements", current: (v.complements ?? []).join(", ") },
-      { path: "units[0].kind", label: "Unit 1 kind", current: u0.kind ?? "" },
-      { path: "units[0].category", label: "Unit 1 category", current: u0.category ?? "" },
-      { path: "units[0].traction", label: "Unit 1 traction", current: u0.traction ?? "" },
-      { path: "units[0].railway", label: "Railway", current: u0.railway ?? "" },
-      { path: "units[0].era", label: "Era", current: u0.era ?? "" },
-      { path: "units[0].lengthMm", label: "Length over buffers (mm)", current: u0.lengthMm !== undefined ? String(u0.lengthMm) : "" },
-      { path: "units[0].vmaxKmh", label: "Vmax (km/h)", current: u0.vmaxKmh !== undefined ? String(u0.vmaxKmh) : "" },
-      { path: "units[0].minRadiusMm", label: "Min. radius (mm)", current: u0.minRadiusMm !== undefined ? String(u0.minRadiusMm) : "" },
-      { path: "units[0].coupler", label: "Coupler", current: u0.coupler ?? "" },
-      { path: "units[0].lights", label: "Lights", current: u0.lights ?? "" },
-      { path: "units[0].contents", label: "Set contents", current: (u0.contents ?? []).join("; ") },
-      { path: "units[0].digital.variant", label: "Digital variant", current: u0.digital?.variant ?? "" },
-      { path: "units[0].digital.interface", label: "Decoder interface", current: u0.digital?.interface ?? "" },
-      { path: "units[0].digital.protocols", label: "Digital protocols", current: (u0.digital?.protocols ?? []).join(", ") },
-      { path: "units[0].digital.sound", label: "Sound built-in", current: u0.digital?.sound !== undefined ? String(u0.digital.sound) : "" },
-      { path: "units[0].digital.functions", label: "Function keys (F0..F68)", current: `${(u0.digital?.functions ?? []).length} functions` },
-      { path: "units[0].physics.weightGrams", label: "Weight (g)", current: String(u0.physics?.weightGrams ?? "") },
-      { path: "units[0].physics.wheelArrangement", label: "Wheel arrangement", current: String(u0.physics?.wheelArrangement ?? "") },
-      { path: "units[0].physics.bogieSpacingMm", label: "Bogie spacing (mm)", current: String(u0.physics?.bogieSpacingMm ?? "") },
-      { path: "units[0].physics.overhangMm", label: "Overhang (mm)", current: String(u0.physics?.overhangMm ?? "") },
-    ];
+    const fields: ReportFieldOption[] = isUnsplit
+      ? [
+          { path: "name", label: "Name", current: v.name },
+          { path: "ean", label: "EAN / GTIN", current: v.ean ?? "" },
+          { path: "family", label: "Model family", current: v.family ?? "" },
+          { path: "setLengthMm", label: "Total set length (mm)", current: v.setLengthMm !== undefined ? String(v.setLengthMm) : "" },
+          { path: "category", label: "Category", current: v.category ?? "" },
+          { path: "railway", label: "Railway", current: v.railway ?? "" },
+          { path: "era", label: "Era", current: v.era ?? "" },
+          { path: "coupler", label: "Coupler", current: v.coupler ?? "" },
+          { path: "lights", label: "Lights", current: v.lights ?? "" },
+          { path: "units", label: "Split into individual units", current: "unsplitSet" },
+        ]
+      : [
+          { path: "name", label: "Name", current: v.name },
+          { path: "ean", label: "EAN / GTIN", current: v.ean ?? "" },
+          { path: "family", label: "Model family", current: v.family ?? "" },
+          { path: "setLengthMm", label: "Set length override (mm)", current: v.setLengthMm !== undefined ? String(v.setLengthMm) : "" },
+          { path: "fixedConsist", label: "Fixed consist", current: v.fixedConsist !== undefined ? String(v.fixedConsist) : "" },
+          { path: "complements", label: "Complements", current: (v.complements ?? []).join(", ") },
+          { path: "units[0].kind", label: "Unit 1 kind", current: u0.kind ?? "" },
+          { path: "units[0].category", label: "Unit 1 category", current: u0.category ?? "" },
+          { path: "units[0].traction", label: "Unit 1 traction", current: u0.traction ?? "" },
+          { path: "units[0].railway", label: "Railway", current: u0.railway ?? "" },
+          { path: "units[0].era", label: "Era", current: u0.era ?? "" },
+          { path: "units[0].lengthMm", label: "Length over buffers (mm)", current: u0.lengthMm !== undefined ? String(u0.lengthMm) : "" },
+          { path: "units[0].vmaxKmh", label: "Vmax (km/h)", current: u0.vmaxKmh !== undefined ? String(u0.vmaxKmh) : "" },
+          { path: "units[0].minRadiusMm", label: "Min. radius (mm)", current: u0.minRadiusMm !== undefined ? String(u0.minRadiusMm) : "" },
+          { path: "units[0].coupler", label: "Coupler", current: u0.coupler ?? "" },
+          { path: "units[0].lights", label: "Lights", current: u0.lights ?? "" },
+          { path: "units[0].contents", label: "Set contents", current: (u0.contents ?? []).join("; ") },
+          { path: "units[0].digital.decoder", label: "Decoder equipment", current: u0.digital?.decoder ?? "" },
+          { path: "units[0].digital.interface", label: "Decoder interface", current: u0.digital?.interface ?? "" },
+          { path: "units[0].digital.protocols", label: "Digital protocols", current: (u0.digital?.protocols ?? []).join(", ") },
+          { path: "units[0].digital.sound", label: "Sound built-in", current: u0.digital?.sound !== undefined ? String(u0.digital.sound) : "" },
+          { path: "units[0].digital.functions", label: "Function keys (F0..F68)", current: `${(u0.digital?.functions ?? []).length} functions` },
+          { path: "units[0].physics.weightGrams", label: "Weight (g)", current: String(u0.physics?.weightGrams ?? "") },
+          { path: "units[0].physics.wheelArrangement", label: "Wheel arrangement", current: String(u0.physics?.wheelArrangement ?? "") },
+          { path: "units[0].physics.bogieSpacingMm", label: "Bogie spacing (mm)", current: String(u0.physics?.bogieSpacingMm ?? "") },
+          { path: "units[0].physics.overhangMm", label: "Overhang (mm)", current: String(u0.physics?.overhangMm ?? "") },
+        ];
 
     const openVehicleReport = (initialField?: string) =>
       openReportModal({
@@ -655,7 +675,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
         initialField,
       });
 
-    const unitRows = v.units
+    const unitRows = units
       .map(
         (u, idx) => `<tr>
           <td class="mono">#${idx + 1}</td>
@@ -667,22 +687,34 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       )
       .join("");
 
-    const specRows = [
-      kvRow("name", valOrMuted(v.name), "name"),
-      kvRow("ean", valOrMuted(v.ean), "ean", true),
-      kvRow("family", valOrMuted(v.family), "family", true),
-      kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true),
-      kvRow("fixedConsist", valOrMuted(v.fixedConsist), "fixedConsist", true),
-      kvRow("lengthMm", valOrMuted(u0.lengthMm, " mm"), "units[0].lengthMm", true),
-      kvRow("vmaxKmh", valOrMuted(u0.vmaxKmh, " km/h"), "units[0].vmaxKmh", true),
-      kvRow("minRadiusMm", valOrMuted(u0.minRadiusMm, " mm"), "units[0].minRadiusMm", true),
-      kvRow("coupler", valOrMuted(u0.coupler), "units[0].coupler", true),
-      kvRow("lights", valOrMuted(u0.lights), "units[0].lights"),
-      kvRow("digital.variant", valOrMuted(u0.digital?.variant), "units[0].digital.variant", true),
-      kvRow("digital.interface", valOrMuted(u0.digital?.interface), "units[0].digital.interface", true),
-      kvRow("digital.protocols", valOrMuted(u0.digital?.protocols?.length ? u0.digital.protocols.join(", ") : undefined), "units[0].digital.protocols", true),
-      kvRow("digital.sound", valOrMuted(u0.digital?.sound), "units[0].digital.sound", true),
-    ].join("");
+    const specRows = isUnsplit
+      ? [
+          kvRow("name", valOrMuted(v.name), "name"),
+          kvRow("ean", valOrMuted(v.ean), "ean", true),
+          kvRow("family", valOrMuted(v.family), "family", true),
+          kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true),
+          kvRow("category", valOrMuted(v.category), "category", true),
+          kvRow("railway", valOrMuted(v.railway), "railway"),
+          kvRow("era", valOrMuted(v.era), "era", true),
+          kvRow("coupler", valOrMuted(v.coupler), "coupler", true),
+          kvRow("lights", valOrMuted(v.lights), "lights"),
+        ].join("")
+      : [
+          kvRow("name", valOrMuted(v.name), "name"),
+          kvRow("ean", valOrMuted(v.ean), "ean", true),
+          kvRow("family", valOrMuted(v.family), "family", true),
+          kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true),
+          kvRow("fixedConsist", valOrMuted(v.fixedConsist), "fixedConsist", true),
+          kvRow("lengthMm", valOrMuted(u0.lengthMm, " mm"), "units[0].lengthMm", true),
+          kvRow("vmaxKmh", valOrMuted(u0.vmaxKmh, " km/h"), "units[0].vmaxKmh", true),
+          kvRow("minRadiusMm", valOrMuted(u0.minRadiusMm, " mm"), "units[0].minRadiusMm", true),
+          kvRow("coupler", valOrMuted(u0.coupler), "units[0].coupler", true),
+          kvRow("lights", valOrMuted(u0.lights), "units[0].lights"),
+          kvRow("digital.decoder", valOrMuted(u0.digital?.decoder), "units[0].digital.decoder", true),
+          kvRow("digital.interface", valOrMuted(u0.digital?.interface), "units[0].digital.interface", true),
+          kvRow("digital.protocols", valOrMuted(u0.digital?.protocols?.length ? u0.digital.protocols.join(", ") : undefined), "units[0].digital.protocols", true),
+          kvRow("digital.sound", valOrMuted(u0.digital?.sound), "units[0].digital.sound", true),
+        ].join("");
 
     const physicsRows = u0.physics
       ? Object.entries(u0.physics)
@@ -729,7 +761,8 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           <h2>${esc(v.name)}</h2>
           <div class="pill-row">
             ${v.ean ? `<span class="pill pill-mono">EAN ${esc(v.ean)}</span>` : ""}
-            ${v.units.length > 1 ? `<span class="pill">${esc(t("unitCountLabel", { n: v.units.length }))}</span>` : ""}
+            ${isUnsplit ? `<span class="pill pill-warn">UNSPLIT SET</span>` : ""}
+            ${units.length > 1 ? `<span class="pill">${esc(t("unitCountLabel", { n: units.length }))}</span>` : ""}
             ${v.fixedConsist ? `<span class="pill">FIXED CONSIST</span>` : ""}
             ${certaintyBadge(v.certainty)}
           </div>
@@ -750,10 +783,14 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
 
       <div class="section-block">
         <h3>${esc(t("units"))}</h3>
-        <table class="data-table">
-          <thead><tr><th>#</th><th>Name</th><th>Kind / Category</th><th>Length</th><th>Railway / Era</th></tr></thead>
-          <tbody>${unitRows}</tbody>
-        </table>
+        ${
+          isUnsplit
+            ? `<p style="font-size:13px;color:var(--muted);margin:0">${esc(t("unsplitSetNote"))}</p>`
+            : `<table class="data-table">
+                <thead><tr><th>#</th><th>Name</th><th>Kind / Category</th><th>Length</th><th>Railway / Era</th></tr></thead>
+                <tbody>${unitRows}</tbody>
+              </table>`
+        }
       </div>
 
       ${fnTable}
@@ -787,16 +824,17 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
   }
 }
 
-function renderLampDots(lights?: string): string {
-  if (!lights) return "";
+function renderLampDots(lights?: string[]): string {
+  if (!lights || lights.length === 0) return "";
   const colorMap: Record<string, string> = {
     red: "#ef4444",
     green: "#22c55e",
     yellow: "#facc15",
     white: "#f8fafc",
+    blue: "#3b82f6",
+    off: "#334155",
   };
   const dots = lights
-    .split("+")
     .map((c) => `<span class="lamp-dot" style="background:${colorMap[c.trim()] ?? "#94a3b8"}"></span>`)
     .join("");
   return `<span class="lamp-dots" aria-hidden="true">${dots}</span>`;
@@ -818,7 +856,7 @@ async function loadDigitalTab(): Promise<void> {
 
     if (doc.domain === "SIGNAL_SYSTEM") {
       const sys = doc.items[0];
-      const types = (sys.signalTypes as Array<{ code: string; name: string; aspects: Array<{ code: string; name: string; meaning: string; speedLimitKmh?: number; lights?: string }> }>) ?? [];
+      const types = (sys.signalTypes as Array<{ code: string; name: string; aspects: Array<{ code: string; name: string; meaning: string; speedLimitKmh?: number; lights?: string[] }> }>) ?? [];
       cards.push(`
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
@@ -958,11 +996,17 @@ async function showLayout(url: string): Promise<void> {
       digital?: {
         isolations?: Array<unknown>;
         feeders?: string[];
-        blocks?: Array<{ anchorTrackId: string; name?: string; feedbackAddress?: number }>;
+        blocks?: Array<{ id: string; trackIds: string[]; name?: string; feedbackAddress?: number }>;
         turnouts?: Array<{ trackId: string; address?: number }>;
         signals?: Array<{ id: string; at: { trackId: string; port: string }; signalType: string; name?: string; address?: number }>;
       };
-      trains?: Array<{ id: string; name: string; dccAddress?: number; vehicles: string[] }>;
+      trains?: Array<{
+        id: string;
+        name: string;
+        dccAddress?: number;
+        vehicles: string[];
+        schedule?: { mode: string; stops: Array<{ blockId?: string; trackId?: string; name?: string }> };
+      }>;
     }
   >(url);
 
@@ -1018,11 +1062,11 @@ async function showLayout(url: string): Promise<void> {
             ? `<div>
                 <h3>${esc(t("trains"))}</h3>
                 <table class="data-table">
-                  <thead><tr><th>Name</th><th>DCC</th><th>Vehicles</th></tr></thead>
+                  <thead><tr><th>Name</th><th>DCC</th><th>Vehicles</th><th>Schedule</th></tr></thead>
                   <tbody>${layout.trains
                     .map(
                       (tr) =>
-                        `<tr><td>${esc(tr.name)}</td><td class="mono">${tr.dccAddress ?? "—"}</td><td class="mono">${esc(tr.vehicles.join(", "))}</td></tr>`
+                        `<tr><td>${esc(tr.name)}</td><td class="mono">${tr.dccAddress ?? "—"}</td><td class="mono">${esc(tr.vehicles.join(", "))}</td><td class="mono">${tr.schedule ? `${esc(tr.schedule.mode)} (${tr.schedule.stops.length})` : "—"}</td></tr>`
                     )
                     .join("")}</tbody>
                 </table>
@@ -1136,7 +1180,7 @@ function populateFilters(): void {
   fillSelect(
     "vehicle-digital-filter",
     t("allDigital"),
-    uniqueSorted(searchIndex.vehicles.map((v) => v.digitalVariant)).map((v) => ({ value: v, label: v }))
+    uniqueSorted(searchIndex.vehicles.map((v) => v.digitalDecoder)).map((v) => ({ value: v, label: v }))
   );
 }
 

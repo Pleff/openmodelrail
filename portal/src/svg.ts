@@ -46,6 +46,7 @@ export interface PlacedTrack {
   pose: Pose2D;
   bendDeg?: number;
   lengthMm?: number;
+  segments?: Segment[];
   flexPoints?: Vec2[];
 }
 
@@ -57,7 +58,7 @@ export interface LayoutDoc {
   customTracks?: TrackItem[];
   digital?: {
     isolations?: Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string }; rails: string }>;
-    blocks?: Array<{ anchorTrackId: string; name?: string; feedbackAddress?: number }>;
+    blocks?: Array<{ id: string; trackIds: string[]; name?: string; feedbackAddress?: number }>;
     signals?: Array<{ id: string; at: { trackId: string; port: string }; signalType: string; name?: string }>;
   };
 }
@@ -238,6 +239,16 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
   for (const pt of layout.tracks) {
     placedMap.set(pt.id, pt);
     const item = lookup.get(pt.trackRef);
+    if (pt.segments && pt.segments.length > 0) {
+      for (const seg of pt.segments) {
+        const ts = transformSegment(seg, pt.pose);
+        expandSegmentBounds(bounds, ts);
+        trackEls.push(
+          `<path d="${segmentToSvgPath(ts)}" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>`
+        );
+      }
+      continue;
+    }
     if (pt.flexPoints && pt.flexPoints.length > 0) {
       const pts = [{ x: 0, y: 0 }, ...pt.flexPoints].map((p) => transformPoint(p, pt.pose));
       pts.forEach((p) => expandBounds(bounds, p.x, p.y));
@@ -318,7 +329,8 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
 
   if (layout.digital?.blocks) {
     for (const b of layout.digital.blocks) {
-      const pt = placedMap.get(b.anchorTrackId);
+      const firstId = b.trackIds[0];
+      const pt = firstId ? placedMap.get(firstId) : undefined;
       if (pt && b.name) {
         overlayEls.push(
           `<text x="${pt.pose.x.toFixed(1)}" y="${(-pt.pose.y + 26).toFixed(1)}" font-size="18" font-family="system-ui, sans-serif" font-weight="600" fill="#1d4ed8" text-anchor="middle">${escapeAttr(b.name)}</text>`

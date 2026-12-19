@@ -200,8 +200,49 @@
     },
     "scenery": {
       "type": "object",
-      "description": "Optional scenery layer (e.g. buildings/platforms referenced by train schedules, terrain, roads, vegetation).",
-      "additionalProperties": true
+      "description": "Optional scenery layer (buildings/platforms, terrain, roads, vegetation).",
+      "additionalProperties": true,
+      "properties": {
+        "buildings": {
+          "type": "array",
+          "description": "Placed buildings, platforms, and loading structures.",
+          "items": {
+            "type": "object",
+            "required": ["id", "footprint"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Unique building identifier within the layout."
+              },
+              "name": {
+                "type": "string",
+                "description": "Human-readable building or platform name."
+              },
+              "kind": {
+                "type": "string",
+                "description": "Building category (e.g. PLATFORM, STATION, DEPOT, HOUSE)."
+              },
+              "footprint": {
+                "type": "array",
+                "minItems": 3,
+                "items": { "$ref": "common.schema.json#/$defs/vec2" },
+                "description": "Closed polygon footprint vertices in world millimeters."
+              },
+              "heightMm": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Structure wall or platform height in millimeters."
+              },
+              "station": {
+                "type": "string",
+                "description": "Optional parent station name grouping platforms and buildings."
+              }
+            }
+          }
+        }
+      }
     },
     "extensions": {
       "$ref": "common.schema.json#/$defs/extensions",
@@ -245,6 +286,16 @@
         "pose": {
           "$ref": "common.schema.json#/$defs/pose2d",
           "description": "World position (mm) and heading rotation (deg CCW) of the track's local origin."
+        },
+        "zMm": {
+          "type": "number",
+          "description": "Optional railhead elevation at the track's local origin in millimeters relative to base level 0 mm."
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "common.schema.json#/$defs/segment" },
+          "description": "Optional resolved centerline geometry (line/arc segments in local mm) for flex or bent tracks so consumers need no spline algorithm."
         },
         "bendDeg": {
           "type": "number",
@@ -337,20 +388,22 @@
         },
         "blocks": {
           "type": "array",
-          "description": "Logical occupancy blocks derived from the track graph between isolations.",
+          "description": "Logical occupancy blocks explicitly listing their member tracks.",
           "items": {
             "type": "object",
-            "required": ["anchorTrackId"],
+            "required": ["id", "trackIds"],
             "additionalProperties": false,
             "properties": {
               "id": {
                 "type": "string",
-                "description": "Optional stable block identifier."
-              },
-              "anchorTrackId": {
-                "type": "string",
                 "minLength": 1,
-                "description": "ID of any placed track inside the electrically isolated block."
+                "description": "Stable block identifier unique within the layout (e.g. blk1)."
+              },
+              "trackIds": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 },
+                "description": "Explicit list of all placed track IDs belonging to this electrically isolated occupancy block."
               },
               "name": {
                 "type": "string",
@@ -529,8 +582,63 @@
         },
         "schedule": {
           "type": "object",
-          "description": "Optional automated stop sequence (e.g. stops referencing scenery.buildings[].id, dwellSeconds, end mode).",
-          "additionalProperties": true
+          "description": "Optional automated operating schedule referencing blocks or tracks.",
+          "required": ["mode", "stops"],
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": ["STOP", "LOOP", "SHUTTLE"],
+              "description": "Behavior after the final stop: STOP = halt; LOOP = restart from first stop; SHUTTLE = reverse back."
+            },
+            "autoSwitches": {
+              "type": "boolean",
+              "description": "True if the train automatically sets turnouts along its route."
+            },
+            "allowReverse": {
+              "type": "boolean",
+              "description": "True if reversing moves are allowed between stops."
+            },
+            "stops": {
+              "type": "array",
+              "description": "Ordered sequence of scheduled stop locations.",
+              "items": {
+                "type": "object",
+                "anyOf": [
+                  { "required": ["blockId"] },
+                  { "required": ["trackId"] }
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "blockId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "ID of a block in digital.blocks where the train stops."
+                  },
+                  "trackId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Optional specific placed track ID inside the stop location."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Optional display label for the stop (e.g. platform name)."
+                  },
+                  "dwellSeconds": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Wait time at this stop in seconds."
+                  },
+                  "speedPercent": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Target cruising speed toward this stop as a percentage of the train's maximum speed."
+                  }
+                }
+              }
+            }
+          }
         },
         "extensions": {
           "$ref": "common.schema.json#/$defs/extensions",

@@ -92,7 +92,7 @@ const EXAMPLE_VEHICLE = JSON.stringify(
         era: "III",
         lengthMm: 87,
         digital: {
-          variant: "INTERFACE",
+          decoder: "INTERFACE",
           interface: "Next18",
           functions: [{ key: 0, label: "Headlight", role: "HEADLIGHT" }],
         },
@@ -125,6 +125,7 @@ const EXAMPLE_DIGITAL = JSON.stringify(
       { cv: 1, name: "Primary Address", defaultValue: 3, min: 1, max: 127 },
       {
         cv: 29,
+        bank: { cv31: 16, cv32: 0 },
         name: "Configuration Data #1",
         defaultValue: 6,
         bitmask: [
@@ -154,10 +155,18 @@ const EXAMPLE_LAYOUT = JSON.stringify(
       { id: "t1", trackRef: "minitrix-n:14904", pose: { x: 0, y: 0, headingDeg: 0 } },
     ],
     digital: {
-      blocks: [{ anchorTrackId: "t1", name: "Platform 1", feedbackAddress: 1, feedbackBus: "S88N" }],
+      blocks: [{ id: "blk1", trackIds: ["t1"], name: "Platform 1", feedbackAddress: 1, feedbackBus: "S88N" }],
       turnouts: [{ trackId: "t1", address: 1, motorized: true }],
     },
-    trains: [{ id: "z1", name: "Local Train", dccAddress: 3, vehicles: ["minitrix-n:12264"] }],
+    trains: [
+      {
+        id: "z1",
+        name: "Local Train",
+        dccAddress: 3,
+        vehicles: ["minitrix-n:12264"],
+        schedule: { mode: "STOP", stops: [{ blockId: "blk1", dwellSeconds: 10 }] },
+      },
+    ],
   },
   null,
   2

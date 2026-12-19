@@ -142,27 +142,31 @@ function build(): void {
           sha256: hash,
         });
         for (const a of articles) {
-          const units = a.units as Array<Record<string, unknown>>;
+          const units = (a.units as Array<Record<string, unknown>> | undefined) ?? [];
           const u0 = units[0] ?? {};
           const dig = (u0.digital as Record<string, unknown> | undefined) ?? {};
+          const sumUnits = units.reduce(
+            (s, u) => s + (typeof u.lengthMm === "number" ? u.lengthMm : 0),
+            0
+          );
           const len =
-            typeof a.setLengthMm === "number"
-              ? a.setLengthMm
-              : typeof u0.lengthMm === "number"
-                ? u0.lengthMm
-                : 0;
+            typeof a.setLengthMm === "number" ? a.setLengthMm : Math.round(sumUnits * 100) / 100;
+          const isUnsplit = Boolean(a.unsplitSet);
+          const category = isUnsplit ? a.category : u0.category;
+          const era = isUnsplit ? a.era : u0.era;
+          const railway = isUnsplit ? a.railway : u0.railway;
           searchVehicles.push({
             catalogId: doc.id,
             id: a.id,
             article: a.article,
             name: a.name,
             ...(a.ean ? { ean: a.ean } : {}),
-            kind: u0.kind ?? "OTHER",
-            ...(u0.category ? { category: u0.category } : {}),
-            ...(u0.era ? { era: u0.era } : {}),
-            ...(u0.railway ? { railway: u0.railway } : {}),
+            kind: isUnsplit ? "SET" : (u0.kind ?? "OTHER"),
+            ...(category ? { category } : {}),
+            ...(era ? { era } : {}),
+            ...(railway ? { railway } : {}),
             lengthMm: len,
-            ...(dig.variant ? { digitalVariant: dig.variant } : {}),
+            ...(dig.decoder ? { digitalDecoder: dig.decoder } : {}),
             ...(dig.sound !== undefined ? { sound: dig.sound } : {}),
             ...(a.certainty ? { certainty: a.certainty } : {}),
           });

@@ -27,11 +27,11 @@ For CC0 1.0 hygiene and longevity, **commercial/ephemeral fields (`price`, `stat
 
 ## Core Enums
 
-* **`unit.kind`:** `LOCO`, `RAILCAR`, `CAR`, `CARSET`
+* **`unit.kind`:** `LOCO`, `RAILCAR`, `CAR` (every element in `units[]` is a single physical vehicle; multi-car sets whose individual car lengths are unknown omit `units` and set `unsplitSet: true` + `setLengthMm`).
 * **`unit.category`:** `STEAM`, `DIESEL`, `ELECTRIC`, `RAILCAR`, `PASSENGER`, `BAGGAGE`, `BOX`, `OPEN`, `TANK`, `HOPPER`, `FLAT`, `FREIGHTMIX`, `MAINTENANCE`, `OTHER`
 * **`unit.traction`:** `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE`
 * **`unit.era`:** NEM 800 era pattern, e.g. `"III"`, `"IVa"`, `"III-IV"`, `"VI"`
-* **`digital.variant`:** `ANALOG`, `INTERFACE`, `DECODER`, `DECODER_SOUND`
+* **`digital.decoder`:** `NONE`, `INTERFACE`, `BUILTIN` (orthogonal to `digital.sound: boolean`)
 * **`digital.functions[].role`:** Language-neutral semantics so control software understands functions regardless of label language:
   `HEADLIGHT`, `REAR_LIGHT`, `CAB_LIGHT`, `INTERIOR_LIGHT`, `SHUNTING_MODE`, `SHUNTING_LIGHT`, `DIRECT_CONTROL`, `SOUND_MASTER`, `HORN`, `WHISTLE`, `BELL`, `BRAKE_SQUEAL`, `STATION_ANNOUNCEMENT`, `COUPLER`, `SMOKE`, `PANTOGRAPH`, `AUX`, `OTHER`.
 
@@ -82,10 +82,12 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `i18n` | `i18nMap` | no | Optional translated name/note. |
 | `ean` | string | no | EAN/GTIN barcode digits (8–14 digits, no separators). |
 | `family` | string | no | Model family/tooling identifier linking variants sharing the same body mold. |
-| `setLengthMm` | number > 0 | no | Total coupled length over buffers of a multi-unit article in mm. |
+| `unsplitSet` | boolean | no | `true` when individual car lengths in a multi-car set are unknown (`units` is omitted, total length is in `setLengthMm`). |
+| `category`, `railway`, `era`, `coupler`, `lights` | — | no | Article-level metadata used on `unsplitSet` articles (otherwise placed on each unit). |
+| `setLengthMm` | number > 0 | no | Required for `unsplitSet`; otherwise only set when coupled length differs from `sum(units[].lengthMm)`. |
 | `fixedConsist` | boolean | no | `true` for permanently/close-coupled indivisible trainsets. |
 | `complements` | string[] | no | Article numbers of base trainsets/packs this expansion article complements. |
-| `units` | `vehicleUnit[]` | yes | Explicit list of every physical unit on the rails (`units.length` = exact count). |
+| `units` | `vehicleUnit[]` | conditional | Explicit list of every physical unit on the rails (omitted only when `unsplitSet: true`). |
 | `src` | string | yes | Default source key in `sources`. |
 | `prov` | `provenanceMap` | no | Field-level source overrides (e.g. `units[0].lengthMm` → source key). |
 | `certainty` | enum | no | `CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`. |
@@ -97,7 +99,7 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `name` | string | no | Optional unit-specific name (e.g. `VT 98 motor unit`). |
-| `kind` | enum | yes | `LOCO`, `RAILCAR`, `CAR`, `CARSET`. |
+| `kind` | enum | yes | `LOCO`, `RAILCAR`, `CAR`. |
 | `category` | enum | no | Body/service class (`STEAM`, `DIESEL`, `ELECTRIC`, `RAILCAR`, `PASSENGER`, `BAGGAGE`, `BOX`, `OPEN`, `TANK`, `HOPPER`, `FLAT`, `FREIGHTMIX`, `MAINTENANCE`, `OTHER`). |
 | `traction` | enum | no | `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE`. |
 | `railway` | string | no | Prototype railway operator (e.g. `DB`, `DR`, `ÖBB`, `SBB`). |
@@ -109,7 +111,7 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `lights` | string | no | Short lighting description (e.g. `3-headlight/2-red LED`). |
 | `contents` | string[] | no | Included set items or car descriptions. |
 | `physics` | object | no | Optional automation/stopping measurements (see below). |
-| `digital` | object | no | `{ variant?, interface?, protocols?, sound?, decoderRef?, functions? }`. |
+| `digital` | object | no | `{ decoder?, interface?, protocols?, sound?, decoderRef?, functions? }`. |
 
 ### `physics` Object (exact measurement origins)
 
@@ -202,7 +204,7 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
             "pickupAxles": 4
           },
           "digital": {
-            "variant": "DECODER_SOUND",
+            "decoder": "BUILTIN",
             "interface": "Next18",
             "protocols": ["DCC", "RailCom"],
             "sound": true,
@@ -220,7 +222,6 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
       "id": "demo-vehicles-n:12002",
       "article": "12002",
       "name": "2-Unit Railcar VT 98 + VS 98",
-      "setLengthMm": 174,
       "fixedConsist": true,
       "src": "cat-2025",
       "units": [
@@ -234,7 +235,7 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
           "lengthMm": 87,
           "vmaxKmh": 90,
           "digital": {
-            "variant": "INTERFACE",
+            "decoder": "INTERFACE",
             "interface": "Next18"
           }
         },

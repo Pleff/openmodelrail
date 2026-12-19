@@ -29,7 +29,7 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 * **`digital`:**
   * `isolations`: rail cuts at a joint with `rails: "SINGLE" | "BOTH"` (single-rail for current occupancy detection, double-rail for booster boundaries or reverse loops).
   * `feeders`: list of `trackId`s wired to track bus power.
-  * `blocks`: logical blocks anchored by `anchorTrackId`, optional `name`, `feedbackAddress`, `feedbackBus`.
+  * `blocks`: logical blocks explicitly listing member `trackIds: string[]`, plus `id`, optional `name`, `feedbackAddress`, `feedbackBus`.
   * `turnouts`: `trackId`, accessory `address`, `motorized` boolean, optional `decoderRef`.
   * `signals`: `id`, `at: { trackId, port }`, `signalSystem` (e.g. `"de-hv:system"`), `signalType`, `style` (`"SEMAPHORE" | "LIGHT"`), `distantOnMast`, `address`, `name`.
   * `routes`: named routes from `from` to `to` with turnout `settings: [{ trackId, pathIndex }]`.
@@ -57,7 +57,7 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `heightPoints` | object[] | no | Elevation constraints with `trackId`, optional `port`, `heightMm`, and optional `locked` (`true` prevents automatic grade smoothing). |
 | `digital` | `digitalLayer` | no | Wiring, occupancy blocks, signals, turnouts, and routes. |
 | `trains` | `train[]` | no | Configured train consists, DCC addresses, and schedules. |
-| `scenery` | object | no | Optional scenery layer (e.g. `buildings` referenced by `schedule.stops[].buildingId`). |
+| `scenery` | object | no | Optional scenery layer containing typed `buildings[]` (`id`, `name`, `kind`, `footprint`, `heightMm`, optional `station`). |
 
 ### `placedTrack` & `trackEnd`
 
@@ -68,6 +68,8 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `tracks[].id` | string | yes | Unique placed track ID within the layout (e.g. `t1`). |
 | `tracks[].trackRef` | `globalId` | yes | Global track catalog ID (e.g. `minitrix-n:14954`) or `customTracks` ID. |
 | `tracks[].pose` | `pose2d` | yes | World position (`x`, `y` in mm) and CCW rotation (`headingDeg`). |
+| `tracks[].zMm` | number | no | Optional railhead elevation at track origin in mm relative to `0 mm`. |
+| `tracks[].segments` | `segment[]` | no | Optional resolved `line`/`arc` centerline segments (local mm) for flex or bent tracks. |
 | `tracks[].bendDeg` | number | no | Gentle bend applied to a straight preserving centerline length (`+` = left). |
 | `tracks[].lengthMm` | number > 0 | no | Configured length in mm for telescoping adjustable straights. |
 | `tracks[].flexPoints` | `vec2[]` | no | Local control points (mm, starting from `(0,0)`) defining a flex-track path. |
@@ -83,7 +85,7 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | --- | --- | --- | --- |
 | `isolations[]` | object | no | `{ a: trackEnd, b: trackEnd, rails: "SINGLE" \| "BOTH" }`. |
 | `feeders[]` | string[] | no | List of `trackId`s connected to track bus power feeds. |
-| `blocks[]` | object | no | `{ id?, anchorTrackId, name?, feedbackAddress?, feedbackBus? }` — `anchorTrackId` identifies any track inside the electrically isolated block. |
+| `blocks[]` | object | no | `{ id, trackIds, name?, feedbackAddress?, feedbackBus? }` — explicit list of all placed track IDs inside the isolated block. |
 | `turnouts[]` | object | no | `{ trackId, address?, motorized?, decoderRef? }`. |
 | `signals[]` | object | no | `{ id, at: trackEnd, signalSystem?, signalType, style?: "SEMAPHORE" \| "LIGHT", distantOnMast?, address?, name? }`. **`at` applies to trains traveling along `trackId` toward `port`.** |
 | `routes[]` | object | no | `{ id, name?, from: trackEnd, to: trackEnd, settings }` — interlocked train route. |
@@ -98,7 +100,7 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `dccAddress` | int `1..10239` | no | DCC locomotive address of the lead decoder. |
 | `vehicles` | `globalId[]` | yes | Ordered front-to-rear global vehicle IDs (optional `/n` 1-based unit suffix). |
 | `flippedIndices` | int[] | no | 0-based indices into `vehicles[]` physically reversed relative to forward travel. |
-| `schedule` | object | no | Optional automated stop sequence (e.g. `stops[]` referencing `scenery.buildings[].id`, `end`). |
+| `schedule` | object | no | Automated operating schedule with `mode` (`"STOP"`, `"LOOP"`, `"SHUTTLE"`), optional `autoSwitches`, optional `allowReverse`, and `stops` (`blockId`, `trackId`, `name`, `dwellSeconds`, `speedPercent`). |
 | `extensions` | object | no | App-specific extension data. |
 
 ---
@@ -169,7 +171,7 @@ This example embeds a `custom:` straight track, connects two pieces, adds an occ
     ],
     "feeders": ["t1"],
     "blocks": [
-      { "anchorTrackId": "t1", "name": "Platform 1", "feedbackAddress": 1, "feedbackBus": "S88N" }
+      { "id": "blk1", "trackIds": ["t1"], "name": "Platform 1", "feedbackAddress": 1, "feedbackBus": "S88N" }
     ],
     "signals": [
       {
@@ -190,10 +192,10 @@ This example embeds a `custom:` straight track, connects two pieces, adds an occ
       "dccAddress": 3,
       "vehicles": ["minitrix-n:12264"],
       "schedule": {
+        "mode": "STOP",
         "stops": [
-          { "buildingId": "gb1", "edge": 0, "dwellSeconds": 10, "speedPercent": 75 }
-        ],
-        "end": "STOP"
+          { "blockId": "blk1", "trackId": "t1", "name": "Platform 1", "dwellSeconds": 10, "speedPercent": 75 }
+        ]
       }
     }
   ],
@@ -203,7 +205,7 @@ This example embeds a `custom:` straight track, connects two pieces, adds an occ
         "id": "gb1",
         "name": "Platform 1",
         "kind": "PLATFORM",
-        "points": [
+        "footprint": [
           { "x": 10, "y": -25 },
           { "x": 190, "y": -25 },
           { "x": 190, "y": -5 },

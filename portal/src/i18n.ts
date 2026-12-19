@@ -28,7 +28,11 @@ const DICT: Record<string, { de: string; en: string }> = {
   allKinds: { de: "Alle Arten", en: "All kinds" },
   allCategories: { de: "Alle Gattungen", en: "All categories" },
   allEras: { de: "Alle Epochen", en: "All eras" },
-  allDigital: { de: "Alle Ausführungen", en: "All digital variants" },
+  allDigital: { de: "Alle Decoder-Typen", en: "All decoder types" },
+  unsplitSetNote: {
+    de: "Unzerlegtes Set: Einzellängen sind noch nicht erfasst – gerne nachmessen und melden!",
+    en: "Unsplit set: individual car lengths not yet recorded — feel free to measure and report!",
+  },
   selectItem: { de: "Bitte links einen Eintrag auswählen.", en: "Select an item on the left." },
   noResults: { de: "Keine Treffer.", en: "No matching items." },
   truncatedHint: {

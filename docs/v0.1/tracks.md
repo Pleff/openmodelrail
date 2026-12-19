@@ -88,7 +88,7 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `trackSpacingMm` | number > 0 | no | Standard parallel centerline spacing in mm. |
 | `railProfile` | string | no | Rail profile code (e.g. `Code 80`, `Code 55`). |
 | `buildHeightMm` | number >= 0 | no | Total vertical height from underside of sleepers/ballast to top of railhead in mm. |
-| `ballast` | object | no | `{ integrated: bool, heightMm?, widthMm?, note? }` — integrated roadbed geometry (height/width of roadbed body in mm). |
+| `ballast` | object | no | `{ integrated: bool, heightMm?, widthMm?, note? }` — integrated roadbed geometry (`heightMm` = roadbed body only, excluding rail height). |
 | `joiner` | string | no | Standard rail joiner/connector type. |
 | `features` | string[] | no | Short factual highlights of the track system. |
 | `accessories` | map | no | Companion articles keyed by role (`isolator`, `feeder`, `turnoutDriveLeft`/`Right`), each with `article`, `name`, and optional `packSize` (pieces per pack). |
@@ -108,7 +108,6 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `group` | string | no | Optional catalog grouping label (e.g. concrete sleepers, bridges). |
 | `hand` | enum | no | Branch orientation viewed from port `a`: `LEFT`, `RIGHT`, `SYMMETRIC`. |
 | `mirrorArticle` | string | no | Article number of the mirror-image counterpart in the same catalog. |
-| `doubleTrack` | boolean | no | `true` for two independent parallel tracks (`a–b` and `c–d`). |
 | `parametric` | map<number> | no | Nominal unit-suffixed numeric specs (`lengthMm`, `radiusMm`, `angleDeg`, `branchExtensionMm`, etc.). |
 | `geometry` | `trackGeometry` | yes | Canonical `ports`, `paths`, and optional `states`. |
 | `flex` | object | no | `{ pieceLengthMm, minRadiusMm }` for flexible tracks. |

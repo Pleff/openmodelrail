@@ -111,6 +111,25 @@
           "maximum": 1024,
           "description": "CV register number (1..1024)."
         },
+        "bank": {
+          "type": "object",
+          "description": "Optional NMRA indexed CV bank selector (CV31/CV32) used by modern multi-bank decoders.",
+          "additionalProperties": false,
+          "properties": {
+            "cv31": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255,
+              "description": "Index register CV31 selector value (0..255)."
+            },
+            "cv32": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255,
+              "description": "Index register CV32 selector value (0..255)."
+            }
+          }
+        },
         "name": {
           "type": "string",
           "minLength": 1,
@@ -358,8 +377,13 @@
           "description": "Optional prototype speed limit enforced by this aspect in km/h (0 for stop)."
         },
         "lights": {
-          "type": "string",
-          "description": "Compact light-color combination string separated by '+' (e.g. green+yellow, red+red)."
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["red", "green", "yellow", "white", "blue", "off"]
+          },
+          "description": "Ordered list of illuminated signal lamp colors displayed for this aspect (e.g. ['green', 'yellow'])."
         },
         "i18n": {
           "$ref": "common.schema.json#/$defs/i18nMap",

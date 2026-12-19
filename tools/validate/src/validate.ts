@@ -373,7 +373,7 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
   "railways",
   "eras",
   "coupler",
-  "lights",
+  "lighting",
   "appearance",
   "livery",
   "setLengthMm",
@@ -382,14 +382,21 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
   "complements",
 ]);
 
+const VEHICLE_TOP_LIGHTING_PROV_RE =
+  /^lighting\.(technology|headlights|rearLights|directional|cab|interior|features)$/;
 const VEHICLE_UNIT_PROV_RE =
-  /^units\[(\d+)\]\.(name|prototypeRef|kind|category|traction|axleFormula|railways|eras|lengthMm|vmaxKmh|minRadiusMm|coupler|lights|appearance|livery|contents)$/;
+  /^units\[(\d+)\]\.(name|prototypeRef|kind|category|traction|axleFormula|railways|eras|lengthMm|vmaxKmh|minRadiusMm|coupler|lighting|appearance|livery|contents)$/;
+const VEHICLE_LIGHTING_PROV_RE =
+  /^units\[(\d+)\]\.lighting\.(technology|headlights|rearLights|directional|cab|interior|features)$/;
 const VEHICLE_DIGITAL_PROV_RE =
   /^units\[(\d+)\]\.digital\.(decoder|interface|protocols|sound|decoderRef|functions)$/;
 
 function isValidVehicleProvKey(field: string, unitCount: number): boolean {
-  if (ALLOWED_VEHICLE_TOP_PROV.has(field)) return true;
-  const m = VEHICLE_UNIT_PROV_RE.exec(field) ?? VEHICLE_DIGITAL_PROV_RE.exec(field);
+  if (ALLOWED_VEHICLE_TOP_PROV.has(field) || VEHICLE_TOP_LIGHTING_PROV_RE.test(field)) return true;
+  const m =
+    VEHICLE_UNIT_PROV_RE.exec(field) ??
+    VEHICLE_LIGHTING_PROV_RE.exec(field) ??
+    VEHICLE_DIGITAL_PROV_RE.exec(field);
   if (!m) return false;
   const idx = Number(m[1]);
   return Number.isInteger(idx) && idx >= 0 && idx < unitCount;

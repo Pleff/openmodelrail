@@ -74,14 +74,46 @@ interface SearchVehicle {
   eras?: string[];
   railways?: string[];
   lengthMm: number;
+  prototypeRef?: string;
   digitalDecoder?: string;
   sound?: boolean;
   certainty?: string;
 }
 
+interface SearchPrototype {
+  catalogId: string;
+  id: string;
+  code: string;
+  class: string;
+  aliases?: string[];
+  name: string;
+  kind: string;
+  category?: string;
+  traction: string;
+  axleFormula: string;
+  lengthMm?: number;
+  vmaxKmh?: number;
+  builtFrom?: number;
+  builtTo?: number;
+  eras?: string[];
+  railways?: string[];
+  certainty?: string;
+}
+
 interface SearchIndex {
   tracks: SearchTrack[];
+  prototypes: SearchPrototype[];
   vehicles: SearchVehicle[];
+}
+
+interface LightingSpec {
+  technology?: "LED" | "BULB";
+  headlights?: string;
+  rearLights?: string;
+  directional?: boolean;
+  cab?: boolean;
+  interior?: string;
+  features?: string[];
 }
 
 interface SourceEntry {
@@ -156,12 +188,15 @@ interface PrototypeItem {
   appearance?: VehicleAppearance;
   livery?: VehicleLivery;
   silhouette?: PrototypeSilhouette;
+  src?: string;
+  certainty?: string;
   note?: string;
 }
 
 interface PrototypeCatalogDoc {
   id: string;
   name: string;
+  sources?: Record<string, SourceEntry>;
   prototypes: PrototypeItem[];
 }
 
@@ -183,7 +218,7 @@ interface VehicleCatalogDoc {
     railways?: string[];
     eras?: string[];
     coupler?: string;
-    lights?: string;
+    lighting?: LightingSpec;
     appearance?: VehicleAppearance;
     livery?: VehicleLivery;
     setLengthMm?: number;
@@ -206,7 +241,7 @@ interface VehicleCatalogDoc {
       vmaxKmh?: number;
       minRadiusMm?: number;
       coupler?: string;
-      lights?: string;
+      lighting?: LightingSpec;
       appearance?: VehicleAppearance;
       livery?: VehicleLivery;
       contents?: string[];
@@ -228,6 +263,7 @@ let apiIndex: ApiIndex;
 let searchIndex: SearchIndex;
 const jsonCache = new Map<string, unknown>();
 const prototypeMap = new Map<string, PrototypeItem>();
+const prototypeCatalogMap = new Map<string, PrototypeCatalogDoc>();
 let prototypesLoaded = false;
 
 async function ensurePrototypesLoaded(): Promise<void> {
@@ -236,6 +272,7 @@ async function ensurePrototypesLoaded(): Promise<void> {
   for (const entry of apiIndex.prototypes ?? []) {
     try {
       const pDoc = await fetchJson<PrototypeCatalogDoc>(entry.url);
+      prototypeCatalogMap.set(pDoc.id, pDoc);
       for (const p of pDoc.prototypes) prototypeMap.set(p.id, p);
     } catch {
       // ignore offline or missing prototype catalog
@@ -243,10 +280,54 @@ async function ensurePrototypesLoaded(): Promise<void> {
   }
 }
 
+function formatLighting(l?: LightingSpec): string {
+  if (!l) return "";
+  const parts: string[] = [];
+  if (l.technology) parts.push(l.technology);
+  if (l.headlights || l.rearLights) {
+    parts.push(`${l.headlights ?? "—"} / ${l.rearLights ?? "—"}`);
+  }
+  if (l.directional) parts.push("directional");
+  if (l.cab) parts.push("cab");
+  if (l.interior) parts.push(`interior: ${l.interior}`);
+  if (l.features?.length) parts.push(l.features.join(", "));
+  return parts.join(" · ");
+}
+
+function buildPrototypeReportFields(p: PrototypeItem): ReportFieldOption[] {
+  return [
+    { path: "class", label: "Class", current: p.class ?? "" },
+    { path: "aliases", label: "Aliases", current: (p.aliases ?? []).join(", ") },
+    { path: "name", label: "Name", current: p.name ?? "" },
+    { path: "kind", label: "Kind", current: p.kind ?? "" },
+    { path: "category", label: "Category", current: p.category ?? "" },
+    { path: "traction", label: "Traction", current: p.traction ?? "" },
+    { path: "axleFormula", label: "Axle formula", current: p.axleFormula ?? "" },
+    { path: "lengthMm", label: "Length over buffers 1:1 (mm)", current: p.lengthMm !== undefined ? String(p.lengthMm) : "" },
+    { path: "vmaxKmh", label: "Vmax (km/h)", current: p.vmaxKmh !== undefined ? String(p.vmaxKmh) : "" },
+    { path: "powerKw", label: "Power (kW)", current: p.powerKw !== undefined ? String(p.powerKw) : "" },
+    { path: "weightTonnes", label: "Weight (t)", current: p.weightTonnes !== undefined ? String(p.weightTonnes) : "" },
+    { path: "builtFrom", label: "Built from (year)", current: p.builtFrom !== undefined ? String(p.builtFrom) : "" },
+    { path: "builtTo", label: "Built to (year)", current: p.builtTo !== undefined ? String(p.builtTo) : "" },
+    { path: "eras", label: "Eras", current: (p.eras ?? []).join(", ") },
+    { path: "railways", label: "Railways", current: (p.railways ?? []).join(", ") },
+    { path: "wikidataId", label: "Wikidata ID", current: p.wikidataId ?? "" },
+    { path: "appearance", label: "Appearance (2D/3D)", current: p.appearance?.bodyStyle ?? "" },
+    { path: "livery", label: "Livery", current: p.livery?.label ?? p.livery?.body ?? "" },
+    { path: "note", label: "Note", current: p.note ?? "" },
+  ];
+}
+
+function getActiveTab(): string {
+  return document.querySelector<HTMLButtonElement>(".tab.active")?.dataset.tab ?? "tracks";
+}
+
 let selectedTrackId: string | null = null;
 let selectedTrackStateIdx: number | undefined = undefined;
 let selectedVehicleId: string | null = null;
+let selectedPrototypeId: string | null = null;
 let vehiclePreviewMode: "2d" | "3d" = "2d";
+let prototypePreviewMode: "2d" | "3d" = "2d";
 let activeVehicle3dDestroy: (() => void) | null = null;
 let digitalLoaded = false;
 let layoutsLoaded = false;
@@ -729,7 +810,10 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           { path: "railways", label: "Railways", current: (v.railways ?? []).join(", ") },
           { path: "eras", label: "Eras", current: (v.eras ?? []).join(", ") },
           { path: "coupler", label: "Coupler", current: v.coupler ?? "" },
-          { path: "lights", label: "Lights", current: v.lights ?? "" },
+          { path: "lighting", label: "Lighting", current: formatLighting(v.lighting) },
+          { path: "lighting.headlights", label: "Headlights", current: v.lighting?.headlights ?? "" },
+          { path: "lighting.rearLights", label: "Rear lights", current: v.lighting?.rearLights ?? "" },
+          { path: "lighting.interior", label: "Interior lighting", current: v.lighting?.interior ?? "" },
           { path: "units", label: "Split into individual units", current: "unsplitSet" },
         ]
       : [
@@ -749,7 +833,13 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           { path: "units[0].vmaxKmh", label: "Vmax (km/h)", current: u0.vmaxKmh !== undefined ? String(u0.vmaxKmh) : "" },
           { path: "units[0].minRadiusMm", label: "Min. radius (mm)", current: u0.minRadiusMm !== undefined ? String(u0.minRadiusMm) : "" },
           { path: "units[0].coupler", label: "Coupler", current: u0.coupler ?? "" },
-          { path: "units[0].lights", label: "Lights", current: u0.lights ?? "" },
+          { path: "units[0].lighting", label: "Lighting", current: formatLighting(u0.lighting) },
+          { path: "units[0].lighting.technology", label: "Lighting technology", current: u0.lighting?.technology ?? "" },
+          { path: "units[0].lighting.headlights", label: "Headlights", current: u0.lighting?.headlights ?? "" },
+          { path: "units[0].lighting.rearLights", label: "Rear lights", current: u0.lighting?.rearLights ?? "" },
+          { path: "units[0].lighting.directional", label: "Directional lighting", current: u0.lighting?.directional !== undefined ? String(u0.lighting.directional) : "" },
+          { path: "units[0].lighting.cab", label: "Cab lighting", current: u0.lighting?.cab !== undefined ? String(u0.lighting.cab) : "" },
+          { path: "units[0].lighting.interior", label: "Interior lighting", current: u0.lighting?.interior ?? "" },
           { path: "units[0].contents", label: "Set contents", current: (u0.contents ?? []).join("; ") },
           { path: "units[0].digital.decoder", label: "Decoder equipment", current: u0.digital?.decoder ?? "" },
           { path: "units[0].digital.interface", label: "Decoder interface", current: u0.digital?.interface ?? "" },
@@ -836,7 +926,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           kvRow("railways", unsplitRailwaysDisplay, "railways"),
           kvRow("eras", unsplitErasDisplay, "eras", true),
           kvRow("coupler", valOrMuted(v.coupler), "coupler", true),
-          kvRow("lights", valOrMuted(v.lights), "lights"),
+          kvRow("lighting", valOrMuted(formatLighting(v.lighting)), "lighting"),
         ].join("")
       : [
           kvRow("name", valOrMuted(v.name), "name"),
@@ -852,7 +942,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           kvRow("eras", erasDisplay, "units[0].eras", true),
           kvRow("minRadiusMm", valOrMuted(u0.minRadiusMm, " mm"), "units[0].minRadiusMm", true),
           kvRow("coupler", valOrMuted(u0.coupler), "units[0].coupler", true),
-          kvRow("lights", valOrMuted(u0.lights), "units[0].lights"),
+          kvRow("lighting", valOrMuted(formatLighting(u0.lighting)), "units[0].lighting"),
           kvRow("digital.decoder", valOrMuted(u0.digital?.decoder), "units[0].digital.decoder", true),
           kvRow("digital.interface", valOrMuted(u0.digital?.interface), "units[0].digital.interface", true),
           kvRow("digital.protocols", valOrMuted(u0.digital?.protocols?.length ? u0.digital.protocols.join(", ") : undefined), "units[0].digital.protocols", true),
@@ -942,43 +1032,61 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
 
       ${
         proto
-          ? `<div class="section-block">
-              <h3>${esc(t("prototypeSection"))} <span class="pill pill-mono">${esc(proto.id)}</span></h3>
-              <p style="font-size:12px;color:var(--muted);margin:0 0 6px">${esc(t("prototypeOverrideNote"))}</p>
-              <table class="kv-table">
-                <tbody>
-                  ${kvRow("class", esc(proto.class), undefined, true)}
-                  ${proto.aliases?.length ? kvRow("aliases", esc(proto.aliases.join(", ")), undefined, true) : ""}
-                  ${kvRow("axleFormula", esc(proto.axleFormula), undefined, true)}
-                  ${proto.lengthMm !== undefined ? kvRow("lengthMm (1:1)", `${esc(proto.lengthMm)} mm`, undefined, true) : ""}
-                  ${proto.vmaxKmh !== undefined ? kvRow("vmaxKmh", `${esc(proto.vmaxKmh)} km/h`, undefined, true) : ""}
-                  ${proto.powerKw !== undefined ? kvRow("powerKw", `${esc(proto.powerKw)} kW`, undefined, true) : ""}
-                  ${proto.weightTonnes !== undefined ? kvRow("weightTonnes", `${esc(proto.weightTonnes)} t`, undefined, true) : ""}
-                  ${
-                    proto.builtFrom !== undefined
-                      ? kvRow("built", `${esc(proto.builtFrom)}${proto.builtTo ? `–${esc(proto.builtTo)}` : "–"}`, undefined, true)
-                      : ""
-                  }
-                  ${proto.eras?.length ? kvRow("eras", esc(proto.eras.join(", ")), undefined, true) : ""}
-                  ${proto.railways?.length ? kvRow("railways", esc(proto.railways.join(", "))) : ""}
-                  ${proto.appearance?.bodyStyle ? kvRow("appearance.bodyStyle", esc(proto.appearance.bodyStyle), undefined, true) : ""}
-                  ${
-                    proto.livery?.label
-                      ? kvRow(
-                          "livery",
-                          `<span class="livery-dot" style="background:${esc(proto.livery.body)};margin-right:6px"></span>${esc(proto.livery.label)}`
-                        )
-                      : ""
-                  }
-                  ${
-                    proto.wikidataId
-                      ? kvRow("wikidata", `<a href="https://www.wikidata.org/wiki/${esc(proto.wikidataId)}" target="_blank" rel="noopener noreferrer">${esc(proto.wikidataId)}</a>`)
-                      : ""
-                  }
-                  ${proto.note ? kvRow("note", esc(proto.note)) : ""}
-                </tbody>
-              </table>
-            </div>`
+          ? (() => {
+              const pRow = (label: string, valHtml: string, fieldPath?: string, monoVal = false) => {
+                const btn = fieldPath
+                  ? `<button type="button" class="btn-field-report" data-proto-report-field="${esc(fieldPath)}" title="${esc(t("reportThisField"))}">✎</button>`
+                  : "";
+                return `<tr>
+                  <th>${esc(label)}${fieldPath ? ` <span class="mono" style="font-weight:400;font-size:11px;opacity:0.75">(${esc(fieldPath)})</span>` : ""}</th>
+                  <td><div class="kv-val-wrap"><span class="${monoVal ? "mono" : ""}">${valHtml}</span>${btn}</div></td>
+                </tr>`;
+              };
+              return `<div class="section-block">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+                  <h3 style="margin:0">${esc(t("prototypeSection"))} <span class="pill pill-mono">${esc(proto.id)}</span></h3>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <button type="button" class="btn btn-sm" id="btn-open-proto-catalog">${esc(t("openInPrototypeCatalog"))}</button>
+                    <button type="button" class="btn btn-sm" id="btn-report-vehicle-proto">${esc(t("reportPrototypeError"))}</button>
+                  </div>
+                </div>
+                <p style="font-size:12px;color:var(--muted);margin:0 0 6px">${esc(t("prototypeOverrideNote"))}</p>
+                <table class="kv-table">
+                  <tbody>
+                    ${pRow("class", esc(proto.class), "class", true)}
+                    ${proto.aliases?.length ? pRow("aliases", esc(proto.aliases.join(", ")), "aliases", true) : ""}
+                    ${pRow("axleFormula", esc(proto.axleFormula), "axleFormula", true)}
+                    ${proto.lengthMm !== undefined ? pRow("lengthMm (1:1)", `${esc(proto.lengthMm)} mm`, "lengthMm", true) : ""}
+                    ${proto.vmaxKmh !== undefined ? pRow("vmaxKmh", `${esc(proto.vmaxKmh)} km/h`, "vmaxKmh", true) : ""}
+                    ${proto.powerKw !== undefined ? pRow("powerKw", `${esc(proto.powerKw)} kW`, "powerKw", true) : ""}
+                    ${proto.weightTonnes !== undefined ? pRow("weightTonnes", `${esc(proto.weightTonnes)} t`, "weightTonnes", true) : ""}
+                    ${
+                      proto.builtFrom !== undefined
+                        ? pRow("built", `${esc(proto.builtFrom)}${proto.builtTo ? `–${esc(proto.builtTo)}` : "–"}`, "builtFrom", true)
+                        : ""
+                    }
+                    ${proto.eras?.length ? pRow("eras", esc(proto.eras.join(", ")), "eras", true) : ""}
+                    ${proto.railways?.length ? pRow("railways", esc(proto.railways.join(", ")), "railways") : ""}
+                    ${proto.appearance?.bodyStyle ? pRow("appearance.bodyStyle", esc(proto.appearance.bodyStyle), "appearance", true) : ""}
+                    ${
+                      proto.livery?.label
+                        ? pRow(
+                            "livery",
+                            `<span class="livery-dot" style="background:${esc(proto.livery.body)};margin-right:6px"></span>${esc(proto.livery.label)}`,
+                            "livery"
+                          )
+                        : ""
+                    }
+                    ${
+                      proto.wikidataId
+                        ? pRow("wikidata", `<a href="https://www.wikidata.org/wiki/${esc(proto.wikidataId)}" target="_blank" rel="noopener noreferrer">${esc(proto.wikidataId)}</a>`, "wikidataId")
+                        : ""
+                    }
+                    ${proto.note ? pRow("note", esc(proto.note), "note") : ""}
+                  </tbody>
+                </table>
+              </div>`;
+            })()
           : ""
       }
 
@@ -1058,6 +1166,29 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     });
 
     document.getElementById("btn-report-vehicle")?.addEventListener("click", () => openVehicleReport());
+    if (proto) {
+      const protoCatId = proto.id.split(":")[0];
+      const openProtoReport = (initialField?: string) =>
+        openReportModal({
+          mode: "correction",
+          domain: "prototype",
+          catalog: protoCatId,
+          article: proto.code,
+          itemName: `${proto.class} – ${proto.name}`,
+          fields: buildPrototypeReportFields(proto),
+          initialField,
+        });
+      document.getElementById("btn-report-vehicle-proto")?.addEventListener("click", () => openProtoReport());
+      document.getElementById("btn-open-proto-catalog")?.addEventListener("click", () => {
+        selectedPrototypeId = proto.id;
+        switchToTab("prototypes");
+        renderPrototypeList();
+        void showPrototypeDetail(protoCatId, proto.id);
+      });
+      pane.querySelectorAll<HTMLButtonElement>("[data-proto-report-field]").forEach((btn) => {
+        btn.addEventListener("click", () => openProtoReport(btn.dataset.protoReportField));
+      });
+    }
     wireFieldReportButtons(pane, openVehicleReport);
   } catch (e) {
     setStatus((e as Error).message);
@@ -1420,32 +1551,304 @@ print(len(index["tracks"]), "track catalogs,", len(index["vehicles"]), "vehicle 
   `;
 }
 
-function wireTabs(): void {
-  const tabs = document.querySelectorAll<HTMLButtonElement>(".tab");
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.dataset.tab!;
-      tabs.forEach((x) => {
-        const active = x === tab;
-        x.classList.toggle("active", active);
-        x.setAttribute("aria-selected", String(active));
-      });
-      document.querySelectorAll<HTMLElement>(".view").forEach((v) => {
-        const match = v.id === `view-${target}`;
-        v.hidden = !match;
-        v.classList.toggle("active", match);
-      });
-      if (target !== "vehicles") destroyActive3d();
-      if (target === "vehicles" && vehiclePreviewMode === "3d" && selectedVehicleId) {
-        const vItem = searchIndex?.vehicles.find((x) => x.id === selectedVehicleId);
-        if (vItem) void showVehicleDetail(vItem.catalogId, vItem.id);
-      }
-      if (target === "digital") void loadDigitalTab();
-      if (target === "layouts") void loadLayoutsTab();
-      if (target === "tools" && apiIndex) renderToolsTab({ fetchJson, getTrackCatalogUrls: () => apiIndex.tracks.map((c) => ({ id: c.id, url: c.url })) });
-      if (target === "docs") renderDocsTab();
-      if (target === "api") renderApiTab();
+function renderPrototypeList(): void {
+  const q = (document.getElementById("prototype-search") as HTMLInputElement).value.trim().toLowerCase();
+  const cat = (document.getElementById("prototype-catalog-filter") as HTMLSelectElement).value;
+  const kind = (document.getElementById("prototype-kind-filter") as HTMLSelectElement).value;
+  const traction = (document.getElementById("prototype-traction-filter") as HTMLSelectElement).value;
+  const era = (document.getElementById("prototype-era-filter") as HTMLSelectElement).value;
+
+  const matches = (searchIndex.prototypes ?? []).filter((p) => {
+    if (cat && p.catalogId !== cat) return false;
+    if (kind && p.kind !== kind) return false;
+    if (traction && p.traction !== traction) return false;
+    if (era && !(p.eras ?? []).includes(era)) return false;
+    if (!q) return true;
+    return (
+      p.id.toLowerCase().includes(q) ||
+      p.class.toLowerCase().includes(q) ||
+      p.name.toLowerCase().includes(q) ||
+      (p.aliases?.some((a) => a.toLowerCase().includes(q)) ?? false) ||
+      (p.railways?.some((r) => r.toLowerCase().includes(q)) ?? false) ||
+      p.axleFormula.toLowerCase().includes(q)
+    );
+  });
+
+  document.getElementById("prototype-count")!.textContent = String(matches.length);
+  const pane = document.getElementById("prototype-list")!;
+  if (matches.length === 0) {
+    pane.innerHTML = `<div class="empty-state">${esc(t("noResults"))}</div>`;
+    return;
+  }
+
+  pane.innerHTML = matches
+    .slice(0, MAX_LIST)
+    .map(
+      (p) => `<button type="button" class="list-item ${p.id === selectedPrototypeId ? "selected" : ""}" data-id="${esc(p.id)}" data-cat="${esc(p.catalogId)}">
+        <div class="list-item-top">
+          <span class="list-article">${esc(p.class)}</span>
+          <span class="pill">${esc(p.eras?.length ? p.eras.join("/") : p.kind)}</span>
+        </div>
+        <div class="list-name">${esc(p.name)}</div>
+        <div class="list-meta">
+          <span>${esc(p.catalogId)}</span>
+          <span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(p.axleFormula)}</span>
+          <span>${esc(p.traction)}</span>
+          ${p.railways?.length ? `<span>${esc(p.railways.join(" / "))}</span>` : ""}
+        </div>
+      </button>`
+    )
+    .join("");
+
+  pane.querySelectorAll<HTMLButtonElement>(".list-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedPrototypeId = btn.dataset.id!;
+      pane.querySelectorAll(".list-item").forEach((x) => x.classList.toggle("selected", x === btn));
+      void showPrototypeDetail(btn.dataset.cat!, selectedPrototypeId);
     });
+  });
+}
+
+async function showPrototypeDetail(catalogId: string, protoId: string): Promise<void> {
+  const pane = document.getElementById("prototype-detail")!;
+  try {
+    await ensurePrototypesLoaded();
+    const pDoc = prototypeCatalogMap.get(catalogId);
+    const p = prototypeMap.get(protoId);
+    if (!p || !pDoc) return;
+
+    const visual = resolveVehicleVisual({ prototype: p, scaleRatio: 160 });
+    destroyActive3d();
+
+    const fields = buildPrototypeReportFields(p);
+    const openProtoReport = (initialField?: string) =>
+      openReportModal({
+        mode: "correction",
+        domain: "prototype",
+        catalog: pDoc.id,
+        article: p.code,
+        itemName: `${p.class} – ${p.name}`,
+        fields,
+        initialField,
+      });
+
+    const linked = searchIndex.vehicles.filter((v) => v.prototypeRef === p.id);
+    const linkedRows = linked
+      .map(
+        (v) => `<tr class="clickable-row" data-jump-vehicle="${esc(v.id)}" data-jump-cat="${esc(v.catalogId)}" style="cursor:pointer">
+          <td class="mono">${esc(v.article)}</td>
+          <td>${esc(v.name)}</td>
+          <td><span class="pill pill-mono">${esc(v.scale ?? "")}</span> ${esc(v.catalogId)}</td>
+          <td class="mono">${esc(v.lengthMm)} mm</td>
+          <td>${esc((v.eras ?? []).join(", "))}</td>
+        </tr>`
+      )
+      .join("");
+
+    const srcEntry = p.src ? pDoc.sources?.[p.src] : undefined;
+
+    pane.innerHTML = `
+      <div class="detail-head">
+        <div>
+          <div class="detail-id">${esc(p.id)}</div>
+          <h2 class="detail-title">${esc(p.class)} – ${esc(p.name)}</h2>
+          <div class="pill-row">
+            <span class="pill pill-accent">${esc(p.kind)}</span>
+            ${p.category ? `<span class="pill">${esc(p.category)}</span>` : ""}
+            <span class="pill">${esc(p.traction)}</span>
+            <span class="pill pill-mono">${esc(p.axleFormula)}</span>
+            ${certaintyBadge(p.certainty)}
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-sm" id="btn-report-prototype">${esc(t("reportError"))}</button>
+          <button type="button" class="btn btn-sm" id="btn-copy-proto-json">${esc(t("copyJson"))}</button>
+          <button type="button" class="btn btn-sm" id="btn-dl-proto-json">${esc(t("downloadJson"))}</button>
+        </div>
+      </div>
+
+      <div class="svg-stage">
+        <div class="vehicle-preview-bar">
+          <div class="pill-row">
+            <span class="pill pill-accent">${esc(t("prototypeProfileBadge"))}: ${esc(p.class)}</span>
+            <span class="pill pill-mono">${esc(p.axleFormula)}</span>
+            <span class="pill"><span class="livery-dot" style="background:${esc(visual.livery.body)}"></span>${esc(visual.livery.label ?? visual.livery.body)}</span>
+          </div>
+          <div class="view-toggle" role="group" aria-label="2D / 3D">
+            <button type="button" class="view-toggle-btn ${prototypePreviewMode === "2d" ? "active" : ""}" data-proto-preview-mode="2d">${esc(t("view2dElevation"))}</button>
+            <button type="button" class="view-toggle-btn ${prototypePreviewMode === "3d" ? "active" : ""}" data-proto-preview-mode="3d">${esc(t("view3dModel"))}</button>
+          </div>
+        </div>
+        <div id="prototype-preview-viewport"></div>
+      </div>
+
+      <div class="section-block">
+        <h3>${esc(t("prototypeSection"))}</h3>
+        <table class="kv-table">
+          <tbody>
+            ${kvRow("class", valOrMuted(p.class), "class", true)}
+            ${kvRow("aliases", valOrMuted(p.aliases?.length ? p.aliases.join(", ") : undefined), "aliases", true)}
+            ${kvRow("name", valOrMuted(p.name), "name")}
+            ${kvRow("kind", valOrMuted(p.kind), "kind", true)}
+            ${kvRow("category", valOrMuted(p.category), "category", true)}
+            ${kvRow("traction", valOrMuted(p.traction), "traction", true)}
+            ${kvRow("axleFormula", valOrMuted(p.axleFormula), "axleFormula", true)}
+            ${kvRow("lengthMm (1:1)", valOrMuted(p.lengthMm, " mm"), "lengthMm", true)}
+            ${kvRow("vmaxKmh", valOrMuted(p.vmaxKmh, " km/h"), "vmaxKmh", true)}
+            ${kvRow("powerKw", valOrMuted(p.powerKw, " kW"), "powerKw", true)}
+            ${kvRow("weightTonnes", valOrMuted(p.weightTonnes, " t"), "weightTonnes", true)}
+            ${kvRow("builtFrom", valOrMuted(p.builtFrom), "builtFrom", true)}
+            ${kvRow("builtTo", valOrMuted(p.builtTo), "builtTo", true)}
+            ${kvRow("eras", valOrMuted(p.eras?.length ? p.eras.join(", ") : undefined), "eras", true)}
+            ${kvRow("railways", valOrMuted(p.railways?.length ? p.railways.join(", ") : undefined), "railways")}
+            ${kvRow("appearance.bodyStyle", valOrMuted(p.appearance?.bodyStyle), "appearance", true)}
+            ${kvRow(
+              "livery",
+              p.livery
+                ? `<span class="livery-dot" style="background:${esc(p.livery.body)};margin-right:6px"></span>${esc(p.livery.label ?? p.livery.body)}`
+                : valOrMuted(undefined),
+              "livery"
+            )}
+            ${kvRow(
+              "wikidataId",
+              p.wikidataId
+                ? `<a href="https://www.wikidata.org/wiki/${esc(p.wikidataId)}" target="_blank" rel="noopener noreferrer">${esc(p.wikidataId)}</a>`
+                : valOrMuted(undefined),
+              "wikidataId",
+              true
+            )}
+            ${kvRow("note", valOrMuted(p.note), "note")}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-block">
+        <h3>${esc(t("linkedModels"))} <span class="count-pill">${linked.length}</span></h3>
+        ${
+          linked.length === 0
+            ? `<p style="font-size:13px;color:var(--muted);margin:0">${esc(t("noLinkedModels"))}</p>`
+            : `<table class="data-table">
+                <thead><tr><th>Article</th><th>Name</th><th>Catalog</th><th>Length</th><th>Eras</th></tr></thead>
+                <tbody>${linkedRows}</tbody>
+              </table>`
+        }
+      </div>
+
+      ${
+        srcEntry
+          ? `<div class="section-block">
+              <h3>${esc(t("sourcesSection"))}</h3>
+              <table class="kv-table"><tbody><tr><th class="mono">${esc(p.src)}</th><td>${formatSource(srcEntry)}</td></tr></tbody></table>
+            </div>`
+          : ""
+      }
+
+      ${rawJsonBlock(p)}
+    `;
+
+    const mountPreview = () => {
+      destroyActive3d();
+      const vp = document.getElementById("prototype-preview-viewport");
+      if (!vp) return;
+      if (prototypePreviewMode === "3d") {
+        const handle = mountVehicle3D(vp, visual, {
+          autoRotate: t("autoRotate3d"),
+          resetView: t("resetView3d"),
+          dragHint: t("dragHint3d"),
+          webglFallback: t("webglFallback"),
+        });
+        activeVehicle3dDestroy = handle.destroy;
+      } else {
+        vp.innerHTML = renderVehicleElevationSvg(visual, {
+          label: `${p.class} — ${p.name}`,
+          fallbackSilhouette: p.silhouette,
+        });
+      }
+    };
+    mountPreview();
+
+    pane.querySelectorAll<HTMLButtonElement>("[data-proto-preview-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.protoPreviewMode as "2d" | "3d";
+        if (next === prototypePreviewMode) return;
+        prototypePreviewMode = next;
+        pane.querySelectorAll<HTMLButtonElement>("[data-proto-preview-mode]").forEach((b) =>
+          b.classList.toggle("active", b.dataset.protoPreviewMode === next)
+        );
+        mountPreview();
+      });
+    });
+
+    document.getElementById("btn-copy-proto-json")?.addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(JSON.stringify(p, null, 2));
+      (e.currentTarget as HTMLButtonElement).textContent = t("copied");
+    });
+
+    document.getElementById("btn-dl-proto-json")?.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(p, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${pDoc.id}-${p.code}.omrail.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-report-prototype")?.addEventListener("click", () => openProtoReport());
+    wireFieldReportButtons(pane, (fieldPath) => openProtoReport(fieldPath));
+
+    pane.querySelectorAll<HTMLTableRowElement>("[data-jump-vehicle]").forEach((row) => {
+      row.addEventListener("click", () => {
+        const vid = row.dataset.jumpVehicle!;
+        const vcat = row.dataset.jumpCat!;
+        selectedVehicleId = vid;
+        switchToTab("vehicles");
+        renderVehicleList();
+        void showVehicleDetail(vcat, vid);
+      });
+    });
+  } catch (e) {
+    setStatus(`Fehler beim Laden des Vorbilds: ${(e as Error).message}`);
+  }
+}
+
+function switchToTab(target: string): void {
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".tab");
+  tabs.forEach((x) => {
+    const active = x.dataset.tab === target;
+    x.classList.toggle("active", active);
+    x.setAttribute("aria-selected", String(active));
+  });
+  document.querySelectorAll<HTMLElement>(".view").forEach((v) => {
+    const match = v.id === `view-${target}`;
+    v.hidden = !match;
+    v.classList.toggle("active", match);
+  });
+  if (target !== "vehicles" && target !== "prototypes") destroyActive3d();
+  if (target === "vehicles" && vehiclePreviewMode === "3d" && selectedVehicleId) {
+    const vItem = searchIndex?.vehicles.find((x) => x.id === selectedVehicleId);
+    if (vItem) void showVehicleDetail(vItem.catalogId, vItem.id);
+  }
+  if (target === "prototypes") {
+    if (!selectedPrototypeId && searchIndex?.prototypes?.length) {
+      selectedPrototypeId = searchIndex.prototypes[0].id;
+    }
+    renderPrototypeList();
+    if (selectedPrototypeId) {
+      const pItem = searchIndex?.prototypes.find((x) => x.id === selectedPrototypeId);
+      if (pItem) void showPrototypeDetail(pItem.catalogId, pItem.id);
+    }
+  }
+  if (target === "digital") void loadDigitalTab();
+  if (target === "layouts") void loadLayoutsTab();
+  if (target === "tools" && apiIndex) renderToolsTab({ fetchJson, getTrackCatalogUrls: () => apiIndex.tracks.map((c) => ({ id: c.id, url: c.url })) });
+  if (target === "docs") renderDocsTab();
+  if (target === "api") renderApiTab();
+}
+
+function wireTabs(): void {
+  document.querySelectorAll<HTMLButtonElement>(".tab").forEach((tab) => {
+    tab.addEventListener("click", () => switchToTab(tab.dataset.tab!));
   });
 }
 
@@ -1486,6 +1889,27 @@ function populateFilters(): void {
     t("allDigital"),
     uniqueSorted(searchIndex.vehicles.map((v) => v.digitalDecoder)).map((v) => ({ value: v, label: v }))
   );
+
+  fillSelect(
+    "prototype-catalog-filter",
+    t("allCatalogs"),
+    (apiIndex.prototypes ?? []).map((c) => ({ value: c.id, label: `${c.name} (${c.itemCount ?? 0})` }))
+  );
+  fillSelect(
+    "prototype-kind-filter",
+    t("allKinds"),
+    uniqueSorted((searchIndex.prototypes ?? []).map((p) => p.kind)).map((v) => ({ value: v, label: v }))
+  );
+  fillSelect(
+    "prototype-traction-filter",
+    t("allTractions"),
+    uniqueSorted((searchIndex.prototypes ?? []).map((p) => p.traction)).map((v) => ({ value: v, label: v }))
+  );
+  fillSelect(
+    "prototype-era-filter",
+    t("allEras"),
+    uniqueSorted((searchIndex.prototypes ?? []).flatMap((p) => p.eras ?? [])).map((v) => ({ value: v, label: v }))
+  );
 }
 
 async function init(): Promise<void> {
@@ -1500,6 +1924,7 @@ async function init(): Promise<void> {
         populateFilters();
         renderTrackList();
         renderVehicleList();
+        renderPrototypeList();
         if (selectedTrackId) {
           const tItem = searchIndex.tracks.find((x) => x.id === selectedTrackId);
           if (tItem) void showTrackDetail(tItem.catalogId, tItem.id);
@@ -1507,6 +1932,10 @@ async function init(): Promise<void> {
         if (selectedVehicleId) {
           const vItem = searchIndex.vehicles.find((x) => x.id === selectedVehicleId);
           if (vItem) void showVehicleDetail(vItem.catalogId, vItem.id);
+        }
+        if (selectedPrototypeId) {
+          const pItem = (searchIndex.prototypes ?? []).find((x) => x.id === selectedPrototypeId);
+          if (pItem) void showPrototypeDetail(pItem.catalogId, pItem.id);
         }
         renderDocsTab();
         if (!document.getElementById("view-tools")?.hidden) {
@@ -1521,7 +1950,16 @@ async function init(): Promise<void> {
   wireTabs();
 
   document.getElementById("btn-report-missing")?.addEventListener("click", () => {
-    openReportModal({ mode: "missing", domain: "track" });
+    const tab = getActiveTab();
+    const domain =
+      tab === "prototypes"
+        ? "prototype"
+        : tab === "vehicles"
+          ? "vehicle"
+          : tab === "digital"
+            ? "digital"
+            : "track";
+    openReportModal({ mode: "missing", domain });
   });
 
   try {
@@ -1536,8 +1974,12 @@ async function init(): Promise<void> {
     ["vehicle-search", "vehicle-catalog-filter", "vehicle-kind-filter", "vehicle-category-filter", "vehicle-era-filter", "vehicle-digital-filter"].forEach(
       (id) => document.getElementById(id)?.addEventListener("input", renderVehicleList)
     );
+    ["prototype-search", "prototype-catalog-filter", "prototype-kind-filter", "prototype-traction-filter", "prototype-era-filter"].forEach(
+      (id) => document.getElementById(id)?.addEventListener("input", renderPrototypeList)
+    );
     renderTrackList();
     renderVehicleList();
+    renderPrototypeList();
     // Auto-select a turnout to immediately showcase interactive SVG state switching
     const firstTurnout = searchIndex.tracks.find((x) => x.kind === "TURNOUT") ?? searchIndex.tracks[0];
     if (firstTurnout) {

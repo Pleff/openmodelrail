@@ -84,7 +84,7 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `family` | string | no | Model family/tooling identifier linking variants sharing the same body mold. |
 | `prototypeRef` | `globalId` | no | Optional link to a [`prototype-catalog`](prototypes.md) entry (e.g. `de-rail:br-601`). Explicit model fields always override inherited prototype values. |
 | `unsplitSet` | boolean | no | `true` when individual car lengths in a multi-car set are unknown (`units` is omitted, total length is in `setLengthMm`). |
-| `category`, `railways`, `eras`, `coupler`, `lights` | — | no | Article-level metadata used on `unsplitSet` articles (otherwise placed on each unit). |
+| `category`, `railways`, `eras`, `coupler`, `lighting` | — | no | Article-level metadata used on `unsplitSet` articles (otherwise placed on each unit). |
 | `appearance` | `appearanceSpec` | no | Optional article-level parametric 2D/3D body proportions (defined in `common.schema.json`) overriding linked prototype appearance. |
 | `livery` | `livery` | no | Optional article-level color scheme (`body`, `secondary?`, `roof?`, `chassis?`, `wheels?`, `stripe?`, `label?`) overriding the linked prototype livery. |
 | `setLengthMm` | number > 0 | no | Required for `unsplitSet`; otherwise only set when coupled length differs from `sum(units[].lengthMm)`. |
@@ -113,12 +113,26 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `vmaxKmh` | int > 0 | no | Prototype maximum operating speed in km/h (omitted on linked models when identical to the prototype). |
 | `minRadiusMm` | number > 0 | no | Minimum traversable track centerline radius in mm. |
 | `coupler` | string | no | Coupler/pocket standard overriding `defaults.coupler`. |
-| `lights` | string | no | Short lighting description (e.g. `3-headlight/2-red LED`). |
+| `lighting` | `lightingSpec` | no | Structured physical lighting hardware equipment (see below). Distinct from decoder function-key mapping in `digital.functions[]`. |
 | `appearance` | `appearanceSpec` | no | Optional unit-specific parametric 2D/3D body proportions overriding article and prototype appearance (`model > prototype`). |
 | `livery` | `livery` | no | Optional unit-specific color scheme overriding article and prototype liveries (`model > prototype`). |
 | `contents` | string[] | no | Included set items or car descriptions. |
 | `physics` | object | no | Optional automation/stopping measurements (see below). |
 | `digital` | object | no | `{ decoder?, interface?, protocols?, sound?, decoderRef?, functions? }`. |
+
+### `lighting` Object (`lightingSpec`)
+
+Models **physical lighting hardware** independent of decoder configuration (also applicable to analog locomotives and unpowered passenger/freight cars without `digital.functions[]`). Decoder function-key assignments (`F0`, `F1`, …) live exclusively in `digital.functions[]`. At least one property must be set.
+
+| Field | Type | Semantics |
+| --- | --- | --- |
+| `technology` | enum | Light emitter technology: `LED` or `BULB`. |
+| `headlights` | enum | Physical front headlight arrangement: `NONE`, `SINGLE`, `DUAL`, `TRIPLE`, `QUAD`, or `GENERIC`. |
+| `rearLights` | enum | Physical rear/tail light equipment: `NONE`, `PREPARED`, `SINGLE_WHITE`, `DUAL_WHITE`, `SINGLE_RED`, `DUAL_RED`, or `GENERIC`. |
+| `directional` | boolean | `true` if headlights/tail lights switch automatically with the direction of travel. |
+| `cab` | boolean | `true` if driver cab lighting is factory-installed. |
+| `interior` | enum | Passenger/coach interior lighting: `NONE`, `PREPARED` (retrofit-ready), or `INSTALLED`. |
+| `features` | enum[] | Unique additional hardware lighting features: `HIGH_BEAM`, `PASSING_LIGHT`, `RUNNING_GEAR`, `FIREBOX`, `ENGINE_ROOM`, `DESTINATION_DISPLAY`. |
 
 ### `physics` Object (exact measurement origins)
 
@@ -202,7 +216,12 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
           "lengthMm": 102.5,
           "vmaxKmh": 140,
           "minRadiusMm": 192,
-          "lights": "3-headlight / 2-red, direction-dependent",
+          "lighting": {
+            "technology": "LED",
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true
+          },
           "physics": {
             "weightGrams": 115,
             "bogieSpacingMm": 53.8,

@@ -149,10 +149,19 @@ function build(): void {
             id: p.id,
             code: p.code,
             class: p.class,
+            ...(p.aliases ? { aliases: p.aliases } : {}),
             name: p.name,
             kind: p.kind,
+            ...(p.category ? { category: p.category } : {}),
             traction: p.traction,
             axleFormula: p.axleFormula,
+            ...(p.lengthMm !== undefined ? { lengthMm: p.lengthMm } : {}),
+            ...(p.vmaxKmh !== undefined ? { vmaxKmh: p.vmaxKmh } : {}),
+            ...(p.builtFrom !== undefined ? { builtFrom: p.builtFrom } : {}),
+            ...(p.builtTo !== undefined ? { builtTo: p.builtTo } : {}),
+            ...(p.eras ? { eras: p.eras } : {}),
+            ...(p.railways ? { railways: p.railways } : {}),
+            ...(p.certainty ? { certainty: p.certainty } : {}),
           });
         }
         break;

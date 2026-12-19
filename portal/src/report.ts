@@ -19,7 +19,7 @@ export interface ReportFieldOption {
 
 export interface ReportContext {
   mode: "correction" | "missing";
-  domain: "track" | "vehicle" | "digital" | "compatibility";
+  domain: "track" | "vehicle" | "prototype" | "digital" | "compatibility";
   catalog?: string;
   article?: string;
   itemName?: string;
@@ -64,18 +64,26 @@ function syncFieldSelection(): void {
   }
 }
 
+function syncMissingDomainFields(): void {
+  const isMissing = el<HTMLInputElement>("rep-mode").value === "missing";
+  const isPrototype = el<HTMLSelectElement>("rep-domain").value === "prototype";
+  el<HTMLElement>("rep-scale-wrap").hidden = !isMissing || isPrototype;
+  el<HTMLElement>("rep-maker-wrap").hidden = !isMissing || isPrototype;
+}
+
 function getPayload() {
   const mode = el<HTMLInputElement>("rep-mode").value;
+  const domain = el<HTMLSelectElement>("rep-domain").value;
   return {
     omrailReport: "0.1",
     type: mode,
-    domain: el<HTMLSelectElement>("rep-domain").value,
+    domain,
     catalog: el<HTMLInputElement>("rep-catalog").value.trim(),
     article: el<HTMLInputElement>("rep-article").value.trim(),
     ...(mode === "missing"
       ? {
-          scale: el<HTMLSelectElement>("rep-scale").value,
-          maker: el<HTMLInputElement>("rep-maker").value.trim() || undefined,
+          ...(domain !== "prototype" ? { scale: el<HTMLSelectElement>("rep-scale").value } : {}),
+          ...(domain !== "prototype" ? { maker: el<HTMLInputElement>("rep-maker").value.trim() || undefined } : {}),
           name: el<HTMLInputElement>("rep-name").value.trim() || undefined,
           specs: el<HTMLTextAreaElement>("rep-proposed").value.trim(),
         }
@@ -142,6 +150,7 @@ export function initReportModal(): void {
   });
 
   el<HTMLSelectElement>("rep-field-select").addEventListener("change", syncFieldSelection);
+  el<HTMLSelectElement>("rep-domain").addEventListener("change", syncMissingDomainFields);
 
   el<HTMLButtonElement>("rep-open-issue").addEventListener("click", () => {
     const form = el<HTMLFormElement>("report-form");
@@ -227,9 +236,8 @@ export function openReportModal(ctx: ReportContext): void {
   el<HTMLElement>("rep-catalog-wrap").hidden = hasFixedTarget;
   el<HTMLElement>("rep-article-wrap").hidden = hasFixedTarget;
 
-  el<HTMLElement>("rep-scale-wrap").hidden = !isMissing;
-  el<HTMLElement>("rep-maker-wrap").hidden = !isMissing;
   el<HTMLElement>("rep-name-wrap").hidden = !isMissing;
+  syncMissingDomainFields();
   el<HTMLElement>("rep-field-wrap").hidden = isMissing;
   el<HTMLElement>("rep-current-wrap").hidden = isMissing;
   el<HTMLElement>("rep-field-custom-wrap").hidden = true;

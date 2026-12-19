@@ -25,6 +25,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.regex.Pattern;
 
 /**
  * Reproducible exporter from railplanner (track-core) resources and test plans
@@ -742,7 +743,10 @@ public final class ExportFromRailplanner {
             if (u0.get("railway") instanceof String rw && !rw.isBlank()) ao.put("railways", List.of(rw));
             if (u0.get("era") instanceof String era && !era.isBlank()) ao.put("eras", List.of(era));
             if (u0.get("coupler") instanceof String cp) ao.put("coupler", cp);
-            if (u0.get("lights") instanceof String lt) ao.put("lights", lt);
+            if (u0.get("lights") instanceof String lt) {
+                Map<String, Object> parsed = parseLighting(lt);
+                if (parsed != null) ao.put("lighting", parsed);
+            }
             Object lenObj = a.get("setLengthMm") instanceof Number sln ? sln : u0.get("lengthMm");
             if (lenObj instanceof Number ln) ao.put("setLengthMm", round(ln.doubleValue()));
         } else {
@@ -925,6 +929,51 @@ public final class ExportFromRailplanner {
         return null;
     }
 
+    private static Map<String, Object> parseLighting(String raw) {
+        if (raw == null || raw.isBlank()) return null;
+        String s = raw.trim();
+        String lower = s.toLowerCase(Locale.ROOT);
+        Map<String, Object> out = new LinkedHashMap<>();
+
+        if (lower.matches(".*\\bled\\b.*") || lower.contains("led-")) out.put("technology", "LED");
+        else if (lower.contains("glühbirne") || lower.contains("glühlampe")) out.put("technology", "BULB");
+
+        if (lower.contains("vierlicht")) out.put("headlights", "QUAD");
+        else if (lower.contains("dreilicht") || lower.contains("3-licht")
+                || Pattern.compile("3×\\s*weiß").matcher(lower).find()
+                || lower.contains("schweizer lichtwechsel")) out.put("headlights", "TRIPLE");
+        else if (lower.contains("zweilicht") || lower.contains("2-licht")) out.put("headlights", "DUAL");
+        else if (Pattern.compile("einfach(?:es|-)?\\s*spitzen").matcher(lower).find()) out.put("headlights", "SINGLE");
+        else if (lower.contains("spitzensignal") || lower.contains("spitzenlicht")
+                || Pattern.compile("stirn-?\\s*und\\s*schluss").matcher(lower).find()
+                || Pattern.compile("lichtwechsel\\s+weiß/rot").matcher(lower).find()) out.put("headlights", "GENERIC");
+
+        if (Pattern.compile("zwei\\s+rote\\s+schluss|2×\\s*rot").matcher(lower).find()) out.put("rearLights", "DUAL_RED");
+        else if (Pattern.compile("ein\\s+rotes\\s+schluss").matcher(lower).find()) out.put("rearLights", "SINGLE_RED");
+        else if (Pattern.compile("zwei\\s+weiße\\s+schluss").matcher(lower).find()) out.put("rearLights", "DUAL_WHITE");
+        else if (Pattern.compile("ein\\s+weißes\\s+schluss|schweizer\\s+lichtwechsel").matcher(lower).find()) out.put("rearLights", "SINGLE_WHITE");
+        else if (Pattern.compile("schlusslicht\\s+eingebaut|schlussbeleuchtung|zugschluss|stirn-?\\s*und\\s*schluss|lichtwechsel\\s+weiß/rot|warmweiß/rot").matcher(lower).find()) out.put("rearLights", "GENERIC");
+        else if (Pattern.compile("schlusslicht\\s+nachrüstbar").matcher(lower).find()) out.put("rearLights", "PREPARED");
+
+        if (Pattern.compile("fahrtrichtung\\s+wechselnd|lichtwechsel").matcher(lower).find()) out.put("directional", true);
+        if (lower.contains("führerstand")) out.put("cab", true);
+
+        if (Pattern.compile("innenbeleuchtung\\s+eingebaut").matcher(lower).find()) out.put("interior", "INSTALLED");
+        else if (Pattern.compile("innenbeleuchtung.*nachrüstbar").matcher(lower).find()) out.put("interior", "PREPARED");
+        else if (lower.contains("innenbeleuchtung")) out.put("interior", "INSTALLED");
+
+        List<String> features = new ArrayList<>();
+        if (lower.contains("fernlicht")) features.add("HIGH_BEAM");
+        if (lower.contains("zugbegegnungslicht")) features.add("PASSING_LIGHT");
+        if (lower.contains("triebwerk")) features.add("RUNNING_GEAR");
+        if (lower.contains("feuerbüchs")) features.add("FIREBOX");
+        if (lower.contains("maschinenraum")) features.add("ENGINE_ROOM");
+        if (lower.contains("zugzielanzeige")) features.add("DESTINATION_DISPLAY");
+        if (!features.isEmpty()) out.put("features", features);
+
+        return out.isEmpty() ? null : out;
+    }
+
     @SuppressWarnings("unchecked")
     private static Map<String, Object> exportVehicleUnit(
             String articleName,
@@ -961,7 +1010,10 @@ public final class ExportFromRailplanner {
         Object cp = u.getOrDefault("coupler", base.get("coupler"));
         if (cp instanceof String c) uo.put("coupler", c);
         Object lt = u.getOrDefault("lights", base.get("lights"));
-        if (lt instanceof String l) uo.put("lights", l);
+        if (lt instanceof String l) {
+            Map<String, Object> parsed = parseLighting(l);
+            if (parsed != null) uo.put("lighting", parsed);
+        }
         if (includeContents && u.get("contents") instanceof List<?> ct && !ct.isEmpty()) uo.put("contents", ct);
 
         if (includeDigital && u.get("digital") instanceof Map<?, ?> dm && !dm.isEmpty()) {

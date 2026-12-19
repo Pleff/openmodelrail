@@ -148,6 +148,52 @@
         }
       }
     },
+    "lightingSpec": {
+      "type": "object",
+      "description": "Language-neutral physical lighting hardware equipment (distinct from decoder function-key mapping in digital.functions).",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "technology": {
+          "type": "string",
+          "enum": ["LED", "BULB"],
+          "description": "Light emitter technology (LED or incandescent bulb)."
+        },
+        "headlights": {
+          "type": "string",
+          "enum": ["NONE", "SINGLE", "DUAL", "TRIPLE", "QUAD", "GENERIC"],
+          "description": "Physical front headlight arrangement (NONE, SINGLE, DUAL, TRIPLE, QUAD, or GENERIC when lamp count is unspecified)."
+        },
+        "rearLights": {
+          "type": "string",
+          "enum": ["NONE", "PREPARED", "SINGLE_WHITE", "DUAL_WHITE", "SINGLE_RED", "DUAL_RED", "GENERIC"],
+          "description": "Physical rear/tail light equipment (e.g. DUAL_RED, SINGLE_WHITE for Swiss change-over, PREPARED for retrofit-ready, GENERIC when unspecified)."
+        },
+        "directional": {
+          "type": "boolean",
+          "description": "True if headlights/tail lights switch automatically with the direction of travel."
+        },
+        "cab": {
+          "type": "boolean",
+          "description": "True if driver cab lighting is factory-installed."
+        },
+        "interior": {
+          "type": "string",
+          "enum": ["NONE", "PREPARED", "INSTALLED"],
+          "description": "Passenger/coach interior lighting state: NONE, PREPARED (retrofit-ready), or INSTALLED at factory."
+        },
+        "features": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["HIGH_BEAM", "PASSING_LIGHT", "RUNNING_GEAR", "FIREBOX", "ENGINE_ROOM", "DESTINATION_DISPLAY"]
+          },
+          "description": "Additional physical lighting hardware (high beam, passing/dimming light, running gear, firebox flicker, engine room, illuminated destination display)."
+        }
+      }
+    },
     "digitalSpec": {
       "type": "object",
       "description": "Factory digital/decoder configuration of a vehicle unit.",
@@ -296,9 +342,9 @@
           "type": "string",
           "description": "Coupler or NEM pocket standard (overrides catalog defaults.coupler when set)."
         },
-        "lights": {
-          "type": "string",
-          "description": "Short description of lighting equipment (e.g. 3-headlight/2-red LED)."
+        "lighting": {
+          "$ref": "#/$defs/lightingSpec",
+          "description": "Optional structured physical lighting hardware specification."
         },
         "appearance": {
           "$ref": "common.schema.json#/$defs/appearanceSpec",
@@ -384,9 +430,9 @@
           "type": "string",
           "description": "Article-level coupler standard used for unsplitSet articles."
         },
-        "lights": {
-          "type": "string",
-          "description": "Article-level lighting description used for unsplitSet articles."
+        "lighting": {
+          "$ref": "#/$defs/lightingSpec",
+          "description": "Article-level structured physical lighting hardware specification used for unsplitSet articles."
         },
         "appearance": {
           "$ref": "common.schema.json#/$defs/appearanceSpec",

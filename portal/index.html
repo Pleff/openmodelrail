@@ -28,6 +28,7 @@
     <nav class="tabs" role="tablist" aria-label="Catalog sections">
       <button type="button" class="tab active" role="tab" data-tab="tracks" aria-selected="true" data-i18n="tabTracks">Gleise</button>
       <button type="button" class="tab" role="tab" data-tab="vehicles" aria-selected="false" data-i18n="tabVehicles">Fahrzeuge</button>
+      <button type="button" class="tab" role="tab" data-tab="prototypes" aria-selected="false" data-i18n="tabPrototypes">Vorbilder</button>
       <button type="button" class="tab" role="tab" data-tab="digital" aria-selected="false" data-i18n="tabDigital">Digital &amp; Signale</button>
       <button type="button" class="tab" role="tab" data-tab="layouts" aria-selected="false" data-i18n="tabLayouts">Anlagen</button>
       <button type="button" class="tab" role="tab" data-tab="tools" aria-selected="false" data-i18n="tabTools">Prüfen &amp; Konvertieren</button>
@@ -67,6 +68,22 @@
       <div class="master-detail">
         <div class="list-pane" id="vehicle-list" role="listbox" aria-label="Vehicles"></div>
         <div class="detail-pane" id="vehicle-detail"></div>
+      </div>
+    </section>
+
+    <!-- Prototypes View -->
+    <section id="view-prototypes" class="view" role="tabpanel" hidden>
+      <div class="filter-bar">
+        <input type="search" id="prototype-search" data-i18n-placeholder="searchPrototype" placeholder="Baureihe, Alias, Name oder Bahnverwaltung suchen…" />
+        <select id="prototype-catalog-filter" aria-label="Catalog"></select>
+        <select id="prototype-kind-filter" aria-label="Prototype kind"></select>
+        <select id="prototype-traction-filter" aria-label="Traction"></select>
+        <select id="prototype-era-filter" aria-label="Era"></select>
+        <span class="count-pill" id="prototype-count">0</span>
+      </div>
+      <div class="master-detail">
+        <div class="list-pane" id="prototype-list" role="listbox" aria-label="Prototypes"></div>
+        <div class="detail-pane" id="prototype-detail"></div>
       </div>
     </section>
 
@@ -130,6 +147,7 @@
           <select id="rep-domain" required>
             <option value="track">track</option>
             <option value="vehicle">vehicle</option>
+            <option value="prototype">prototype</option>
             <option value="digital">digital</option>
             <option value="compatibility">compatibility</option>
           </select>

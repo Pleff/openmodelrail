@@ -187,6 +187,88 @@ test("supports multi-era and multi-railway models and rejects empty or duplicate
   assert.ok(emptyErrs.length > 0);
 });
 
+test("validates structured lightingSpec and rejects empty lighting or legacy lights string", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const base = {
+    omrail: "0.1.0",
+    kind: "vehicle-catalog",
+    id: "test",
+    name: "Test",
+    lang: "en",
+    scale: "N",
+    scaleRatio: 160,
+    sources: { s1: { type: "ASSUMED", title: "Test" } },
+  };
+  const okErrs = validateDocumentSchema(
+    ajv,
+    {
+      ...base,
+      articles: [
+        {
+          id: "test:1",
+          article: "1",
+          name: "Lit Loco",
+          src: "s1",
+          prov: { "units[0].lighting.headlights": "s1" },
+          units: [
+            {
+              kind: "LOCO",
+              lengthMm: 100,
+              lighting: {
+                technology: "LED",
+                headlights: "TRIPLE",
+                rearLights: "DUAL_RED",
+                directional: true,
+                cab: true,
+                interior: "INSTALLED",
+                features: ["HIGH_BEAM", "ENGINE_ROOM"],
+              },
+            },
+          ],
+        },
+      ],
+    },
+    "lighting-ok.omrail.json"
+  );
+  assert.equal(okErrs.length, 0);
+
+  const emptyLightingErrs = validateDocumentSchema(
+    ajv,
+    {
+      ...base,
+      articles: [
+        {
+          id: "test:2",
+          article: "2",
+          name: "Empty Lighting",
+          src: "s1",
+          units: [{ kind: "LOCO", lengthMm: 100, lighting: {} }],
+        },
+      ],
+    },
+    "lighting-empty.omrail.json"
+  );
+  assert.ok(emptyLightingErrs.length > 0);
+
+  const legacyLightsErrs = validateDocumentSchema(
+    ajv,
+    {
+      ...base,
+      articles: [
+        {
+          id: "test:3",
+          article: "3",
+          name: "Legacy Lights String",
+          src: "s1",
+          units: [{ kind: "LOCO", lengthMm: 100, lights: "LED" }],
+        },
+      ],
+    },
+    "lighting-legacy.omrail.json"
+  );
+  assert.ok(legacyLightsErrs.length > 0);
+});
+
 test("rejects broken trackId in layout digital block", () => {
   const errs: Array<{ file: string; message: string }> = [];
   checkLayout(

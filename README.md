@@ -15,7 +15,7 @@ OpenModelRail provides:
 1. **JSON + JSON Schema (Draft 2020-12)** — validate and generate types in any language (TypeScript, Python, Java, Rust, C#).
 2. **Dual track geometry** — every track item carries both *parametric* dimensions (for maintenance & BOMs) and *canonical `geometry.ports` / `geometry.paths` / `geometry.states`* (exact lines, circular arcs, and cubic Bézier curves), so consumers never have to re-implement vendor-specific turnout math.
 3. **Field-level provenance** — every catalog ships a `sources` register, per-field `prov` references, and explicit `certainty` levels (`CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`).
-4. **Scale & power-system agnostic** — ready for `Z`, `N`, `TT`, `H0`, `0`, `1`, `G`, `2L-DC`, `3L-AC`, `BATTERY` (seeded with Spur N).
+4. **Scale & power-system agnostic** — seeded with **7 Spur N (`2L-DC`)** catalogs and **Märklin C-Track H0 (`3L-AC`, 38 items)**, ready for `Z`, `TT`, `0`, `1`, `G`, and `BATTERY`.
 5. **Extensible without breaking** — every major object accepts an `extensions` namespace, and layouts declare explicit `profiles`.
 6. **AI & Web Ready** — built with a static REST-like manifest (`api/v0.1/index.json` with SHA-256 checksums), `llms.txt` discovery file, and an interactive DE/EN catalog & reporting portal.
 
@@ -51,7 +51,7 @@ openmodelrail/
 │   ├── vehicles/                 # Rolling stock catalogs (with provenance & function roles)
 │   ├── digital/                  # Signal systems, baseline decoder CVs, feedback templates
 │   └── layouts/                  # Reference layouts in the exchange format
-├── portal/                       # Interactive DE/EN catalog, SVG preview & reporting portal (MIT)
+├── portal/                       # Interactive DE/EN catalog, SVG preview, validator/converter & reporting portal (MIT)
 ├── tools/
 │   ├── validate/                 # Node.js + TypeScript schema & geometry validator (MIT)
 │   ├── build-site/               # Builds dist/: portal + api/v0.1/index.json + llms.txt (MIT)

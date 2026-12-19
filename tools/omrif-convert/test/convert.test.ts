@@ -215,3 +215,138 @@ test("converts cm and inch units accurately into millimeters", () => {
   assert.equal(inOut.scale, "H0");
   assert.equal(inOut.customTracks?.[0].geometry.paths[0].lengthMm, 254);
 });
+
+test("imports official OMRIFSchema.v1.0.json document (Y-down, coord, direction, bridge, bezier, section, vclearancepoints)", () => {
+  const official: OmrifDocument = {
+    version: "1.0",
+    layout: {
+      attributes: { units: "cm", length: 120, width: 60 },
+      endpoints: [
+        { id: 1, coord: [10, 30, 0], direction: 90 },
+        { id: 2, coord: [20, 30, 0.5], direction: 270 },
+        { id: 3, coord: [20, 30, 0.5], direction: 90 },
+        { id: 4, coord: [30, 28, 1.0], direction: 270 },
+        { id: 5, coord: [15, 35, 4.5], direction: 0 },
+        { id: 6, coord: [15, 25, 4.5], direction: 180 },
+      ],
+      connections: [[2, 3]],
+      parts: [
+        {
+          attributes: {
+            id: 10,
+            guid: "11111111-2222-4333-8444-555555555555",
+            bridge: false,
+            hidden: false,
+            label: "S100",
+            type: "straight",
+          },
+          "endpoint-ids": [1, 2],
+          drawing: {
+            lines: [{ p1: [10, 30, 0], p2: [20, 30, 0.5], width: 0.9 }],
+          },
+          routes: [
+            {
+              from: 1,
+              to: 2,
+              length: 10,
+              section: 7,
+              "direction-of-travel": "both",
+              route: [{ type: "line", p1: [10, 30, 0], p2: [20, 30, 0.5] }],
+            },
+          ],
+        },
+        {
+          attributes: {
+            id: 11,
+            guid: "11111111-2222-4333-8444-666666666666",
+            bridge: false,
+            hidden: true,
+            label: "Flex1",
+            type: "flex",
+          },
+          "endpoint-ids": [3, 4],
+          drawing: {
+            beziers: [
+              {
+                cp1: [20, 30, 0.5],
+                cp2: [23.5, 30],
+                cp3: [26.5, 28],
+                cp4: [30, 28, 1.0],
+                width: 0.9,
+              },
+            ],
+          },
+          routes: [
+            {
+              from: 3,
+              to: 4,
+              length: 10.24,
+              section: 7,
+              "direction-of-travel": "both",
+              route: [
+                {
+                  type: "bezier",
+                  cp1: [20, 30, 0.5],
+                  cp2: [23.5, 30],
+                  cp3: [26.5, 28],
+                  cp4: [30, 28, 1.0],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          attributes: {
+            id: 12,
+            guid: "11111111-2222-4333-8444-777777777777",
+            bridge: true,
+            hidden: false,
+            label: "Bridge1",
+            type: "straight",
+          },
+          "endpoint-ids": [5, 6],
+          drawing: {
+            lines: [{ p1: [15, 35, 4.5], p2: [15, 25, 4.5], width: 0.9 }],
+          },
+          routes: [
+            {
+              from: 5,
+              to: 6,
+              length: 10,
+              "direction-of-travel": "both",
+              route: [{ type: "line", p1: [15, 35, 4.5], p2: [15, 25, 4.5] }],
+            },
+          ],
+        },
+      ],
+      sections: [{ id: 7, name: "Block Nord", length: 20.24 }],
+      vclearancepoints: [{ part1: 10, part2: 12, pos: [15, 30], clearance: 4.0 }],
+    },
+  };
+
+  const omrail = omrifToOmrail(official);
+  const ajv = createAjv(SPEC_DIR);
+  const schemaErrors = validateDocumentSchema(ajv, omrail, "official-omrif.omrail.json");
+  assert.equal(schemaErrors.length, 0, JSON.stringify(schemaErrors, null, 2));
+
+  const semanticErrors: Array<{ file: string; message: string }> = [];
+  checkLayout(omrail as unknown as Record<string, unknown>, "official-omrif.omrail.json", new Set(), semanticErrors);
+  assert.equal(semanticErrors.length, 0, JSON.stringify(semanticErrors, null, 2));
+
+  assert.equal(omrail.scale, "N");
+  assert.equal(omrail.gaugeMm, 9);
+  assert.equal(omrail.board?.widthMm, 1200);
+  assert.equal(omrail.board?.depthMm, 600);
+  assert.equal(omrail.tracks.length, 3);
+  assert.equal(omrail.tracks[0].guid, "11111111-2222-4333-8444-555555555555");
+  assert.equal(omrail.tracks[0].pose.y, 300); // Y flipped: (60 - 30) * 10
+  assert.deepEqual(omrail.tracks[0].portHeightsMm, { a: 0, b: 5 });
+  assert.equal(omrail.tracks[1].structure, "TUNNEL");
+  assert.equal(omrail.tracks[2].structure, "BRIDGE");
+  assert.equal(omrail.customTracks?.[1].geometry.paths[0].segments[0].type, "bezier");
+  assert.equal(omrail.digital?.blocks?.[0].name, "Block Nord");
+  assert.equal(omrail.digital?.blocks?.[0].lengthMm, 202.4);
+  assert.equal(omrail.clearances?.[0].upperTrackId, "t-12");
+  assert.equal(omrail.clearances?.[0].lowerTrackId, "t-10");
+  assert.equal(omrail.clearances?.[0].clearanceMm, 40);
+});

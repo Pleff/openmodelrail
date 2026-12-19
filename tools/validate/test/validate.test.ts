@@ -35,7 +35,7 @@ test("all v0.1 JSON schemas compile cleanly", () => {
 test("all repository data files pass schema, semantic, and geometry validation", () => {
   const summary = validateRepository(REPO_ROOT);
   assert.equal(summary.errors.length, 0, JSON.stringify(summary.errors.slice(0, 10), null, 2));
-  assert.equal(summary.trackCatalogs, 7);
+  assert.equal(summary.trackCatalogs, 8);
   assert.equal(summary.compatibilityFiles, 1);
   assert.equal(summary.vehicleCatalogs, 2);
   assert.equal(summary.digitalCatalogs, 3);

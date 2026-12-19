@@ -14,6 +14,7 @@ const DICT: Record<string, { de: string; en: string }> = {
   tabVehicles: { de: "Fahrzeuge", en: "Vehicles" },
   tabDigital: { de: "Digital & Signale", en: "Digital & Signals" },
   tabLayouts: { de: "Anlagen", en: "Layouts" },
+  tabTools: { de: "Prüfen & Konvertieren", en: "Validate & Convert" },
   tabDocs: { de: "Format & Doku", en: "Format & Docs" },
   tabApi: { de: "API & KI", en: "API & AI" },
   searchTrack: {
@@ -113,6 +114,34 @@ const DICT: Record<string, { de: string; en: string }> = {
   sendToServer: { de: "An Server senden", en: "Send to server" },
   sentOk: { de: "Meldung erfolgreich gesendet.", en: "Report sent successfully." },
   sentErr: { de: "Senden fehlgeschlagen: ", en: "Failed to send: " },
+  toolsTitle: { de: "Prüfen & Konvertieren (im Browser)", en: "Validate & Convert (in browser)" },
+  toolsIntro: {
+    de: "Prüfe OpenModelRail-Dateien (*.omrail.json) oder AnyRail-OMRIF-Exporte (*.omrif) direkt lokal im Browser – nichts wird an einen Server hochgeladen.",
+    en: "Validate OpenModelRail files (*.omrail.json) or AnyRail OMRIF exports (*.omrif) locally in your browser — nothing is uploaded.",
+  },
+  dropHint: {
+    de: ".omrail.json oder .omrif hier ablegen (oder klicken)",
+    en: "Drop .omrail.json or .omrif here (or click to browse)",
+  },
+  dropSub: {
+    de: "Unterstützt OpenModelRail v0.1 (inkl. Bézier-Segmente) & offizielles OMRIF v1.0",
+    en: "Supports OpenModelRail v0.1 (incl. Bézier segments) & official OMRIF v1.0",
+  },
+  toolsSamples: { de: "Beispiel laden:", en: "Load sample:" },
+  sampleOmrif: { de: "AnyRail OMRIF v1.0 (mit Bézier & Brücke)", en: "AnyRail OMRIF v1.0 (Bézier & bridge)" },
+  sampleLayout: { de: "Demo-Anlage (Spur N)", en: "Demo layout (N scale)" },
+  sampleH0: { de: "H0 Märklin C-Gleis Weiche 24611", en: "H0 Märklin C-Track turnout 24611" },
+  toolsValidateBtn: { de: "Prüfen & Vorschau", en: "Validate & Preview" },
+  toolsClearBtn: { de: "Leeren", en: "Clear" },
+  toolsValidOk: { de: "Gültig (0 Fehler)", en: "Valid (0 errors)" },
+  toolsErrors: { de: "Fehler", en: "errors" },
+  toolsUnknownFmt: {
+    de: "Format nicht erkannt. Bitte eine gültige *.omrail.json- oder *.omrif-Datei laden.",
+    en: "Unrecognized format. Please load a valid *.omrail.json or *.omrif file.",
+  },
+  toolsDownloadOmrail: { de: "Als .omrail.json speichern", en: "Download .omrail.json" },
+  toolsDownloadOmrif: { de: "Als .omrif speichern", en: "Download .omrif" },
+  toolsConvertedPreview: { de: "Konvertiertes JSON anzeigen", en: "Show converted JSON" },
 };
 
 let currentLang: Lang = "de";

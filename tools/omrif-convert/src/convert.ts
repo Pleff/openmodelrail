@@ -14,6 +14,8 @@ import type {
   OmrifDocument,
   OmrifDrawingPrimitive,
   OmrifEndpoint,
+  OmrifOfficialDrawing,
+  OmrifOfficialRouteSeg,
   OmrifPart,
   OmrifRoute,
   OmrifSection,
@@ -53,6 +55,10 @@ function round(n: number, digits = 3): number {
   return Object.is(r, -0) ? 0 : r;
 }
 
+function normalizeDeg(deg: number): number {
+  return ((deg % 360) + 360) % 360;
+}
+
 function unitToMmFactor(units?: string): number {
   switch ((units ?? "mm").trim().toLowerCase()) {
     case "mm":
@@ -71,6 +77,10 @@ function unitToMmFactor(units?: string): number {
     case "inch":
     case "inches":
       return 25.4;
+    case "ft":
+    case "foot":
+    case "feet":
+      return 304.8;
     default:
       return 1;
   }
@@ -179,6 +189,188 @@ function transformPoint(p: Vec2, pose: Pose2D): Vec2 {
   };
 }
 
+function isOfficialOmrif(omrifDoc: OmrifDocument): boolean {
+  const layout = omrifDoc.layout ?? {};
+  const eps = layout.endpoints;
+  if (Array.isArray(eps) && eps.length > 0 && Array.isArray(eps[0].coord)) return true;
+  const parts = layout.parts ?? [];
+  if (parts.length > 0) {
+    const p0 = parts[0];
+    if (p0.attributes && typeof p0.attributes === "object") return true;
+    if (Array.isArray(p0["endpoint-ids"])) return true;
+    if (p0.drawing && !Array.isArray(p0.drawing) && typeof p0.drawing === "object") return true;
+  }
+  return false;
+}
+
+function mapOfficialTypeToKind(rawType: string | undefined, epCount: number, segs: OmrailSegment[]): OmrailTrackKind {
+  switch ((rawType ?? "").trim().toLowerCase()) {
+    case "straight":
+      return "STRAIGHT";
+    case "curve":
+      return "CURVE";
+    case "flex":
+      return "OTHER";
+    case "turnout":
+    case "turnout-left":
+    case "turnout-right":
+      return "TURNOUT";
+    case "threeway":
+      return "THREE_WAY";
+    case "crossing":
+    case "crossover":
+    case "fourway":
+      return "CROSSING";
+    case "slipswitch":
+      return epCount >= 4 ? "DOUBLE_SLIP" : "TURNOUT";
+    case "buffer":
+    case "stubs":
+      return "BUFFER";
+    case "turntable":
+      return "TURNTABLE";
+    default:
+      if (epCount === 1) return "BUFFER";
+      if (epCount === 4) return "CROSSING";
+      if (epCount === 3) return "TURNOUT";
+      if (segs.length > 0 && segs.every((s) => s.type === "arc")) return "CURVE";
+      if (segs.length > 0 && segs.every((s) => s.type === "line")) return "STRAIGHT";
+      return "OTHER";
+  }
+}
+
+function inferScaleFromMedianGauge(medianGaugeMm: number): { scale: string; scaleRatio: number; gaugeMm: number } {
+  if (medianGaugeMm <= 0) return { scale: "N", scaleRatio: 160, gaugeMm: 9.0 };
+  const candidates: Array<{ scale: string; scaleRatio: number; gaugeMm: number }> = [
+    { scale: "Z", scaleRatio: 220, gaugeMm: 6.5 },
+    { scale: "N", scaleRatio: 160, gaugeMm: 9.0 },
+    { scale: "TT", scaleRatio: 120, gaugeMm: 12.0 },
+    { scale: "H0", scaleRatio: 87, gaugeMm: 16.5 },
+    { scale: "0", scaleRatio: 45, gaugeMm: 32.0 },
+    { scale: "1", scaleRatio: 32, gaugeMm: 45.0 },
+  ];
+  let best = candidates[1];
+  let bestDiff = Infinity;
+  for (const c of candidates) {
+    const d = Math.abs(c.gaugeMm - medianGaugeMm);
+    if (d < bestDiff) {
+      bestDiff = d;
+      best = c;
+    }
+  }
+  return bestDiff <= 2.5 ? best : { scale: "OTHER", scaleRatio: 87, gaugeMm: round(medianGaugeMm, 1) };
+}
+
+function convertOfficialPoint(coord: number[], factor: number, flipYRaw: number, origin: Vec2): Vec2 {
+  const wx = coord[0] * factor;
+  const wy = (flipYRaw - coord[1]) * factor;
+  return { x: round(wx - origin.x), y: round(wy - origin.y) };
+}
+
+function convertOfficialArc(
+  p1Coord: number[],
+  p2Coord: number[],
+  centerCoord: number[],
+  radiusRaw: number,
+  angleRaw: number,
+  factor: number,
+  flipYRaw: number,
+  origin: Vec2
+): OmrailSegment | null {
+  const r = radiusRaw * factor;
+  const absAngle = Math.abs(angleRaw);
+  if (r <= 0.05 || absAngle <= 1e-6) return null;
+  const p1 = convertOfficialPoint(p1Coord, factor, flipYRaw, origin);
+  const p2 = convertOfficialPoint(p2Coord, factor, flipYRaw, origin);
+  const center = convertOfficialPoint(centerCoord, factor, flipYRaw, origin);
+  const v1x = p1.x - center.x;
+  const v1y = p1.y - center.y;
+  const v2x = p2.x - center.x;
+  const v2y = p2.y - center.y;
+  const startDeg = radToDeg(Math.atan2(v1y, v1x));
+  const cross = v1x * v2y - v1y * v2x;
+  const sweepDeg = cross >= 0 ? absAngle : -absAngle;
+  return {
+    type: "arc",
+    center,
+    radiusMm: round(r),
+    startDeg: round(startDeg),
+    sweepDeg: round(sweepDeg),
+  };
+}
+
+function convertOfficialDrawing(
+  drawing: OmrifOfficialDrawing | null | undefined,
+  factor: number,
+  flipYRaw: number,
+  origin: Vec2,
+  widthsMm: number[]
+): OmrailSegment[] {
+  if (!drawing) return [];
+  const segs: OmrailSegment[] = [];
+  for (const l of drawing.lines ?? []) {
+    if (l.p1.length >= 2 && l.p2.length >= 2) {
+      if (l.width && l.width > 0) widthsMm.push(l.width * factor);
+      segs.push({
+        type: "line",
+        start: convertOfficialPoint(l.p1, factor, flipYRaw, origin),
+        end: convertOfficialPoint(l.p2, factor, flipYRaw, origin),
+      });
+    }
+  }
+  for (const a of drawing.arcs ?? []) {
+    if (a.p1.length >= 2 && a.p2.length >= 2 && a.center.length >= 2) {
+      if (a.width && a.width > 0) widthsMm.push(a.width * factor);
+      const seg = convertOfficialArc(a.p1, a.p2, a.center, a.radius, a.angle, factor, flipYRaw, origin);
+      if (seg) segs.push(seg);
+    }
+  }
+  for (const b of drawing.beziers ?? []) {
+    if (b.cp1.length >= 2 && b.cp2.length >= 2 && b.cp3.length >= 2 && b.cp4.length >= 2) {
+      if (b.width && b.width > 0) widthsMm.push(b.width * factor);
+      segs.push({
+        type: "bezier",
+        p0: convertOfficialPoint(b.cp1, factor, flipYRaw, origin),
+        p1: convertOfficialPoint(b.cp2, factor, flipYRaw, origin),
+        p2: convertOfficialPoint(b.cp3, factor, flipYRaw, origin),
+        p3: convertOfficialPoint(b.cp4, factor, flipYRaw, origin),
+      });
+    }
+  }
+  return segs;
+}
+
+function convertOfficialRouteSegs(
+  routeSegs: OmrifOfficialRouteSeg[] | undefined,
+  factor: number,
+  flipYRaw: number,
+  origin: Vec2
+): OmrailSegment[] {
+  if (!routeSegs) return [];
+  const segs: OmrailSegment[] = [];
+  for (const rs of routeSegs) {
+    if (rs.type === "gap") continue;
+    if (rs.type === "line" && rs.p1.length >= 2 && rs.p2.length >= 2) {
+      segs.push({
+        type: "line",
+        start: convertOfficialPoint(rs.p1, factor, flipYRaw, origin),
+        end: convertOfficialPoint(rs.p2, factor, flipYRaw, origin),
+      });
+    } else if (rs.type === "arc" && rs.p1.length >= 2 && rs.p2.length >= 2 && rs.center.length >= 2) {
+      const seg = convertOfficialArc(rs.p1, rs.p2, rs.center, rs.radius, rs.angle, factor, flipYRaw, origin);
+      if (seg) segs.push(seg);
+    } else if (rs.type === "bezier" && rs.cp1.length >= 2 && rs.cp2.length >= 2 && rs.cp3.length >= 2 && rs.cp4.length >= 2) {
+      segs.push({
+        type: "bezier",
+        p0: convertOfficialPoint(rs.cp1, factor, flipYRaw, origin),
+        p1: convertOfficialPoint(rs.cp2, factor, flipYRaw, origin),
+        p2: convertOfficialPoint(rs.cp3, factor, flipYRaw, origin),
+        p3: convertOfficialPoint(rs.cp4, factor, flipYRaw, origin),
+      });
+    }
+  }
+  return segs;
+}
+
 function convertDrawingPrimitive(
   prim: OmrifDrawingPrimitive,
   scale: number,
@@ -246,12 +438,12 @@ function normalizeEndpointsMap(
   if (!raw) return map;
   if (Array.isArray(raw)) {
     raw.forEach((ep, idx) => {
-      const id = ep.id ?? `ep${idx}`;
+      const id = ep.id !== undefined ? String(ep.id) : `ep${idx}`;
       map.set(id, { ...ep, id });
     });
   } else {
     for (const [key, ep] of Object.entries(raw)) {
-      const id = ep.id ?? key;
+      const id = ep.id !== undefined ? String(ep.id) : key;
       map.set(id, { ...ep, id });
     }
   }
@@ -300,19 +492,13 @@ function chainSegmentsBetween(
 ): OmrailSegment[] | null {
   if (pool.length === 0) return null;
 
-  // 1. Direct single segment match
   for (const seg of pool) {
     const s = segmentStart(seg);
     const e = segmentEnd(seg);
-    if (dist(s, fromPt) <= toleranceMm && dist(e, toPt) <= toleranceMm) {
-      return [seg];
-    }
-    if (dist(e, fromPt) <= toleranceMm && dist(s, toPt) <= toleranceMm) {
-      return [reverseSegment(seg)];
-    }
+    if (dist(s, fromPt) <= toleranceMm && dist(e, toPt) <= toleranceMm) return [seg];
+    if (dist(e, fromPt) <= toleranceMm && dist(s, toPt) <= toleranceMm) return [reverseSegment(seg)];
   }
 
-  // 2. DFS chain of segments connecting fromPt -> toPt
   const used = new Array<boolean>(pool.length).fill(false);
   const path: OmrailSegment[] = [];
 
@@ -364,7 +550,279 @@ function parseScaleCode(raw?: string): { scale: string; scaleRatio: number; gaug
   return { scale: "N", scaleRatio: 160, gaugeMm: 9.0 };
 }
 
+function convertOfficialOmrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOptions): OmrailLayoutDoc {
+  const layout = omrifDoc.layout ?? {};
+  const attrs = layout.attributes ?? {};
+  const factor = unitToMmFactor(attrs.units);
+  // Official OMRIF v1.0: length = horizontal X, width = vertical Y (Y-down!)
+  const boardLengthRaw = attrs.length ?? attrs.width ?? 200;
+  const boardDepthRaw = attrs.length !== undefined ? (attrs.width ?? 100) : (attrs.height ?? 100);
+  const endpointsMap = normalizeEndpointsMap(layout.endpoints);
+  const parts = layout.parts ?? [];
+
+  const widthsMm: number[] = [];
+  const customTracks: OmrailTrackItem[] = [];
+  const tracks: OmrailPlacedTrack[] = [];
+  const endpointToTrackEnd = new Map<string, OmrailTrackEnd>();
+  const partIdToTrackId = new Map<string, string>();
+  const partAvgZ = new Map<string, number>();
+  const sectionToTrackIds = new Map<string, Set<string>>();
+
+  for (let pIdx = 0; pIdx < parts.length; pIdx++) {
+    const part = parts[pIdx];
+    const pa = part.attributes;
+    const rawId = pa ? String(pa.id) : String(part.id ?? pIdx + 1);
+    const sanitizedTrackId = `t-${sanitizeSlug(rawId, String(pIdx + 1))}`;
+    const artSlug = `omrif-${sanitizeArticle(rawId, String(pIdx + 1))}`;
+    const trackRef = `custom:${artSlug}`;
+
+    partIdToTrackId.set(rawId, sanitizedTrackId);
+    if (pa?.guid) partIdToTrackId.set(pa.guid, sanitizedTrackId);
+
+    const epIds = (part["endpoint-ids"] ?? part.endpoints ?? []).map(String);
+    const partEps = epIds.map((eid) => endpointsMap.get(eid)).filter((e): e is OmrifEndpoint => Boolean(e));
+
+    // Local origin in world mm (Y-up)
+    let origin: Vec2 = { x: 0, y: 0 };
+    if (partEps.length > 0 && Array.isArray(partEps[0].coord)) {
+      origin = {
+        x: round(partEps[0].coord[0] * factor),
+        y: round((boardDepthRaw - partEps[0].coord[1]) * factor),
+      };
+    }
+
+    const officialDraw = part.drawing && !Array.isArray(part.drawing) ? (part.drawing as OmrifOfficialDrawing) : null;
+    const drawSegs = convertOfficialDrawing(officialDraw, factor, boardDepthRaw, origin, widthsMm);
+
+    const ports: OmrailPort[] = [];
+    const epIdToPortId = new Map<string, string>();
+    const portHeightsMm: Record<string, number> = {};
+    let hasPortHeights = false;
+    let zSum = 0;
+    let zCount = 0;
+
+    partEps.forEach((ep, i) => {
+      const portId = i < 26 ? String.fromCharCode(97 + i) : `p${i}`;
+      const coord = Array.isArray(ep.coord) ? ep.coord : [ep.x ?? 0, ep.y ?? 0];
+      const wx = round(coord[0] * factor);
+      const wy = round((boardDepthRaw - coord[1]) * factor);
+      const headingDeg = round(normalizeDeg((ep.direction ?? 0) + 90));
+      ports.push({
+        id: portId,
+        x: round(wx - origin.x),
+        y: round(wy - origin.y),
+        headingDeg,
+      });
+      const epKey = String(ep.id ?? epIds[i]);
+      epIdToPortId.set(epKey, portId);
+      endpointToTrackEnd.set(epKey, { trackId: sanitizedTrackId, port: portId });
+      if (coord.length >= 3 && Number.isFinite(coord[2])) {
+        const z = round(coord[2] * factor);
+        portHeightsMm[portId] = z;
+        hasPortHeights = true;
+        zSum += z;
+        zCount++;
+      }
+    });
+    partAvgZ.set(sanitizedTrackId, zCount > 0 ? zSum / zCount : 0);
+
+    const portById = new Map<string, OmrailPort>(ports.map((p) => [p.id, p]));
+    const paths: OmrailPath[] = [];
+
+    const addPath = (fromPortId: string, toPortId: string, segs: OmrailSegment[], pathId?: string): void => {
+      const fp = portById.get(fromPortId);
+      const tp = portById.get(toPortId);
+      let finalSegs = segs;
+      if (fp && tp && fromPortId !== toPortId) {
+        if (finalSegs.length === 0) {
+          finalSegs = [{ type: "line", start: { x: fp.x, y: fp.y }, end: { x: tp.x, y: tp.y } }];
+        } else {
+          // Ensure route endpoints satisfy <= 0.5 mm continuity
+          const first = segmentStart(finalSegs[0]);
+          const last = segmentEnd(finalSegs[finalSegs.length - 1]);
+          const dFwd = dist(first, fp) + dist(last, tp);
+          const dRev = dist(first, tp) + dist(last, fp);
+          if (Math.min(dFwd, dRev) > 0.5) {
+            const chained = chainSegmentsBetween(finalSegs, fp, tp, 0.5);
+            finalSegs = chained ?? [{ type: "line", start: { x: fp.x, y: fp.y }, end: { x: tp.x, y: tp.y } }];
+          }
+          // Check internal segment gaps
+          for (let s = 1; s < finalSegs.length; s++) {
+            if (dist(segmentEnd(finalSegs[s - 1]), segmentStart(finalSegs[s])) > 0.5) {
+              finalSegs = [{ type: "line", start: { x: fp.x, y: fp.y }, end: { x: tp.x, y: tp.y } }];
+              break;
+            }
+          }
+        }
+      }
+      const len = finalSegs.reduce((acc, s) => acc + segmentLength(s), 0);
+      paths.push({
+        id: pathId ?? `p${paths.length}`,
+        from: fromPortId,
+        to: toPortId,
+        lengthMm: round(len, 2),
+        segments: finalSegs,
+      });
+    };
+
+    const routeSeen = new Set<string>();
+    for (const route of part.routes ?? []) {
+      if (route.section !== undefined) {
+        const secKey = String(route.section);
+        const set = sectionToTrackIds.get(secKey) ?? new Set<string>();
+        set.add(sanitizedTrackId);
+        sectionToTrackIds.set(secKey, set);
+      }
+      const fromPortId = epIdToPortId.get(String(route.from));
+      const toPortId = epIdToPortId.get(String(route.to));
+      if (!fromPortId || !toPortId) continue;
+      // Deduplicate reverse duplicate routes (e.g. a->b and b->a)
+      const rk = [fromPortId, toPortId].sort().join("-");
+      if (routeSeen.has(rk)) continue;
+      routeSeen.add(rk);
+
+      const fp = portById.get(fromPortId)!;
+      const tp = portById.get(toPortId)!;
+      let segs = convertOfficialRouteSegs(route.route, factor, boardDepthRaw, origin);
+      if (segs.length === 0) {
+        segs = chainSegmentsBetween(drawSegs, fp, tp, 0.5) ?? [];
+      }
+      addPath(fromPortId, toPortId, segs, route.id);
+    }
+
+    if (paths.length === 0 && ports.length >= 2) {
+      const fp = ports[0];
+      const tp = ports[1];
+      const chained = chainSegmentsBetween(drawSegs, fp, tp, 0.5);
+      addPath(fp.id, tp.id, chained ?? []);
+    } else if (paths.length === 0 && ports.length === 1) {
+      const fp = ports[0];
+      const attached = drawSegs.find(
+        (s) => dist(segmentStart(s), fp) <= 0.5 || dist(segmentEnd(s), fp) <= 0.5
+      );
+      addPath(fp.id, fp.id, attached ? [attached] : [{ type: "line", start: { x: fp.x, y: fp.y }, end: { x: fp.x, y: fp.y } }]);
+    }
+
+    const kind = mapOfficialTypeToKind(pa?.type, ports.length, drawSegs);
+    const states =
+      (kind === "TURNOUT" || kind === "THREE_WAY" || kind === "DOUBLE_SLIP" || kind === "SINGLE_SLIP") && paths.length >= 2
+        ? paths.map((p, idx) => ({ id: p.id ?? `s${idx}`, activePaths: [idx] }))
+        : undefined;
+
+    const customItem: OmrailTrackItem = {
+      id: trackRef,
+      article: artSlug,
+      name: pa?.label?.trim() || `${pa?.type ?? "track"} #${rawId}`,
+      kind,
+      geometry: {
+        ports,
+        paths,
+        ...(states ? { states } : {}),
+      },
+    };
+    customTracks.push(customItem);
+
+    const structure: OmrailPlacedTrack["structure"] = pa?.bridge
+      ? "BRIDGE"
+      : pa?.hidden
+        ? "TUNNEL"
+        : undefined;
+
+    tracks.push({
+      id: sanitizedTrackId,
+      ...(pa?.guid ? { guid: pa.guid } : {}),
+      trackRef,
+      pose: { x: origin.x, y: origin.y, headingDeg: 0 },
+      ...(hasPortHeights && ports[0] && portHeightsMm[ports[0].id] !== undefined
+        ? { zMm: portHeightsMm[ports[0].id] }
+        : {}),
+      ...(hasPortHeights ? { portHeightsMm } : {}),
+      ...(structure ? { structure } : {}),
+    });
+  }
+
+  const connections: Array<{ a: OmrailTrackEnd; b: OmrailTrackEnd }> = [];
+  for (const rawConn of layout.connections ?? []) {
+    const pair = normalizeConnectionPair(rawConn);
+    if (!pair) continue;
+    const endA = endpointToTrackEnd.get(pair[0]);
+    const endB = endpointToTrackEnd.get(pair[1]);
+    if (endA && endB) connections.push({ a: endA, b: endB });
+  }
+
+  const blocks: OmrailBlock[] = [];
+  for (const sec of layout.sections ?? []) {
+    const secKey = String(sec.id);
+    const trackIds = sectionToTrackIds.get(secKey);
+    if (!trackIds || trackIds.size === 0) continue;
+    blocks.push({
+      id: `sec-${sanitizeSlug(secKey, String(blocks.length + 1))}`,
+      trackIds: Array.from(trackIds),
+      ...(sec.name ? { name: sec.name } : {}),
+      ...(sec.length !== undefined && sec.length > 0 ? { lengthMm: round(sec.length * factor, 2) } : {}),
+    });
+  }
+
+  const clearances: OmrailClearance[] = [];
+  for (const vc of layout.vclearancepoints ?? []) {
+    const p1 = vc.part1 !== undefined ? partIdToTrackId.get(String(vc.part1)) : undefined;
+    const p2 = vc.part2 !== undefined ? partIdToTrackId.get(String(vc.part2)) : undefined;
+    if (!p1 || !p2 || p1 === p2 || !Array.isArray(vc.pos) || vc.pos.length < 2) continue;
+    const z1 = partAvgZ.get(p1) ?? 0;
+    const z2 = partAvgZ.get(p2) ?? 0;
+    const upperTrackId = z1 >= z2 ? p1 : p2;
+    const lowerTrackId = z1 >= z2 ? p2 : p1;
+    clearances.push({
+      ...(vc.id ? { id: vc.id } : {}),
+      upperTrackId,
+      lowerTrackId,
+      at: {
+        x: round(vc.pos[0] * factor),
+        y: round((boardDepthRaw - vc.pos[1]) * factor),
+      },
+      clearanceMm: round(vc.clearance * factor, 2),
+    });
+  }
+
+  widthsMm.sort((a, b) => a - b);
+  const medianGauge = widthsMm.length > 0 ? widthsMm[Math.floor(widthsMm.length / 2)] : 0;
+  const inferred = options.scale ? parseScaleCode(options.scale) : inferScaleFromMedianGauge(medianGauge);
+
+  const profiles: Array<"topology" | "digital" | "rolling-stock" | "scenery" | "construction"> = ["topology"];
+  if (blocks.length > 0) profiles.push("digital");
+
+  return {
+    $schema: "https://openmodelrail.org/schema/v0.1/layout.schema.json",
+    omrail: "0.1.0",
+    kind: "layout",
+    id: sanitizeSlug(options.id ?? attrs.name ?? "omrif-import", "omrif-import"),
+    name: options.name ?? attrs.name ?? "Imported OMRIF v1.0 Layout",
+    lang: options.lang ?? "en",
+    ...(options.license ? { license: options.license } : {}),
+    createdBy: { app: "omrail-omrif-convert", version: "0.1.0" },
+    scale: inferred.scale,
+    scaleRatio: options.scaleRatio ?? inferred.scaleRatio,
+    gaugeMm: options.gaugeMm ?? inferred.gaugeMm,
+    profiles,
+    board: {
+      xMm: 0,
+      yMm: 0,
+      widthMm: Math.max(100, round(boardLengthRaw * factor)),
+      depthMm: Math.max(100, round(boardDepthRaw * factor)),
+    },
+    customTracks,
+    tracks,
+    ...(connections.length > 0 ? { connections } : {}),
+    ...(clearances.length > 0 ? { clearances } : {}),
+    ...(blocks.length > 0 ? { digital: { blocks } } : {}),
+  };
+}
+
 export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOptions = {}): OmrailLayoutDoc {
+  if (isOfficialOmrif(omrifDoc)) {
+    return convertOfficialOmrifToOmrail(omrifDoc, options);
+  }
+
   const layout = omrifDoc.layout ?? {};
   const attrs = layout.attributes ?? {};
   const scaleFactor = unitToMmFactor(attrs.units);
@@ -394,28 +852,30 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
 
   for (let pIdx = 0; pIdx < parts.length; pIdx++) {
     const part = parts[pIdx];
-    const partEpIds = part.endpoints ?? [];
+    const partIdStr = String(part.id ?? pIdx + 1);
+    const partEpIds = (part.endpoints ?? []).map(String);
     const partEps = partEpIds.map((eid) => endpointsMap.get(eid)).filter((e): e is OmrifEndpoint => Boolean(e));
 
-    // Local origin in world mm: first endpoint, or first drawing coordinate, or (0,0)
     let origin: Vec2 = { x: 0, y: 0 };
-    if (partEps.length > 0) {
+    if (partEps.length > 0 && partEps[0].x !== undefined && partEps[0].y !== undefined) {
       origin = { x: round(partEps[0].x * scaleFactor), y: round(partEps[0].y * scaleFactor) };
-    } else if (part.drawing && part.drawing.length > 0) {
+    } else if (Array.isArray(part.drawing) && part.drawing.length > 0) {
       const dummy = convertDrawingPrimitive(part.drawing[0], scaleFactor, { x: 0, y: 0 });
       if (dummy) origin = segmentStart(dummy);
     }
 
-    const sanitizedTrackId = `t-${sanitizeSlug(part.id, String(pIdx + 1))}`;
-    const artSlug = `omrif-${sanitizeArticle(part.id, String(pIdx + 1))}`;
+    const sanitizedTrackId = `t-${sanitizeSlug(partIdStr, String(pIdx + 1))}`;
+    const artSlug = `omrif-${sanitizeArticle(partIdStr, String(pIdx + 1))}`;
     const trackRef = `custom:${artSlug}`;
-    partIdToTrackId.set(part.id, sanitizedTrackId);
+    partIdToTrackId.set(partIdStr, sanitizedTrackId);
     if (part.guid) partIdToTrackId.set(part.guid, sanitizedTrackId);
 
     const drawingSegs: OmrailSegment[] = [];
-    for (const prim of part.drawing ?? []) {
-      const seg = convertDrawingPrimitive(prim, scaleFactor, origin);
-      if (seg) drawingSegs.push(seg);
+    if (Array.isArray(part.drawing)) {
+      for (const prim of part.drawing) {
+        const seg = convertDrawingPrimitive(prim, scaleFactor, origin);
+        if (seg) drawingSegs.push(seg);
+      }
     }
 
     const ports: OmrailPort[] = [];
@@ -424,16 +884,15 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
     let hasPortHeights = false;
 
     partEps.forEach((ep, i) => {
-      const portId = String.fromCharCode(97 + i); // a, b, c, d...
-      const actualId = i < 26 ? portId : `p${i}`;
-      const wx = round(ep.x * scaleFactor);
-      const wy = round(ep.y * scaleFactor);
+      const actualId = i < 26 ? String.fromCharCode(97 + i) : `p${i}`;
+      const wx = round((ep.x ?? 0) * scaleFactor);
+      const wy = round((ep.y ?? 0) * scaleFactor);
       expand(wx, wy);
       const lx = round(wx - origin.x);
       const ly = round(wy - origin.y);
       const headingDeg = round(ep.angle ?? ep.headingDeg ?? 0);
       ports.push({ id: actualId, x: lx, y: ly, headingDeg });
-      const epKey = ep.id ?? partEpIds[i];
+      const epKey = String(ep.id ?? partEpIds[i]);
       epIdToPortId.set(epKey, actualId);
       endpointToTrackEnd.set(epKey, { trackId: sanitizedTrackId, port: actualId });
       if (ep.z !== undefined) {
@@ -442,7 +901,6 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
       }
     });
 
-    // If a part has no explicit endpoints, synthesize from drawing endpoints
     if (ports.length === 0 && drawingSegs.length > 0) {
       const s = segmentStart(drawingSegs[0]);
       const e = segmentEnd(drawingSegs[drawingSegs.length - 1]);
@@ -466,8 +924,8 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
 
     if (part.routes && part.routes.length > 0) {
       for (const route of part.routes) {
-        const fromPortId = epIdToPortId.get(route.from);
-        const toPortId = epIdToPortId.get(route.to);
+        const fromPortId = epIdToPortId.get(String(route.from));
+        const toPortId = epIdToPortId.get(String(route.to));
         if (!fromPortId || !toPortId) continue;
         const fp = portById.get(fromPortId)!;
         const tp = portById.get(toPortId)!;
@@ -478,12 +936,8 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
             .filter((s): s is OmrailSegment => Boolean(s));
           segs = chainSegmentsBetween(rSegs, { x: fp.x, y: fp.y }, { x: tp.x, y: tp.y });
         }
-        if (!segs) {
-          segs = chainSegmentsBetween(drawingSegs, { x: fp.x, y: fp.y }, { x: tp.x, y: tp.y });
-        }
-        if (!segs) {
-          segs = [{ type: "line", start: { x: fp.x, y: fp.y }, end: { x: tp.x, y: tp.y } }];
-        }
+        if (!segs) segs = chainSegmentsBetween(drawingSegs, { x: fp.x, y: fp.y }, { x: tp.x, y: tp.y });
+        if (!segs) segs = [{ type: "line", start: { x: fp.x, y: fp.y }, end: { x: tp.x, y: tp.y } }];
         addPath(fromPortId, toPortId, segs, route.id);
       }
     } else if (ports.length >= 2) {
@@ -508,10 +962,10 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
         ? paths.map((p, idx) => ({ id: p.id ?? `s${idx}`, activePaths: [idx] }))
         : undefined;
 
-    const customItem: OmrailTrackItem = {
+    customTracks.push({
       id: trackRef,
       article: artSlug,
-      name: part.name ?? part.partno ?? `OMRIF Part ${part.id}`,
+      name: part.name ?? part.partno ?? `OMRIF Part ${partIdStr}`,
       kind,
       geometry: {
         ports,
@@ -519,11 +973,10 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
         ...(states ? { states } : {}),
       },
       ...(part.partno ? { externalRefs: { omrif: part.partno } } : {}),
-    };
-    customTracks.push(customItem);
+    });
 
     const structure = inferStructure(part.structure ?? part.layer);
-    const placed: OmrailPlacedTrack = {
+    tracks.push({
       id: sanitizedTrackId,
       ...(part.guid ? { guid: part.guid } : {}),
       trackRef,
@@ -533,13 +986,13 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
         : {}),
       ...(hasPortHeights ? { portHeightsMm } : {}),
       ...(structure ? { structure } : {}),
-    };
-    tracks.push(placed);
+    });
 
-    if (part.section) {
-      const list = partSectionMap.get(part.section) ?? [];
+    if (part.section !== undefined) {
+      const secKey = String(part.section);
+      const list = partSectionMap.get(secKey) ?? [];
       list.push(sanitizedTrackId);
-      partSectionMap.set(part.section, list);
+      partSectionMap.set(secKey, list);
     }
   }
 
@@ -549,28 +1002,27 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
     if (!pair) continue;
     const endA = endpointToTrackEnd.get(pair[0]);
     const endB = endpointToTrackEnd.get(pair[1]);
-    if (endA && endB) {
-      connections.push({ a: endA, b: endB });
-    }
+    if (endA && endB) connections.push({ a: endA, b: endB });
   }
 
   const blocks: OmrailBlock[] = [];
   for (const sec of layout.sections ?? []) {
+    const secKey = String(sec.id);
     const trackIds = new Set<string>();
     for (const pid of sec.parts ?? []) {
-      const tid = partIdToTrackId.get(pid);
+      const tid = partIdToTrackId.get(String(pid));
       if (tid) trackIds.add(tid);
     }
     for (const eid of sec.endpoints ?? []) {
-      const end = endpointToTrackEnd.get(eid);
+      const end = endpointToTrackEnd.get(String(eid));
       if (end) trackIds.add(end.trackId);
     }
-    for (const tid of partSectionMap.get(sec.id) ?? []) {
+    for (const tid of partSectionMap.get(secKey) ?? []) {
       trackIds.add(tid);
     }
     if (trackIds.size === 0) continue;
     blocks.push({
-      id: sanitizeSlug(sec.id, `blk${blocks.length + 1}`),
+      id: sanitizeSlug(secKey, `blk${blocks.length + 1}`),
       trackIds: Array.from(trackIds),
       ...(sec.name ? { name: sec.name } : {}),
       ...(sec.length !== undefined && sec.length > 0 ? { lengthMm: round(sec.length * scaleFactor, 2) } : {}),
@@ -618,12 +1070,11 @@ export function omrifToOmrail(omrifDoc: OmrifDocument, options: OmrifToOmrailOpt
     };
   }
 
-  const layoutId = sanitizeSlug(options.id ?? attrs.name ?? "omrif-import", "omrif-import");
   return {
     $schema: "https://openmodelrail.org/schema/v0.1/layout.schema.json",
     omrail: "0.1.0",
     kind: "layout",
-    id: layoutId,
+    id: sanitizeSlug(options.id ?? attrs.name ?? "omrif-import", "omrif-import"),
     name: options.name ?? attrs.name ?? "Imported OMRIF Layout",
     ...(attrs.description ? { description: attrs.description } : {}),
     lang: options.lang ?? "en",
@@ -646,13 +1097,7 @@ function segmentToOmrifDrawing(seg: OmrailSegment, pose: Pose2D): OmrifDrawingPr
   if (seg.type === "line") {
     const start = transformPoint(seg.start, pose);
     const end = transformPoint(seg.end, pose);
-    return {
-      type: "line",
-      x1: start.x,
-      y1: start.y,
-      x2: end.x,
-      y2: end.y,
-    };
+    return { type: "line", x1: start.x, y1: start.y, x2: end.x, y2: end.y };
   }
   if (seg.type === "bezier") {
     return {
@@ -755,7 +1200,7 @@ export function omrailToOmrif(
       trackLengthMap.set(pt.id, len);
     }
 
-    const part: OmrifPart = {
+    parts.push({
       id: pt.id,
       guid: pt.guid ?? pt.id,
       name: item?.name ?? pt.trackRef,
@@ -765,17 +1210,14 @@ export function omrailToOmrif(
       endpoints: epIds,
       drawing,
       ...(routes.length > 0 ? { routes } : {}),
-    };
-    parts.push(part);
+    });
   }
 
   const connections: OmrifConnection[] = [];
   for (const conn of layoutDoc.connections ?? []) {
     const epA = trackPortToEpId.get(`${conn.a.trackId}|${conn.a.port}`);
     const epB = trackPortToEpId.get(`${conn.b.trackId}|${conn.b.port}`);
-    if (epA && epB) {
-      connections.push([epA, epB]);
-    }
+    if (epA && epB) connections.push([epA, epB]);
   }
 
   const sections: OmrifSection[] = [];

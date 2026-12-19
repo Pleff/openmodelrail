@@ -19,12 +19,13 @@
   3. `vehicle-catalog.schema.json` & `digital-hardware.schema.json` – Rollendes Material (Sets/Verbände, Digitalfunktionen mit sprachneutraler `role`) sowie Decoder/CVs, Rückmelder, Signalsysteme und Zentralen.
   4. `layout.schema.json` – Anlagenaustausch (Gleise inkl. `guid`, `levelId`, `portHeightsMm`, `structure`, Verbindungen, Durchfahrtshöhen `clearances`, Digital-Ebene mit Blöcken inkl. `lengthMm`/Meldern/Weichen/Signalen/Fahrstraßen, Züge und optionale Szenerie).
 - **Startdaten (`data/`):**
-  - 7 Spur-N-Gleissysteme (**371 Artikel**) + Kompatibilitätsmatrix.
+  - 8 Gleissysteme (**409 Artikel**): 7 Spur-N-Systeme (`2L-DC`) + **Märklin C-Gleis H0 (`3L-AC`, 38 Artikel)** + Kompatibilitätsmatrix.
   - 2 Spur-N-Fahrzeugkataloge (**2.162 Artikel**) mit Quellenregister und Feld-Provenienz.
   - Erste Digital-Referenzen (DB-H/V-Signalsystem, NMRA-DCC-Basis-CVs, Belegtmelder-Vorlagen).
   - 2 Referenz-Anlagen im `omrail`-Format.
 - **Interaktives Web-Portal (`portal/` + `tools/build-site/`):**
   - Katalog-Browser auf **Deutsch & Englisch** mit **2D-SVG-Gleisvorschau** (inkl. umschaltbarer Weichen-/DKW-Schaltzustände), **Anlagen-Karte**, Fahrzeug-/Funktions-/Provenienz-Ansicht, Signalbildern & CV-Tabellen.
+  - **Browser-Tab „Prüfen & Konvertieren“:** Drag & Drop für `*.omrail.json` und **AnyRail-OMRIF-Dateien (`*.omrif`)** direkt im Browser mit Live-2D-SVG-Vorschau, Prüfbericht und Konvertierungs-Download.
   - **Niedrigschwelliges Melde-Formular** direkt am Artikel (öffnet ein vorausgefülltes GitHub-Issue oder exportiert einen JSON-Bericht – ohne Git-Kenntnisse).
   - Statische API (`api/v0.1/index.json` mit SHA-256-Prüfsummen) und KI-Einstieg (`llms.txt`).
 - **Unabhängiger Validator (`tools/validate/`):** Node.js + TypeScript (`ajv` Draft 2020-12) prüft Schema-Konformität, Referenzen und geometrische Kontinuität zwischen `ports` und `paths`.

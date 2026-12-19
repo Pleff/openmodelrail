@@ -14,6 +14,8 @@ test("dist contains core portal, API, llms.txt, and schema files", () => {
     "js/app.js",
     "js/docs.js",
     "js/svg.js",
+    "js/omrif.js",
+    "js/tools.js",
     "js/report.js",
     "js/i18n.js",
     "docs/v0.1/README.md",
@@ -39,7 +41,7 @@ test("dist contains core portal, API, llms.txt, and schema files", () => {
 
 test("api index counts match repository baseline and all URLs resolve", () => {
   const index = JSON.parse(fs.readFileSync(path.join(DIST, "api/v0.1/index.json"), "utf8"));
-  assert.equal(index.tracks.length, 7);
+  assert.equal(index.tracks.length, 8);
   assert.equal(index.compatibility.length, 1);
   assert.equal(index.vehicles.length, 2);
   assert.equal(index.digital.length, 3);
@@ -59,7 +61,7 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   }
 
   const search = JSON.parse(fs.readFileSync(path.join(DIST, "data/search-index.json"), "utf8"));
-  assert.equal(search.tracks.length, 371);
+  assert.equal(search.tracks.length, 409);
   assert.equal(search.vehicles.length, 2162);
   assert.equal(search.digital.length, 5);
   assert.equal(search.layouts.length, 2);

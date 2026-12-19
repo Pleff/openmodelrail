@@ -45,7 +45,8 @@ public final class ExportFromRailplanner {
             "fleischmann-piccolo-n",
             "peco-code55-n",
             "peco-code80-n",
-            "kato-unitrack-n"
+            "kato-unitrack-n",
+            "maerklin-c-h0"
     );
 
     private static final List<String> VEHICLE_CATALOGS = List.of(
@@ -185,7 +186,11 @@ public final class ExportFromRailplanner {
         out.put("scale", mapScaleCode(catalog.scale()));
         out.put("scaleRatio", parseScaleRatio(catalog.scale()));
         out.put("gaugeMm", round(catalog.gaugeMm()));
-        out.put("powerSystem", "2L-DC");
+        String powerSystem = "2L-DC";
+        if (rawRoot.get("info") instanceof Map<?, ?> rawInfo && "THREE_RAIL".equals(rawInfo.get("conductor"))) {
+            powerSystem = "3L-AC";
+        }
+        out.put("powerSystem", powerSystem);
         if (catalog.trackSpacingMm() > 0) {
             out.put("trackSpacingMm", round(catalog.trackSpacingMm()));
         }
@@ -392,6 +397,7 @@ public final class ExportFromRailplanner {
             case "angle" -> "angleDeg";
             case "angle2" -> "angle2Deg";
             case "outerAngle" -> "outerAngleDeg";
+            case "outerStraight" -> "outerStraightMm";
             case "innerAngle" -> "innerAngleDeg";
             case "leftAngle" -> "leftAngleDeg";
             case "rightAngle" -> "rightAngleDeg";

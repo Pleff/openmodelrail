@@ -144,23 +144,28 @@ export interface OmrailLayoutDoc {
   };
 }
 
-// --- OMRIF v1.0 Types (tolerant for real-world exporter variations) ---
+// --- OMRIF v1.0 Types (supports both official OMRIFSchema.v1.0.json and simplified variant) ---
 
 export interface OmrifAttributes {
   name?: string;
   description?: string;
   units?: string;
-  width?: number;
-  height?: number;
+  length?: number; // Official OMRIF v1.0 horizontal X extent
+  width?: number;  // Official OMRIF v1.0 vertical Y extent (or simplified X)
+  height?: number; // Simplified vertical Y extent
   scale?: string;
   gauge?: number;
   [key: string]: unknown;
 }
 
 export interface OmrifEndpoint {
-  id?: string;
-  x: number;
-  y: number;
+  id?: string | number;
+  // Official OMRIF v1.0 fields (Y-down, direction 0 = up CCW)
+  coord?: number[];
+  direction?: number;
+  // Simplified fields (Y-up)
+  x?: number;
+  y?: number;
   z?: number;
   angle?: number;
   headingDeg?: number;
@@ -208,42 +213,101 @@ export type OmrifDrawingPrimitive =
       [key: string]: unknown;
     };
 
+export interface OmrifOfficialDrawing {
+  lines?: Array<{ p1: number[]; p2: number[]; width?: number }>;
+  arcs?: Array<{
+    p1: number[];
+    p2: number[];
+    center: number[];
+    radius: number;
+    angle: number;
+    direction?: number;
+    width?: number;
+  }>;
+  beziers?: Array<{
+    cp1: number[];
+    cp2: number[];
+    cp3: number[];
+    cp4: number[];
+    width?: number;
+    approximation?: number[][];
+  }>;
+}
+
+export type OmrifOfficialRouteSeg =
+  | { type: "line" | "gap"; p1: number[]; p2: number[] }
+  | {
+      type: "arc";
+      p1: number[];
+      p2: number[];
+      center: number[];
+      radius: number;
+      angle: number;
+      direction?: number;
+    }
+  | {
+      type: "bezier";
+      cp1: number[];
+      cp2: number[];
+      cp3: number[];
+      cp4: number[];
+      approximation?: number[][];
+    };
+
 export interface OmrifRoute {
   id?: string;
-  from: string;
-  to: string;
+  from: string | number;
+  to: string | number;
   length?: number;
+  section?: number | string;
+  "direction-of-travel"?: string;
+  route?: OmrifOfficialRouteSeg[];
   drawing?: OmrifDrawingPrimitive[];
   [key: string]: unknown;
 }
 
+export interface OmrifOfficialPartAttributes {
+  id: number;
+  guid?: string;
+  bridge?: boolean;
+  hidden?: boolean;
+  label?: string;
+  type?: string;
+  [key: string]: unknown;
+}
+
 export interface OmrifPart {
-  id: string;
+  // Simplified fields
+  id?: string | number;
   guid?: string;
   name?: string;
   type?: string;
   partno?: string;
   library?: string;
-  section?: string;
+  section?: string | number;
   structure?: string;
   layer?: string;
   endpoints?: string[];
-  drawing?: OmrifDrawingPrimitive[];
+  drawing?: OmrifDrawingPrimitive[] | OmrifOfficialDrawing | null;
+  // Official OMRIF v1.0 fields
+  attributes?: OmrifOfficialPartAttributes;
+  "endpoint-ids"?: number[];
   routes?: OmrifRoute[];
   [key: string]: unknown;
 }
 
 export interface OmrifSection {
-  id: string;
+  id: string | number;
   name?: string;
   length?: number;
-  parts?: string[];
-  endpoints?: string[];
+  parts?: Array<string | number>;
+  endpoints?: Array<string | number>;
   [key: string]: unknown;
 }
 
 export interface OmrifClearancePoint {
   id?: string;
+  // Simplified fields
   upper?: string;
   lower?: string;
   upperTrackId?: string;
@@ -251,16 +315,20 @@ export interface OmrifClearancePoint {
   x?: number;
   y?: number;
   at?: Vec2;
-  clearance: number;
   minRequired?: number;
+  // Official OMRIF v1.0 fields
+  part1?: number;
+  part2?: number;
+  pos?: number[];
+  clearance: number;
   [key: string]: unknown;
 }
 
 export type OmrifConnection =
-  | [string, string]
-  | { a: string; b: string }
-  | { from: string; to: string }
-  | { endpoint1: string; endpoint2: string };
+  | [string | number, string | number]
+  | { a: string | number; b: string | number }
+  | { from: string | number; to: string | number }
+  | { endpoint1: string | number; endpoint2: string | number };
 
 export interface OmrifLayout {
   attributes?: OmrifAttributes;
@@ -268,13 +336,13 @@ export interface OmrifLayout {
   connections?: OmrifConnection[];
   parts?: OmrifPart[];
   sections?: OmrifSection[];
-  stretches?: string[][];
+  stretches?: Array<Array<string | number>>;
   vclearancepoints?: OmrifClearancePoint[];
   [key: string]: unknown;
 }
 
 export interface OmrifDocument {
-  version: string;
+  version?: string;
   layout: OmrifLayout;
   [key: string]: unknown;
 }

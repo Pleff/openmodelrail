@@ -2,6 +2,7 @@ import { renderDocsTab } from "./docs.js";
 import { applyStaticTranslations, getLang, setLang, t } from "./i18n.js";
 import { initReportModal, openReportModal, type ReportFieldOption } from "./report.js";
 import { renderLayoutSvg, renderTrackSvg, type LayoutDoc, type TrackItem } from "./svg.js";
+import { renderToolsTab } from "./tools.js";
 
 interface ApiIndexEntry {
   id: string;
@@ -33,6 +34,8 @@ interface ApiIndex {
 
 interface SearchTrack {
   catalogId: string;
+  scale?: string;
+  powerSystem?: string;
   id: string;
   article: string;
   name: string;
@@ -259,6 +262,7 @@ function renderTrackList(): void {
           <div class="list-name">${esc(m.name)}</div>
           <div class="list-meta">
             <span>${esc(m.catalogId)}</span>
+            ${m.scale ? `<span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(m.scale)}</span>` : ""}
             ${m.certainty ? `<span>${esc(m.certainty)}</span>` : ""}
           </div>
         </button>`
@@ -1139,6 +1143,7 @@ function wireTabs(): void {
       });
       if (target === "digital") void loadDigitalTab();
       if (target === "layouts") void loadLayoutsTab();
+      if (target === "tools" && apiIndex) renderToolsTab({ fetchJson, getTrackCatalogUrls: () => apiIndex.tracks.map((c) => ({ id: c.id, url: c.url })) });
       if (target === "docs") renderDocsTab();
       if (target === "api") renderApiTab();
     });
@@ -1205,6 +1210,9 @@ async function init(): Promise<void> {
           if (vItem) void showVehicleDetail(vItem.catalogId, vItem.id);
         }
         renderDocsTab();
+        if (!document.getElementById("view-tools")?.hidden) {
+          renderToolsTab({ fetchJson, getTrackCatalogUrls: () => apiIndex.tracks.map((c) => ({ id: c.id, url: c.url })) });
+        }
       }
     });
   });

@@ -30,6 +30,7 @@
       <button type="button" class="tab" role="tab" data-tab="vehicles" aria-selected="false" data-i18n="tabVehicles">Fahrzeuge</button>
       <button type="button" class="tab" role="tab" data-tab="digital" aria-selected="false" data-i18n="tabDigital">Digital &amp; Signale</button>
       <button type="button" class="tab" role="tab" data-tab="layouts" aria-selected="false" data-i18n="tabLayouts">Anlagen</button>
+      <button type="button" class="tab" role="tab" data-tab="tools" aria-selected="false" data-i18n="tabTools">Prüfen &amp; Konvertieren</button>
       <button type="button" class="tab" role="tab" data-tab="docs" aria-selected="false" data-i18n="tabDocs">Format &amp; Doku</button>
       <button type="button" class="tab" role="tab" data-tab="api" aria-selected="false" data-i18n="tabApi">API &amp; KI</button>
     </nav>
@@ -82,6 +83,11 @@
         <span class="count-pill" id="layout-meta"></span>
       </div>
       <div id="layout-content"></div>
+    </section>
+
+    <!-- Tools / Validator & Converter View -->
+    <section id="view-tools" class="view" role="tabpanel" hidden>
+      <div id="tools-content" class="tools-stack"></div>
     </section>
 
     <!-- Docs View -->

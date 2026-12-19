@@ -628,6 +628,25 @@
           "description": "Optional steam-locomotive boiler, deflector, dome, and tender proportions."
         }
       }
+    },
+    "eraCode": {
+      "type": "string",
+      "pattern": "^(I|II|III|IV|V|VI)[a-d]?$",
+      "description": "Single NEM 800 model railway era code (e.g. III, IVa, VI)."
+    },
+    "eraList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/eraCode" },
+      "description": "One or more NEM 800 model railway eras (e.g. [\"III\", \"IV\"])."
+    },
+    "railwayList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "One or more prototype railway operators/administrations (e.g. [\"DB\", \"ÖBB\"])."
     }
   }
 }

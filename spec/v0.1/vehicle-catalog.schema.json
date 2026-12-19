@@ -269,14 +269,13 @@
           "$ref": "common.schema.json#/$defs/axleFormula",
           "description": "Standard UIC wheel arrangement notation (overrides linked prototype axleFormula when set)."
         },
-        "railway": {
-          "type": "string",
-          "description": "Prototype railway operator/administration (e.g. DB, DR, ÖBB, SBB)."
+        "railways": {
+          "$ref": "common.schema.json#/$defs/railwayList",
+          "description": "Model-specific prototype railway operator(s)/administration(s) (e.g. [\"DB\"], [\"MRCE\", \"SBB Cargo\"]). Overrides linked prototype railways when set."
         },
-        "era": {
-          "type": "string",
-          "pattern": "^(I|II|III|IV|V|VI)[a-d]?(-(I|II|III|IV|V|VI)[a-d]?)?$",
-          "description": "NEM 800 model railway era or era range (e.g. III, IVa, III-IV)."
+        "eras": {
+          "$ref": "common.schema.json#/$defs/eraList",
+          "description": "Model-specific NEM 800 model railway era(s) (e.g. [\"III\"], [\"V\", \"VI\"]). Overrides linked prototype eras when set."
         },
         "lengthMm": {
           "type": "number",
@@ -373,14 +372,13 @@
           "$ref": "common.schema.json#/$defs/vehicleCategory",
           "description": "Article-level service category used for unsplitSet articles."
         },
-        "railway": {
-          "type": "string",
-          "description": "Article-level prototype railway operator used for unsplitSet articles."
+        "railways": {
+          "$ref": "common.schema.json#/$defs/railwayList",
+          "description": "Article-level prototype railway operator(s) used for unsplitSet articles (e.g. [\"DB\", \"ÖBB\"])."
         },
-        "era": {
-          "type": "string",
-          "pattern": "^(I|II|III|IV|V|VI)[a-d]?(-(I|II|III|IV|V|VI)[a-d]?)?$",
-          "description": "Article-level NEM 800 era or range used for unsplitSet articles."
+        "eras": {
+          "$ref": "common.schema.json#/$defs/eraList",
+          "description": "Article-level NEM 800 model railway era(s) used for unsplitSet articles (e.g. [\"III\", \"IV\"])."
         },
         "coupler": {
           "type": "string",

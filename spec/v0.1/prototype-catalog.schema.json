@@ -188,16 +188,11 @@
           "description": "Last year of series production."
         },
         "eras": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^(I|II|III|IV|V|VI)[a-d]?(-(I|II|III|IV|V|VI)[a-d]?)?$"
-          },
+          "$ref": "common.schema.json#/$defs/eraList",
           "description": "NEM 800 eras in which this prototype operated in regular service."
         },
         "railways": {
-          "type": "array",
-          "items": { "type": "string", "minLength": 1 },
+          "$ref": "common.schema.json#/$defs/railwayList",
           "description": "Notable prototype operators/administrations (e.g. DB, DR, DB AG, ÖBB, SBB)."
         },
         "wikidataId": {

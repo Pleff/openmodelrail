@@ -71,8 +71,8 @@ interface SearchVehicle {
   ean?: string;
   kind: string;
   category?: string;
-  era?: string;
-  railway?: string;
+  eras?: string[];
+  railways?: string[];
   lengthMm: number;
   digitalDecoder?: string;
   sound?: boolean;
@@ -180,8 +180,8 @@ interface VehicleCatalogDoc {
     prototypeRef?: string;
     unsplitSet?: boolean;
     category?: string;
-    railway?: string;
-    era?: string;
+    railways?: string[];
+    eras?: string[];
     coupler?: string;
     lights?: string;
     appearance?: VehicleAppearance;
@@ -200,8 +200,8 @@ interface VehicleCatalogDoc {
       category?: string;
       traction?: string;
       axleFormula?: string;
-      railway?: string;
-      era?: string;
+      railways?: string[];
+      eras?: string[];
       lengthMm?: number;
       vmaxKmh?: number;
       minRadiusMm?: number;
@@ -601,14 +601,14 @@ function renderVehicleList(): void {
     if (cat && v.catalogId !== cat) return false;
     if (kind && v.kind !== kind) return false;
     if (category && v.category !== category) return false;
-    if (era && v.era !== era) return false;
+    if (era && !(v.eras ?? []).includes(era)) return false;
     if (digital && v.digitalDecoder !== digital) return false;
     if (!q) return true;
     return (
       v.article.toLowerCase().includes(q) ||
       v.name.toLowerCase().includes(q) ||
       (v.ean?.includes(q) ?? false) ||
-      (v.railway?.toLowerCase().includes(q) ?? false) ||
+      (v.railways?.some((r) => r.toLowerCase().includes(q)) ?? false) ||
       (v.scale?.toLowerCase().includes(q) ?? false) ||
       v.catalogId.toLowerCase().includes(q)
     );
@@ -628,14 +628,14 @@ function renderVehicleList(): void {
         (v) => `<button type="button" class="list-item ${v.id === selectedVehicleId ? "selected" : ""}" data-id="${esc(v.id)}" data-cat="${esc(v.catalogId)}">
           <div class="list-item-top">
             <span class="list-article">${esc(v.article)}</span>
-            <span class="pill">${esc(v.era ?? v.kind)}</span>
+            <span class="pill">${esc(v.eras?.length ? v.eras.join("/") : v.kind)}</span>
           </div>
           <div class="list-name">${esc(v.name)}</div>
           <div class="list-meta">
             <span>${esc(v.catalogId)}</span>
             ${v.scale ? `<span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(v.scale)}</span>` : ""}
             <span>${esc(v.lengthMm)} mm</span>
-            ${v.railway ? `<span>${esc(v.railway)}</span>` : ""}
+            ${v.railways?.length ? `<span>${esc(v.railways.join(" / "))}</span>` : ""}
             ${v.digitalDecoder ? `<span>${esc(v.digitalDecoder)}${v.sound ? " + SOUND" : ""}</span>` : ""}
           </div>
         </button>`
@@ -726,8 +726,8 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           { path: "family", label: "Model family", current: v.family ?? "" },
           { path: "setLengthMm", label: "Total set length (mm)", current: v.setLengthMm !== undefined ? String(v.setLengthMm) : "" },
           { path: "category", label: "Category", current: v.category ?? "" },
-          { path: "railway", label: "Railway", current: v.railway ?? "" },
-          { path: "era", label: "Era", current: v.era ?? "" },
+          { path: "railways", label: "Railways", current: (v.railways ?? []).join(", ") },
+          { path: "eras", label: "Eras", current: (v.eras ?? []).join(", ") },
           { path: "coupler", label: "Coupler", current: v.coupler ?? "" },
           { path: "lights", label: "Lights", current: v.lights ?? "" },
           { path: "units", label: "Split into individual units", current: "unsplitSet" },
@@ -743,8 +743,8 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           { path: "units[0].prototypeRef", label: "Prototype reference", current: activeProtoRef ?? "" },
           { path: "units[0].category", label: "Unit 1 category", current: u0.category ?? "" },
           { path: "units[0].traction", label: "Unit 1 traction", current: u0.traction ?? "" },
-          { path: "units[0].railway", label: "Railway", current: u0.railway ?? "" },
-          { path: "units[0].era", label: "Era", current: u0.era ?? "" },
+          { path: "units[0].railways", label: "Railways", current: (u0.railways ?? []).join(", ") },
+          { path: "units[0].eras", label: "Eras", current: (u0.eras ?? []).join(", ") },
           { path: "units[0].lengthMm", label: "Length over buffers (mm)", current: u0.lengthMm !== undefined ? String(u0.lengthMm) : "" },
           { path: "units[0].vmaxKmh", label: "Vmax (km/h)", current: u0.vmaxKmh !== undefined ? String(u0.vmaxKmh) : "" },
           { path: "units[0].minRadiusMm", label: "Min. radius (mm)", current: u0.minRadiusMm !== undefined ? String(u0.minRadiusMm) : "" },
@@ -780,7 +780,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           <td>${esc(u.name ?? v.name)}${u.contents?.length ? `<div style="font-size:11.5px;color:var(--muted)">${esc(u.contents.join("; "))}</div>` : ""}</td>
           <td class="mono">${esc(u.kind ?? "")} / ${esc(u.category ?? "")}${u.traction ? `<div style="font-size:11px;color:var(--muted)">${esc(u.traction)}</div>` : ""}</td>
           <td class="mono">${esc(u.lengthMm ?? "")} mm</td>
-          <td>${esc(u.railway ?? "")} ${u.era ? `(${esc(u.era)})` : ""}</td>
+          <td>${esc((u.railways ?? []).join(" / "))} ${u.eras?.length ? `(${esc(u.eras.join(", "))})` : ""}</td>
         </tr>`
       )
       .join("");
@@ -805,6 +805,26 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       : proto?.axleFormula
         ? `${esc(proto.axleFormula)}${inheritedBadge}`
         : valOrMuted(undefined);
+    const railwaysDisplay = u0.railways?.length
+      ? esc(u0.railways.join(", "))
+      : proto?.railways?.length
+        ? `${esc(proto.railways.join(", "))}${inheritedBadge}`
+        : valOrMuted(undefined);
+    const erasDisplay = u0.eras?.length
+      ? esc(u0.eras.join(", "))
+      : proto?.eras?.length
+        ? `${esc(proto.eras.join(", "))}${inheritedBadge}`
+        : valOrMuted(undefined);
+    const unsplitRailwaysDisplay = v.railways?.length
+      ? esc(v.railways.join(", "))
+      : proto?.railways?.length
+        ? `${esc(proto.railways.join(", "))}${inheritedBadge}`
+        : valOrMuted(undefined);
+    const unsplitErasDisplay = v.eras?.length
+      ? esc(v.eras.join(", "))
+      : proto?.eras?.length
+        ? `${esc(proto.eras.join(", "))}${inheritedBadge}`
+        : valOrMuted(undefined);
 
     const specRows = isUnsplit
       ? [
@@ -813,8 +833,8 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           kvRow("family", valOrMuted(v.family), "family", true),
           kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true),
           kvRow("category", valOrMuted(v.category), "category", true),
-          kvRow("railway", valOrMuted(v.railway), "railway"),
-          kvRow("era", valOrMuted(v.era), "era", true),
+          kvRow("railways", unsplitRailwaysDisplay, "railways"),
+          kvRow("eras", unsplitErasDisplay, "eras", true),
           kvRow("coupler", valOrMuted(v.coupler), "coupler", true),
           kvRow("lights", valOrMuted(v.lights), "lights"),
         ].join("")
@@ -828,8 +848,8 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           kvRow("lengthMm", lengthDisplay, "units[0].lengthMm", true),
           kvRow("axleFormula", axleDisplay, "units[0].axleFormula", true),
           kvRow("vmaxKmh", vmaxDisplay, "units[0].vmaxKmh", true),
-          kvRow("railway", valOrMuted(u0.railway), "units[0].railway"),
-          kvRow("era", valOrMuted(u0.era), "units[0].era", true),
+          kvRow("railways", railwaysDisplay, "units[0].railways"),
+          kvRow("eras", erasDisplay, "units[0].eras", true),
           kvRow("minRadiusMm", valOrMuted(u0.minRadiusMm, " mm"), "units[0].minRadiusMm", true),
           kvRow("coupler", valOrMuted(u0.coupler), "units[0].coupler", true),
           kvRow("lights", valOrMuted(u0.lights), "units[0].lights"),
@@ -974,7 +994,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           isUnsplit
             ? `<p style="font-size:13px;color:var(--muted);margin:0">${esc(t("unsplitSetNote"))}</p>`
             : `<table class="data-table">
-                <thead><tr><th>#</th><th>Name</th><th>Kind / Category</th><th>Length</th><th>Railway / Era</th></tr></thead>
+                <thead><tr><th>#</th><th>Name</th><th>Kind / Category</th><th>Length</th><th>Railways / Eras</th></tr></thead>
                 <tbody>${unitRows}</tbody>
               </table>`
         }
@@ -1459,7 +1479,7 @@ function populateFilters(): void {
   fillSelect(
     "vehicle-era-filter",
     t("allEras"),
-    uniqueSorted(searchIndex.vehicles.map((v) => v.era)).map((v) => ({ value: v, label: v }))
+    uniqueSorted(searchIndex.vehicles.flatMap((v) => v.eras ?? [])).map((v) => ({ value: v, label: v }))
   );
   fillSelect(
     "vehicle-digital-filter",

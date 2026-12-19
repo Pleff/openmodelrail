@@ -79,6 +79,8 @@ export interface ResolveVisualInput {
     category?: string;
     traction?: string;
     lengthMm?: number;
+    eras?: string[];
+    railways?: string[];
     appearance?: VehicleAppearance;
     livery?: VehicleLivery;
   };
@@ -87,8 +89,8 @@ export interface ResolveVisualInput {
     category?: string;
     traction?: string;
     lengthMm?: number;
-    era?: string;
-    railway?: string;
+    eras?: string[];
+    railways?: string[];
     name?: string;
     appearance?: VehicleAppearance;
     livery?: VehicleLivery;
@@ -96,8 +98,8 @@ export interface ResolveVisualInput {
   article?: {
     name?: string;
     category?: string;
-    era?: string;
-    railway?: string;
+    eras?: string[];
+    railways?: string[];
     appearance?: VehicleAppearance;
     livery?: VehicleLivery;
   };
@@ -367,7 +369,7 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
   const category = (unit?.category ?? article?.category ?? proto?.category ?? "").toUpperCase();
   const traction = (unit?.traction ?? proto?.traction ?? "NONE").toUpperCase();
   const name = `${unit?.name ?? ""} ${article?.name ?? ""}`.trim();
-  const railway = unit?.railway ?? article?.railway ?? "";
+  const railway = (unit?.railways ?? article?.railways ?? proto?.railways ?? []).join(" ");
   const scaleRatio = input.scaleRatio ?? 160;
 
   const freightSubtype = inferFreightSubtype(category, name);

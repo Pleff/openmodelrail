@@ -181,8 +181,8 @@ function build(): void {
             typeof a.setLengthMm === "number" ? a.setLengthMm : Math.round(sumUnits * 100) / 100;
           const isUnsplit = Boolean(a.unsplitSet);
           const category = isUnsplit ? a.category : u0.category;
-          const era = isUnsplit ? a.era : u0.era;
-          const railway = isUnsplit ? a.railway : u0.railway;
+          const eras = (isUnsplit ? a.eras : u0.eras) as string[] | undefined;
+          const railways = (isUnsplit ? a.railways : u0.railways) as string[] | undefined;
           searchVehicles.push({
             catalogId: doc.id,
             scale: doc.scale,
@@ -193,8 +193,8 @@ function build(): void {
             ...(a.ean ? { ean: a.ean } : {}),
             kind: isUnsplit ? "SET" : (u0.kind ?? "OTHER"),
             ...(category ? { category } : {}),
-            ...(era ? { era } : {}),
-            ...(railway ? { railway } : {}),
+            ...(eras?.length ? { eras } : {}),
+            ...(railways?.length ? { railways } : {}),
             lengthMm: len,
             ...(u0.prototypeRef || a.prototypeRef ? { prototypeRef: u0.prototypeRef ?? a.prototypeRef } : {}),
             ...(dig.decoder ? { digitalDecoder: dig.decoder } : {}),

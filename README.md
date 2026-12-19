@@ -39,7 +39,7 @@ OpenModelRail provides:
 - **File extension:** `*.omrail.json`
 - **Global IDs:** `<system-or-maker>:<article>` (e.g. `minitrix-n:14954`, `de-hv:system`)
 - **Schema URIs:** `https://openmodelrail.org/schema/v0.1/<name>.schema.json`
-- **Localization:** Technical keys and enums are in English. Human-readable strings (`name`, `note`, `features`) are stored in the document's primary `lang` (BCP 47, e.g. `"de"` or `"en"`), with optional `i18n` overlays for translations. Standardized concepts (e.g. function `role`, `era` per NEM 800, `coupler`) remain language-neutral.
+- **Localization:** Technical keys and enums are in English. Human-readable strings (`name`, `note`, `features`) are stored in the document's primary `lang` (BCP 47, e.g. `"de"` or `"en"`), with optional `i18n` overlays for translations. Standardized concepts (e.g. function `role`, `eras` per NEM 800, `coupler`) remain language-neutral.
 
 ## Repository Layout
 

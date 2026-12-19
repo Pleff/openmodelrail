@@ -70,8 +70,8 @@ Every `silhouette` uses a minimal, livery-tintable SVG coordinate frame:
 | `weightTonnes` | number > 0 | no | Approximate prototype service mass in metric tonnes. |
 | `builtFrom` | int `1800..2100` | no | First year of series production. |
 | `builtTo` | int `1800..2100` | no | Last year of series production (must be `>= builtFrom`). |
-| `eras` | string[] | no | NEM 800 eras of regular prototype service (`III`, `IV`, `V`, `VI`). |
-| `railways` | string[] | no | Notable operators/administrations (`DB`, `DR`, `DB AG`, `ÖBB`, `SBB`). |
+| `eras` | string[] | no | NEM 800 eras of regular prototype service (`["III", "IV", "V", "VI"]`), using shared `eraList` from `common.schema.json`. |
+| `railways` | string[] | no | Notable operators/administrations (`["DB", "DR", "DB AG", "ÖBB", "SBB"]`), using shared `railwayList` from `common.schema.json`. |
 | `wikidataId` | string | no | Optional verified Wikidata entity ID (`^Q[1-9][0-9]*$`). |
 | `appearance` | `appearanceSpec` | no | Shared parametric 2D/3D body proportions, axle positions, and mechanical details (defined in `common.schema.json`). |
 | `livery` | `livery` | no | Default iconic prototype color scheme stored alongside `appearance` (overridable by model article or unit `livery`). |

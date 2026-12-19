@@ -111,13 +111,80 @@ test("rejects invalid era in vehicle catalog schema", () => {
           article: "1",
           name: "Bad Era Loco",
           src: "s1",
-          units: [{ kind: "LOCO", lengthMm: 100, era: "IX" }],
+          units: [{ kind: "LOCO", lengthMm: 100, eras: ["IX"] }],
         },
       ],
     },
     "bad-era.omrail.json"
   );
   assert.ok(errs.length > 0);
+});
+
+test("supports multi-era and multi-railway models and rejects empty or duplicate lists", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const base = {
+    omrail: "0.1.0",
+    kind: "vehicle-catalog",
+    id: "test",
+    name: "Test",
+    lang: "en",
+    scale: "H0",
+    scaleRatio: 87,
+    sources: { s1: { type: "ASSUMED", title: "Test" } },
+  };
+  const okErrs = validateDocumentSchema(
+    ajv,
+    {
+      ...base,
+      articles: [
+        {
+          id: "test:1",
+          article: "1",
+          name: "Leasing Vectron",
+          src: "s1",
+          units: [{ kind: "LOCO", lengthMm: 218, eras: ["V", "VI"], railways: ["MRCE", "SBB Cargo"] }],
+        },
+      ],
+    },
+    "multi-ok.omrail.json"
+  );
+  assert.equal(okErrs.length, 0);
+
+  const dupErrs = validateDocumentSchema(
+    ajv,
+    {
+      ...base,
+      articles: [
+        {
+          id: "test:2",
+          article: "2",
+          name: "Dup Era Loco",
+          src: "s1",
+          units: [{ kind: "LOCO", lengthMm: 218, eras: ["IV", "IV"] }],
+        },
+      ],
+    },
+    "dup-era.omrail.json"
+  );
+  assert.ok(dupErrs.length > 0);
+
+  const emptyErrs = validateDocumentSchema(
+    ajv,
+    {
+      ...base,
+      articles: [
+        {
+          id: "test:3",
+          article: "3",
+          name: "Empty Era Loco",
+          src: "s1",
+          units: [{ kind: "LOCO", lengthMm: 218, eras: [] }],
+        },
+      ],
+    },
+    "empty-era.omrail.json"
+  );
+  assert.ok(emptyErrs.length > 0);
 });
 
 test("rejects broken trackId in layout digital block", () => {

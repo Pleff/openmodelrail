@@ -739,8 +739,8 @@ public final class ExportFromRailplanner {
         if (isUnsplitSet) {
             ao.put("unsplitSet", true);
             if (u0.get("category") instanceof String cat) ao.put("category", cat);
-            if (u0.get("railway") instanceof String rw) ao.put("railway", rw);
-            if (u0.get("era") instanceof String era) ao.put("era", era);
+            if (u0.get("railway") instanceof String rw && !rw.isBlank()) ao.put("railways", List.of(rw));
+            if (u0.get("era") instanceof String era && !era.isBlank()) ao.put("eras", List.of(era));
             if (u0.get("coupler") instanceof String cp) ao.put("coupler", cp);
             if (u0.get("lights") instanceof String lt) ao.put("lights", lt);
             Object lenObj = a.get("setLengthMm") instanceof Number sln ? sln : u0.get("lengthMm");
@@ -949,9 +949,9 @@ public final class ExportFromRailplanner {
         Object tr = u.getOrDefault("traction", base.get("traction"));
         if (tr instanceof String t) uo.put("traction", t);
         Object rw = u.getOrDefault("railway", base.get("railway"));
-        if (rw instanceof String r) uo.put("railway", r);
+        if (rw instanceof String r && !r.isBlank()) uo.put("railways", List.of(r));
         Object era = u.getOrDefault("era", base.get("era"));
-        if (era instanceof String e) uo.put("era", e);
+        if (era instanceof String e && !e.isBlank()) uo.put("eras", List.of(e));
         Object ln = u.getOrDefault("lengthMm", base.get("lengthMm"));
         if (ln instanceof Number l) uo.put("lengthMm", round(l.doubleValue()));
         Object vm = u.getOrDefault("vmaxKmh", base.get("vmaxKmh"));

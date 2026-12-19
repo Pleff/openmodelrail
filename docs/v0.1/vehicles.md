@@ -30,7 +30,7 @@ For CC0 1.0 hygiene and longevity, **commercial/ephemeral fields (`price`, `stat
 * **`unit.kind`:** `LOCO`, `RAILCAR`, `CAR` (every element in `units[]` is a single physical vehicle; multi-car sets whose individual car lengths are unknown omit `units` and set `unsplitSet: true` + `setLengthMm`).
 * **`unit.category`:** `STEAM`, `DIESEL`, `ELECTRIC`, `RAILCAR`, `PASSENGER`, `BAGGAGE`, `BOX`, `OPEN`, `TANK`, `HOPPER`, `FLAT`, `FREIGHTMIX`, `MAINTENANCE`, `OTHER`
 * **`unit.traction`:** `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE`
-* **`unit.era`:** NEM 800 era pattern, e.g. `"III"`, `"IVa"`, `"III-IV"`, `"VI"`
+* **`unit.eras`:** Array of NEM 800 era codes, e.g. `["III"]`, `["IVa"]`, `["V", "VI"]` (unique entries, at least one when present)
 * **`digital.decoder`:** `NONE`, `INTERFACE`, `BUILTIN` (orthogonal to `digital.sound: boolean`)
 * **`digital.functions[].role`:** Language-neutral semantics so control software understands functions regardless of label language:
   `HEADLIGHT`, `REAR_LIGHT`, `CAB_LIGHT`, `INTERIOR_LIGHT`, `SHUNTING_MODE`, `SHUNTING_LIGHT`, `DIRECT_CONTROL`, `SOUND_MASTER`, `HORN`, `WHISTLE`, `BELL`, `BRAKE_SQUEAL`, `STATION_ANNOUNCEMENT`, `COUPLER`, `SMOKE`, `PANTOGRAPH`, `AUX`, `OTHER`.
@@ -84,7 +84,7 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `family` | string | no | Model family/tooling identifier linking variants sharing the same body mold. |
 | `prototypeRef` | `globalId` | no | Optional link to a [`prototype-catalog`](prototypes.md) entry (e.g. `de-rail:br-601`). Explicit model fields always override inherited prototype values. |
 | `unsplitSet` | boolean | no | `true` when individual car lengths in a multi-car set are unknown (`units` is omitted, total length is in `setLengthMm`). |
-| `category`, `railway`, `era`, `coupler`, `lights` | — | no | Article-level metadata used on `unsplitSet` articles (otherwise placed on each unit). |
+| `category`, `railways`, `eras`, `coupler`, `lights` | — | no | Article-level metadata used on `unsplitSet` articles (otherwise placed on each unit). |
 | `appearance` | `appearanceSpec` | no | Optional article-level parametric 2D/3D body proportions (defined in `common.schema.json`) overriding linked prototype appearance. |
 | `livery` | `livery` | no | Optional article-level color scheme (`body`, `secondary?`, `roof?`, `chassis?`, `wheels?`, `stripe?`, `label?`) overriding the linked prototype livery. |
 | `setLengthMm` | number > 0 | no | Required for `unsplitSet`; otherwise only set when coupled length differs from `sum(units[].lengthMm)`. |
@@ -107,8 +107,8 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `category` | enum | no | Body/service class (`STEAM`, `DIESEL`, `ELECTRIC`, `RAILCAR`, `PASSENGER`, `BAGGAGE`, `BOX`, `OPEN`, `TANK`, `HOPPER`, `FLAT`, `FREIGHTMIX`, `MAINTENANCE`, `OTHER`). |
 | `traction` | enum | no | `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE` (shared `tractionType` enum). |
 | `axleFormula` | string | no | Standard UIC wheel arrangement (e.g. `Bo'Bo'`, `2'C1'`, `B'B'`) overriding linked prototype `axleFormula` when set. |
-| `railway` | string | no | Model-specific prototype railway operator (e.g. `DB`, `DR`, `ÖBB`, `SBB`). Kept directly on the model so articles without `prototypeRef` remain self-contained (prototypes list plural `railways[]`). |
-| `era` | string | no | Model-specific NEM 800 era or range (e.g. `III`, `IVa`, `III-IV`). Kept directly on the model so articles without `prototypeRef` remain self-contained (prototypes list plural `eras[]`). |
+| `railways` | string[] | no | Model-specific prototype railway operator(s)/administration(s) (e.g. `["DB"]`, `["MRCE", "SBB Cargo"]`), using shared `railwayList` from `common.schema.json`. Identical to `prototype-catalog`; overrides linked prototype `railways` when set. |
+| `eras` | string[] | no | Model-specific NEM 800 era code(s) (e.g. `["III"]`, `["V", "VI"]`), using shared `eraList` from `common.schema.json`. Identical to `prototype-catalog`; overrides linked prototype `eras` when set. |
 | `lengthMm` | number > 0 | yes | Length over buffers of this single physical unit in mm. |
 | `vmaxKmh` | int > 0 | no | Prototype maximum operating speed in km/h (omitted on linked models when identical to the prototype). |
 | `minRadiusMm` | number > 0 | no | Minimum traversable track centerline radius in mm. |
@@ -196,8 +196,8 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
           "kind": "LOCO",
           "category": "DIESEL",
           "traction": "DIESEL",
-          "railway": "DB",
-          "era": "IV",
+          "railways": ["DB"],
+          "eras": ["IV"],
           "axleFormula": "B'B'",
           "lengthMm": 102.5,
           "vmaxKmh": 140,
@@ -236,8 +236,8 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
           "kind": "RAILCAR",
           "category": "RAILCAR",
           "traction": "DIESEL",
-          "railway": "DB",
-          "era": "III",
+          "railways": ["DB"],
+          "eras": ["III", "IV"],
           "lengthMm": 87,
           "vmaxKmh": 90,
           "digital": {
@@ -250,8 +250,8 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
           "kind": "RAILCAR",
           "category": "RAILCAR",
           "traction": "NONE",
-          "railway": "DB",
-          "era": "III",
+          "railways": ["DB"],
+          "eras": ["III", "IV"],
           "lengthMm": 87,
           "vmaxKmh": 90
         }

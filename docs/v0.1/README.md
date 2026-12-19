@@ -106,7 +106,7 @@ All physical quantities use consistent SI-based model railway units:
 }
 ```
 
-* **Domain standards stay authentic:** NEM 800 eras (`"III"`, `"IVa-V"`), coupler standards (`"NEM 355"`), and signal aspects (`"Hp1"`, `"Vr0"`) are never translated. Language-neutral semantics live in dedicated enums such as `function.role` (`"HEADLIGHT"`) and `aspect.meaning` (`"STOP"`).
+* **Domain standards stay authentic:** NEM 800 eras (`eras`: `["III"]`, `["IVa", "V"]`), coupler standards (`"NEM 355"`), and signal aspects (`"Hp1"`, `"Vr0"`) are never translated. Language-neutral semantics live in dedicated enums such as `function.role` (`"HEADLIGHT"`) and `aspect.meaning` (`"STOP"`).
 
 ---
 

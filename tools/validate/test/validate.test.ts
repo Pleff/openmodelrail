@@ -121,6 +121,42 @@ test("DQ-04: distinguish E 10 variants, renumbered 115s and the unrelated 112.1"
   assert.deepEqual([...remaining.keys()], []);
 });
 
+test("DQ-05: keep 120 km/h DR 243 and 160 km/h 112.1 separate", () => {
+  const read = (file: string) => JSON.parse(
+    fs.readFileSync(path.join(REPO_ROOT, "data", file + ".omrail.json"), "utf8")
+  );
+  const { prototypes } = read("prototypes/de-rail");
+  const slow = prototypes.find((p: { code: string }) => p.code === "br-143");
+  const fast = prototypes.find((p: { code: string }) => p.code === "br-112-1");
+  assert.equal(slow.vmaxKmh, 120);
+  assert.equal(slow.powerKw, 3500);
+  assert.ok(!slow.aliases.includes("BR 112.1") && !slow.aliases.includes("BR 114"));
+  assert.equal(fast.vmaxKmh, 160);
+  const reviewed: Record<string, string[]> = {
+    "n-fleischmann": ["7560007", "7570007", "7560015", "7570015", "7560043", "7570043",
+      "7560075", "7570075", "7560103", "7570103"],
+    "n-minitrix": ["12364", "16431", "16433", "16435"],
+  };
+  for (const [catalog, ids] of Object.entries(reviewed)) {
+    const { articles, sources } = read("vehicles/" + catalog);
+    for (const id of ids) {
+      const article = articles.find((a: { article: string }) => a.article === id);
+      const u = article.units[0];
+      for (const field of ["runningNumber", "prototypeRef", "powered"]) {
+        const url = sources[article.prov["units[0]." + field]].url;
+        assert.ok(url, id);
+        if (sources[article.prov["units[0]." + field]].kind === "PRODUCT_PAGE") {
+          assert.ok(url.includes(id), id);
+        }
+      }
+      const is112 = id === "7560043" || id === "7570043";
+      assert.equal(u.prototypeRef, is112 ? fast.id : slow.id, id);
+      if (is112) assert.equal(u.runningNumber, "112 172-2");
+      else assert.match(u.runningNumber, /^(143|243) \d{3}-\d$/);
+    }
+  }
+});
+
 test("rejects unknown document kind", () => {
   const ajv = createAjv(SPEC_DIR);
   const errs = validateDocumentSchema(ajv, { omrail: "0.1.0", kind: "unknown" }, "bad.omrail.json");

@@ -1,6 +1,6 @@
 # Datenqualität der Modell- und Vorbildkataloge
 
-Automatisch aus den Katalogen ermittelt. Die [Zählregeln](BASELINE.md) erläutern die Bezugsgrößen. Vorhandene Werte sind fachlich ungeprüft.
+Automatisch aus den Katalogen ermittelt. Die [Zählregeln](BASELINE.md) erläutern die Bezugsgrößen. Der [Prüfstand](STATUS.md) zeigt, welche Zuordnungen fachlich belegt sind.
 
 ## Fahrzeugartikel
 
@@ -8,11 +8,11 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 
 | Gruppe | Artikel | Einheiten | Mehrteilig | Ohne Einheiten | Teilweise | Verknüpft | Ohne Ref. | Nur ungültig | Ohne Quelle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gesamt | 2885 | 3661 | 456 | 168 | 2 | 843 | 2042 | 0 | 0 |
+| Gesamt | 2885 | 3661 | 456 | 168 | 2 | 845 | 2040 | 0 | 0 |
 | h0-maerklin | 723 | 1145 | 171 | 0 | 0 | 165 | 558 | 0 | 0 |
-| n-fleischmann | 1452 | 1906 | 269 | 4 | 0 | 473 | 979 | 0 | 0 |
+| n-fleischmann | 1452 | 1906 | 269 | 4 | 0 | 475 | 977 | 0 | 0 |
 | n-minitrix | 710 | 610 | 16 | 164 | 2 | 205 | 505 | 0 | 0 |
-| Lokomotiven | 1198 | 1200 | 2 | 0 | 0 | 808 | 390 | 0 | 0 |
+| Lokomotiven | 1198 | 1200 | 2 | 0 | 0 | 810 | 388 | 0 | 0 |
 | Triebwagen | 49 | 49 | 0 | 0 | 0 | 12 | 37 | 0 | 0 |
 | Triebzüge | 50 | 125 | 27 | 0 | 0 | 22 | 28 | 0 | 0 |
 | Personenwagen | 598 | 740 | 119 | 99 | 0 | 0 | 598 | 0 | 0 |
@@ -21,19 +21,19 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 | Unbestimmt | 141 | 266 | 65 | 0 | 0 | 0 | 141 | 0 | 0 |
 | Gemischt | 2 | 4 | 2 | 0 | 2 | 1 | 1 | 0 | 0 |
 
-Gültige Verweise: 843. Ungültige Verweise: 0. Dublettengruppen: 0.
+Gültige Verweise: 845. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Fahrzeugfelder
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
 | lengthMm | 3661 | 3657 | 4 |
-| runningNumber | 3661 | 294 | 3367 |
-| minRadiusMm | 3661 | 260 | 3401 |
+| runningNumber | 3661 | 302 | 3359 |
+| minRadiusMm | 3661 | 270 | 3391 |
 | eras | 3829 | 3805 | 24 |
 | railways | 3829 | 3505 | 324 |
 | traction | 1376 | 1376 | 0 |
-| powered | 1376 | 89 | 1287 |
+| powered | 1376 | 103 | 1273 |
 | decoder | 1315 | 1304 | 11 |
 | functions | 831 | 179 | 652 |
 | setLengthMm | 168 | 168 | 0 |
@@ -43,12 +43,12 @@ Gültige Verweise: 843. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Feld | Lokomotiven | Triebwagen | Triebzüge | Personenwagen | Güterwagen | Sonderfahrzeuge | Unbestimmt | Gemischt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | lengthMm | 0/1200 | 0/49 | 0/125 | 0/740 | 0/1268 | 0/9 | 0/266 | 4/4 |
-| runningNumber | 920/1200 | 45/49 | 117/125 | 740/740 | 1268/1268 | 9/9 | 266/266 | 2/4 |
-| minRadiusMm | 1124/1200 | 42/49 | 119/125 | 591/740 | 1268/1268 | 9/9 | 244/266 | 4/4 |
+| runningNumber | 912/1200 | 45/49 | 117/125 | 740/740 | 1268/1268 | 9/9 | 266/266 | 2/4 |
+| minRadiusMm | 1114/1200 | 42/49 | 119/125 | 591/740 | 1268/1268 | 9/9 | 244/266 | 4/4 |
 | eras | 3/1200 | 0/49 | 0/125 | 0/839 | 5/1336 | 0/10 | 16/266 | 0/4 |
 | railways | 82/1200 | 5/49 | 24/125 | 99/839 | 82/1336 | 1/10 | 31/266 | 0/4 |
 | traction | 0/1200 | 0/49 | 0/125 | – | – | – | – | 0/2 |
-| powered | 1115/1200 | 47/49 | 125/125 | – | – | – | – | 0/2 |
+| powered | 1101/1200 | 47/49 | 125/125 | – | – | – | – | 0/2 |
 | decoder | 7/1200 | 3/49 | 0/50 | 1/12 | – | 0/1 | 0/1 | 0/2 |
 | functions | 583/756 | 32/35 | 23/25 | 11/11 | – | 1/1 | 1/1 | 1/2 |
 | setLengthMm | – | – | – | 0/99 | 0/68 | 0/1 | – | – |
@@ -62,7 +62,7 @@ Gültige Verweise: 843. Ungültige Verweise: 0. Dublettengruppen: 0.
 | aliases | 93 | 58 | 35 |
 | axleFormula | 93 | 93 | 0 |
 | lengthMm | 93 | 81 | 12 |
-| weightTonnes | 93 | 57 | 36 |
+| weightTonnes | 93 | 58 | 35 |
 | vmaxKmh | 93 | 82 | 11 |
 | builtFrom | 93 | 70 | 23 |
 | builtTo | 93 | 65 | 28 |
@@ -98,7 +98,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-110 | 7 |
 | de-rail:br-110-3 | 14 |
 | de-rail:br-111 | 7 |
-| de-rail:br-112-1 | 2 |
+| de-rail:br-112-1 | 4 |
 | de-rail:br-120 | 16 |
 | de-rail:br-120-dr | 13 |
 | de-rail:br-132 | 10 |

@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.3",
+  "revision": "2026.12.20.4",
   "kind": "vehicle-catalog",
   "id": "n-fleischmann",
   "name": "N – Fleischmann Fahrzeuge (Neuheiten ab 2018)",
@@ -229,7 +229,7 @@
     "fleischmann-r1": {
       "type": "DERIVED",
       "kind": "CATALOG",
-      "title": "R1 aus Fleischmann Neuheiten 2025, S. 27 und 34, umgerechnet nach Fleischmann Zubehör 2022, S. 29 (N, R1 = 192 mm)",
+      "title": "R1 aus Fleischmann Neuheiten 2025 S. 27, 34 und 37 sowie 2027 S. 33 nach Zubehör 2022 S. 29 (N, R1 = 192 mm)",
       "url": "https://www.fleischmann.de/documents/pdf/2/20220627_FLM_Accessories.pdf#page=29"
     },
     "fleischmann-7570051": {
@@ -393,6 +393,72 @@
       "kind": "PRODUCT_PAGE",
       "title": "Fleischmann – 734578",
       "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/734578-elektrolokomotive-br-1121-db-ag.html"
+    },
+    "flm-et-112-172": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Fleischmann Ersatzteilliste 7560043 / 7570043, S. 1",
+      "url": "https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/ET/2/DE/7560043930.pdf#page=1"
+    },
+    "flm-et-143-973": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Fleischmann Ersatzteilliste 7560007 / 7570007, S. 1",
+      "url": "https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/ET/2/DE/7560007930.pdf#page=1"
+    },
+    "nachweis-7560015": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann – 7560015",
+      "url": "https://www.fleischmann.de/fen/products/locomotives/electric-locomotives/7560015-electric-locomotive-243-354-8-dr.html"
+    },
+    "nachweis-7570015": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann – 7570015",
+      "url": "https://www.fleischmann.de/fen/products/locomotives/electric-locomotives/7570015-electric-locomotive-243-354-8-dr.html"
+    },
+    "nachweis-7560043": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann – 7560043",
+      "url": "https://www.fleischmann.de/fen/products/locomotives/electric-locomotives/7560043-electric-locomotive-112-172-2-db.html"
+    },
+    "nachweis-7570043": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Fleischmann – 7570043, S. 37",
+      "url": "https://citytoys.de/Fleischmann_Neuheiten_2025.pdf#page=37"
+    },
+    "nachweis-7560007": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann – 7560007",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/7560007-elektrolokomotive-br-143-db-ag.html"
+    },
+    "nachweis-7560075": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann – 7560075",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/7560075-elektrolokomotive-243-822-4-ebs.html"
+    },
+    "nachweis-7560103": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Fleischmann – 7560103 und 7570103, S. 33",
+      "url": "https://univers-train.com/modules/catalogpdf/uploads/pdf-20261030133157-78ed794646ecae9d.pdf#page=33"
+    },
+    "nachweis-7570007": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann – 7570007",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/7570007-elektrolokomotive-br-143-db-ag.html"
+    },
+    "nachweis-7570075": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann – 7570075",
+      "url": "https://www.fleischmann.de/fen/products/locomotives/electric-locomotives/7570075-electric-locomotive-243-822-4-ebs.html"
     }
   },
   "articles": [
@@ -8975,17 +9041,23 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-143",
-          "runningNumber": "243 354-8"
+          "runningNumber": "243 354-8",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].prototypeRef": "nachweis-7560015",
+        "units[0].runningNumber": "nachweis-7560015",
+        "units[0].powered": "nachweis-7560015",
+        "units[0].digital.interface": "nachweis-7560015",
+        "units[0].minRadiusMm": "nachweis-7560015"
       }
     },
     {
@@ -9576,17 +9648,23 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-143",
-          "runningNumber": "243 354-8"
+          "runningNumber": "243 354-8",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].prototypeRef": "nachweis-7570015",
+        "units[0].runningNumber": "nachweis-7570015",
+        "units[0].powered": "nachweis-7570015",
+        "units[0].digital.interface": "nachweis-7570015",
+        "units[0].minRadiusMm": "nachweis-7570015"
       }
     },
     {
@@ -11935,13 +12013,23 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
-          }
+            "decoder": "PREPARED",
+            "interface": "NEM651"
+          },
+          "runningNumber": "112 172-2",
+          "prototypeRef": "de-rail:br-112-1",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].powered": "nachweis-7560043",
+        "units[0].runningNumber": "flm-et-112-172",
+        "units[0].prototypeRef": "flm-et-112-172",
+        "units[0].digital.interface": "nachweis-7560043",
+        "units[0].minRadiusMm": "nachweis-7560043"
       }
     },
     {
@@ -12419,13 +12507,23 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
-          }
+            "sound": "INSTALLED",
+            "interface": "NEM651"
+          },
+          "runningNumber": "112 172-2",
+          "prototypeRef": "de-rail:br-112-1",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].powered": "nachweis-7570043",
+        "units[0].runningNumber": "flm-et-112-172",
+        "units[0].prototypeRef": "flm-et-112-172",
+        "units[0].digital.interface": "nachweis-7570043",
+        "units[0].minRadiusMm": "fleischmann-r1"
       }
     },
     {
@@ -17256,11 +17354,22 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
-          }
+            "decoder": "PREPARED",
+            "interface": "NEM651"
+          },
+          "runningNumber": "143 973-6",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
-      "src": "fleischmann-neuheiten-2023"
+      "src": "fleischmann-neuheiten-2023",
+      "prov": {
+        "units[0].powered": "nachweis-7560007",
+        "units[0].runningNumber": "flm-et-143-973",
+        "units[0].prototypeRef": "nachweis-7560007",
+        "units[0].digital.interface": "nachweis-7560007",
+        "units[0].minRadiusMm": "nachweis-7560007"
+      }
     },
     {
       "id": "n-fleischmann:7560008",
@@ -18381,17 +18490,23 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-143",
-          "runningNumber": "243 822-4"
+          "runningNumber": "243 822-4",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].prototypeRef": "nachweis-7560075",
+        "units[0].runningNumber": "nachweis-7560075",
+        "units[0].powered": "nachweis-7560075",
+        "units[0].digital.interface": "nachweis-7560075",
+        "units[0].minRadiusMm": "nachweis-7560075"
       }
     },
     {
@@ -18875,17 +18990,23 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-143",
-          "runningNumber": "143 352-2"
+          "runningNumber": "143 352-2",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].prototypeRef": "nachweis-7560103",
+        "units[0].runningNumber": "nachweis-7560103",
+        "units[0].powered": "nachweis-7560103",
+        "units[0].digital.interface": "nachweis-7560103",
+        "units[0].minRadiusMm": "fleischmann-r1"
       }
     },
     {
@@ -19138,11 +19259,22 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
-          }
+            "sound": "INSTALLED",
+            "interface": "NEM651"
+          },
+          "runningNumber": "143 973-6",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
-      "src": "fleischmann-neuheiten-2023"
+      "src": "fleischmann-neuheiten-2023",
+      "prov": {
+        "units[0].powered": "nachweis-7570007",
+        "units[0].runningNumber": "flm-et-143-973",
+        "units[0].prototypeRef": "nachweis-7570007",
+        "units[0].digital.interface": "nachweis-7570007",
+        "units[0].minRadiusMm": "nachweis-7570007"
+      }
     },
     {
       "id": "n-fleischmann:7570008",
@@ -20407,17 +20539,23 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-143",
-          "runningNumber": "243 822-4"
+          "runningNumber": "243 822-4",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2026",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].prototypeRef": "nachweis-7570075",
+        "units[0].runningNumber": "nachweis-7570075",
+        "units[0].powered": "nachweis-7570075",
+        "units[0].digital.interface": "nachweis-7570075",
+        "units[0].minRadiusMm": "nachweis-7570075"
       }
     },
     {
@@ -20961,17 +21099,23 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-143",
-          "runningNumber": "143 352-2"
+          "runningNumber": "143 352-2",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].prototypeRef": "nachweis-7560103",
+        "units[0].runningNumber": "nachweis-7560103",
+        "units[0].powered": "nachweis-7560103",
+        "units[0].digital.interface": "nachweis-7560103",
+        "units[0].minRadiusMm": "fleischmann-r1"
       }
     },
     {

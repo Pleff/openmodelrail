@@ -23,7 +23,7 @@ function fields(metrics: typeof total["fields"]) {
 }
 
 lines.push("# Datenqualität der Modell- und Vorbildkataloge", "",
-  "Automatisch aus den Katalogen ermittelt. Die [Zählregeln](BASELINE.md) erläutern die Bezugsgrößen. Vorhandene Werte sind fachlich ungeprüft.", "",
+  "Automatisch aus den Katalogen ermittelt. Die [Zählregeln](BASELINE.md) erläutern die Bezugsgrößen. Der [Prüfstand](STATUS.md) zeigt, welche Zuordnungen fachlich belegt sind.", "",
   "## Fahrzeugartikel", "",
   "Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen stehen unter Gemischt. Die Spalte Teilweise zählt Artikel mit Einheiten und fehlenden Einzellängen oder unvollständiger Stückzahl.");
 const rows: [string, typeof total][] = [["Gesamt", total], ...Object.entries(byCatalog), ...Object.entries(byGroup)];

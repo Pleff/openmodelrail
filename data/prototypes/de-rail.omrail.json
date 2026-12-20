@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.3",
+  "revision": "2026.12.20.4",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -35,6 +35,18 @@
       "kind": "DATABASE",
       "title": "Udo Krupp – Datenblatt DR 212 / DB 112, Nummern 112 101 bis 190",
       "url": "https://udokrupp.de/joomla/index.php/loks-d/datenblaetter/43-datenblatt-baureihe-112"
+    },
+    "tev-143": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Thüringer Eisenbahnverein – Baureihe 143 / DR 243, technische Daten",
+      "url": "https://thueringer-eisenbahnverein.de/fahrzeuge/143117/143117.htm"
+    },
+    "ve-112-1": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "BR143.de – Vergleich von BR 143, 114 und 112.1, S. 1",
+      "url": "https://www.br143.de/daten.pdf#page=1"
     }
   },
   "prototypes": [
@@ -4360,7 +4372,7 @@
       "axleFormula": "Bo'Bo'",
       "lengthMm": 16640,
       "vmaxKmh": 120,
-      "powerKw": 3720,
+      "powerKw": 3500,
       "weightTonnes": 82.8,
       "builtFrom": 1984,
       "builtTo": 1991,
@@ -4469,8 +4481,9 @@
           }
         ]
       },
-      "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "src": "tev-143",
+      "certainty": "CONFIRMED",
+      "note": "Die DR 243 wurde ab 1992 als 143 geführt. 3.500 kW Dauerleistung, 3.720 kW Stundenleistung. Die letzte Serienlok 243 659 wurde im Januar 1991 ausgeliefert."
     },
     {
       "id": "de-rail:br-150",
@@ -6258,7 +6271,8 @@
         "DB AG"
       ],
       "note": "112 101 bis 190 aus der gemeinsamen Beschaffung von DR und DB. Eigenständige Konstruktion gegenüber der aus der E 10.12 hervorgegangenen früheren DB 112.",
-      "src": "ref-br-112-1"
+      "src": "ve-112-1",
+      "weightTonnes": 83.8
     }
   ]
 }

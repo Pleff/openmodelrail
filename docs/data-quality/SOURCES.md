@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-05 · 20.12.2026
+
+[Artikelbelege und technische Abgrenzung](DQ-05.md). de-rail, n-fleischmann und n-minitrix tragen Revision 2026.12.20.4. Drei Mindestradien wurden aus R1 abgeleitet. Zwei Artikel sind Ankündigungen. Die Einzelprüfung umfasst keine vollständige Bestätigung sämtlicher Felder.
+
 ## DQ-04 · 20.12.2026
 
 [31 Artikelbelege und Variantenentscheidungen](DQ-04.md). de-rail und alle Fahrzeugkataloge tragen Revision 2026.12.20.3. Fahrzeuge ohne genauen Stichtag bleiben bei zeitabhängigen Angaben prüfbedürftig.

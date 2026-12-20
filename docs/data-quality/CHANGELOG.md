@@ -1,5 +1,11 @@
 # Fortschritt
 
+## 20.12.2026 – C/D, DQ-05
+
+[14 externe Artikelprüfungen](DQ-05.md), 2.885 Artikel maschinell geprüft. Zwölf vorhandene Zuordnungen bestätigt, keine bestehenden Artikelfelder korrigiert. Zwei neue Verknüpfungen für 7560043 und 7570043, insgesamt 845. Zusätzlich 42 neue Modellangaben mit acht Betriebsnummern, 14 Motorisierungen, zehn Radien und zehn Schnittstellen. Bei den Vorbildern wurde die Dauerleistung der 143 korrigiert und die Dienstmasse der 112.1 ergänzt. Keine neuen Vorbilder, Setaufteilungen oder Silhouetten.
+
+9.038 fehlende Modellfeldwerte (130 weniger als zur Baseline), 363 fehlende Vorbildfeldwerte (23 mehr bei vier zusätzlichen Vorbildern). Keine ungültigen Referenzen oder Namensüberschneidungen. Zwei offene Fachfragen aus DQ-04 und zwei ausstehende Serienmodellprüfungen.
+
 ## 20.12.2026 – C/D, DQ-04
 
 [31 externe Artikelprüfungen](DQ-04.md), 2.885 Artikel maschinell geprüft. 26 Artikel korrigiert oder genauer zugeordnet, davon 24 auf vier neue Vorbilder umgestellt. 86 neue Modellangaben umfassen 25 Betriebsnummern, 31 Motorisierungen, sieben Geschwindigkeiten, zehn Radien, elf Schnittstellen und zwei Betreiber. Keine Erstverknüpfungen, Setaufteilungen oder Silhouetten. Zwei offene Fachfragen, keine ungültigen Referenzen oder Namensüberschneidungen.

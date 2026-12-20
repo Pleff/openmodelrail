@@ -14,3 +14,7 @@ Die Dublettensuche vergleicht Artikelnummern innerhalb eines Katalogs und EAN ka
 | Keine Zuordnung möglich | Daten erlauben keine Bestimmung | Offen lassen |
 
 Eine Zahl, ein Alias oder ein Gattungsname allein reicht für keine automatische Zuordnung. Bei gemischten Sets jede Einheit getrennt prüfen. Paket A schreibt keine Zuordnungen.
+
+## Entscheidungen aus DQ-04 und DQ-05
+
+Eine 112 kann eine frühere DB-Schnellfahrlok, eine Hennigsdorfer Elektrolok oder eine Diesellok bezeichnen. Traktion, Betreiber, Nummernbereich, Bauform und Zeitraum gemeinsam prüfen. Bei 115 die Bauform der individuellen Ursprungslok feststellen. Im späteren Betriebszustand gelten die belegten Umbau- und Geschwindigkeitsdaten. Für die Beispiele siehe [DQ-04](DQ-04.md) und [DQ-05](DQ-05.md).

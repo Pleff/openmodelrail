@@ -6,7 +6,11 @@
 
 ## DQ-05
 
-Zwölf Artikel der DR 243 / BR 143 sowie 7560043 und 7570043 zur 112 172-2 untersuchen.
+[DQ-05 abgeschlossen](DQ-05.md). Zwei Modelle der 112 172-2 erstmals verknüpft. Die angekündigten Bahnbau-Modelle 7560103 und 7570103 nach Auslieferung mit dem Serienmodell abgleichen.
+
+## DQ-06
+
+Die 25 Verweise auf de-rail:v-100 prüfen. V 100.10 / 211, V 100.20 / 212 und die Steilstreckenausführung 213 nach Technik und Zeitstellung trennen. Die DR-V-100-Familie und ihre Diesel-112 separat behandeln.
 
 ## DQ-02
 
@@ -14,7 +18,7 @@ Zwölf Artikel der DR 243 / BR 143 sowie 7560043 und 7570043 zur 112 172-2 unter
 
 ## DQ-03
 
-**Abdeckung und Klassifikation.** 2.042 Artikel ohne Verweis, darunter 390 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
+**Abdeckung und Klassifikation.** 2.040 Artikel ohne Verweis, darunter 388 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
 
 ## DQ-01
 

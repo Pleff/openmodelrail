@@ -1,0 +1,3862 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "z-rokuhan",
+  "name": "Z – Rokuhan",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Rokuhan",
+  "scale": "Z",
+  "scaleRatio": 220,
+  "gaugeMm": 6.5,
+  "powerSystem": "2L-DC",
+  "trackSpacingMm": 25,
+  "ballast": {
+    "integrated": true,
+    "note": "Gleis mit angespritztem Bettungskörper (Classic Track mit Holzschwellen-Nachbildung, PC Track mit Betonschwellen-Nachbildung); Bauhöhe ca. 6 mm laut Produktmaßen."
+  },
+  "features": [
+    "Zweileiter-Gleichstrom (2L-DC), Spur Z (1:220, 6,5 mm)",
+    "Standardgerade 110 mm, Parallelgleisabstand 25 mm",
+    "Weichen 110 mm mit Abzweig R490 / 13°, mit Gegenbogen R490-13° auf 25 mm Gleisabstand",
+    "Classic Track (Holzschwellen) und PC Track (Betonschwellen) mit gleicher Geometrie"
+  ],
+  "sources": {
+    "src-straight": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Rokuhan Produktliste Gerade Gleise (直線レール)",
+      "maker": "Rokuhan Co., Ltd.",
+      "date": "2026-12-20",
+      "url": "https://rokuhan.com/products/track/straghttrack/"
+    },
+    "src-curve": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Rokuhan Produktliste Bogengleise (曲線レール)",
+      "maker": "Rokuhan Co., Ltd.",
+      "date": "2026-12-20",
+      "url": "https://rokuhan.com/products/track/carvetrack/"
+    },
+    "src-turnout": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Rokuhan Produktliste Weichen (ポイントレール)",
+      "maker": "Rokuhan Co., Ltd.",
+      "date": "2026-12-20",
+      "url": "https://rokuhan.com/products/track/turnout/"
+    },
+    "src-other": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Rokuhan Produktliste sonstige Gleise (その他レール)",
+      "maker": "Rokuhan Co., Ltd.",
+      "date": "2026-12-20",
+      "url": "https://rokuhan.com/products/track/tracketc/"
+    },
+    "src-r039": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Rokuhan R039 Produktseite (Weiche 110 mm, R490 13°)",
+      "maker": "Rokuhan Co., Ltd.",
+      "date": "2026-12-20",
+      "url": "https://rokuhan.com/2026/07/4592/"
+    },
+    "src-r020-manual": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Rokuhan R020 Bedienungsanleitung (Kreuzung 13°)",
+      "maker": "Rokuhan Co., Ltd.",
+      "date": "2026-12-20",
+      "url": "https://rokuhan.com/dd51/wp-content/uploads/2026/09/R020_2_E.jpg"
+    },
+    "src-r025-manual": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Rokuhan R025 Bedienungsanleitung (Kreuzung 90°)",
+      "maker": "Rokuhan Co., Ltd.",
+      "date": "2026-12-20",
+      "url": "https://rokuhan.com/dd51/wp-content/uploads/2026/09/R025_2_E.jpg"
+    },
+    "src-r034-manual": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Rokuhan R034/R035 Bedienungsanleitung (Doppelte Kreuzungsweiche)",
+      "maker": "Rokuhan Co., Ltd.",
+      "date": "2026-12-20",
+      "url": "https://rokuhan.com/dd51/wp-content/uploads/2026/09/R034.R035_2_E.jpg"
+    },
+    "src-r026-manual": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Rokuhan R026/R027 Bedienungsanleitung (Bogenweiche R195/R220 30°)",
+      "maker": "Rokuhan Co., Ltd.",
+      "date": "2026-12-20",
+      "url": "https://rokuhan.com/dd51/wp-content/uploads/2026/09/R026.R027_2_E-3.jpg"
+    },
+    "src-r037": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Rokuhan R037 Produktseite (Entkupplungsgleis 55 mm)",
+      "maker": "Rokuhan Co., Ltd.",
+      "date": "2026-12-20",
+      "url": "https://rokuhan.com/2026/07/4584/"
+    },
+    "src-r031": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Rokuhan R031 Produktseite (Ausgleichsgleis 100–120 mm)",
+      "maker": "Rokuhan Co., Ltd.",
+      "date": "2026-12-20",
+      "url": "https://rokuhan.com/2026/07/4559/"
+    }
+  },
+  "items": [
+    {
+      "id": "z-rokuhan:R001",
+      "article": "R001",
+      "name": "Gerade 110 mm, Classic Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 110
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED",
+      "note": "4 Stück je Packung. Mit Einspeisestelle (給電部) für das Anschlusskabel."
+    },
+    {
+      "id": "z-rokuhan:R009",
+      "article": "R009",
+      "name": "Gerade 220 mm, Classic Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 220
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 220,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 220,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 220,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED",
+      "note": "4 Stück je Packung. Mit Einspeisestelle (給電部) für das Anschlusskabel."
+    },
+    {
+      "id": "z-rokuhan:R030",
+      "article": "R030",
+      "name": "Gerade 25 mm, Classic Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 25,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 25,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 25,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED",
+      "note": "4 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R083",
+      "article": "R083",
+      "name": "Gerade 440 mm, Classic Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 440
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 440,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 440,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 440,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED",
+      "note": "2 Stück je Packung. Mit Einspeisestelle (給電部) für das Anschlusskabel."
+    },
+    {
+      "id": "z-rokuhan:R024",
+      "article": "R024",
+      "name": "Gerade 55 mm, Classic Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 55
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 55,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 55,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 55,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED",
+      "note": "2 Stück je Packung. Mit Einspeisestelle (給電部) für das Anschlusskabel."
+    },
+    {
+      "id": "z-rokuhan:R036",
+      "article": "R036",
+      "name": "Gerade 112,8 mm, Classic Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 112.8
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 112.8,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 112.8,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED",
+      "note": "2 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R048",
+      "article": "R048",
+      "name": "Gerade 55 mm, PC Track (Betonschwellen)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 55
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 55,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 55,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 55,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED",
+      "note": "2 Stück je Packung. Mit Einspeisestelle (給電部) für das Anschlusskabel."
+    },
+    {
+      "id": "z-rokuhan:R049",
+      "article": "R049",
+      "name": "Gerade 110 mm, PC Track (Betonschwellen)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 110
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED",
+      "note": "4 Stück je Packung. Mit Einspeisestelle (給電部) für das Anschlusskabel."
+    },
+    {
+      "id": "z-rokuhan:R050",
+      "article": "R050",
+      "name": "Gerade 220 mm, PC Track (Betonschwellen)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 220
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 220,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 220,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 220,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED",
+      "note": "4 Stück je Packung. Mit Einspeisestelle (給電部) für das Anschlusskabel."
+    },
+    {
+      "id": "z-rokuhan:R084",
+      "article": "R084",
+      "name": "Gerade 440 mm, PC Track (Betonschwellen)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 440
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 440,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 440,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 440,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED",
+      "note": "2 Stück je Packung. Mit Einspeisestelle (給電部) für das Anschlusskabel."
+    },
+    {
+      "id": "z-rokuhan:R038",
+      "article": "R038",
+      "name": "Gerade 112,8 mm, PC Track (Betonschwellen)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 112.8
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 112.8,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 112.8,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED",
+      "note": "2 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R045",
+      "article": "R045",
+      "name": "Gerade 110 mm ohne Bettung, Classic Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 110
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED",
+      "note": "Gleis ohne Bettungskörper (道床なし), 2 Stück je Packung; u. a. für Brücken."
+    },
+    {
+      "id": "z-rokuhan:R092",
+      "article": "R092",
+      "name": "Gerade 55 mm ohne Bettung, Classic Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 55
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 55,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 55,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 55,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED",
+      "note": "Gleis ohne Bettungskörper (道床なし), 2 Stück je Packung; u. a. für Brücken."
+    },
+    {
+      "id": "z-rokuhan:R002",
+      "article": "R002",
+      "name": "Bogen R195 45°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 195,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 137.885822,
+            "y": 57.114178,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 153.152642,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 195
+                },
+                "radiusMm": 195,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "4 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R003",
+      "article": "R003",
+      "name": "Bogen R170 45°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 170,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 120.208153,
+            "y": 49.791847,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 133.517688,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 170
+                },
+                "radiusMm": 170,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "4 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R004",
+      "article": "R004",
+      "name": "Bogen R220 45°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 220,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 155.563492,
+            "y": 64.436508,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 172.787596,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 220
+                },
+                "radiusMm": 220,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "4 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R005",
+      "article": "R005",
+      "name": "Bogen R145 45°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 145,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 102.530483,
+            "y": 42.469517,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 113.882734,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 145
+                },
+                "radiusMm": 145,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "4 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R010",
+      "article": "R010",
+      "name": "Bogen R95 45°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 95,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 67.175144,
+            "y": 27.824856,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 74.612826,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 95
+                },
+                "radiusMm": 95,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "4 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R011",
+      "article": "R011",
+      "name": "Bogen R120 45°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 120,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 84.852814,
+            "y": 35.147186,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 94.24778,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 120
+                },
+                "radiusMm": 120,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "4 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R012",
+      "article": "R012",
+      "name": "Bogen R490 13°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 490,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.226017,
+            "y": 12.558668,
+            "headingDeg": 13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111.177473,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 490
+                },
+                "radiusMm": 490,
+                "startDeg": -90,
+                "sweepDeg": 13
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "2 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R014",
+      "article": "R014",
+      "name": "Bogen R245 30°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 245,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 122.5,
+            "y": 32.823776,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 128.2817,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 245
+                },
+                "radiusMm": 245,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R015",
+      "article": "R015",
+      "name": "Bogen R270 30°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 270,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 135,
+            "y": 36.173141,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 141.371669,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 270
+                },
+                "radiusMm": 270,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R018",
+      "article": "R018",
+      "name": "Bogen R70 45°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 70,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 49.497475,
+            "y": 20.502525,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 54.977871,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 70
+                },
+                "radiusMm": 70,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "4 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R019",
+      "article": "R019",
+      "name": "Bogen R127 26°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 127,
+        "angleDeg": 26
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 55.673136,
+            "y": 12.853156,
+            "headingDeg": 26
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 57.630772,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 127
+                },
+                "radiusMm": 127,
+                "startDeg": -90,
+                "sweepDeg": 26
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "2 Stück je Packung. Laut Hersteller zum Rückführen vom abzweigenden Strang der 55-mm-Weiche auf 25 mm Gleisabstand."
+    },
+    {
+      "id": "z-rokuhan:R032",
+      "article": "R032",
+      "name": "Bogen R195 30°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 195,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 97.5,
+            "y": 26.125046,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 102.101761,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 195
+                },
+                "radiusMm": 195,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R033",
+      "article": "R033",
+      "name": "Bogen R220 30°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 220,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 29.474411,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115.191731,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 220
+                },
+                "radiusMm": 220,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R046",
+      "article": "R046",
+      "name": "Bogen R45 45°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 45,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 31.819805,
+            "y": 13.180195,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 35.342917,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 45
+                },
+                "radiusMm": 45,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "4 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R051",
+      "article": "R051",
+      "name": "Bogen R195 30°, PC Track (Betonschwellen)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 195,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 97.5,
+            "y": 26.125046,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 102.101761,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 195
+                },
+                "radiusMm": 195,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R052",
+      "article": "R052",
+      "name": "Bogen R220 30°, PC Track (Betonschwellen)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 220,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 29.474411,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115.191731,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 220
+                },
+                "radiusMm": 220,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R053",
+      "article": "R053",
+      "name": "Bogen R245 30°, PC Track (Betonschwellen)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 245,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 122.5,
+            "y": 32.823776,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 128.2817,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 245
+                },
+                "radiusMm": 245,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R054",
+      "article": "R054",
+      "name": "Bogen R270 30°, PC Track (Betonschwellen)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 270,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 135,
+            "y": 36.173141,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 141.371669,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 270
+                },
+                "radiusMm": 270,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R059",
+      "article": "R059",
+      "name": "Bogen R490 13°, PC Track (Betonschwellen)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 490,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.226017,
+            "y": 12.558668,
+            "headingDeg": 13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111.177473,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 490
+                },
+                "radiusMm": 490,
+                "startDeg": -90,
+                "sweepDeg": 13
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "2 Stück je Packung."
+    },
+    {
+      "id": "z-rokuhan:R064",
+      "article": "R064",
+      "name": "Bogen mit Überhöhung R195 30°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 195,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 97.5,
+            "y": 26.125046,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 102.101761,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 195
+                },
+                "radiusMm": 195,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung. Mit Gleisüberhöhung (カント付)."
+    },
+    {
+      "id": "z-rokuhan:R065",
+      "article": "R065",
+      "name": "Bogen mit Überhöhung R220 30°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 220,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 29.474411,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115.191731,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 220
+                },
+                "radiusMm": 220,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung. Mit Gleisüberhöhung (カント付)."
+    },
+    {
+      "id": "z-rokuhan:R073",
+      "article": "R073",
+      "name": "Bogen mit Überhöhung R245 30°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 245,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 122.5,
+            "y": 32.823776,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 128.2817,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 245
+                },
+                "radiusMm": 245,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung. Mit Gleisüberhöhung (カント付)."
+    },
+    {
+      "id": "z-rokuhan:R074",
+      "article": "R074",
+      "name": "Bogen mit Überhöhung R270 30°, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 270,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 135,
+            "y": 36.173141,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 141.371669,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 270
+                },
+                "radiusMm": 270,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung. Mit Gleisüberhöhung (カント付)."
+    },
+    {
+      "id": "z-rokuhan:R066",
+      "article": "R066",
+      "name": "Bogen mit Überhöhung R195 30°, PC Track (Betonschwellen)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 195,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 97.5,
+            "y": 26.125046,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 102.101761,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 195
+                },
+                "radiusMm": 195,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung. Mit Gleisüberhöhung (カント付)."
+    },
+    {
+      "id": "z-rokuhan:R067",
+      "article": "R067",
+      "name": "Bogen mit Überhöhung R220 30°, PC Track (Betonschwellen)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 220,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 29.474411,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115.191731,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 220
+                },
+                "radiusMm": 220,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung. Mit Gleisüberhöhung (カント付)."
+    },
+    {
+      "id": "z-rokuhan:R075",
+      "article": "R075",
+      "name": "Bogen mit Überhöhung R245 30°, PC Track (Betonschwellen)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 245,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 122.5,
+            "y": 32.823776,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 128.2817,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 245
+                },
+                "radiusMm": 245,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung. Mit Gleisüberhöhung (カント付)."
+    },
+    {
+      "id": "z-rokuhan:R076",
+      "article": "R076",
+      "name": "Bogen mit Überhöhung R270 30°, PC Track (Betonschwellen)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 270,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 135,
+            "y": 36.173141,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 141.371669,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 270
+                },
+                "radiusMm": 270,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "6 Stück je Packung. Mit Gleisüberhöhung (カント付)."
+    },
+    {
+      "id": "z-rokuhan:R091",
+      "article": "R091",
+      "name": "Bogen R45 180° ohne Bettung, Classic Track",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 45,
+        "angleDeg": 180
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 0,
+            "y": 90,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 141.371669,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 45
+                },
+                "radiusMm": 45,
+                "startDeg": -90,
+                "sweepDeg": 180
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-curve",
+      "certainty": "CONFIRMED",
+      "note": "Halbkreis ohne Bettungskörper (Z-Shorty-Serie), 2 Stück je Packung = ein Vollkreis. Einspeisung durch Anlöten."
+    },
+    {
+      "id": "z-rokuhan:R039",
+      "article": "R039",
+      "name": "Weiche links 13° (110 mm, R490), Classic Track",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "z-rokuhan:R040",
+      "parametric": {
+        "lengthMm": 110,
+        "radiusMm": 490,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 110.226017,
+            "y": 12.558668,
+            "headingDeg": 13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 111.177473,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 490
+                },
+                "radiusMm": 490,
+                "startDeg": -90,
+                "sweepDeg": 13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-r039",
+      "certainty": "CONFIRMED",
+      "note": "Elektromagnetisch und von Hand stellbar; per Schraube zwischen stromführend (選択式) und nicht stromführend umschaltbar. Mit 110-mm-Passstück für den geraden Strang; mit Gegenbogen R490-13° ergibt sich 25 mm Gleisabstand."
+    },
+    {
+      "id": "z-rokuhan:R040",
+      "article": "R040",
+      "name": "Weiche rechts 13° (110 mm, R490), Classic Track",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "z-rokuhan:R039",
+      "parametric": {
+        "lengthMm": 110,
+        "radiusMm": 490,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 110.226017,
+            "y": -12.558668,
+            "headingDeg": -13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 111.177473,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -490
+                },
+                "radiusMm": 490,
+                "startDeg": 90,
+                "sweepDeg": -13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-turnout",
+      "certainty": "CONFIRMED",
+      "note": "Elektromagnetisch und von Hand stellbar; per Schraube zwischen stromführend (選択式) und nicht stromführend umschaltbar. Mit 110-mm-Passstück für den geraden Strang; mit Gegenbogen R490-13° ergibt sich 25 mm Gleisabstand."
+    },
+    {
+      "id": "z-rokuhan:R055",
+      "article": "R055",
+      "name": "Weiche links 13° (110 mm, R490), PC Track",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "z-rokuhan:R056",
+      "parametric": {
+        "lengthMm": 110,
+        "radiusMm": 490,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 110.226017,
+            "y": 12.558668,
+            "headingDeg": 13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 111.177473,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 490
+                },
+                "radiusMm": 490,
+                "startDeg": -90,
+                "sweepDeg": 13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-turnout",
+      "certainty": "CONFIRMED",
+      "note": "Elektromagnetisch und von Hand stellbar; per Schraube zwischen stromführend (選択式) und nicht stromführend umschaltbar. Mit 110-mm-Passstück für den geraden Strang; mit Gegenbogen R490-13° ergibt sich 25 mm Gleisabstand."
+    },
+    {
+      "id": "z-rokuhan:R056",
+      "article": "R056",
+      "name": "Weiche rechts 13° (110 mm, R490), PC Track",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "z-rokuhan:R055",
+      "parametric": {
+        "lengthMm": 110,
+        "radiusMm": 490,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 110.226017,
+            "y": -12.558668,
+            "headingDeg": -13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 111.177473,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -490
+                },
+                "radiusMm": 490,
+                "startDeg": 90,
+                "sweepDeg": -13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-turnout",
+      "certainty": "CONFIRMED",
+      "note": "Elektromagnetisch und von Hand stellbar; per Schraube zwischen stromführend (選択式) und nicht stromführend umschaltbar. Mit 110-mm-Passstück für den geraden Strang; mit Gegenbogen R490-13° ergibt sich 25 mm Gleisabstand."
+    },
+    {
+      "id": "z-rokuhan:R026",
+      "article": "R026",
+      "name": "Bogenweiche links R195/R220 30°, Classic Track",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "z-rokuhan:R027",
+      "parametric": {
+        "radiusMm": 195,
+        "angleDeg": 30,
+        "outerRadiusMm": 220,
+        "outerAngleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 29.474411,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 97.5,
+            "y": 26.125046,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115.191731,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 220
+                },
+                "radiusMm": 220,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 102.101761,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 195
+                },
+                "radiusMm": 195,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-r026-manual",
+      "certainty": "ASSUMED",
+      "note": "Radien R195/R220 und 30° laut Hersteller; beide Stränge als Kreisbögen ab gemeinsamem Weichenanfang modelliert (Verlauf innerhalb der Weiche angenähert). Mit Passstück R195-30°."
+    },
+    {
+      "id": "z-rokuhan:R027",
+      "article": "R027",
+      "name": "Bogenweiche rechts R195/R220 30°, Classic Track",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "z-rokuhan:R026",
+      "parametric": {
+        "radiusMm": 195,
+        "angleDeg": 30,
+        "outerRadiusMm": 220,
+        "outerAngleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": -29.474411,
+            "headingDeg": -30
+          },
+          {
+            "id": "c",
+            "x": 97.5,
+            "y": -26.125046,
+            "headingDeg": -30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115.191731,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -220
+                },
+                "radiusMm": 220,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 102.101761,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -195
+                },
+                "radiusMm": 195,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-r026-manual",
+      "certainty": "ASSUMED",
+      "note": "Radien R195/R220 und 30° laut Hersteller; beide Stränge als Kreisbögen ab gemeinsamem Weichenanfang modelliert (Verlauf innerhalb der Weiche angenähert). Mit Passstück R195-30°."
+    },
+    {
+      "id": "z-rokuhan:R057",
+      "article": "R057",
+      "name": "Bogenweiche links R195/R220 30°, PC Track",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "z-rokuhan:R058",
+      "parametric": {
+        "radiusMm": 195,
+        "angleDeg": 30,
+        "outerRadiusMm": 220,
+        "outerAngleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 29.474411,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 97.5,
+            "y": 26.125046,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115.191731,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 220
+                },
+                "radiusMm": 220,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 102.101761,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 195
+                },
+                "radiusMm": 195,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-r026-manual",
+      "certainty": "ASSUMED",
+      "note": "Radien R195/R220 und 30° laut Hersteller; beide Stränge als Kreisbögen ab gemeinsamem Weichenanfang modelliert (Verlauf innerhalb der Weiche angenähert). Mit Passstück R195-30°."
+    },
+    {
+      "id": "z-rokuhan:R058",
+      "article": "R058",
+      "name": "Bogenweiche rechts R195/R220 30°, PC Track",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "z-rokuhan:R057",
+      "parametric": {
+        "radiusMm": 195,
+        "angleDeg": 30,
+        "outerRadiusMm": 220,
+        "outerAngleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": -29.474411,
+            "headingDeg": -30
+          },
+          {
+            "id": "c",
+            "x": 97.5,
+            "y": -26.125046,
+            "headingDeg": -30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115.191731,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -220
+                },
+                "radiusMm": 220,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 102.101761,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -195
+                },
+                "radiusMm": 195,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-r026-manual",
+      "certainty": "ASSUMED",
+      "note": "Radien R195/R220 und 30° laut Hersteller; beide Stränge als Kreisbögen ab gemeinsamem Weichenanfang modelliert (Verlauf innerhalb der Weiche angenähert). Mit Passstück R195-30°."
+    },
+    {
+      "id": "z-rokuhan:R020",
+      "article": "R020",
+      "name": "Kreuzung 13° (112,8 mm), Classic Track",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 112.8,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 112.8,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.445528,
+            "y": -12.687239,
+            "headingDeg": 193
+          },
+          {
+            "id": "d",
+            "x": 111.354472,
+            "y": 12.687239,
+            "headingDeg": 13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 112.8,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 112.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.445528,
+                  "y": -12.687239
+                },
+                "end": {
+                  "x": 111.354472,
+                  "y": 12.687239
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-r020-manual",
+      "certainty": "CONFIRMED",
+      "note": "Winkel 13° laut Hersteller. Länge 112,8 mm aus dem Gleisplan der Anleitung abgeleitet (3 × 110 mm = 55 + 53,6 + Kreuzung + 53,6 + 55 mm). Mit 2 Geraden 53,6 mm."
+    },
+    {
+      "id": "z-rokuhan:R025",
+      "article": "R025",
+      "name": "Kreuzung 90° (25 mm), Classic Track",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 25,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 25,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 12.5,
+            "y": -12.5,
+            "headingDeg": 270
+          },
+          {
+            "id": "d",
+            "x": 12.5,
+            "y": 12.5,
+            "headingDeg": 90
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 25,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 25,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 25,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 12.5,
+                  "y": -12.5
+                },
+                "end": {
+                  "x": 12.5,
+                  "y": 12.5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-r025-manual",
+      "certainty": "CONFIRMED",
+      "note": "Abmessungen 25 × 25 mm laut Anleitung."
+    },
+    {
+      "id": "z-rokuhan:R034",
+      "article": "R034",
+      "name": "Doppelte Kreuzungsweiche 13° (112,8 mm), Classic Track, Passstücke linke Seite",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 112.8,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 112.8,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.445528,
+            "y": -12.687239,
+            "headingDeg": 193
+          },
+          {
+            "id": "d",
+            "x": 111.354472,
+            "y": 12.687239,
+            "headingDeg": 13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 112.8,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 112.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.445528,
+                  "y": -12.687239
+                },
+                "end": {
+                  "x": 111.354472,
+                  "y": 12.687239
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 112.315674,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 495.016468
+                },
+                "radiusMm": 495.016468,
+                "startDeg": -90,
+                "sweepDeg": 13
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 112.315674,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 112.800004,
+                  "y": -495.016467
+                },
+                "radiusMm": 495.016468,
+                "startDeg": 103,
+                "sweepDeg": -13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "src": "src-r034-manual",
+      "certainty": "ASSUMED",
+      "note": "Länge 112,8 mm laut Anleitung (linke und rechte Ausführung geometrisch gleich, unterscheiden sich nur in den beiliegenden 53,6-mm-Passstücken); 13° wie Kreuzung R020 und Anschluss an R490-13°. Bogenverlauf der Zungen nicht angegeben, als Kreisbogen angenähert."
+    },
+    {
+      "id": "z-rokuhan:R035",
+      "article": "R035",
+      "name": "Doppelte Kreuzungsweiche 13° (112,8 mm), Classic Track, Passstücke rechte Seite",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 112.8,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 112.8,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.445528,
+            "y": -12.687239,
+            "headingDeg": 193
+          },
+          {
+            "id": "d",
+            "x": 111.354472,
+            "y": 12.687239,
+            "headingDeg": 13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 112.8,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 112.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.445528,
+                  "y": -12.687239
+                },
+                "end": {
+                  "x": 111.354472,
+                  "y": 12.687239
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 112.315674,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 495.016468
+                },
+                "radiusMm": 495.016468,
+                "startDeg": -90,
+                "sweepDeg": 13
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 112.315674,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 112.800004,
+                  "y": -495.016467
+                },
+                "radiusMm": 495.016468,
+                "startDeg": 103,
+                "sweepDeg": -13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "src": "src-r034-manual",
+      "certainty": "ASSUMED",
+      "note": "Länge 112,8 mm laut Anleitung (linke und rechte Ausführung geometrisch gleich, unterscheiden sich nur in den beiliegenden 53,6-mm-Passstücken); 13° wie Kreuzung R020 und Anschluss an R490-13°. Bogenverlauf der Zungen nicht angegeben, als Kreisbogen angenähert."
+    },
+    {
+      "id": "z-rokuhan:R068",
+      "article": "R068",
+      "name": "Doppelte Kreuzungsweiche 13° (112,8 mm), PC Track, Passstücke linke Seite",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 112.8,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 112.8,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.445528,
+            "y": -12.687239,
+            "headingDeg": 193
+          },
+          {
+            "id": "d",
+            "x": 111.354472,
+            "y": 12.687239,
+            "headingDeg": 13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 112.8,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 112.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.445528,
+                  "y": -12.687239
+                },
+                "end": {
+                  "x": 111.354472,
+                  "y": 12.687239
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 112.315674,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 495.016468
+                },
+                "radiusMm": 495.016468,
+                "startDeg": -90,
+                "sweepDeg": 13
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 112.315674,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 112.800004,
+                  "y": -495.016467
+                },
+                "radiusMm": 495.016468,
+                "startDeg": 103,
+                "sweepDeg": -13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "src": "src-r034-manual",
+      "certainty": "ASSUMED",
+      "note": "Länge 112,8 mm laut Anleitung (linke und rechte Ausführung geometrisch gleich, unterscheiden sich nur in den beiliegenden 53,6-mm-Passstücken); 13° wie Kreuzung R020 und Anschluss an R490-13°. Bogenverlauf der Zungen nicht angegeben, als Kreisbogen angenähert."
+    },
+    {
+      "id": "z-rokuhan:R069",
+      "article": "R069",
+      "name": "Doppelte Kreuzungsweiche 13° (112,8 mm), PC Track, Passstücke rechte Seite",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 112.8,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 112.8,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.445528,
+            "y": -12.687239,
+            "headingDeg": 193
+          },
+          {
+            "id": "d",
+            "x": 111.354472,
+            "y": 12.687239,
+            "headingDeg": 13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 112.8,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 112.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.445528,
+                  "y": -12.687239
+                },
+                "end": {
+                  "x": 111.354472,
+                  "y": 12.687239
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 112.315674,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 495.016468
+                },
+                "radiusMm": 495.016468,
+                "startDeg": -90,
+                "sweepDeg": 13
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 112.315674,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 112.800004,
+                  "y": -495.016467
+                },
+                "radiusMm": 495.016468,
+                "startDeg": 103,
+                "sweepDeg": -13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "src": "src-r034-manual",
+      "certainty": "ASSUMED",
+      "note": "Länge 112,8 mm laut Anleitung (linke und rechte Ausführung geometrisch gleich, unterscheiden sich nur in den beiliegenden 53,6-mm-Passstücken); 13° wie Kreuzung R020 und Anschluss an R490-13°. Bogenverlauf der Zungen nicht angegeben, als Kreisbogen angenähert."
+    },
+    {
+      "id": "z-rokuhan:R037",
+      "article": "R037",
+      "name": "Entkupplungsgleis 55 mm (Magnet), Classic Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 55
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 55,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 55,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 55,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "UNCOUPLER"
+      },
+      "src": "src-r037",
+      "certainty": "CONFIRMED",
+      "note": "Dauermagnet im Bettungskörper für Magnetkupplungen (Knuckle)."
+    },
+    {
+      "id": "z-rokuhan:R031",
+      "article": "R031",
+      "name": "Ausgleichsgleis 100–120 mm, Classic Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 100
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 100,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 100,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 100,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "adjustable": {
+        "minLengthMm": 100,
+        "maxLengthMm": 120
+      },
+      "src": "src-r031",
+      "certainty": "CONFIRMED",
+      "note": "Stufenlos zwischen 100 und 120 mm einstellbar."
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "h0n3-peco-code70",
+  "name": "H0n3 – Peco Code 70 (Streamline)",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Peco",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 10.5,
+  "powerSystem": "2L-DC",
+  "railProfile": "Code 70 (1,8 mm)",
+  "ballast": {
+    "integrated": false
+  },
+  "features": [
+    "Amerikanische Schmalspur 3 Fuß in H0 (1:87), Spurweite 10,5 mm",
+    "Flexgleis SL-1500 und Unifrog-Weichen SL-U1551/SL-U1552"
+  ],
+  "sources": {
+    "src-sl-u1551": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Peco SL-U1551 Produktseite",
+      "maker": "Peco",
+      "date": "2026-12-20",
+      "url": "https://peco-uk.com/products/slu1551-peco-streamline-hon3-turnout-c70-med-rad-rh-ele"
+    },
+    "src-sl-u1552": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Peco SL-U1552 Produktseite",
+      "maker": "Peco",
+      "date": "2026-12-20",
+      "url": "https://peco-uk.com/products/slu1552-peco-streamline-hon3-turnout-c70-med-rad-lh-ele"
+    }
+  },
+  "items": [
+    {
+      "id": "h0n3-peco-code70:SL-U1551",
+      "article": "SL-U1551",
+      "name": "Weiche mittel rechts (163 mm, R762, 11,42°)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0n3-peco-code70:SL-U1552",
+      "parametric": {
+        "lengthMm": 163,
+        "radiusMm": 762,
+        "angleDeg": 11.42,
+        "branchExtensionMm": 12.37
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 163,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 163.000725,
+            "y": -17.535239,
+            "headingDeg": -11.42
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 163,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 163,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 164.24925,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -762
+                },
+                "radiusMm": 762,
+                "startDeg": 90,
+                "sweepDeg": -11.42
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 150.875625,
+                  "y": -15.085985
+                },
+                "end": {
+                  "x": 163.000725,
+                  "y": -17.535239
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "src": "src-sl-u1551",
+      "certainty": "CONFIRMED",
+      "note": "Länge 163 mm, Radius 762 mm, Winkel 11,42° (Herstellerangaben); Unifrog. Geometrie angenähert: Bogen R762 bis 11,42°, danach gerade bis zum Weichenende."
+    },
+    {
+      "id": "h0n3-peco-code70:SL-U1552",
+      "article": "SL-U1552",
+      "name": "Weiche mittel links (163 mm, R762, 11,42°)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0n3-peco-code70:SL-U1551",
+      "parametric": {
+        "lengthMm": 163,
+        "radiusMm": 762,
+        "angleDeg": 11.42,
+        "branchExtensionMm": 12.37
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 163,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 163.000725,
+            "y": 17.535239,
+            "headingDeg": 11.42
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 163,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 163,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 164.24925,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 762
+                },
+                "radiusMm": 762,
+                "startDeg": -90,
+                "sweepDeg": 11.42
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 150.875625,
+                  "y": 15.085985
+                },
+                "end": {
+                  "x": 163.000725,
+                  "y": 17.535239
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "src": "src-sl-u1552",
+      "certainty": "CONFIRMED",
+      "note": "Länge 163 mm, Radius 762 mm, Winkel 11,42° (Herstellerangaben); Unifrog. Geometrie angenähert: Bogen R762 bis 11,42°, danach gerade bis zum Weichenende."
+    }
+  ]
+}

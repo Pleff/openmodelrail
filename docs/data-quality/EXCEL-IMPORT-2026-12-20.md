@@ -132,7 +132,65 @@ Auf katousa.com nicht gefunden: 20-435 (laut Händler zweigleisige Fachwerkbrüc
 | H0n3 | Peco Code 70 | 3 |
 | OO-9 | Peco Code 80 / Setrack, Kato Unitrack | 17 |
 
-Grund: Ein neues System braucht neben den Gleisen auch belegte Systemdaten (Gleisabstand, Schienenprofil, Bauhöhe, Bettung, Verbinder), und jeder Artikel braucht einen eigenen Beleg. Das Excel ist selbst keine Primärquelle (Herkunft „ChatGPT“, verrutschte Spalten, Fehlwerte). Bei vielen Weichen fehlen dort Radius und Winkel ganz (`?`), und bei den Altsystemen (Egger-Bahn, Arnold vor 1995) gibt es keine Herstellerseiten mehr. Wer diese Systeme aufnehmen will, sollte je System einzeln vorgehen, mit Herstellerkatalog (PDF) als Quelle, angefangen bei Tomix und Rokuhan (aktuelle Herstellerkataloge vorhanden).
+### Nachtrag: Recherche der neuen Systeme (2026-12-20)
+
+Die Systeme wurden einzeln anhand der Herstellerangaben (Produktseiten, Normblätter, Anleitungen) recherchiert. Aufgenommen wurde nur, was dort belegt ist; jeder Artikel verweist mit `src` auf seine Quelle. Werte, die aus einer maßstäblichen Herstellerzeichnung abgegriffen oder aus der Geometrie berechnet sind, tragen `MEASURED` bzw. `ASSUMED` und einen Hinweis im `note`.
+
+| Neuer Katalog | Artikel | Quelle | Nicht aufgenommen |
+|---|---|---|---|
+| `z-rokuhan` | 57 | rokuhan.com Produktseiten und Anleitungen | siehe unten |
+| `n-tomix-finetrack` (inkl. Wide Tram) | 123 | tomytec.co.jp Produktseiten, Namensschema und Gleisnorm (PDF) | siehe unten |
+| `n-kato-unitram` | 6 | katomodels.com, katousa.com | Bögen, Weichen, Kreuzung |
+| `oo9-peco` (OO-9/H0e) | 12 | peco-uk.com Produktseiten | Flexgleis, Drehscheibe, Prellbock |
+| `h0n3-peco-code70` | 2 | peco-uk.com Produktseiten | Flexgleis SL-1500 |
+| `h0e-roco` | 6 | roco.cc Produktseiten | Flexgleis, 24°-Weichen |
+
+**Nicht als eigenes System angelegt:**
+
+- **Roco N (39 Zeilen):** Das sind die Artikel 222xx des vorhandenen Katalogs `n-fleischmann` (Gleis ohne Bettung, früher Roco). Alle 39 Artikel sind dort schon vorhanden. Abweichung: Excel nennt für 22245 (Kreuzung 15°) 129,8 mm, fleischmann.de nennt 112,6 mm wie OMRAIL. **OMRAIL ist richtig, nichts geändert.**
+- **Arnold / Arnold-1995 (70 Zeilen), Egger-Bahn (33), Bemo H0e 4002–4011 (5), Shinohara Code 70 H0e/H0n3 (14), Kato OO-9 52-xxx (4):** Für keinen dieser Artikel gibt es eine aktuelle Herstellerseite oder einen Herstellerkatalog mit Maßen. Die Werte stammen nur aus dem Excel, also wurden sie nicht übernommen.
+
+**Rokuhan, nicht aufgenommen:**
+- R022/R023 (55-mm-Weichen): ohne Winkel und Radius.
+- R013/R029 (Prellböcke) und R077 (elektrisches Entkupplungsgleis): ohne Länge.
+- R016 (Flexgleis 330 mm): kein Mindestradius angegeben.
+- S037 (Drehscheibe): keine Geometrie.
+- R078/R082 (Gleiswechsel): keine Geometrie.
+- Nur im Excel, nicht auf rokuhan.com: R006, R007, R008, die „A“-Teilstücke, A013 und A035.
+
+Rokuhan, als `ASSUMED` aufgenommen:
+- Bogenweichen R026/R027/R057/R058 und DKW R034/R035/R068/R069: Radien, Winkel und Länge vom Hersteller; der Verlauf innerhalb der Weiche ist angenähert.
+- Die Länge der Kreuzung R020 (112,8 mm) ist aus dem Gleisplan der Anleitung abgeleitet.
+
+**Tomix:**
+- Grundlage ist das offizielle Namensschema (`S140` = Gerade 140 mm, `C280-45` = Bogen R280 45°, `PR541-15` = Weiche rechts mit Abzweig R541 15°) zusammen mit der Gleisnorm.
+- Die Prellbocklängen (112, 46, 40 und 80 mm) sind aus der maßstäblichen Gleisnorm abgegriffen, daher `MEASURED`. Sie stimmen mit dem Excel überein.
+- Als `ASSUMED` aufgenommen:
+  - Bogenweichen N-CPR/CPL317/280-45: Verlauf innerhalb der Weiche angenähert.
+  - DKW N-PXR/PXL140-15: der Radius der Zungen ist nicht veröffentlicht.
+- Nicht aufgenommen:
+  - Y-Weiche N-PY280-15: kein Verlauf angegeben.
+  - Dreiwegweichen 1261/1262: versetzte Abzweige R541/R280, Versatz unbekannt.
+  - Gleiswechsel N-PX280.
+  - Drehscheiben 1633, 93543 und 93552 sowie Zubehör 1632.
+  - Brücken 30xx/32xx, die teils ohne Gleis geliefert werden.
+  - Sets 91036 und 91045.
+- Ohne Produktseite (alte Nummern): 1071–1076, 1099, 1127, 1143–1145, 1171–1174, 1215/1216, 1422, 1790/1791.
+- Doppelgleis-Geraden und -Bögen (DS/DC) sind mit Gleisabstand 37 mm als `OTHER` mit vier Anschlüssen modelliert.
+
+**Kato Unitram:**
+- Die Excel-Nummern 40-010/020/021/031/101/102/210/211/300 stehen auf keiner Herstellerseite mehr. Aufgenommen sind die aktuellen Gleisplatten 40-014/024/033 und ihre E-Ausführungen: zweigleisig, Gleisabstand 25 mm.
+- Bogen „R180mm-45°“ (40-103/104) und Weichen R180 (40-212/213): Es ist nicht angegeben, welches der beiden Gleise R180 hat. Nicht aufgenommen.
+
+**Peco:**
+- ST-403 ist `ASSUMED`: Der Radius ist derselbe wie bei ST-412 (Nr. 1, 9 Zoll). Der Winkel von 22,5° als halber Double-Bogen steht nicht auf der Produktseite.
+- Die H0n3-Weichen heißen richtig SL-U1551/SL-U1552 (Unifrog), nicht SL-1551/1552 wie im Excel.
+- Flexgleise SL-400, SL-404 und SL-1500: Peco nennt keinen Mindestradius, daher kein Eintrag (das Schema verlangt `flex.minRadiusMm`).
+
+**Roco H0e:**
+- Die Weichen 32409/32411 sind `ASSUMED`. Roco nennt 15° und R493, empfiehlt als Gegenbogen aber 32205 mit 13,1°. Der genaue Abzweigverlauf ist damit nicht gesichert.
+- 32401/32403 (24°), 32201 und das Flexgleis 32200 (kein Mindestradius) wurden nicht aufgenommen.
+- Excel-Fehler: 32202 ist laut Roco 134,4 mm lang, nicht 134,3 mm.
 
 ## 8. Hinweis zum Export aus railplanner
 

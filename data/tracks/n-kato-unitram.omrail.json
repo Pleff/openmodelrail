@@ -1,0 +1,531 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "n-kato-unitram",
+  "name": "N – KATO Unitram (Straßenbahn)",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "KATO",
+  "scale": "N",
+  "scaleRatio": 160,
+  "gaugeMm": 9,
+  "powerSystem": "2L-DC",
+  "trackSpacingMm": 25,
+  "ballast": {
+    "integrated": true,
+    "note": "Gleis in Straßenplatten (軌道プレート) eingebettet."
+  },
+  "features": [
+    "Zweigleisige Straßenbahn-Gleisplatten, Gleisabstand 25 mm (Unitrack: 33 mm)",
+    "Verbindung mit Unitrack über UniJoiner; Übergangsplatte 40-025 setzt 25 mm auf 33 mm Gleisabstand um",
+    "E-Serie: unlackierte Platten ohne Fahrbahnmarkierung, gleiche Geometrie"
+  ],
+  "sources": {
+    "src-unitram-tv": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "KATO Unitram (TV-Erweiterung) Produktseite",
+      "maker": "KATO (Sekisui Kinzoku Co., Ltd.)",
+      "date": "2026-12-20",
+      "url": "https://www.katomodels.com/product/n/unitram_expand_tvs"
+    },
+    "src-unitram-e": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "KATO Unitram E-Serie Produktseite",
+      "maker": "KATO (Sekisui Kinzoku Co., Ltd.)",
+      "date": "2026-12-20",
+      "url": "https://www.katomodels.com/product/n/unitram_e"
+    }
+  },
+  "items": [
+    {
+      "id": "n-kato-unitram:40-014",
+      "article": "40-014",
+      "name": "Gerade Gleisplatte 186 mm, zweigleisig",
+      "kind": "OTHER",
+      "parametric": {
+        "lengthMm": 186,
+        "trackSpacingMm": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 186,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": -25,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 186,
+            "y": -25,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 186,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 186,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 186,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -25
+                },
+                "end": {
+                  "x": 186,
+                  "y": -25
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-unitram-tv",
+      "certainty": "CONFIRMED",
+      "note": "Zweigleisige Straßenbahn-Gleisplatte, Gleisabstand 25 mm."
+    },
+    {
+      "id": "n-kato-unitram:40-024",
+      "article": "40-024",
+      "name": "Gerade Gleisplatte 124 mm, zweigleisig",
+      "kind": "OTHER",
+      "parametric": {
+        "lengthMm": 124,
+        "trackSpacingMm": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 124,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": -25,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 124,
+            "y": -25,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 124,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 124,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 124,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -25
+                },
+                "end": {
+                  "x": 124,
+                  "y": -25
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-unitram-tv",
+      "certainty": "CONFIRMED",
+      "note": "Zweigleisige Straßenbahn-Gleisplatte, Gleisabstand 25 mm."
+    },
+    {
+      "id": "n-kato-unitram:40-033",
+      "article": "40-033",
+      "name": "Gerade Gleisplatte 62 mm, zweigleisig",
+      "kind": "OTHER",
+      "parametric": {
+        "lengthMm": 62,
+        "trackSpacingMm": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 62,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": -25,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 62,
+            "y": -25,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 62,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 62,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 62,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -25
+                },
+                "end": {
+                  "x": 62,
+                  "y": -25
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-unitram-tv",
+      "certainty": "CONFIRMED",
+      "note": "Zweigleisige Straßenbahn-Gleisplatte, Gleisabstand 25 mm."
+    },
+    {
+      "id": "n-kato-unitram:40-014-E",
+      "article": "40-014-E",
+      "name": "Gerade Gleisplatte 186 mm, zweigleisig (E-Serie, unlackiert)",
+      "kind": "OTHER",
+      "parametric": {
+        "lengthMm": 186,
+        "trackSpacingMm": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 186,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": -25,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 186,
+            "y": -25,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 186,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 186,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 186,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -25
+                },
+                "end": {
+                  "x": 186,
+                  "y": -25
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-unitram-e",
+      "certainty": "CONFIRMED",
+      "note": "Zweigleisige Straßenbahn-Gleisplatte, Gleisabstand 25 mm."
+    },
+    {
+      "id": "n-kato-unitram:40-024-E",
+      "article": "40-024-E",
+      "name": "Gerade Gleisplatte 124 mm, zweigleisig (E-Serie, unlackiert)",
+      "kind": "OTHER",
+      "parametric": {
+        "lengthMm": 124,
+        "trackSpacingMm": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 124,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": -25,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 124,
+            "y": -25,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 124,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 124,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 124,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -25
+                },
+                "end": {
+                  "x": 124,
+                  "y": -25
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-unitram-e",
+      "certainty": "CONFIRMED",
+      "note": "Zweigleisige Straßenbahn-Gleisplatte, Gleisabstand 25 mm."
+    },
+    {
+      "id": "n-kato-unitram:40-033-E",
+      "article": "40-033-E",
+      "name": "Gerade Gleisplatte 62 mm, zweigleisig (E-Serie, unlackiert)",
+      "kind": "OTHER",
+      "parametric": {
+        "lengthMm": 62,
+        "trackSpacingMm": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 62,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": -25,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 62,
+            "y": -25,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 62,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 62,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 62,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -25
+                },
+                "end": {
+                  "x": 62,
+                  "y": -25
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-unitram-e",
+      "certainty": "CONFIRMED",
+      "note": "Zweigleisige Straßenbahn-Gleisplatte, Gleisabstand 25 mm."
+    }
+  ]
+}

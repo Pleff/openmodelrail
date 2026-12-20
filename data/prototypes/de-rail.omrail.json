@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.4",
+  "revision": "2026.12.20.5",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -47,6 +47,24 @@
       "kind": "DATABASE",
       "title": "BR143.de – Vergleich von BR 143, 114 und 112.1, S. 1",
       "url": "https://www.br143.de/daten.pdf#page=1"
+    },
+    "v100-db": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Bahn-Galerie – DB V 100.10, V 100.20 und Steilstreckenvariante",
+      "url": "https://www.bahn-galerie.de/Diesellok/92-80-1211-1213/Baureihe_211.htm"
+    },
+    "v100-20": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Bahnspezl – DB 212 und 213, Nummerngruppen und Kühlanlage",
+      "url": "https://www.bahnspezl.de/diesellokomotiven-deutschland/content/deutschland-dieseltraktion/diesellokomotiven-db---dr/212-213-v-10020/"
+    },
+    "v100-dr": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Bahn-Galerie – V 100 der DR, technische Daten und Umbauten zu 112",
+      "url": "https://www.bahn-galerie.de/Diesellok/92-80-1202_1204/Baureihe_202.htm"
     }
   },
   "prototypes": [
@@ -1901,23 +1919,21 @@
     {
       "id": "de-rail:v-100",
       "code": "v-100",
-      "class": "V 100 / BR 211",
+      "class": "V 100.10",
       "aliases": [
-        "V 100",
-        "BR 211",
-        "BR 212",
-        "BR 213"
+        "DB V 100.10",
+        "BR 211"
       ],
-      "name": "Nebenbahn-Diesellokomotive V 100 (DB)",
+      "name": "DB V 100.10 / 211 – Nebenbahn-Diesellokomotive",
       "kind": "LOCO",
       "traction": "DIESEL",
       "axleFormula": "B'B'",
       "lengthMm": 12100,
       "vmaxKmh": 100,
-      "powerKw": 810,
-      "weightTonnes": 64,
+      "powerKw": 809,
+      "weightTonnes": 62,
       "builtFrom": 1958,
-      "builtTo": 1966,
+      "builtTo": 1963,
       "eras": [
         "III",
         "IV",
@@ -2010,8 +2026,9 @@
           }
         ]
       },
-      "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "src": "v100-db",
+      "certainty": "CONFIRMED",
+      "note": "Ursprüngliche Ausführung mit 1.100 PS. Die spätere SETG V 100.53 stammt aus dieser Reihe."
     },
     {
       "id": "de-rail:v-160",
@@ -6273,6 +6290,115 @@
       "note": "112 101 bis 190 aus der gemeinsamen Beschaffung von DR und DB. Eigenständige Konstruktion gegenüber der aus der E 10.12 hervorgegangenen früheren DB 112.",
       "src": "ve-112-1",
       "weightTonnes": 83.8
+    },
+    {
+      "id": "de-rail:br-212",
+      "code": "br-212",
+      "class": "BR 212",
+      "aliases": [
+        "V 100.20",
+        "DB 212"
+      ],
+      "name": "DB V 100.20 / 212 – Ausführung mit langem Vorbau",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "vmaxKmh": 100,
+      "lengthMm": 12300,
+      "powerKw": 993,
+      "weightTonnes": 63,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "note": "Langer Vorbau ab V 100 2022 mit vergrößerter Kühlanlage. Die frühen 12.100 mm langen Maschinen und die Steilstreckenloks 213 sind ausgenommen.",
+      "src": "v100-20"
+    },
+    {
+      "id": "de-rail:br-213",
+      "code": "br-213",
+      "class": "BR 213",
+      "aliases": [
+        "DB 213"
+      ],
+      "name": "DB 213 – Steilstreckenvariante der V 100.20",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "vmaxKmh": 100,
+      "lengthMm": 12300,
+      "powerKw": 993,
+      "weightTonnes": 63,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "note": "V 100 2332 bis 2341, ab 1968 als 213 332 bis 341 geführt. Für Steilstrecken mit zusätzlicher Bremse und geändertem Getriebe ausgerüstet.",
+      "src": "v100-20"
+    },
+    {
+      "id": "de-rail:br-110-dr",
+      "code": "br-110-dr",
+      "class": "DR 110",
+      "aliases": [
+        "DR V 100",
+        "BR 201"
+      ],
+      "name": "DR V 100 / 110 – Diesellokomotive mit 1.000 PS",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "vmaxKmh": 100,
+      "powerKw": 736,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "DR",
+        "DB AG"
+      ],
+      "note": "Ab 1992 als 201 geführt. Längen variieren mit der Ausführung des Zugkastens. 100 km/h im ursprünglichen Einsatz.",
+      "src": "v100-dr"
+    },
+    {
+      "id": "de-rail:br-112-dr",
+      "code": "br-112-dr",
+      "class": "DR 112",
+      "aliases": [
+        "BR 202"
+      ],
+      "name": "DR 112 – Umbau der Diesellokomotive 110 auf 1.200 PS",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "vmaxKmh": 100,
+      "powerKw": 883,
+      "weightTonnes": 64,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DR",
+        "DB AG"
+      ],
+      "note": "Remotorisierte Diesellokomotive der DR, ab 1992 als 202 geführt. Die Betriebsnummer 112 kommt auch bei Elektrolokomotiven vor.",
+      "src": "v100-dr"
     }
   ]
 }

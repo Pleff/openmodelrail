@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-06 · 20.12.2026
+
+[Quellenmatrix für 33 Artikel](DQ-06.md). de-rail und die drei Fahrzeugkataloge tragen Revision 2026.12.20.5. Herstellerbelege, ergänzende Modelllisten und technische Archive werden getrennt ausgewiesen. Die Zuordnung zur Variante ist fachlich abgeleitet. Sechs Radien folgen aus R1. Die Herstellerankündigungen sind keine Prüfung der Serienmodelle.
+
 ## DQ-05 · 20.12.2026
 
 [Artikelbelege und technische Abgrenzung](DQ-05.md). de-rail, n-fleischmann und n-minitrix tragen Revision 2026.12.20.4. Drei Mindestradien wurden aus R1 abgeleitet. Zwei Artikel sind Ankündigungen. Die Einzelprüfung umfasst keine vollständige Bestätigung sämtlicher Felder.

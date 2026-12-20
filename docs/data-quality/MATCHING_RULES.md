@@ -18,3 +18,7 @@ Eine Zahl, ein Alias oder ein Gattungsname allein reicht für keine automatische
 ## Entscheidungen aus DQ-04 und DQ-05
 
 Eine 112 kann eine frühere DB-Schnellfahrlok, eine Hennigsdorfer Elektrolok oder eine Diesellok bezeichnen. Traktion, Betreiber, Nummernbereich, Bauform und Zeitraum gemeinsam prüfen. Bei 115 die Bauform der individuellen Ursprungslok feststellen. Im späteren Betriebszustand gelten die belegten Umbau- und Geschwindigkeitsdaten. Für die Beispiele siehe [DQ-04](DQ-04.md) und [DQ-05](DQ-05.md).
+
+## V 100 und Diesel-112
+
+Die Bahngesellschaft des Vorbilds, der Nummernkreis und die Fahrzeuggeschichte bestimmen die Zuordnung. V 100.53 ist die Betreiberbezeichnung einer ehemaligen DB V 100 1308. Für 212 die kurze und die verlängerte Ausführung trennen. 213 332–341 bilden die Steilstreckengruppe. DR 110 und DR 112 mit Dieselantrieb sind unabhängig von gleich nummerierten Elektroloks zu behandeln. Bei Katalogen auch prüfen, ob eine Artikelnummer aus einem benachbarten Produktblock stammt. [Beispiele und Nachweise](DQ-06.md).

@@ -10,7 +10,11 @@
 
 ## DQ-06
 
-Die 25 Verweise auf de-rail:v-100 prüfen. V 100.10 / 211, V 100.20 / 212 und die Steilstreckenausführung 213 nach Technik und Zeitstellung trennen. Die DR-V-100-Familie und ihre Diesel-112 separat behandeln.
+[DQ-06 abgeschlossen](DQ-06.md). Für 7370040 ist die genaue Vorbildausführung der Beilhack-Schneeschleuder offen. Die DR-Vorbildlängen und der Bauzeitraum der 213 bleiben zu klären. Nach Auslieferung die angekündigten Artikel 7360044, 7370044, 7360046 und 7370046 abgleichen.
+
+## DQ-07
+
+Die 16 auf de-rail:v-200 verweisenden Artikel fachlich prüfen. DB V 200.0 / 220 und V 200.1 / 221 unterscheiden. Die DR V 200 / 120 gehört zu einer anderen Fahrzeugfamilie.
 
 ## DQ-02
 
@@ -18,7 +22,7 @@ Die 25 Verweise auf de-rail:v-100 prüfen. V 100.10 / 211, V 100.20 / 212 und di
 
 ## DQ-03
 
-**Abdeckung und Klassifikation.** 2.040 Artikel ohne Verweis, darunter 388 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
+**Abdeckung und Klassifikation.** 2.033 Artikel ohne Verweis, darunter 380 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
 
 ## DQ-01
 

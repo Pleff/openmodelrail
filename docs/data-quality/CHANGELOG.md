@@ -1,5 +1,11 @@
 # Fortschritt
 
+## 20.12.2026 – C/D, DQ-06
+
+[33 externe Artikelprüfungen](DQ-06.md), 2.885 Artikel maschinell validiert. 19 Artikel mit Korrekturen an bestehenden Werten, 15 davon auf genauere Vorbilder umgestellt. Acht Erstverknüpfungen und ein entfernter Fehlverweis ergeben netto sieben zusätzliche Verknüpfungen. Vier neue Vorbilder, keine Setaufteilungen oder Silhouetten. 89 neue Modellangaben umfassen 28 Betriebsnummern, 33 Motorisierungen, 25 Mindestradien, zwei Betreiberangaben und eine Kategorie. Vier vorhandene Soundangaben korrigiert.
+
+8.950 fehlende Modellfeldwerte (88 weniger als nach DQ-05, 218 weniger als zur Baseline). 386 fehlende Vorbildfeldwerte (23 mehr als nach DQ-05, 46 mehr gegenüber der Baseline bei acht zusätzlichen Vorbildern). Keine ungültigen Referenzen oder Namensüberschneidungen. Ein offener Baujahrkonflikt zur 213, keine spekulative Zuordnung für 7370040.
+
 ## 20.12.2026 – C/D, DQ-05
 
 [14 externe Artikelprüfungen](DQ-05.md), 2.885 Artikel maschinell geprüft. Zwölf vorhandene Zuordnungen bestätigt, keine bestehenden Artikelfelder korrigiert. Zwei neue Verknüpfungen für 7560043 und 7570043, insgesamt 845. Zusätzlich 42 neue Modellangaben mit acht Betriebsnummern, 14 Motorisierungen, zehn Radien und zehn Schnittstellen. Bei den Vorbildern wurde die Dauerleistung der 143 korrigiert und die Dienstmasse der 112.1 ergänzt. Keine neuen Vorbilder, Setaufteilungen oder Silhouetten.

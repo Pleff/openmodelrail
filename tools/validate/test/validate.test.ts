@@ -38,8 +38,16 @@ test("all repository data files pass schema, semantic, and geometry validation",
   const summary = validateRepository(REPO_ROOT);
   assert.equal(summary.errors.length, 0, JSON.stringify(summary.errors.slice(0, 10), null, 2));
   assert.equal(summary.warnings.length, 0, JSON.stringify(summary.warnings.slice(0, 10), null, 2));
-  assert.equal(summary.trackCatalogs, 11);
-  assert.equal(summary.compatibilityFiles, 2);
+  const trackDir = path.join(REPO_ROOT, "data", "tracks");
+  const trackDocs = fs.readdirSync(trackDir)
+    .filter(file => file.endsWith(".omrail.json"))
+    .map(file => JSON.parse(fs.readFileSync(path.join(trackDir, file), "utf8")));
+  const systems = trackDocs.filter(doc => doc.kind === "track-system");
+  const compatibility = trackDocs.filter(doc => doc.kind === "track-compatibility");
+  assert.ok(systems.length >= 11 && compatibility.length >= 2);
+  assert.equal(summary.trackCatalogs, systems.length);
+  assert.equal(summary.trackItems, systems.reduce((total, doc) => total + doc.items.length, 0));
+  assert.equal(summary.compatibilityFiles, compatibility.length);
   const catalogCount = (folder: string) => fs.readdirSync(path.join(REPO_ROOT, "data", folder))
     .filter(file => file.endsWith(".omrail.json")).length;
   assert.ok(summary.prototypeCatalogs >= 3 && summary.vehicleCatalogs >= 3);
@@ -155,6 +163,65 @@ test("DQ-05: keep 120 km/h DR 243 and 160 km/h 112.1 separate", () => {
       else assert.match(u.runningNumber, /^(143|243) \d{3}-\d$/);
     }
   }
+});
+
+test("DQ-06: keep DB V 100 variants and DR diesel classes separate", () => {
+  const reviewed: Record<string, Record<string, string>> = {
+    "v-100": {
+      "38100": "211 140-9", "721210": "211 236-5", "721280": "211 236-5",
+      "7360024": "211 319-9", "7370024": "211 319-9", "721213": "V 100.53",
+      "721283": "V 100.53", "16125": "V 100 1365", "16123": "211 293-6"
+    },
+    "br-212": {
+      "37176": "V 100 2209", "7360016": "V 100 2027", "7370016": "V 100 2027",
+      "7360041": "212 176-2", "7370041": "212 176-2", "7360044": "212 053-3",
+      "7370044": "212 053-3", "721211": "212 055-8", "721281": "212 055-8",
+      "723008": "212 294-3", "723088": "212 294-3", "16124": "V 100 2027",
+      "12339": "212 105-1", "16126": "212 372-7"
+    },
+    "br-213": {
+      "16131": "213 336-1"
+    },
+    "br-110-dr": {
+      "7360046": "110 613-7", "7370046": "110 613-7"
+    },
+    "br-112-dr": {
+      "721016": "112 303-3", "721086": "112 303-3", "7360006": "112 311-6",
+      "7370006": "112 311-6", "7360018": "112 278-7", "7370018": "112 278-7"
+    },
+  };
+  const expected = new Map(Object.entries(reviewed).flatMap(([code, articles]) =>
+    Object.entries(articles).map(([id, number]) => [id, { number, ref: "de-rail:" + code }] as const)
+  ));
+  assert.equal(expected.size, 32);
+  for (const name of ["h0-maerklin", "n-fleischmann", "n-minitrix"]) {
+    const file = path.join(REPO_ROOT, "data", "vehicles", name + ".omrail.json");
+    const { articles, sources } = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const a of articles) {
+      const row = expected.get(a.article);
+      if (!row) continue;
+      const u = a.units[0];
+      assert.equal(u.traction, "DIESEL", a.id);
+      assert.equal(u.prototypeRef, row.ref, a.id);
+      assert.equal(u.runningNumber, row.number, a.id);
+      for (const field of ["prototypeRef", "runningNumber", "powered"]) {
+        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
+      }
+      if (["721086", "721280", "721281", "721283"].includes(a.article)) {
+        assert.equal(u.digital.sound, "INSTALLED", a.id);
+      }
+      expected.delete(a.article);
+    }
+    if (name === "n-fleischmann") {
+      const snow = articles.find((a: { article: string }) => a.article === "7370040");
+      assert.match(snow.name, /Beilhack/);
+      assert.equal(snow.units[0].category, "MAINTENANCE");
+      assert.equal(snow.units[0].lengthMm, 104);
+      assert.notEqual(snow.units[0].prototypeRef, "de-rail:v-100");
+      assert.notEqual(snow.units[0].prototypeRef, "de-rail:br-212");
+    }
+  }
+  assert.deepEqual([...expected.keys()], []);
 });
 
 test("rejects unknown document kind", () => {

@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.3",
+  "revision": "2026.12.20.5",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6137,6 +6137,24 @@
       "kind": "PRODUCT_PAGE",
       "title": "Märklin USA – 39127",
       "url": "https://www.marklin.com/products/details/article/39127"
+    },
+    "nachweis-37176": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin USA – 37176",
+      "url": "https://www.marklin.com/products/details/article/37176"
+    },
+    "nachweis-38100": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin USA – 38100",
+      "url": "https://www.marklin.com/products/details/article/38100"
+    },
+    "nummer-38100": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Trix Neuheiten 2025, S. 20 – Märklin 38100",
+      "url": "https://cdn.korn.eu/documents/brand/news/2025/trix_neuheiten_2025.pdf#page=20"
     }
   },
   "articles": [
@@ -6978,7 +6996,7 @@
       "name": "Diesellokomotive V 100.20",
       "units": [
         {
-          "prototypeRef": "de-rail:v-100",
+          "prototypeRef": "de-rail:br-212",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -7002,10 +7020,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "powered": true,
+          "runningNumber": "V 100 2209"
         }
       ],
-      "src": "maerklin-37176"
+      "src": "maerklin-37176",
+      "prov": {
+        "units[0].powered": "nachweis-37176",
+        "units[0].prototypeRef": "nachweis-37176",
+        "units[0].runningNumber": "nachweis-37176"
+      }
     },
     {
       "id": "h0-maerklin:37191",
@@ -9287,10 +9312,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "powered": true,
+          "runningNumber": "211 140-9"
         }
       ],
-      "src": "maerklin-38100"
+      "src": "maerklin-38100",
+      "prov": {
+        "units[0].powered": "nachweis-38100",
+        "units[0].prototypeRef": "nachweis-38100",
+        "units[0].runningNumber": "nummer-38100"
+      }
     },
     {
       "id": "h0-maerklin:38110",

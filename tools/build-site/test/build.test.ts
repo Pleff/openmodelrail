@@ -255,3 +255,34 @@ test("DQ-12: preserve diesel bodies, roof variants and model liveries", () => {
     .map(code => JSON.stringify(byCode(code).silhouette.detailPaths));
   assert.equal(new Set(roofs).size, 3);
 });
+
+test("DQ-13: preserve steam profiles, tender axles, deflectors and model colors", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const articles = catalogs("vehicles").flatMap(c => c.articles);
+  const colors = new Map<string, string>();
+  for (const article of articles) {
+    const unit = article.units?.[0];
+    if (!unit?.prototypeRef?.startsWith("de-rail:br-01")) continue;
+    const prototype = prototypes.find(p => p.id === unit.prototypeRef);
+    const { appearance, silhouette, livery, code } = prototype;
+    assert.ok(silhouette?.bodyPath && livery?.body && appearance?.steam, code);
+    const triple = code.startsWith("br-01-10-");
+    assert.equal(prototype.axleFormula, triple ? "2'C1' h3" : "2'C1' h2");
+    const visual = resolveVehicleVisual({ prototype, unit, article });
+    assert.ok(visual.isPrototypeSpecific, article.id);
+    assert.equal(visual.appearance.bodyStyle, "STEAM_TENDER");
+    assert.equal(visual.appearance.wheels?.length, triple ? 11 : 10);
+    assert.equal(silhouette.wheels.length, triple ? 11 : 10);
+    assert.equal(appearance.wheels[0].diameterMm, unit.vmaxKmh === 120 ? 850 : 1000);
+    assert.equal(appearance.steam.tenderStyle, "BOX");
+    const deflectors = ["br-01", "br-01-frueh"].includes(code) ? "WAGNER"
+      : code === "br-01-10-stromlinie" ? "NONE" : "WITTE";
+    assert.equal(visual.appearance.steam?.windDeflectors, deflectors, article.id);
+    if (code.startsWith("br-01-5-")) assert.equal(appearance.wheels[2].spokes, code.endsWith("-oel"));
+    if (code === "br-01-kurztender") assert.ok(appearance.steam.locoFraction > 0.61);
+    assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, article.id);
+    colors.set(article.article, visual.livery.body);
+  }
+  assert.notEqual(colors.get("38205"), colors.get("38206"));
+  assert.notEqual(colors.get("39760"), colors.get("39761"));
+});

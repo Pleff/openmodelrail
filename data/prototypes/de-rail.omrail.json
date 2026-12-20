@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.11",
+  "revision": "2026.12.20.12",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -245,6 +245,21 @@
       "type": "OTHER",
       "title": "BR 218.4 mit MTU 4000 R40 – Minitrix 2019, Dachausführung 218 460",
       "url": "https://shop.mostviertler-modellbahnhof.at/2019/DE_1minitrix_nh19.pdf#page=45"
+    },
+    "dq13-01": {
+      "type": "OTHER",
+      "title": "BR 01 – Baulose, Laufräder, Tender und Bremsen",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_01"
+    },
+    "dq13-015": {
+      "type": "OTHER",
+      "title": "DR 01.5 – Rekonstruktion, Radsätze und Feuerung",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_01.5"
+    },
+    "dq13-0110": {
+      "type": "OTHER",
+      "title": "BR 01.10 – Triebwerk, Kessel und Tender",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_01.10"
     }
   },
   "prototypes": [
@@ -252,29 +267,25 @@
       "id": "de-rail:br-01",
       "code": "br-01",
       "class": "BR 01",
-      "aliases": [
-        "01",
-        "BR 001"
-      ],
-      "name": "Schnellzug-Dampflokomotive Einheitsbauart BR 01 (mit Tender)",
+      "name": "Schnellzug-Dampflokomotive 01",
       "kind": "LOCO",
       "traction": "STEAM",
       "axleFormula": "2'C1' h2",
       "lengthMm": 23940,
       "vmaxKmh": 130,
       "powerKw": 1648,
-      "weightTonnes": 108.9,
-      "builtFrom": 1926,
-      "builtTo": 1938,
+      "weightTonnes": 111.1,
       "eras": [
         "II",
         "III",
-        "IV"
+        "IV",
+        "VI"
       ],
       "railways": [
         "DRG",
         "DB",
-        "DR"
+        "DR",
+        "HEF"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -406,9 +417,14 @@
           }
         ]
       },
-      "src": "ref-facts",
-      "certainty": "CONFIRMED",
-      "note": "Maße und Dienstmasse Lok (mit 2'2' T 32/T 34 Tender: Gesamtlänge 23 940 mm)."
+      "src": "dq13-01",
+      "note": "Regelbauart ab 01 102 mit 1.000-mm-Vorlaufrädern und Wagner-Blechen. Vierachsiger Tender T 32 oder T 34. DR 01 2226-7 ist die frühere 01 226.",
+      "aliases": [
+        "01",
+        "BR 001"
+      ],
+      "builtFrom": 1934,
+      "builtTo": 1938
     },
     {
       "id": "de-rail:br-44",
@@ -11012,6 +11028,1432 @@
       },
       "src": "dq12-br-218-4-mtu4000",
       "note": "Remotorisierte vierte Serie. 218 460 „Conny“ mit MTU 16V 4000 R40 und versetzten Abgashutzen."
+    },
+    {
+      "id": "de-rail:br-01-frueh",
+      "code": "br-01-frueh",
+      "class": "BR 01 (frühe Bauart)",
+      "name": "Schnellzug-Dampflokomotive 01 (frühe Bauart)",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C1' h2",
+      "lengthMm": 23940,
+      "vmaxKmh": 120,
+      "powerKw": 1648,
+      "weightTonnes": 108.9,
+      "eras": [
+        "II",
+        "VI"
+      ],
+      "railways": [
+        "DRG",
+        "BEM"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3060,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1900,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "WAGNER",
+          "domes": 3,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.61
+        },
+        "wheels": [
+          {
+            "pos": 0.11,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.175,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.265,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.36,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.455,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.68,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.735,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.855,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.91,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 23 L 38 23 L 38 25 L 92 25 L 92 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 26 23 L 26 14 L 32 14 L 32 23",
+          "M 18 23 L 18 39 L 36 39",
+          "M 50 25 A 6 6 0 0 1 62 25",
+          "M 70 25 A 5 5 0 0 1 80 25",
+          "M 96 19 L 116 19 L 116 29 L 96 29 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 26,
+            "r": 3.4
+          },
+          {
+            "cx": 37,
+            "r": 3.4
+          },
+          {
+            "cx": 54,
+            "r": 8.5
+          },
+          {
+            "cx": 72,
+            "r": 8.5
+          },
+          {
+            "cx": 90,
+            "r": 8.5
+          },
+          {
+            "cx": 110,
+            "r": 5
+          },
+          {
+            "cx": 135,
+            "r": 4.5
+          },
+          {
+            "cx": 146,
+            "r": 4.5
+          },
+          {
+            "cx": 164,
+            "r": 4.5
+          },
+          {
+            "cx": 175,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "dq13-01",
+      "note": "850-mm-Vorlaufräder und Wagner-Bleche. Kleine Bleche bei 01 004, große im Museumszustand der 01 066.",
+      "builtFrom": 1926,
+      "builtTo": 1931
+    },
+    {
+      "id": "de-rail:br-01-kurztender",
+      "code": "br-01-kurztender",
+      "class": "BR 01 (Kurztender)",
+      "name": "Schnellzug-Dampflokomotive 01 (Kurztender)",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C1' h2",
+      "vmaxKmh": 120,
+      "powerKw": 1648,
+      "weightTonnes": 108.9,
+      "eras": [
+        "III"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3060,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1900,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "WITTE",
+          "domes": 3,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.63
+        },
+        "wheels": [
+          {
+            "pos": 0.11,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.175,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.265,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.36,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.455,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.69,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.745,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.85,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.905,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 23 L 38 23 L 38 25 L 92 25 L 92 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 178 22 L 178 44 Z",
+        "detailPaths": [
+          "M 26 23 L 26 14 L 32 14 L 32 23",
+          "M 18 23 L 20 18 H 38 V 27 H 18 Z",
+          "M 50 25 A 6 6 0 0 1 62 25",
+          "M 70 25 A 5 5 0 0 1 80 25",
+          "M 96 19 L 116 19 L 116 29 L 96 29 Z",
+          "M 14 44 H 180",
+          "M 8 42 H 14 M 178 42 H 186"
+        ],
+        "wheels": [
+          {
+            "cx": 26,
+            "r": 3.4
+          },
+          {
+            "cx": 37,
+            "r": 3.4
+          },
+          {
+            "cx": 54,
+            "r": 8.5
+          },
+          {
+            "cx": 72,
+            "r": 8.5
+          },
+          {
+            "cx": 90,
+            "r": 8.5
+          },
+          {
+            "cx": 110,
+            "r": 5
+          },
+          {
+            "cx": 135,
+            "r": 4.5
+          },
+          {
+            "cx": 145,
+            "r": 4.5
+          },
+          {
+            "cx": 159,
+            "r": 4.5
+          },
+          {
+            "cx": 169,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "dq13-01",
+      "note": "01 058 mit Altbaukessel, Witte-Blechen und kurzem Tender 2’2’ T 30. Gesamtlänge offen.",
+      "builtFrom": 1927,
+      "builtTo": 1928
+    },
+    {
+      "id": "de-rail:br-01-witte",
+      "code": "br-01-witte",
+      "class": "BR 01 (Altbau, Witte)",
+      "name": "Schnellzug-Dampflokomotive 01 (Altbau, Witte)",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C1' h2",
+      "lengthMm": 23940,
+      "vmaxKmh": 130,
+      "powerKw": 1648,
+      "weightTonnes": 111.1,
+      "eras": [
+        "III",
+        "IV",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "Verein Pacific 01 202"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3060,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1900,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "WITTE",
+          "domes": 3,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.61
+        },
+        "wheels": [
+          {
+            "pos": 0.11,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.175,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.265,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.36,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.455,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.68,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.735,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.855,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.91,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 23 L 38 23 L 38 25 L 92 25 L 92 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 26 23 L 26 14 L 32 14 L 32 23",
+          "M 18 23 L 20 18 H 38 V 27 H 18 Z",
+          "M 50 25 A 6 6 0 0 1 62 25",
+          "M 70 25 A 5 5 0 0 1 80 25",
+          "M 96 19 L 116 19 L 116 29 L 96 29 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 26,
+            "r": 4
+          },
+          {
+            "cx": 37,
+            "r": 4
+          },
+          {
+            "cx": 54,
+            "r": 8.5
+          },
+          {
+            "cx": 72,
+            "r": 8.5
+          },
+          {
+            "cx": 90,
+            "r": 8.5
+          },
+          {
+            "cx": 110,
+            "r": 5
+          },
+          {
+            "cx": 135,
+            "r": 4.5
+          },
+          {
+            "cx": 146,
+            "r": 4.5
+          },
+          {
+            "cx": 164,
+            "r": 4.5
+          },
+          {
+            "cx": 175,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "dq13-01",
+      "note": "Altbaukessel mit Witte-Blechen ab dem vierten Baulos. DB ab 1968 als 001. Frontschürze je nach Betriebszustand.",
+      "builtFrom": 1934,
+      "builtTo": 1938
+    },
+    {
+      "id": "de-rail:br-01-5-boxpok",
+      "code": "br-01-5-boxpok",
+      "class": "BR 01.5 (Boxpok)",
+      "name": "Schnellzug-Dampflokomotive 01.5 (Boxpok)",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C1' h2",
+      "lengthMm": 24350,
+      "vmaxKmh": 130,
+      "powerKw": 1839,
+      "weightTonnes": 111,
+      "eras": [
+        "III"
+      ],
+      "railways": [
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3100,
+        "heightMm": 4500,
+        "steam": {
+          "boilerDiameterMm": 1900,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "WITTE",
+          "domes": 1,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.61
+        },
+        "wheels": [
+          {
+            "pos": 0.11,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.175,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.265,
+            "diameterMm": 2000,
+            "spokes": false,
+            "driven": true
+          },
+          {
+            "pos": 0.36,
+            "diameterMm": 2000,
+            "spokes": false,
+            "driven": true
+          },
+          {
+            "pos": 0.455,
+            "diameterMm": 2000,
+            "spokes": false,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.68,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.735,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.855,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.91,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 23 L 38 23 L 42 17 H 92 L 92 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 23 23 L 21 14 H 36 L 34 23",
+          "M 18 23 L 20 18 H 38 V 27 H 18 Z",
+          "M 38 23 L 42 17 H 92",
+          "M 40 25 H 92",
+          "M 96 19 L 116 19 L 116 29 L 96 29 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42",
+          "M 16 35 H 122 V 40 H 16 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 26,
+            "r": 4
+          },
+          {
+            "cx": 37,
+            "r": 4
+          },
+          {
+            "cx": 54,
+            "r": 8.5
+          },
+          {
+            "cx": 72,
+            "r": 8.5
+          },
+          {
+            "cx": 90,
+            "r": 8.5
+          },
+          {
+            "cx": 110,
+            "r": 5
+          },
+          {
+            "cx": 135,
+            "r": 4.5
+          },
+          {
+            "cx": 146,
+            "r": 4.5
+          },
+          {
+            "cx": 164,
+            "r": 4.5
+          },
+          {
+            "cx": 175,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "dq13-015",
+      "note": "Reko 01 504 mit Giesl-Ejektor, durchgehender Domverkleidung, Boxpok-Rädern und Kohletender T 34. Baujahre beziehen sich auf die Rekonstruktion der Reihe.",
+      "builtFrom": 1962,
+      "builtTo": 1965
+    },
+    {
+      "id": "de-rail:br-01-5-oel",
+      "code": "br-01-5-oel",
+      "class": "BR 01.5 (Öl)",
+      "name": "Schnellzug-Dampflokomotive 01.5 (Öl)",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C1' h2",
+      "lengthMm": 24350,
+      "vmaxKmh": 130,
+      "powerKw": 1839,
+      "weightTonnes": 111,
+      "eras": [
+        "IV"
+      ],
+      "railways": [
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3100,
+        "heightMm": 4500,
+        "steam": {
+          "boilerDiameterMm": 1900,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "WITTE",
+          "domes": 1,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.61
+        },
+        "wheels": [
+          {
+            "pos": 0.11,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.175,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.265,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.36,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.455,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.68,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.735,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.855,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.91,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 23 L 38 23 L 42 17 H 92 L 92 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 26 23 L 26 14 L 32 14 L 32 23",
+          "M 18 23 L 20 18 H 38 V 27 H 18 Z",
+          "M 38 23 L 42 17 H 92",
+          "M 40 25 H 92",
+          "M 96 19 L 116 19 L 116 29 L 96 29 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42",
+          "M 131 22 V 16 H 168 V 22"
+        ],
+        "wheels": [
+          {
+            "cx": 26,
+            "r": 4
+          },
+          {
+            "cx": 37,
+            "r": 4
+          },
+          {
+            "cx": 54,
+            "r": 8.5
+          },
+          {
+            "cx": 72,
+            "r": 8.5
+          },
+          {
+            "cx": 90,
+            "r": 8.5
+          },
+          {
+            "cx": 110,
+            "r": 5
+          },
+          {
+            "cx": 135,
+            "r": 4.5
+          },
+          {
+            "cx": 146,
+            "r": 4.5
+          },
+          {
+            "cx": 164,
+            "r": 4.5
+          },
+          {
+            "cx": 175,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "dq13-015",
+      "note": "Reko 01 0505-6 mit Speichenrädern und Öltender T 34. Baujahre beziehen sich auf die Rekonstruktion der Reihe.",
+      "builtFrom": 1962,
+      "builtTo": 1965
+    },
+    {
+      "id": "de-rail:br-01-10-stromlinie",
+      "code": "br-01-10-stromlinie",
+      "class": "BR 01.10 (Stromlinie)",
+      "name": "Schnellzug-Dampflokomotive 01.10 (Stromlinie)",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C1' h3",
+      "lengthMm": 24130,
+      "vmaxKmh": 150,
+      "powerKw": 1559,
+      "weightTonnes": 114.3,
+      "eras": [
+        "II"
+      ],
+      "railways": [
+        "DRB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3060,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1900,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "NONE",
+          "domes": 1,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.61
+        },
+        "wheels": [
+          {
+            "pos": 0.11,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.175,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.265,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.36,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.455,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.66,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.715,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.805,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.86,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.915,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 12 44 V 31 Q 12 14 34 14 H 115 Q 122 14 122 21 V 44 Z M 126 44 V 18 H 184 V 44 Z",
+        "detailPaths": [
+          "M 15 31 H 121 M 127 31 H 184",
+          "M 98 18 H 116 V 27 H 98 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 26,
+            "r": 4
+          },
+          {
+            "cx": 37,
+            "r": 4
+          },
+          {
+            "cx": 54,
+            "r": 8.5
+          },
+          {
+            "cx": 72,
+            "r": 8.5
+          },
+          {
+            "cx": 90,
+            "r": 8.5
+          },
+          {
+            "cx": 110,
+            "r": 5
+          },
+          {
+            "cx": 132,
+            "r": 4.5
+          },
+          {
+            "cx": 143,
+            "r": 4.5
+          },
+          {
+            "cx": 161,
+            "r": 4.5
+          },
+          {
+            "cx": 172,
+            "r": 4.5
+          },
+          {
+            "cx": 183,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "dq13-0110",
+      "note": "Verkleideter Dreizylinder mit fünfachsigem Tender 2’3 T 38. Geschlossene Kontur in der Silhouette.",
+      "builtFrom": 1939,
+      "builtTo": 1940
+    },
+    {
+      "id": "de-rail:br-01-10-altbau",
+      "code": "br-01-10-altbau",
+      "class": "BR 01.10 (Altbau)",
+      "name": "Schnellzug-Dampflokomotive 01.10 (Altbau)",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C1' h3",
+      "lengthMm": 24130,
+      "vmaxKmh": 140,
+      "powerKw": 1559,
+      "weightTonnes": 114.3,
+      "eras": [
+        "III"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3060,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1900,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "WITTE",
+          "domes": 3,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.61
+        },
+        "wheels": [
+          {
+            "pos": 0.11,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.175,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.265,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.36,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.455,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.66,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.715,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.805,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.86,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.915,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 23 L 38 23 L 38 25 L 92 25 L 92 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 26 23 L 26 14 L 32 14 L 32 23",
+          "M 18 23 L 20 18 H 38 V 27 H 18 Z",
+          "M 50 25 A 6 6 0 0 1 62 25",
+          "M 70 25 A 5 5 0 0 1 80 25",
+          "M 96 19 L 116 19 L 116 29 L 96 29 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42",
+          "M 18 22 V 16 H 24 V 22"
+        ],
+        "wheels": [
+          {
+            "cx": 26,
+            "r": 4
+          },
+          {
+            "cx": 37,
+            "r": 4
+          },
+          {
+            "cx": 54,
+            "r": 8.5
+          },
+          {
+            "cx": 72,
+            "r": 8.5
+          },
+          {
+            "cx": 90,
+            "r": 8.5
+          },
+          {
+            "cx": 110,
+            "r": 5
+          },
+          {
+            "cx": 132,
+            "r": 4.5
+          },
+          {
+            "cx": 143,
+            "r": 4.5
+          },
+          {
+            "cx": 161,
+            "r": 4.5
+          },
+          {
+            "cx": 172,
+            "r": 4.5
+          },
+          {
+            "cx": 183,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "dq13-0110",
+      "note": "Entkleidete Dreizylinder mit Ursprungskessel, Quervorwärmer und Kohletender 2’3 T 38.",
+      "builtFrom": 1939,
+      "builtTo": 1940
+    },
+    {
+      "id": "de-rail:br-01-10-neubau",
+      "code": "br-01-10-neubau",
+      "class": "BR 01.10 (Neubaukessel, Kohle)",
+      "name": "Schnellzug-Dampflokomotive 01.10 (Neubaukessel, Kohle)",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C1' h3",
+      "lengthMm": 24130,
+      "vmaxKmh": 140,
+      "powerKw": 1728,
+      "weightTonnes": 110.8,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3060,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1900,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "WITTE",
+          "domes": 1,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.61
+        },
+        "wheels": [
+          {
+            "pos": 0.11,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.175,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.265,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.36,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.455,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.66,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.715,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.805,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.86,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.915,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 23 L 38 23 L 38 25 L 92 25 L 92 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 26 23 L 26 14 L 32 14 L 32 23",
+          "M 18 23 L 20 18 H 38 V 27 H 18 Z",
+          "M 60 25 V 20 H 72 V 25",
+          "M 96 19 L 116 19 L 116 29 L 96 29 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 26,
+            "r": 4
+          },
+          {
+            "cx": 37,
+            "r": 4
+          },
+          {
+            "cx": 54,
+            "r": 8.5
+          },
+          {
+            "cx": 72,
+            "r": 8.5
+          },
+          {
+            "cx": 90,
+            "r": 8.5
+          },
+          {
+            "cx": 110,
+            "r": 5
+          },
+          {
+            "cx": 132,
+            "r": 4.5
+          },
+          {
+            "cx": 143,
+            "r": 4.5
+          },
+          {
+            "cx": 161,
+            "r": 4.5
+          },
+          {
+            "cx": 172,
+            "r": 4.5
+          },
+          {
+            "cx": 183,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "dq13-0110",
+      "note": "Hochleistungskessel mit Kohlefeuerung und Tender 2’3 T 38. Ab 1968 als 011.",
+      "builtFrom": 1939,
+      "builtTo": 1940,
+      "aliases": [
+        "BR 011",
+        "011"
+      ]
+    },
+    {
+      "id": "de-rail:br-01-10-oel",
+      "code": "br-01-10-oel",
+      "class": "BR 01.10 (Neubaukessel, Öl)",
+      "name": "Schnellzug-Dampflokomotive 01.10 (Neubaukessel, Öl)",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C1' h3",
+      "lengthMm": 24130,
+      "vmaxKmh": 140,
+      "powerKw": 1817,
+      "weightTonnes": 111.6,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3060,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1900,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "WITTE",
+          "domes": 1,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.61
+        },
+        "wheels": [
+          {
+            "pos": 0.11,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.175,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.265,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.36,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.455,
+            "diameterMm": 2000,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.66,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.715,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.805,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.86,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.915,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 23 L 38 23 L 38 25 L 92 25 L 92 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 26 23 L 26 14 L 32 14 L 32 23",
+          "M 18 23 L 20 18 H 38 V 27 H 18 Z",
+          "M 60 25 V 20 H 72 V 25",
+          "M 96 19 L 116 19 L 116 29 L 96 29 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42",
+          "M 131 22 V 15 H 174 V 22"
+        ],
+        "wheels": [
+          {
+            "cx": 26,
+            "r": 4
+          },
+          {
+            "cx": 37,
+            "r": 4
+          },
+          {
+            "cx": 54,
+            "r": 8.5
+          },
+          {
+            "cx": 72,
+            "r": 8.5
+          },
+          {
+            "cx": 90,
+            "r": 8.5
+          },
+          {
+            "cx": 110,
+            "r": 5
+          },
+          {
+            "cx": 132,
+            "r": 4.5
+          },
+          {
+            "cx": 143,
+            "r": 4.5
+          },
+          {
+            "cx": 161,
+            "r": 4.5
+          },
+          {
+            "cx": 172,
+            "r": 4.5
+          },
+          {
+            "cx": 183,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "dq13-0110",
+      "note": "Hochleistungskessel mit Ölhauptfeuerung und Öltender 2’3 T 38. Ab 1968 als 012.",
+      "builtFrom": 1939,
+      "builtTo": 1940,
+      "aliases": [
+        "BR 012",
+        "012"
+      ]
     }
   ]
 }

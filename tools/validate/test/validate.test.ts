@@ -2036,3 +2036,46 @@ test("DQ-12: distinguish DB V 160 relatives, PRESS 218 054 and HVLE V 160.6", ()
   }
   assert.deepEqual([...expected.keys()], []);
 });
+
+test("DQ-13: distinguish BR 01, DR reconstructions and three-cylinder engines", () => {
+  const expected = new Map<number, string>();
+  const groups = {
+    "br-01-5-oel": [12119],
+    "br-01-frueh": [12276, 16016],
+    "br-01": [16011, 39003, 714501, 714502, 714503, 714571, 714572, 714573],
+    "br-01-witte": [16013, 16014, 16017, 39004, 714500, 714504, 714505, 714570, 714574, 714575, 7160029, 7170029],
+    "br-01-kurztender": [16630],
+    "br-01-5-boxpok": [38205, 38206],
+    "br-01-10-neubau": [39105, 716905, 716975],
+    "br-01-10-altbau": [39760, 39761],
+    "br-01-10-oel": [716904, 716906, 716974, 716976],
+    "br-01-10-stromlinie": [717405, 717475],
+  };
+  for (const [code, numbers] of Object.entries(groups)) {
+    for (const n of numbers) expected.set(n, "de-rail:" + code);
+  }
+  for (const catalog of ["h0-maerklin", "n-minitrix", "n-fleischmann"]) {
+    const file = path.join(REPO_ROOT, "data", "vehicles", catalog + ".omrail.json");
+    const { articles, sources } = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const a of articles) {
+      const n = Number(a.article);
+      if (!expected.has(n)) continue;
+      const u = a.units[0];
+      assert.equal(u.prototypeRef, expected.get(n), a.id);
+      expected.delete(n);
+      assert.equal(u.powered, true, a.id);
+      assert.match(u.runningNumber, /^(01 |001 |012 )\d{3,4}(-\d)?$/, a.id);
+      for (const field of ["runningNumber", "prototypeRef", "powered", "vmaxKmh"]) {
+        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
+      }
+      if (n === 16011) assert.deepEqual(u.railways, ["HEF"]);
+      if (n === 12119) assert.equal(u.runningNumber, "01 0505-6");
+      if (n === 714501 || n === 714571) assert.equal(u.runningNumber, "01 2226-7");
+      const speed = [12276, 16016, 16630].includes(n) ? 120
+        : [717405, 717475].includes(n) ? 150
+        : u.prototypeRef.includes("br-01-10-") ? 140 : 130;
+      assert.equal(u.vmaxKmh, speed, a.id);
+    }
+  }
+  assert.equal(expected.size, 0);
+});

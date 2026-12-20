@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-13 · 20.12.2026
+
+[BR 01, 01.5 und 01.10](DQ-13.md) · 29 bisherige Verweise geprüft, davon 23 geändert. Acht neue Verweise, neun neue Vorbilder, 37 Betriebsnummern und Antriebsangaben. Vier Betreiber und neun Geschwindigkeiten korrigiert. 905 verknüpfte Artikel, 152 verwendete Vorbilder. Format 0.1.0.
+
 ## DQ-12 · 20.12.2026
 
 [70 Modelle geprüft](DQ-12.md). Alle 50 Verweise auf die 218 abgeglichen. Insgesamt 44 Verweise geändert, neun erstmals gesetzt und 14 Vorbilder ergänzt. 15 neue Silhouetten einschließlich der Gasturbinenlok 210. Vier Fleischmann-Soundausführungen und zwei Minitrix-Schnittstellen korrigiert. Keine Setaufteilungen. 8.367 fehlende Modellfeldwerte (181 weniger als DQ-11, 801 weniger als zur Baseline). 508 fehlende Vorbildfeldwerte (45 mehr als DQ-11, 168 mehr als zur Baseline bei 54 weiteren Vorbildern).

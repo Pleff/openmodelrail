@@ -38,7 +38,11 @@
 
 ## DQ-13
 
-Die 29 Verweise auf de-rail:br-01 prüfen. Altbau, Neubaukessel und DR-Rekonstruktionen von verwandten Baureihen abgrenzen. Tender, Achsfolge, Windleitbleche und die drei visuellen Felder mit dem dargestellten Betriebszustand abgleichen.
+[DQ-13 abgeschlossen](DQ-13.md). Vorbildlänge mit Kurztender T 30 und Auslieferung von 7160029 und 7170029 prüfen. Die Stromlinienverkleidung ist nur in der Katalogsilhouette vollständig abgebildet.
+
+## DQ-14
+
+Die 29 Verweise auf ch-at-rail:re-460 prüfen. SBB Re 460 von BLS Re 465 abgrenzen. Betreiber, Betriebsnummer, Dachausrüstung, Umbauzustand und Werbelackierungen mit den Artikelquellen abgleichen. Alle drei visuellen Felder berücksichtigen.
 
 ## DQ-02
 
@@ -46,7 +50,7 @@ Die 29 Verweise auf de-rail:br-01 prüfen. Altbau, Neubaukessel und DR-Rekonstru
 
 ## DQ-03
 
-**Abdeckung und Klassifikation.** 1.988 Artikel ohne Verweis, darunter 335 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
+**Abdeckung und Klassifikation.** 1.980 Artikel ohne Verweis, darunter 327 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
 
 ## DQ-01
 

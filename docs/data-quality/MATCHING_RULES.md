@@ -50,3 +50,7 @@ Bei jeder Abspaltung oder Ergänzung einer Variante die drei Felder **appearance
 ## DB 218 und V 160
 
 [Serien und Umzeichnungen](DQ-12.md) anhand der ursprünglichen Fahrzeugnummer abgrenzen. PRESS 218 054 stammt von 218 448 ab. HVLE V 160.6 ist eine modernisierte DR V 100. Zwischen der runden V-160-Vorserie und der kantigen Serie sowie den verschiedenen Formen der Zugheizung unterscheiden. Für die Anordnung der Hutzen zählt der dargestellte Motorstand. Die ursprüngliche Bauserie allein reicht dafür nicht aus.
+
+## DQ-13 · Schnellzugdampfloks
+
+Die vollständige Betriebsnummer einschließlich führender Nullen erhalten. Bei der 01 zuerst Zylinderzahl und Tenderachsen prüfen, dann Baulos, Kessel, Feuerung und Windleitbleche. Witte-Bleche allein belegen keinen Neubaukessel. DR 01 2xxx, DR 01 05xx, DB 001 und DB 012 getrennt behandeln. Für Museumsloks den Betreiber im dargestellten Jahr prüfen. [Belege](DQ-13.md)

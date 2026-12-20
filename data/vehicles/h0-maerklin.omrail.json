@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.11",
+  "revision": "2026.12.20.12",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6497,6 +6497,70 @@
       "maker": "Märklin",
       "title": "Märklin 39279 – 218 202-5",
       "url": "https://www.marklin.com/products/details/article/39279"
+    },
+    "dq13-39003": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 39003 – 01 184",
+      "url": "https://www.marklin.com/products/details/article/39003"
+    },
+    "dq13-01": {
+      "type": "OTHER",
+      "title": "BR 01 – Baulose, Laufräder, Tender und Bremsen",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_01"
+    },
+    "dq13-38205": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 38205 – 01 504",
+      "url": "https://www.marklin.com/products/details/article/38205"
+    },
+    "dq13-015": {
+      "type": "OTHER",
+      "title": "DR 01.5 – Rekonstruktion, Radsätze und Feuerung",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_01.5"
+    },
+    "dq13-38206": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "maker": "Märklin",
+      "title": "Märklin 38206 – 01 504",
+      "url": "https://www.mobacom.ch/assets/downloads/kataloge-2026/de_mae_nh2026_online.pdf#page=49"
+    },
+    "dq13-39004": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 39004 – 01 105",
+      "url": "https://www.marklin.com/products/details/article/39004"
+    },
+    "dq13-39105": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 39105 – 01 1059",
+      "url": "https://www.marklin.com/products/details/article/39105"
+    },
+    "dq13-0110": {
+      "type": "OTHER",
+      "title": "BR 01.10 – Triebwerk, Kessel und Tender",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_01.10"
+    },
+    "dq13-39760": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 39760 – 01 1088",
+      "url": "https://maerklin-store-muenchen.mhi.de/seite-41peled2z5qo"
+    },
+    "dq13-39761": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 39761 – 01 1075",
+      "url": "https://mein-mbs.de/h0-dampflok-br-01.10-db-ep.-iii-ac-sound/maerklin-39761"
     }
   },
   "articles": [
@@ -6867,10 +6931,19 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "01 184",
+          "powered": true,
+          "vmaxKmh": 130
         }
       ],
-      "src": "maerklin-39003"
+      "src": "maerklin-39003",
+      "prov": {
+        "units[0].prototypeRef": "dq13-39003",
+        "units[0].runningNumber": "dq13-39003",
+        "units[0].powered": "dq13-39003",
+        "units[0].vmaxKmh": "dq13-01"
+      }
     },
     {
       "id": "h0-maerklin:39244",
@@ -7649,7 +7722,7 @@
       "name": "Dampflokomotive Baureihe 01.5",
       "units": [
         {
-          "prototypeRef": "de-rail:br-01",
+          "prototypeRef": "de-rail:br-01-5-boxpok",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -7673,10 +7746,28 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "01 504",
+          "powered": true,
+          "vmaxKmh": 130,
+          "livery": {
+            "body": "#193828",
+            "roof": "#17191d",
+            "chassis": "#9e2320",
+            "wheels": "#b02621",
+            "label": "Dunkelgrün mit weißen Zierstreifen",
+            "stripe": "#ffffff"
           }
         }
       ],
-      "src": "maerklin-38205"
+      "src": "maerklin-38205",
+      "prov": {
+        "units[0].prototypeRef": "dq13-38205",
+        "units[0].runningNumber": "dq13-38205",
+        "units[0].powered": "dq13-38205",
+        "units[0].vmaxKmh": "dq13-015",
+        "units[0].livery": "dq13-38205"
+      }
     },
     {
       "id": "h0-maerklin:38206",
@@ -7684,7 +7775,7 @@
       "name": "Dampflokomotive Baureihe 01.5",
       "units": [
         {
-          "prototypeRef": "de-rail:br-01",
+          "prototypeRef": "de-rail:br-01-5-boxpok",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -7708,10 +7799,28 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "01 504",
+          "powered": true,
+          "vmaxKmh": 130,
+          "livery": {
+            "body": "#1f2226",
+            "roof": "#17191d",
+            "chassis": "#9e2320",
+            "wheels": "#b02621",
+            "label": "Schwarz mit weißen Zierstreifen",
+            "stripe": "#ffffff"
           }
         }
       ],
-      "src": "maerklin-38206"
+      "src": "maerklin-38206",
+      "prov": {
+        "units[0].prototypeRef": "dq13-38206",
+        "units[0].runningNumber": "dq13-38206",
+        "units[0].powered": "dq13-38206",
+        "units[0].vmaxKmh": "dq13-015",
+        "units[0].livery": "dq13-38206"
+      }
     },
     {
       "id": "h0-maerklin:38323",
@@ -7935,7 +8044,7 @@
       "name": "Dampflokomotive Baureihe 01",
       "units": [
         {
-          "prototypeRef": "de-rail:br-01",
+          "prototypeRef": "de-rail:br-01-witte",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -7959,10 +8068,19 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "01 105",
+          "powered": true,
+          "vmaxKmh": 130
         }
       ],
-      "src": "maerklin-39004"
+      "src": "maerklin-39004",
+      "prov": {
+        "units[0].prototypeRef": "dq13-39004",
+        "units[0].runningNumber": "dq13-39004",
+        "units[0].powered": "dq13-39004",
+        "units[0].vmaxKmh": "dq13-01"
+      }
     },
     {
       "id": "h0-maerklin:39029",
@@ -8008,7 +8126,7 @@
       "name": "Dampflokomotive Baureihe 01.10 Neubau",
       "units": [
         {
-          "prototypeRef": "de-rail:br-01",
+          "prototypeRef": "de-rail:br-01-10-neubau",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -8018,7 +8136,7 @@
             "III"
           ],
           "lengthMm": 277,
-          "vmaxKmh": 150,
+          "vmaxKmh": 140,
           "minRadiusMm": 360,
           "coupler": "NEM 362",
           "lighting": {
@@ -8033,12 +8151,25 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "01 1059",
+          "powered": true,
+          "livery": {
+            "body": "#1f2226",
+            "roof": "#17191d",
+            "chassis": "#9e2320",
+            "wheels": "#b02621",
+            "label": "Schwarz mit silbernen Kesselringen"
           }
         }
       ],
       "src": "maerklin-39105",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "dq13-0110",
+        "units[0].prototypeRef": "dq13-39105",
+        "units[0].runningNumber": "dq13-39105",
+        "units[0].powered": "dq13-39105",
+        "units[0].livery": "dq13-39105"
       }
     },
     {
@@ -8694,7 +8825,7 @@
       "name": "Dampflokomotive Baureihe 01.10 Altbau",
       "units": [
         {
-          "prototypeRef": "de-rail:br-01",
+          "prototypeRef": "de-rail:br-01-10-altbau",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -8704,7 +8835,7 @@
             "III"
           ],
           "lengthMm": 277,
-          "vmaxKmh": 150,
+          "vmaxKmh": 140,
           "minRadiusMm": 360,
           "coupler": "NEM 362",
           "lighting": {
@@ -8719,12 +8850,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "01 1088",
+          "powered": true
         }
       ],
       "src": "maerklin-39760",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "dq13-0110",
+        "units[0].prototypeRef": "dq13-39760",
+        "units[0].runningNumber": "dq13-39760",
+        "units[0].powered": "dq13-39760"
       }
     },
     {
@@ -8733,7 +8869,7 @@
       "name": "Dampflokomotive Baureihe 01.10 Altbau",
       "units": [
         {
-          "prototypeRef": "de-rail:br-01",
+          "prototypeRef": "de-rail:br-01-10-altbau",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -8743,7 +8879,7 @@
             "III"
           ],
           "lengthMm": 277,
-          "vmaxKmh": 150,
+          "vmaxKmh": 140,
           "minRadiusMm": 360,
           "coupler": "NEM 362",
           "lighting": {
@@ -8758,12 +8894,25 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "01 1075",
+          "powered": true,
+          "livery": {
+            "body": "#263e59",
+            "roof": "#17191d",
+            "chassis": "#9e2320",
+            "wheels": "#b02621",
+            "label": "Stahlblau mit schwarzer Rauchkammer und silbernen Kesselringen"
           }
         }
       ],
       "src": "maerklin-39761",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "dq13-0110",
+        "units[0].prototypeRef": "dq13-39761",
+        "units[0].runningNumber": "dq13-39761",
+        "units[0].powered": "dq13-39761",
+        "units[0].livery": "dq13-39761"
       }
     },
     {

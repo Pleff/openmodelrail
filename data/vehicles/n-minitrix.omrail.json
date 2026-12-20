@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.11",
+  "revision": "2026.12.20.12",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -7327,6 +7327,72 @@
       "maker": "Minitrix",
       "title": "Minitrix 16252 – Antrieb und Ausstattung",
       "url": "https://vasutmodell.com/pics/trix-ujdonsagok-2015-345702.pdf#page=34"
+    },
+    "dq13-12276": {
+      "type": "OTHER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Minitrix",
+      "title": "Minitrix 12276 – 01 004",
+      "url": "https://www.spurweite-n.de/ncontent/ndb/ndb-artdetails.asp?DispCount=25&DispStart=250&DoLog=0&ID=453062846&LogType=0&MaxCount=358&NoLog=1&Sel_Gattung1_FString=Lok&Sel_Gattung2_FString=Dampf&Sel_Hersteller_FString=Minitrix&Sel_ORDERBY=Gattung2+DESC&ShowState=3&ToShow=252"
+    },
+    "dq13-01": {
+      "type": "OTHER",
+      "title": "BR 01 – Baulose, Laufräder, Tender und Bremsen",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_01"
+    },
+    "dq13-16013": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Minitrix",
+      "title": "Minitrix 16013 – 01 150",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_16013.html"
+    },
+    "dq13-16630": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "maker": "Minitrix",
+      "title": "Minitrix 16630 – 01 058",
+      "url": "https://www.modellbahnen-am-mierendorffplatz.de/service/neuheitenservice.html?file=files%2Fmam-uploads%2FNeuheiten%2F2025%2FMinitrix+N+Neuheiten+2025.pdf#page=9"
+    },
+    "dq13-12119": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Minitrix",
+      "title": "Minitrix 12119 – 01 0505-6",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_12119.html"
+    },
+    "dq13-015": {
+      "type": "OTHER",
+      "title": "DR 01.5 – Rekonstruktion, Radsätze und Feuerung",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_01.5"
+    },
+    "dq13-16017": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Minitrix",
+      "title": "Minitrix 16017 – 001 111-4",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_16017.html"
+    },
+    "dq13-16011": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Minitrix",
+      "title": "Minitrix 16011 – 01 118",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_16011.html"
+    },
+    "dq13-16014": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Minitrix",
+      "title": "Minitrix 16014 – 01 202",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_16014.html"
+    },
+    "dq13-16016": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Minitrix",
+      "title": "Minitrix 16016 – 01 066",
+      "url": "https://www.mbs-fischer.de/modelleisenbahn/minitrix/minitrix-dampflokomotiven/minitrix-16016-dampflokomotive-baureihe-01.html"
     }
   },
   "articles": [
@@ -7760,7 +7826,7 @@
       "name": "Dampflok Baureihe 01",
       "units": [
         {
-          "prototypeRef": "de-rail:br-01",
+          "prototypeRef": "de-rail:br-01-frueh",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -7777,14 +7843,21 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "OWN"
-          }
+          },
+          "runningNumber": "01 004",
+          "powered": true,
+          "vmaxKmh": 120
         }
       ],
       "src": "minitrix-neuheiten-2010",
       "prov": {
         "units[0].digital.interface": "trix-12276",
         "units[0].digital.decoder": "trix-12276",
-        "units[0].lighting": "trix-12276"
+        "units[0].lighting": "trix-12276",
+        "units[0].prototypeRef": "dq13-12276",
+        "units[0].runningNumber": "dq13-12276",
+        "units[0].powered": "dq13-12276",
+        "units[0].vmaxKmh": "dq13-01"
       },
       "docs": [
         "trix-anleitung-12276"
@@ -9833,7 +9906,7 @@
       "name": "Schlepptender-Dampflokomotive 01 150",
       "units": [
         {
-          "prototypeRef": "de-rail:br-01",
+          "prototypeRef": "de-rail:br-01-witte",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -9937,13 +10010,20 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "01 150",
+          "powered": true,
+          "vmaxKmh": 130
         }
       ],
       "src": "minitrix-neuheiten-2016",
       "prov": {
         "units[0].digital.functions": "trix-16013",
-        "units[0].digital.decoder": "trix-16013"
+        "units[0].digital.decoder": "trix-16013",
+        "units[0].prototypeRef": "dq13-16013",
+        "units[0].runningNumber": "dq13-16013",
+        "units[0].powered": "dq13-16013",
+        "units[0].vmaxKmh": "dq13-01"
       },
       "docs": [
         "trix-anleitung-16013"
@@ -13057,7 +13137,7 @@
       "name": "Dampflok BR 01 (Kurztender)",
       "units": [
         {
-          "prototypeRef": "de-rail:br-01",
+          "prototypeRef": "de-rail:br-01-kurztender",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -13229,7 +13309,10 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "01 058",
+          "powered": true,
+          "vmaxKmh": 120
         }
       ],
       "src": "minitrix-neuheiten-2025",
@@ -13238,7 +13321,11 @@
         "units[0].digital.functions": "trix-16630",
         "units[0].digital.protocols": "trix-16630",
         "units[0].digital.decoder": "trix-16630",
-        "units[0].lighting": "minitrix-einzelrecherche"
+        "units[0].lighting": "minitrix-einzelrecherche",
+        "units[0].prototypeRef": "dq13-16630",
+        "units[0].runningNumber": "dq13-16630",
+        "units[0].powered": "dq13-16630",
+        "units[0].vmaxKmh": "dq13-01"
       },
       "docs": [
         "trix-anleitung-16630"
@@ -14037,7 +14124,7 @@
       "name": "Dampflok Baureihe 01 0505-6",
       "units": [
         {
-          "prototypeRef": "de-rail:br-01",
+          "prototypeRef": "de-rail:br-01-5-oel",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -14054,14 +14141,21 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "14pol"
-          }
+          },
+          "runningNumber": "01 0505-6",
+          "powered": true,
+          "vmaxKmh": 130
         }
       ],
       "src": "minitrix-neuheiten-2012",
       "prov": {
         "units[0].digital.interface": "trix-12119",
         "units[0].digital.decoder": "trix-12119",
-        "units[0].lighting": "trix-12119"
+        "units[0].lighting": "trix-12119",
+        "units[0].prototypeRef": "dq13-12119",
+        "units[0].runningNumber": "dq13-12119",
+        "units[0].powered": "dq13-12119",
+        "units[0].vmaxKmh": "dq13-015"
       },
       "docs": [
         "trix-anleitung-12119"
@@ -14764,7 +14858,7 @@
       "name": "Dampflok BR 001 (001 111)",
       "units": [
         {
-          "prototypeRef": "de-rail:br-01",
+          "prototypeRef": "de-rail:br-01-witte",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -14937,7 +15031,10 @@
                 "role": "COUPLER"
               }
             ]
-          }
+          },
+          "runningNumber": "001 111-4",
+          "powered": true,
+          "vmaxKmh": 130
         }
       ],
       "src": "minitrix-sommerneuheiten-2024",
@@ -14945,7 +15042,11 @@
         "name": "minitrix-einzelrecherche",
         "units[0].digital.functions": "trix-16017",
         "units[0].digital.protocols": "trix-16017",
-        "units[0].digital.decoder": "trix-16017"
+        "units[0].digital.decoder": "trix-16017",
+        "units[0].prototypeRef": "dq13-16017",
+        "units[0].runningNumber": "dq13-16017",
+        "units[0].powered": "dq13-16017",
+        "units[0].vmaxKmh": "dq13-01"
       },
       "docs": [
         "trix-anleitung-16017"
@@ -26718,7 +26819,7 @@
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
-            "Essen"
+            "HEF"
           ],
           "eras": [
             "VI"
@@ -26837,14 +26938,22 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "01 118",
+          "powered": true,
+          "vmaxKmh": 130
         }
       ],
       "src": "minitrix-neuheiten-2018",
       "prov": {
         "units[0].digital.functions": "trix-16011",
         "units[0].digital.protocols": "trix-16011",
-        "units[0].digital.decoder": "trix-16011"
+        "units[0].digital.decoder": "trix-16011",
+        "units[0].prototypeRef": "dq13-16011",
+        "units[0].runningNumber": "dq13-16011",
+        "units[0].powered": "dq13-16011",
+        "units[0].vmaxKmh": "dq13-01",
+        "units[0].railways": "dq13-16011"
       },
       "docs": [
         "trix-anleitung-16011"
@@ -26856,11 +26965,11 @@
       "name": "Dampflok 01 202",
       "units": [
         {
-          "prototypeRef": "de-rail:br-01",
+          "prototypeRef": "de-rail:br-01-witte",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
-            "DB"
+            "Verein Pacific 01 202"
           ],
           "eras": [
             "VI"
@@ -26964,7 +27073,10 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "01 202",
+          "powered": true,
+          "vmaxKmh": 130
         }
       ],
       "src": "minitrix-neuheiten-2017",
@@ -26973,7 +27085,11 @@
         "units[0].digital.functions": "trix-16014",
         "units[0].digital.decoder": "trix-16014",
         "units[0].lighting": "minitrix-einzelrecherche",
-        "units[0].railways": "minitrix-einzelrecherche"
+        "units[0].railways": "dq13-16014",
+        "units[0].prototypeRef": "dq13-16014",
+        "units[0].runningNumber": "dq13-16014",
+        "units[0].powered": "dq13-16014",
+        "units[0].vmaxKmh": "dq13-01"
       },
       "docs": [
         "trix-anleitung-16014"
@@ -26985,7 +27101,7 @@
       "name": "Museumsdampflok 01 066",
       "units": [
         {
-          "prototypeRef": "de-rail:br-01",
+          "prototypeRef": "de-rail:br-01-frueh",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -27158,7 +27274,10 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "01 066",
+          "powered": true,
+          "vmaxKmh": 120
         }
       ],
       "src": "minitrix-neuheiten-2022",
@@ -27167,7 +27286,11 @@
         "units[0].digital.functions": "trix-16016",
         "units[0].digital.protocols": "trix-16016",
         "units[0].digital.decoder": "trix-16016",
-        "units[0].lighting": "minitrix-einzelrecherche"
+        "units[0].lighting": "minitrix-einzelrecherche",
+        "units[0].prototypeRef": "dq13-16016",
+        "units[0].runningNumber": "dq13-16016",
+        "units[0].powered": "dq13-16016",
+        "units[0].vmaxKmh": "dq13-01"
       },
       "docs": [
         "trix-anleitung-16016"

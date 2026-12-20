@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-13 · 20.12.2026
+
+[Artikelbelege und technische Quellen](DQ-13.md) für 37 Modelle. Fleischmann-Ersatzteile ergänzen die Betriebsnummern. Märklin und Minitrix belegen Tender, Windleitbleche und Farbvarianten. Baulos, Feuerung und Umbauzustand bestimmen die technische Zuordnung.
+
 ## DQ-12 · 20.12.2026
 
 [Artikel, Bauserien, Umbauten und Dachausführungen](DQ-12.md). de-rail, rail-plus, h0-maerklin, n-fleischmann und n-minitrix tragen Revision 2026.12.20.11. Fahrzeugchroniken und Betreiberangaben klären Umzeichnungen. Bei mehrfach belegten Artikelnummern gilt der Katalog der konkreten Auflage. Angaben zur Dachform sind nach Betriebszustand zu prüfen.

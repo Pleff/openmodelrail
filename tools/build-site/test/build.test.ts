@@ -286,3 +286,32 @@ test("DQ-13: preserve steam profiles, tender axles, deflectors and model colors"
   assert.notEqual(colors.get("38205"), colors.get("38206"));
   assert.notEqual(colors.get("39760"), colors.get("39761"));
 });
+
+test("DQ-14: render Lok 2000 profiles and preserve operator and advertising colors", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const articles = catalogs("vehicles").flatMap(c => c.articles);
+  const colors = new Map<string, string>();
+  for (const id of ["ch-at-rail:re-460", "rail-plus:re-465"]) {
+    const prototype = prototypes.find(p => p.id === id);
+    assert.ok(prototype.appearance && prototype.livery && prototype.silhouette.bodyPath);
+    assert.equal(prototype.silhouette.wheels.length, 4);
+    assert.equal(prototype.powerKw, id === "rail-plus:re-465" ? 6400 : 6100);
+    if (id === "ch-at-rail:re-460") assert.ok(!prototype.aliases.includes("Re 465"));
+    for (const article of articles.filter(a => a.units?.[0]?.prototypeRef === id)) {
+      const unit = article.units[0];
+      const visual = resolveVehicleVisual({ prototype, unit, article });
+      assert.ok(visual.isPrototypeSpecific, article.id);
+      assert.equal(visual.appearance.pantographStyle, "SINGLE_ARM");
+      assert.equal(visual.appearance.pantographs?.length, 2);
+      assert.equal(visual.appearance.wheels?.length, 4);
+      assert.equal(visual.livery.body, (unit.livery ?? prototype.livery).body, article.id);
+      assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, article.id);
+      colors.set(article.article, visual.livery.body);
+    }
+  }
+  assert.equal(colors.get("731321"), colors.get("39462"));
+  assert.equal(colors.get("731401"), colors.get("12387"));
+  const examples = ["731401", "731321", "731318", "16761", "16762", "16763"];
+  assert.ok(examples.every(n => colors.has(n)));
+  assert.equal(new Set(examples.map(n => colors.get(n))).size, examples.length);
+});

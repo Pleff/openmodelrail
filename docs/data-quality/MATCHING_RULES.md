@@ -54,3 +54,7 @@ Bei jeder Abspaltung oder Ergänzung einer Variante die drei Felder **appearance
 ## DQ-13 · Schnellzugdampfloks
 
 Die vollständige Betriebsnummer einschließlich führender Nullen erhalten. Bei der 01 zuerst Zylinderzahl und Tenderachsen prüfen, dann Baulos, Kessel, Feuerung und Windleitbleche. Witte-Bleche allein belegen keinen Neubaukessel. DR 01 2xxx, DR 01 05xx, DB 001 und DB 012 getrennt behandeln. Für Museumsloks den Betreiber im dargestellten Jahr prüfen. [Belege](DQ-13.md)
+
+## DQ-14 · Lok 2000
+
+SBB Re 460 und BLS Re 465 anhand der vollständigen Baureihe und des Betreibers trennen. Die BLS-Lok hat eine eigene technische Identität. Werbemotive und der grüne BLS-Refit werden am Modell abgebildet. Bei abweichenden Angaben zur Geschwindigkeit den Betriebswert und bei der Leistung den Dauerwert bevorzugen. [Belege](DQ-14.md)

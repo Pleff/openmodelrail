@@ -2079,3 +2079,38 @@ test("DQ-13: distinguish BR 01, DR reconstructions and three-cylinder engines", 
   }
   assert.equal(expected.size, 0);
 });
+
+test("DQ-14: separate SBB Re 460 from BLS Re 465 and verify model equipment", () => {
+  const sbb = new Set([
+    16761, 16762, 16763, 16764, 39463, 39469, 731300, 731319, 731370, 731399,
+    731402, 731472, 731501, 731571, 7560012, 7560050, 7560053, 7570012, 7570050, 7570053,
+  ]);
+  const bls = new Set([12387, 39462, 731318, 731321, 731391, 731398, 731401, 731471, 7560013, 7560083, 7570013, 7570083]);
+  for (const catalog of ["h0-maerklin", "n-minitrix", "n-fleischmann"]) {
+    const file = path.join(REPO_ROOT, "data", "vehicles", catalog + ".omrail.json");
+    const { articles, sources } = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const a of articles) {
+      const n = Number(a.article);
+      if (!sbb.has(n) && !bls.has(n)) continue;
+      const isBls = bls.has(n);
+      const u = a.units[0];
+      assert.equal(u.prototypeRef, isBls ? "rail-plus:re-465" : "ch-at-rail:re-460", a.id);
+      assert.deepEqual(u.railways, [isBls ? "BLS" : "SBB"], a.id);
+      assert.equal(u.vmaxKmh, isBls ? 160 : 200, a.id);
+      assert.equal(u.powered, true, a.id);
+      assert.match(u.runningNumber, isBls ? /^465 \d{3}-\d$/ : /^460 \d{3}(-\d)?$/, a.id);
+      for (const field of ["prototypeRef", "runningNumber", "railways", "powered", "vmaxKmh"]) {
+        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
+      }
+      if (u.digital.decoder === "PREPARED") {
+        assert.equal(u.digital.interface, [16761, 16762].includes(n) ? "mTc14" : "NEM651", a.id);
+        assert.ok(sources[a.prov["units[0].digital.interface"]]?.url, a.id);
+      }
+      if (n === 39469) assert.equal(u.runningNumber, "460 104");
+      if (n === 16764) assert.equal(u.runningNumber, "460 118-3");
+      sbb.delete(n);
+      bls.delete(n);
+    }
+  }
+  assert.equal(sbb.size + bls.size, 0);
+});

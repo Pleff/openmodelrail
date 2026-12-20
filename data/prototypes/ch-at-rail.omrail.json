@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.9",
+  "revision": "2026.12.20.13",
   "kind": "prototype-catalog",
   "id": "ch-at-rail",
   "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
@@ -32,6 +32,11 @@
       "type": "OTHER",
       "title": "ÖBB Produktion – Datenblatt 1016",
       "url": "https://produktion.oebb.at/dam/jcr%3Aeef430ce-a2bb-48a5-bcb3-a928dcb4f7fb/Datenblatt_Tfz_1016.pdf#page=1"
+    },
+    "dq14-sbb": {
+      "type": "OTHER",
+      "title": "Umweltbundesamt – Technische Daten der Lok 2000, betriebliche Höchstgeschwindigkeit der SBB",
+      "url": "https://www.umweltbundesamt.de/system/files/medien/461/publikationen/4441.pdf#page=131"
     }
   },
   "prototypes": [
@@ -456,15 +461,14 @@
       "code": "re-460",
       "class": "Re 460",
       "aliases": [
-        "Lok 2000",
-        "Re 465"
+        "Lok 2000"
       ],
       "name": "Hochleistungs-Elektrolokomotive SBB Re 460 („Lok 2000“)",
       "kind": "LOCO",
       "traction": "ELECTRIC",
       "axleFormula": "Bo'Bo'",
       "lengthMm": 18500,
-      "vmaxKmh": 230,
+      "vmaxKmh": 200,
       "powerKw": 6100,
       "weightTonnes": 84,
       "builtFrom": 1991,
@@ -474,13 +478,12 @@
         "VI"
       ],
       "railways": [
-        "SBB",
-        "BLS"
+        "SBB"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
         "widthMm": 3000,
-        "heightMm": 4310,
+        "heightMm": 4300,
         "frontSlope": 0.1,
         "splitHeight": 0.14,
         "pantographs": [
@@ -574,8 +577,9 @@
           }
         ]
       },
-      "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "src": "dq14-sbb",
+      "certainty": "CONFIRMED",
+      "note": "Betriebliche Höchstgeschwindigkeit bei den SBB. Die 230 km/h im Fahrtypenkatalog beschreiben den Fahrtyp. Zwei Einholmstromabnehmer, bei modernisierten Ausführungen unter anderem von Faiveley."
     },
     {
       "id": "ch-at-rail:ce-6-8-ii",

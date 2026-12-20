@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-14 · 20.12.2026
+
+[SBB Re 460 und BLS Re 465](DQ-14.md) · 32 Modelle geprüft, zehn Fehlverweise korrigiert und Minitrix 16764 neu verknüpft. Beide Vorbild-IDs beibehalten, Re 465 visuell ergänzt. 906 Artikel mit Verweis, 152 verwendete Vorbilder. Format 0.1.0.
+
 ## DQ-13 · 20.12.2026
 
 [BR 01, 01.5 und 01.10](DQ-13.md) · 29 bisherige Verweise geprüft, davon 23 geändert. Acht neue Verweise, neun neue Vorbilder, 37 Betriebsnummern und Antriebsangaben. Vier Betreiber und neun Geschwindigkeiten korrigiert. 905 verknüpfte Artikel, 152 verwendete Vorbilder. Format 0.1.0.

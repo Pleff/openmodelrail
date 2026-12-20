@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-14 · 20.12.2026
+
+[Artikelbelege und technische Quellen](DQ-14.md) für 32 Modelle. Für die Betriebsgeschwindigkeit zählen die Angaben des Umweltbundesamts zur SBB und das Flottenblatt der BLS. HEROS unterscheidet Dauer- und Stundenleistung. Drei Minitrix-Anleitungen belegen die Schnittstellen.
+
 ## DQ-13 · 20.12.2026
 
 [Artikelbelege und technische Quellen](DQ-13.md) für 37 Modelle. Fleischmann-Ersatzteile ergänzen die Betriebsnummern. Märklin und Minitrix belegen Tender, Windleitbleche und Farbvarianten. Baulos, Feuerung und Umbauzustand bestimmen die technische Zuordnung.

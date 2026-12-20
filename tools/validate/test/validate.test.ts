@@ -1926,3 +1926,56 @@ test("DQ-10: Taurus references, operating numbers and decoder interfaces", () =>
   }
   assert.equal(reviewed.size, 39);
 });
+
+test("DQ-11: distinguish E 93, Vectron AC, MS fleets and national variants", () => {
+  const groups: Record<string, number[]> = {
+    "de-rail:br-193-db": [16831, 39197, 39329, 39330, 739277, 739311, 739317, 739347, 739391, 739397],
+    "de-rail:br-193-sbb": [16832, 39199, 739283, 739291, 739319, 739353, 739361, 739389, 7560027, 7570027],
+    "de-rail:e-93": [16931, 16932, 16933, 37873],
+    "rail-plus:rh-1293": [39198, 739314, 739394],
+    "de-rail:br-193": [39332, 39335, 739278, 739279, 739282, 739284, 739290, 739306, 739309, 739312, 739318, 739348, 739349, 739352, 739354, 739360, 739376, 739392, 739398, 739399, 7560011, 7560056, 7560094, 7570011, 7570056, 7570094],
+    "rail-plus:rh-383": [39333, 739315, 739395],
+    "rail-plus:re-475": [39334, 7560010, 7570010],
+    "rail-plus:pkp-370": [39336],
+    "de-rail:br-193-ac": [39337],
+    "rail-plus:rh-1293-a60": [739281, 739351],
+    "de-rail:br-193-hupac": [739285, 739310, 739316, 739355, 739390, 739396],
+    "rail-plus:rh-471-5": [739308, 739378],
+    "de-rail:br-193-xload": [7560048, 7560074, 7560088, 7560107, 7570048, 7570074, 7570088, 7570107],
+    "rail-plus:pkp-370-ic": [7560093, 7570093],
+    "rail-plus:rh-1293-a41": [7560101, 7570101],
+  };
+  const expected = new Map(Object.entries(groups).flatMap(([id, numbers]) =>
+    numbers.map(n => [n, id] as const)));
+  for (const catalog of ["h0-maerklin", "n-minitrix", "n-fleischmann"]) {
+    const file = path.join(REPO_ROOT, "data", "vehicles", catalog + ".omrail.json");
+    const { articles, sources } = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const a of articles) {
+      const n = Number(a.article);
+      if (!expected.has(n)) continue;
+      const u = a.units[0];
+      assert.equal(u.prototypeRef, expected.get(n), a.id);
+      expected.delete(n);
+      assert.equal(u.powered, true, a.id);
+      assert.ok(u.runningNumber, a.id);
+      for (const field of ["runningNumber", "prototypeRef", "powered"]) {
+        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
+      }
+      if ([37873, 16931].includes(n)) {
+        assert.equal(u.runningNumber, "193 008-0");
+        assert.equal(u.vmaxKmh, 70);
+      }
+      if (u.prototypeRef === "de-rail:br-193-db") assert.equal(u.vmaxKmh, 160);
+      if (n === 739390) assert.equal(u.runningNumber, "193 492-6");
+      if (n === 739389) assert.equal(u.runningNumber, "193 521-2");
+      if (catalog === "n-fleischmann") {
+        assert.equal(u.lengthMm, 119, a.id);
+        const sound = n >= 7570000 || (n >= 739347 && n <= 739399);
+        assert.equal(u.digital.decoder, sound ? "INSTALLED" : "PREPARED", a.id);
+        assert.equal(u.digital.sound === "INSTALLED", sound, a.id);
+        assert.equal(u.digital.protocols?.includes("DCC") ?? false, sound, a.id);
+      }
+    }
+  }
+  assert.deepEqual([...expected.keys()], []);
+});

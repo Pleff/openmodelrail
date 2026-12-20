@@ -26,11 +26,15 @@
 
 ## DQ-10
 
-[DQ-10 abgeschlossen](DQ-10.md). Dach der RailAdventure 190 311, neun Mindestradien, Digitalausrüstung von 781874, Tasten von 39872 und Serienstand des Paares 7560091/7570091 nachprüfen. 33 ältere Vorbilder in rail-plus ohne Silhouette.
+[DQ-10 abgeschlossen](DQ-10.md). Dach der RailAdventure 190 311, neun Mindestradien, Digitalausrüstung von 781874, Tasten von 39872 und Serienstand des Paares 7560091/7570091 nachprüfen. Nach DQ-10 fehlten in rail-plus 33 Silhouetten.
 
 ## DQ-11
 
-Die 61 Verweise auf de-rail:br-193 prüfen. Siemens Vectron nach Stromsystem und Landesausführung abgrenzen. PKP 370 einschließlich 39336, 7560093 und 7570093 berücksichtigen und bei Varianten alle drei visuellen Felder übernehmen.
+[DQ-11 abgeschlossen](DQ-11.md). Sieben konkrete Geschwindigkeiten für 13 Modelle und die Auslieferungsstände der angekündigten Modelle nachprüfen. 32 ältere Vorbilder in rail-plus ohne Silhouette.
+
+## DQ-12
+
+Die 50 Verweise auf de-rail:br-218 prüfen. Vorserie, Serienlose, Umbauten und Umzeichnungen von benachbarten V-160-Bauarten abgrenzen. Dachdetails und Farbgebung mit den jeweiligen Betriebszuständen abgleichen. Alle drei visuellen Felder bei Varianten mitführen.
 
 ## DQ-02
 
@@ -38,7 +42,7 @@ Die 61 Verweise auf de-rail:br-193 prüfen. Siemens Vectron nach Stromsystem und
 
 ## DQ-03
 
-**Abdeckung und Klassifikation.** 2.011 Artikel ohne Verweis, darunter 358 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
+**Abdeckung und Klassifikation.** 1.997 Artikel ohne Verweis, darunter 344 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
 
 ## DQ-01
 

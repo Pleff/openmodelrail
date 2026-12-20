@@ -42,3 +42,7 @@ Bei jeder Abspaltung oder Ergänzung einer Variante die drei Felder **appearance
 ## Siemens Taurus
 
 [Stromsystem und Fahrzeuggeschichte](DQ-10.md) vor Betreiber und Lackierung prüfen. Die Nummer 182.5 bleibt auch bei DB Netz und MÁV-START eine Mietloknummer. 1216 allein belegt keine ÖBB-Zugehörigkeit. Ein zusätzlicher Stromabnehmer belegt kein zusätzliches Stromsystem. Decoderbuchsen für Analog- und Soundvarianten getrennt prüfen.
+
+## Historische 193 und Siemens Vectron
+
+[Epoche, Achsfolge und Betriebsnummer](DQ-11.md) gemeinsam prüfen. Die DB 193 008-0 ist die frühere E 93 08. Bei Vectron zwischen AC und MS, Länderpaket und Zulassungsstand unterscheiden. Die Nummer 370 kann auch einen Taurus bezeichnen. Mietbetreiber und Baureihe getrennt prüfen. Bei Cargo-Lackierungen die aufgelöste Modellfarbe im Portal prüfen.

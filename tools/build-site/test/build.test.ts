@@ -191,3 +191,36 @@ test("Taurus variants render with the correct number of single-arm pantographs",
     }
   }
 });
+
+test("DQ-11: render historic 193 and Vectron variants with matching roofs", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const articles = catalogs("vehicles").flatMap(c => c.articles);
+  const variants = ["br-193-db", "br-193-sbb", "e-93", "rh-1293", "br-193", "rh-383", "re-475", "pkp-370", "br-193-ac", "rh-1293-a60", "br-193-hupac", "rh-471-5", "br-193-xload", "pkp-370-ic", "rh-1293-a41"];
+  for (const code of variants) {
+    const prototype = prototypes.find(p => p.code === code);
+    assert.ok(prototype?.appearance && prototype.livery?.body && prototype.silhouette?.bodyPath, code);
+    const article = articles.find(a => a.units?.[0]?.prototypeRef === prototype.id);
+    assert.ok(article, code);
+    const visual = resolveVehicleVisual({ prototype, unit: article.units[0], article });
+    const historic = code === "e-93";
+    const count = historic || code === "br-193-ac" ? 2 : 4;
+    assert.ok(visual.isPrototypeSpecific, code);
+    assert.equal(visual.appearance.bodyStyle, historic ? "CROCODILE" : "MODERN", code);
+    assert.equal(visual.appearance.wheels?.length, historic ? 6 : 4, code);
+    assert.equal(visual.appearance.pantographStyle, historic ? "DIAMOND" : "SINGLE_ARM", code);
+    assert.equal(visual.appearance.pantographs?.length, count, code);
+    if (!historic) {
+      const roof = prototype.silhouette.detailPaths.filter((s: string) => /L \d+ 9 /.test(s));
+      assert.equal(roof.length, count, code);
+    }
+    assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, code);
+  }
+  for (const article of articles.filter(a => [739315, 39333, 39336, 39337, 7560010, 7560074, 7570088].includes(Number(a.article)))) {
+    const unit = article.units[0];
+    const prototype = prototypes.find(p => p.id === unit.prototypeRef);
+    const visual = resolveVehicleVisual({ prototype, unit, article });
+    assert.ok(unit.livery?.body, article.id);
+    assert.equal(visual.livery.body, unit.livery.body, article.id);
+    assert.notEqual(visual.livery.label, "Cargo Rot", article.id);
+  }
+});

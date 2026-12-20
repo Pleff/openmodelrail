@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.9",
+  "revision": "2026.12.20.10",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6334,6 +6334,104 @@
       "title": "Märklin 39872 – 182 503-3",
       "maker": "Märklin",
       "url": "https://www.marklin.com/products/details/article/39872?cHash=ecd9cfc4a31847a271e6df97aa16c28b"
+    },
+    "vectron-bauart": {
+      "type": "DERIVED",
+      "title": "Geschwindigkeit aus der technisch abgegrenzten Ausführung gemäß prototypeRef (DQ-11)"
+    },
+    "dq11-37873": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 37873 – 193 008-0",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/37873"
+    },
+    "dq11-39197": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39197 – 193 310",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39197"
+    },
+    "dq11-39198": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39198 – 1293 011",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39198"
+    },
+    "dq11-39199": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39199 – 193 524",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39199"
+    },
+    "dq11-39329": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39329 – 193 352",
+      "maker": "Märklin",
+      "url": "https://www.mein-mbs.de/Alle-Artikel/Sortiment/Triebfahrzeuge/Elektrolokomotiven/H0---E-Lok-BR-193-DB-AG-Ep-VI---AC-Sound-39329-Maerklin.aspx"
+    },
+    "dq11-39330": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39330 – 193 343",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39330"
+    },
+    "dq11-39332": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39332 – X4 E – 643",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39332"
+    },
+    "dq11-39333": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39333 – 383 006-4",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39333"
+    },
+    "dq11-39334": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39334 – 475 417",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39334"
+    },
+    "dq11-39335": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39335 – 193 733-3",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39335"
+    },
+    "vmax-733": {
+      "type": "OTHER",
+      "title": "Vectron – Geschwindigkeit NS",
+      "url": "https://railwiki.nl/index.php/Baureihe_193"
+    },
+    "dq11-39336": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39336 – 370 057",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39336"
+    },
+    "dq11-39337": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39337 – 193 061-9",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39337"
+    },
+    "nummer-39337": {
+      "type": "OTHER",
+      "title": "StarRail – 193 061-9",
+      "url": "https://www.starrail.ch/de/m%C3%A4rklin_39337.html"
     }
   },
   "articles": [
@@ -9437,7 +9535,7 @@
       "name": "Elektrolokomotive Baureihe 193",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193",
+          "prototypeRef": "de-rail:e-93",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -9451,7 +9549,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -9461,10 +9560,29 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "193 008-0",
+          "powered": true,
+          "vmaxKmh": 70,
+          "livery": {
+            "body": "#354c39",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "DB Chromoxidgrün"
           }
         }
       ],
-      "src": "maerklin-37873"
+      "src": "maerklin-37873",
+      "prov": {
+        "units[0].runningNumber": "dq11-37873",
+        "units[0].prototypeRef": "dq11-37873",
+        "units[0].powered": "dq11-37873",
+        "units[0].vmaxKmh": "vectron-bauart",
+        "units[0].lighting.technology": "dq11-37873",
+        "units[0].livery": "dq11-37873"
+      }
     },
     {
       "id": "h0-maerklin:37931",
@@ -14102,7 +14220,7 @@
       "name": "Elektrolokomotive Baureihe 193",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193",
+          "prototypeRef": "de-rail:br-193-db",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -14116,7 +14234,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -14126,10 +14245,20 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "193 310",
+          "powered": true,
+          "vmaxKmh": 160
         }
       ],
-      "src": "maerklin-39197"
+      "src": "maerklin-39197",
+      "prov": {
+        "units[0].runningNumber": "dq11-39197",
+        "units[0].prototypeRef": "dq11-39197",
+        "units[0].powered": "dq11-39197",
+        "units[0].vmaxKmh": "vectron-bauart",
+        "units[0].lighting.technology": "dq11-39197"
+      }
     },
     {
       "id": "h0-maerklin:39198",
@@ -14151,7 +14280,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -14161,12 +14291,19 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "1293 011",
+          "prototypeRef": "rail-plus:rh-1293",
+          "powered": true
         }
       ],
       "src": "maerklin-39198",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vectron-bauart",
+        "units[0].runningNumber": "dq11-39198",
+        "units[0].prototypeRef": "dq11-39198",
+        "units[0].powered": "dq11-39198",
+        "units[0].lighting.technology": "dq11-39198"
       }
     },
     {
@@ -14175,7 +14312,7 @@
       "name": "Elektrolokomotive Baureihe 193",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193",
+          "prototypeRef": "de-rail:br-193-sbb",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -14189,7 +14326,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -14199,10 +14337,20 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "193 524",
+          "powered": true,
+          "vmaxKmh": 160
         }
       ],
-      "src": "maerklin-39199"
+      "src": "maerklin-39199",
+      "prov": {
+        "units[0].runningNumber": "dq11-39199",
+        "units[0].prototypeRef": "dq11-39199",
+        "units[0].powered": "dq11-39199",
+        "units[0].vmaxKmh": "vectron-bauart",
+        "units[0].lighting.technology": "dq11-39199"
+      }
     },
     {
       "id": "h0-maerklin:39216",
@@ -14735,7 +14883,7 @@
       "name": "Elektrolokomotive Baureihe 193",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193",
+          "prototypeRef": "de-rail:br-193-db",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -14759,10 +14907,19 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "193 352",
+          "powered": true,
+          "vmaxKmh": 160
         }
       ],
-      "src": "maerklin-39329"
+      "src": "maerklin-39329",
+      "prov": {
+        "units[0].runningNumber": "dq11-39329",
+        "units[0].prototypeRef": "dq11-39329",
+        "units[0].powered": "dq11-39329",
+        "units[0].vmaxKmh": "vectron-bauart"
+      }
     },
     {
       "id": "h0-maerklin:39330",
@@ -14770,7 +14927,7 @@
       "name": "Elektrolokomotive Baureihe 193",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193",
+          "prototypeRef": "de-rail:br-193-db",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -14784,7 +14941,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -14794,10 +14952,20 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "193 343",
+          "powered": true,
+          "vmaxKmh": 160
         }
       ],
-      "src": "maerklin-39330"
+      "src": "maerklin-39330",
+      "prov": {
+        "units[0].runningNumber": "dq11-39330",
+        "units[0].prototypeRef": "dq11-39330",
+        "units[0].powered": "dq11-39330",
+        "units[0].vmaxKmh": "vectron-bauart",
+        "units[0].lighting.technology": "dq11-39330"
+      }
     },
     {
       "id": "h0-maerklin:39331",
@@ -14843,7 +15011,7 @@
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
-            "Vectron"
+            "Mercitalia Rail"
           ],
           "eras": [
             "VI"
@@ -14853,7 +15021,8 @@
           "lighting": {
             "headlights": "DUAL",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -14863,10 +15032,28 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "X4 E – 643",
+          "powered": true,
+          "livery": {
+            "body": "#25282b",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "MRCE Schwarz"
           }
         }
       ],
-      "src": "maerklin-39332"
+      "src": "maerklin-39332",
+      "prov": {
+        "units[0].runningNumber": "dq11-39332",
+        "units[0].prototypeRef": "dq11-39332",
+        "units[0].powered": "dq11-39332",
+        "units[0].lighting.technology": "dq11-39332",
+        "units[0].railways": "dq11-39332",
+        "units[0].livery": "dq11-39332"
+      }
     },
     {
       "id": "h0-maerklin:39333",
@@ -14877,7 +15064,7 @@
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
-            "Vectron"
+            "CD Cargo"
           ],
           "eras": [
             "VI"
@@ -14887,7 +15074,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -14897,10 +15085,31 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "383 006-4",
+          "prototypeRef": "rail-plus:rh-383",
+          "powered": true,
+          "vmaxKmh": 160,
+          "livery": {
+            "body": "#19478a",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#59b8de",
+            "label": "ČD Cargo Blau"
           }
         }
       ],
-      "src": "maerklin-39333"
+      "src": "maerklin-39333",
+      "prov": {
+        "units[0].runningNumber": "dq11-39333",
+        "units[0].prototypeRef": "dq11-39333",
+        "units[0].powered": "dq11-39333",
+        "units[0].vmaxKmh": "vectron-bauart",
+        "units[0].lighting.technology": "dq11-39333",
+        "units[0].railways": "dq11-39333",
+        "units[0].livery": "dq11-39333"
+      }
     },
     {
       "id": "h0-maerklin:39334",
@@ -14911,18 +15120,19 @@
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
-            "BLS"
+            "BLS Cargo"
           ],
           "eras": [
             "VI"
           ],
           "lengthMm": 219,
-          "vmaxKmh": 200,
+          "vmaxKmh": 160,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -14932,12 +15142,29 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "475 417",
+          "prototypeRef": "rail-plus:re-475",
+          "powered": true,
+          "livery": {
+            "body": "#bcc4ca",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#93bc3f",
+            "label": "BLS Cargo Silber und Grün"
           }
         }
       ],
       "src": "maerklin-39334",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vectron-bauart",
+        "units[0].runningNumber": "dq11-39334",
+        "units[0].prototypeRef": "dq11-39334",
+        "units[0].powered": "dq11-39334",
+        "units[0].lighting.technology": "dq11-39334",
+        "units[0].railways": "dq11-39334",
+        "units[0].livery": "dq11-39334"
       }
     },
     {
@@ -14960,7 +15187,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -14970,10 +15198,29 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "193 733-3",
+          "powered": true,
+          "vmaxKmh": 200,
+          "livery": {
+            "body": "#ffc529",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#225387",
+            "label": "NS Gelb und Blau"
           }
         }
       ],
-      "src": "maerklin-39335"
+      "src": "maerklin-39335",
+      "prov": {
+        "units[0].runningNumber": "dq11-39335",
+        "units[0].prototypeRef": "dq11-39335",
+        "units[0].powered": "dq11-39335",
+        "units[0].vmaxKmh": "vmax-733",
+        "units[0].lighting.technology": "dq11-39335",
+        "units[0].livery": "dq11-39335"
+      }
     },
     {
       "id": "h0-maerklin:39336",
@@ -14984,7 +15231,7 @@
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
-            "PKP"
+            "PKP Cargo"
           ],
           "eras": [
             "VI"
@@ -14994,7 +15241,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -15004,10 +15252,31 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "370 057",
+          "prototypeRef": "rail-plus:pkp-370",
+          "powered": true,
+          "vmaxKmh": 160,
+          "livery": {
+            "body": "#224b87",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#79ab47",
+            "label": "PKP Cargo Blau"
           }
         }
       ],
-      "src": "maerklin-39336"
+      "src": "maerklin-39336",
+      "prov": {
+        "units[0].runningNumber": "dq11-39336",
+        "units[0].prototypeRef": "dq11-39336",
+        "units[0].powered": "dq11-39336",
+        "units[0].vmaxKmh": "vectron-bauart",
+        "units[0].lighting.technology": "dq11-39336",
+        "units[0].railways": "dq11-39336",
+        "units[0].livery": "dq11-39336"
+      }
     },
     {
       "id": "h0-maerklin:39337",
@@ -15015,11 +15284,11 @@
       "name": "Elektrolokomotive Baureihe 193",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193",
+          "prototypeRef": "de-rail:br-193-ac",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
-            "SBB"
+            "SBB Cargo"
           ],
           "eras": [
             "VI"
@@ -15029,7 +15298,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -15039,10 +15309,30 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "193 061-9",
+          "powered": true,
+          "vmaxKmh": 160,
+          "livery": {
+            "body": "#cc252e",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#244682",
+            "label": "SBB Cargo Rot und Blau"
           }
         }
       ],
-      "src": "maerklin-39337"
+      "src": "maerklin-39337",
+      "prov": {
+        "units[0].runningNumber": "nummer-39337",
+        "units[0].prototypeRef": "dq11-39337",
+        "units[0].powered": "dq11-39337",
+        "units[0].vmaxKmh": "vectron-bauart",
+        "units[0].lighting.technology": "dq11-39337",
+        "units[0].railways": "dq11-39337",
+        "units[0].livery": "dq11-39337"
+      }
     },
     {
       "id": "h0-maerklin:39338",

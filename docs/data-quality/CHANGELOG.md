@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-11 · 20.12.2026
+
+[83 Modelle geprüft](DQ-11.md). 39 Verweise korrigiert, 14 neu gesetzt und zwölf Vorbilder ergänzt. 13 neue Silhouetten einschließlich ÖBB 1293. Zehn Analog- und Soundpaare berichtigt. Keine Setaufteilungen. 8.548 fehlende Modellfeldwerte (177 weniger als DQ-10, 620 weniger als zur Baseline). 463 fehlende Vorbildfeldwerte (37 mehr als DQ-10, 123 mehr als zur Baseline bei 40 weiteren Vorbildern).
+
 ## DQ-10 · 20.12.2026
 
 [39 Taurus-Modelle geprüft](DQ-10.md). 14 Verweise korrigiert, elf neu gesetzt und acht Vorbilder ergänzt. Neun neue Silhouetten einschließlich ÖBB 1216. Keine Setaufteilungen. 8.725 fehlende Modellfeldwerte (88 weniger als DQ-09, 443 weniger als zur Baseline). 426 fehlende Vorbildfeldwerte (20 mehr als DQ-09, 86 mehr als zur Baseline bei 28 weiteren Vorbildern).

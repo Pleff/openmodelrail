@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.9",
+  "revision": "2026.12.20.10",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -130,6 +130,41 @@
       "type": "OTHER",
       "title": "alex 183 002-5 – Fahrzeugdaten und Bild",
       "url": "https://hellertal.startbilder.de/name/galerie/kategorie/deutschland~e-loks~br-183-siemens-es64u4-g.html"
+    },
+    "e-93-serie": {
+      "type": "OTHER",
+      "title": "Loco-Info – E 93 01–04 und 05–18",
+      "url": "https://www.loco-info.com/locomotive/13023?t=Type"
+    },
+    "vectron-br-193": {
+      "type": "OTHER",
+      "title": "BR 193 – Siemens Vectron, Varianten",
+      "url": "https://de.wikipedia.org/wiki/Siemens_Vectron"
+    },
+    "vectron-br-193-db": {
+      "type": "MANUFACTURER",
+      "title": "BR 193 DB Cargo – Siemens Mobility, Flottenbestellung",
+      "url": "https://press.siemens.com/global/en/pressrelease/siemens-signs-framework-contract-100-locomotives-deutsche-bahn-0"
+    },
+    "vectron-br-193-ac": {
+      "type": "MANUFACTURER",
+      "title": "BR 193 AC – Siemens Mobility, Flottenbestellung",
+      "url": "https://press.siemens.com/ch/de/pressemitteilung/reichmuth-bestellt-35-vectron-lokomotiven-fuer-sbb-cargo"
+    },
+    "vectron-br-193-sbb": {
+      "type": "OTHER",
+      "title": "BR 193 SBB Cargo International – Passion Train, SBB-Flottenübersicht",
+      "url": "https://www.passiontrain.ch/cff-cargo-br-193/"
+    },
+    "vectron-br-193-xload": {
+      "type": "OTHER",
+      "title": "BR 193 SBB XLoad – Passion Train, SBB-Flottenübersicht",
+      "url": "https://www.passiontrain.ch/cff-cargo-br-193/"
+    },
+    "vectron-br-193-hupac": {
+      "type": "OTHER",
+      "title": "BR 193 Hupac – TrainsDepot, Hupac 490–497",
+      "url": "https://www.trainsdepot.org/de/vehicle/1082/class-193-490-497-vectron-ms"
     }
   },
   "prototypes": [
@@ -1586,29 +1621,33 @@
       "id": "de-rail:br-193",
       "code": "br-193",
       "class": "BR 193",
-      "aliases": [
-        "Vectron",
-        "BR 193 MS",
-        "BR 193 AC"
-      ],
-      "name": "Universallokomotive Siemens Vectron (BR 193)",
+      "name": "Siemens Vectron MS – BR 193",
       "kind": "LOCO",
       "traction": "ELECTRIC",
       "axleFormula": "Bo'Bo'",
       "lengthMm": 18980,
-      "vmaxKmh": 200,
       "powerKw": 6400,
-      "weightTonnes": 87,
+      "aliases": [
+        "Vectron",
+        "BR 193 MS"
+      ],
       "builtFrom": 2010,
       "eras": [
         "VI"
       ],
       "railways": [
-        "DB AG",
-        "ÖBB",
-        "SBB",
         "ELL",
-        "MRCE"
+        "MRCE",
+        "SETG",
+        "NS",
+        "ČD",
+        "Lokomotion",
+        "RegioJet",
+        "Siemens",
+        "Rail Force One",
+        "Raillogix",
+        "SBB Cargo International",
+        "Mercitalia Rail"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -1685,6 +1724,8 @@
         "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
         "detailPaths": [
           "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 67 17 L 81 9 L 89 9 L 77 17",
+          "M 133 17 L 119 9 L 111 9 L 123 17",
           "M 160 17 L 146 9 L 138 9 L 150 17",
           "M 26 22 L 46 22 L 46 29 L 26 29 Z",
           "M 154 22 L 174 22 L 174 29 L 154 29 Z",
@@ -1709,8 +1750,8 @@
           }
         ]
       },
-      "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "src": "vectron-br-193",
+      "note": "Mehrsystemausführung für Wechsel- und Gleichspannung. Länderpakete und Zulassung für 160 oder 200 km/h unterscheiden sich. Die Leistung bezieht sich auf Wechselspannung."
     },
     {
       "id": "de-rail:e-94",
@@ -5757,19 +5798,20 @@
     {
       "id": "de-rail:e-93",
       "code": "e-93",
-      "class": "E 93 / BR 193 (alt)",
+      "class": "E 93 05–18 / BR 193 (alt)",
       "aliases": [
-        "E 93"
+        "E 93",
+        "E 93 05–18"
       ],
-      "name": "Schwere Güterzug-Elektrolokomotive DRG E 93",
+      "name": "Schwere Güterzug-Elektrolokomotive E 93, zweite Serie",
       "kind": "LOCO",
       "traction": "ELECTRIC",
       "axleFormula": "Co'Co'",
       "lengthMm": 17700,
-      "vmaxKmh": 65,
-      "powerKw": 2200,
+      "vmaxKmh": 70,
+      "powerKw": 2214,
       "weightTonnes": 117.6,
-      "builtFrom": 1933,
+      "builtFrom": 1937,
       "builtTo": 1939,
       "eras": [
         "II",
@@ -5896,8 +5938,9 @@
           }
         ]
       },
-      "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "src": "e-93-serie",
+      "certainty": "CONFIRMED",
+      "note": "Die hier abgebildete Serie ab E 93 05 lief 70 km/h. E 93 01–04 liefen 65 km/h und wogen 117,2 t. Angegeben ist die Dauerleistung der zweiten Serie."
     },
     {
       "id": "de-rail:v-90",
@@ -8703,6 +8746,613 @@
       },
       "src": "alex-183",
       "note": "Einsystemausführung für 15 kV Wechselspannung. Die Form des Minitrix-Modells ist vereinfacht."
+    },
+    {
+      "id": "de-rail:br-193-db",
+      "code": "br-193-db",
+      "class": "BR 193 DB Cargo",
+      "name": "Siemens Vectron MS – BR 193 DB Cargo",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18980,
+      "vmaxKmh": 160,
+      "powerKw": 6400,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.38,
+          0.62,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#be2028",
+        "secondary": "#333942",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "stripe": "#e9ebed",
+        "label": "Verkehrsrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 67 17 L 81 9 L 89 9 L 77 17",
+          "M 133 17 L 119 9 L 111 9 L 123 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "vectron-br-193-db",
+      "note": "Mehrsystem-Güterlok der DB-Cargo-Beschaffung für den internationalen Verkehr."
+    },
+    {
+      "id": "de-rail:br-193-ac",
+      "code": "br-193-ac",
+      "class": "BR 193 AC",
+      "name": "Siemens Vectron AC – BR 193 AC",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18980,
+      "vmaxKmh": 160,
+      "powerKw": 6400,
+      "weightTonnes": 87,
+      "builtFrom": 2024,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "SBB Cargo"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#cc252e",
+        "secondary": "#333942",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "stripe": "#244682",
+        "label": "SBB Cargo Rot und Blau"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "vectron-br-193-ac",
+      "note": "Wechselstromausführung für die Schweiz, Deutschland und Österreich. Zwei Stromabnehmer. Nummerngruppe 193 051–085."
+    },
+    {
+      "id": "de-rail:br-193-sbb",
+      "code": "br-193-sbb",
+      "class": "BR 193 SBB Cargo International",
+      "name": "Siemens Vectron MS – BR 193 SBB Cargo International",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18980,
+      "vmaxKmh": 160,
+      "powerKw": 6400,
+      "weightTonnes": 90,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "SBB Cargo International"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.38,
+          0.62,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#25427a",
+        "secondary": "#333942",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "stripe": "#e73039",
+        "label": "SBB Cargo International"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 67 17 L 81 9 L 89 9 L 77 17",
+          "M 133 17 L 119 9 L 111 9 L 123 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "vectron-br-193-sbb",
+      "note": "Mehrsystem-Güterloks mit Italienzulassung. Länderpakete je nach Los, darunter D/A/CH/I/NL bei 193 516–535."
+    },
+    {
+      "id": "de-rail:br-193-xload",
+      "code": "br-193-xload",
+      "class": "BR 193 SBB XLoad",
+      "name": "Siemens Vectron MS – BR 193 SBB XLoad",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18980,
+      "vmaxKmh": 160,
+      "powerKw": 6400,
+      "builtFrom": 2024,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "SBB Cargo International"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.38,
+          0.62,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#999ea3",
+        "secondary": "#333942",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "stripe": "#c02e34",
+        "label": "SBB Cargo International XLoad Grau"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 67 17 L 81 9 L 89 9 L 77 17",
+          "M 133 17 L 119 9 L 111 9 L 123 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "vectron-br-193-xload",
+      "note": "Mehrsystemausführung mit XLoad für den alpenquerenden Güterverkehr. Zur 193 451–460 kommen Fahrzeuge mit der Ziffernfolge 7193."
+    },
+    {
+      "id": "de-rail:br-193-hupac",
+      "code": "br-193-hupac",
+      "class": "BR 193 Hupac",
+      "name": "Siemens Vectron MS – BR 193 Hupac",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18980,
+      "vmaxKmh": 160,
+      "powerKw": 6400,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "HUPAC",
+        "BLS Cargo",
+        "SBB Cargo International"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.38,
+          0.62,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#25487b",
+        "secondary": "#333942",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "stripe": "#e9ebed",
+        "label": "Hupac Blau"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 67 17 L 81 9 L 89 9 L 77 17",
+          "M 133 17 L 119 9 L 111 9 L 123 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "vectron-br-193-hupac",
+      "note": "193 490–497 mit Mehrsystemausrüstung für den alpenquerenden Verkehr. Vermietung unter anderem an BLS Cargo."
     }
   ]
 }

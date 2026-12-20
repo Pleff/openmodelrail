@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.9",
+  "revision": "2026.12.20.10",
   "kind": "prototype-catalog",
   "id": "rail-plus",
   "name": "Baureihen aus den Fahrzeugkatalogen – Ergänzungen",
@@ -130,8 +130,8 @@
     },
     "ref-rh-1293": {
       "type": "OTHER",
-      "title": "ÖBB 1293 – technische Daten",
-      "url": "https://de.wikipedia.org/wiki/%C3%96BB_1293"
+      "title": "ÖBB 1293 A35 – ÖBB Produktion, Datenblatt 1293",
+      "url": "https://produktion.oebb.at/dam/jcr%3A6d18c8fa-5078-422d-b7c5-0a865ac08b44/1293_Vectron.pdf#page=1"
     },
     "ref-br-642": {
       "type": "OTHER",
@@ -187,6 +187,41 @@
       "type": "OTHER",
       "title": "Siemens ES64U4 – Ausführungen und Fahrzeuggeschichte",
       "url": "https://de.wikipedia.org/wiki/Siemens_ES64U4"
+    },
+    "vectron-rh-1293-a60": {
+      "type": "OTHER",
+      "title": "ÖBB 1293 A60 – ÖBB Produktion, Datenblatt 1293",
+      "url": "https://produktion.oebb.at/dam/jcr%3A6d18c8fa-5078-422d-b7c5-0a865ac08b44/1293_Vectron.pdf#page=1"
+    },
+    "vectron-rh-1293-a41": {
+      "type": "OTHER",
+      "title": "ÖBB 1293 A41 – ÖBB 1293, Baulose und Länderpakete",
+      "url": "https://de.wikipedia.org/wiki/%C3%96BB_1293"
+    },
+    "vectron-rh-383": {
+      "type": "MANUFACTURER",
+      "title": "ČD Cargo 383 – Siemens Mobility, Flottenbestellung",
+      "url": "https://press.siemens.com/global/en/pressrelease/cd-cargo-orders-five-vectron-locomotives"
+    },
+    "vectron-rh-471-5": {
+      "type": "OTHER",
+      "title": "GYSEV 471.5 – SpotLog, GYSEV 471",
+      "url": "https://spotlog.org/locolist/class/GYSEV/471"
+    },
+    "vectron-re-475": {
+      "type": "MANUFACTURER",
+      "title": "BLS Cargo Re 475 ab 416 – Siemens Mobility, Flottenbestellung",
+      "url": "https://press.siemens.com/global/en/pressrelease/bls-cargo-orders-25-locomotives-siemens-mobility"
+    },
+    "vectron-pkp-370": {
+      "type": "OTHER",
+      "title": "PKP Cargo 370 – PKP Cargo, Bestellung Vectron MS",
+      "url": "https://www.pkpcargo.com/pkp-cargo-kupuje-5-dodatkowych-lokomotyw-vectron-od-siemens-mobility/"
+    },
+    "vectron-pkp-370-ic": {
+      "type": "OTHER",
+      "title": "Cargounit 370 für PKP Intercity – Roco, Cargounit für PKP Intercity",
+      "url": "https://www.eurorailhobbies.com/pdf/Roco/R-7520196.pdf#page=1"
     }
   },
   "prototypes": [
@@ -600,14 +635,125 @@
     {
       "id": "rail-plus:rh-1293",
       "code": "rh-1293",
-      "class": "ÖBB 1293",
-      "name": "Siemens Vectron der ÖBB",
+      "class": "ÖBB 1293 A35",
+      "name": "Siemens Vectron MS – ÖBB 1293 A35",
       "kind": "LOCO",
       "traction": "ELECTRIC",
       "axleFormula": "Bo'Bo'",
-      "src": "ref-rh-1293",
       "lengthMm": 18980,
-      "builtFrom": 2018
+      "vmaxKmh": 160,
+      "powerKw": 6400,
+      "weightTonnes": 90,
+      "builtFrom": 2018,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.38,
+          0.62,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c0262e",
+        "secondary": "#333942",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "stripe": "#e9ebed",
+        "label": "ÖBB Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 67 17 L 81 9 L 89 9 L 77 17",
+          "M 133 17 L 119 9 L 111 9 L 123 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "ref-rh-1293",
+      "note": "15 und 25 kV Wechselspannung sowie 3 kV Gleichspannung. 6.000 kW unter Gleichspannung. Für 011 und 018 gilt der Zulassungsstand 160 km/h im ÖBB-Datenblatt. 047–051 sind dort mit 200 km/h ausgewiesen."
     },
     {
       "id": "rail-plus:br-642",
@@ -1194,6 +1340,854 @@
       },
       "src": "siemens-es64u4",
       "note": "Mehrsystemlokomotiven außerhalb der ÖBB-Serie. ČD 1216 903 stammt von RTS, RailAdventure 190 311 von InRail. Länderausrüstung und Zulassungen können abweichen. Dach schematisch nach ČD 1216 903."
+    },
+    {
+      "id": "rail-plus:rh-1293-a60",
+      "code": "rh-1293-a60",
+      "class": "ÖBB 1293 A60",
+      "name": "Siemens Vectron MS – ÖBB 1293 A60",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18980,
+      "vmaxKmh": 160,
+      "powerKw": 6400,
+      "weightTonnes": 90,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.38,
+          0.62,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c0262e",
+        "secondary": "#333942",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "stripe": "#e9ebed",
+        "label": "ÖBB Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 67 17 L 81 9 L 89 9 L 77 17",
+          "M 133 17 L 119 9 L 111 9 L 123 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "vectron-rh-1293-a60",
+      "note": "1293 173–200 mit Südosteuropa-Paket. 15 und 25 kV Wechselspannung sowie 3 kV Gleichspannung. 6.000 kW unter Gleichspannung."
+    },
+    {
+      "id": "rail-plus:rh-1293-a41",
+      "code": "rh-1293-a41",
+      "class": "ÖBB 1293 A41",
+      "name": "Siemens Vectron MS – ÖBB 1293 A41",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18980,
+      "vmaxKmh": 200,
+      "powerKw": 6400,
+      "builtFrom": 2026,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.38,
+          0.62,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c0262e",
+        "secondary": "#333942",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "stripe": "#e9ebed",
+        "label": "ÖBB Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 67 17 L 81 9 L 89 9 L 77 17",
+          "M 133 17 L 119 9 L 111 9 L 123 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "vectron-rh-1293-a41",
+      "note": "1293 157–172 mit XLoad und Länderpaket für Österreich, Deutschland, Italien, Schweiz, Niederlande und Belgien. Bauartgeschwindigkeit des Loses."
+    },
+    {
+      "id": "rail-plus:rh-383",
+      "code": "rh-383",
+      "class": "ČD Cargo 383",
+      "name": "Siemens Vectron MS – ČD Cargo 383",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18980,
+      "vmaxKmh": 160,
+      "powerKw": 6400,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "CD Cargo"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.38,
+          0.62,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#19478a",
+        "secondary": "#333942",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "stripe": "#59b8de",
+        "label": "ČD Cargo Blau"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 67 17 L 81 9 L 89 9 L 77 17",
+          "M 133 17 L 119 9 L 111 9 L 123 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "vectron-rh-383",
+      "note": "Tschechische Mehrsystemausführung für den internationalen Güterverkehr. Hier 383 003 und 006."
+    },
+    {
+      "id": "rail-plus:rh-471-5",
+      "code": "rh-471-5",
+      "class": "GYSEV 471.5",
+      "name": "Siemens Vectron MS – GYSEV 471.5",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18980,
+      "vmaxKmh": 160,
+      "powerKw": 6400,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "GYSEV"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.38,
+          0.62,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#296544",
+        "secondary": "#333942",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "stripe": "#fbd02d",
+        "label": "GYSEV Grün und Gelb"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 67 17 L 81 9 L 89 9 L 77 17",
+          "M 133 17 L 119 9 L 111 9 L 123 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "vectron-rh-471-5",
+      "note": "Ungarische Mehrsystemausführung 471 501–503. Die Wechselstromloks der Gruppe 471.0 sind technisch eigenständig."
+    },
+    {
+      "id": "rail-plus:re-475",
+      "code": "re-475",
+      "class": "BLS Cargo Re 475 ab 416",
+      "name": "Siemens Vectron MS – BLS Cargo Re 475 ab 416",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18980,
+      "vmaxKmh": 160,
+      "powerKw": 6400,
+      "builtFrom": 2020,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "BLS Cargo"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.38,
+          0.62,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#bcc4ca",
+        "secondary": "#333942",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "stripe": "#93bc3f",
+        "label": "BLS Cargo Silber und Grün"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 67 17 L 81 9 L 89 9 L 77 17",
+          "M 133 17 L 119 9 L 111 9 L 123 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "vectron-re-475",
+      "note": "Zweites Beschaffungslos ab 2020 mit Belgien-Paket. Die früheren Re 475 401–415 sind für 200 km/h ausgelegt."
+    },
+    {
+      "id": "rail-plus:pkp-370",
+      "code": "pkp-370",
+      "class": "PKP Cargo 370",
+      "name": "Siemens Vectron MS – PKP Cargo 370",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18980,
+      "vmaxKmh": 160,
+      "powerKw": 6400,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "PKP Cargo"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.38,
+          0.62,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#224b87",
+        "secondary": "#333942",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "stripe": "#79ab47",
+        "label": "PKP Cargo Blau"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 67 17 L 81 9 L 89 9 L 77 17",
+          "M 133 17 L 119 9 L 111 9 L 123 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "vectron-pkp-370",
+      "note": "Polnische Mehrsystem-Güterlok. Hier 370 057, keine Gleichsetzung mit den Taurus-Lokomotiven der PKP Intercity."
+    },
+    {
+      "id": "rail-plus:pkp-370-ic",
+      "code": "pkp-370-ic",
+      "class": "Cargounit 370 für PKP Intercity",
+      "name": "Siemens Vectron MS – Cargounit 370 für PKP Intercity",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18980,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "PKP Intercity"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.38,
+          0.62,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2a5791",
+        "secondary": "#333942",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "stripe": "#e57a32",
+        "label": "PKP Intercity Adriatic Express"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 67 17 L 81 9 L 89 9 L 77 17",
+          "M 133 17 L 119 9 L 111 9 L 123 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "vectron-pkp-370-ic",
+      "note": "Mehrsystemlok 370 094 von Cargounit im Reisezugdienst. Zulassungsgeschwindigkeit offen."
     }
   ]
 }

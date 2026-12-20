@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-11 · 20.12.2026
+
+[Artikel, Baulose und Quellenkonflikte](DQ-11.md). de-rail, rail-plus, h0-maerklin, n-fleischmann und n-minitrix tragen Revision 2026.12.20.10. Herstellerdaten zu Lieferlosen und Betreiberangaben haben Vorrang vor den möglichen Geschwindigkeiten der Plattform. Bei abweichenden Artikelangaben wurden Herstellerseiten und Betriebsnummern gegengeprüft.
+
 ## DQ-10 · 20.12.2026
 
 [Artikelbelege und technische Abgrenzung](DQ-10.md). Alle sechs Fahrzeug- und Vorbildkataloge tragen Revision 2026.12.20.9. ÖBB-Datenblätter belegen Nennleistungen und Stromsysteme. Modelleigenschaften stammen aus Produktseiten, Anleitungen, Katalogen und ergänzenden Händlerbelegen.

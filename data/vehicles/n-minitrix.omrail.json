@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.5",
+  "revision": "2026.12.20.6",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -6803,6 +6803,72 @@
       "kind": "MANUAL",
       "title": "Trix Anleitung 16131, S. 1",
       "url": "https://static.maerklin.de/damcontent/3b/65/3b651eb85f87b85339f35e7daf5b43111464788697.pdf#page=1"
+    },
+    "dq07-16201": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Minitrix – 16201 · V 200 116",
+      "url": "https://lokwerkstatt.at/wp-content/uploads/2022/02/Minitrix-liste-2022-2-1.pdf#page=32"
+    },
+    "dq07-16225": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Minitrix – 16225 · V 200 002",
+      "url": "https://esper-weissenthurm-shop.mhi.de/PRODUKTE/Diesellokomotive-Baureihe-V-200.htm?ProdNr=MINITRIX_16225&a=article&p=1036"
+    },
+    "dq07-16227": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Minitrix – 16227 · V 200 037",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_16227.html"
+    },
+    "dq07-12321": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Minitrix – 12321 · 221 123-3",
+      "url": "https://www.spur-n-datenbank.de/cb_ergebnis.php?s_hersteller=Minitrix&s_katid=534"
+    },
+    "dq07-16222": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Minitrix – 16222 · 220 012-9",
+      "url": "https://www.spurweite-n.de/ncontent/ndb/ndb-artdetails.asp?DoLog=0&MaxCount=44&Sel_Hersteller_FString=Minitrix&Sel_ORDERBY=Bezeichnung&Sel_Quelle_VString=N14&ShowState=3&ToShow=18"
+    },
+    "dq07-16223": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Minitrix – 16223 · 220 085-5",
+      "url": "https://www.spur-n-datenbank.de/cb_ergebnis.php?s_hersteller=Minitrix&s_katid=533"
+    },
+    "dq07-16226": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Minitrix – 16226 · 220 004-6",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_16226.html"
+    },
+    "dq07-12337": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Minitrix – 12337 · D 220.011",
+      "url": "https://www.spur-n-datenbank.de/cb_ergebnis.php?s_hersteller=Minitrix&s_katid=533"
+    },
+    "fer-12337": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Modellbahn-Fokus – Minitrix 12337",
+      "url": "https://www.modellbahn-fokus.de/product/N/Minitrix/Diesellok/2-276-0-004001-185076-0-de-6-5-2-0-0-0-0-0/index.html"
+    },
+    "dq07-16202": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Minitrix – 16202 · 221 134-0",
+      "url": "https://spur-n.de/minitrix_anleitungen/"
+    },
+    "dq07-extra-16202": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Spurweite N – Minitrix 16202, RTS",
+      "url": "https://www.spurweite-n.de/mobile/m_ndbartdetails.asp?DoLog=0&ID=453078589&LogType=0&MaxCount=64137&Sel_ORDERBY=&ToShow=37902"
     }
   },
   "articles": [
@@ -10760,7 +10826,7 @@
       "name": "Diesellok V 200.1 (Club-Modell)",
       "units": [
         {
-          "prototypeRef": "de-rail:v-200",
+          "prototypeRef": "de-rail:br-221",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -10847,7 +10913,9 @@
                 "role": "WHISTLE"
               }
             ]
-          }
+          },
+          "runningNumber": "V 200 116",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2014",
@@ -10856,7 +10924,10 @@
         "units[0].digital.functions": "trix-16201",
         "units[0].digital.protocols": "trix-16201",
         "units[0].digital.decoder": "trix-16201",
-        "units[0].lighting": "minitrix-einzelrecherche"
+        "units[0].lighting": "minitrix-einzelrecherche",
+        "units[0].prototypeRef": "dq07-16201",
+        "units[0].runningNumber": "dq07-16201",
+        "units[0].powered": "dq07-16201"
       },
       "docs": [
         "trix-anleitung-16201"
@@ -10868,7 +10939,7 @@
       "name": "Diesellokomotive Baureihe V 200",
       "units": [
         {
-          "prototypeRef": "de-rail:v-200",
+          "prototypeRef": "de-rail:v-200-vorserie",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -11036,14 +11107,19 @@
                 "role": "HEADLIGHT"
               }
             ]
-          }
+          },
+          "runningNumber": "V 200 002",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2022",
       "prov": {
         "units[0].digital.functions": "trix-16225",
         "units[0].digital.protocols": "trix-16225",
-        "units[0].digital.decoder": "trix-16225"
+        "units[0].digital.decoder": "trix-16225",
+        "units[0].prototypeRef": "dq07-16225",
+        "units[0].runningNumber": "dq07-16225",
+        "units[0].powered": "dq07-16225"
       },
       "docs": [
         "trix-anleitung-16225"
@@ -11225,7 +11301,10 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "V 200 037",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "minitrix-einzelrecherche",
@@ -11233,7 +11312,11 @@
         "units[0].digital.functions": "trix-16227",
         "units[0].digital.protocols": "trix-16227",
         "units[0].digital.decoder": "trix-16227",
-        "units[0].lighting": "trix-16227"
+        "units[0].lighting": "trix-16227",
+        "units[0].prototypeRef": "dq07-16227",
+        "units[0].runningNumber": "dq07-16227",
+        "units[0].powered": "dq07-16227",
+        "units[0].minRadiusMm": "dq07-16227"
       },
       "docs": [
         "trix-anleitung-16227"
@@ -13511,7 +13594,7 @@
       "name": "Diesellok Baureihe 221",
       "units": [
         {
-          "prototypeRef": "de-rail:v-200",
+          "prototypeRef": "de-rail:br-221",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -13528,14 +13611,19 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "OWN"
-          }
+          },
+          "runningNumber": "221 123-3",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2010",
       "prov": {
         "units[0].digital.interface": "trix-12321",
         "units[0].digital.decoder": "trix-12321",
-        "units[0].lighting": "trix-12321"
+        "units[0].lighting": "trix-12321",
+        "units[0].prototypeRef": "dq07-12321",
+        "units[0].runningNumber": "dq07-12321",
+        "units[0].powered": "dq07-12321"
       },
       "docs": [
         "trix-anleitung-12321"
@@ -16059,14 +16147,19 @@
                 "role": "CAB_LIGHT"
               }
             ]
-          }
+          },
+          "runningNumber": "220 012-9",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2014",
       "prov": {
         "name": "minitrix-einzelrecherche",
         "units[0].digital.functions": "trix-16222",
-        "units[0].digital.decoder": "trix-16222"
+        "units[0].digital.decoder": "trix-16222",
+        "units[0].prototypeRef": "dq07-16222",
+        "units[0].runningNumber": "dq07-16222",
+        "units[0].powered": "dq07-16222"
       },
       "docs": [
         "trix-anleitung-16222"
@@ -16177,13 +16270,18 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "220 085-5",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2017",
       "prov": {
         "units[0].digital.functions": "trix-16223",
-        "units[0].digital.decoder": "trix-16223"
+        "units[0].digital.decoder": "trix-16223",
+        "units[0].prototypeRef": "dq07-16223",
+        "units[0].runningNumber": "dq07-16223",
+        "units[0].powered": "dq07-16223"
       },
       "docs": [
         "trix-anleitung-16223"
@@ -16195,7 +16293,7 @@
       "name": "Diesellokomotive Baureihe 220",
       "units": [
         {
-          "prototypeRef": "de-rail:v-200",
+          "prototypeRef": "de-rail:v-200-vorserie",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -16363,7 +16461,10 @@
                 "role": "HEADLIGHT"
               }
             ]
-          }
+          },
+          "runningNumber": "220 004-6",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "minitrix-herbstneuheiten-2022",
@@ -16371,7 +16472,11 @@
         "units[0].digital.functions": "trix-16226",
         "units[0].digital.protocols": "trix-16226",
         "units[0].digital.decoder": "trix-16226",
-        "units[0].eras": "minitrix-einzelrecherche"
+        "units[0].eras": "minitrix-einzelrecherche",
+        "units[0].prototypeRef": "dq07-16226",
+        "units[0].runningNumber": "dq07-16226",
+        "units[0].powered": "dq07-16226",
+        "units[0].minRadiusMm": "dq07-16226"
       },
       "docs": [
         "trix-anleitung-16226"
@@ -21460,13 +21565,12 @@
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
-            "DB"
+            "FER"
           ],
           "eras": [
             "V"
           ],
           "lengthMm": 115,
-          "vmaxKmh": 140,
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
@@ -21474,15 +21578,22 @@
           },
           "digital": {
             "decoder": "PREPARED",
-            "interface": "Next14"
-          }
+            "interface": "mTc14"
+          },
+          "prototypeRef": "de-rail:d-220-fer",
+          "runningNumber": "D 220.011",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2013",
       "prov": {
         "units[0].digital.decoder": "trix-12337",
         "units[0].lighting": "trix-12337",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].prototypeRef": "dq07-12337",
+        "units[0].runningNumber": "dq07-12337",
+        "units[0].powered": "fer-12337",
+        "units[0].railways": "fer-12337",
+        "units[0].digital.interface": "fer-12337"
       },
       "docs": [
         "trix-anleitung-12337"
@@ -27600,7 +27711,7 @@
       "name": "Diesellok Baureihe 221",
       "units": [
         {
-          "prototypeRef": "de-rail:v-200",
+          "prototypeRef": "de-rail:br-221",
           "kind": "LOCO",
           "traction": "DIESEL",
           "eras": [
@@ -27681,14 +27792,23 @@
                 "role": "WHISTLE"
               }
             ]
-          }
+          },
+          "runningNumber": "221 134-0",
+          "powered": true,
+          "railways": [
+            "RTS"
+          ]
         }
       ],
       "src": "minitrix-neuheiten-2015",
       "prov": {
         "units[0].digital.functions": "trix-16202",
         "units[0].digital.protocols": "trix-16202",
-        "units[0].digital.decoder": "trix-16202"
+        "units[0].digital.decoder": "trix-16202",
+        "units[0].prototypeRef": "dq07-16202",
+        "units[0].runningNumber": "dq07-16202",
+        "units[0].powered": "dq07-extra-16202",
+        "units[0].railways": "dq07-extra-16202"
       },
       "docs": [
         "trix-anleitung-16202"

@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.5",
+  "revision": "2026.12.20.6",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -65,6 +65,16 @@
       "kind": "DATABASE",
       "title": "Bahn-Galerie – V 100 der DR, technische Daten und Umbauten zu 112",
       "url": "https://www.bahn-galerie.de/Diesellok/92-80-1202_1204/Baureihe_202.htm"
+    },
+    "v200-db": {
+      "type": "OTHER",
+      "title": "Bahn-Galerie – DB 220 und 221",
+      "url": "https://www.bahn-galerie.de/Diesellok/92-80-1220_221DB/Baureihe-221.htm"
+    },
+    "d220-fer": {
+      "type": "OTHER",
+      "title": "scalaeNNe – V200 in Italia, 011 (FSF – FER)",
+      "url": "https://scalaenne.wordpress.com/2014/01/25/v200-in-italia/"
     }
   },
   "prototypes": [
@@ -2153,21 +2163,19 @@
     {
       "id": "de-rail:v-200",
       "code": "v-200",
-      "class": "V 200 / BR 220",
+      "class": "DB V 200.0 / BR 220 (Serie)",
       "aliases": [
-        "V 200",
-        "BR 220",
-        "BR 221"
+        "DB V 200.0 Serie",
+        "DB 220 Serie"
       ],
-      "name": "Schnellzug-Diesellokomotive V 200 / BR 220",
+      "name": "DB V 200 006 bis 086 – Serienlokomotiven",
       "kind": "LOCO",
       "traction": "DIESEL",
       "axleFormula": "B'B'",
-      "lengthMm": 18470,
+      "lengthMm": 18530,
       "vmaxKmh": 140,
       "powerKw": 1618,
-      "weightTonnes": 78,
-      "builtFrom": 1953,
+      "builtFrom": 1956,
       "builtTo": 1959,
       "eras": [
         "III",
@@ -2268,8 +2276,81 @@
           }
         ]
       },
-      "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "src": "v200-db"
+    },
+    {
+      "id": "de-rail:v-200-vorserie",
+      "code": "v-200-vorserie",
+      "class": "DB V 200.0 / BR 220 (Vorserie)",
+      "aliases": [
+        "DB V 200.0 Vorserie",
+        "DB 220 Vorserie"
+      ],
+      "name": "DB V 200 001 bis 005 – Vorserie",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "src": "v200-db",
+      "lengthMm": 18470,
+      "vmaxKmh": 140,
+      "builtFrom": 1953,
+      "builtTo": 1953,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DB"
+      ]
+    },
+    {
+      "id": "de-rail:br-221",
+      "code": "br-221",
+      "class": "DB V 200.1 / BR 221",
+      "aliases": [
+        "V 200.1",
+        "BR 221"
+      ],
+      "name": "Schwere dieselhydraulische Mehrzwecklokomotive DB V 200.1",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "src": "v200-db",
+      "lengthMm": 18440,
+      "powerKw": 1986,
+      "vmaxKmh": 140,
+      "builtFrom": 1962,
+      "builtTo": 1965,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "RTS"
+      ]
+    },
+    {
+      "id": "de-rail:d-220-fer",
+      "code": "d-220-fer",
+      "class": "FER D 220 (CAT-Umbau)",
+      "aliases": [
+        "FER D 220.011"
+      ],
+      "name": "FER D 220.011 nach Remotorisierung",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "src": "d220-fer",
+      "railways": [
+        "FER"
+      ],
+      "eras": [
+        "V"
+      ],
+      "note": "Ehemalige DB V 200 011, später 220 011-1. 2004 auf Caterpillar-Motoren umgebaut."
     },
     {
       "id": "de-rail:v-60",

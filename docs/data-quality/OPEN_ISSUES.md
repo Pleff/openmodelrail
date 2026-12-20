@@ -14,7 +14,11 @@
 
 ## DQ-07
 
-Die 16 auf de-rail:v-200 verweisenden Artikel fachlich prüfen. DB V 200.0 / 220 und V 200.1 / 221 unterscheiden. Die DR V 200 / 120 gehört zu einer anderen Fahrzeugfamilie.
+[DQ-07 abgeschlossen](DQ-07.md). Vier Quellenkonflikte bleiben offen. Vorserien- und Serienlänge der DB 220, Dienstmassen von 220 und 221 sowie das letzte Lieferjahr der 220 anhand von Werkunterlagen prüfen. Für die umgebaute FER D 220.011 fehlt ein Geschwindigkeitsbeleg. Bei der fiktiven DBG 37809 bleibt die Serie offen.
+
+## DQ-08
+
+Die 18 Verweise auf de-rail:e-94 prüfen. DRG/DB E 94, DB 194 und DR 254 nach Fahrzeuggeschichte trennen und die verstärkte Nachbauserie gesondert prüfen.
 
 ## DQ-02
 

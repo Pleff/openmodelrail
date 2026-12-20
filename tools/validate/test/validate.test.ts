@@ -165,6 +165,56 @@ test("DQ-05: keep 120 km/h DR 243 and 160 km/h 112.1 separate", () => {
   }
 });
 
+test("DQ-07: distinguish DB V 200 variants, DR 120, FER rebuild and fictional DBG livery", () => {
+  const read = (file: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", file + ".omrail.json"), "utf8"));
+  const prototypes = read("prototypes/de-rail").prototypes;
+  const series = prototypes.find((p: { code: string }) => p.code === "v-200");
+  assert.ok(!series.aliases.includes("BR 221"));
+  const models = new Map<string, { number: string, code?: string }>();
+  const reviewed: [string, string, string | undefined][] = [
+    ["n-minitrix:12321", "221 123-3", "br-221"],
+    ["n-minitrix:12337", "D 220.011", "d-220-fer"],
+    ["n-minitrix:16201", "V 200 116", "br-221"],
+    ["n-minitrix:16202", "221 134-0", "br-221"],
+    ["n-minitrix:16222", "220 012-9", "v-200"],
+    ["n-minitrix:16223", "220 085-5", "v-200"],
+    ["n-minitrix:16225", "V 200 002", "v-200-vorserie"],
+    ["n-minitrix:16226", "220 004-6", "v-200-vorserie"],
+    ["n-minitrix:16227", "V 200 037", "v-200"],
+    ["h0-maerklin:37809", "92 80 1 220 230-7", undefined],
+    ["h0-maerklin:37824", "221 120-9", "br-221"],
+    ["h0-maerklin:37825", "221 126-6", "br-221"],
+    ["h0-maerklin:39201", "220 274", "br-120-dr"],
+    ["n-fleischmann:725009", "221 103-5", "br-221"],
+    ["n-fleischmann:725079", "221 103-5", "br-221"],
+    ["n-fleischmann:7360007", "V 200 126", "br-221"],
+    ["n-fleischmann:7370007", "V 200 126", "br-221"],
+  ];
+  for (const [id, number, code] of reviewed) models.set(id, { number, code });
+  for (const catalog of ["h0-maerklin", "n-fleischmann", "n-minitrix"]) {
+    const { articles, sources } = read("vehicles/" + catalog);
+    for (const a of articles) {
+      const expected = models.get(a.id);
+      if (!expected) continue;
+      const u = a.units[0];
+      assert.equal(u.prototypeRef, expected.code && "de-rail:" + expected.code, a.id);
+      assert.equal(u.runningNumber, expected.number, a.id);
+      assert.equal(u.powered, true, a.id);
+      for (const field of ["runningNumber", "powered", ...(expected.code ? ["prototypeRef"] : [])]) {
+        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
+      }
+      if (a.article === "12337") {
+        assert.deepEqual(u.railways, ["FER"]);
+        assert.equal(u.digital.interface, "mTc14");
+      }
+      if (a.article === "16202") assert.deepEqual(u.railways, ["RTS"]);
+      models.delete(a.id);
+    }
+  }
+  assert.deepEqual([...models.keys()], []);
+});
+
 test("DQ-06: keep DB V 100 variants and DR diesel classes separate", () => {
   const reviewed: Record<string, Record<string, string>> = {
     "v-100": {

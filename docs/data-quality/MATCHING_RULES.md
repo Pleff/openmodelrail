@@ -22,3 +22,7 @@ Eine 112 kann eine frühere DB-Schnellfahrlok, eine Hennigsdorfer Elektrolok ode
 ## V 100 und Diesel-112
 
 Die Bahngesellschaft des Vorbilds, der Nummernkreis und die Fahrzeuggeschichte bestimmen die Zuordnung. V 100.53 ist die Betreiberbezeichnung einer ehemaligen DB V 100 1308. Für 212 die kurze und die verlängerte Ausführung trennen. 213 332–341 bilden die Steilstreckengruppe. DR 110 und DR 112 mit Dieselantrieb sind unabhängig von gleich nummerierten Elektroloks zu behandeln. Bei Katalogen auch prüfen, ob eine Artikelnummer aus einem benachbarten Produktblock stammt. [Beispiele und Nachweise](DQ-06.md).
+
+## V 200 und 220
+
+Die Nummer 220 ist ohne Betreiber und Zeitraum mehrdeutig. Bei der DB V 200.0 Vorserie 001–005 und Serie 006–086 trennen. Die DB V 200.1 ab 101 wurde zur 221. Die spätere DB-AG-220 aus der DR 120 ist getrennt zu führen. Bei Exporten Umbauten vor Übernahme technischer Daten prüfen. Fiktive Nummern belegen keine konkrete Unterserie. [Entscheidungen](DQ-07.md).

@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-07 · 20.12.2026
+
+[17 Einzelbelege und Variantenvergleich](DQ-07.md). de-rail und die drei Fahrzeugkataloge tragen Revision 2026.12.20.6. Herstellerkataloge und Produktseiten werden durch Modellverzeichnisse und technische Archive ergänzt. Für RTS und FER sind die abweichenden Angaben gesondert dokumentiert.
+
 ## DQ-06 · 20.12.2026
 
 [Quellenmatrix für 33 Artikel](DQ-06.md). de-rail und die drei Fahrzeugkataloge tragen Revision 2026.12.20.5. Herstellerbelege, ergänzende Modelllisten und technische Archive werden getrennt ausgewiesen. Die Zuordnung zur Variante ist fachlich abgeleitet. Sechs Radien folgen aus R1. Die Herstellerankündigungen sind keine Prüfung der Serienmodelle.

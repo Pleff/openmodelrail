@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.5",
+  "revision": "2026.12.20.6",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6155,6 +6155,30 @@
       "kind": "CATALOG",
       "title": "Trix Neuheiten 2025, S. 20 – Märklin 38100",
       "url": "https://cdn.korn.eu/documents/brand/news/2025/trix_neuheiten_2025.pdf#page=20"
+    },
+    "dq07-37824": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Märklin – 37824 · 221 120-9",
+      "url": "https://www.elriwa.de/media/3e/3d/cc/1663403222/Maerklin_Herbstneuheiten_2022.pdf#page=4"
+    },
+    "dq07-37825": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Märklin – 37825 · 221 126-6",
+      "url": "https://www.bahnorama.ch/data/downloads/Maerklin/Maerklin_Neuheiten_2026.pdf#page=51"
+    },
+    "dq07-39201": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Märklin – 39201 · 220 274",
+      "url": "https://cdn.korn.eu/documents/brand/news/2024/maerklin_neuheiten_2024.pdf#page=58"
+    },
+    "dq07-37809": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Märklin – 37809 · 92 80 1 220 230-7 (fiktive DBG-Ausführung)",
+      "url": "https://www.schmidt-wissen.de/maerklin-37809-dbg-diesellok-br-220-goldgelb-ep.6-deutsche-bahn-gleisbau-mfx-decoder-sound"
     }
   },
   "articles": [
@@ -9111,7 +9135,7 @@
       "name": "Schwere Diesellokomotive Baureihe 221",
       "units": [
         {
-          "prototypeRef": "de-rail:v-200",
+          "prototypeRef": "de-rail:br-221",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -9134,10 +9158,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "221 120-9",
+          "powered": true
         }
       ],
-      "src": "maerklin-37824"
+      "src": "maerklin-37824",
+      "prov": {
+        "units[0].prototypeRef": "dq07-37824",
+        "units[0].runningNumber": "dq07-37824",
+        "units[0].powered": "dq07-37824"
+      }
     },
     {
       "id": "h0-maerklin:37825",
@@ -9145,7 +9176,7 @@
       "name": "Diesellokomotive Baureihe 221",
       "units": [
         {
-          "prototypeRef": "de-rail:v-200",
+          "prototypeRef": "de-rail:br-221",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -9169,10 +9200,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "221 126-6",
+          "powered": true
         }
       ],
-      "src": "maerklin-37825"
+      "src": "maerklin-37825",
+      "prov": {
+        "units[0].prototypeRef": "dq07-37825",
+        "units[0].runningNumber": "dq07-37825",
+        "units[0].powered": "dq07-37825"
+      }
     },
     {
       "id": "h0-maerklin:37829",
@@ -10968,7 +11006,7 @@
       "name": "Diesellokomotive Baureihe 220",
       "units": [
         {
-          "prototypeRef": "de-rail:v-200",
+          "prototypeRef": "de-rail:br-120-dr",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -10992,10 +11030,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "220 274",
+          "powered": true
         }
       ],
-      "src": "maerklin-39201"
+      "src": "maerklin-39201",
+      "prov": {
+        "units[0].prototypeRef": "dq07-39201",
+        "units[0].runningNumber": "dq07-39201",
+        "units[0].powered": "dq07-39201"
+      }
     },
     {
       "id": "h0-maerklin:39217",
@@ -11938,7 +11983,6 @@
       "name": "Diesellokomotive Baureihe 220",
       "units": [
         {
-          "prototypeRef": "de-rail:v-200",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -11962,10 +12006,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "92 80 1 220 230-7",
+          "powered": true
         }
       ],
-      "src": "maerklin-37809"
+      "src": "maerklin-37809",
+      "prov": {
+        "units[0].runningNumber": "dq07-37809",
+        "units[0].powered": "dq07-37809"
+      }
     },
     {
       "id": "h0-maerklin:37875",

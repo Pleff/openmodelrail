@@ -1,5 +1,11 @@
 # Fortschritt
 
+## 20.12.2026 – C/D, DQ-08
+
+[27 Artikel extern geprüft](DQ-08.md), 2.885 formal validiert. 13 Artikel mit Korrekturen an bestehenden Werten, davon zehn geänderte Verweise, eine Soundkorrektur und zwei erweiterte Epochenangaben. Neun Erstverknüpfungen, fünf zusätzliche Vorbilder, keine Setaufteilungen oder Silhouetten. 88 ergänzte Modellangaben umfassen 23 Betriebsnummern, 27 Motorisierungen, 22 Schnittstellen und 16 Mindestradien.
+
+8.844 fehlende Modellfeldwerte (66 weniger als nach DQ-07, 324 weniger als zur Baseline). 438 fehlende Vorbildfeldwerte (33 mehr als nach DQ-07, 98 mehr als zur Baseline bei 16 zusätzlichen Vorbildern). Keine ungültigen Referenzen oder Namensüberschneidungen. Drei Konfliktthemen zu Leistung, Dienstmasse und Epochengrenze bleiben offen.
+
 ## 20.12.2026 – C/D, DQ-07
 
 [17 Artikel extern geprüft](DQ-07.md), 14 mit Korrekturen bestehender Werte. 12 Verweise geändert, einer ergänzt und einer entfernt. Drei neue Vorbilder, keine Setaufteilungen oder Silhouetten. 44 ergänzte Modellangaben umfassen 17 Betriebsnummern, 17 Motorisierungen, fünf Mindestradien, vier Schnittstellen und einen Betreiber. Hinzu kommen bei 12337 ein korrigierter Betreiber, eine korrigierte Schnittstelle und eine entfernte Geschwindigkeitsangabe.

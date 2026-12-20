@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.6",
+  "revision": "2026.12.20.7",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6179,6 +6179,36 @@
       "kind": "DATABASE",
       "title": "Märklin – 37809 · 92 80 1 220 230-7 (fiktive DBG-Ausführung)",
       "url": "https://www.schmidt-wissen.de/maerklin-37809-dbg-diesellok-br-220-goldgelb-ep.6-deutsche-bahn-gleisbau-mfx-decoder-sound"
+    },
+    "dq08-39992": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin – 39992",
+      "url": "https://www.marklin.com/products/details/article/39992"
+    },
+    "dq08-39993": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Märklin – 39993",
+      "url": "https://www.elriwa.de/media/4d/22/5f/1767789362/Maerklin%20-%20Neuheiten%202026.pdf#page=48"
+    },
+    "dq08-39990": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin – 39990",
+      "url": "https://www.marklin.com/products/details/article/39990"
+    },
+    "dq08-39991": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Märklin – 39991",
+      "url": "https://www.bahnorama.ch/data/downloads/Maerklin/archiv/Maerklin_Neuheiten_2021.pdf#page=60"
+    },
+    "dq08-39994": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin – 39994",
+      "url": "https://www.marklin.com/products/details/article/39994"
     }
   },
   "articles": [
@@ -8655,12 +8685,18 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rh-1020",
+          "runningNumber": "1020.27",
+          "powered": true
         }
       ],
       "src": "maerklin-39992",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "dq08-39992",
+        "units[0].runningNumber": "dq08-39992",
+        "units[0].powered": "dq08-39992"
       }
     },
     {
@@ -8693,10 +8729,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "E 94 026",
+          "powered": true
         }
       ],
-      "src": "maerklin-39993"
+      "src": "maerklin-39993",
+      "prov": {
+        "units[0].prototypeRef": "dq08-39993",
+        "units[0].runningNumber": "dq08-39993",
+        "units[0].powered": "dq08-39993"
+      }
     },
     {
       "id": "h0-maerklin:36083",
@@ -10503,10 +10546,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "194 050-1",
+          "powered": true
         }
       ],
-      "src": "maerklin-39990"
+      "src": "maerklin-39990",
+      "prov": {
+        "units[0].prototypeRef": "dq08-39990",
+        "units[0].runningNumber": "dq08-39990",
+        "units[0].powered": "dq08-39990"
+      }
     },
     {
       "id": "h0-maerklin:39991",
@@ -10514,7 +10564,7 @@
       "name": "Elektrolokomotive Baureihe 254",
       "units": [
         {
-          "prototypeRef": "de-rail:e-94",
+          "prototypeRef": "de-rail:br-254",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -10538,10 +10588,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "254 106-8",
+          "powered": true
         }
       ],
-      "src": "maerklin-39991"
+      "src": "maerklin-39991",
+      "prov": {
+        "units[0].prototypeRef": "dq08-39991",
+        "units[0].runningNumber": "dq08-39991",
+        "units[0].powered": "dq08-39991"
+      }
     },
     {
       "id": "h0-maerklin:39994",
@@ -10549,7 +10606,7 @@
       "name": "Elektrolokomotive Baureihe 194",
       "units": [
         {
-          "prototypeRef": "de-rail:e-94",
+          "prototypeRef": "de-rail:e-94-aeg",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -10573,10 +10630,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "194 178-0",
+          "powered": true
         }
       ],
-      "src": "maerklin-39994"
+      "src": "maerklin-39994",
+      "prov": {
+        "units[0].prototypeRef": "dq08-39994",
+        "units[0].runningNumber": "dq08-39994",
+        "units[0].powered": "dq08-39994"
+      }
     },
     {
       "id": "h0-maerklin:36217",

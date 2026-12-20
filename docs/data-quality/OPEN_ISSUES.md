@@ -18,7 +18,11 @@
 
 ## DQ-08
 
-Die 18 Verweise auf de-rail:e-94 prüfen. DRG/DB E 94, DB 194 und DR 254 nach Fahrzeuggeschichte trennen und die verstärkte Nachbauserie gesondert prüfen.
+[DQ-08 abgeschlossen](DQ-08.md). Drei Konfliktthemen bleiben offen. Dauerleistung und Dienstmasse je DB-Baugruppe mit Werkunterlagen klären. Bei 7560069 und 7570069 Herstellerangabe IV gegen die Modellanschrift von 1991 abgleichen. Zusätzlich fehlen elf Mindestradien und die Lieferzeiträume der Nachbaugruppen.
+
+## DQ-09
+
+Die zehn Verweise auf de-rail:br-132 prüfen. DR 132 und DB 232 von modernisierten Varianten trennen. Weitere Kandidaten anhand von Betriebsnummer und Fahrzeuggeschichte prüfen.
 
 ## DQ-02
 
@@ -26,7 +30,7 @@ Die 18 Verweise auf de-rail:e-94 prüfen. DRG/DB E 94, DB 194 und DR 254 nach Fa
 
 ## DQ-03
 
-**Abdeckung und Klassifikation.** 2.033 Artikel ohne Verweis, darunter 380 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
+**Abdeckung und Klassifikation.** 2.024 Artikel ohne Verweis, darunter 371 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
 
 ## DQ-01
 

@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-08 · 20.12.2026
+
+[27 Artikelbelege und technische Quellen](DQ-08.md). de-rail, ch-at-rail, h0-maerklin und n-fleischmann tragen Revision 2026.12.20.7. Betriebsnummern und Ausstattungsdaten sind feldbezogen belegt. Der Umbauzustand ist aus der Fahrzeuggeschichte abgeleitet.
+
 ## DQ-07 · 20.12.2026
 
 [17 Einzelbelege und Variantenvergleich](DQ-07.md). de-rail und die drei Fahrzeugkataloge tragen Revision 2026.12.20.6. Herstellerkataloge und Produktseiten werden durch Modellverzeichnisse und technische Archive ergänzt. Für RTS und FER sind die abweichenden Angaben gesondert dokumentiert.

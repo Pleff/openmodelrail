@@ -165,6 +165,59 @@ test("DQ-05: keep 120 km/h DR 243 and 160 km/h 112.1 separate", () => {
   }
 });
 
+test("DQ-08: distinguish E 94 production groups, DR 254 and ÖBB 1020 rebuilds", () => {
+  const reviewed = new Map<string, [string, string]>([
+    ["h0-maerklin:39990", ["194 050-1", "de-rail:e-94"]],
+    ["h0-maerklin:39991", ["254 106-8", "de-rail:br-254"]],
+    ["h0-maerklin:39992", ["1020.27", "ch-at-rail:rh-1020"]],
+    ["h0-maerklin:39993", ["E 94 026", "de-rail:e-94"]],
+    ["h0-maerklin:39994", ["194 178-0", "de-rail:e-94-aeg"]],
+    ["n-fleischmann:739416", ["254 059-9", "de-rail:br-254"]],
+    ["n-fleischmann:739417", ["1020.17", "ch-at-rail:rh-1020-hg"]],
+    ["n-fleischmann:739418", ["E 94 044", "de-rail:e-94"]],
+    ["n-fleischmann:739419", ["194 054-3", "de-rail:e-94"]],
+    ["n-fleischmann:739420", ["1020 016-0", "ch-at-rail:rh-1020-hg"]],
+    ["n-fleischmann:739421", ["194 178-0", "de-rail:e-94-aeg"]],
+    ["n-fleischmann:739422", ["1020.027-7", "ch-at-rail:rh-1020-hg"]],
+    ["n-fleischmann:739476", ["254 059-9", "de-rail:br-254"]],
+    ["n-fleischmann:739477", ["1020.17", "ch-at-rail:rh-1020-hg"]],
+    ["n-fleischmann:739478", ["E 94 044", "de-rail:e-94"]],
+    ["n-fleischmann:739489", ["194 054-3", "de-rail:e-94"]],
+    ["n-fleischmann:739490", ["1020 016-0", "ch-at-rail:rh-1020-hg"]],
+    ["n-fleischmann:739491", ["194 178-0", "de-rail:e-94-aeg"]],
+    ["n-fleischmann:739492", ["1020.027-7", "ch-at-rail:rh-1020-hg"]],
+    ["n-fleischmann:7560004", ["254 017-7", "de-rail:br-254"]],
+    ["n-fleischmann:7560005", ["E 94 282", "de-rail:e-94-ssw"]],
+    ["n-fleischmann:7560069", ["1020 012-9", "ch-at-rail:rh-1020-hg"]],
+    ["n-fleischmann:7560071", ["E 94 003", "de-rail:e-94"]],
+    ["n-fleischmann:7570004", ["254 017-7", "de-rail:br-254"]],
+    ["n-fleischmann:7570005", ["E 94 282", "de-rail:e-94-ssw"]],
+    ["n-fleischmann:7570069", ["1020 012-9", "ch-at-rail:rh-1020-hg"]],
+    ["n-fleischmann:7570071", ["E 94 003", "de-rail:e-94"]],
+  ]);
+  for (const catalog of ["h0-maerklin", "n-fleischmann"]) {
+    const file = path.join(REPO_ROOT, "data", "vehicles", catalog + ".omrail.json");
+    const { articles, sources } = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const a of articles) {
+      const expected = reviewed.get(a.id);
+      if (!expected) continue;
+      const u = a.units[0];
+      assert.deepEqual([u.runningNumber, u.prototypeRef], expected, a.id);
+      assert.equal(u.traction, "ELECTRIC", a.id);
+      assert.equal(u.powered, true, a.id);
+      const fields = ["runningNumber", "prototypeRef", "powered"];
+      if (catalog === "n-fleischmann") {
+        assert.equal(u.digital.interface, "NEM651", a.id);
+        fields.push("digital.interface");
+      }
+      if (a.article === "739489") assert.equal(u.digital.sound, "INSTALLED");
+      for (const field of fields) assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
+      reviewed.delete(a.id);
+    }
+  }
+  assert.deepEqual([...reviewed.keys()], []);
+});
+
 test("DQ-07: distinguish DB V 200 variants, DR 120, FER rebuild and fictional DBG livery", () => {
   const read = (file: string) => JSON.parse(fs.readFileSync(
     path.join(REPO_ROOT, "data", file + ".omrail.json"), "utf8"));

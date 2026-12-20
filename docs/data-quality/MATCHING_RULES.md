@@ -26,3 +26,7 @@ Die Bahngesellschaft des Vorbilds, der Nummernkreis und die Fahrzeuggeschichte b
 ## V 200 und 220
 
 Die Nummer 220 ist ohne Betreiber und Zeitraum mehrdeutig. Bei der DB V 200.0 Vorserie 001–005 und Serie 006–086 trennen. Die DB V 200.1 ab 101 wurde zur 221. Die spätere DB-AG-220 aus der DR 120 ist getrennt zu führen. Bei Exporten Umbauten vor Übernahme technischer Daten prüfen. Fiktive Nummern belegen keine konkrete Unterserie. [Entscheidungen](DQ-07.md).
+
+## E 94, DB 194, DR 254 und ÖBB 1020
+
+Betriebsnummer und Zeitraum gemeinsam auswerten. Bei DB-Nachbauten 178–196 (AEG) und 262–285 (SSW) unterscheiden. Eine spätere Museumsbeschriftung kann eine andere Lok bezeichnen. Bei ÖBB 1020.01–44 den Zustand vor oder nach Grundüberholung anhand von Datum, Frontfenstern und Modellbeschreibung bestimmen. Begleitwagen mit der Lokbaureihe im Artikelnamen ausschließen. Stundenleistung nicht als Dauerleistung übernehmen. [Belege](DQ-08.md).

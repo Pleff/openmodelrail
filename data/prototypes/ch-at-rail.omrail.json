@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.1",
+  "revision": "2026.12.20.7",
   "kind": "prototype-catalog",
   "id": "ch-at-rail",
   "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
@@ -12,6 +12,16 @@
     "ref-facts": {
       "type": "OTHER",
       "title": "Allgemeine technische Baureihen-Eckdaten (SBB/ÖBB, CC0-Fakten)"
+    },
+    "oebb-1020": {
+      "type": "OTHER",
+      "title": "Gerhard Obermayr – technische Daten der Reihe 1020",
+      "url": "https://www.eisenbahn.gerhard-obermayr.com/oebb/die-oebb-fahrzeuge/nostalgietriebfahrzeuge/1020/"
+    },
+    "oebb-1020-hg": {
+      "type": "OTHER",
+      "title": "RMG – Reihe 1020, Hauptausbesserung mit Grundüberholung",
+      "url": "https://www.rmg-verlag.at/Leseprobe-1020.pdf#page=1"
     }
   },
   "prototypes": [
@@ -1082,6 +1092,54 @@
       },
       "src": "ref-facts",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:rh-1020",
+      "code": "rh-1020",
+      "class": "ÖBB 1020 vor Grundüberholung",
+      "aliases": [
+        "ÖBB 1020.01–44 Ursprung"
+      ],
+      "name": "ÖBB-Reihe 1020 aus E 94 vor dem Umbau",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Co'Co'",
+      "lengthMm": 18600,
+      "vmaxKmh": 90,
+      "weightTonnes": 118.5,
+      "railways": [
+        "ÖBB"
+      ],
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "src": "oebb-1020",
+      "note": "Übernommene Maschinen 01 bis 44. Die drei österreichischen Nachbauten sind ausgenommen."
+    },
+    {
+      "id": "ch-at-rail:rh-1020-hg",
+      "code": "rh-1020-hg",
+      "class": "ÖBB 1020 nach Grundüberholung",
+      "aliases": [
+        "ÖBB 1020 HG"
+      ],
+      "name": "Modernisierte ÖBB-Reihe 1020 mit zwei Frontfenstern",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Co'Co'",
+      "lengthMm": 18600,
+      "vmaxKmh": 90,
+      "weightTonnes": 118.5,
+      "railways": [
+        "ÖBB"
+      ],
+      "eras": [
+        "IV",
+        "V"
+      ],
+      "src": "oebb-1020-hg",
+      "note": "Grundüberholung der Maschinen 01 bis 44 von 1967 bis 1980. Baureihenmaße nach Obermayr (oebb-1020)."
     }
   ]
 }

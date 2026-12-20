@@ -51,6 +51,22 @@
     "src-manufacturer": {
       "type": "MANUFACTURER",
       "title": "Manufacturer catalog / technical specification"
+    },
+    "src-trix-14981": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Trix Produktseite 14981 (Bogenweiche links R3/R4, Handbetrieb)",
+      "maker": "Gebr. Märklin & Cie. GmbH (Trix)",
+      "date": "2026-12-20",
+      "url": "https://www.trix.de/de/produkte/details/article/14981"
+    },
+    "src-trix-14983": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Trix Produktseite 14983 (Bogenweiche rechts R3/R4, Handbetrieb)",
+      "maker": "Gebr. Märklin & Cie. GmbH (Trix)",
+      "date": "2026-12-20",
+      "url": "https://www.trix.de/de/produkte/details/article/14983"
     }
   },
   "items": [
@@ -2203,6 +2219,224 @@
       "src": "src-manufacturer",
       "certainty": "ASSUMED",
       "note": "Geometrie nach Herstellerangabe: Außenbogen R4 (362,6 mm) 30°; mit je 2 × 14927 (R4 15°) auf 60° fortgesetzt liegen Außen- und Innengleis parallel im Abstand 33,6 mm. Form des Innenbogens innerhalb der Weiche angenähert."
+    },
+    {
+      "id": "n-minitrix:14981",
+      "article": "14981",
+      "name": "Bogenweiche links R3/R4, Handbetrieb",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "n-minitrix:14983",
+      "parametric": {
+        "radiusMm": 145.406,
+        "angleDeg": 30,
+        "outerRadiusMm": 362.6,
+        "outerAngleDeg": 30,
+        "innerStraightMm": 91.797
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 181.3,
+            "y": 48.579189,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 152.201534,
+            "y": 65.37921,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 189.856916,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 362.6
+                },
+                "radiusMm": 362.6,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 167.931404,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 145.406
+                },
+                "radiusMm": 145.406,
+                "startDeg": -90,
+                "sweepDeg": 30
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 72.703,
+                  "y": 19.48071
+                },
+                "end": {
+                  "x": 152.201534,
+                  "y": 65.37921
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-trix-14981",
+      "certainty": "ASSUMED",
+      "note": "Hersteller: Bogenweiche R3/R4, Weichenbogen 30°, Handweiche, Elektroantrieb nachrüstbar, werksseitig ausverkauft. Geometrie von 14947 übernommen (Innenbogen dort angenähert, daher ASSUMED)."
+    },
+    {
+      "id": "n-minitrix:14983",
+      "article": "14983",
+      "name": "Bogenweiche rechts R3/R4, Handbetrieb",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "n-minitrix:14981",
+      "parametric": {
+        "radiusMm": 145.406,
+        "angleDeg": 30,
+        "outerRadiusMm": 362.6,
+        "outerAngleDeg": 30,
+        "innerStraightMm": 91.797
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 181.3,
+            "y": -48.579189,
+            "headingDeg": -30
+          },
+          {
+            "id": "c",
+            "x": 152.201534,
+            "y": -65.37921,
+            "headingDeg": -30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 189.856916,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -362.6
+                },
+                "radiusMm": 362.6,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 167.931404,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -145.406
+                },
+                "radiusMm": 145.406,
+                "startDeg": 90,
+                "sweepDeg": -30
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 72.703,
+                  "y": -19.48071
+                },
+                "end": {
+                  "x": 152.201534,
+                  "y": -65.37921
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-trix-14983",
+      "certainty": "ASSUMED",
+      "note": "Hersteller: Bogenweiche R3/R4, Weichenbogen 30°, Handweiche, Elektroantrieb nachrüstbar, werksseitig ausverkauft. Geometrie von 14948 übernommen (Innenbogen dort angenähert, daher ASSUMED)."
     },
     {
       "id": "n-minitrix:14948",

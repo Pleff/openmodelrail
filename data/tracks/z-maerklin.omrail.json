@@ -31,6 +31,38 @@
       "title": "Märklin Spur Z (mini-club) Gleisgeometrie",
       "maker": "Gebr. Märklin & Cie. GmbH",
       "url": "https://www.maerklin.de/"
+    },
+    "src-maerklin-8529": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin Produktseite 8529 (Schaltgleis gebogen R195)",
+      "maker": "Gebr. Märklin & Cie. GmbH",
+      "date": "2026-12-20",
+      "url": "https://www.maerklin.de/de/produkte/details/article/8529"
+    },
+    "src-maerklin-8539": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin Produktseite 8539 (Schaltgleis gebogen R220)",
+      "maker": "Gebr. Märklin & Cie. GmbH",
+      "date": "2026-12-20",
+      "url": "https://www.maerklin.de/de/produkte/details/article/8539"
+    },
+    "src-maerklin-8991": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin Produktseite 8991 (Prellbock)",
+      "maker": "Gebr. Märklin & Cie. GmbH",
+      "date": "2026-12-20",
+      "url": "https://www.maerklin.de/de/produkte/details/article/8991"
+    },
+    "src-maerklin-8931": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin Produktseite 8931 (Prellbock mit Sperrsignal)",
+      "maker": "Gebr. Märklin & Cie. GmbH",
+      "date": "2026-12-20",
+      "url": "https://www.maerklin.de/de/produkte/details/article/8931"
     }
   },
   "items": [
@@ -777,6 +809,58 @@
       "certainty": "CONFIRMED"
     },
     {
+      "id": "z-maerklin:8529",
+      "article": "8529",
+      "name": "Schaltgleis gebogen R195 30°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 195,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 97.5,
+            "y": 26.125046,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 102.101761,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 195
+                },
+                "radiusMm": 195,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "CONTACT"
+      },
+      "src": "src-maerklin-8529",
+      "certainty": "CONFIRMED",
+      "note": "Mit Anschlussklemmen; fahrender Zug löst die Schaltfunktion aus. Geometrie wie 8521 (R195, 30°)."
+    },
+    {
       "id": "z-maerklin:8530",
       "article": "8530",
       "name": "Bogen R220 45°",
@@ -871,6 +955,58 @@
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-maerklin:8539",
+      "article": "8539",
+      "name": "Schaltgleis gebogen R220 30°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 220,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 29.474411,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115.191731,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 220
+                },
+                "radiusMm": 220,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "CONTACT"
+      },
+      "src": "src-maerklin-8539",
+      "certainty": "CONFIRMED",
+      "note": "Mit Anschlussklemmen; fahrender Zug löst die Schaltfunktion aus. Geometrie wie 8531 (R220, 30°)."
     },
     {
       "id": "z-maerklin:8591",
@@ -1744,6 +1880,92 @@
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-maerklin:8991",
+      "article": "8991",
+      "name": "Prellbock zum Aufstecken 15 mm",
+      "kind": "BUFFER",
+      "parametric": {
+        "lengthMm": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "a",
+            "lengthMm": 15,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 15,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-8991",
+      "certainty": "CONFIRMED",
+      "note": "Länge 15 mm (Herstellerangabe); wird auf die Fahrschienen aufgesprengt. Als 15 mm langes Endstück modelliert."
+    },
+    {
+      "id": "z-maerklin:8931",
+      "article": "8931",
+      "name": "Prellbock mit beleuchtetem Sperrsignal 16 mm",
+      "kind": "BUFFER",
+      "parametric": {
+        "lengthMm": 16
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "a",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-8931",
+      "certainty": "CONFIRMED",
+      "note": "Länge 16 mm (Herstellerangabe); Sperrsignal mit Leuchtdiode, wird am Gleisende festgeschraubt. Als 16 mm langes Endstück modelliert."
     }
   ]
 }

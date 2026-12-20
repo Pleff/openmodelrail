@@ -7,13 +7,14 @@ import test from "node:test";
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const DIST = path.join(REPO_ROOT, "dist");
 
+function catalogs(folder: string) {
+  const dir = path.join(REPO_ROOT, "data", folder);
+  return fs.readdirSync(dir).filter(file => file.endsWith(".omrail.json"))
+    .map(file => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")));
+}
+
 test("search index preserves all prototype IDs and vehicle links from the catalogs", () => {
   const search = JSON.parse(fs.readFileSync(path.join(DIST, "data/search-index.json"), "utf8"));
-  const catalogs = (folder: string) => {
-    const dir = path.join(REPO_ROOT, "data", folder);
-    return fs.readdirSync(dir).filter(file => file.endsWith(".omrail.json"))
-      .map(file => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")));
-  };
   const ids = new Set<string>();
   for (const catalog of catalogs("prototypes")) {
     for (const prototype of catalog.prototypes) ids.add(prototype.id);
@@ -84,15 +85,16 @@ test("dist contains core portal, API, llms.txt, and schema files", () => {
 
 test("api index counts match repository baseline and all URLs resolve", () => {
   const index = JSON.parse(fs.readFileSync(path.join(DIST, "api/v0.1/index.json"), "utf8"));
-  assert.equal(index.tracks.length, 11);
-  assert.equal(index.compatibility.length, 2);
-  for (const folder of ["prototypes", "vehicles"]) {
-    const dir = path.join(REPO_ROOT, "data", folder);
-    const files = fs.readdirSync(dir).filter(file => file.endsWith(".omrail.json"));
-    assert.ok(files.length >= 3);
-    const expected = files.map(file => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")).id);
-    assert.deepEqual(index[folder].map((c: { id: string }) => c.id).sort(), expected.sort());
-  }
+  const trackFiles = catalogs("tracks");
+  const tracks = trackFiles.filter(c => c.kind === "track-system");
+  const checkCatalogs = (key: string, docs: { id: string }[], minimum: number) => {
+    assert.ok(docs.length >= minimum, key);
+    assert.deepEqual(index[key].map((c: { id: string }) => c.id).sort(), docs.map(c => c.id).sort());
+  };
+  checkCatalogs("tracks", tracks, 11);
+  checkCatalogs("compatibility", trackFiles.filter(c => c.kind === "track-compatibility"), 2);
+  checkCatalogs("prototypes", catalogs("prototypes"), 3);
+  checkCatalogs("vehicles", catalogs("vehicles"), 3);
   assert.equal(index.digital.length, 3);
   assert.equal(index.layouts.length, 2);
 
@@ -111,7 +113,9 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   }
 
   const search = JSON.parse(fs.readFileSync(path.join(DIST, "data/search-index.json"), "utf8"));
-  assert.equal(search.tracks.length, 483);
+  const trackIds = tracks.flatMap(c => c.items.map((item: { id: string }) => item.id));
+  assert.ok(new Set(trackIds).size >= 491);
+  assert.deepEqual(search.tracks.map((track: { id: string }) => track.id).sort(), trackIds.sort());
   assert.ok(search.prototypes.length >= 89);
   assert.ok(search.vehicles.length >= 2885);
   assert.equal(search.digital.length, 5);

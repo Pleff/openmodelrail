@@ -969,7 +969,15 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       .map(
         (u, idx) => `<tr>
           <td class="mono">${esc(u.id ?? `#${idx + 1}`)}</td>
-          <td>${esc(u.name ?? v.name)}${u.runningNumber ? `<div class="mono" style="font-size:11.5px;color:var(--muted)">${esc(u.runningNumber)}</div>` : ""}${u.contents?.length ? `<div style="font-size:11.5px;color:var(--muted)">${esc(u.contents.join("; "))}</div>` : ""}</td>
+          <td>${esc(u.name ?? v.name)}${u.runningNumber ? `<div class="mono" style="font-size:11.5px;color:var(--muted)">${esc(u.runningNumber)}</div>` : ""}${
+            u.prototypeRef && units.length > 1
+              ? `<div class="mono" style="font-size:11px">${
+                  prototypeMap.has(u.prototypeRef)
+                    ? `<button type="button" class="btn-link mono" data-jump-proto="${esc(u.prototypeRef)}" title="${esc(t("openInPrototypeCatalog"))}">${esc(u.prototypeRef)}</button>`
+                    : esc(u.prototypeRef)
+                }</div>`
+              : ""
+          }${u.contents?.length ? `<div style="font-size:11.5px;color:var(--muted)">${esc(u.contents.join("; "))}</div>` : ""}</td>
           <td class="mono">${esc([u.kind, u.category].filter(Boolean).join(" / "))}${u.traction ? `<div style="font-size:11px;color:var(--muted)">${esc(u.traction)}${u.powered === false ? " · unpowered" : u.powered === true ? " · powered" : ""}</div>` : ""}</td>
           <td class="mono">${u.lengthMm !== undefined ? `${esc(u.lengthMm)} mm` : "—"}</td>
           <td>${esc((u.railways ?? []).join(" / "))} ${u.eras?.length ? `(${esc(u.eras.join(", "))})` : ""}</td>
@@ -1018,6 +1026,10 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
         ? `${esc(proto.eras.join(", "))}${inheritedBadge}`
         : valOrMuted(undefined);
 
+    const protoRefDisplay = proto
+      ? `<button type="button" class="btn-link mono" data-jump-proto="${esc(proto.id)}" title="${esc(t("openInPrototypeCatalog"))}">${esc(proto.id)}</button>`
+      : valOrMuted(activeProtoRef);
+
     const specRows = isUnsplit
       ? [
           kvRow("name", valOrMuted(v.name), "name", false, "vehicle"),
@@ -1026,6 +1038,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true, "vehicle"),
           kvRow("unitCount", valOrMuted(v.unitCount), "unitCount", true, "vehicle"),
           kvRow("category", valOrMuted(v.category), "category", true, "vehicle"),
+          ...(activeProtoRef ? [kvRow("prototypeRef", protoRefDisplay, "prototypeRef", true, "vehicle")] : []),
           kvRow("railways", unsplitRailwaysDisplay, "railways", false, "vehicle"),
           kvRow("eras", unsplitErasDisplay, "eras", true, "vehicle"),
           kvRow("coupler", valOrMuted(v.coupler), "coupler", true, "vehicle"),
@@ -1037,7 +1050,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           kvRow("family", valOrMuted(v.family), "family", true, "vehicle"),
           kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true, "vehicle"),
           kvRow("fixedConsist", valOrMuted(v.fixedConsist), "fixedConsist", true, "vehicle"),
-          kvRow("prototypeRef", valOrMuted(activeProtoRef), u0.prototypeRef ? "units[0].prototypeRef" : "prototypeRef", true, "vehicle"),
+          kvRow("prototypeRef", protoRefDisplay, u0.prototypeRef ? "units[0].prototypeRef" : "prototypeRef", true, "vehicle"),
           kvRow("lengthMm", lengthDisplay, "units[0].lengthMm", true, "vehicle"),
           kvRow("axleFormula", axleDisplay, "units[0].axleFormula", true, "vehicle"),
           kvRow("vmaxKmh", vmaxDisplay, "units[0].vmaxKmh", true, "vehicle"),
@@ -1272,6 +1285,19 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     });
 
     document.getElementById("btn-report-vehicle")?.addEventListener("click", () => openVehicleReport());
+    const jumpToPrototype = (protoId: string) => {
+      const target = prototypeMap.get(protoId);
+      if (!target) return;
+      const targetCatId = target.id.split(":")[0];
+      selectedPrototypeId = target.id;
+      switchToTab("prototypes");
+      if (!searchIndex?.prototypes?.some((x) => x.id === target.id)) {
+        void showPrototypeDetail(targetCatId, target.id);
+      }
+    };
+    pane.querySelectorAll<HTMLButtonElement>("[data-jump-proto]").forEach((btn) => {
+      btn.addEventListener("click", () => jumpToPrototype(btn.dataset.jumpProto!));
+    });
     if (proto) {
       const protoCatId = proto.id.split(":")[0];
       const openProtoReport = (initialField?: string) =>
@@ -1285,12 +1311,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           initialField,
         });
       document.getElementById("btn-report-vehicle-proto")?.addEventListener("click", () => openProtoReport());
-      document.getElementById("btn-open-proto-catalog")?.addEventListener("click", () => {
-        selectedPrototypeId = proto.id;
-        switchToTab("prototypes");
-        renderPrototypeList();
-        void showPrototypeDetail(protoCatId, proto.id);
-      });
+      document.getElementById("btn-open-proto-catalog")?.addEventListener("click", () => jumpToPrototype(proto.id));
       pane.querySelectorAll<HTMLButtonElement>("[data-proto-report-field]").forEach((btn) => {
         btn.addEventListener("click", () => openProtoReport(btn.dataset.protoReportField));
       });

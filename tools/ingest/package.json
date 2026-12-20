@@ -1,0 +1,13 @@
+{
+  "name": "@openmodelrail/ingest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Modular, offline-testable evidence ledger, XTrackCAD (.xtp) parser, geometry chain verifier, inventory audit, and reproducible pilot generator for OpenModelRail.",
+  "scripts": {
+    "typecheck": "node ../validate/node_modules/typescript/bin/tsc --noEmit",
+    "test": "node --import ../validate/node_modules/tsx/dist/loader.mjs --test test/ingest.test.ts",
+    "audit": "node --import ../validate/node_modules/tsx/dist/loader.mjs src/audit.ts",
+    "pilot-a": "node --import ../validate/node_modules/tsx/dist/loader.mjs src/pilot-maerklin-m.ts"
+  }
+}

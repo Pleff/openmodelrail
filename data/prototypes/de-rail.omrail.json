@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.2",
+  "revision": "2026.12.20.3",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -17,6 +17,24 @@
       "type": "OTHER",
       "title": "Udo Krupp – Datenblatt Baureihe 140",
       "url": "https://www.udokrupp.de/joomla/index.php/loks-d/datenblaetter/9-datenblatt-baureihe-140"
+    },
+    "ref-br-110": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Bundesbahnzeit – Bauformen der Baureihe 110",
+      "url": "https://www.bundesbahnzeit.de/page.php?id=Baureihe+110"
+    },
+    "ref-e-10-12": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Bundesbahnzeit – E 10.12 und historische Baureihe 112",
+      "url": "https://www.bundesbahnzeit.de/page.php?id=Baureihe+112"
+    },
+    "ref-br-112-1": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Udo Krupp – Datenblatt DR 212 / DB 112, Nummern 112 101 bis 190",
+      "url": "https://udokrupp.de/joomla/index.php/loks-d/datenblaetter/43-datenblatt-baureihe-112"
     }
   },
   "prototypes": [
@@ -953,13 +971,12 @@
       "class": "BR 110",
       "aliases": [
         "E 10",
+        "E 10.1",
+        "E 10.2",
         "BR 110.1",
-        "BR 110.3",
-        "BR 112",
-        "BR 113",
-        "BR 115"
+        "BR 110.2"
       ],
-      "name": "Einheits-Elektrolokomotive E 10 / BR 110 (Schnellzug)",
+      "name": "DB E 10 / BR 110 – Kastenbauform",
       "kind": "LOCO",
       "traction": "ELECTRIC",
       "axleFormula": "Bo'Bo'",
@@ -1079,8 +1096,9 @@
           }
         ]
       },
-      "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "src": "ref-br-110",
+      "certainty": "CONFIRMED",
+      "note": "Kastenlok einschließlich 110 511 aus 139 134. Die Umzeichnung einzelner Maschinen in 115 änderte die Bauform nicht. Die zulässige Geschwindigkeit sank 1986 von 150 auf 140 km/h."
     },
     {
       "id": "de-rail:br-120",
@@ -4334,9 +4352,7 @@
       "class": "BR 143 / DR 243",
       "aliases": [
         "BR 243",
-        "BR 143",
-        "BR 112.1",
-        "BR 114"
+        "BR 143"
       ],
       "name": "Universallokomotive DR BR 243 / DB AG BR 143",
       "kind": "LOCO",
@@ -6150,6 +6166,99 @@
       "src": "ref-facts",
       "certainty": "CONFIRMED",
       "note": "Werte beziehen sich auf einen Endwagen (8 000 kW Leistung Gesamtzug)."
+    },
+    {
+      "id": "de-rail:br-110-3",
+      "code": "br-110-3",
+      "class": "BR 110.3",
+      "name": "DB E 10.3 / BR 110.3 – Bügelfalte",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "aliases": [
+        "E 10.3"
+      ],
+      "lengthMm": 16440,
+      "vmaxKmh": 150,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "note": "Bügelfaltenkasten ab E 10 288. Ab 1986 höchstens 140 km/h. Dazu zählen auch die in 110 485 bis 504 umgebauten 114 im späteren Zustand. Die Bezeichnung 115 allein bestimmt die Bauform nicht.",
+      "src": "ref-br-110"
+    },
+    {
+      "id": "de-rail:e-10-12",
+      "code": "e-10-12",
+      "class": "E 10.12",
+      "name": "DB E 10.12 – Schnellfahrlokomotiven für Rheingold und Rheinpfeil",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "aliases": [
+        "BR 112.2",
+        "BR 112.3",
+        "BR 113"
+      ],
+      "vmaxKmh": 160,
+      "weightTonnes": 86,
+      "builtFrom": 1962,
+      "builtTo": 1963,
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "note": "E 10 1265 bis 1270 und 1308 bis 1312 mit Henschel-Drehgestellen. Ab 1968 als 112, später als 113 geführt. 160 km/h bezeichnet den ursprünglichen Schnellfahrzustand.",
+      "src": "ref-e-10-12"
+    },
+    {
+      "id": "de-rail:e-10-rheingold-1962",
+      "code": "e-10-rheingold-1962",
+      "class": "E 10 1239–1244",
+      "name": "DB E 10 – vorläufige Rheingold-Kastenloks 1962",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "vmaxKmh": 160,
+      "eras": [
+        "III"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "note": "Vorübergehende Schnellfahrübersetzung für den Rheingold. Nach Rückbau entfiel die vorangestellte 1 der Betriebsnummer.",
+      "src": "ref-e-10-12"
+    },
+    {
+      "id": "de-rail:br-112-1",
+      "code": "br-112-1",
+      "class": "BR 112.1",
+      "name": "DR / DB 112.1 – Schnellzuglokomotive aus Hennigsdorf",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 16640,
+      "vmaxKmh": 160,
+      "powerKw": 4000,
+      "builtFrom": 1992,
+      "builtTo": 1994,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DR",
+        "DB",
+        "DB AG"
+      ],
+      "note": "112 101 bis 190 aus der gemeinsamen Beschaffung von DR und DB. Eigenständige Konstruktion gegenüber der aus der E 10.12 hervorgegangenen früheren DB 112.",
+      "src": "ref-br-112-1"
     }
   ]
 }

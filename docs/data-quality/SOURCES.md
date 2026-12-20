@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-04 · 20.12.2026
+
+[31 Artikelbelege und Variantenentscheidungen](DQ-04.md). de-rail und alle Fahrzeugkataloge tragen Revision 2026.12.20.3. Fahrzeuge ohne genauen Stichtag bleiben bei zeitabhängigen Angaben prüfbedürftig.
+
 ## DQ-01 · 20.12.2026
 
 Die drei Fahrzeugkataloge, de-rail und rail-plus haben Revision 2026.12.20.2. Die [Quellenmatrix](DQ-01.md) enthält die fachliche Bewertung, die extern belegten Zuordnungen und Betriebsnummern aller 13 Modelle sowie zwei abgeleitete Mindestradien. Die Angabe zum Antrieb von Minitrix 16961 stammt aus dem Handel. Die übrigen Modellfelder gelten nur im dokumentierten Umfang als geprüft.

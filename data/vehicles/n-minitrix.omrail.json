@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.2",
+  "revision": "2026.12.20.3",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -6641,6 +6641,84 @@
       "kind": "PRODUCT_PAGE",
       "title": "Trains4me – Minitrix 16961, Antrieb",
       "url": "https://www.trains4me.de/PRODUKTE/Elektrolokomotive-BR-139-DB.htm?ProdNr=MINITRIX_16961&a=article&p=1043"
+    },
+    "nachweis-16102": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix – 16102, S. 2",
+      "url": "https://www.fichier-pdf.fr/2018/10/04/trix-herbstneuheiten-2018/trix-herbstneuheiten-2018.pdf#page=2"
+    },
+    "nachweis-12110": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Minitrix – 12110",
+      "url": "https://spur-n.digital/MT12110.php"
+    },
+    "nachweis-12111": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix – 12111, S. 45",
+      "url": "https://www.marklin.gr/media/pdf/Catalogs/TRIX/12-2.pdf#page=45"
+    },
+    "mtx-121xx": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Spur-N-Datenbank – Minitrix 12111, weiße Werkstattlok",
+      "url": "https://www.spur-n-datenbank.de/cbliste_1.php?kat=MTX121"
+    },
+    "br-110-vmax": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Baureihe 110 – Geschwindigkeitsbegrenzung ab 5. Juni 1986",
+      "url": "https://www.baureihe110.de/geschichte1.htm"
+    },
+    "nachweis-16100": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Minitrix – 16100",
+      "url": "https://www.trains4me.de/PRODUKTE/Elektrolokomotive-Baureihe-112.htm?ProdNr=MINITRIX_16100&a=article&p=1043"
+    },
+    "nachweis-16109": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix – 16109, S. 24",
+      "url": "https://cdn.korn.eu/documents/brand/news/2023/minitrix_neuheiten_2023.pdf#page=24"
+    },
+    "nachweis-16268": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix – 16268, S. 16",
+      "url": "https://cdn.korn.eu/documents/brand/news/2025/minitrix_neuheiten_2025.pdf#page=16"
+    },
+    "nachweis-16106": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix – 16106, S. 34",
+      "url": "https://www.masinky.cz/data/u/H/P/TRIX-nh2017-DE.pdf#page=34"
+    },
+    "nachweis-16108": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix – 16108, S. 20",
+      "url": "https://shop.mostviertler-modellbahnhof.at/2019/DE_1minitrix_nh19.pdf#page=20"
+    },
+    "nachweis-16105": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix – 16105, S. 36",
+      "url": "https://www.masinky.cz/data/u/H/P/TRIX-nh2017-DE.pdf#page=36"
+    },
+    "nachweis-16107": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Minitrix – 16107",
+      "url": "https://modellbahnbreiter-sande-shop.mhi.de/PRODUKTE/Elektrolokomotive-Baureihe-115.htm?ProdNr=MINITRIX_16107&a=article&p=1036"
+    },
+    "nachweis-16267": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix – 16267, S. 33",
+      "url": "https://www.bahnorama.ch/data/downloads/Trix/archiv/Minitrix_Neuheiten_2022.pdf#page=33"
     }
   },
   "articles": [
@@ -9532,7 +9610,7 @@
       "name": "E-Lok E 10 (E 10 1240)",
       "units": [
         {
-          "prototypeRef": "de-rail:br-110",
+          "prototypeRef": "de-rail:e-10-rheingold-1962",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -9695,7 +9773,9 @@
                 "role": "COUPLER"
               }
             ]
-          }
+          },
+          "runningNumber": "E 10 1240",
+          "powered": true
         }
       ],
       "src": "minitrix-herbstneuheiten-2018",
@@ -9703,7 +9783,10 @@
         "name": "minitrix-einzelrecherche",
         "units[0].digital.functions": "trix-16102",
         "units[0].digital.protocols": "trix-16102",
-        "units[0].digital.decoder": "trix-16102"
+        "units[0].digital.decoder": "trix-16102",
+        "units[0].prototypeRef": "nachweis-16102",
+        "units[0].runningNumber": "nachweis-16102",
+        "units[0].powered": "nachweis-16102"
       },
       "docs": [
         "trix-anleitung-16102"
@@ -13174,7 +13257,7 @@
       "name": "E-Lok BR 110 (Bügelfalte)",
       "units": [
         {
-          "prototypeRef": "de-rail:br-110",
+          "prototypeRef": "de-rail:br-110-3",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -13192,7 +13275,9 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "OWN"
-          }
+          },
+          "runningNumber": "110 315-9",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2011",
@@ -13200,7 +13285,10 @@
         "name": "minitrix-einzelrecherche",
         "units[0].digital.interface": "trix-12110",
         "units[0].digital.decoder": "trix-12110",
-        "units[0].lighting": "trix-12110"
+        "units[0].lighting": "trix-12110",
+        "units[0].prototypeRef": "nachweis-12110",
+        "units[0].runningNumber": "nachweis-12110",
+        "units[0].powered": "nachweis-12110"
       },
       "docs": [
         "trix-anleitung-12110"
@@ -13219,7 +13307,7 @@
             "DB AG"
           ],
           "eras": [
-            "IV"
+            "VI"
           ],
           "lengthMm": 103,
           "lighting": {
@@ -13230,15 +13318,22 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "OWN"
-          }
+          },
+          "runningNumber": "110 511-3",
+          "powered": true,
+          "vmaxKmh": 140
         }
       ],
       "src": "minitrix-neuheiten-2012",
       "prov": {
         "units[0].digital.interface": "trix-12111",
         "units[0].digital.decoder": "trix-12111",
-        "units[0].eras": "trix-12111",
-        "units[0].lighting": "trix-12111"
+        "units[0].eras": "nachweis-12111",
+        "units[0].lighting": "trix-12111",
+        "units[0].prototypeRef": "nachweis-12111",
+        "units[0].runningNumber": "mtx-121xx",
+        "units[0].powered": "nachweis-12111",
+        "units[0].vmaxKmh": "br-110-vmax"
       },
       "docs": [
         "trix-anleitung-12111"
@@ -14274,7 +14369,7 @@
       "name": "E-Lok BR 112",
       "units": [
         {
-          "prototypeRef": "de-rail:br-110",
+          "prototypeRef": "de-rail:e-10-12",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -14443,14 +14538,19 @@
                 "role": "COUPLER"
               }
             ]
-          }
+          },
+          "runningNumber": "112 269-6",
+          "powered": true
         }
       ],
       "src": "minitrix-einzelrecherche",
       "prov": {
         "units[0].digital.functions": "trix-16100",
         "units[0].digital.protocols": "trix-16100",
-        "units[0].digital.decoder": "trix-16100"
+        "units[0].digital.decoder": "trix-16100",
+        "units[0].prototypeRef": "nachweis-16100",
+        "units[0].runningNumber": "nachweis-16100",
+        "units[0].powered": "nachweis-16100"
       },
       "docs": [
         "trix-anleitung-16100"
@@ -14630,14 +14730,21 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "110 246-6",
+          "powered": true,
+          "vmaxKmh": 140
         }
       ],
       "src": "minitrix-neuheiten-2023",
       "prov": {
         "units[0].digital.functions": "trix-16109",
         "units[0].digital.protocols": "trix-16109",
-        "units[0].digital.decoder": "trix-16109"
+        "units[0].digital.decoder": "trix-16109",
+        "units[0].prototypeRef": "nachweis-16109",
+        "units[0].runningNumber": "nachweis-16109",
+        "units[0].powered": "nachweis-16109",
+        "units[0].vmaxKmh": "br-110-vmax"
       },
       "docs": [
         "trix-anleitung-16109"
@@ -16614,7 +16721,7 @@
       "name": "Elektrolokomotive Baureihe 110.3",
       "units": [
         {
-          "prototypeRef": "de-rail:br-110",
+          "prototypeRef": "de-rail:br-110-3",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -16787,14 +16894,19 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "110 318-3",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2025",
       "prov": {
         "units[0].digital.functions": "trix-16268",
         "units[0].digital.protocols": "trix-16268",
-        "units[0].digital.decoder": "trix-16268"
+        "units[0].digital.decoder": "trix-16268",
+        "units[0].prototypeRef": "nachweis-16268",
+        "units[0].runningNumber": "nachweis-16268",
+        "units[0].powered": "nachweis-16268"
       },
       "docs": [
         "trix-anleitung-16268"
@@ -21429,10 +21541,19 @@
               "SX2"
             ],
             "sound": "NONE"
-          }
+          },
+          "runningNumber": "110 241-7",
+          "powered": true,
+          "vmaxKmh": 140
         }
       ],
-      "src": "minitrix-neuheiten-2017"
+      "src": "minitrix-neuheiten-2017",
+      "prov": {
+        "units[0].prototypeRef": "nachweis-16106",
+        "units[0].runningNumber": "nachweis-16106",
+        "units[0].powered": "nachweis-16106",
+        "units[0].vmaxKmh": "br-110-vmax"
+      }
     },
     {
       "id": "n-minitrix:16108",
@@ -21440,7 +21561,7 @@
       "name": "Elektrolokomotive Baureihe 110.3",
       "units": [
         {
-          "prototypeRef": "de-rail:br-110",
+          "prototypeRef": "de-rail:br-110-3",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -21552,14 +21673,21 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "110 435-5",
+          "powered": true,
+          "vmaxKmh": 140
         }
       ],
       "src": "minitrix-neuheiten-2019",
       "prov": {
         "units[0].digital.functions": "trix-16108",
         "units[0].digital.protocols": "trix-16108",
-        "units[0].digital.decoder": "trix-16108"
+        "units[0].digital.decoder": "trix-16108",
+        "units[0].prototypeRef": "nachweis-16108",
+        "units[0].runningNumber": "nachweis-16108",
+        "units[0].powered": "nachweis-16108",
+        "units[0].vmaxKmh": "br-110-vmax"
       },
       "docs": [
         "trix-anleitung-16108"
@@ -27090,7 +27218,7 @@
             "VI"
           ],
           "lengthMm": 103,
-          "vmaxKmh": 160,
+          "vmaxKmh": 140,
           "lighting": {
             "technology": "LED",
             "cab": "INSTALLED"
@@ -27240,7 +27368,9 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "115 205-7",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2017",
@@ -27248,7 +27378,10 @@
         "units[0].digital.functions": "trix-16105",
         "units[0].digital.decoder": "trix-16105",
         "units[0].eras": "trix-16105",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "br-110-vmax",
+        "units[0].prototypeRef": "nachweis-16105",
+        "units[0].runningNumber": "nachweis-16105",
+        "units[0].powered": "nachweis-16105"
       }
     },
     {
@@ -27275,13 +27408,20 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "14pol"
-          }
+          },
+          "runningNumber": "115 205-7",
+          "powered": true,
+          "vmaxKmh": 140
         }
       ],
       "src": "minitrix-einzelrecherche",
       "prov": {
         "units[0].digital.interface": "trix-16107",
-        "units[0].digital.decoder": "trix-16107"
+        "units[0].digital.decoder": "trix-16107",
+        "units[0].prototypeRef": "nachweis-16107",
+        "units[0].runningNumber": "nachweis-16107",
+        "units[0].powered": "nachweis-16107",
+        "units[0].vmaxKmh": "br-110-vmax"
       },
       "docs": [
         "trix-anleitung-16107"
@@ -28228,7 +28368,7 @@
       "name": "Elektrolokomotive Baureihe 110.3",
       "units": [
         {
-          "prototypeRef": "de-rail:br-110",
+          "prototypeRef": "de-rail:br-110-3",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -28395,14 +28535,21 @@
                 "role": "COUPLER"
               }
             ]
-          }
+          },
+          "runningNumber": "110 459-5",
+          "powered": true,
+          "vmaxKmh": 140
         }
       ],
       "src": "minitrix-neuheiten-2022",
       "prov": {
         "units[0].digital.functions": "trix-16267",
         "units[0].digital.protocols": "trix-16267",
-        "units[0].digital.decoder": "trix-16267"
+        "units[0].digital.decoder": "trix-16267",
+        "units[0].prototypeRef": "nachweis-16267",
+        "units[0].runningNumber": "nachweis-16267",
+        "units[0].powered": "nachweis-16267",
+        "units[0].vmaxKmh": "br-110-vmax"
       },
       "docs": [
         "trix-anleitung-16267"

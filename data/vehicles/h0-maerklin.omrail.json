@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.2",
+  "revision": "2026.12.20.3",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6095,6 +6095,48 @@
       "title": "Märklin USA – 37407 (140 800-4)",
       "maker": "Märklin",
       "url": "https://www.marklin.com/products/details/article/37407"
+    },
+    "nachweis-30391": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin USA – 30391",
+      "url": "https://www.marklin.com/products/details/article/30391"
+    },
+    "nachweis-39126": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin USA – 39126",
+      "url": "https://www.marklin.com/products/details/article/39126"
+    },
+    "nachweis-39128": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin USA – 39128",
+      "url": "https://www.marklin.com/products/details/article/39128"
+    },
+    "nachweis-39125": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin USA – 39125",
+      "url": "https://www.marklin.com/products/details/article/39125"
+    },
+    "nachweis-37019": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin USA – 37019",
+      "url": "https://www.marklin.com/products/details/article/37019"
+    },
+    "br-110-vmax": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Baureihe 110 – Geschwindigkeitsbegrenzung ab 5. Juni 1986",
+      "url": "https://www.baureihe110.de/geschichte1.htm"
+    },
+    "nachweis-39127": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin USA – 39127",
+      "url": "https://www.marklin.com/products/details/article/39127"
     }
   },
   "articles": [
@@ -6694,7 +6736,7 @@
       "name": "Rheingold-Elektrolokomotive Baureihe E10.12",
       "units": [
         {
-          "prototypeRef": "de-rail:br-110",
+          "prototypeRef": "de-rail:e-10-12",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -6716,10 +6758,17 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "runningNumber": "E 10 1309",
+          "powered": true
         }
       ],
-      "src": "maerklin-30391"
+      "src": "maerklin-30391",
+      "prov": {
+        "units[0].prototypeRef": "nachweis-30391",
+        "units[0].runningNumber": "nachweis-30391",
+        "units[0].powered": "nachweis-30391"
+      }
     },
     {
       "id": "h0-maerklin:30601",
@@ -7631,7 +7680,7 @@
       "name": "Elektrolokomotive Baureihe E 10.12",
       "units": [
         {
-          "prototypeRef": "de-rail:br-110",
+          "prototypeRef": "de-rail:e-10-12",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -7655,10 +7704,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "E 10 1267",
+          "powered": true
         }
       ],
-      "src": "maerklin-39126"
+      "src": "maerklin-39126",
+      "prov": {
+        "units[0].prototypeRef": "nachweis-39126",
+        "units[0].runningNumber": "nachweis-39126",
+        "units[0].powered": "nachweis-39126"
+      }
     },
     {
       "id": "h0-maerklin:39128",
@@ -7666,7 +7722,7 @@
       "name": "Elektrolokomotive Baureihe E10.3",
       "units": [
         {
-          "prototypeRef": "de-rail:br-110",
+          "prototypeRef": "de-rail:br-110-3",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -7690,10 +7746,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "E 10 384",
+          "powered": true
         }
       ],
-      "src": "maerklin-39128"
+      "src": "maerklin-39128",
+      "prov": {
+        "units[0].prototypeRef": "nachweis-39128",
+        "units[0].runningNumber": "nachweis-39128",
+        "units[0].powered": "nachweis-39128"
+      }
     },
     {
       "id": "h0-maerklin:39360",
@@ -9579,7 +9642,7 @@
       "name": "Elektrolokomotive Baureihe 110",
       "units": [
         {
-          "prototypeRef": "de-rail:br-110",
+          "prototypeRef": "de-rail:br-110-3",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -9603,10 +9666,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "110 461-1",
+          "powered": true
         }
       ],
-      "src": "maerklin-39125"
+      "src": "maerklin-39125",
+      "prov": {
+        "units[0].prototypeRef": "nachweis-39125",
+        "units[0].runningNumber": "nachweis-39125",
+        "units[0].powered": "nachweis-39125"
+      }
     },
     {
       "id": "h0-maerklin:39132",
@@ -10548,7 +10618,7 @@
       "name": "Elektrolokomotive Baureihe 110.3",
       "units": [
         {
-          "prototypeRef": "de-rail:br-110",
+          "prototypeRef": "de-rail:br-110-3",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -10572,10 +10642,19 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "110 371-2",
+          "powered": true,
+          "vmaxKmh": 140
         }
       ],
-      "src": "maerklin-37019"
+      "src": "maerklin-37019",
+      "prov": {
+        "units[0].prototypeRef": "nachweis-37019",
+        "units[0].runningNumber": "nachweis-37019",
+        "units[0].powered": "nachweis-37019",
+        "units[0].vmaxKmh": "br-110-vmax"
+      }
     },
     {
       "id": "h0-maerklin:37174",
@@ -13252,7 +13331,7 @@
       "name": "Elektrolokomotive Baureihe 115",
       "units": [
         {
-          "prototypeRef": "de-rail:br-110",
+          "prototypeRef": "de-rail:br-110-3",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -13262,7 +13341,7 @@
             "VI"
           ],
           "lengthMm": 189,
-          "vmaxKmh": 160,
+          "vmaxKmh": 140,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "TRIPLE",
@@ -13277,12 +13356,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "115 346-9",
+          "powered": true
         }
       ],
       "src": "maerklin-39127",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "br-110-vmax",
+        "units[0].prototypeRef": "nachweis-39127",
+        "units[0].runningNumber": "nachweis-39127",
+        "units[0].powered": "nachweis-39127"
       }
     },
     {

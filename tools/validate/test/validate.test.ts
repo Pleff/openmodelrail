@@ -85,6 +85,42 @@ test("DQ-01: distinguish E 40.11 / BR 139 from E 40 / BR 140 on reviewed models"
   }
 });
 
+test("DQ-04: distinguish E 10 variants, renumbered 115s and the unrelated 112.1", () => {
+  const expected: Record<string, number[]> = {
+    "de-rail:br-110": [7560058, 7570058, 12111, 16109, 16106, 16105, 16107],
+    "de-rail:e-10-12": [30391, 39126, 733809, 733879, 733810, 733890, 16100],
+    "de-rail:e-10-rheingold-1962": [16102],
+    "de-rail:br-112-1": [734508, 734578],
+    "de-rail:br-110-3": [39128, 39125, 37019, 39127, 733811, 733881, 7560082, 7570082, 733605, 733675, 12110, 16268, 16108, 16267],
+  };
+  const remaining = new Map(Object.entries(expected).flatMap(([ref, ids]) =>
+    ids.map(id => [String(id), ref] as const)
+  ));
+  assert.equal(remaining.size, 31);
+  for (const name of ["n-minitrix", "n-fleischmann", "h0-maerklin"]) {
+    const file = path.join(REPO_ROOT, "data", "vehicles", name + ".omrail.json");
+    const { articles, sources } = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const a of articles) {
+      if (!remaining.has(a.article)) continue;
+      const u = a.units[0];
+      assert.equal(u.prototypeRef, remaining.get(a.article), a.id);
+      assert.ok(u.runningNumber, a.id);
+      for (const field of ["prototypeRef", "runningNumber", "powered"]) {
+        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
+      }
+      if (u.runningNumber === "110 504-8") {
+        assert.deepEqual(u.eras, ["V"]);
+        assert.deepEqual(u.railways, ["DB AG"]);
+        assert.equal(u.vmaxKmh, 140);
+      }
+      if (a.article === "12111") assert.deepEqual(u.eras, ["VI"]);
+      if (u.runningNumber.startsWith("115 ")) assert.equal(u.vmaxKmh, 140);
+      remaining.delete(a.article);
+    }
+  }
+  assert.deepEqual([...remaining.keys()], []);
+});
+
 test("rejects unknown document kind", () => {
   const ajv = createAjv(SPEC_DIR);
   const errs = validateDocumentSchema(ajv, { omrail: "0.1.0", kind: "unknown" }, "bad.omrail.json");

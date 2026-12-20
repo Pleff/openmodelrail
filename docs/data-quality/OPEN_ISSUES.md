@@ -2,7 +2,11 @@
 
 ## DQ-04
 
-**E 10 und BR 110.** Die 31 mit `de-rail:br-110` verknüpften Artikel einzeln prüfen. Historische Bezeichnungen, Unterbauarten und Umbauten anhand der Betriebsnummer und des dargestellten Zeitraums unterscheiden. Eine spätere Umzeichnung darf nicht rückwirkend auf ein früheres Modell übertragen werden.
+[DQ-04 abgeschlossen](DQ-04.md). Offen bleiben die Leistungsangabe der Kastenlok und der genaue Betriebszustand der 110 439-7 bei 733811 und 733881.
+
+## DQ-05
+
+Zwölf Artikel der DR 243 / BR 143 sowie 7560043 und 7570043 zur 112 172-2 untersuchen.
 
 ## DQ-02
 

@@ -1,5 +1,11 @@
 # Fortschritt
 
+## 20.12.2026 – C/D, DQ-04
+
+[31 externe Artikelprüfungen](DQ-04.md), 2.885 Artikel maschinell geprüft. 26 Artikel korrigiert oder genauer zugeordnet, davon 24 auf vier neue Vorbilder umgestellt. 86 neue Modellangaben umfassen 25 Betriebsnummern, 31 Motorisierungen, sieben Geschwindigkeiten, zehn Radien, elf Schnittstellen und zwei Betreiber. Keine Erstverknüpfungen, Setaufteilungen oder Silhouetten. Zwei offene Fachfragen, keine ungültigen Referenzen oder Namensüberschneidungen.
+
+9.070 fehlende Modellfeldwerte (68 weniger als nach DQ-01, 98 weniger als zur Baseline). Die vier neuen Vorbilder erhöhen die Zahl fehlender Vorbildfelder auf 364 gegenüber 337 nach DQ-01 und 340 zur Baseline.
+
 ## 20.12.2026 – C/D, DQ-01
 
 [BR 139 und BR 140](DQ-01.md) getrennt geführt. Alle 2.885 Artikel maschinell geprüft, davon 13 extern recherchiert und ergänzt. Vier Artikel mit inhaltlichen Korrekturen betreffen drei umgehängte Vorbildverweise sowie eine Epoche. Die 843 verknüpften Artikel verteilen sich weiterhin auf 89 Vorbilder.

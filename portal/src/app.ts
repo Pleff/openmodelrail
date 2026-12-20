@@ -1775,10 +1775,10 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
     const srcEntry = p.src ? pDoc.sources?.[p.src] : undefined;
 
     pane.innerHTML = `
-      <div class="detail-head">
+      <div class="detail-header">
         <div>
-          <div class="detail-id">${esc(p.id)}</div>
-          <h2 class="detail-title">${esc(p.class)} – ${esc(p.name)}</h2>
+          <span class="pill pill-mono pill-accent">${esc(p.id)}</span>
+          <h2>${esc(p.class)} – ${esc(p.name)}</h2>
           <div class="pill-row">
             <span class="pill pill-accent">${esc(p.kind)}</span>
             ${p.category ? `<span class="pill">${esc(p.category)}</span>` : ""}
@@ -1788,13 +1788,13 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
           </div>
         </div>
         <div class="detail-actions">
-          <button type="button" class="btn btn-sm" id="btn-report-prototype">${esc(t("reportError"))}</button>
           <button type="button" class="btn btn-sm" id="btn-copy-proto-json">${esc(t("copyJson"))}</button>
           <button type="button" class="btn btn-sm" id="btn-dl-proto-json">${esc(t("downloadJson"))}</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-report-prototype">${esc(t("reportError"))}</button>
         </div>
       </div>
 
-      <div class="svg-stage">
+      <div class="svg-box vehicle-preview-box">
         <div class="vehicle-preview-bar">
           <div class="pill-row">
             <span class="pill pill-accent">${esc(t("prototypeProfileBadge"))}: ${esc(p.class)}</span>

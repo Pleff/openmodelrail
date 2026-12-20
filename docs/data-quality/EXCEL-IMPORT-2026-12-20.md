@@ -139,7 +139,7 @@ Die Systeme wurden einzeln anhand der Herstellerangaben (Produktseiten, Normblä
 | Neuer Katalog | Artikel | Quelle | Nicht aufgenommen |
 |---|---|---|---|
 | `z-rokuhan` | 57 | rokuhan.com Produktseiten und Anleitungen | siehe unten |
-| `n-tomix-finetrack` (inkl. Wide Tram) | 123 | tomytec.co.jp Produktseiten, Namensschema und Gleisnorm (PDF) | siehe unten |
+| `n-tomix-finetrack` (inkl. Wide Tram) | 124 | tomytec.co.jp Produktseiten, Namensschema und Gleisnorm (PDF) | siehe unten |
 | `n-kato-unitram` | 6 | katomodels.com, katousa.com | Bögen, Weichen, Kreuzung |
 | `oo9-peco` (OO-9/H0e) | 12 | peco-uk.com Produktseiten | Flexgleis, Drehscheibe, Prellbock |
 | `h0n3-peco-code70` | 2 | peco-uk.com Produktseiten | Flexgleis SL-1500 |
@@ -177,6 +177,7 @@ Rokuhan, als `ASSUMED` aufgenommen:
   - Sets 91036 und 91045.
 - Ohne Produktseite (alte Nummern): 1071–1076, 1099, 1127, 1143–1145, 1171–1174, 1215/1216, 1422, 1790/1791.
 - Doppelgleis-Geraden und -Bögen (DS/DC) sind mit Gleisabstand 37 mm als `OTHER` mit vier Anschlüssen modelliert.
+- Nachgetragen: 1750 (Bogen C605-10-WP, R605 10° ohne Überhöhung, Packung mit A- und B-Bögen und S70-WP).
 
 **Kato Unitram:**
 - Die Excel-Nummern 40-010/020/021/031/101/102/210/211/300 stehen auf keiner Herstellerseite mehr. Aufgenommen sind die aktuellen Gleisplatten 40-014/024/033 und ihre E-Ausführungen: zweigleisig, Gleisabstand 25 mm.

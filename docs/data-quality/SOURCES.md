@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-12 · 20.12.2026
+
+[Artikel, Bauserien, Umbauten und Dachausführungen](DQ-12.md). de-rail, rail-plus, h0-maerklin, n-fleischmann und n-minitrix tragen Revision 2026.12.20.11. Fahrzeugchroniken und Betreiberangaben klären Umzeichnungen. Bei mehrfach belegten Artikelnummern gilt der Katalog der konkreten Auflage. Angaben zur Dachform sind nach Betriebszustand zu prüfen.
+
 ## DQ-11 · 20.12.2026
 
 [Artikel, Baulose und Quellenkonflikte](DQ-11.md). de-rail, rail-plus, h0-maerklin, n-fleischmann und n-minitrix tragen Revision 2026.12.20.10. Herstellerdaten zu Lieferlosen und Betreiberangaben haben Vorrang vor den möglichen Geschwindigkeiten der Plattform. Bei abweichenden Artikelangaben wurden Herstellerseiten und Betriebsnummern gegengeprüft.

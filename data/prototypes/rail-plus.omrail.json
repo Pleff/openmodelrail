@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.10",
+  "revision": "2026.12.20.11",
   "kind": "prototype-catalog",
   "id": "rail-plus",
   "name": "Baureihen aus den Fahrzeugkatalogen – Ergänzungen",
@@ -140,7 +140,7 @@
     },
     "ref-br-210": {
       "type": "OTHER",
-      "title": "DB 210 – technische Daten",
+      "title": "DB 210 – DB-Baureihe 210, Gasturbine",
       "url": "https://de.wikipedia.org/wiki/DB-Baureihe_210"
     },
     "ref-dr-106": {
@@ -773,15 +773,113 @@
       "id": "rail-plus:br-210",
       "code": "br-210",
       "class": "DB 210",
-      "name": "Diesellok mit Gasturbine",
+      "name": "DB 210 mit zusätzlicher Gasturbine",
       "kind": "LOCO",
       "traction": "DIESEL",
       "axleFormula": "B'B'",
-      "src": "ref-br-210",
-      "vmaxKmh": 160,
       "lengthMm": 16400,
+      "vmaxKmh": 160,
+      "weightTonnes": 82,
       "builtFrom": 1970,
-      "builtTo": 1971
+      "builtTo": 1971,
+      "eras": [
+        "IV"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3136,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1524,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3232,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6768,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8476,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42",
+          "M 112 20 L 116 13 H 135 L 138 20"
+        ],
+        "wheels": [
+          {
+            "cx": 41,
+            "r": 5
+          },
+          {
+            "cx": 70,
+            "r": 5
+          },
+          {
+            "cx": 130,
+            "r": 5
+          },
+          {
+            "cx": 159,
+            "r": 5
+          }
+        ]
+      },
+      "src": "ref-br-210",
+      "note": "210 001–008. Diesel 1.839 kW, zusätzliche Gasturbine 845 kW. Nach Ausbau der Turbine als 218.9 geführt. Die spätere 210.4 ist eine andere Ausführung."
     },
     {
       "id": "rail-plus:dr-106",

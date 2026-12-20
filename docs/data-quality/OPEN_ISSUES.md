@@ -30,11 +30,15 @@
 
 ## DQ-11
 
-[DQ-11 abgeschlossen](DQ-11.md). Sieben konkrete Geschwindigkeiten für 13 Modelle und die Auslieferungsstände der angekündigten Modelle nachprüfen. 32 ältere Vorbilder in rail-plus ohne Silhouette.
+[DQ-11 abgeschlossen](DQ-11.md). Sieben konkrete Geschwindigkeiten für 13 Modelle und die Auslieferungsstände der angekündigten Modelle nachprüfen. Nach DQ-11 fehlten in rail-plus 32 Silhouetten.
 
 ## DQ-12
 
-Die 50 Verweise auf de-rail:br-218 prüfen. Vorserie, Serienlose, Umbauten und Umzeichnungen von benachbarten V-160-Bauarten abgrenzen. Dachdetails und Farbgebung mit den jeweiligen Betriebszuständen abgleichen. Alle drei visuellen Felder bei Varianten mitführen.
+[DQ-12 abgeschlossen](DQ-12.md). Bei 218 406 und 469 Dachausrüstung und Betriebszustand weiter abgleichen. Frühere Auflage von Minitrix 16162 (V 160 005) separat prüfen. Die Länge von HVLE V 160.6 ist offen. 31 ältere Vorbilder in rail-plus ohne Silhouette.
+
+## DQ-13
+
+Die 29 Verweise auf de-rail:br-01 prüfen. Altbau, Neubaukessel und DR-Rekonstruktionen von verwandten Baureihen abgrenzen. Tender, Achsfolge, Windleitbleche und die drei visuellen Felder mit dem dargestellten Betriebszustand abgleichen.
 
 ## DQ-02
 
@@ -42,7 +46,7 @@ Die 50 Verweise auf de-rail:br-218 prüfen. Vorserie, Serienlose, Umbauten und U
 
 ## DQ-03
 
-**Abdeckung und Klassifikation.** 1.997 Artikel ohne Verweis, darunter 344 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
+**Abdeckung und Klassifikation.** 1.988 Artikel ohne Verweis, darunter 335 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
 
 ## DQ-01
 

@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-12 · 20.12.2026
+
+[70 Modelle geprüft](DQ-12.md). Alle 50 Verweise auf die 218 abgeglichen. Insgesamt 44 Verweise geändert, neun erstmals gesetzt und 14 Vorbilder ergänzt. 15 neue Silhouetten einschließlich der Gasturbinenlok 210. Vier Fleischmann-Soundausführungen und zwei Minitrix-Schnittstellen korrigiert. Keine Setaufteilungen. 8.367 fehlende Modellfeldwerte (181 weniger als DQ-11, 801 weniger als zur Baseline). 508 fehlende Vorbildfeldwerte (45 mehr als DQ-11, 168 mehr als zur Baseline bei 54 weiteren Vorbildern).
+
 ## DQ-11 · 20.12.2026
 
 [83 Modelle geprüft](DQ-11.md). 39 Verweise korrigiert, 14 neu gesetzt und zwölf Vorbilder ergänzt. 13 neue Silhouetten einschließlich ÖBB 1293. Zehn Analog- und Soundpaare berichtigt. Keine Setaufteilungen. 8.548 fehlende Modellfeldwerte (177 weniger als DQ-10, 620 weniger als zur Baseline). 463 fehlende Vorbildfeldwerte (37 mehr als DQ-10, 123 mehr als zur Baseline bei 40 weiteren Vorbildern).

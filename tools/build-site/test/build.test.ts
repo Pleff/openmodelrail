@@ -224,3 +224,34 @@ test("DQ-11: render historic 193 and Vectron variants with matching roofs", () =
     assert.notEqual(visual.livery.label, "Cargo Rot", article.id);
   }
 });
+
+test("DQ-12: preserve diesel bodies, roof variants and model liveries", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const articles = catalogs("vehicles").flatMap(c => c.articles);
+  const codes = [
+    "v-160", "v-160-lollo", "br-203-1", "br-210", "br-215", "br-225",
+    "br-217", "br-217-hutzen", "br-217-prototyp", "br-218", "br-218-1-ohne-hutzen",
+    "br-218-2", "br-218-2-frueh", "br-218-3", "br-218-4", "br-218-4-frueh", "br-218-4-mtu4000",
+  ];
+  const byCode = (code: string) => prototypes.find(p => p.code === code);
+  for (const code of codes) {
+    const prototype = byCode(code);
+    assert.ok(prototype?.appearance && prototype.livery?.body && prototype.silhouette?.bodyPath, code);
+    const models = articles.filter(a => a.units?.[0]?.prototypeRef === prototype.id);
+    assert.ok(models.length, code);
+    for (const article of models) {
+      const unit = article.units[0];
+      const visual = resolveVehicleVisual({ prototype, unit, article });
+      assert.ok(visual.isPrototypeSpecific, article.id);
+      assert.equal(visual.appearance.bodyStyle, code === "br-203-1" ? "CENTER_CAB" : "SLOPE", article.id);
+      assert.equal(visual.appearance.wheels?.length, 4, article.id);
+      assert.equal(visual.appearance.pantographs?.length ?? 0, 0, article.id);
+      if (unit.livery) assert.equal(visual.livery.body, unit.livery.body, article.id);
+      assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, article.id);
+    }
+  }
+  assert.notEqual(byCode("v-160").silhouette.bodyPath, byCode("v-160-lollo").silhouette.bodyPath);
+  const roofs = ["br-218-4-frueh", "br-218-4", "br-218-4-mtu4000"]
+    .map(code => JSON.stringify(byCode(code).silhouette.detailPaths));
+  assert.equal(new Set(roofs).size, 3);
+});

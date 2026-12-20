@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.10",
+  "revision": "2026.12.20.11",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6432,6 +6432,71 @@
       "type": "OTHER",
       "title": "StarRail – 193 061-9",
       "url": "https://www.starrail.ch/de/m%C3%A4rklin_39337.html"
+    },
+    "dq12-vmax": {
+      "type": "DERIVED",
+      "title": "Höchstgeschwindigkeit der verknüpften Baureihenausführung gemäß prototypeRef (DQ-12)"
+    },
+    "dq12-39215": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 39215 – 218 401-8",
+      "url": "https://www.marklin.com/products/details/article/39215"
+    },
+    "dq12-39228": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 39228 – 218 140-2",
+      "url": "https://www.marklin.com/products/details/article/39228"
+    },
+    "dq12-39274": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 39274 – 217 018-1",
+      "url": "https://www.marklin.com/products/details/article/39274"
+    },
+    "dq12-36217": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 36217 – 216 021-6",
+      "url": "https://www.marklin.com/products/details/article/36217"
+    },
+    "nummer-36217": {
+      "type": "OTHER",
+      "title": "Märklin Start up – 216 021-6",
+      "url": "https://www.bahnorama.ch/data/downloads/Maerklin/Maerklin_MyWorld-Startup_Katalog_2026.pdf#page=45"
+    },
+    "dq12-39217": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 39217 – 218 464-6",
+      "url": "https://www.marklin.com/products/details/article/39217"
+    },
+    "dq12-39216": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 39216 – 218 499-2",
+      "url": "https://www.marklin.com/products/details/article/39216"
+    },
+    "dq12-39276": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 39276 – 218 341-6",
+      "url": "https://www.marklin.com/products/details/article/39276"
+    },
+    "dq12-39279": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "maker": "Märklin",
+      "title": "Märklin 39279 – 218 202-5",
+      "url": "https://www.marklin.com/products/details/article/39279"
     }
   },
   "articles": [
@@ -10229,7 +10294,7 @@
       "name": "Diesellokomotive Baureihe 218",
       "units": [
         {
-          "prototypeRef": "de-rail:br-218",
+          "prototypeRef": "de-rail:br-218-4-frueh",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -10243,7 +10308,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -10253,10 +10319,29 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "218 401-8",
+          "powered": true,
+          "vmaxKmh": 140,
+          "livery": {
+            "body": "#154f60",
+            "roof": "#777d80",
+            "chassis": "#2b2f35",
+            "stripe": "#e7d6ac",
+            "label": "Ozeanblau / Elfenbein",
+            "secondary": "#e7d6ac"
           }
         }
       ],
-      "src": "maerklin-39215"
+      "src": "maerklin-39215",
+      "prov": {
+        "units[0].runningNumber": "dq12-39215",
+        "units[0].prototypeRef": "dq12-39215",
+        "units[0].powered": "dq12-39215",
+        "units[0].vmaxKmh": "dq12-vmax",
+        "units[0].lighting.technology": "dq12-39215",
+        "units[0].livery": "dq12-39215"
+      }
     },
     {
       "id": "h0-maerklin:39228",
@@ -10278,7 +10363,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -10288,10 +10374,29 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "218 140-2",
+          "powered": true,
+          "vmaxKmh": 140,
+          "livery": {
+            "body": "#da5321",
+            "roof": "#666c71",
+            "chassis": "#2b2f35",
+            "stripe": "#cec7b6",
+            "label": "City-Bahn Reinorange / Kieselgrau",
+            "secondary": "#cec7b6"
           }
         }
       ],
-      "src": "maerklin-39228"
+      "src": "maerklin-39228",
+      "prov": {
+        "units[0].runningNumber": "dq12-39228",
+        "units[0].prototypeRef": "dq12-39228",
+        "units[0].powered": "dq12-39228",
+        "units[0].vmaxKmh": "dq12-vmax",
+        "units[0].lighting.technology": "dq12-39228",
+        "units[0].livery": "dq12-39228"
+      }
     },
     {
       "id": "h0-maerklin:39253",
@@ -10343,12 +10448,13 @@
             "IV"
           ],
           "lengthMm": 189,
-          "vmaxKmh": 130,
+          "vmaxKmh": 140,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -10358,12 +10464,19 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "217 018-1",
+          "prototypeRef": "de-rail:br-217",
+          "powered": true
         }
       ],
       "src": "maerklin-39274",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "dq12-vmax",
+        "units[0].runningNumber": "dq12-39274",
+        "units[0].prototypeRef": "dq12-39274",
+        "units[0].powered": "dq12-39274",
+        "units[0].lighting.technology": "dq12-39274"
       }
     },
     {
@@ -11082,7 +11195,8 @@
           "lengthMm": 182,
           "lighting": {
             "headlights": "TRIPLE",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -11091,10 +11205,20 @@
               "MM"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "216 021-6",
+          "powered": true,
+          "vmaxKmh": 120
         }
       ],
-      "src": "maerklin-36217"
+      "src": "maerklin-36217",
+      "prov": {
+        "units[0].runningNumber": "nummer-36217",
+        "units[0].prototypeRef": "dq12-36217",
+        "units[0].powered": "dq12-36217",
+        "units[0].vmaxKmh": "dq12-vmax",
+        "units[0].lighting.technology": "dq12-36217"
+      }
     },
     {
       "id": "h0-maerklin:36348",
@@ -11534,7 +11658,7 @@
       "name": "Diesellokomotive Baureihe 218",
       "units": [
         {
-          "prototypeRef": "de-rail:br-218",
+          "prototypeRef": "de-rail:br-218-4",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -11548,7 +11672,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -11558,10 +11683,28 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "218 464-6",
+          "powered": true,
+          "vmaxKmh": 140,
+          "livery": {
+            "body": "#9f2637",
+            "roof": "#787e83",
+            "chassis": "#2b2f35",
+            "stripe": "#e1ddd2",
+            "label": "Orientrot"
           }
         }
       ],
-      "src": "maerklin-39217"
+      "src": "maerklin-39217",
+      "prov": {
+        "units[0].runningNumber": "dq12-39217",
+        "units[0].prototypeRef": "dq12-39217",
+        "units[0].powered": "dq12-39217",
+        "units[0].vmaxKmh": "dq12-vmax",
+        "units[0].lighting.technology": "dq12-39217",
+        "units[0].livery": "dq12-39217"
+      }
     },
     {
       "id": "h0-maerklin:39281",
@@ -14358,7 +14501,7 @@
       "name": "Diesellokomotive Baureihe 218",
       "units": [
         {
-          "prototypeRef": "de-rail:br-218",
+          "prototypeRef": "de-rail:br-218-4",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -14372,7 +14515,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -14382,10 +14526,28 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "218 499-2",
+          "powered": true,
+          "vmaxKmh": 140,
+          "livery": {
+            "body": "#c4212c",
+            "roof": "#787e83",
+            "chassis": "#2b2f35",
+            "stripe": "#e1ddd2",
+            "label": "Verkehrsrot"
           }
         }
       ],
-      "src": "maerklin-39216"
+      "src": "maerklin-39216",
+      "prov": {
+        "units[0].runningNumber": "dq12-39216",
+        "units[0].prototypeRef": "dq12-39216",
+        "units[0].powered": "dq12-39216",
+        "units[0].vmaxKmh": "dq12-vmax",
+        "units[0].lighting.technology": "dq12-39216",
+        "units[0].livery": "dq12-39216"
+      }
     },
     {
       "id": "h0-maerklin:39276",
@@ -14393,7 +14555,7 @@
       "name": "Diesellokomotive Baureihe 218",
       "units": [
         {
-          "prototypeRef": "de-rail:br-218",
+          "prototypeRef": "de-rail:br-218-3",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -14407,7 +14569,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -14417,10 +14580,28 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "218 341-6",
+          "powered": true,
+          "vmaxKmh": 140,
+          "livery": {
+            "body": "#e3e5e3",
+            "roof": "#787e83",
+            "chassis": "#2b2f35",
+            "stripe": "#c62c35",
+            "label": "IC Lichtgrau / Verkehrsrot"
           }
         }
       ],
-      "src": "maerklin-39276"
+      "src": "maerklin-39276",
+      "prov": {
+        "units[0].runningNumber": "dq12-39276",
+        "units[0].prototypeRef": "dq12-39276",
+        "units[0].powered": "dq12-39276",
+        "units[0].vmaxKmh": "dq12-vmax",
+        "units[0].lighting.technology": "dq12-39276",
+        "units[0].livery": "dq12-39276"
+      }
     },
     {
       "id": "h0-maerklin:39279",
@@ -14428,7 +14609,7 @@
       "name": "Diesellokomotive Baureihe 218",
       "units": [
         {
-          "prototypeRef": "de-rail:br-218",
+          "prototypeRef": "de-rail:br-218-2",
           "kind": "LOCO",
           "traction": "DIESEL",
           "eras": [
@@ -14439,7 +14620,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -14449,10 +14631,28 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "218 202-5",
+          "powered": true,
+          "vmaxKmh": 140,
+          "livery": {
+            "body": "#1f2225",
+            "roof": "#787e83",
+            "chassis": "#2b2f35",
+            "stripe": "#55585b",
+            "label": "Fiktive schwarze Ausführung"
           }
         }
       ],
-      "src": "maerklin-39279"
+      "src": "maerklin-39279",
+      "prov": {
+        "units[0].runningNumber": "dq12-39279",
+        "units[0].prototypeRef": "dq12-39279",
+        "units[0].powered": "dq12-39279",
+        "units[0].vmaxKmh": "dq12-vmax",
+        "units[0].lighting.technology": "dq12-39279",
+        "units[0].livery": "dq12-39279"
+      }
     },
     {
       "id": "h0-maerklin:39280",

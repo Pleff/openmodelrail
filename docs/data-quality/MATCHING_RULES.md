@@ -46,3 +46,7 @@ Bei jeder Abspaltung oder Ergänzung einer Variante die drei Felder **appearance
 ## Historische 193 und Siemens Vectron
 
 [Epoche, Achsfolge und Betriebsnummer](DQ-11.md) gemeinsam prüfen. Die DB 193 008-0 ist die frühere E 93 08. Bei Vectron zwischen AC und MS, Länderpaket und Zulassungsstand unterscheiden. Die Nummer 370 kann auch einen Taurus bezeichnen. Mietbetreiber und Baureihe getrennt prüfen. Bei Cargo-Lackierungen die aufgelöste Modellfarbe im Portal prüfen.
+
+## DB 218 und V 160
+
+[Serien und Umzeichnungen](DQ-12.md) anhand der ursprünglichen Fahrzeugnummer abgrenzen. PRESS 218 054 stammt von 218 448 ab. HVLE V 160.6 ist eine modernisierte DR V 100. Zwischen der runden V-160-Vorserie und der kantigen Serie sowie den verschiedenen Formen der Zugheizung unterscheiden. Für die Anordnung der Hutzen zählt der dargestellte Motorstand. Die ursprüngliche Bauserie allein reicht dafür nicht aus.

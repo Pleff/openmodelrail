@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.10",
+  "revision": "2026.12.20.11",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -165,6 +165,86 @@
       "type": "OTHER",
       "title": "BR 193 Hupac – TrainsDepot, Hupac 490–497",
       "url": "https://www.trainsdepot.org/de/vehicle/1082/class-193-490-497-vectron-ms"
+    },
+    "dq12-v-160": {
+      "type": "OTHER",
+      "title": "V 160 / BR 216 – DB-Baureihe V 160, Vorserie und Serie",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_V_160"
+    },
+    "dq12-v-160-lollo": {
+      "type": "OTHER",
+      "title": "V 160 001–009 – DB-Baureihe V 160, Vorserie und Serie",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_V_160"
+    },
+    "dq12-br-203-1": {
+      "type": "OTHER",
+      "title": "BR 203.1 HVLE – HVLE, Triebfahrzeugdaten",
+      "url": "https://www.hvle.de/ressourcen/triebfahrzeuge.html"
+    },
+    "dq12-br-215": {
+      "type": "OTHER",
+      "title": "BR 215 – DB-Baureihe 215",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_215"
+    },
+    "dq12-br-225": {
+      "type": "OTHER",
+      "title": "BR 225 aus 215 – DB-Baureihe 225",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_225"
+    },
+    "dq12-br-217-prototyp": {
+      "type": "OTHER",
+      "title": "BR 217 001–003 – DB-Baureihe V 162, Heizdiesel",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_V_162"
+    },
+    "dq12-br-217": {
+      "type": "OTHER",
+      "title": "BR 217 011–022 – DB-Baureihe V 162, Heizdiesel",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_V_162"
+    },
+    "dq12-br-217-hutzen": {
+      "type": "OTHER",
+      "title": "BR 217 mit Abgashutzen – DB-Baureihe V 162, Heizdiesel",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_V_162"
+    },
+    "dq12-br-218": {
+      "type": "OTHER",
+      "title": "BR 218, erste Serie – Eisenbahnmedia, Technik der Serienloks",
+      "url": "https://www.eisenbahnmedia.de/html/baureihe218/diemaschine23.htm"
+    },
+    "dq12-br-218-1-ohne-hutzen": {
+      "type": "OTHER",
+      "title": "BR 218 101–170 ohne Hutzen – Eisenbahnmedia, Technik der Serienloks",
+      "url": "https://www.eisenbahnmedia.de/html/baureihe218/diemaschine23.htm"
+    },
+    "dq12-br-218-2": {
+      "type": "OTHER",
+      "title": "BR 218, zweite Serie – DB-Baureihe 218, Bauserien und Kühlung",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_218"
+    },
+    "dq12-br-218-2-frueh": {
+      "type": "OTHER",
+      "title": "BR 218 171–298 ohne Hutzen – Eisenbahnmedia, Technik der Serienloks",
+      "url": "https://www.eisenbahnmedia.de/html/baureihe218/diemaschine23.htm"
+    },
+    "dq12-br-218-3": {
+      "type": "OTHER",
+      "title": "BR 218, dritte Serie – DB-Baureihe 218, Bauserien und Kühlung",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_218"
+    },
+    "dq12-br-218-4": {
+      "type": "OTHER",
+      "title": "BR 218, vierte Serie – DB-Baureihe 218, Bauserien und Kühlung",
+      "url": "https://de.wikipedia.org/wiki/DB-Baureihe_218"
+    },
+    "dq12-br-218-4-frueh": {
+      "type": "OTHER",
+      "title": "BR 218 400–499 ohne Hutzen – Eisenbahnmedia, Technik der Serienloks",
+      "url": "https://www.eisenbahnmedia.de/html/baureihe218/diemaschine23.htm"
+    },
+    "dq12-br-218-4-mtu4000": {
+      "type": "OTHER",
+      "title": "BR 218.4 mit MTU 4000 R40 – Minitrix 2019, Dachausführung 218 460",
+      "url": "https://shop.mostviertler-modellbahnhof.at/2019/DE_1minitrix_nh19.pdf#page=45"
     }
   },
   "prototypes": [
@@ -2322,20 +2402,19 @@
     {
       "id": "de-rail:br-218",
       "code": "br-218",
-      "class": "BR 218",
-      "aliases": [
-        "218"
-      ],
-      "name": "Diesellokomotive BR 218 (V-160-Familie)",
+      "class": "BR 218, erste Serie",
+      "name": "DB 218 101–170 mit Abgashutzen",
       "kind": "LOCO",
       "traction": "DIESEL",
       "axleFormula": "B'B'",
       "lengthMm": 16400,
       "vmaxKmh": 140,
-      "powerKw": 2060,
-      "weightTonnes": 78,
-      "builtFrom": 1968,
-      "builtTo": 1979,
+      "aliases": [
+        "BR 218",
+        "218"
+      ],
+      "builtFrom": 1971,
+      "powerKw": 1839,
       "eras": [
         "IV",
         "V",
@@ -2343,12 +2422,13 @@
       ],
       "railways": [
         "DB",
-        "DB AG"
+        "DB AG",
+        "NeSA"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
-        "widthMm": 3050,
-        "heightMm": 4290,
+        "widthMm": 3136,
+        "heightMm": 4275,
         "frontSlope": 0.08,
         "windows": [
           [
@@ -2382,19 +2462,19 @@
         ],
         "wheels": [
           {
-            "pos": 0.168,
+            "pos": 0.1524,
             "diameterMm": 1000
           },
           {
-            "pos": 0.332,
+            "pos": 0.3232,
             "diameterMm": 1000
           },
           {
-            "pos": 0.668,
+            "pos": 0.6768,
             "diameterMm": 1000
           },
           {
-            "pos": 0.832,
+            "pos": 0.8476,
             "diameterMm": 1000
           }
         ]
@@ -2412,32 +2492,32 @@
         "detailPaths": [
           "M 32 25 L 48 25 L 48 31 L 32 31 Z",
           "M 152 25 L 168 25 L 168 31 L 152 31 Z",
-          "M 76 20 L 76 17 L 90 17 L 90 20",
-          "M 110 20 L 110 17 L 124 17 L 124 20",
           "M 60 28 L 140 28",
-          "M 15 42 L 22 42 M 178 42 L 185 42"
+          "M 15 42 L 22 42 M 178 42 L 185 42",
+          "M 54 20 V 19 H 65 V 20 M 69 20 V 19 H 80 V 20",
+          "M 104 20 L 106 15 H 113 L 115 20"
         ],
         "wheels": [
           {
-            "cx": 48,
+            "cx": 41,
             "r": 5
           },
           {
-            "cx": 68,
+            "cx": 70,
             "r": 5
           },
           {
-            "cx": 132,
+            "cx": 130,
             "r": 5
           },
           {
-            "cx": 152,
+            "cx": 159,
             "r": 5
           }
         ]
       },
-      "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "src": "dq12-br-218",
+      "note": "Erste Serie mit elektrischer Zugheizung und ursprünglich MTU TB 10. Die Leistung bezeichnet den Auslieferungszustand. Hutzen wurden ab 1981 nachgerüstet."
     },
     {
       "id": "de-rail:v-100",
@@ -2557,20 +2637,19 @@
       "id": "de-rail:v-160",
       "code": "v-160",
       "class": "V 160 / BR 216",
-      "aliases": [
-        "V 160",
-        "BR 216",
-        "BR 215"
-      ],
-      "name": "Mehrzweck-Diesellokomotive V 160 / BR 216",
+      "name": "DB V 160, Serienlok mit kantiger Stirn",
       "kind": "LOCO",
       "traction": "DIESEL",
       "axleFormula": "B'B'",
       "lengthMm": 16000,
       "vmaxKmh": 120,
+      "aliases": [
+        "V 160",
+        "BR 216"
+      ],
+      "weightTonnes": 76.7,
       "powerKw": 1400,
-      "weightTonnes": 77,
-      "builtFrom": 1960,
+      "builtFrom": 1964,
       "builtTo": 1968,
       "eras": [
         "III",
@@ -2583,9 +2662,9 @@
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
-        "widthMm": 3050,
-        "heightMm": 4290,
-        "frontSlope": 0.09,
+        "widthMm": 3040,
+        "heightMm": 4250,
+        "frontSlope": 0.08,
         "windows": [
           [
             0.1,
@@ -2618,19 +2697,19 @@
         ],
         "wheels": [
           {
-            "pos": 0.168,
+            "pos": 0.1437,
             "diameterMm": 1000
           },
           {
-            "pos": 0.332,
+            "pos": 0.3187,
             "diameterMm": 1000
           },
           {
-            "pos": 0.668,
+            "pos": 0.6813,
             "diameterMm": 1000
           },
           {
-            "pos": 0.832,
+            "pos": 0.8562,
             "diameterMm": 1000
           }
         ]
@@ -2644,34 +2723,34 @@
       },
       "silhouette": {
         "viewBox": "0 0 200 60",
-        "bodyPath": "M 22 44 Q 20 30 34 20 L 166 20 Q 180 30 178 44 Z",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
         "detailPaths": [
-          "M 34 25 L 50 25 L 50 31 L 34 31 Z",
-          "M 150 25 L 166 25 L 166 31 L 150 31 Z",
-          "M 62 28 L 138 28",
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
           "M 15 42 L 22 42 M 178 42 L 185 42"
         ],
         "wheels": [
           {
-            "cx": 48,
+            "cx": 39,
             "r": 5
           },
           {
-            "cx": 68,
+            "cx": 69,
             "r": 5
           },
           {
-            "cx": 132,
+            "cx": 131,
             "r": 5
           },
           {
-            "cx": 152,
+            "cx": 161,
             "r": 5
           }
         ]
       },
-      "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "src": "dq12-v-160",
+      "note": "V 160 011–224 bzw. 216. Bereits die zehnte Vorserienlok hatte die kantige Front. Dampfheizung."
     },
     {
       "id": "de-rail:v-200",
@@ -9353,6 +9432,1586 @@
       },
       "src": "vectron-br-193-hupac",
       "note": "193 490–497 mit Mehrsystemausrüstung für den alpenquerenden Verkehr. Vermietung unter anderem an BLS Cargo."
+    },
+    {
+      "id": "de-rail:v-160-lollo",
+      "code": "v-160-lollo",
+      "class": "V 160 001–009",
+      "name": "DB V 160, gerundete Vorserie „Lollo“",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16000,
+      "vmaxKmh": 120,
+      "aliases": [
+        "Lollo"
+      ],
+      "powerKw": 1400,
+      "builtFrom": 1960,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3040,
+        "heightMm": 4250,
+        "frontSlope": 0.09,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1437,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3187,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6813,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8562,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 Q 20 30 34 20 L 166 20 Q 180 30 178 44 Z",
+        "detailPaths": [
+          "M 34 25 L 50 25 L 50 31 L 34 31 Z",
+          "M 150 25 L 166 25 L 166 31 L 150 31 Z",
+          "M 62 28 L 138 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42"
+        ],
+        "wheels": [
+          {
+            "cx": 39,
+            "r": 5
+          },
+          {
+            "cx": 69,
+            "r": 5
+          },
+          {
+            "cx": 131,
+            "r": 5
+          },
+          {
+            "cx": 161,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq12-v-160-lollo",
+      "note": "Erste neun Vorserienmaschinen, ab 1968 als 216 001–009 bezeichnet."
+    },
+    {
+      "id": "de-rail:br-203-1",
+      "code": "br-203-1",
+      "class": "BR 203.1 HVLE",
+      "name": "Alstom-Umbau der DR V 100, HVLE V 160.6",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "vmaxKmh": 100,
+      "aliases": [
+        "HVLE V 160.6",
+        "203 144-1"
+      ],
+      "powerKw": 1175,
+      "weightTonnes": 68,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "HVLE"
+      ],
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 3100,
+        "heightMm": 4255,
+        "windows": [
+          [
+            0.42,
+            0.58
+          ]
+        ],
+        "louvres": [
+          [
+            0.1,
+            0.31
+          ],
+          [
+            0.69,
+            0.9
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.35
+          ],
+          [
+            0.65,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.158,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.322,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.678,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.842,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#df6828",
+        "roof": "#555c60",
+        "chassis": "#2b2f35",
+        "stripe": "#d7d9d8",
+        "label": "HVLE Orange / Grau",
+        "secondary": "#989fa3"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 32 44 L 32 30 L 82 30 L 82 16 L 118 16 L 118 30 L 168 30 L 168 44 Z",
+        "detailPaths": [
+          "M 88 21 L 112 21 L 112 29 L 88 29 Z",
+          "M 26 42 L 32 42 M 168 42 L 174 42"
+        ],
+        "wheels": [
+          {
+            "cx": 54,
+            "r": 4.8
+          },
+          {
+            "cx": 72,
+            "r": 4.8
+          },
+          {
+            "cx": 128,
+            "r": 4.8
+          },
+          {
+            "cx": 146,
+            "r": 4.8
+          }
+        ]
+      },
+      "src": "dq12-br-203-1",
+      "note": "203 144-1, 2008 in Stendal aus 202 831-4 umgebaut. Zuvor 112 831-3 und 110 831-5. Die Betriebsnummer V 160.6 bezeichnet eine Lok der Havelländischen Eisenbahn."
+    },
+    {
+      "id": "de-rail:br-215",
+      "code": "br-215",
+      "class": "BR 215",
+      "name": "DB 215 mit Dampfheizung",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16400,
+      "vmaxKmh": 140,
+      "builtFrom": 1968,
+      "builtTo": 1971,
+      "weightTonnes": 79,
+      "eras": [
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3135,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1524,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3232,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6768,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8476,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42"
+        ],
+        "wheels": [
+          {
+            "cx": 41,
+            "r": 5
+          },
+          {
+            "cx": 70,
+            "r": 5
+          },
+          {
+            "cx": 130,
+            "r": 5
+          },
+          {
+            "cx": 159,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq12-br-215",
+      "note": "Hier 215 049 aus der Gruppe 011–070 mit Mercedes-Benz MB 839 Bb. Dampfheizung und 400 mm längerer Aufbau als bei der 216.",
+      "powerKw": 1397
+    },
+    {
+      "id": "de-rail:br-225",
+      "code": "br-225",
+      "class": "BR 225 aus 215",
+      "name": "DB-Güterzuglok 225, Umbau aus 215",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16400,
+      "vmaxKmh": 140,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3135,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1524,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3232,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6768,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8476,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c4212c",
+        "roof": "#787e83",
+        "chassis": "#2b2f35",
+        "stripe": "#e1ddd2",
+        "label": "Verkehrsrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42",
+          "M 104 20 L 106 15 H 113 L 115 20"
+        ],
+        "wheels": [
+          {
+            "cx": 41,
+            "r": 5
+          },
+          {
+            "cx": 70,
+            "r": 5
+          },
+          {
+            "cx": 130,
+            "r": 5
+          },
+          {
+            "cx": 159,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq12-br-225",
+      "note": "Hier 225 073 aus 215 073 mit Abgashutzen nach Minitrix 16252. Umbau für den Güterverkehr. Die aus Vorserien-218 hervorgegangene 225.8 ist separat zu behandeln."
+    },
+    {
+      "id": "de-rail:br-217-prototyp",
+      "code": "br-217-prototyp",
+      "class": "BR 217 001–003",
+      "name": "DB V 162, Prototyp mit Heizdiesel",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16400,
+      "vmaxKmh": 120,
+      "aliases": [
+        "V 162"
+      ],
+      "weightTonnes": 79,
+      "builtFrom": 1965,
+      "builtTo": 1966,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3136,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1524,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3232,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6768,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8476,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42"
+        ],
+        "wheels": [
+          {
+            "cx": 41,
+            "r": 5
+          },
+          {
+            "cx": 70,
+            "r": 5
+          },
+          {
+            "cx": 130,
+            "r": 5
+          },
+          {
+            "cx": 159,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq12-br-217-prototyp",
+      "note": "Die drei Prototypen hatten unterschiedliche elektrische Ausrüstungen. Hier 217 001, zeitweise als 753 001 eingesetzt."
+    },
+    {
+      "id": "de-rail:br-217",
+      "code": "br-217",
+      "class": "BR 217 011–022",
+      "name": "DB 217, zwölf Vorserienloks mit Heizdiesel",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16400,
+      "vmaxKmh": 140,
+      "builtFrom": 1968,
+      "builtTo": 1968,
+      "weightTonnes": 79,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3136,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1524,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3232,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6768,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8476,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42"
+        ],
+        "wheels": [
+          {
+            "cx": 41,
+            "r": 5
+          },
+          {
+            "cx": 70,
+            "r": 5
+          },
+          {
+            "cx": 130,
+            "r": 5
+          },
+          {
+            "cx": 159,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq12-br-217",
+      "note": "Ab 1971 mit Scheibenbremsen für 140 km/h zugelassen. Hier 217 018 im Zustand der 1970er Jahre."
+    },
+    {
+      "id": "de-rail:br-217-hutzen",
+      "code": "br-217-hutzen",
+      "class": "BR 217 mit Abgashutzen",
+      "name": "DB 217 mit Heizdiesel und Abgashutzen",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16400,
+      "vmaxKmh": 140,
+      "builtFrom": 1968,
+      "builtTo": 1968,
+      "weightTonnes": 79,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3136,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1524,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3232,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6768,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8476,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#154f60",
+        "roof": "#777d80",
+        "chassis": "#2b2f35",
+        "stripe": "#e7d6ac",
+        "label": "Ozeanblau / Elfenbein",
+        "secondary": "#e7d6ac"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42",
+          "M 72 20 V 17 H 79 V 20",
+          "M 108 20 V 16 H 119 V 20"
+        ],
+        "wheels": [
+          {
+            "cx": 41,
+            "r": 5
+          },
+          {
+            "cx": 70,
+            "r": 5
+          },
+          {
+            "cx": 130,
+            "r": 5
+          },
+          {
+            "cx": 159,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq12-br-217-hutzen",
+      "note": "Später Betriebszustand der 217 014 mit aufgesetzten Abgashutzen gemäß Minitrix 16271."
+    },
+    {
+      "id": "de-rail:br-218-1-ohne-hutzen",
+      "code": "br-218-1-ohne-hutzen",
+      "class": "BR 218 101–170 ohne Hutzen",
+      "name": "DB 218, erste Serie ohne Abgashutzen",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16400,
+      "vmaxKmh": 140,
+      "eras": [
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3136,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1524,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3232,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6768,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8476,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#da5321",
+        "roof": "#666c71",
+        "chassis": "#2b2f35",
+        "stripe": "#cec7b6",
+        "label": "City-Bahn Reinorange / Kieselgrau",
+        "secondary": "#cec7b6"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42",
+          "M 54 20 V 19 H 65 V 20 M 69 20 V 19 H 80 V 20"
+        ],
+        "wheels": [
+          {
+            "cx": 41,
+            "r": 5
+          },
+          {
+            "cx": 70,
+            "r": 5
+          },
+          {
+            "cx": 130,
+            "r": 5
+          },
+          {
+            "cx": 159,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq12-br-218-1-ohne-hutzen",
+      "note": "Hier 218 137 im City-Bahn-Zustand von 1994 nach Minitrix 16286. Ausrüstung anhand des Modells, nicht allein aus dem Jahr abgeleitet."
+    },
+    {
+      "id": "de-rail:br-218-2",
+      "code": "br-218-2",
+      "class": "BR 218, zweite Serie",
+      "name": "DB 218 171–298 mit Abgashutzen",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16400,
+      "vmaxKmh": 140,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG",
+        "Heros Rail Rent",
+        "ELBA Logistik"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3136,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1524,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3232,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6768,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8476,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42",
+          "M 54 20 V 19 H 65 V 20 M 69 20 V 19 H 80 V 20",
+          "M 104 20 L 106 15 H 113 L 115 20"
+        ],
+        "wheels": [
+          {
+            "cx": 41,
+            "r": 5
+          },
+          {
+            "cx": 70,
+            "r": 5
+          },
+          {
+            "cx": 130,
+            "r": 5
+          },
+          {
+            "cx": 159,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq12-br-218-2",
+      "note": "Motorleistung je nach Motor und Umbauzustand. MTU TB 10 und TB 11 sowie Pielstick-Motoren in der zweiten Serie. Keine pauschale Motorleistung."
+    },
+    {
+      "id": "de-rail:br-218-2-frueh",
+      "code": "br-218-2-frueh",
+      "class": "BR 218 171–298 ohne Hutzen",
+      "name": "DB 218, zweite Serie ohne Abgashutzen",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16400,
+      "vmaxKmh": 140,
+      "eras": [
+        "IV"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3136,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1524,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3232,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6768,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8476,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42",
+          "M 54 20 V 19 H 65 V 20 M 69 20 V 19 H 80 V 20"
+        ],
+        "wheels": [
+          {
+            "cx": 41,
+            "r": 5
+          },
+          {
+            "cx": 70,
+            "r": 5
+          },
+          {
+            "cx": 130,
+            "r": 5
+          },
+          {
+            "cx": 159,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq12-br-218-2-frueh",
+      "note": "Frühe Dachausführung der zweiten Serie. Darunter 218 217 und 218 218 mit verschiedenen Versuchslackierungen."
+    },
+    {
+      "id": "de-rail:br-218-3",
+      "code": "br-218-3",
+      "class": "BR 218, dritte Serie",
+      "name": "DB 218 299–398 mit Atlas-MaK-Drehgestellen",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16400,
+      "vmaxKmh": 140,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG",
+        "DB BAHNBAU"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3136,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1524,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3232,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6768,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8476,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42",
+          "M 54 20 V 19 H 65 V 20 M 69 20 V 19 H 80 V 20",
+          "M 104 20 L 106 15 H 113 L 115 20"
+        ],
+        "wheels": [
+          {
+            "cx": 41,
+            "r": 5
+          },
+          {
+            "cx": 70,
+            "r": 5
+          },
+          {
+            "cx": 130,
+            "r": 5
+          },
+          {
+            "cx": 159,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq12-br-218-3",
+      "note": "Ab 218 299 geänderte Drehgestelle mit Flexicoil-Federung. 218 399 entstand separat aus 215 112. Hier 218 341 und 391."
+    },
+    {
+      "id": "de-rail:br-218-4",
+      "code": "br-218-4",
+      "class": "BR 218, vierte Serie",
+      "name": "DB 218 400–499 mit großem Dachlüfter",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16400,
+      "vmaxKmh": 140,
+      "builtTo": 1979,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG",
+        "PRESS"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3136,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1524,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3232,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6768,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8476,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#154f60",
+        "roof": "#777d80",
+        "chassis": "#2b2f35",
+        "stripe": "#e7d6ac",
+        "label": "Ozeanblau / Elfenbein",
+        "secondary": "#e7d6ac"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42",
+          "M 53 20 V 18 H 83 V 20 M 60 18 V 20 M 68 18 V 20 M 76 18 V 20",
+          "M 104 20 L 106 15 H 113 L 115 20"
+        ],
+        "wheels": [
+          {
+            "cx": 41,
+            "r": 5
+          },
+          {
+            "cx": 70,
+            "r": 5
+          },
+          {
+            "cx": 130,
+            "r": 5
+          },
+          {
+            "cx": 159,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq12-br-218-4",
+      "note": "Dach mit großem Kühlergitter und parallelen Abgasstutzen, beispielsweise 218 448 (PRESS 218 054) und 218 497 mit MTU TB 11. Die Motorisierung wechselte teilweise im Einsatz."
+    },
+    {
+      "id": "de-rail:br-218-4-frueh",
+      "code": "br-218-4-frueh",
+      "class": "BR 218 400–499 ohne Hutzen",
+      "name": "DB 218, vierte Serie mit frühem Dach",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16400,
+      "vmaxKmh": 140,
+      "eras": [
+        "IV"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3136,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1524,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3232,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6768,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8476,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#154f60",
+        "roof": "#777d80",
+        "chassis": "#2b2f35",
+        "stripe": "#e7d6ac",
+        "label": "Ozeanblau / Elfenbein",
+        "secondary": "#e7d6ac"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42",
+          "M 53 20 V 18 H 83 V 20 M 60 18 V 20 M 68 18 V 20 M 76 18 V 20"
+        ],
+        "wheels": [
+          {
+            "cx": 41,
+            "r": 5
+          },
+          {
+            "cx": 70,
+            "r": 5
+          },
+          {
+            "cx": 130,
+            "r": 5
+          },
+          {
+            "cx": 159,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq12-br-218-4-frueh",
+      "note": "Hier 218 401 im Zustand ab 1976. Großer Dachlüfter vor der Nachrüstung der Abgashutzen."
+    },
+    {
+      "id": "de-rail:br-218-4-mtu4000",
+      "code": "br-218-4-mtu4000",
+      "class": "BR 218.4 mit MTU 4000 R40",
+      "name": "DB 218 460 mit versetzten Abgashutzen",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16400,
+      "vmaxKmh": 140,
+      "powerKw": 2000,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3136,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1524,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3232,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6768,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8476,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#154f60",
+        "roof": "#777d80",
+        "chassis": "#2b2f35",
+        "stripe": "#e7d6ac",
+        "label": "Ozeanblau / Elfenbein",
+        "secondary": "#e7d6ac"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42",
+          "M 53 20 V 18 H 83 V 20 M 60 18 V 20 M 68 18 V 20 M 76 18 V 20",
+          "M 97 20 L 99 15 H 105 L 107 20",
+          "M 113 20 L 115 15 H 121 L 123 20"
+        ],
+        "wheels": [
+          {
+            "cx": 41,
+            "r": 5
+          },
+          {
+            "cx": 70,
+            "r": 5
+          },
+          {
+            "cx": 130,
+            "r": 5
+          },
+          {
+            "cx": 159,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq12-br-218-4-mtu4000",
+      "note": "Remotorisierte vierte Serie. 218 460 „Conny“ mit MTU 16V 4000 R40 und versetzten Abgashutzen."
     }
   ]
 }

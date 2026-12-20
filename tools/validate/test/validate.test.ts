@@ -165,6 +165,60 @@ test("DQ-05: keep 120 km/h DR 243 and 160 km/h 112.1 separate", () => {
   }
 });
 
+test("DQ-09: distinguish Ludmilla, CTHS rebuild, V 320 and V 300 by number and period", () => {
+  const reviewed = new Map<string, [string, string, number?]>([
+    ["n-minitrix:12595", ["232 284-0", "br-132"]],
+    ["n-minitrix:16231", ["232 002-8", "cths-232-002", 2]],
+    ["n-minitrix:16232", ["132 478-9", "br-132"]],
+    ["n-minitrix:16233", ["232 600-7", "br-132", 16]],
+    ["n-minitrix:16234", ["132 372-4", "br-132", 21]],
+    ["n-minitrix:16235", ["232 357-4", "br-132", 24]],
+    ["n-minitrix:16771", ["230 001-0", "v-300"]],
+    ["h0-maerklin:36435", ["232 241-0", "br-132", 16]],
+    ["h0-maerklin:36436", ["132 457-3", "br-132"]],
+    ["h0-maerklin:36438", ["232 202-6", "br-132", 16]],
+    ["h0-maerklin:39321", ["320 001-1", "v-320-wiebe"]],
+    ["h0-maerklin:39322", ["232 001-8", "v-320", 28]],
+  ]);
+  for (const catalog of ["h0-maerklin", "n-minitrix"]) {
+    const file = path.join(REPO_ROOT, "data", "vehicles", catalog + ".omrail.json");
+    const { articles, sources } = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const a of articles) {
+      const expected = reviewed.get(a.id);
+      if (!expected) continue;
+      const [number, code, functionCount] = expected;
+      const u = a.units[0];
+      assert.equal(u.prototypeRef, "de-rail:" + code, a.id);
+      assert.equal(u.runningNumber, number, a.id);
+      assert.equal(u.powered, true, a.id);
+      for (const field of ["prototypeRef", "runningNumber", "powered"]) {
+        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
+      }
+      if (functionCount) {
+        const keys = u.digital.functions;
+        assert.equal(keys.length, functionCount, a.id);
+        assert.deepEqual(keys.map((f: { key: number }) => f.key),
+          a.article === "16231" ? [0, 4] : Array.from({ length: functionCount }, (_, i) => i), a.id);
+        assert.equal(keys.find((f: { key: number }) => f.key === 4).role, "DIRECT_CONTROL", a.id);
+        assert.ok(sources[a.prov["units[0].digital.functions"]]?.url, a.id);
+      }
+      if (a.article === "16233") {
+        assert.deepEqual(u.railways, ["DB AG"]);
+        assert.ok(u.digital.protocols.includes("mfx"));
+        assert.equal(u.digital.functions[9].role, "WHISTLE");
+      }
+      if (a.article === "16231") assert.equal(u.digital.decoder, "INSTALLED");
+      if (a.article === "12595") {
+        assert.deepEqual(u.eras, ["V"]);
+        assert.equal(u.digital.interface, "NEM651");
+      }
+      if (a.article === "16771") assert.equal(u.vmaxKmh, 140);
+      reviewed.delete(a.id);
+    }
+  }
+  assert.deepEqual([...reviewed.keys()], []);
+});
+
 test("DQ-08: distinguish E 94 production groups, DR 254 and ÖBB 1020 rebuilds", () => {
   const reviewed = new Map<string, [string, string]>([
     ["h0-maerklin:39990", ["194 050-1", "de-rail:e-94"]],

@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-09 · 20.12.2026
+
+[Einzelnachweise, Anleitungen und visuelle Vorlagen](DQ-09.md). de-rail, ch-at-rail, h0-maerklin und n-minitrix tragen Revision 2026.12.20.8. Herstelleranleitungen sind für die Tastenbelegung und die Identifikation der Auflage maßgeblich. Händlerdaten belegen EAN und Mindestradien. Die Farbwerte und normalisierten Konturen sind schematische Darstellungen.
+
 ## DQ-08 · 20.12.2026
 
 [27 Artikelbelege und technische Quellen](DQ-08.md). de-rail, ch-at-rail, h0-maerklin und n-fleischmann tragen Revision 2026.12.20.7. Betriebsnummern und Ausstattungsdaten sind feldbezogen belegt. Der Umbauzustand ist aus der Fahrzeuggeschichte abgeleitet.

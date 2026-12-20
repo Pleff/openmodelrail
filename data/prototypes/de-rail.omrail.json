@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.7",
+  "revision": "2026.12.20.8",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -85,6 +85,41 @@
       "type": "OTHER",
       "title": "Thüringer Eisenbahnverein – 254 106-8 und technische Daten",
       "url": "https://www.thueringer-eisenbahnverein.de/fahrzeuge/E94106/254106.htm"
+    },
+    "dq09-lud": {
+      "type": "MANUFACTURER",
+      "title": "Trix 12589 – Vorbild BR 132/232, S. 2",
+      "url": "https://static.maerklin.de/damcontent/02/f2/02f22d12a59de6964d9062ce837c1c0b1434535847.pdf#page=2"
+    },
+    "dq09-gal": {
+      "type": "OTHER",
+      "title": "Bahn-Galerie – Baureihen 232 bis 234",
+      "url": "https://www.bahn-galerie.de/Diesellok/92-80-1232-234/Baureihe-232.htm"
+    },
+    "dq09-v320": {
+      "type": "OTHER",
+      "title": "Henschel DH 4000 – Daten und Fahrzeuggeschichte",
+      "url": "https://de.wikipedia.org/wiki/Henschel_DH_4000"
+    },
+    "dq09-wiebe": {
+      "type": "MANUFACTURER",
+      "title": "Märklin 81320 – Geschichte der V 320",
+      "url": "https://www.marklin.com/products/details/article/81320"
+    },
+    "dq09-cths": {
+      "type": "MANUFACTURER",
+      "title": "Tillig – Herkunft der CTHS 232 002-8, S. 4",
+      "url": "https://www.werst.de/downloads/brochures/2026/2026_Tillig-TT-Einmalauflagen%202026%20Auszug%20Clubmagazin.pdf#page=4"
+    },
+    "dq09-dr": {
+      "type": "OTHER",
+      "title": "DR-Baureihe 130 – Verbleib der 142 002",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_130"
+    },
+    "dq09-v300": {
+      "type": "MANUFACTURER",
+      "title": "Trix 12466 – Vorbild ML 3000, S. 4",
+      "url": "https://static.maerklin.de/damcontent/26/17/26171850ac511a38cf0fe721dbfcc1681434535678.pdf#page=4"
     }
   },
   "prototypes": [
@@ -1832,7 +1867,125 @@
         "IV"
       ],
       "src": "e94-db",
-      "note": "Nachbauprogramm 1954 bis 1956."
+      "note": "Nachbauprogramm 1954 bis 1956.",
+      "appearance": {
+        "bodyStyle": "CROCODILE",
+        "widthMm": 3050,
+        "heightMm": 4450,
+        "pantographs": [
+          0.38,
+          0.62
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.31,
+            0.38
+          ],
+          [
+            0.62,
+            0.69
+          ]
+        ],
+        "louvres": [
+          [
+            0.07,
+            0.24
+          ],
+          [
+            0.76,
+            0.93
+          ]
+        ],
+        "bogies": [
+          [
+            0.08,
+            0.4
+          ],
+          [
+            0.6,
+            0.92
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.24,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.35,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.65,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.76,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1250,
+            "spokes": true
+          }
+        ],
+        "splitHeight": 0.48
+      },
+      "livery": {
+        "body": "#15566a",
+        "roof": "#757a80",
+        "chassis": "#262a30",
+        "stripe": "#ede0bc",
+        "label": "Ozeanblau / Beige",
+        "secondary": "#e4d7b6"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 L 18 32 L 58 29 L 58 19 L 142 19 L 142 29 L 182 32 L 182 44 Z",
+        "detailPaths": [
+          "M 66 19 L 78 10 L 90 19 M 72 10 L 84 10",
+          "M 110 19 L 122 10 L 134 19 M 116 10 L 128 10",
+          "M 64 24 L 78 24 L 78 30 L 64 30 Z",
+          "M 122 24 L 136 24 L 136 30 L 122 30 Z",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          {
+            "cx": 36,
+            "r": 5
+          },
+          {
+            "cx": 52,
+            "r": 5
+          },
+          {
+            "cx": 68,
+            "r": 5
+          },
+          {
+            "cx": 132,
+            "r": 5
+          },
+          {
+            "cx": 148,
+            "r": 5
+          },
+          {
+            "cx": 164,
+            "r": 5
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:e-94-ssw",
@@ -1855,7 +2008,123 @@
         "IV"
       ],
       "src": "e94-db",
-      "note": "Nachbauprogramm 1954 bis 1956. Zustand vor der Anhebung auf 100 km/h und Umzeichnung in 194 562–585. Die Stundenleistung von 4.680 kW ist keine Dauerleistung."
+      "note": "Nachbauprogramm 1954 bis 1956. Zustand vor der Anhebung auf 100 km/h und Umzeichnung in 194 562–585. Die Stundenleistung von 4.680 kW ist keine Dauerleistung.",
+      "appearance": {
+        "bodyStyle": "CROCODILE",
+        "widthMm": 3050,
+        "heightMm": 4450,
+        "pantographs": [
+          0.38,
+          0.62
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.31,
+            0.38
+          ],
+          [
+            0.62,
+            0.69
+          ]
+        ],
+        "louvres": [
+          [
+            0.07,
+            0.24
+          ],
+          [
+            0.76,
+            0.93
+          ]
+        ],
+        "bogies": [
+          [
+            0.08,
+            0.4
+          ],
+          [
+            0.6,
+            0.92
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.24,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.35,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.65,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.76,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1250,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#294734",
+        "roof": "#757a80",
+        "chassis": "#262a30",
+        "stripe": "#b9bec4",
+        "label": "RAL 6007 Flaschengrün"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 L 18 32 L 58 29 L 58 19 L 142 19 L 142 29 L 182 32 L 182 44 Z",
+        "detailPaths": [
+          "M 66 19 L 78 10 L 90 19 M 72 10 L 84 10",
+          "M 110 19 L 122 10 L 134 19 M 116 10 L 128 10",
+          "M 64 24 L 78 24 L 78 30 L 64 30 Z",
+          "M 122 24 L 136 24 L 136 30 L 122 30 Z",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          {
+            "cx": 36,
+            "r": 5
+          },
+          {
+            "cx": 52,
+            "r": 5
+          },
+          {
+            "cx": 68,
+            "r": 5
+          },
+          {
+            "cx": 132,
+            "r": 5
+          },
+          {
+            "cx": 148,
+            "r": 5
+          },
+          {
+            "cx": 164,
+            "r": 5
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:br-254",
@@ -1880,7 +2149,124 @@
       ],
       "powerKw": 3000,
       "src": "e94-dr",
-      "note": "Betriebszustand ab 1970. Aus der E 94 hervorgegangen. Leistung als Dauerleistung nach TEV."
+      "note": "Betriebszustand ab 1970. Aus der E 94 hervorgegangen. Leistung als Dauerleistung nach TEV.",
+      "appearance": {
+        "bodyStyle": "CROCODILE",
+        "widthMm": 3050,
+        "heightMm": 4450,
+        "pantographs": [
+          0.38,
+          0.62
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.31,
+            0.38
+          ],
+          [
+            0.62,
+            0.69
+          ]
+        ],
+        "louvres": [
+          [
+            0.07,
+            0.24
+          ],
+          [
+            0.76,
+            0.93
+          ]
+        ],
+        "bogies": [
+          [
+            0.08,
+            0.4
+          ],
+          [
+            0.6,
+            0.92
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.24,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.35,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.65,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.76,
+            "diameterMm": 1250,
+            "spokes": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1250,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#294734",
+        "roof": "#757a80",
+        "chassis": "#822e2e",
+        "stripe": "#b9bec4",
+        "label": "DR Grün mit rotem Fahrwerk",
+        "wheels": "#a4312a"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 L 18 32 L 58 29 L 58 19 L 142 19 L 142 29 L 182 32 L 182 44 Z",
+        "detailPaths": [
+          "M 66 19 L 78 10 L 90 19 M 72 10 L 84 10",
+          "M 110 19 L 122 10 L 134 19 M 116 10 L 128 10",
+          "M 64 24 L 78 24 L 78 30 L 64 30 Z",
+          "M 122 24 L 136 24 L 136 30 L 122 30 Z",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          {
+            "cx": 36,
+            "r": 5
+          },
+          {
+            "cx": 52,
+            "r": 5
+          },
+          {
+            "cx": 68,
+            "r": 5
+          },
+          {
+            "cx": 132,
+            "r": 5
+          },
+          {
+            "cx": 148,
+            "r": 5
+          },
+          {
+            "cx": 164,
+            "r": 5
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:br-218",
@@ -2377,7 +2763,97 @@
       ],
       "railways": [
         "DB"
-      ]
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3070,
+        "heightMm": 4250,
+        "frontSlope": 0.12,
+        "splitHeight": 0.5,
+        "windows": [
+          [
+            0.13,
+            0.19
+          ],
+          [
+            0.81,
+            0.87
+          ]
+        ],
+        "louvres": [
+          [
+            0.29,
+            0.43
+          ],
+          [
+            0.57,
+            0.71
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.36
+          ],
+          [
+            0.64,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.33,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.67,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 950
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 Q 14 28 38 19 L 162 19 Q 186 28 182 44 Z",
+        "detailPaths": [
+          "M 34 25 L 48 25 L 48 31 L 34 31 Z",
+          "M 152 25 L 166 25 L 166 31 L 152 31 Z",
+          "M 60 32 L 140 32",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5
+          },
+          {
+            "cx": 68,
+            "r": 5
+          },
+          {
+            "cx": 132,
+            "r": 5
+          },
+          {
+            "cx": 152,
+            "r": 5
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:br-221",
@@ -2406,7 +2882,97 @@
       "railways": [
         "DB",
         "RTS"
-      ]
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3070,
+        "heightMm": 4250,
+        "frontSlope": 0.12,
+        "splitHeight": 0.5,
+        "windows": [
+          [
+            0.13,
+            0.19
+          ],
+          [
+            0.81,
+            0.87
+          ]
+        ],
+        "louvres": [
+          [
+            0.29,
+            0.43
+          ],
+          [
+            0.57,
+            0.71
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.36
+          ],
+          [
+            0.64,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.33,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.67,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 950
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 Q 14 28 38 19 L 162 19 Q 186 28 182 44 Z",
+        "detailPaths": [
+          "M 34 25 L 48 25 L 48 31 L 34 31 Z",
+          "M 152 25 L 166 25 L 166 31 L 152 31 Z",
+          "M 60 32 L 140 32",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5
+          },
+          {
+            "cx": 68,
+            "r": 5
+          },
+          {
+            "cx": 132,
+            "r": 5
+          },
+          {
+            "cx": 152,
+            "r": 5
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:d-220-fer",
@@ -2426,7 +2992,98 @@
       "eras": [
         "V"
       ],
-      "note": "Ehemalige DB V 200 011, später 220 011-1. 2004 auf Caterpillar-Motoren umgebaut."
+      "note": "Ehemalige DB V 200 011, später 220 011-1. 2004 auf Caterpillar-Motoren umgebaut.",
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3070,
+        "heightMm": 4250,
+        "frontSlope": 0.12,
+        "splitHeight": 0.5,
+        "windows": [
+          [
+            0.13,
+            0.19
+          ],
+          [
+            0.81,
+            0.87
+          ]
+        ],
+        "louvres": [
+          [
+            0.29,
+            0.43
+          ],
+          [
+            0.57,
+            0.71
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.36
+          ],
+          [
+            0.64,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.33,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.67,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 950
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f694f",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#b42930",
+        "label": "FER Grün / Weiß / Rot",
+        "secondary": "#ebe9dd"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 Q 14 28 38 19 L 162 19 Q 186 28 182 44 Z",
+        "detailPaths": [
+          "M 34 25 L 48 25 L 48 31 L 34 31 Z",
+          "M 152 25 L 166 25 L 166 31 L 152 31 Z",
+          "M 60 32 L 140 32",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5
+          },
+          {
+            "cx": 68,
+            "r": 5
+          },
+          {
+            "cx": 132,
+            "r": 5
+          },
+          {
+            "cx": 152,
+            "r": 5
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:v-60",
@@ -5607,10 +6264,11 @@
     {
       "id": "de-rail:br-132",
       "code": "br-132",
-      "class": "DR BR 132 / BR 232",
+      "class": "DR 132 / 232 (ex DR 132)",
       "aliases": [
-        "BR 132",
-        "BR 232",
+        "DR BR 132",
+        "DR 232",
+        "DB AG 232",
         "Ludmilla"
       ],
       "name": "Großdiesellokomotive DR BR 132 / DB AG BR 232 („Ludmilla“)",
@@ -5619,7 +6277,7 @@
       "axleFormula": "Co'Co'",
       "lengthMm": 20820,
       "vmaxKmh": 120,
-      "powerKw": 2206,
+      "powerKw": 2200,
       "weightTonnes": 123,
       "builtFrom": 1973,
       "builtTo": 1982,
@@ -5737,8 +6395,540 @@
           }
         ]
       },
-      "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "src": "dq09-lud",
+      "note": "Nennleistung und Dienstmasse nach Trix. Lieferzeitraum nach Bahn-Galerie (dq09-gal). Ab 1992 als 232 geführt. Keine Umbauten der Reihen 233, 234 oder 241."
+    },
+    {
+      "id": "de-rail:cths-232-002",
+      "code": "cths-232-002",
+      "class": "CTHS 232 002-8",
+      "aliases": [
+        "HFH 232 002-8"
+      ],
+      "name": "CTHS 232 002-8 aus DR 142 002-5",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Co'Co'",
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "CTHS"
+      ],
+      "src": "dq09-cths",
+      "note": "Ehemals DR 142 002-5, später 242 002. Umbau bei Adtranz mit Kolomna 12 D49 (dq09-dr). Zustand bei der Hafen Halle GmbH.",
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 2950,
+        "heightMm": 4510,
+        "frontSlope": 0.06,
+        "windows": [
+          [
+            0.08,
+            0.14
+          ],
+          [
+            0.86,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.24,
+            0.46
+          ],
+          [
+            0.54,
+            0.76
+          ]
+        ],
+        "bogies": [
+          [
+            0.09,
+            0.38
+          ],
+          [
+            0.62,
+            0.91
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.117,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.235,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.353,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.647,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.765,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.883,
+            "diameterMm": 1050
+          }
+        ],
+        "splitHeight": 0.48
+      },
+      "livery": {
+        "body": "#188c82",
+        "roof": "#84898f",
+        "chassis": "#30343a",
+        "stripe": "#b7d457",
+        "label": "CTHS Türkis / Weiß",
+        "secondary": "#eeeedd"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 20 L 182 20 L 186 44 Z",
+        "detailPaths": [
+          "M 24 24 L 42 24 L 42 30 L 24 30 Z",
+          "M 158 24 L 176 24 L 176 30 L 158 30 Z",
+          "M 56 26 L 144 26",
+          "M 9 42 L 14 42 M 186 42 L 191 42"
+        ],
+        "wheels": [
+          {
+            "cx": 36,
+            "r": 5
+          },
+          {
+            "cx": 52,
+            "r": 5
+          },
+          {
+            "cx": 68,
+            "r": 5
+          },
+          {
+            "cx": 132,
+            "r": 5
+          },
+          {
+            "cx": 148,
+            "r": 5
+          },
+          {
+            "cx": 164,
+            "r": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-rail:v-320",
+      "code": "v-320",
+      "class": "DB V 320 001 / 232 001-8",
+      "aliases": [
+        "Henschel DH 4000",
+        "V 320 001",
+        "DB 232 001-8"
+      ],
+      "name": "Henschel V 320 im Mietdienst der Bundesbahn",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "C'C'",
+      "lengthMm": 23000,
+      "vmaxKmh": 160,
+      "builtFrom": 1962,
+      "builtTo": 1962,
+      "railways": [
+        "DB"
+      ],
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "src": "dq09-v320",
+      "note": "Zweimotorige Einzelmaschine. Ab 1968 als 232 001-8 geführt. Später bei Wiebe remotorisiert.",
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 2995,
+        "heightMm": 4225,
+        "frontSlope": 0.09,
+        "windows": [
+          [
+            0.075,
+            0.145
+          ],
+          [
+            0.855,
+            0.925
+          ]
+        ],
+        "louvres": [
+          [
+            0.18,
+            0.32
+          ],
+          [
+            0.36,
+            0.47
+          ],
+          [
+            0.53,
+            0.64
+          ],
+          [
+            0.68,
+            0.82
+          ]
+        ],
+        "bogies": [
+          [
+            0.08,
+            0.35
+          ],
+          [
+            0.65,
+            0.92
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.115,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.226,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.306,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.694,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.774,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.885,
+            "diameterMm": 1100
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 12 44 L 12 31 L 18 21 Q 20 18 26 18 L 174 18 Q 180 18 182 21 L 188 31 L 188 44 Z",
+        "detailPaths": [
+          "M 23 23 H 36 V 30 H 23 Z M 164 23 H 177 V 30 H 164 Z",
+          "M 42 23 H 73 V 30 H 42 Z M 127 23 H 158 V 30 H 127 Z",
+          "M 78 24 H 122 M 78 28 H 122 M 8 42 H 12 M 188 42 H 192"
+        ],
+        "wheels": [
+          {
+            "cx": 29,
+            "r": 4.7
+          },
+          {
+            "cx": 50,
+            "r": 4.7
+          },
+          {
+            "cx": 64,
+            "r": 4.7
+          },
+          {
+            "cx": 136,
+            "r": 4.7
+          },
+          {
+            "cx": 150,
+            "r": 4.7
+          },
+          {
+            "cx": 171,
+            "r": 4.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-rail:v-320-wiebe",
+      "code": "v-320-wiebe",
+      "class": "Wiebe 320 001-1",
+      "aliases": [
+        "Wiebe Lok 7"
+      ],
+      "name": "Henschel V 320 nach Remotorisierung bei Wiebe",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "C'C'",
+      "lengthMm": 23000,
+      "vmaxKmh": 120,
+      "railways": [
+        "Wiebe"
+      ],
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "src": "dq09-v320",
+      "note": "Umbauzustand der früheren DB 232 001-8 mit neuen Motoren ab 2000. Fahrzeuggeschichte siehe auch dq09-wiebe.",
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 2995,
+        "heightMm": 4225,
+        "frontSlope": 0.09,
+        "windows": [
+          [
+            0.075,
+            0.145
+          ],
+          [
+            0.855,
+            0.925
+          ]
+        ],
+        "louvres": [
+          [
+            0.18,
+            0.32
+          ],
+          [
+            0.36,
+            0.47
+          ],
+          [
+            0.53,
+            0.64
+          ],
+          [
+            0.68,
+            0.82
+          ]
+        ],
+        "bogies": [
+          [
+            0.08,
+            0.35
+          ],
+          [
+            0.65,
+            0.92
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.115,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.226,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.306,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.694,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.774,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.885,
+            "diameterMm": 1100
+          }
+        ]
+      },
+      "livery": {
+        "body": "#edbf21",
+        "roof": "#66696c",
+        "chassis": "#2b2f35",
+        "stripe": "#272a2e",
+        "label": "Wiebe Gelb"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 12 44 L 12 31 L 18 21 Q 20 18 26 18 L 174 18 Q 180 18 182 21 L 188 31 L 188 44 Z",
+        "detailPaths": [
+          "M 23 23 H 36 V 30 H 23 Z M 164 23 H 177 V 30 H 164 Z",
+          "M 42 23 H 73 V 30 H 42 Z M 127 23 H 158 V 30 H 127 Z",
+          "M 78 24 H 122 M 78 28 H 122 M 8 42 H 12 M 188 42 H 192"
+        ],
+        "wheels": [
+          {
+            "cx": 29,
+            "r": 4.7
+          },
+          {
+            "cx": 50,
+            "r": 4.7
+          },
+          {
+            "cx": 64,
+            "r": 4.7
+          },
+          {
+            "cx": 136,
+            "r": 4.7
+          },
+          {
+            "cx": 150,
+            "r": 4.7
+          },
+          {
+            "cx": 171,
+            "r": 4.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-rail:v-300",
+      "code": "v-300",
+      "class": "DB V 300 001 / 230 001-0",
+      "aliases": [
+        "ML 3000 C'C'",
+        "V 300 001",
+        "DB 230 001-0"
+      ],
+      "name": "Krauss-Maffei ML 3000 im Dienst der Bundesbahn",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "C'C'",
+      "lengthMm": 20270,
+      "vmaxKmh": 140,
+      "weightTonnes": 104,
+      "railways": [
+        "DB"
+      ],
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "src": "dq09-v300",
+      "note": "Umgebaut aus ML 2200. Ab 1968 als 230 001-0 geführt.",
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "heightMm": 4130,
+        "frontSlope": 0.12,
+        "splitHeight": 0.5,
+        "windows": [
+          [
+            0.13,
+            0.19
+          ],
+          [
+            0.81,
+            0.87
+          ]
+        ],
+        "louvres": [
+          [
+            0.29,
+            0.43
+          ],
+          [
+            0.57,
+            0.71
+          ]
+        ],
+        "bogies": [
+          [
+            0.09,
+            0.32
+          ],
+          [
+            0.68,
+            0.91
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.11,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.197,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.283,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.717,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.803,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.89,
+            "diameterMm": 950
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 Q 14 28 38 19 L 162 19 Q 186 28 182 44 Z",
+        "detailPaths": [
+          "M 34 25 L 48 25 L 48 31 L 34 31 Z",
+          "M 152 25 L 166 25 L 166 31 L 152 31 Z",
+          "M 60 32 L 140 32",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          {
+            "cx": 31,
+            "r": 4.4
+          },
+          {
+            "cx": 47,
+            "r": 4.4
+          },
+          {
+            "cx": 63,
+            "r": 4.4
+          },
+          {
+            "cx": 137,
+            "r": 4.4
+          },
+          {
+            "cx": 153,
+            "r": 4.4
+          },
+          {
+            "cx": 169,
+            "r": 4.4
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:koef-2",
@@ -6378,7 +7568,99 @@
         "DB AG"
       ],
       "note": "Bügelfaltenkasten ab E 10 288. Ab 1986 höchstens 140 km/h. Dazu zählen auch die in 110 485 bis 504 umgebauten 114 im späteren Zustand. Die Bezeichnung 115 allein bestimmt die Bauform nicht.",
-      "src": "ref-br-110"
+      "src": "ref-br-110",
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3060,
+        "heightMm": 4450,
+        "frontSlope": 0.12,
+        "pantographs": [
+          0.27,
+          0.73
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.07,
+            0.13
+          ],
+          [
+            0.87,
+            0.93
+          ]
+        ],
+        "louvres": [
+          [
+            0.22,
+            0.78
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.36
+          ],
+          [
+            0.64,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.33,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.67,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1e4175",
+        "roof": "#8c9298",
+        "chassis": "#2a2e35",
+        "stripe": "#c9cfd6",
+        "label": "RAL 5013 Kobaltblau"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 20 44 L 18 32 L 25 21 Q 27 18 32 18 L 168 18 Q 173 18 175 21 L 182 32 L 180 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 70 18 M 52 9 L 64 9",
+          "M 130 18 L 142 9 L 154 18 M 136 9 L 148 9",
+          "M 28 24 L 44 24 L 44 31 L 28 31 Z",
+          "M 156 24 L 172 24 L 172 31 L 156 31 Z",
+          "M 60 27 L 140 27",
+          "M 15 42 L 22 42 M 178 42 L 185 42"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5.2
+          },
+          {
+            "cx": 68,
+            "r": 5.2
+          },
+          {
+            "cx": 132,
+            "r": 5.2
+          },
+          {
+            "cx": 152,
+            "r": 5.2
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:e-10-12",
@@ -6402,7 +7684,101 @@
         "DB AG"
       ],
       "note": "E 10 1265 bis 1270 und 1308 bis 1312 mit Henschel-Drehgestellen. Ab 1968 als 112, später als 113 geführt. 160 km/h bezeichnet den ursprünglichen Schnellfahrzustand.",
-      "src": "ref-e-10-12"
+      "src": "ref-e-10-12",
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3060,
+        "heightMm": 4450,
+        "frontSlope": 0.12,
+        "pantographs": [
+          0.27,
+          0.73
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.07,
+            0.13
+          ],
+          [
+            0.87,
+            0.93
+          ]
+        ],
+        "louvres": [
+          [
+            0.22,
+            0.78
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.36
+          ],
+          [
+            0.64,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.33,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.67,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 1250
+          }
+        ],
+        "splitHeight": 0.48
+      },
+      "livery": {
+        "body": "#1e4175",
+        "roof": "#8c9298",
+        "chassis": "#2a2e35",
+        "stripe": "#dfcca5",
+        "label": "Rheingold – Blau / Elfenbein",
+        "secondary": "#eddfbe"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 20 44 L 18 32 L 25 21 Q 27 18 32 18 L 168 18 Q 173 18 175 21 L 182 32 L 180 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 70 18 M 52 9 L 64 9",
+          "M 130 18 L 142 9 L 154 18 M 136 9 L 148 9",
+          "M 28 24 L 44 24 L 44 31 L 28 31 Z",
+          "M 156 24 L 172 24 L 172 31 L 156 31 Z",
+          "M 60 27 L 140 27",
+          "M 15 42 L 22 42 M 178 42 L 185 42"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5.2
+          },
+          {
+            "cx": 68,
+            "r": 5.2
+          },
+          {
+            "cx": 132,
+            "r": 5.2
+          },
+          {
+            "cx": 152,
+            "r": 5.2
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:e-10-rheingold-1962",
@@ -6420,7 +7796,109 @@
         "DB"
       ],
       "note": "Vorübergehende Schnellfahrübersetzung für den Rheingold. Nach Rückbau entfiel die vorangestellte 1 der Betriebsnummer.",
-      "src": "ref-e-10-12"
+      "src": "ref-e-10-12",
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 3060,
+        "heightMm": 4450,
+        "frontSlope": 0.03,
+        "pantographs": [
+          0.27,
+          0.73
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.07,
+            0.13
+          ],
+          [
+            0.87,
+            0.93
+          ]
+        ],
+        "louvres": [
+          [
+            0.24,
+            0.38
+          ],
+          [
+            0.43,
+            0.57
+          ],
+          [
+            0.62,
+            0.76
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.36
+          ],
+          [
+            0.64,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.33,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.67,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 1250
+          }
+        ],
+        "splitHeight": 0.48
+      },
+      "livery": {
+        "body": "#1e4175",
+        "roof": "#8c9298",
+        "chassis": "#2a2e35",
+        "stripe": "#dfcca5",
+        "label": "Rheingold – Blau / Elfenbein",
+        "secondary": "#eddfbe"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 22 22 Q 22 18 28 18 L 172 18 Q 178 18 178 22 L 178 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 70 18 M 52 9 L 64 9",
+          "M 130 18 L 142 9 L 154 18 M 136 9 L 148 9",
+          "M 28 24 L 44 24 L 44 31 L 28 31 Z",
+          "M 156 24 L 172 24 L 172 31 L 156 31 Z",
+          "M 60 27 L 140 27",
+          "M 15 42 L 22 42 M 178 42 L 185 42"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5.2
+          },
+          {
+            "cx": 68,
+            "r": 5.2
+          },
+          {
+            "cx": 132,
+            "r": 5.2
+          },
+          {
+            "cx": 152,
+            "r": 5.2
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:br-112-1",
@@ -6446,7 +7924,103 @@
       ],
       "note": "112 101 bis 190 aus der gemeinsamen Beschaffung von DR und DB. Eigenständige Konstruktion gegenüber der aus der E 10.12 hervorgegangenen früheren DB 112.",
       "src": "ve-112-1",
-      "weightTonnes": 83.8
+      "weightTonnes": 83.8,
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 3060,
+        "heightMm": 4300,
+        "frontSlope": 0.05,
+        "pantographs": [
+          0.28,
+          0.72
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.08,
+            0.14
+          ],
+          [
+            0.86,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.35
+          ],
+          [
+            0.65,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.165,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.325,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.675,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.835,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c52329",
+        "roof": "#84898f",
+        "chassis": "#30343a",
+        "stripe": "#e5e6e5",
+        "label": "DB Verkehrsrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 24 20 L 176 20 L 178 44 Z",
+        "detailPaths": [
+          "M 46 20 L 58 10 L 66 10 L 54 20",
+          "M 154 20 L 142 10 L 134 10 L 146 20",
+          "M 28 24 L 46 24 L 46 31 L 28 31 Z",
+          "M 154 24 L 172 24 L 172 31 L 154 31 Z",
+          "M 56 34 L 144 34",
+          "M 15 42 L 22 42 M 178 42 L 185 42"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5.2
+          },
+          {
+            "cx": 68,
+            "r": 5.2
+          },
+          {
+            "cx": 132,
+            "r": 5.2
+          },
+          {
+            "cx": 152,
+            "r": 5.2
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:br-212",
@@ -6475,7 +8049,89 @@
         "DB AG"
       ],
       "note": "Langer Vorbau ab V 100 2022 mit vergrößerter Kühlanlage. Die frühen 12.100 mm langen Maschinen und die Steilstreckenloks 213 sind ausgenommen.",
-      "src": "v100-20"
+      "src": "v100-20",
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 3050,
+        "heightMm": 4230,
+        "windows": [
+          [
+            0.38,
+            0.52
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.3
+          ],
+          [
+            0.62,
+            0.89
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.35
+          ],
+          [
+            0.65,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.158,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.322,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.678,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.842,
+            "diameterMm": 950
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 32 44 V 30 H 78 V 16 H 114 V 30 H 170 V 44 Z",
+        "detailPaths": [
+          "M 84 21 H 108 V 29 H 84 Z",
+          "M 26 42 H 32 M 170 42 H 176"
+        ],
+        "wheels": [
+          {
+            "cx": 54,
+            "r": 4.8
+          },
+          {
+            "cx": 72,
+            "r": 4.8
+          },
+          {
+            "cx": 128,
+            "r": 4.8
+          },
+          {
+            "cx": 146,
+            "r": 4.8
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:br-213",
@@ -6503,7 +8159,89 @@
         "DB AG"
       ],
       "note": "V 100 2332 bis 2341, ab 1968 als 213 332 bis 341 geführt. Für Steilstrecken mit zusätzlicher Bremse und geändertem Getriebe ausgerüstet.",
-      "src": "v100-20"
+      "src": "v100-20",
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 3050,
+        "heightMm": 4230,
+        "windows": [
+          [
+            0.38,
+            0.52
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.3
+          ],
+          [
+            0.62,
+            0.89
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.35
+          ],
+          [
+            0.65,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.158,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.322,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.678,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.842,
+            "diameterMm": 950
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f1f24",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "stripe": "#d7dbe0",
+        "label": "RAL 3004 Purpurrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 32 44 V 30 H 78 V 16 H 114 V 30 H 170 V 44 Z",
+        "detailPaths": [
+          "M 84 21 H 108 V 29 H 84 Z",
+          "M 26 42 H 32 M 170 42 H 176"
+        ],
+        "wheels": [
+          {
+            "cx": 54,
+            "r": 4.8
+          },
+          {
+            "cx": 72,
+            "r": 4.8
+          },
+          {
+            "cx": 128,
+            "r": 4.8
+          },
+          {
+            "cx": 146,
+            "r": 4.8
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:br-110-dr",
@@ -6529,7 +8267,89 @@
         "DB AG"
       ],
       "note": "Ab 1992 als 201 geführt. Längen variieren mit der Ausführung des Zugkastens. 100 km/h im ursprünglichen Einsatz.",
-      "src": "v100-dr"
+      "src": "v100-dr",
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 3100,
+        "heightMm": 4255,
+        "windows": [
+          [
+            0.42,
+            0.58
+          ]
+        ],
+        "louvres": [
+          [
+            0.1,
+            0.31
+          ],
+          [
+            0.69,
+            0.9
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.35
+          ],
+          [
+            0.65,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.158,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.322,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.678,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.842,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7f232c",
+        "roof": "#84898f",
+        "chassis": "#30343a",
+        "stripe": "#e4d8bd",
+        "label": "DR Bordeauxrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 32 44 L 32 30 L 82 30 L 82 16 L 118 16 L 118 30 L 168 30 L 168 44 Z",
+        "detailPaths": [
+          "M 88 21 L 112 21 L 112 29 L 88 29 Z",
+          "M 26 42 L 32 42 M 168 42 L 174 42"
+        ],
+        "wheels": [
+          {
+            "cx": 54,
+            "r": 4.8
+          },
+          {
+            "cx": 72,
+            "r": 4.8
+          },
+          {
+            "cx": 128,
+            "r": 4.8
+          },
+          {
+            "cx": 146,
+            "r": 4.8
+          }
+        ]
+      }
     },
     {
       "id": "de-rail:br-112-dr",
@@ -6555,7 +8375,89 @@
         "DB AG"
       ],
       "note": "Remotorisierte Diesellokomotive der DR, ab 1992 als 202 geführt. Die Betriebsnummer 112 kommt auch bei Elektrolokomotiven vor.",
-      "src": "v100-dr"
+      "src": "v100-dr",
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 3100,
+        "heightMm": 4255,
+        "windows": [
+          [
+            0.42,
+            0.58
+          ]
+        ],
+        "louvres": [
+          [
+            0.1,
+            0.31
+          ],
+          [
+            0.69,
+            0.9
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.35
+          ],
+          [
+            0.65,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.158,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.322,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.678,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.842,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7f232c",
+        "roof": "#84898f",
+        "chassis": "#30343a",
+        "stripe": "#e4d8bd",
+        "label": "DR Bordeauxrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 32 44 L 32 30 L 82 30 L 82 16 L 118 16 L 118 30 L 168 30 L 168 44 Z",
+        "detailPaths": [
+          "M 88 21 L 112 21 L 112 29 L 88 29 Z",
+          "M 26 42 L 32 42 M 168 42 L 174 42"
+        ],
+        "wheels": [
+          {
+            "cx": 54,
+            "r": 4.8
+          },
+          {
+            "cx": 72,
+            "r": 4.8
+          },
+          {
+            "cx": 128,
+            "r": 4.8
+          },
+          {
+            "cx": 146,
+            "r": 4.8
+          }
+        ]
+      }
     }
   ]
 }

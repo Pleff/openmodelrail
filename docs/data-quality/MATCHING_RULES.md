@@ -30,3 +30,11 @@ Die Nummer 220 ist ohne Betreiber und Zeitraum mehrdeutig. Bei der DB V 200.0 Vo
 ## E 94, DB 194, DR 254 und ÖBB 1020
 
 Betriebsnummer und Zeitraum gemeinsam auswerten. Bei DB-Nachbauten 178–196 (AEG) und 262–285 (SSW) unterscheiden. Eine spätere Museumsbeschriftung kann eine andere Lok bezeichnen. Bei ÖBB 1020.01–44 den Zustand vor oder nach Grundüberholung anhand von Datum, Frontfenstern und Modellbeschreibung bestimmen. Begleitwagen mit der Lokbaureihe im Artikelnamen ausschließen. Stundenleistung nicht als Dauerleistung übernehmen. [Belege](DQ-08.md).
+
+## DR 132, DB 232 und Privatbahnen
+
+Die Ziffernfolge 232 allein ist mehrdeutig. Vor der Zuordnung Betreiber, Zeit, Loknummer, Länge und Antriebsart vergleichen. DB 232 001-8 ist eine Henschel V 320. CTHS 232 002-8 stammt aus der DR 142. Eine Ordnungsnummer wie 241 in 232 241-0 bezeichnet keine eigene Baureihe. Bei Wiederauflagen die Betriebsnummer mit Anleitung, Decoder und Protokollen abgleichen. [Beispiele](DQ-09.md).
+
+## Darstellung neuer Vorbildvarianten
+
+Bei jeder Abspaltung oder Ergänzung einer Variante die drei Felder **appearance**, **livery** und **silhouette** vom Basisvorbild übernehmen. Nur belegte äußere Unterschiede anpassen. Bei eigenständigen Bauarten Achsfolge, Radabstände, Aufbau und Stromabnehmer prüfen. Farbvarianten einzelner Artikel auf Modellebene abbilden. Für jedes neue Vorbild die Portalauflösung mit einem verknüpften Modell prüfen. Die Darstellung muss vorbildspezifisch bleiben. Eine generische Ersatzform ist kein Nachweis einer vollständigen Variante. [Beispiel E 94 und ÖBB 1020](DQ-09.md#seitenansichten-der-20-varianten).

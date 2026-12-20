@@ -22,7 +22,11 @@
 
 ## DQ-09
 
-Die zehn Verweise auf de-rail:br-132 prüfen. DR 132 und DB 232 von modernisierten Varianten trennen. Weitere Kandidaten anhand von Betriebsnummer und Fahrzeuggeschichte prüfen.
+[DQ-09 abgeschlossen](DQ-09.md). Vier technische Konfliktthemen bleiben offen. Bei der 132/232 weichen Nennleistung und Dienstmasse je nach Quelle ab. Bei der ML 3000 nennt Trix 2.240 kW und Trainini 2 × 1.103 kW. Auch die Dienstmasse weicht mit 104 bzw. 103 t ab. 16233 von 2016 als eigene Auflage vormerken. Die EAN von 16234, acht Mindestradien und die Tastenlisten für 36436, 39321, 16232 und 16771 bleiben zu prüfen. Bei 16231 die angekündigte Schnittstelle am Serienmodell bestätigen. 34 ältere Vorbilder in rail-plus haben noch keine Silhouette.
+
+## DQ-10
+
+Die 24 Verweise auf ch-at-rail:rh-1116 prüfen. ÖBB 1016, 1116, DB 182 und weitere ES64U2-Ausführungen anhand von Stromsystemen und Fahrzeuggeschichte abgrenzen. ES64U4 getrennt behandeln und bei neuen Varianten die visuellen Felder mitführen.
 
 ## DQ-02
 
@@ -30,7 +34,7 @@ Die zehn Verweise auf de-rail:br-132 prüfen. DR 132 und DB 232 von modernisiert
 
 ## DQ-03
 
-**Abdeckung und Klassifikation.** 2.024 Artikel ohne Verweis, darunter 371 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
+**Abdeckung und Klassifikation.** 2.022 Artikel ohne Verweis, darunter 369 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
 
 ## DQ-01
 

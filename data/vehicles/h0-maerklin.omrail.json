@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.7",
+  "revision": "2026.12.20.8",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6209,6 +6209,92 @@
       "kind": "PRODUCT_PAGE",
       "title": "Märklin – 39994",
       "url": "https://www.marklin.com/products/details/article/39994"
+    },
+    "dq09-36436": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 36436 – 132 457-3",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/36436"
+    },
+    "dq09-36436-handel": {
+      "type": "OTHER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 36436 – Handelsdaten",
+      "url": "https://www.schmalenbach-online.de/maerklin-36436-diesellok-br-132-dr.html"
+    },
+    "dq09-39322": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39322 – 232 001-8 (fiktive TEE-Lackierung)",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39322"
+    },
+    "dq09-39322-handel": {
+      "type": "OTHER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39322 – Handelsdaten",
+      "url": "https://modellbahn-pinneberg.de/maerklin_39322"
+    },
+    "dq09-36435": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 36435 – 232 241-0",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/36435"
+    },
+    "dq09-36435-handel": {
+      "type": "OTHER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 36435 – Handelsdaten",
+      "url": "https://www.menzels-lokschuppen.de/maerklin-36435-dbag-diesellok-br-232-ep-6"
+    },
+    "dq09-36438": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 36438 – 232 202-6 (fiktive Ausführung 2026)",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/36438"
+    },
+    "dq09-36438-handel": {
+      "type": "OTHER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 36438 – Handelsdaten",
+      "url": "https://trainstore-and-more.de/Maerklin-H0-36438-Diesellokomotive-Baureihe-232"
+    },
+    "dq09-39321": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39321 – 320 001-1",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39321"
+    },
+    "dq09-39321-handel": {
+      "type": "OTHER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39321 – Handelsdaten",
+      "url": "https://ajckids.com/products/marklin-39321"
+    },
+    "dq09-39322-anleitung": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Märklin 39322 – Schaltbare Funktionen, S. 5",
+      "maker": "Märklin",
+      "url": "https://static.maerklin.de/damcontent/10/0d/100df46018e542d7dfbf3ccfbc1bba781682510460.pdf"
+    },
+    "dq09-36435-anleitung": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Märklin 36435 – Schaltbare Funktionen, S. 5",
+      "maker": "Märklin",
+      "url": "https://static.maerklin.de/damcontent/5e/3a/5e3aff0d116f2632f73094328d8d7bca1627905164.pdf"
+    },
+    "dq09-36438-anleitung": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Märklin 36438 – Schaltbare Funktionen, S. 5",
+      "maker": "Märklin",
+      "url": "https://static.maerklin.de/damcontent/8b/66/8b66ada661208fda12b17616b9931c4f1782811015.pdf"
     }
   },
   "articles": [
@@ -8795,7 +8881,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -8805,10 +8892,25 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "powered": true,
+          "runningNumber": "132 457-3",
+          "livery": {
+            "body": "#872534",
+            "label": "DR Rubinrot"
           }
         }
       ],
-      "src": "maerklin-36436"
+      "src": "maerklin-36436",
+      "prov": {
+        "units[0].prototypeRef": "dq09-36436",
+        "units[0].powered": "dq09-36436",
+        "units[0].runningNumber": "dq09-36436",
+        "ean": "dq09-36436-handel",
+        "units[0].lighting.technology": "dq09-36436",
+        "units[0].livery": "dq09-36436"
+      },
+      "ean": "4001883364360"
     },
     {
       "id": "h0-maerklin:36951",
@@ -10113,7 +10215,7 @@
       "name": "Diesellokomotive Baureihe 232",
       "units": [
         {
-          "prototypeRef": "de-rail:br-132",
+          "prototypeRef": "de-rail:v-320",
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
@@ -10129,7 +10231,8 @@
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
             "directional": true,
-            "interior": "INSTALLED"
+            "interior": "INSTALLED",
+            "cab": "INSTALLED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -10138,11 +10241,173 @@
               "MM",
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzen- und Schlusslicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Maschinenraumlicht",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Dieselmotor und Lüfterantrieb",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Führerstand 1 beleuchten",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Kurzes Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 8,
+                "label": "Führerstand 2 beleuchten",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 9,
+                "label": "Lüfterpaar 1 mit Ton",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Lüfterpaar 2 mit Ton",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Lüftergeräusch beider Paare aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Druckluft ablassen",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Diesel nachtanken",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Sanden",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Bremsenquietschen ein",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 16,
+                "label": "Pufferstoß",
+                "role": "OTHER"
+              },
+              {
+                "key": 17,
+                "label": "Ankuppelgeräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 18,
+                "label": "Abkuppelgeräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 19,
+                "label": "Schaffnerpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 20,
+                "label": "Licht an Ende 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 21,
+                "label": "Licht an Ende 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 22,
+                "label": "Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 23,
+                "label": "Rangiergang mit Doppel-A-Licht",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 24,
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 25,
+                "label": "Kompressor",
+                "role": "OTHER"
+              },
+              {
+                "key": 26,
+                "label": "Führerstandstür öffnen",
+                "role": "OTHER"
+              },
+              {
+                "key": 27,
+                "label": "Führerstandstür schließen",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "powered": true,
+          "runningNumber": "232 001-8",
+          "livery": {
+            "body": "#902533",
+            "secondary": "#e4d8bd",
+            "label": "TEE Rot / Beige (fiktiv)"
           }
         }
       ],
-      "src": "maerklin-39322"
+      "src": "maerklin-39322",
+      "prov": {
+        "units[0].prototypeRef": "dq09-39322",
+        "units[0].powered": "dq09-39322",
+        "units[0].runningNumber": "dq09-39322",
+        "ean": "dq09-39322-handel",
+        "units[0].lighting.cab": "dq09-39322",
+        "units[0].digital.functions": "dq09-39322-anleitung",
+        "units[0].livery": "dq09-39322"
+      },
+      "ean": "4001883393223",
+      "docs": [
+        "dq09-39322-anleitung"
+      ]
     },
     {
       "id": "h0-maerklin:39382",
@@ -11437,7 +11702,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -11446,11 +11712,113 @@
               "MM",
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzen- und Schlusslicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Pufferstoß",
+                "role": "OTHER"
+              },
+              {
+                "key": 2,
+                "label": "Dieselmotor",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Licht an Ende 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Rangierhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 8,
+                "label": "Licht an Ende 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 9,
+                "label": "Kuppelgeräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Lüfter",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Kompressor",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Druckluft ablassen",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 14,
+                "label": "Kabinenfunk",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Sanden",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "powered": true,
+          "runningNumber": "232 241-0",
+          "livery": {
+            "body": "#bf1e24",
+            "stripe": "#f0f2f4",
+            "label": "DB Cargo Verkehrsrot"
           }
         }
       ],
-      "src": "maerklin-36435"
+      "src": "maerklin-36435",
+      "prov": {
+        "units[0].prototypeRef": "dq09-36435",
+        "units[0].powered": "dq09-36435",
+        "units[0].runningNumber": "dq09-36435",
+        "ean": "dq09-36435-handel",
+        "units[0].lighting.technology": "dq09-36435",
+        "units[0].digital.functions": "dq09-36435-anleitung",
+        "units[0].livery": "dq09-36435"
+      },
+      "ean": "4001883364353",
+      "docs": [
+        "dq09-36435-anleitung"
+      ]
     },
     {
       "id": "h0-maerklin:36438",
@@ -11469,7 +11837,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -11478,11 +11847,112 @@
               "MM",
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzen- und Schlusslicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Diesel nachtanken",
+                "role": "OTHER"
+              },
+              {
+                "key": 2,
+                "label": "Dieselmotor",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Licht an Ende 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Rangierhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 8,
+                "label": "Rangiergang mit Rangierlicht",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 9,
+                "label": "Licht an Ende 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 10,
+                "label": "Kuppelgeräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Lüfter",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Kompressor",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Druckluft ablassen",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Sanden",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Schienenstöße",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "powered": true,
+          "runningNumber": "232 202-6",
+          "livery": {
+            "body": "#222326",
+            "label": "Schwarz (fiktiv)"
           }
         }
       ],
-      "src": "maerklin-36438"
+      "src": "maerklin-36438",
+      "prov": {
+        "units[0].prototypeRef": "dq09-36438",
+        "units[0].powered": "dq09-36438",
+        "units[0].runningNumber": "dq09-36438",
+        "ean": "dq09-36438-handel",
+        "units[0].lighting.technology": "dq09-36438",
+        "units[0].digital.functions": "dq09-36438-anleitung",
+        "units[0].livery": "dq09-36438"
+      },
+      "ean": "4001883364384",
+      "docs": [
+        "dq09-36438-anleitung"
+      ]
     },
     {
       "id": "h0-maerklin:36643",
@@ -14180,7 +14650,7 @@
           "kind": "LOCO",
           "traction": "DIESEL",
           "railways": [
-            "Privat"
+            "Wiebe"
           ],
           "eras": [
             "VI"
@@ -14192,7 +14662,8 @@
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
             "directional": true,
-            "interior": "INSTALLED"
+            "interior": "INSTALLED",
+            "cab": "INSTALLED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -14202,10 +14673,22 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:v-320-wiebe",
+          "powered": true,
+          "runningNumber": "320 001-1"
         }
       ],
-      "src": "maerklin-39321"
+      "src": "maerklin-39321",
+      "prov": {
+        "units[0].prototypeRef": "dq09-39321",
+        "units[0].powered": "dq09-39321",
+        "units[0].runningNumber": "dq09-39321",
+        "ean": "dq09-39321-handel",
+        "units[0].railways": "dq09-39321",
+        "units[0].lighting.cab": "dq09-39321"
+      },
+      "ean": "4001883393216"
     },
     {
       "id": "h0-maerklin:39329",

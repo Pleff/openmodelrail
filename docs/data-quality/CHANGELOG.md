@@ -1,5 +1,11 @@
 # Fortschritt
 
+## 20.12.2026 – C/D, DQ-09 und Seitenansichten
+
+[Zwölf Artikel extern geprüft](DQ-09.md), 2.885 formal validiert. Neun Artikel mit Korrekturen bestehender Werte, darunter zwei korrigierte Vorbildverweise. Zwei Erstverknüpfungen, vier neue Vorbilder und keine Setaufteilungen. 49 ergänzte Angaben umfassen zwölf Betriebsnummern, zwölf Motorisierungen, elf EAN, vier Mindestradien, fünf Beleuchtungsangaben, vier Modelllackierungen und eine Protokollliste. Zusätzlich 70 neue Funktionstasten. Die vorhandenen Listen wurden den jeweiligen Auflagen zugeordnet.
+
+20 Vorbilder erhielten je eine Darstellung mit appearance, livery und silhouette, davon 16 rückwirkend und vier mit DQ-09. 8.813 fehlende Modellfeldwerte (31 weniger als nach DQ-08, 355 weniger als zur Baseline). 406 fehlende Vorbildfeldwerte (32 weniger als nach DQ-08, 66 mehr als zur Baseline bei 20 zusätzlichen Vorbildern). Keine ungültigen Referenzen oder Namensüberschneidungen. Vier technische Konfliktthemen zu Leistung und Masse bleiben dokumentiert.
+
 ## 20.12.2026 – C/D, DQ-08
 
 [27 Artikel extern geprüft](DQ-08.md), 2.885 formal validiert. 13 Artikel mit Korrekturen an bestehenden Werten, davon zehn geänderte Verweise, eine Soundkorrektur und zwei erweiterte Epochenangaben. Neun Erstverknüpfungen, fünf zusätzliche Vorbilder, keine Setaufteilungen oder Silhouetten. 88 ergänzte Modellangaben umfassen 23 Betriebsnummern, 27 Motorisierungen, 22 Schnittstellen und 16 Mindestradien.

@@ -3,6 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { resolveVehicleVisual } from "../../../portal/src/vehicle-appearance.js";
+import { renderVehicleElevationSvg } from "../../../portal/src/svg.js";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const DIST = path.join(REPO_ROOT, "dist");
@@ -12,6 +14,44 @@ function catalogs(folder: string) {
   return fs.readdirSync(dir).filter(file => file.endsWith(".omrail.json"))
     .map(file => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")));
 }
+
+test("reviewed variants retain their specific visuals in the portal", () => {
+  const prototypes = catalogs("prototypes")
+    .filter(c => ["de-rail", "ch-at-rail"].includes(c.id))
+    .flatMap(c => c.prototypes);
+  for (const p of prototypes) {
+    assert.ok(p.appearance?.bodyStyle && p.livery?.body && p.silhouette?.bodyPath, p.id);
+  }
+  const families: [string, number, string[]][] = [
+    ["CROCODILE", 6, ["e-94-aeg", "e-94-ssw", "br-254", "rh-1020", "rh-1020-hg"]],
+    ["SLOPE", 6, ["v-320", "v-320-wiebe", "v-300", "cths-232-002"]],
+    ["SLOPE", 4, ["v-200-vorserie", "br-221", "d-220-fer", "br-110-3", "e-10-12"]],
+    ["BOX", 4, ["e-10-rheingold-1962", "br-112-1"]],
+    ["CENTER_CAB", 4, ["br-212", "br-213", "br-110-dr", "br-112-dr"]],
+  ];
+  for (const [style, axles, variants] of families) {
+    for (const code of variants) {
+      const prototype = prototypes.find(p => p.code === code);
+      assert.ok(prototype, code);
+      const visual = resolveVehicleVisual({ prototype });
+      assert.ok(visual.isPrototypeSpecific, code);
+      assert.equal(visual.appearance.bodyStyle, style, code);
+      assert.equal(visual.appearance.wheels?.length, axles, code);
+      assert.equal(prototype.silhouette.wheels.length, axles, code);
+      assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, code);
+    }
+  }
+  const article = catalogs("vehicles").flatMap(c => c.articles)
+    .find(a => a.id === "n-fleischmann:7570005");
+  const unit = article.units[0];
+  assert.equal(unit.prototypeRef, "de-rail:e-94-ssw");
+  const prototype = prototypes.find(p => p.id === unit.prototypeRef);
+  const { appearance, isPrototypeSpecific } = resolveVehicleVisual({ prototype, unit, article });
+  assert.ok(isPrototypeSpecific);
+  assert.equal(appearance.bodyStyle, "CROCODILE");
+  assert.equal(appearance.pantographStyle, "DIAMOND");
+  assert.equal(appearance.pantographs?.length, 2);
+});
 
 test("search index preserves all prototype IDs and vehicle links from the catalogs", () => {
   const search = JSON.parse(fs.readFileSync(path.join(DIST, "data/search-index.json"), "utf8"));

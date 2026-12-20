@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.8",
+  "revision": "2026.12.20.9",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -6966,6 +6966,76 @@
       "kind": "PRODUCT_PAGE",
       "title": "Minitrix 16231 – Handelsdaten",
       "url": "https://www.menzels-lokschuppen.de/trix-16231-cths-diesellok-br-232-ep-6"
+    },
+    "taurus-vmax": {
+      "type": "DERIVED",
+      "title": "Bauartgeschwindigkeit des verknüpften Siemens-Vorbilds gemäß prototypeRef, keine Einsatzgrenze"
+    },
+    "taurus-12290": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix 12290 – 182 567",
+      "maker": "Minitrix",
+      "url": "https://www.marklin.gr/media/pdf/Catalogs/TRIX/10-2.pdf#page=29"
+    },
+    "nummer-12290": {
+      "type": "OTHER",
+      "title": "Minitrix 12290 – Betriebsnummer",
+      "url": "https://www.spur-n-datenbank.de/cbliste_1.php?kat=MTX122"
+    },
+    "taurus-16951": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix 16951 – 183 002",
+      "maker": "Minitrix",
+      "url": "https://www.marklin.gr/media/pdf/Catalogs/TRIX/14-2.pdf#page=38"
+    },
+    "nummer-16951": {
+      "type": "OTHER",
+      "title": "Minitrix 16951 – Betriebsnummer",
+      "url": "https://micromotor.eu/.cm4all/uproc.php/0/Lists/Minitrix%20N%202026-01.pdf?_=19c53cad0a9&cdp=a#page=25"
+    },
+    "taurus-16952": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix 16952 – 470 503-3",
+      "maker": "Minitrix",
+      "url": "https://www.marklin.gr/media/pdf/Catalogs/TRIX/17-2.pdf#page=55"
+    },
+    "taurus-16953": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix 16953 – 470 010-4",
+      "maker": "Minitrix",
+      "url": "https://www.masinky.cz/data/N/9/z/Trix-NH2016-DE-1.pdf#page=42"
+    },
+    "taurus-16954": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Minitrix 16954 – 470 505-8",
+      "maker": "Minitrix",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_16954.html"
+    },
+    "taurus-16955": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Minitrix 16955 – 182 509-0",
+      "maker": "Minitrix",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_16955.html"
+    },
+    "taurus-16957": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix 16957 – 182 007-5",
+      "maker": "Minitrix",
+      "url": "https://www.marklin.gr/media/pdf/Catalogs/TRIX/17-2.pdf#page=16"
+    },
+    "taurus-16959": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Minitrix 16959 – 182 518-1",
+      "maker": "Minitrix",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_16959.html"
     }
   },
   "articles": [
@@ -25307,15 +25377,27 @@
           },
           "digital": {
             "decoder": "PREPARED",
-            "interface": "OWN"
-          }
+            "interface": "NEM651"
+          },
+          "runningNumber": "182 567",
+          "prototypeRef": "rail-plus:es64u2",
+          "powered": true,
+          "vmaxKmh": 230,
+          "railways": [
+            "MRCE"
+          ]
         }
       ],
       "src": "minitrix-neuheiten-2010",
       "prov": {
-        "units[0].digital.interface": "trix-12290",
+        "units[0].digital.interface": "trix-anleitung-12290",
         "units[0].digital.decoder": "trix-12290",
-        "units[0].lighting": "trix-12290"
+        "units[0].lighting": "trix-12290",
+        "units[0].runningNumber": "nummer-12290",
+        "units[0].prototypeRef": "taurus-12290",
+        "units[0].powered": "taurus-12290",
+        "units[0].vmaxKmh": "taurus-vmax",
+        "units[0].railways": "taurus-12290"
       },
       "docs": [
         "trix-anleitung-12290"
@@ -34659,7 +34741,7 @@
             "VI"
           ],
           "lengthMm": 122,
-          "vmaxKmh": 140,
+          "vmaxKmh": 230,
           "lighting": {
             "technology": "LED",
             "cab": "INSTALLED"
@@ -34667,14 +34749,24 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "14pol"
-          }
+          },
+          "runningNumber": "183 002",
+          "prototypeRef": "de-rail:br-183",
+          "powered": true,
+          "railways": [
+            "alex"
+          ]
         }
       ],
       "src": "minitrix-neuheiten-2014",
       "prov": {
         "units[0].digital.interface": "trix-16951",
         "units[0].digital.decoder": "trix-16951",
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "taurus-vmax",
+        "units[0].runningNumber": "nummer-16951",
+        "units[0].prototypeRef": "taurus-16951",
+        "units[0].powered": "taurus-16951",
+        "units[0].railways": "taurus-16951"
       },
       "docs": [
         "trix-anleitung-16951"
@@ -34786,13 +34878,33 @@
                 "role": "OTHER"
               }
             ]
+          },
+          "runningNumber": "470 503-3",
+          "prototypeRef": "rail-plus:rh-470",
+          "powered": true,
+          "vmaxKmh": 230,
+          "railways": [
+            "GYSEV"
+          ],
+          "livery": {
+            "body": "#265547",
+            "roof": "#525860",
+            "chassis": "#363b42",
+            "stripe": "#f5cd46",
+            "label": "GYSEV Wagner"
           }
         }
       ],
       "src": "minitrix-neuheiten-2017",
       "prov": {
         "units[0].digital.functions": "trix-16952",
-        "units[0].digital.decoder": "trix-16952"
+        "units[0].digital.decoder": "trix-16952",
+        "units[0].runningNumber": "taurus-16952",
+        "units[0].prototypeRef": "taurus-16952",
+        "units[0].powered": "taurus-16952",
+        "units[0].vmaxKmh": "taurus-vmax",
+        "units[0].railways": "taurus-16952",
+        "units[0].livery": "taurus-16952"
       },
       "docs": [
         "trix-anleitung-16952"
@@ -34820,13 +34932,21 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "14pol"
-          }
+          },
+          "runningNumber": "470 010-4",
+          "prototypeRef": "rail-plus:rh-470",
+          "powered": true,
+          "vmaxKmh": 230
         }
       ],
       "src": "minitrix-neuheiten-2016",
       "prov": {
         "units[0].digital.interface": "trix-16953",
-        "units[0].digital.decoder": "trix-16953"
+        "units[0].digital.decoder": "trix-16953",
+        "units[0].runningNumber": "taurus-16953",
+        "units[0].prototypeRef": "taurus-16953",
+        "units[0].powered": "taurus-16953",
+        "units[0].vmaxKmh": "taurus-vmax"
       },
       "docs": [
         "trix-anleitung-16953"
@@ -34854,17 +34974,37 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "14pol"
+          },
+          "runningNumber": "470 505-8",
+          "prototypeRef": "rail-plus:rh-470",
+          "powered": true,
+          "vmaxKmh": 230,
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#265547",
+            "roof": "#525860",
+            "chassis": "#363b42",
+            "stripe": "#f5cd46",
+            "label": "GYSEV Europa ohne Grenzen"
           }
         }
       ],
       "src": "minitrix-neuheiten-2015",
       "prov": {
         "units[0].digital.interface": "trix-16954",
-        "units[0].digital.decoder": "trix-16954"
+        "units[0].digital.decoder": "trix-16954",
+        "units[0].runningNumber": "taurus-16954",
+        "units[0].prototypeRef": "taurus-16954",
+        "units[0].powered": "taurus-16954",
+        "units[0].vmaxKmh": "taurus-vmax",
+        "units[0].minRadiusMm": "taurus-16954",
+        "ean": "taurus-16954",
+        "units[0].livery": "taurus-16954"
       },
       "docs": [
         "trix-anleitung-16954"
-      ]
+      ],
+      "ean": "4028106169540"
     },
     {
       "id": "n-minitrix:16955",
@@ -34888,17 +35028,29 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "14pol"
-          }
+          },
+          "runningNumber": "182 509-0",
+          "prototypeRef": "rail-plus:es64u2",
+          "powered": true,
+          "vmaxKmh": 230,
+          "minRadiusMm": 192
         }
       ],
       "src": "minitrix-neuheiten-2015",
       "prov": {
         "units[0].digital.interface": "trix-16955",
-        "units[0].digital.decoder": "trix-16955"
+        "units[0].digital.decoder": "trix-16955",
+        "units[0].runningNumber": "taurus-16955",
+        "units[0].prototypeRef": "taurus-16955",
+        "units[0].powered": "taurus-16955",
+        "units[0].vmaxKmh": "taurus-vmax",
+        "units[0].minRadiusMm": "taurus-16955",
+        "ean": "taurus-16955"
       },
       "docs": [
         "trix-anleitung-16955"
-      ]
+      ],
+      "ean": "4028106169557"
     },
     {
       "id": "n-minitrix:16957",
@@ -35011,17 +35163,19 @@
               }
             ]
           },
-          "prototypeRef": "ch-at-rail:rh-1116",
-          "runningNumber": "182 007-5"
+          "prototypeRef": "de-rail:br-182",
+          "runningNumber": "182 007-5",
+          "powered": true
         }
       ],
       "src": "minitrix-neuheiten-2017",
       "prov": {
         "units[0].digital.functions": "trix-16957",
         "units[0].digital.decoder": "trix-16957",
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "taurus-vmax",
+        "units[0].prototypeRef": "taurus-16957",
+        "units[0].runningNumber": "taurus-16957",
+        "units[0].powered": "taurus-16957"
       },
       "docs": [
         "trix-anleitung-16957"
@@ -35033,7 +35187,7 @@
       "name": "Elektrolokomotive Baureihe 182",
       "units": [
         {
-          "prototypeRef": "ch-at-rail:rh-1116",
+          "prototypeRef": "rail-plus:es64u2",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -35201,18 +35355,29 @@
                 "role": "OTHER"
               }
             ]
-          }
+          },
+          "runningNumber": "182 518-1",
+          "powered": true,
+          "vmaxKmh": 230,
+          "minRadiusMm": 192
         }
       ],
       "src": "minitrix-neuheiten-2023",
       "prov": {
         "units[0].digital.functions": "trix-16959",
         "units[0].digital.protocols": "trix-16959",
-        "units[0].digital.decoder": "trix-16959"
+        "units[0].digital.decoder": "trix-16959",
+        "units[0].runningNumber": "taurus-16959",
+        "units[0].prototypeRef": "taurus-16959",
+        "units[0].powered": "taurus-16959",
+        "units[0].vmaxKmh": "taurus-vmax",
+        "units[0].minRadiusMm": "taurus-16959",
+        "ean": "taurus-16959"
       },
       "docs": [
         "trix-anleitung-16959"
-      ]
+      ],
+      "ean": "4028106169595"
     },
     {
       "id": "n-minitrix:12388",

@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-10 · 20.12.2026
+
+[Artikelbelege und technische Abgrenzung](DQ-10.md). Alle sechs Fahrzeug- und Vorbildkataloge tragen Revision 2026.12.20.9. ÖBB-Datenblätter belegen Nennleistungen und Stromsysteme. Modelleigenschaften stammen aus Produktseiten, Anleitungen, Katalogen und ergänzenden Händlerbelegen.
+
 ## DQ-09 · 20.12.2026
 
 [Einzelnachweise, Anleitungen und visuelle Vorlagen](DQ-09.md). de-rail, ch-at-rail, h0-maerklin und n-minitrix tragen Revision 2026.12.20.8. Herstelleranleitungen sind für die Tastenbelegung und die Identifikation der Auflage maßgeblich. Händlerdaten belegen EAN und Mindestradien. Die Farbwerte und normalisierten Konturen sind schematische Darstellungen.

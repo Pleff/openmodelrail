@@ -38,3 +38,7 @@ Die Ziffernfolge 232 allein ist mehrdeutig. Vor der Zuordnung Betreiber, Zeit, L
 ## Darstellung neuer Vorbildvarianten
 
 Bei jeder Abspaltung oder Ergänzung einer Variante die drei Felder **appearance**, **livery** und **silhouette** vom Basisvorbild übernehmen. Nur belegte äußere Unterschiede anpassen. Bei eigenständigen Bauarten Achsfolge, Radabstände, Aufbau und Stromabnehmer prüfen. Farbvarianten einzelner Artikel auf Modellebene abbilden. Für jedes neue Vorbild die Portalauflösung mit einem verknüpften Modell prüfen. Die Darstellung muss vorbildspezifisch bleiben. Eine generische Ersatzform ist kein Nachweis einer vollständigen Variante. [Beispiel E 94 und ÖBB 1020](DQ-09.md#seitenansichten-der-20-varianten).
+
+## Siemens Taurus
+
+[Stromsystem und Fahrzeuggeschichte](DQ-10.md) vor Betreiber und Lackierung prüfen. Die Nummer 182.5 bleibt auch bei DB Netz und MÁV-START eine Mietloknummer. 1216 allein belegt keine ÖBB-Zugehörigkeit. Ein zusätzlicher Stromabnehmer belegt kein zusätzliches Stromsystem. Decoderbuchsen für Analog- und Soundvarianten getrennt prüfen.

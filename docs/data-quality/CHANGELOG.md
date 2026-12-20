@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-10 · 20.12.2026
+
+[39 Taurus-Modelle geprüft](DQ-10.md). 14 Verweise korrigiert, elf neu gesetzt und acht Vorbilder ergänzt. Neun neue Silhouetten einschließlich ÖBB 1216. Keine Setaufteilungen. 8.725 fehlende Modellfeldwerte (88 weniger als DQ-09, 443 weniger als zur Baseline). 426 fehlende Vorbildfeldwerte (20 mehr als DQ-09, 86 mehr als zur Baseline bei 28 weiteren Vorbildern).
+
 ## 20.12.2026 – C/D, DQ-09 und Seitenansichten
 
 [Zwölf Artikel extern geprüft](DQ-09.md), 2.885 formal validiert. Neun Artikel mit Korrekturen bestehender Werte, darunter zwei korrigierte Vorbildverweise. Zwei Erstverknüpfungen, vier neue Vorbilder und keine Setaufteilungen. 49 ergänzte Angaben umfassen zwölf Betriebsnummern, zwölf Motorisierungen, elf EAN, vier Mindestradien, fünf Beleuchtungsangaben, vier Modelllackierungen und eine Protokollliste. Zusätzlich 70 neue Funktionstasten. Die vorhandenen Listen wurden den jeweiligen Auflagen zugeordnet.

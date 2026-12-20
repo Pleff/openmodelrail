@@ -1889,3 +1889,40 @@ test("Fachreview-03: all 6 acceptance cases and new schema/semantic constraints"
   badHidden.tracks[0].structure = "HIDDEN";
   assert.ok(validateDocumentSchema(ajv, badHidden, "hidden.omrail.json").length > 0);
 });
+
+test("DQ-10: Taurus references, operating numbers and decoder interfaces", () => {
+  const expected: Record<string, string[]> = {
+    "rail-plus:es64u2": ["12290", "16955", "16959", "39872", "7560026", "7560079", "7570026", "7570079"],
+    "de-rail:br-183": ["16951"],
+    "rail-plus:rh-470": ["16952", "16953", "16954"],
+    "de-rail:br-182": ["16957", "39829"],
+    "ch-at-rail:rh-1016": ["39870"],
+    "ch-at-rail:rh-1116": ["781703", "781705", "781773", "781775", "7560016", "7560039", "7560091", "7570016", "7570039", "7570091"],
+    "rail-plus:rh-1216": ["781804", "781874", "7560029", "7570029"],
+    "rail-plus:es64u4": ["7560024", "7560041", "7570024", "7570041"],
+    "ch-at-rail:rh-1116-ch": ["7560070", "7560095", "7570070", "7570095"],
+    "rail-plus:es64u2-3p": ["7560084", "7570084"],
+  };
+  const reviewed = new Set<string>();
+  for (const catalog of ["h0-maerklin", "n-minitrix", "n-fleischmann"]) {
+    const file = path.join(REPO_ROOT, "data", "vehicles", catalog + ".omrail.json");
+    const { articles, sources } = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const a of articles) {
+      const match = Object.entries(expected).find(([, numbers]) => numbers.includes(a.article));
+      if (!match) continue;
+      const u = a.units[0];
+      assert.equal(u.prototypeRef, match[0], a.id);
+      assert.match(u.runningNumber, /^\d{3,4} \d{3}(-\d)?$/, a.id);
+      assert.equal(u.powered, true, a.id);
+      assert.equal(u.vmaxKmh, 230, a.id);
+      for (const field of ["runningNumber", "prototypeRef", "powered"]) {
+        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
+      }
+      if (catalog === "n-fleischmann" || a.article === "12290") {
+        assert.equal(u.digital.interface, u.digital.decoder === "PREPARED" ? "NEM651" : undefined, a.id);
+      }
+      reviewed.add(a.id);
+    }
+  }
+  assert.equal(reviewed.size, 39);
+});

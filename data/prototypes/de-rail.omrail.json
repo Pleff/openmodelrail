@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.8",
+  "revision": "2026.12.20.9",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -120,6 +120,16 @@
       "type": "MANUFACTURER",
       "title": "Trix 12466 – Vorbild ML 3000, S. 4",
       "url": "https://static.maerklin.de/damcontent/26/17/26171850ac511a38cf0fe721dbfcc1681434535678.pdf#page=4"
+    },
+    "bahn-galerie-182": {
+      "type": "OTHER",
+      "title": "Bahn-Galerie – Baureihe 182",
+      "url": "https://www.bahn-galerie.de/Ellok/91-80-6182/Baureihe-182.htm"
+    },
+    "alex-183": {
+      "type": "OTHER",
+      "title": "alex 183 002-5 – Fahrzeugdaten und Bild",
+      "url": "https://hellertal.startbilder.de/name/galerie/kategorie/deutschland~e-loks~br-183-siemens-es64u4-g.html"
     }
   },
   "prototypes": [
@@ -8458,6 +8468,241 @@
           }
         ]
       }
+    },
+    {
+      "id": "de-rail:br-182",
+      "code": "br-182",
+      "class": "BR 182",
+      "name": "Siemens ES64U2 – BR 182",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 19280,
+      "vmaxKmh": 230,
+      "powerKw": 6400,
+      "weightTonnes": 86,
+      "builtFrom": 2000,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3000,
+        "heightMm": 4330,
+        "frontSlope": 0.09,
+        "splitHeight": 0.14,
+        "pantographs": [
+          0.28,
+          0.72
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.26,
+            0.4
+          ],
+          [
+            0.6,
+            0.74
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1150
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1150
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1150
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1150
+          }
+        ]
+      },
+      "livery": {
+        "body": "#bf1e24",
+        "roof": "#7a8086",
+        "chassis": "#363b42",
+        "stripe": "#f0f2f4",
+        "label": "RAL 3020 Verkehrsrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 Q 18 24 42 18 L 158 18 Q 182 24 184 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 66 9 L 54 18",
+          "M 154 18 L 142 9 L 134 9 L 146 18",
+          "M 30 25 L 48 22 L 52 29 L 30 29 Z",
+          "M 170 25 L 152 22 L 148 29 L 170 29 Z",
+          "M 58 28 L 142 28",
+          "M 10 42 L 16 42 M 184 42 L 190 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "bahn-galerie-182",
+      "note": "DB-Serie 182 001–025 für 15 und 25 kV Wechselspannung. Mietlokomotiven der Nummerngruppe 182.5 separat."
+    },
+    {
+      "id": "de-rail:br-183",
+      "code": "br-183",
+      "class": "BR 183",
+      "name": "Siemens ES64U4-G – BR 183",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 19580,
+      "vmaxKmh": 230,
+      "railways": [
+        "alex"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3000,
+        "heightMm": 4330,
+        "frontSlope": 0.09,
+        "splitHeight": 0.14,
+        "pantographs": [
+          0.28,
+          0.72
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.26,
+            0.4
+          ],
+          [
+            0.6,
+            0.74
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1150
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1150
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1150
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1150
+          }
+        ]
+      },
+      "livery": {
+        "body": "#148798",
+        "roof": "#63696e",
+        "chassis": "#363b42",
+        "stripe": "#f4b032",
+        "label": "alex Türkis / Weiß"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 Q 18 24 42 18 L 158 18 Q 182 24 184 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 66 9 L 54 18",
+          "M 154 18 L 142 9 L 134 9 L 146 18",
+          "M 30 25 L 48 22 L 52 29 L 30 29 Z",
+          "M 170 25 L 152 22 L 148 29 L 170 29 Z",
+          "M 58 28 L 142 28",
+          "M 10 42 L 16 42 M 184 42 L 190 42",
+          "M 54 23 h 9 v 18 h -9 Z",
+          "M 137 23 h 9 v 18 h -9 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "alex-183",
+      "note": "Einsystemausführung für 15 kV Wechselspannung. Die Form des Minitrix-Modells ist vereinfacht."
     }
   ]
 }

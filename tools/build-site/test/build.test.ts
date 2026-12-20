@@ -170,3 +170,24 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   assert.ok(typeof descs.prototype.axleFormula === "string" && descs.prototype.axleFormula.length > 0);
   assert.ok(typeof descs.prototype["appearance.bodyStyle"] === "string" && descs.prototype["appearance.bodyStyle"].length > 0);
 });
+
+test("Taurus variants render with the correct number of single-arm pantographs", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const variants: [number, string[]][] = [
+    [2, ["rh-1016", "rh-1116", "br-182", "br-183", "rh-470", "es64u2"]],
+    [3, ["rh-1116-ch", "es64u2-3p"]],
+    [4, ["rh-1216", "es64u4"]],
+  ];
+  for (const [count, codes] of variants) {
+    for (const code of codes) {
+      const prototype = prototypes.find(p => p.code === code);
+      assert.ok(prototype?.appearance && prototype.livery?.body && prototype.silhouette?.bodyPath, code);
+      const visual = resolveVehicleVisual({ prototype });
+      assert.ok(visual.isPrototypeSpecific, code);
+      assert.equal(visual.appearance.pantographStyle, "SINGLE_ARM", code);
+      assert.equal(visual.appearance.pantographs?.length, count, code);
+      assert.equal(prototype.silhouette.wheels.length, 4, code);
+      assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, code);
+    }
+  }
+});

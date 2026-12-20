@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.8",
+  "revision": "2026.12.20.9",
   "kind": "prototype-catalog",
   "id": "ch-at-rail",
   "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
@@ -22,6 +22,16 @@
       "type": "OTHER",
       "title": "RMG – Reihe 1020, Hauptausbesserung mit Grundüberholung",
       "url": "https://www.rmg-verlag.at/Leseprobe-1020.pdf#page=1"
+    },
+    "oebb-1116": {
+      "type": "OTHER",
+      "title": "ÖBB Produktion – Datenblatt 1116",
+      "url": "https://produktion.oebb.at/dam/jcr%3A47dbe927-74ea-47fd-abc2-253c45498ac1/1116.pdf#page=1"
+    },
+    "oebb-1016": {
+      "type": "OTHER",
+      "title": "ÖBB Produktion – Datenblatt 1016",
+      "url": "https://produktion.oebb.at/dam/jcr%3Aeef430ce-a2bb-48a5-bcb3-a928dcb4f7fb/Datenblatt_Tfz_1016.pdf#page=1"
     }
   },
   "prototypes": [
@@ -856,33 +866,28 @@
     {
       "id": "ch-at-rail:rh-1116",
       "code": "rh-1116",
-      "class": "Rh 1116 / BR 182",
-      "aliases": [
-        "Taurus",
-        "Rh 1016",
-        "Rh 1116",
-        "Rh 1216",
-        "BR 182"
-      ],
-      "name": "Hochleistungs-Elektrolokomotive Siemens ES64U2 („Taurus“)",
+      "class": "Rh 1116",
+      "name": "Siemens ES64U2 – Rh 1116",
       "kind": "LOCO",
       "traction": "ELECTRIC",
       "axleFormula": "Bo'Bo'",
       "lengthMm": 19280,
       "vmaxKmh": 230,
       "powerKw": 6400,
-      "weightTonnes": 86,
+      "weightTonnes": 88,
       "builtFrom": 1999,
-      "builtTo": 2008,
+      "builtTo": 2006,
       "eras": [
         "V",
         "VI"
       ],
+      "certainty": "CONFIRMED",
+      "aliases": [
+        "Taurus",
+        "Taurus II"
+      ],
       "railways": [
-        "ÖBB",
-        "DB AG",
-        "MAV",
-        "MRCE"
+        "ÖBB"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -981,8 +986,8 @@
           }
         ]
       },
-      "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "src": "oebb-1116",
+      "note": "Zweisystemlok für 15 und 25 kV Wechselspannung. Masse gemäß ÖBB-Datenblatt. Die Ausführung mit Schweiz-Paket wird getrennt geführt."
     },
     {
       "id": "ch-at-rail:rh-2048",
@@ -1372,6 +1377,255 @@
           }
         ]
       }
+    },
+    {
+      "id": "ch-at-rail:rh-1016",
+      "code": "rh-1016",
+      "class": "Rh 1016",
+      "name": "Siemens ES64U2 – Rh 1016",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 19280,
+      "vmaxKmh": 230,
+      "powerKw": 6400,
+      "weightTonnes": 88,
+      "builtFrom": 2000,
+      "builtTo": 2001,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "certainty": "CONFIRMED",
+      "aliases": [
+        "Taurus I"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3000,
+        "heightMm": 4330,
+        "frontSlope": 0.09,
+        "splitHeight": 0.14,
+        "pantographs": [
+          0.28,
+          0.72
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.26,
+            0.4
+          ],
+          [
+            0.6,
+            0.74
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1150
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1150
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1150
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1150
+          }
+        ]
+      },
+      "livery": {
+        "body": "#bf1e24",
+        "roof": "#7a8086",
+        "chassis": "#363b42",
+        "stripe": "#f0f2f4",
+        "label": "RAL 3020 Verkehrsrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 Q 18 24 42 18 L 158 18 Q 182 24 184 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 66 9 L 54 18",
+          "M 154 18 L 142 9 L 134 9 L 146 18",
+          "M 30 25 L 48 22 L 52 29 L 30 29 Z",
+          "M 170 25 L 152 22 L 148 29 L 170 29 Z",
+          "M 58 28 L 142 28",
+          "M 10 42 L 16 42 M 184 42 L 190 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "oebb-1016",
+      "note": "Einsystemausführung für 15 kV Wechselspannung."
+    },
+    {
+      "id": "ch-at-rail:rh-1116-ch",
+      "code": "rh-1116-ch",
+      "class": "Rh 1116 mit Schweiz-Paket",
+      "name": "Siemens ES64U2 – Rh 1116 mit Schweiz-Paket",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 19280,
+      "vmaxKmh": 230,
+      "powerKw": 6400,
+      "weightTonnes": 88,
+      "builtFrom": 1999,
+      "builtTo": 2006,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "certainty": "CONFIRMED",
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3000,
+        "heightMm": 4330,
+        "frontSlope": 0.09,
+        "splitHeight": 0.14,
+        "pantographs": [
+          0.28,
+          0.5,
+          0.72
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.26,
+            0.4
+          ],
+          [
+            0.6,
+            0.74
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1150
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1150
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1150
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1150
+          }
+        ]
+      },
+      "livery": {
+        "body": "#bf1e24",
+        "roof": "#7a8086",
+        "chassis": "#363b42",
+        "stripe": "#f0f2f4",
+        "label": "RAL 3020 Verkehrsrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 Q 18 24 42 18 L 158 18 Q 182 24 184 44 Z",
+        "detailPaths": [
+          "M 46 18 l 12 -9 h 8 l -12 9",
+          "M 90 18 l 12 -9 h 8 l -12 9",
+          "M 154 18 l -12 -9 h -8 l 12 9",
+          "M 30 25 L 48 22 L 52 29 L 30 29 Z",
+          "M 170 25 L 152 22 L 148 29 L 170 29 Z",
+          "M 58 28 L 142 28",
+          "M 10 42 L 16 42 M 184 42 L 190 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "oebb-1116",
+      "note": "15 und 25 kV Wechselspannung. Dritter Stromabnehmer nach den Fleischmann-Beschreibungen zu 1116 212 und 203. Baujahre der Grundreihe."
     }
   ]
 }

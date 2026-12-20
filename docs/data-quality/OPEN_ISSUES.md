@@ -22,11 +22,15 @@
 
 ## DQ-09
 
-[DQ-09 abgeschlossen](DQ-09.md). Vier technische Konfliktthemen bleiben offen. Bei der 132/232 weichen Nennleistung und Dienstmasse je nach Quelle ab. Bei der ML 3000 nennt Trix 2.240 kW und Trainini 2 × 1.103 kW. Auch die Dienstmasse weicht mit 104 bzw. 103 t ab. 16233 von 2016 als eigene Auflage vormerken. Die EAN von 16234, acht Mindestradien und die Tastenlisten für 36436, 39321, 16232 und 16771 bleiben zu prüfen. Bei 16231 die angekündigte Schnittstelle am Serienmodell bestätigen. 34 ältere Vorbilder in rail-plus haben noch keine Silhouette.
+[DQ-09 abgeschlossen](DQ-09.md). Vier technische Konfliktthemen bleiben offen. Bei der 132/232 weichen Nennleistung und Dienstmasse je nach Quelle ab. Bei der ML 3000 nennt Trix 2.240 kW und Trainini 2 × 1.103 kW. Auch die Dienstmasse weicht mit 104 bzw. 103 t ab. 16233 von 2016 als eigene Auflage vormerken. Die EAN von 16234, acht Mindestradien und die Tastenlisten für 36436, 39321, 16232 und 16771 bleiben zu prüfen. Bei 16231 die angekündigte Schnittstelle am Serienmodell bestätigen. Nach DQ-09 fehlten in rail-plus 34 Silhouetten.
 
 ## DQ-10
 
-Die 24 Verweise auf ch-at-rail:rh-1116 prüfen. ÖBB 1016, 1116, DB 182 und weitere ES64U2-Ausführungen anhand von Stromsystemen und Fahrzeuggeschichte abgrenzen. ES64U4 getrennt behandeln und bei neuen Varianten die visuellen Felder mitführen.
+[DQ-10 abgeschlossen](DQ-10.md). Dach der RailAdventure 190 311, neun Mindestradien, Digitalausrüstung von 781874, Tasten von 39872 und Serienstand des Paares 7560091/7570091 nachprüfen. 33 ältere Vorbilder in rail-plus ohne Silhouette.
+
+## DQ-11
+
+Die 61 Verweise auf de-rail:br-193 prüfen. Siemens Vectron nach Stromsystem und Landesausführung abgrenzen. PKP 370 einschließlich 39336, 7560093 und 7570093 berücksichtigen und bei Varianten alle drei visuellen Felder übernehmen.
 
 ## DQ-02
 
@@ -34,7 +38,7 @@ Die 24 Verweise auf ch-at-rail:rh-1116 prüfen. ÖBB 1016, 1116, DB 182 und weit
 
 ## DQ-03
 
-**Abdeckung und Klassifikation.** 2.022 Artikel ohne Verweis, darunter 369 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
+**Abdeckung und Klassifikation.** 2.011 Artikel ohne Verweis, darunter 358 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
 
 ## DQ-01
 

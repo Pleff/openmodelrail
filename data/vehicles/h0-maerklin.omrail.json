@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.20.8",
+  "revision": "2026.12.20.9",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6295,6 +6295,45 @@
       "title": "Märklin 36438 – Schaltbare Funktionen, S. 5",
       "maker": "Märklin",
       "url": "https://static.maerklin.de/damcontent/8b/66/8b66ada661208fda12b17616b9931c4f1782811015.pdf"
+    },
+    "taurus-vmax": {
+      "type": "DERIVED",
+      "title": "Bauartgeschwindigkeit des verknüpften Siemens-Vorbilds gemäß prototypeRef, keine Einsatzgrenze"
+    },
+    "taurus-39829": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39829 – 182 293-1",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39829"
+    },
+    "anleitung-39829": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Märklin 39829 – Schaltbare Funktionen, S. 5",
+      "maker": "Märklin",
+      "url": "https://static.maerklin.de/damcontent/e4/4f/e44fd233da6300c1ab8c91acf5e5d0601630299669.pdf"
+    },
+    "taurus-39870": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39870 – 1016 024-2",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39870"
+    },
+    "anleitung-39870": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Märklin 39870 – Schaltbare Funktionen, S. 5",
+      "maker": "Märklin",
+      "url": "https://static.maerklin.de/damcontent/a3/3c/a33c014a1587b15ffa797eca22fdc2761733726952.pdf"
+    },
+    "taurus-39872": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin 39872 – 182 503-3",
+      "maker": "Märklin",
+      "url": "https://www.marklin.com/products/details/article/39872?cHash=ecd9cfc4a31847a271e6df97aa16c28b"
     }
   },
   "articles": [
@@ -15521,7 +15560,7 @@
       "name": "Elektrolokomotive Baureihe 182",
       "units": [
         {
-          "prototypeRef": "ch-at-rail:rh-1116",
+          "prototypeRef": "de-rail:br-182",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -15535,7 +15574,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -15544,11 +15584,103 @@
               "MM",
               "DCC"
             ],
-            "sound": "INSTALLED"
-          }
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal / Schlusslicht rot"
+              },
+              {
+                "key": 1,
+                "label": "Fernlicht"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch"
+              },
+              {
+                "key": 3,
+                "label": "Signalhorn"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus"
+              },
+              {
+                "key": 5,
+                "label": "Bremsenquietschen aus"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus"
+              },
+              {
+                "key": 7,
+                "label": "Rangierhorn"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus"
+              },
+              {
+                "key": 9,
+                "label": "Bahnhofsdurchsage"
+              },
+              {
+                "key": 10,
+                "label": "Schaffnerpfiff"
+              },
+              {
+                "key": 11,
+                "label": "Kompressor"
+              },
+              {
+                "key": 12,
+                "label": "Pressluft ablassen"
+              },
+              {
+                "key": 13,
+                "label": "Lüfter"
+              },
+              {
+                "key": 14,
+                "label": "Ankuppeln / Abkuppeln"
+              },
+              {
+                "key": 15,
+                "label": "Bremsenquietschen an"
+              },
+              {
+                "key": 16,
+                "label": "Rangiergang"
+              },
+              {
+                "key": 17,
+                "label": "Rangiergang + Rangierlicht"
+              },
+              {
+                "key": 18,
+                "label": "Sanden"
+              }
+            ]
+          },
+          "runningNumber": "182 293-1",
+          "powered": true,
+          "vmaxKmh": 230
         }
       ],
-      "src": "maerklin-39829"
+      "src": "maerklin-39829",
+      "prov": {
+        "units[0].runningNumber": "taurus-39829",
+        "units[0].prototypeRef": "taurus-39829",
+        "units[0].powered": "taurus-39829",
+        "units[0].vmaxKmh": "taurus-vmax",
+        "units[0].lighting.technology": "taurus-39829",
+        "units[0].digital.functions": "anleitung-39829"
+      },
+      "docs": [
+        "anleitung-39829"
+      ]
     },
     {
       "id": "h0-maerklin:39866",
@@ -15635,12 +15767,13 @@
             "VI"
           ],
           "lengthMm": 225,
-          "vmaxKmh": 220,
+          "vmaxKmh": 230,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -15649,14 +15782,107 @@
               "MM",
               "DCC"
             ],
-            "sound": "INSTALLED"
-          }
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal / Schlusslicht rot"
+              },
+              {
+                "key": 1,
+                "label": "Fernlicht"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch"
+              },
+              {
+                "key": 3,
+                "label": "Signalhorn"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus"
+              },
+              {
+                "key": 5,
+                "label": "Bremsenquietschen aus"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus"
+              },
+              {
+                "key": 7,
+                "label": "Rangiergang + Rangierlicht"
+              },
+              {
+                "key": 8,
+                "label": "Rangierhorn"
+              },
+              {
+                "key": 9,
+                "label": "Spitzensignal Führerstand 1 aus"
+              },
+              {
+                "key": 10,
+                "label": "Bahnhofsdurchsage"
+              },
+              {
+                "key": 11,
+                "label": "Bahnhofsdurchsage"
+              },
+              {
+                "key": 12,
+                "label": "Schaffnerpfiff"
+              },
+              {
+                "key": 13,
+                "label": "Lüfter"
+              },
+              {
+                "key": 14,
+                "label": "Kompressor"
+              },
+              {
+                "key": 15,
+                "label": "Bremsenquietschen an"
+              },
+              {
+                "key": 16,
+                "label": "Pressluft ablassen"
+              },
+              {
+                "key": 17,
+                "label": "Fernlicht, abgeblendet"
+              },
+              {
+                "key": 18,
+                "label": "Sanden"
+              },
+              {
+                "key": 19,
+                "label": "Schienenstöße"
+              }
+            ]
+          },
+          "runningNumber": "1016 024-2",
+          "prototypeRef": "ch-at-rail:rh-1016",
+          "powered": true
         }
       ],
       "src": "maerklin-39870",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
-      }
+        "units[0].vmaxKmh": "taurus-vmax",
+        "units[0].runningNumber": "taurus-39870",
+        "units[0].prototypeRef": "taurus-39870",
+        "units[0].powered": "taurus-39870",
+        "units[0].lighting.technology": "taurus-39870",
+        "units[0].digital.functions": "anleitung-39870"
+      },
+      "docs": [
+        "anleitung-39870"
+      ]
     },
     {
       "id": "h0-maerklin:39872",
@@ -15664,11 +15890,12 @@
       "name": "Elektrolokomotive Baureihe 182",
       "units": [
         {
-          "prototypeRef": "ch-at-rail:rh-1116",
+          "prototypeRef": "rail-plus:es64u2",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
-            "Privat"
+            "Hector Rail",
+            "FLIXTRAIN"
           ],
           "eras": [
             "VI"
@@ -15678,7 +15905,8 @@
           "lighting": {
             "headlights": "TRIPLE",
             "rearLights": "DUAL_RED",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -15688,10 +15916,31 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "182 503-3",
+          "powered": true,
+          "vmaxKmh": 230,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#79b829",
+            "roof": "#525860",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "FlixTrain Grün"
           }
         }
       ],
-      "src": "maerklin-39872"
+      "src": "maerklin-39872",
+      "prov": {
+        "units[0].runningNumber": "taurus-39872",
+        "units[0].prototypeRef": "taurus-39872",
+        "units[0].powered": "taurus-39872",
+        "units[0].vmaxKmh": "taurus-vmax",
+        "units[0].minRadiusMm": "taurus-39872",
+        "units[0].railways": "taurus-39872",
+        "units[0].lighting.technology": "taurus-39872",
+        "units[0].livery": "taurus-39872"
+      }
     },
     {
       "id": "h0-maerklin:39900",

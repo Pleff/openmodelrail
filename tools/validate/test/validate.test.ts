@@ -2132,9 +2132,9 @@ test("DQ-DIGITAL: v0.1 accepts the role dictionary and rejects unknown roles and
 
 test("DQ-DIGITAL: catalog sound effects must not imply physical actuators", () => {
   const expected = new Map([
-    ["Kupplungsgeräusch", "COUPLING_SOUND"], ["Entkupplungsgeräusch", "UNCOUPLING_SOUND"],
+    ["Kupplungsgeräusch", "COUPLING_SOUND"], ["Abkuppelgeräusch", "UNCOUPLING_SOUND"],
     ["Stromabnehmergeräusch", "PANTOGRAPH_SOUND"], ["Dampf ablassen", "STEAM_RELEASE"],
-    ["Führerstandstür", "CAB_DOOR"], ["Schaffnerpfiff", "CONDUCTOR_WHISTLE"]
+    ["Führerstandstür (Ton)", "CAB_DOOR"], ["Schaffnerpfiff", "CONDUCTOR_WHISTLE"]
   ]);
   const seen = new Set<string>();
   for (const catalog of ["h0-maerklin", "n-minitrix"]) {
@@ -2153,4 +2153,35 @@ test("DQ-DIGITAL: catalog sound effects must not imply physical actuators", () =
     }
   }
   assert.equal(seen.size, expected.size);
+});
+
+test("Minitrix DCC tables preserve gaps, ranges, alternate key columns and manual provenance", () => {
+  const file = path.join(REPO_ROOT, "data/vehicles/n-minitrix.omrail.json");
+  const { articles, sources } = JSON.parse(fs.readFileSync(file, "utf8"));
+  const keys = (n: number) => {
+    const a = articles.find((item: { article: string }) => item.article === String(n));
+    const src = a.prov["units[0].digital.functions"];
+    assert.ok(a.docs.includes(src), a.id);
+    assert.equal(sources[src].kind, "MANUAL", a.id);
+    const functions: { key: number; role: string; label: string }[] = a.units[0].digital.functions;
+    const map = new Map(functions.map(f => [f.key, f]));
+    assert.equal(map.size, functions.length);
+    return map;
+  };
+  const shunter = keys(16293);
+  assert.ok(!shunter.has(5) && !shunter.has(7));
+  assert.equal(shunter.get(9)?.role, "BRAKE_SQUEAL");
+  assert.equal(shunter.get(15)?.role, "COUPLING_SOUND");
+  const railcar = keys(16482);
+  for (let key = 16; key <= 20; key++) assert.equal(railcar.get(key)?.role, "STATION_ANNOUNCEMENT");
+  assert.ok(!railcar.has(21));
+  assert.equal(keys(16343).get(1)?.role, "ENGINE_ROOM_LIGHT");
+  assert.equal(keys(16343).get(5)?.role, "CAB_LIGHT");
+  assert.equal(keys(16681).get(19)?.role, "PANTOGRAPH_SOUND");
+  assert.equal(keys(16345).get(29)?.role, "PANTOGRAPH");
+  assert.equal(keys(16445).get(15)?.role, "SOUND_FADE");
+  assert.equal(keys(16445).get(28)?.role, "ANNOUNCEMENT");
+  assert.equal(keys(16874).get(28)?.role, "REAR_LIGHT");
+  assert.match(keys(16240).get(10)!.label, /F2/);
+  assert.match(keys(16240).get(12)!.label, /F3/);
 });

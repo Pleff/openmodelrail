@@ -9,7 +9,7 @@
 | E · Artikelrecherche | Offen | Triebfahrzeuge von Minitrix, Fleischmann und Märklin in dieser Reihenfolge prüfen |
 | F · Sets | Offen | DQ-02 aufarbeiten und weitere Sets über Namen ermitteln |
 | G · Wagen | Offen | Personenwagen und danach Güterwagen nach belegten Bauarten ergänzen |
-| E · Digitalfunktionen | [Rollen definiert](DQ-DIGITAL.md) | 323 OTHER-Belegungen bei Minitrix mit Anleitungen prüfen und fehlende Listen getrennt recherchieren |
+| E · Digitalfunktionen | [119 Artikel geprüft](DQ-DIGITAL-02.md) | 22 generische Beschriftungen belegen, 20 Sonderfälle prüfen und fehlende Funktionslisten separat ermitteln |
 | E/H · Ausstattung und Darstellung | Offen | Anleitungen prüfen und die 30 fehlenden Silhouetten in rail-plus aufarbeiten |
 | I/J · Konsistenz | Offen | Plausibilitätsregeln und Vererbung prüfen, Vorher-Nachher-Bericht erstellen |
 

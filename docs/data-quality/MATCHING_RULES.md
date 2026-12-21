@@ -62,3 +62,7 @@ SBB Re 460 und BLS Re 465 anhand der vollständigen Baureihe und des Betreibers 
 ## DQ-DIGITAL · Funktionstasten
 
 Nur eindeutige Gesamtbezeichnungen zuordnen. Geräusche von mechanischen Funktionen trennen. Herstellerbelege für einen bestimmten Artikel und eine bestimmte Taste haben Vorrang. Tastenbelegung und Originaltext erhalten. [Wörterbuch und Prüflauf](DQ-DIGITAL.md)
+
+## DQ-DIGITAL-02 · Nummerierte Tastentabellen
+
+Die Artikelnummer am Titelblatt und die Protokollspalte prüfen. Unbelegte Zeilen überspringen, spätere Tasten nicht nach vorne verschieben. Bereiche auflösen und Kombinationen als Bedingungen behandeln. Bei mehreren Decodern die betroffene Einheit anhand der Anleitung kennzeichnen. [Beispiele und Ausnahmen](DQ-DIGITAL-02.md)

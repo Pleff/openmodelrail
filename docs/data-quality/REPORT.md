@@ -55,24 +55,24 @@ Gültige Verweise: 906. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Digitalfunktionen
 
-3496 Funktionsbelegungen, davon 323 mit OTHER und 0 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
+3619 Funktionsbelegungen, davon 42 mit OTHER und 0 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
 
 | Offene Beschriftung | Anzahl |
 | --- | --- |
-| Geräuschfunktion | 204 |
-| Lichtfunktion | 61 |
-| Sonderfunktion | 26 |
-| Warnsignal | 14 |
-| Lichtfunktion 1 | 3 |
-| Lichtfunktion 2 | 3 |
-| Ablauffunktion | 2 |
-| Begrüßung | 2 |
-| Lichtfunktion 3 | 2 |
-| Toilettenspülung | 2 |
-| Fenster | 1 |
-| Kohleschaufeln und Feuerbüchsenflackern | 1 |
-| Mehrfachansage | 1 |
-| Schaffner | 1 |
+| Geräuschfunktion | 22 |
+| Schaffner (Ton) | 3 |
+| Gong | 2 |
+| Hilfsdiesel (Ton) | 2 |
+| Motorwagen: Innenlicht mit WC-Geräusch | 2 |
+| Steuerwagen: Innenlicht mit WC-Geräusch | 2 |
+| Türbetätigung (Ton) | 2 |
+| Abfahrtsequenz | 1 |
+| Fenster auf/zu (Ton) | 1 |
+| Gasturbine (Ton) | 1 |
+| Musik | 1 |
+| Musik (Walkürenritt) | 1 |
+| Tacho (Ton) | 1 |
+| Wasserpumpe | 1 |
 
 ## Vorbilder
 

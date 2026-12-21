@@ -46,7 +46,7 @@
 
 ## DQ-DIGITAL
 
-[Grundlage abgeschlossen](DQ-DIGITAL.md). 323 Belegungen von 119 Minitrix-Artikeln bleiben zur Prüfung anhand der Anleitungen offen. [Häufigkeiten](REPORT.md#digitalfunktionen) und Einzelfälle unter functions.review in [report.json](report.json). Fehlende Funktionslisten separat ermitteln.
+[119 Artikel abgeglichen](DQ-DIGITAL-02.md). 16105 und 16403 benötigen genauere Belege für je elf Soundfunktionen. 20 weitere OTHER-Belegungen haben konkrete Texte, aber keine passende Einzelrolle. Die Decoderaufteilung bei 16982 unter DQ-02 prüfen. [Häufigkeiten](REPORT.md#digitalfunktionen) und Einzelfälle unter functions.review in [report.json](report.json). Fehlende Funktionslisten separat ermitteln.
 
 ## DQ-15
 

@@ -34,13 +34,14 @@ For CC0 1.0 hygiene and longevity, **commercial/ephemeral fields (`price`, `stat
 
 | Group | Roles |
 | --- | --- |
-| Lighting | `HEADLIGHT`, `REAR_LIGHT`, `CAB_LIGHT`, `INTERIOR_LIGHT`, `HIGH_BEAM`, `RUNNING_GEAR_LIGHT`, `ENGINE_ROOM_LIGHT`, `ONCOMING_TRAIN_LIGHT`, `LIGHT_TEST`, `FIREBOX_FLICKER` |
+| Lighting | `HEADLIGHT`, `REAR_LIGHT`, `CAB_LIGHT`, `INTERIOR_LIGHT`, `HIGH_BEAM`, `RUNNING_GEAR_LIGHT`, `ENGINE_ROOM_LIGHT`, `ONCOMING_TRAIN_LIGHT`, `LIGHT_TEST`, `FIREBOX_FLICKER`, `DIPPING_LIGHT`, `SWISS_LIGHTING`, `WARNING_LIGHT`, `WRONG_LINE_LIGHT` |
 | Driving and shunting | `SHUNTING_MODE`, `SHUNTING_LIGHT`, `DIRECT_CONTROL` |
-| Sound and signals | `SOUND_MASTER`, `SOUND_FADE`, `HORN`, `WHISTLE`, `CONDUCTOR_WHISTLE`, `BELL`, `BRAKE_SQUEAL` |
-| Announcements, radio and alerts | `STATION_ANNOUNCEMENT`, `TRAIN_ANNOUNCEMENT`, `CONDUCTOR_ANNOUNCEMENT`, `WARNING_ANNOUNCEMENT`, `DIALOGUE`, `TRAIN_RADIO`, `SIFA_WARNING`, `TRAIN_PROTECTION_WARNING`, `DOOR_WARNING` |
+| Sound and signals | `SOUND_MASTER`, `SOUND_FADE`, `HORN`, `WHISTLE`, `CONDUCTOR_WHISTLE`, `BELL`, `BRAKE_SQUEAL`, `BRAKE_SOUND`, `SIGNAL_SOUND`, `WHEEL_CREAK`, `DOOR_RELEASE_SOUND` |
+| Announcements, radio and alerts | `ANNOUNCEMENT`, `CAB_ANNOUNCEMENT`, `STATION_ANNOUNCEMENT`, `TRAIN_ANNOUNCEMENT`, `CONDUCTOR_ANNOUNCEMENT`, `WARNING_ANNOUNCEMENT`, `DIALOGUE`, `TRAIN_RADIO`, `SIFA_WARNING`, `TRAIN_PROTECTION_WARNING`, `DOOR_WARNING` |
 | Coupling, smoke and pantographs | `COUPLER`, `COUPLING_SOUND`, `UNCOUPLING_SOUND`, `BUFFER_IMPACT`, `SMOKE`, `PANTOGRAPH`, `PANTOGRAPH_SOUND` |
 | Equipment and operating effects | `SANDING`, `FAN_SOUND`, `GENERATOR_SOUND`, `RAIL_JOINT_SOUND`, `DOOR_CLOSE`, `CAB_DOOR`, `AIR_RELEASE`, `STEAM_RELEASE`, `BRAKE_COMPRESSOR`, `COMPRESSOR`, `AIR_PUMP` |
 | Supplies and auxiliaries | `REFUELING`, `WATER_REFILL`, `COAL_REFILL`, `SAND_REFILL`, `INJECTOR`, `MAIN_SWITCH`, `COAL_SHOVELING`, `FEED_PUMP`, `SAFETY_VALVE`, `GRATE_SHAKING`, `WINDSHIELD_WIPER`, `HANDBRAKE`, `PRELUBE_PUMP`, `HEATING`, `HEATING_DIESEL`, `FAN`, `PRESSURE_RELEASE` |
+| Maintenance and operation | `CYLINDER_BLOWDOWN`, `LUBRICATION_PUMP`, `ROD_INSPECTION`, `SMOKEBOX_CLEANING`, `TRAIN_LENGTH_COUNTER`, `TUBE_BLOWING` |
 | Fallbacks | `AUX`, `OTHER` |
 
 A role describes the primary function of the key. It does not specify the state after pressing it, whether the function is momentary, or what hardware is installed. Preserve qualifiers such as “off”, the cab number and secondary effects in the label.
@@ -48,6 +49,8 @@ A role describes the primary function of the key. It does not specify the state 
 * Use `COUPLER`, `PANTOGRAPH` and `FAN` for operating the respective mechanism. Use `COUPLING_SOUND`, `UNCOUPLING_SOUND`, `PANTOGRAPH_SOUND` and `FAN_SOUND` for recordings. A paired coupling/uncoupling recording can use `COUPLING_SOUND`.
 * `STEAM_RELEASE` and `AIR_RELEASE` describe the represented event. Use `PRESSURE_RELEASE` for a combined steam/air release. Reserve `SMOKE` for a smoke generator. Event roles such as `SANDING` may describe simulated effects.
 * `WHISTLE` identifies the locomotive whistle. Use `CONDUCTOR_WHISTLE` for the conductor's signal. Separate announcements on the train from those at a station.
+* Use `ANNOUNCEMENT` for speech with no documented location and `CAB_ANNOUNCEMENT` for speech in the cab. `SIGNAL_SOUND` is an audible signal of unspecified type. `WARNING_LIGHT` and `WRONG_LINE_LIGHT` identify visual signals, including country-specific patterns. Keep the country in the label.
+* `DIPPING_LIGHT` describes brief dimming, `SWISS_LIGHTING` the Swiss light change. `BRAKE_SOUND` covers brake application and release, distinct from squealing. `DOOR_RELEASE_SOUND` does not unlock a door. `ROD_INSPECTION` represents tapping the running gear and `TUBE_BLOWING` cleaning boiler tubes.
 * Use `AUX` for a documented auxiliary output. Use `OTHER` when the label is ambiguous or the vocabulary has no appropriate role. A missing role remains valid. Never use a guessed role to trigger an actuator.
 
 The [role dictionary](../../tools/export-railplanner/function-roles.json) contains examples for importers. The [vehicle schema](../../spec/v0.1/vehicle-catalog.schema.json) defines the accepted values. Format 0.1.0 retains all earlier roles. Validators with a cached earlier enum need the updated schema before they can accept the additional roles. Readers should display the label for unfamiliar roles.

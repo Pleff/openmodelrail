@@ -12,6 +12,9 @@ public final class FunctionRolesTest {
         check(roles, "Stromabnehmer steuern", "PANTOGRAPH");
         check(roles, "Führerstandstür", "CAB_DOOR");
         check(roles, "Handbremse", "HANDBRAKE");
+        check(roles, "Ansage", "ANNOUNCEMENT");
+        check(roles, "Führerstandsansage", "CAB_ANNOUNCEMENT");
+        check(roles, "Signalton tief", "SIGNAL_SOUND");
         check(roles, "Geräuschfunktion", "OTHER");
         check(roles, "Dampflok", "OTHER");
         check(roles, "Ankuppeln / Abkuppeln", "OTHER");

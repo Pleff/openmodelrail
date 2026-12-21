@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-DIGITAL-02 · 21.12.2026
+
+[Minitrix-Funktionstabellen](DQ-DIGITAL-02.md) · 119 Artikel geprüft, davon 117 mit nummerierter DCC-Tabelle. 137 Belegungen ergänzt, 14 unbestätigte Positionen dokumentiert und aus der Tastenliste genommen. 42 OTHER bei 3.619 Belegungen. 16 zusätzliche Rollen bei Format 0.1.0.
+
 ## DQ-DIGITAL · 21.12.2026
 
 [Funktionsrollen](DQ-DIGITAL.md) · 48 ergänzende Rollen bei Format 0.1.0, gemeinsames Wörterbuch für Railplanner-Export und Prüfung. 1.374 Rollen bei 163 Artikeln überarbeitet. Von 3.496 Belegungen bleiben 323 als OTHER zu prüfen. Ältere Validatoren benötigen das aktualisierte Fahrzeugschema.

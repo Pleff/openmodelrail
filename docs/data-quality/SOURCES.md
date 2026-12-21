@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-DIGITAL-02 · 21.12.2026
+
+[117 Bedienungsanleitungen mit Seite und DCC-Bereichen](DQ-DIGITAL-02.md#herstellerbelege) sowie die Produktseiten 16105 und 16403. Bei Abweichungen zwischen Listenposition und beschrifteter Taste gilt die Nummer der DCC-Spalte.
+
 ## DQ-DIGITAL · 21.12.2026
 
 [Herstellerbelege für Lüfter und Kuppelgeräusche](DQ-DIGITAL.md#abgleich-mit-den-betriebsanleitungen) zu Märklin 36435, 36438, 39322, 39829 und 39870. Die übrigen Zuordnungen folgen den vorhandenen Beschriftungen. Das Wörterbuch ist eine Interpretationshilfe und kein Beleg für zusätzliche Ausstattung.

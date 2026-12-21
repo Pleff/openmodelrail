@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-DIGITAL · 21.12.2026
+
+[Funktionsrollen](DQ-DIGITAL.md) · 48 ergänzende Rollen bei Format 0.1.0, gemeinsames Wörterbuch für Railplanner-Export und Prüfung. 1.374 Rollen bei 163 Artikeln überarbeitet. Von 3.496 Belegungen bleiben 323 als OTHER zu prüfen. Ältere Validatoren benötigen das aktualisierte Fahrzeugschema.
+
 ## DQ-14 · 20.12.2026
 
 [SBB Re 460 und BLS Re 465](DQ-14.md) · 32 Modelle geprüft, zehn Fehlverweise korrigiert und Minitrix 16764 neu verknüpft. Beide Vorbild-IDs beibehalten, Re 465 visuell ergänzt. 906 Artikel mit Verweis, 152 verwendete Vorbilder. Format 0.1.0.

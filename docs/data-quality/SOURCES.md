@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-DIGITAL · 21.12.2026
+
+[Herstellerbelege für Lüfter und Kuppelgeräusche](DQ-DIGITAL.md#abgleich-mit-den-betriebsanleitungen) zu Märklin 36435, 36438, 39322, 39829 und 39870. Die übrigen Zuordnungen folgen den vorhandenen Beschriftungen. Das Wörterbuch ist eine Interpretationshilfe und kein Beleg für zusätzliche Ausstattung.
+
 ## DQ-14 · 20.12.2026
 
 [Artikelbelege und technische Quellen](DQ-14.md) für 32 Modelle. Für die Betriebsgeschwindigkeit zählen die Angaben des Umweltbundesamts zur SBB und das Flottenblatt der BLS. HEROS unterscheidet Dauer- und Stundenleistung. Drei Minitrix-Anleitungen belegen die Schnittstellen.

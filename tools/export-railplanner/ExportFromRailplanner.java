@@ -83,6 +83,7 @@ public final class ExportFromRailplanner {
         }
         Path railplannerRoot = Path.of(args[0]).toAbsolutePath().normalize();
         Path outRoot = Path.of(args[1]).toAbsolutePath().normalize();
+        Map<String, String> roles = loadFunctionRoles(outRoot);
         Path resRoot = railplannerRoot.resolve("track-core/src/main/resources");
 
         Map<String, Map<String, Map<String, List<String>>>> aliasesByCatalog = loadAliases(resRoot.resolve("import-aliases.tsv"));
@@ -112,7 +113,7 @@ public final class ExportFromRailplanner {
             String rawJson = Files.readString(srcPath, StandardCharsets.UTF_8);
             @SuppressWarnings("unchecked")
             Map<String, Object> rawRoot = (Map<String, Object>) MiniJson.parse(rawJson);
-            Map<String, Object> exported = exportVehicleCatalog(rawRoot);
+            Map<String, Object> exported = exportVehicleCatalog(rawRoot, roles);
             @SuppressWarnings("unchecked")
             List<Map<String, Object>> articles = (List<Map<String, Object>>) exported.get("articles");
             for (Map<String, Object> a : articles) {
@@ -632,7 +633,7 @@ public final class ExportFromRailplanner {
     }
 
     @SuppressWarnings("unchecked")
-    private static Map<String, Object> exportVehicleCatalog(Map<String, Object> rawRoot) {
+    private static Map<String, Object> exportVehicleCatalog(Map<String, Object> rawRoot, Map<String, String> roles) {
         String rpId = (String) rawRoot.get("id");
         String id = toOmrailCatalogId(rpId);
         Map<String, Object> out = new LinkedHashMap<>();
@@ -696,7 +697,7 @@ public final class ExportFromRailplanner {
         Set<String> usedSources = new LinkedHashSet<>();
         for (Object o : (List<Object>) rawRoot.get("articles")) {
             Map<String, Object> a = (Map<String, Object>) o;
-            Map<String, Object> exp = exportVehicleArticle(id, a);
+            Map<String, Object> exp = exportVehicleArticle(id, a, roles);
             if (exp.get("src") instanceof String s) usedSources.add(s);
             if (exp.get("prov") instanceof Map<?, ?> pm) {
                 for (Object pv : pm.values()) {
@@ -717,7 +718,7 @@ public final class ExportFromRailplanner {
     }
 
     @SuppressWarnings("unchecked")
-    private static Map<String, Object> exportVehicleArticle(String catalogId, Map<String, Object> a) {
+    private static Map<String, Object> exportVehicleArticle(String catalogId, Map<String, Object> a, Map<String, String> roles) {
         String art = String.valueOf(a.get("article"));
         Map<String, Object> ao = new LinkedHashMap<>();
         ao.put("id", catalogId + ":" + art);
@@ -770,7 +771,7 @@ public final class ExportFromRailplanner {
                     boolean includeMeta = (k == 0);
                     boolean includeDigital = (k == 0) || (!fixedConsist && "LOCO".equals(effKind));
                     Map<String, Object> uExp = exportVehicleUnit(
-                            String.valueOf(a.get("name")), u, u0, effKind, includeMeta, includeDigital
+                            String.valueOf(a.get("name")), u, u0, effKind, includeMeta, includeDigital, roles
                     );
                     if (uExp.get("lengthMm") instanceof Number uLen) sumLen += uLen.doubleValue();
                     unitsOut.add(uExp);
@@ -989,7 +990,8 @@ public final class ExportFromRailplanner {
             Map<String, Object> base,
             String effectiveKind,
             boolean includeContents,
-            boolean includeDigital
+            boolean includeDigital,
+            Map<String, String> roles
     ) {
         Map<String, Object> uo = new LinkedHashMap<>();
         String unitName = u.get("name") instanceof String nm && !nm.isBlank() ? nm : null;
@@ -1056,7 +1058,7 @@ public final class ExportFromRailplanner {
                     Map<String, Object> fn = new LinkedHashMap<>();
                     fn.put("key", i);
                     fn.put("label", label);
-                    fn.put("role", inferFunctionRole(label));
+                    fn.put("role", inferFunctionRole(label, roles));
                     fnOut.add(fn);
                 }
                 if (!fnOut.isEmpty()) digOut.put("functions", fnOut);
@@ -1066,26 +1068,38 @@ public final class ExportFromRailplanner {
         return uo;
     }
 
-    private static String inferFunctionRole(String label) {
-        String s = label.toLowerCase(Locale.ROOT);
-        if (s.contains("spitzensignal") || s.contains("spitzenlicht") || s.contains("stirnbeleuchtung")
-                || s.contains("dreilicht") || s.contains("headlight")) return "HEADLIGHT";
-        if (s.contains("schlusslicht") || s.contains("schlusssignal")) return "REAR_LIGHT";
-        if (s.contains("führerstand")) return "CAB_LIGHT";
-        if (s.contains("innenbeleuchtung")) return "INTERIOR_LIGHT";
-        if (s.contains("rangiergang")) return "SHUNTING_MODE";
-        if (s.contains("rangierlicht") || s.contains("rangiersignal")) return "SHUNTING_LIGHT";
-        if (s.contains("direktsteuerung") || s.contains("abv") || s.contains("anfahr")) return "DIRECT_CONTROL";
-        if (s.contains("fahrgeräusch") || s.contains("betriebsgeräusch") || s.contains("motorgeräusch")) return "SOUND_MASTER";
-        if (s.contains("signalhorn") || s.contains("horn") || s.contains("typhon") || s.contains("makrofon")) return "HORN";
-        if (s.contains("pfiff") || s.contains("pfeife")) return "WHISTLE";
-        if (s.contains("glocke") || s.contains("läutewerk")) return "BELL";
-        if (s.contains("bremsquietschen") || s.contains("bremse")) return "BRAKE_SQUEAL";
-        if (s.contains("bahnhofsansage") || s.contains("ansage") || s.contains("durchsage")) return "STATION_ANNOUNCEMENT";
-        if (s.contains("kupplung")) return "COUPLER";
-        if (s.contains("rauch") || s.contains("dampf")) return "SMOKE";
-        if (s.contains("stromabnehmer") || s.contains("pantograph")) return "PANTOGRAPH";
-        return "OTHER";
+    // Match whole labels only. "Kupplungsgeräusch" must never imply a physical coupler.
+    private static String normalizeFunctionLabel(String label) {
+        return java.text.Normalizer.normalize(label, java.text.Normalizer.Form.NFC)
+                .strip().replaceAll("(?U)\\s+", " ").toLowerCase(Locale.ROOT);
+    }
+
+    static Map<String, String> loadFunctionRoles(Path outRoot) throws IOException {
+        // Source-file launch also works when exporting into a scratch directory.
+        String source = System.getProperty("jdk.launcher.sourcefile");
+        Path file = source == null
+                ? outRoot.resolve("tools/export-railplanner/function-roles.json")
+                : Path.of(source).resolveSibling("function-roles.json");
+        if (!(MiniJson.parse(Files.readString(file)) instanceof Map<?, ?> groups)) {
+            throw new IOException("Invalid function role dictionary: " + file);
+        }
+        Map<String, String> roles = new LinkedHashMap<>();
+        for (var entry : groups.entrySet()) {
+            if (!(entry.getKey() instanceof String role) || !(entry.getValue() instanceof List<?> labels)) {
+                throw new IOException("Invalid function role group in " + file);
+            }
+            for (Object value : labels) {
+                if (!(value instanceof String label) || label.isBlank()
+                        || roles.putIfAbsent(normalizeFunctionLabel(label), role) != null) {
+                    throw new IOException("Invalid or duplicate function label: " + value);
+                }
+            }
+        }
+        return Map.copyOf(roles);
+    }
+
+    static String inferFunctionRole(String label, Map<String, String> roles) {
+        return roles.getOrDefault(normalizeFunctionLabel(label), "OTHER");
     }
 
     @SuppressWarnings("unchecked")

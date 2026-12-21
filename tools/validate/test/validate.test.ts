@@ -205,7 +205,8 @@ test("DQ-09: distinguish Ludmilla, CTHS rebuild, V 320 and V 300 by number and p
       if (a.article === "16233") {
         assert.deepEqual(u.railways, ["DB AG"]);
         assert.ok(u.digital.protocols.includes("mfx"));
-        assert.equal(u.digital.functions[9].role, "WHISTLE");
+        assert.equal(u.digital.functions[9].label, "Schaffnerpfiff");
+        assert.equal(u.digital.functions[9].role, "CONDUCTOR_WHISTLE");
       }
       if (a.article === "16231") assert.equal(u.digital.decoder, "INSTALLED");
       if (a.article === "12595") {
@@ -2113,4 +2114,43 @@ test("DQ-14: separate SBB Re 460 from BLS Re 465 and verify model equipment", ()
     }
   }
   assert.equal(sbb.size + bls.size, 0);
+});
+
+test("DQ-DIGITAL: v0.1 accepts the role dictionary and rejects unknown roles and keys", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const schemaId = "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json";
+  const validate = ajv.compile({ $ref: schemaId + "#/$defs/digitalFunction" });
+  const dictionary = JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "tools/export-railplanner/function-roles.json"), "utf8"));
+  for (const role of [...Object.keys(dictionary), "AUX", "OTHER"]) {
+    assert.ok(validate({ key: 68, label: "Test", role }), role);
+  }
+  assert.ok(validate({ key: 0, label: "Licht" }));
+  assert.ok(!validate({ key: 69, label: "Sanden", role: "SANDING" }));
+  assert.ok(!validate({ key: 1, label: "Test", role: "UNRECOGNIZED" }));
+});
+
+test("DQ-DIGITAL: catalog sound effects must not imply physical actuators", () => {
+  const expected = new Map([
+    ["Kupplungsgeräusch", "COUPLING_SOUND"], ["Entkupplungsgeräusch", "UNCOUPLING_SOUND"],
+    ["Stromabnehmergeräusch", "PANTOGRAPH_SOUND"], ["Dampf ablassen", "STEAM_RELEASE"],
+    ["Führerstandstür", "CAB_DOOR"], ["Schaffnerpfiff", "CONDUCTOR_WHISTLE"]
+  ]);
+  const seen = new Set<string>();
+  for (const catalog of ["h0-maerklin", "n-minitrix"]) {
+    const file = path.join(REPO_ROOT, "data", "vehicles", catalog + ".omrail.json");
+    for (const a of JSON.parse(fs.readFileSync(file, "utf8")).articles) {
+      for (const u of a.units ?? []) {
+        for (const fn of u.digital?.functions ?? []) {
+          if (expected.has(fn.label)) {
+            assert.equal(fn.role, expected.get(fn.label), a.id + " F" + fn.key);
+            seen.add(fn.label);
+          }
+          if (a.id === "h0-maerklin:39829" && fn.key === 14) assert.equal(fn.role, "COUPLING_SOUND");
+          if (a.id === "h0-maerklin:39322" && [9, 10].includes(fn.key)) assert.equal(fn.role, "FAN");
+        }
+      }
+    }
+  }
+  assert.equal(seen.size, expected.size);
 });

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { inferFunctionRole, reviewedRole } from "../src/function-roles.js";
 import { analyze, type Vehicles, type Prototypes } from "../src/quality.js";
 
 const sources = { original: {} };
@@ -62,4 +63,34 @@ test("report missing source keys and shared EANs without merging articles", () =
   assert.deepEqual(r.sourceIssues, ["v:1", "v:2.eras"]);
   assert.equal(r.vehicleDuplicates.length, 1);
   assert.equal(r.total.articles, 2);
+});
+
+test("count functions once and preserve the unit and key of open labels", () => {
+  const { functions } = run({ ...base, units: [
+    { kind: "LOCO", digital: { functions: [{ key: 0, label: "Fernlicht", role: "HIGH_BEAM" }] } },
+    { kind: "CAR", digital: { functions: [
+      { key: 0, label: "Lichtfunktion", role: "OTHER" }, { key: 68, label: "offen" }
+    ] } }
+  ] });
+  assert.equal(functions.total, 3);
+  assert.equal(functions.other, 1);
+  assert.equal(functions.missing, 1);
+  assert.deepEqual(functions.review.map(f => [f.article, f.unit, f.key]), [["v:1", 1, 0], ["v:1", 1, 68]]);
+});
+
+test("infer only whole labels and separate sound, movement and lighting", () => {
+  for (const [label, role] of Object.entries({
+    "  LU\u0308FTERGERÄUSCH ": "FAN_SOUND", "Lüfterpaar 1 mit Ton": "FAN",
+    "Druckluft   ablassen": "AIR_RELEASE", "Dampf ablassen": "STEAM_RELEASE",
+    "Kupplungsgeräusch": "COUPLING_SOUND", "Telex-Kupplung": "COUPLER",
+    "Stromabnehmer steuern": "PANTOGRAPH", "Stromabnehmergeräusch": "PANTOGRAPH_SOUND",
+    "Führerstandstür": "CAB_DOOR", "Führerstandsbeleuchtung": "CAB_LIGHT",
+    "Handbremse": "HANDBRAKE", "Geräuschfunktion": "OTHER", "Dampflok": "OTHER",
+    "Ankuppeln / Abkuppeln": "OTHER", "Sanden und Fernlicht": "OTHER"
+  })) assert.equal(inferFunctionRole(label), role, label);
+  const fn = { key: 14, label: "Ankuppeln / Abkuppeln" };
+  assert.equal(reviewedRole("h0-maerklin:39829", fn), "COUPLING_SOUND");
+  assert.equal(reviewedRole("h0-maerklin:39829", { ...fn, key: 13 }), "OTHER");
+  assert.equal(reviewedRole("v:1", { ...fn, role: "COUPLER" }), "COUPLER");
+  assert.equal(reviewedRole("v:1", { ...fn, label: "Entkupplungsgeräusch", role: "COUPLER" }), "UNCOUPLING_SOUND");
 });

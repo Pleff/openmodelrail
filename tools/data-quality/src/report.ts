@@ -37,6 +37,15 @@ table(["Feld", ...Object.keys(byGroup)], Object.keys(total.fields).map(k => [k, 
   const f = m.fields[k];
   return f ? f.missing + "/" + f.applicable : "–";
 })]));
+const { functions } = report;
+lines.push("## Digitalfunktionen", "",
+  `${functions.total} Funktionsbelegungen, davon ${functions.other} mit OTHER und ${functions.missing} ohne Rolle. ` +
+  "Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.");
+const labels = new Map<string, number>();
+for (const { label } of functions.review) labels.set(label, (labels.get(label) ?? 0) + 1);
+if (labels.size) table(["Offene Beschriftung", "Anzahl"], [...labels]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de"))
+  .map(([label, count]) => [label.replaceAll("|", "\\|").replace(/[\r\n]+/g, " "), count]));
 lines.push("## Vorbilder", "", p.count + " Baureihen, davon " + p.unlinked.length +
   " ohne Modell. Potenzielle Dublettengruppen: " + p.duplicates.length + ".");
 fields(p.fields);

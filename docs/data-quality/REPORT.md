@@ -53,6 +53,27 @@ Gültige Verweise: 906. Ungültige Verweise: 0. Dublettengruppen: 0.
 | functions | 580/759 | 32/35 | 23/25 | 11/11 | – | 2/2 | 1/1 | 1/2 |
 | setLengthMm | – | – | – | 0/99 | 0/68 | 0/1 | – | – |
 
+## Digitalfunktionen
+
+3496 Funktionsbelegungen, davon 323 mit OTHER und 0 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
+
+| Offene Beschriftung | Anzahl |
+| --- | --- |
+| Geräuschfunktion | 204 |
+| Lichtfunktion | 61 |
+| Sonderfunktion | 26 |
+| Warnsignal | 14 |
+| Lichtfunktion 1 | 3 |
+| Lichtfunktion 2 | 3 |
+| Ablauffunktion | 2 |
+| Begrüßung | 2 |
+| Lichtfunktion 3 | 2 |
+| Toilettenspülung | 2 |
+| Fenster | 1 |
+| Kohleschaufeln und Feuerbüchsenflackern | 1 |
+| Mehrfachansage | 1 |
+| Schaffner | 1 |
+
 ## Vorbilder
 
 152 Baureihen, davon 0 ohne Modell. Potenzielle Dublettengruppen: 0.

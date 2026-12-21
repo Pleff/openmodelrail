@@ -1,7 +1,7 @@
 type Fields = Record<string, unknown>;
 type Unit = Fields & {
   kind: string; category?: string; prototypeRef?: string;
-  digital?: { decoder?: string; functions?: unknown[] };
+  digital?: { decoder?: string; functions?: { key: number; label: string; role?: string }[] };
 };
 type Article = Fields & {
   id: string; article: string; name: string; category?: string; units?: Unit[];
@@ -92,10 +92,24 @@ export function analyze(vehicles: Vehicles[], prototypes: Prototypes[]) {
       if (!source) sourceIssues.push(p.id);
     }
   }
+  const functions = {
+    total: 0, other: 0, missing: 0,
+    review: [] as { article: string; unit: number; key: number; label: string; role?: string }[],
+  };
   for (const c of vehicles) {
     const catalog = byCatalog[c.id] = metrics();
     for (const a of c.articles) {
       const units = a.units ?? [];
+      // Count once per key, outside the per-group metrics loop.
+      for (const [unit, u] of units.entries()) {
+        for (const { key, label, role } of u.digital?.functions ?? []) {
+          functions.total++;
+          if (role === "OTHER") functions.other++;
+          else if (!role) functions.missing++;
+          else continue;
+          functions.review.push({ article: a.id, unit, key, label, role });
+        }
+      }
       const types = new Set(units.map(u => group(a, u)));
       const type = types.size > 1 ? "Gemischt" : group(a, units[0]);
       const rows = [total, catalog, byGroup[type]];
@@ -156,7 +170,7 @@ export function analyze(vehicles: Vehicles[], prototypes: Prototypes[]) {
   }
   const modelCounts = Object.fromEntries([...models].map(([id, ids]) => [id, ids.size]));
   return {
-    total, byCatalog, byGroup, invalid, sourceIssues, vehicleDuplicates: vehicleKeys.duplicates(),
+    total, byCatalog, byGroup, functions, invalid, sourceIssues, vehicleDuplicates: vehicleKeys.duplicates(),
     prototypes: {
       count: models.size, modelCounts, unlinked: Object.keys(modelCounts).filter(id => !modelCounts[id]),
       fields: technical.fields, duplicates: prototypeKeys.duplicates()

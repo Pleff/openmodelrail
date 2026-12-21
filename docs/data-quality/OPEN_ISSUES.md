@@ -44,6 +44,10 @@
 
 [DQ-14 abgeschlossen](DQ-14.md). Messpunkte der Dachhöhen und beidseitige Darstellung von Nendaz bleiben offen. 30 Vorbilder in rail-plus ohne Silhouette.
 
+## DQ-DIGITAL
+
+[Grundlage abgeschlossen](DQ-DIGITAL.md). 323 Belegungen von 119 Minitrix-Artikeln bleiben zur Prüfung anhand der Anleitungen offen. [Häufigkeiten](REPORT.md#digitalfunktionen) und Einzelfälle unter functions.review in [report.json](report.json). Fehlende Funktionslisten separat ermitteln.
+
 ## DQ-15
 
 Die 25 Verweise auf de-rail:br-44 prüfen, davon 18 Fleischmann, fünf Märklin und zwei Minitrix. Betreiber und Umzeichnungen, Feuerung, Tender und Windleitbleche je Betriebszustand abgleichen. Alle drei visuellen Felder berücksichtigen.

@@ -58,3 +58,7 @@ Die vollständige Betriebsnummer einschließlich führender Nullen erhalten. Bei
 ## DQ-14 · Lok 2000
 
 SBB Re 460 und BLS Re 465 anhand der vollständigen Baureihe und des Betreibers trennen. Die BLS-Lok hat eine eigene technische Identität. Werbemotive und der grüne BLS-Refit werden am Modell abgebildet. Bei abweichenden Angaben zur Geschwindigkeit den Betriebswert und bei der Leistung den Dauerwert bevorzugen. [Belege](DQ-14.md)
+
+## DQ-DIGITAL · Funktionstasten
+
+Nur eindeutige Gesamtbezeichnungen zuordnen. Geräusche von mechanischen Funktionen trennen. Herstellerbelege für einen bestimmten Artikel und eine bestimmte Taste haben Vorrang. Tastenbelegung und Originaltext erhalten. [Wörterbuch und Prüflauf](DQ-DIGITAL.md)

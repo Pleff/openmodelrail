@@ -3,8 +3,8 @@
 | Paket | Stand | Nächster messbarer Schritt |
 | --- | --- | --- |
 | A · Bestand | Erledigt | Bericht nach Änderungen wiederholen |
-| C/D · Bestehende Verweise | 437 von 912 geprüft | DQ-01 und DQ-04 bis DQ-15 erledigt. Weiter mit DQ-16 zur Re 4/4 II |
-| B · Vorbilder | Offen | 1.973 Artikel ohne Verweis nach Klasse, Bauart, Betreiber, Land, Epoche und Traktion gruppieren. Häufig belegte Vorbilder zuerst ergänzen. 150 Vorbilder erreicht, nächstes Ziel 250 |
+| C/D · Bestehende Verweise | 463 von 916 geprüft | DQ-01 und DQ-04 bis DQ-16 erledigt. Weiter mit DQ-17 zur BR 103 |
+| B · Vorbilder | Offen | 1.969 Artikel ohne Verweis nach Klasse, Bauart, Betreiber, Land, Epoche und Traktion gruppieren. Häufig belegte Vorbilder zuerst ergänzen. 150 Vorbilder erreicht, nächstes Ziel 250 |
 | D · Zuordnung | Offen | Nur eindeutige Treffer übernehmen und die übrigen mit Begründung ausgeben |
 | E · Artikelrecherche | Offen | Triebfahrzeuge von Minitrix, Fleischmann und Märklin in dieser Reihenfolge prüfen |
 | F · Sets | Offen | DQ-02 aufarbeiten und weitere Sets über Namen ermitteln |

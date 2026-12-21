@@ -348,3 +348,41 @@ test("DQ-15: render the BR 44 family with matching deflectors, running gear and 
     }
   }
 });
+
+test("DQ-16: render the short, Swiss Express, BLS, long and cross-border Re 4/4 II profiles", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const articles = catalogs("vehicles").flatMap(c => c.articles);
+  const profiles: [string, number, number, string][] = [
+    ["re-4-4-ii-1", 14900, 1, "DIAMOND"],
+    ["re-4-4-ii-swiss-express", 15570, 1, "DIAMOND"],
+    ["re-420-5", 14900, 1, "SINGLE_ARM"],
+    ["re-4-4-ii", 15410, 2, "SINGLE_ARM"],
+    ["re-421", 15410, 2, "SINGLE_ARM"],
+  ];
+  const colors = new Map<string, string>();
+  for (const [code, length, count, style] of profiles) {
+    const prototype = prototypes.find(p => p.id === "ch-at-rail:" + code);
+    assert.ok(prototype.appearance && prototype.livery && prototype.silhouette.bodyPath);
+    assert.equal(prototype.lengthMm, length);
+    assert.equal(prototype.silhouette.wheels.length, 4);
+    for (const article of articles) {
+      for (const [i, unit] of (article.units ?? []).entries()) {
+        if (unit.prototypeRef !== prototype.id) continue;
+        const visual = resolveVehicleVisual({ prototype, unit, article });
+        assert.ok(visual.isPrototypeSpecific, article.id);
+        assert.equal(visual.appearance.pantographStyle, style);
+        assert.equal(visual.appearance.pantographs?.length, count);
+        assert.equal(visual.livery.body, (unit.livery ?? prototype.livery).body);
+        assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, article.id);
+        if (article.article === "37300") assert.equal(visual.livery.secondary, "#efdcb1");
+        if (["37340", "732402", "732472"].includes(article.article)) {
+          assert.equal(visual.livery.body, "#24448c");
+          assert.equal(visual.hasInferredLivery, false);
+        }
+        colors.set(article.article + "-" + i, visual.livery.body);
+      }
+    }
+  }
+  assert.notEqual(colors.get("37300-0"), colors.get("37300-1"));
+  assert.notEqual(colors.get("7560077-0"), colors.get("7560108-0"));
+});

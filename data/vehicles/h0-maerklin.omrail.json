@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.3",
+  "revision": "2026.12.21.4",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6604,6 +6604,30 @@
       "title": "SNCF 150 X – technische Daten und Tender",
       "url": "https://www.patrimoine-ferroviaire.fr/sncf-vapeur-150-x-82/",
       "kind": "DATABASE"
+    },
+    "dq16-sbb": {
+      "type": "OTHER",
+      "title": "SBB Historic – Re 4/4 II 11108, erste Serie und Swiss-Express-Umbau",
+      "url": "https://www.sbbarchiv.ch/detail.aspx?ID=707743",
+      "kind": "DATABASE"
+    },
+    "dq16-cargo": {
+      "type": "OTHER",
+      "title": "SBB Cargo – Re 421, Höchstgeschwindigkeit CH und D",
+      "url": "https://www.sbbcargo.com/content/dam/internet/cargo/downloads/de/angebot/rollmaterial/Broschuere_AssetManagement.pdf.sbbdownload.pdf#page=4",
+      "kind": "DATABASE"
+    },
+    "dq16-serien": {
+      "type": "OTHER",
+      "title": "Re 4/4 II – Bauserien, Baujahre und Maße",
+      "url": "https://www.eem.li/re-4-4---re-420.html",
+      "kind": "DATABASE"
+    },
+    "dq16-tr": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Bundesamt für Verkehr – TR Trans Rail AG und IRSI",
+      "url": "https://www.output.tu-verzeichnisse.bav.admin.ch/Pages/Carrier/About2.aspx?CarrierId=2003"
     }
   },
   "articles": [
@@ -10044,7 +10068,7 @@
       "name": "Elektrolokomotive Re 4/4 II, 1. Bauserie",
       "units": [
         {
-          "prototypeRef": "ch-at-rail:re-4-4-ii",
+          "prototypeRef": "ch-at-rail:re-4-4-ii-swiss-express",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -10068,10 +10092,20 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "11141",
+          "vmaxKmh": 140,
+          "powered": true
         }
       ],
-      "src": "maerklin-38420"
+      "src": "maerklin-38420",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38420",
+        "units[0].runningNumber": "maerklin-38420",
+        "units[0].vmaxKmh": "dq16-sbb",
+        "units[0].railways": "maerklin-38420",
+        "units[0].powered": "maerklin-38420"
+      }
     },
     {
       "id": "h0-maerklin:38590",
@@ -12925,11 +12959,12 @@
       "name": "Elektrolok-Doppelpackung Re 421",
       "units": [
         {
-          "prototypeRef": "ch-at-rail:re-4-4-ii",
+          "prototypeRef": "ch-at-rail:re-421",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
-            "IRSI"
+            "IRSI",
+            "TR Trans Rail"
           ],
           "eras": [
             "VI"
@@ -12949,10 +12984,72 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "421 393-0",
+          "vmaxKmh": 140,
+          "powered": true,
+          "livery": {
+            "body": "#8a2332",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "TEE Purpurrot/Beige",
+            "secondary": "#efdcb1"
+          }
+        },
+        {
+          "prototypeRef": "ch-at-rail:re-421",
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "IRSI",
+            "TR Trans Rail"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 171,
+          "coupler": "NEM 362",
+          "lighting": {
+            "headlights": "TRIPLE",
+            "rearLights": "SINGLE_RED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "protocols": [
+              "mfx",
+              "MM",
+              "DCC"
+            ],
+            "sound": "INSTALLED"
+          },
+          "runningNumber": "421 387-2",
+          "vmaxKmh": 140,
+          "powered": true,
+          "livery": {
+            "body": "#203e78",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "Rheingold Kobaltblau/Beige",
+            "secondary": "#efdcb1"
           }
         }
       ],
-      "src": "maerklin-37300"
+      "src": "maerklin-37300",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37300",
+        "units[0].runningNumber": "maerklin-37300",
+        "units[0].vmaxKmh": "dq16-cargo",
+        "units[0].railways": "dq16-tr",
+        "units[0].powered": "maerklin-37300",
+        "units[0].livery": "maerklin-37300",
+        "units[1].prototypeRef": "maerklin-37300",
+        "units[1].runningNumber": "maerklin-37300",
+        "units[1].vmaxKmh": "dq16-cargo",
+        "units[1].railways": "dq16-tr",
+        "units[1].powered": "maerklin-37300",
+        "units[1].livery": "maerklin-37300"
+      }
     },
     {
       "id": "h0-maerklin:37328",
@@ -12996,11 +13093,11 @@
       "name": "Elektrolokomotive Re 421",
       "units": [
         {
-          "prototypeRef": "ch-at-rail:re-4-4-ii",
+          "prototypeRef": "ch-at-rail:re-421",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
-            "SBB"
+            "SBB Cargo"
           ],
           "eras": [
             "VI"
@@ -13020,10 +13117,28 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "421 378-1",
+          "vmaxKmh": 140,
+          "powered": true,
+          "livery": {
+            "body": "#24448c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "stripe": "#d3232c",
+            "label": "SBB Cargo Blau/Rot"
           }
         }
       ],
-      "src": "maerklin-37340"
+      "src": "maerklin-37340",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37340",
+        "units[0].runningNumber": "maerklin-37340",
+        "units[0].vmaxKmh": "dq16-cargo",
+        "units[0].railways": "maerklin-37340",
+        "units[0].powered": "maerklin-37340",
+        "units[0].livery": "maerklin-37340"
+      }
     },
     {
       "id": "h0-maerklin:37449",
@@ -13114,7 +13229,7 @@
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
-            "SBB"
+            "SBB Cargo"
           ],
           "eras": [
             "VI"
@@ -13134,10 +13249,28 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "420 251-1",
+          "vmaxKmh": 140,
+          "powered": true,
+          "livery": {
+            "body": "#494c51",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "stripe": "#e7d8bd",
+            "label": "175 Jahre Schweizer Bahnen"
           }
         }
       ],
-      "src": "maerklin-37875"
+      "src": "maerklin-37875",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37875",
+        "units[0].runningNumber": "maerklin-37875",
+        "units[0].vmaxKmh": "dq16-serien",
+        "units[0].railways": "maerklin-37875",
+        "units[0].powered": "maerklin-37875",
+        "units[0].livery": "maerklin-37875"
+      }
     },
     {
       "id": "h0-maerklin:38111",

@@ -70,3 +70,7 @@ Die Artikelnummer am Titelblatt und die Protokollspalte prüfen. Unbelegte Zeile
 ## DQ-15 · Baureihe 44
 
 Bei DB 043 und 044 die führende Null erhalten. 043 bezeichnet die ölgefeuerte 44, 044 die Kohleausführung. 44.0 bei der DR getrennt behandeln. Vor der Umzeichnung die Feuerung am konkreten Betriebszustand prüfen. Tenderform und Windleitbleche können auch beim selben Betreiber abweichen. [Artikelbeispiele](DQ-15.md#artikelbelege)
+
+## DQ-16 · Re 4/4 II
+
+Bei Re 420 oder Re 4/4 die Betriebsnummer und den dargestellten Zeitpunkt prüfen. Bei den kurzen SBB-Loks die Ausrüstung mit automatischer Kupplung getrennt von der Swiss-Express-Farbe erfassen. Bei Re 421 die Geschwindigkeiten je Einsatzland auseinanderhalten. Bei Doppelpackungen Antrieb, Nummer, Farbe und Länge jeder Lok einzeln belegen. [Beispiele](DQ-16.md#fachliche-entscheidungen)

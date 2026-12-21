@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.3",
+  "revision": "2026.12.21.4",
   "kind": "prototype-catalog",
   "id": "ch-at-rail",
   "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
@@ -42,6 +42,21 @@
       "type": "OTHER",
       "title": "Baureihe 44 – technische Daten, Feuerung und Umzeichnungen",
       "url": "https://de.wikipedia.org/wiki/DR-Baureihe_44"
+    },
+    "dq16-serien": {
+      "type": "OTHER",
+      "title": "Re 4/4 II – Bauserien, Baujahre und Maße",
+      "url": "https://www.eem.li/re-4-4---re-420.html"
+    },
+    "dq16-sbb": {
+      "type": "OTHER",
+      "title": "SBB Historic – Re 4/4 II 11108, erste Serie und Swiss-Express-Umbau",
+      "url": "https://www.sbbarchiv.ch/detail.aspx?ID=707743"
+    },
+    "dq16-cargo": {
+      "type": "OTHER",
+      "title": "SBB Cargo – Re 421, Höchstgeschwindigkeit CH und D",
+      "url": "https://www.sbbcargo.com/content/dam/internet/cargo/downloads/de/angebot/rollmaterial/Broschuere_AssetManagement.pdf.sbbdownload.pdf#page=4"
     }
   },
   "prototypes": [
@@ -50,10 +65,9 @@
       "code": "re-4-4-ii",
       "class": "Re 4/4 II",
       "aliases": [
-        "Re 420",
-        "Re 421"
+        "Re 420"
       ],
-      "name": "Universal-Elektrolokomotive SBB Re 4/4 II",
+      "name": "SBB Re 4/4 II der langen Bauform mit zwei Einholmstromabnehmern",
       "kind": "LOCO",
       "traction": "ELECTRIC",
       "axleFormula": "Bo'Bo'",
@@ -61,7 +75,7 @@
       "vmaxKmh": 140,
       "powerKw": 4700,
       "weightTonnes": 80,
-      "builtFrom": 1964,
+      "builtFrom": 1969,
       "builtTo": 1985,
       "eras": [
         "III",
@@ -71,8 +85,7 @@
       ],
       "railways": [
         "SBB",
-        "SBB Cargo",
-        "BLS"
+        "SBB Cargo"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -170,7 +183,7 @@
           }
         ]
       },
-      "src": "ref-facts",
+      "src": "dq16-serien",
       "certainty": "CONFIRMED"
     },
     {
@@ -1939,6 +1952,483 @@
         ]
       },
       "src": "dq15-44",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:re-4-4-ii-1",
+      "code": "re-4-4-ii-1",
+      "class": "Re 4/4 II 1. Serie",
+      "name": "SBB Re 4/4 II 11107–11155 mit Scherenstromabnehmer",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 14900,
+      "vmaxKmh": 140,
+      "powerKw": 4700,
+      "weightTonnes": 80,
+      "builtFrom": 1967,
+      "builtTo": 1968,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 2950,
+        "heightMm": 4460,
+        "frontSlope": 0.04,
+        "pantographs": [
+          0.29
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.08,
+            0.15
+          ],
+          [
+            0.85,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.27,
+            0.42
+          ],
+          [
+            0.58,
+            0.73
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.37
+          ],
+          [
+            0.63,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.34,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.66,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 1260
+          }
+        ]
+      },
+      "livery": {
+        "body": "#214737",
+        "roof": "#6e7378",
+        "chassis": "#30343a",
+        "stripe": "#b9bec0",
+        "label": "SBB Tannengrün"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 27 44 L 29 20 Q 31 18 37 18 H 163 Q 169 18 171 20 L 173 44 Z",
+        "detailPaths": [
+          "M 52 18 L 39 12 L 52 6 L 65 12 Z M 44 6 H 60",
+          "M 32 24 L 46 24 L 46 31 L 32 31 Z",
+          "M 154 24 L 168 24 L 168 31 L 154 31 Z",
+          "M 60 27 L 140 27",
+          "M 21 42 H 27 M 173 42 H 179"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5.2
+          },
+          {
+            "cx": 68,
+            "r": 5.2
+          },
+          {
+            "cx": 132,
+            "r": 5.2
+          },
+          {
+            "cx": 152,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "dq16-sbb",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:re-4-4-ii-swiss-express",
+      "code": "re-4-4-ii-swiss-express",
+      "class": "Re 4/4 II Swiss Express",
+      "name": "SBB Re 4/4 II der ersten Serie mit automatischer Kupplung",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 15570,
+      "vmaxKmh": 140,
+      "powerKw": 4700,
+      "weightTonnes": 80,
+      "eras": [
+        "IV"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 2950,
+        "heightMm": 4460,
+        "frontSlope": 0.04,
+        "pantographs": [
+          0.29
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.08,
+            0.15
+          ],
+          [
+            0.85,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.27,
+            0.42
+          ],
+          [
+            0.58,
+            0.73
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.37
+          ],
+          [
+            0.63,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.34,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.66,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 1260
+          }
+        ]
+      },
+      "livery": {
+        "body": "#d9d6c5",
+        "roof": "#6e7378",
+        "chassis": "#30343a",
+        "stripe": "#e64616",
+        "label": "Swiss Express · Kieselgrau/Blutorange"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 24 44 L 26 20 Q 28 18 34 18 L 166 18 Q 172 18 174 20 L 176 44 Z",
+        "detailPaths": [
+          "M 52 18 L 39 12 L 52 6 L 65 12 Z M 44 6 H 60",
+          "M 32 24 L 46 24 L 46 31 L 32 31 Z",
+          "M 154 24 L 168 24 L 168 31 L 154 31 Z",
+          "M 60 27 L 140 27",
+          "M 14 42 H 24 M 176 42 H 186 M 10 40 H 15 V 44 H 10 Z M 185 40 H 190 V 44 H 185 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5.2
+          },
+          {
+            "cx": 68,
+            "r": 5.2
+          },
+          {
+            "cx": 132,
+            "r": 5.2
+          },
+          {
+            "cx": 152,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "dq16-sbb",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:re-420-5",
+      "code": "re-420-5",
+      "class": "Re 420.5",
+      "aliases": [
+        "BLS Re 420"
+      ],
+      "name": "BLS Re 420 der ersten Serie mit Einholmstromabnehmer",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 14900,
+      "vmaxKmh": 140,
+      "powerKw": 4700,
+      "weightTonnes": 80,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "BLS"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 2950,
+        "heightMm": 4460,
+        "frontSlope": 0.04,
+        "pantographs": [
+          0.29
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.08,
+            0.15
+          ],
+          [
+            0.85,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.27,
+            0.42
+          ],
+          [
+            0.58,
+            0.73
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.37
+          ],
+          [
+            0.63,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.34,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.66,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 1260
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c2c6c8",
+        "roof": "#6e7378",
+        "chassis": "#30343a",
+        "stripe": "#275890",
+        "label": "BLS Weißaluminium/Blau"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 27 44 L 29 20 Q 31 18 37 18 H 163 Q 169 18 171 20 L 173 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 66 9 L 54 18",
+          "M 32 24 L 46 24 L 46 31 L 32 31 Z",
+          "M 154 24 L 168 24 L 168 31 L 154 31 Z",
+          "M 60 27 L 140 27",
+          "M 21 42 H 27 M 173 42 H 179"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5.2
+          },
+          {
+            "cx": 68,
+            "r": 5.2
+          },
+          {
+            "cx": 132,
+            "r": 5.2
+          },
+          {
+            "cx": 152,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "dq16-serien",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:re-421",
+      "code": "re-421",
+      "class": "Re 421",
+      "aliases": [
+        "SBB Re 421"
+      ],
+      "name": "Re 421 mit Stromabnehmern für die Schweiz und Deutschland",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 15410,
+      "vmaxKmh": 140,
+      "powerKw": 4700,
+      "weightTonnes": 80,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SBB Cargo",
+        "IRSI",
+        "TR Trans Rail"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 2950,
+        "heightMm": 4500,
+        "frontSlope": 0.04,
+        "pantographs": [
+          0.29,
+          0.71
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.08,
+            0.15
+          ],
+          [
+            0.85,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.27,
+            0.42
+          ],
+          [
+            0.58,
+            0.73
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.37
+          ],
+          [
+            0.63,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.34,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.66,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 1260
+          }
+        ]
+      },
+      "livery": {
+        "body": "#24448c",
+        "roof": "#6e7378",
+        "chassis": "#30343a",
+        "stripe": "#d3232c",
+        "label": "SBB Cargo Blau/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 24 44 L 26 20 Q 28 18 34 18 L 166 18 Q 172 18 174 20 L 176 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 66 9 L 54 18",
+          "M 154 18 L 142 9 L 134 9 L 146 18 M 128 9 H 148",
+          "M 32 24 L 46 24 L 46 31 L 32 31 Z",
+          "M 154 24 L 168 24 L 168 31 L 154 31 Z",
+          "M 60 27 L 140 27",
+          "M 18 42 L 24 42 M 176 42 L 182 42"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5.2
+          },
+          {
+            "cx": 68,
+            "r": 5.2
+          },
+          {
+            "cx": 132,
+            "r": 5.2
+          },
+          {
+            "cx": 152,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "dq16-cargo",
       "certainty": "CONFIRMED"
     }
   ]

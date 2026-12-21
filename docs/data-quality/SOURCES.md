@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-16 · 21.12.2026
+
+[Artikelbelege](DQ-16.md#artikelbelege) für Re 4/4 II, Re 420 und Re 421. SBB Historic für Puffer- und Kupplungsmaße, SBB Cargo für Geschwindigkeiten nach Einsatzland und das Bundesamt für Verkehr für den Betrieb der IRSI-Loks. [Abweichende Quellen](DQ-16.md#grenzen-und-offene-fragen)
+
 ## DQ-15 · 21.12.2026
 
 [Artikelbelege und technische Quellen](DQ-15.md#artikelbelege) für 31 Modelle der Baureihe 44. Nummern aus Ersatzteillisten und Modellverzeichnissen mit Betreiber, Feuerung und Beschriftung der Hersteller abgleichen.

@@ -2228,3 +2228,57 @@ test("DQ-15: distinguish DB 043/044, DR 44.0, BBÖ and SNCF by operating number"
   }
   assert.equal(seen.size, 31);
 });
+
+test("DQ-16: check Re 4/4 II identities, production numbers and both IRSI locomotives", () => {
+  const groups: [string, string, string][] = [
+    ["38420", "11141", "re-4-4-ii-swiss-express"],
+    ["37300", "421 393-0,421 387-2", "re-421"],
+    ["37340", "421 378-1", "re-421"],
+    ["37875", "420 251-1", "re-4-4-ii"],
+    ["16881", "11131", "re-4-4-ii-1"],
+    ["16882", "11139", "re-4-4-ii-1"],
+    ["16883", "11141", "re-4-4-ii-swiss-express"],
+    ["16884", "420 503-5", "re-420-5"],
+    ["12326", "11134", "re-4-4-ii-1"],
+    ["12335", "11108", "re-4-4-ii-1"],
+    ["732400 732470", "11251", "re-4-4-ii"],
+    ["732401 732471", "11214", "re-4-4-ii"],
+    ["732402 732472", "421 389-8", "re-421"],
+    ["732405 732475", "421 394-8", "re-421"],
+    ["734014 734094", "420 294-1", "re-4-4-ii"],
+    ["7560045 7570045", "420 275-0", "re-4-4-ii"],
+    ["7560077 7570077", "11181", "re-4-4-ii"],
+    ["7560108 7570108", "11181", "re-4-4-ii"],
+  ];
+  const checked = new Set<string>();
+  for (const catalog of ["h0-maerklin", "n-minitrix", "n-fleischmann"]) {
+    const file = path.join(REPO_ROOT, "data", "vehicles", catalog + ".omrail.json");
+    const { articles, sources } = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const a of articles) {
+      const group = groups.find(([numbers]) => numbers.split(" ").includes(a.article));
+      if (!group) continue;
+      checked.add(a.id);
+      assert.deepEqual(a.units.map((u: {runningNumber: string}) => u.runningNumber), group[1].split(","), a.id);
+      for (const [j, u] of a.units.entries()) {
+        assert.equal(u.prototypeRef, "ch-at-rail:" + group[2], a.id);
+        assert.equal(u.vmaxKmh, 140, a.id);
+        assert.equal(u.powered, true, a.id);
+        if (catalog === "n-fleischmann") assert.equal(u.minRadiusMm, 192, a.id);
+        for (const field of ["prototypeRef", "runningNumber", "railways", "vmaxKmh", "powered"]) {
+          assert.ok(sources[a.prov["units[" + j + "]." + field]].url, a.id);
+        }
+        if (a.article === "37300") {
+          assert.equal(u.lengthMm, 171);
+          assert.deepEqual(u.railways, ["IRSI", "TR Trans Rail"]);
+          assert.equal(u.digital.sound, "INSTALLED");
+        }
+        if (u.runningNumber === "11251") {
+          assert.match(a.name, /11251/);
+          assert.deepEqual(u.eras, ["IV", "V"]);
+        }
+        if (a.article === "734014") assert.equal(u.digital.interface, "NEM651");
+      }
+    }
+  }
+  assert.equal(checked.size, 26);
+});

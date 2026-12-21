@@ -54,7 +54,11 @@
 
 ## DQ-16
 
-22 Verweise auf ch-at-rail:re-4-4-ii prüfen, davon 14 Fleischmann, vier Märklin und vier Minitrix. Betriebsnummern, Baulose, Umzeichnungen und Betreiber abgleichen. Bei Varianten insbesondere Länge und Stromabnehmer in den visuellen Feldern berücksichtigen.
+[DQ-16 abgeschlossen](DQ-16.md). Bei 11181 die Epochenangabe für Zugkraft Aargau und die beiden angekündigten Bourret-Modelle nachprüfen. Höhe mit BLS-Stromabnehmer und Leistungsbezug offen. [Quellenkonflikte](DQ-16.md#grenzen-und-offene-fragen)
+
+## DQ-17
+
+20 Verweise auf de-rail:br-103 prüfen, davon elf Minitrix, sechs Fleischmann und drei Märklin. Die zwei Verweise auf rail-plus:br-103-0 einbeziehen. Vorserie und Serie, kurze und lange Führerstände, Stromabnehmer und Lackierungen je Betriebszustand abgleichen.
 
 ## DQ-02
 

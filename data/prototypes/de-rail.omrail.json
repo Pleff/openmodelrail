@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.3",
+  "revision": "2026.12.21.5",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -265,6 +265,16 @@
       "type": "OTHER",
       "title": "Baureihe 44 – technische Daten, Feuerung und Umzeichnungen",
       "url": "https://de.wikipedia.org/wiki/DR-Baureihe_44"
+    },
+    "dq17-103": {
+      "type": "OTHER",
+      "title": "DB 103 – Vorserie, Serienausführung und abweichende Höchstgeschwindigkeiten",
+      "url": "https://www.miniaturbahn.info/vorbild/db-baureihe-103.html"
+    },
+    "dq17-rad": {
+      "type": "OTHER",
+      "title": "RailAdventure – 103 222 für Versuchsfahrten",
+      "url": "https://www.railadventure.de/equipment/"
     }
   },
   "prototypes": [
@@ -1046,10 +1056,9 @@
       "code": "br-103",
       "class": "BR 103.1",
       "aliases": [
-        "BR 103",
-        "E 03"
+        "BR 103"
       ],
-      "name": "Schnellzug-Elektrolokomotive BR 103 (TEE / IC)",
+      "name": "Schnellzug-Elektrolokomotive BR 103.1 mit kurzen Führerständen",
       "kind": "LOCO",
       "traction": "ELECTRIC",
       "axleFormula": "Co'Co'",
@@ -1058,7 +1067,7 @@
       "powerKw": 7440,
       "weightTonnes": 114,
       "builtFrom": 1970,
-      "builtTo": 1974,
+      "builtTo": 1972,
       "eras": [
         "III",
         "IV",
@@ -1157,7 +1166,7 @@
           "M 130 18 L 142 9 L 154 18 M 136 9 L 148 9",
           "M 34 25 L 48 25 L 48 31 L 34 31 Z",
           "M 152 25 L 166 25 L 166 31 L 152 31 Z",
-          "M 62 27 L 138 27",
+          "M 62 25 H 138 M 62 33 H 138",
           "M 12 42 L 18 42 M 182 42 L 188 42"
         ],
         "wheels": [
@@ -1187,8 +1196,295 @@
           }
         ]
       },
-      "src": "ref-facts",
+      "src": "dq17-103",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "de-rail:br-103-lang",
+      "code": "br-103-lang",
+      "class": "BR 103.1 lang",
+      "name": "Schnellzug-Elektrolokomotive BR 103 ab 103 216 mit langen Führerständen",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Co'Co'",
+      "lengthMm": 20200,
+      "vmaxKmh": 200,
+      "powerKw": 7440,
+      "weightTonnes": 114,
+      "builtFrom": 1973,
+      "builtTo": 1974,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3090,
+        "heightMm": 4470,
+        "frontSlope": 0.11,
+        "splitHeight": 0.36,
+        "pantographs": [
+          0.3069,
+          0.6931
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.115,
+            0.175
+          ],
+          [
+            0.825,
+            0.885
+          ]
+        ],
+        "louvres": [
+          [
+            0.2587,
+            0.4421
+          ],
+          [
+            0.4614,
+            0.5386
+          ],
+          [
+            0.5579,
+            0.7413
+          ]
+        ],
+        "bogies": [
+          [
+            0.1139,
+            0.3842
+          ],
+          [
+            0.6158,
+            0.8861
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.138,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.249,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.36,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.64,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.751,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.862,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#9c1e22",
+        "secondary": "#e2d4b0",
+        "roof": "#8c9298",
+        "chassis": "#2b2f36",
+        "stripe": "#d4b06a",
+        "label": "TEE Rot/Beige"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 15 44 Q 11 29 33 18 H 167 Q 189 29 185 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 70 18 M 52 9 L 64 9",
+          "M 130 18 L 142 9 L 154 18 M 136 9 L 148 9",
+          "M 31 25 H 48 V 31 H 31 Z",
+          "M 152 25 H 169 V 31 H 152 Z",
+          "M 62 25 H 138 M 62 33 H 138",
+          "M 9 42 H 15 M 185 42 H 191"
+        ],
+        "wheels": [
+          {
+            "cx": 42,
+            "r": 5
+          },
+          {
+            "cx": 58,
+            "r": 5
+          },
+          {
+            "cx": 74,
+            "r": 5
+          },
+          {
+            "cx": 126,
+            "r": 5
+          },
+          {
+            "cx": 142,
+            "r": 5
+          },
+          {
+            "cx": 158,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq17-103",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "de-rail:br-103-222",
+      "code": "br-103-222",
+      "class": "103 222-6",
+      "name": "RailAdventure 103 222-6 für Schnellfahrversuche",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Co'Co'",
+      "lengthMm": 20200,
+      "vmaxKmh": 280,
+      "powerKw": 7440,
+      "weightTonnes": 114,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "RailAdventure"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3090,
+        "heightMm": 4470,
+        "frontSlope": 0.11,
+        "splitHeight": 0.36,
+        "pantographs": [
+          0.3069,
+          0.6931
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.115,
+            0.175
+          ],
+          [
+            0.825,
+            0.885
+          ]
+        ],
+        "louvres": [
+          [
+            0.2587,
+            0.4421
+          ],
+          [
+            0.4614,
+            0.5386
+          ],
+          [
+            0.5579,
+            0.7413
+          ]
+        ],
+        "bogies": [
+          [
+            0.1139,
+            0.3842
+          ],
+          [
+            0.6158,
+            0.8861
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.138,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.249,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.36,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.64,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.751,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.862,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#babbb3",
+        "roof": "#787d80",
+        "chassis": "#30353a",
+        "stripe": "#51595b",
+        "label": "RailAdventure Achatgrau/Verkehrsgrau"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 15 44 Q 11 29 33 18 H 167 Q 189 29 185 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 70 18 M 52 9 L 64 9",
+          "M 130 18 L 142 9 L 154 18 M 136 9 L 148 9",
+          "M 31 25 H 48 V 31 H 31 Z",
+          "M 152 25 H 169 V 31 H 152 Z",
+          "M 62 25 H 138 M 62 33 H 138",
+          "M 9 42 H 15 M 185 42 H 191"
+        ],
+        "wheels": [
+          {
+            "cx": 42,
+            "r": 5
+          },
+          {
+            "cx": 58,
+            "r": 5
+          },
+          {
+            "cx": 74,
+            "r": 5
+          },
+          {
+            "cx": 126,
+            "r": 5
+          },
+          {
+            "cx": 142,
+            "r": 5
+          },
+          {
+            "cx": 158,
+            "r": 5
+          }
+        ]
+      },
+      "src": "dq17-rad",
+      "certainty": "CONFIRMED",
+      "aliases": [
+        "750 003"
+      ],
+      "builtFrom": 1973,
+      "builtTo": 1973
     },
     {
       "id": "de-rail:br-110",

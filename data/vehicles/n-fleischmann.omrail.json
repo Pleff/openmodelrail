@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.4",
+  "revision": "2026.12.21.5",
   "kind": "vehicle-catalog",
   "id": "n-fleischmann",
   "name": "N – Fleischmann Fahrzeuge (Neuheiten ab 2018)",
@@ -2336,6 +2336,68 @@
       "title": "Fleischmann 734094 – 420 294-1",
       "maker": "Fleischmann",
       "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/734094-elektrolokomotive-420-294-1-circus-knie-sbb.html"
+    },
+    "dq17-103": {
+      "type": "OTHER",
+      "title": "DB 103 – Vorserie, Serienausführung und abweichende Höchstgeschwindigkeiten",
+      "url": "https://www.miniaturbahn.info/vorbild/db-baureihe-103.html",
+      "kind": "DATABASE"
+    },
+    "dq17-737812": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Fleischmann 737812 – 103 244-0",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/documents/uploads/service/downloads/Kataloge/20220114_FLM_Neuheitenkatalog_2022_DE.pdf#page=24"
+    },
+    "dq17-737882": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 737882 – 103 244-0",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/737882-elektrolokomotive-103-244-0-db.html"
+    },
+    "dq17-7560006": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 7560006 – 103 232-5",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/7560006-elektrolokomotive-103-232-5-db.html"
+    },
+    "dq17-7570006": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 7570006 – 103 232-5",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/7570006-elektrolokomotive-103-232-5-db.html"
+    },
+    "dq17-781506": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 781506 – 103 002-2",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/781506-elektrolokomotive-br-1030-db.html"
+    },
+    "dq17-781576": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 781576 – 103 002-2",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/781576-elektrolokomotive-br-1030-db.html"
+    },
+    "dq17-7560034": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 7560034 – 103 233-3",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/7560034-elektrolokomotive-103-233-3-db-ag.html"
+    },
+    "dq17-7570034": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 7570034 – 103 233-3",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fen/products/locomotives/electric-locomotives/7570034-electric-locomotive-103-233-3-db-ag.html"
     }
   },
   "articles": [
@@ -11361,17 +11423,31 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
-          "prototypeRef": "de-rail:br-103",
-          "runningNumber": "103 244-0"
+          "prototypeRef": "de-rail:br-103-lang",
+          "runningNumber": "103 244-0",
+          "powered": true,
+          "livery": {
+            "body": "#ae2833",
+            "roof": "#787d80",
+            "chassis": "#30353a",
+            "stripe": "#edeae1",
+            "label": "Orientrot"
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].prototypeRef": "dq17-737812",
+        "units[0].runningNumber": "dq17-737812",
+        "units[0].powered": "dq17-737812",
+        "units[0].livery": "dq17-737812",
+        "units[0].digital.interface": "dq17-737812",
+        "units[0].minRadiusMm": "dq17-737812"
       }
     },
     {
@@ -11399,17 +11475,32 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "NONE"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
-          "prototypeRef": "de-rail:br-103",
-          "runningNumber": "103 244-0"
+          "prototypeRef": "de-rail:br-103-lang",
+          "runningNumber": "103 244-0",
+          "powered": true,
+          "livery": {
+            "body": "#ae2833",
+            "roof": "#787d80",
+            "chassis": "#30353a",
+            "stripe": "#edeae1",
+            "label": "Orientrot"
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].prototypeRef": "dq17-737882",
+        "units[0].runningNumber": "dq17-737882",
+        "units[0].powered": "dq17-737882",
+        "units[0].livery": "dq17-737882",
+        "units[0].digital.interface": "dq17-737882",
+        "units[0].minRadiusMm": "dq17-737882",
+        "units[0].digital.sound": "dq17-737882"
       }
     },
     {
@@ -11794,17 +11885,23 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
-          "prototypeRef": "de-rail:br-103",
-          "runningNumber": "103 232-5"
+          "prototypeRef": "de-rail:br-103-lang",
+          "runningNumber": "103 232-5",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].prototypeRef": "dq17-7560006",
+        "units[0].runningNumber": "dq17-7560006",
+        "units[0].powered": "dq17-7560006",
+        "units[0].digital.interface": "dq17-7560006",
+        "units[0].minRadiusMm": "dq17-7560006"
       }
     },
     {
@@ -12429,17 +12526,23 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
-          "prototypeRef": "de-rail:br-103",
-          "runningNumber": "103 232-5"
+          "prototypeRef": "de-rail:br-103-lang",
+          "runningNumber": "103 232-5",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].prototypeRef": "dq17-7570006",
+        "units[0].runningNumber": "dq17-7570006",
+        "units[0].powered": "dq17-7570006",
+        "units[0].digital.interface": "dq17-7570006",
+        "units[0].minRadiusMm": "dq17-7570006"
       }
     },
     {
@@ -13142,17 +13245,23 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
           "prototypeRef": "rail-plus:br-103-0",
-          "runningNumber": "103 002-2"
+          "runningNumber": "103 002-2",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].prototypeRef": "dq17-781506",
+        "units[0].runningNumber": "dq17-781506",
+        "units[0].powered": "dq17-781506",
+        "units[0].digital.interface": "dq17-781506",
+        "units[0].minRadiusMm": "dq17-781506"
       }
     },
     {
@@ -13180,17 +13289,23 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
           "prototypeRef": "rail-plus:br-103-0",
-          "runningNumber": "103 002-2"
+          "runningNumber": "103 002-2",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].prototypeRef": "dq17-781576",
+        "units[0].runningNumber": "dq17-781576",
+        "units[0].powered": "dq17-781576",
+        "units[0].digital.interface": "dq17-781576",
+        "units[0].minRadiusMm": "dq17-781576"
       }
     },
     {
@@ -15069,7 +15184,7 @@
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
-            "DB"
+            "DB AG"
           ],
           "eras": [
             "V"
@@ -15080,17 +15195,32 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
-          "prototypeRef": "de-rail:br-103",
-          "runningNumber": "103 233-3"
+          "prototypeRef": "de-rail:br-103-lang",
+          "runningNumber": "103 233-3",
+          "powered": true,
+          "livery": {
+            "body": "#cd2425",
+            "roof": "#787d80",
+            "chassis": "#30353a",
+            "stripe": "#f1f0ec",
+            "label": "Verkehrsrot"
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].prototypeRef": "dq17-7560034",
+        "units[0].runningNumber": "dq17-7560034",
+        "units[0].powered": "dq17-7560034",
+        "units[0].livery": "dq17-7560034",
+        "units[0].railways": "dq17-7560034",
+        "units[0].digital.interface": "dq17-7560034",
+        "units[0].minRadiusMm": "dq17-7560034"
       }
     },
     {
@@ -15596,7 +15726,7 @@
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
-            "DB"
+            "DB AG"
           ],
           "eras": [
             "V"
@@ -15611,17 +15741,32 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
-          "prototypeRef": "de-rail:br-103",
-          "runningNumber": "103 233-3"
+          "prototypeRef": "de-rail:br-103-lang",
+          "runningNumber": "103 233-3",
+          "powered": true,
+          "livery": {
+            "body": "#cd2425",
+            "roof": "#787d80",
+            "chassis": "#30353a",
+            "stripe": "#f1f0ec",
+            "label": "Verkehrsrot"
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].prototypeRef": "dq17-7570034",
+        "units[0].runningNumber": "dq17-7570034",
+        "units[0].powered": "dq17-7570034",
+        "units[0].livery": "dq17-7570034",
+        "units[0].railways": "dq17-7570034",
+        "units[0].digital.interface": "dq17-7570034",
+        "units[0].minRadiusMm": "dq17-7570034"
       }
     },
     {

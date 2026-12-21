@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.4",
+  "revision": "2026.12.21.5",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6628,6 +6628,12 @@
       "kind": "DATABASE",
       "title": "Bundesamt für Verkehr – TR Trans Rail AG und IRSI",
       "url": "https://www.output.tu-verzeichnisse.bav.admin.ch/Pages/Carrier/About2.aspx?CarrierId=2003"
+    },
+    "dq17-103": {
+      "type": "OTHER",
+      "title": "DB 103 – Vorserie, Serienausführung und abweichende Höchstgeschwindigkeiten",
+      "url": "https://www.miniaturbahn.info/vorbild/db-baureihe-103.html",
+      "kind": "DATABASE"
     }
   },
   "articles": [
@@ -10449,10 +10455,19 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "103 152-5",
+          "powered": true,
+          "vmaxKmh": 200
         }
       ],
-      "src": "maerklin-39151"
+      "src": "maerklin-39151",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39151",
+        "units[0].runningNumber": "maerklin-39151",
+        "units[0].powered": "maerklin-39151",
+        "units[0].vmaxKmh": "dq17-103"
+      }
     },
     {
       "id": "h0-maerklin:39200",
@@ -11892,10 +11907,27 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "103 144-2",
+          "powered": true,
+          "vmaxKmh": 200,
+          "livery": {
+            "body": "#ae2833",
+            "roof": "#787d80",
+            "chassis": "#30353a",
+            "stripe": "#edeae1",
+            "label": "Orientrot"
           }
         }
       ],
-      "src": "maerklin-39152"
+      "src": "maerklin-39152",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39152",
+        "units[0].runningNumber": "maerklin-39152",
+        "units[0].powered": "maerklin-39152",
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].livery": "maerklin-39152"
+      }
     },
     {
       "id": "h0-maerklin:39201",
@@ -14712,7 +14744,7 @@
       "name": "Elektrolokomotive Baureihe 103.1",
       "units": [
         {
-          "prototypeRef": "de-rail:br-103",
+          "prototypeRef": "de-rail:br-103-lang",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -14738,10 +14770,27 @@
               "DCC"
             ],
             "sound": "INSTALLED"
+          },
+          "runningNumber": "103 050-1",
+          "powered": true,
+          "vmaxKmh": 200,
+          "livery": {
+            "body": "#d8d9d7",
+            "roof": "#787d80",
+            "chassis": "#30353a",
+            "stripe": "#cc2026",
+            "label": "50 Jahre Intercity · fiktive Lackierung"
           }
         }
       ],
-      "src": "maerklin-39173"
+      "src": "maerklin-39173",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39173",
+        "units[0].runningNumber": "maerklin-39173",
+        "units[0].powered": "maerklin-39173",
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].livery": "maerklin-39173"
+      }
     },
     {
       "id": "h0-maerklin:39197",

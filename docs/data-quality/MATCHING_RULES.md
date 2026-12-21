@@ -74,3 +74,7 @@ Bei DB 043 und 044 die führende Null erhalten. 043 bezeichnet die ölgefeuerte 
 ## DQ-16 · Re 4/4 II
 
 Bei Re 420 oder Re 4/4 die Betriebsnummer und den dargestellten Zeitpunkt prüfen. Bei den kurzen SBB-Loks die Ausrüstung mit automatischer Kupplung getrennt von der Swiss-Express-Farbe erfassen. Bei Re 421 die Geschwindigkeiten je Einsatzland auseinanderhalten. Bei Doppelpackungen Antrieb, Nummer, Farbe und Länge jeder Lok einzeln belegen. [Beispiele](DQ-16.md#fachliche-entscheidungen)
+
+## DQ-17 · Baureihe 103
+
+E 03 und 103 001 bis 004 gehören zur Vorserie. Die langen Führerstände beginnen bei 103 216. Bei Fantasiebeschriftungen die dokumentierte Bauform heranziehen. Geschwindigkeiten von Versuchsloks nur für den passenden Umbauzustand übernehmen. [Beispiele](DQ-17.md#fachliche-entscheidungen)

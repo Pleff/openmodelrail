@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-17 · 21.12.2026
+
+[22 Modelle der Baureihe 103](DQ-17.md) extern geprüft. 14 Verweise präzisiert, keine Erstverknüpfung oder Setaufteilung. Drei neue Vorbilder und vier neue Silhouetten. 75 ergänzte Modellangaben. 8.070 fehlende Modellfeldwerte (44 weniger als vorher, 1.098 weniger als zur Baseline). 527 fehlende Vorbildwerte (sieben weniger als vorher, 187 mehr als zur Baseline bei 78 zusätzlichen Vorbildern).
+
 ## DQ-16 · 21.12.2026
 
 [26 Artikel der Re 4/4 II](DQ-16.md) mit 27 Loks extern geprüft. Neun bestehende Verweise präzisiert, vier Artikel erstmals verknüpft und Märklin 37300 in zwei Loks aufgeschlüsselt. Vier neue Vorbilder mit Silhouetten. 124 Ergänzungen auf Modellebene. 8.114 fehlende Modellfeldwerte (64 weniger als vorher, 1.054 weniger als zur Baseline). 534 fehlende Vorbildwerte (acht mehr als vorher, 194 mehr als zur Baseline bei 75 zusätzlichen Vorbildern).

@@ -58,7 +58,11 @@
 
 ## DQ-17
 
-20 Verweise auf de-rail:br-103 prüfen, davon elf Minitrix, sechs Fleischmann und drei Märklin. Die zwei Verweise auf rail-plus:br-103-0 einbeziehen. Vorserie und Serie, kurze und lange Führerstände, Stromabnehmer und Lackierungen je Betriebszustand abgleichen.
+[DQ-17 abgeschlossen](DQ-17.md). [Drei offene Punkte](DQ-17.md#visuelle-felder-und-offene-punkte) zu gemischten Stromabnehmern und zur Dachausrüstung von 781506/781576 sowie 12194/16304.
+
+## DQ-18
+
+19 Verweise auf de-rail:br-101 prüfen, davon zehn Minitrix, fünf Fleischmann und vier Märklin. Betriebsnummern, Betreiber und Werbelackierungen abgleichen. Unverknüpfte Modelle einbeziehen und ausländische Baureihen getrennt betrachten.
 
 ## DQ-02
 

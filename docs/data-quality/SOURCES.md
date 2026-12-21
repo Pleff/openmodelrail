@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-17 · 21.12.2026
+
+[Artikelbelege](DQ-17.md#artikelbelege) und [technische Quellen](DQ-17.md#fachliche-entscheidungen) für die Baureihe 103. Daten der Hersteller zu Bauform, Aufschrift und Schnittstellen, Fahrzeuglisten zu Baujahren und RailAdventure zur Versuchsgeschwindigkeit.
+
 ## DQ-16 · 21.12.2026
 
 [Artikelbelege](DQ-16.md#artikelbelege) für Re 4/4 II, Re 420 und Re 421. SBB Historic für Puffer- und Kupplungsmaße, SBB Cargo für Geschwindigkeiten nach Einsatzland und das Bundesamt für Verkehr für den Betrieb der IRSI-Loks. [Abweichende Quellen](DQ-16.md#grenzen-und-offene-fragen)

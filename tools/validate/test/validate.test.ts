@@ -2282,3 +2282,53 @@ test("DQ-16: check Re 4/4 II identities, production numbers and both IRSI locomo
   }
   assert.equal(checked.size, 26);
 });
+
+test("DQ-17: verify BR 103 road numbers, variants and equipment", () => {
+  const cases: [string, string, string][] = [
+    ["39151", "103 152-5", "de-rail:br-103"],
+    ["39152", "103 144-2", "de-rail:br-103"],
+    ["39173", "103 050-1", "de-rail:br-103-lang"],
+    ["12194", "103 107-9", "de-rail:br-103"],
+    ["16301", "103 203-6", "de-rail:br-103"],
+    ["16304", "103 128-5", "de-rail:br-103"],
+    ["16345", "103 237-4", "de-rail:br-103-lang"],
+    ["16351", "103 003-0", "rail-plus:br-103-0-misch"],
+    ["16303", "103 101-2", "de-rail:br-103"],
+    ["16343", "103 220-0", "de-rail:br-103-lang"],
+    ["16344", "103 228-3", "de-rail:br-103-lang"],
+    ["16341", "103 235-8", "de-rail:br-103-lang"],
+    ["16342", "103 245-7", "de-rail:br-103-lang"],
+    ["16346", "103 222-6", "de-rail:br-103-222"],
+    ["737812", "103 244-0", "de-rail:br-103-lang"],
+    ["737882", "103 244-0", "de-rail:br-103-lang"],
+    ["7560006", "103 232-5", "de-rail:br-103-lang"],
+    ["7570006", "103 232-5", "de-rail:br-103-lang"],
+    ["781506", "103 002-2", "rail-plus:br-103-0"],
+    ["781576", "103 002-2", "rail-plus:br-103-0"],
+    ["7560034", "103 233-3", "de-rail:br-103-lang"],
+    ["7570034", "103 233-3", "de-rail:br-103-lang"],
+  ];
+  const checked = new Set<string>();
+  for (const catalog of ["h0-maerklin", "n-minitrix", "n-fleischmann"]) {
+    const file = path.join(REPO_ROOT, "data", "vehicles", catalog + ".omrail.json");
+    const { articles, sources } = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const a of articles) {
+      const expected = cases.find(([n]) => n === a.article);
+      if (!expected) continue;
+      checked.add(a.id);
+      const u = a.units[0];
+      assert.equal(u.runningNumber, expected[1], a.id);
+      assert.equal(u.prototypeRef, expected[2], a.id);
+      assert.equal(u.vmaxKmh, a.article === "16346" ? 280 : 200, a.id);
+      assert.equal(u.powered, true, a.id);
+      for (const field of ["runningNumber", "prototypeRef", "vmaxKmh", "powered"]) {
+        assert.ok(sources[a.prov["units[0]." + field]].url, a.id);
+      }
+      if (catalog === "n-fleischmann" || a.article === "12194") assert.equal(u.digital.interface, "NEM651");
+      if (catalog === "n-fleischmann") assert.equal(u.minRadiusMm, 192);
+      if (a.article === "737882") assert.equal(u.digital.sound, "INSTALLED");
+      if (["16342", "7560034", "7570034"].includes(a.article)) assert.deepEqual(u.railways, ["DB AG"]);
+    }
+  }
+  assert.equal(checked.size, cases.length);
+});

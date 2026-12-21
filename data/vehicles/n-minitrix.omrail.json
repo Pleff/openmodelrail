@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.4",
+  "revision": "2026.12.21.5",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -7516,6 +7516,36 @@
       "title": "Re 4/4 II – Bauserien, Baujahre und Maße",
       "url": "https://www.eem.li/re-4-4---re-420.html",
       "kind": "DATABASE"
+    },
+    "dq17-103": {
+      "type": "OTHER",
+      "title": "DB 103 – Vorserie, Serienausführung und abweichende Höchstgeschwindigkeiten",
+      "url": "https://www.miniaturbahn.info/vorbild/db-baureihe-103.html",
+      "kind": "DATABASE"
+    },
+    "dq17-db": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Spur-N-Datenbank – Minitrix BR 103.1",
+      "url": "https://www.spur-n-datenbank.de/cb_ergebnis.php?s_hersteller=Minitrix&s_katid=216"
+    },
+    "dq17-lh": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Spurweite N – Minitrix 16303",
+      "url": "https://www.spurweite-n.de/ncontent/ndb/ndb-artdetails.asp?DispCount=25&DispStart=0&DoLog=0&ID=453085238&MaxCount=86&Sel_Hersteller_FString=Minitrix&Sel_KatQuelle_VString=N2016&Sel_OrderBy=Produktstatus+DESC&doPrint=1"
+    },
+    "dq17-tour": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Spurweite N – Minitrix 16343",
+      "url": "https://www.spurweite-n.de/ncontent/ndb/ndb-artdetails.asp?ID=453067848"
+    },
+    "dq17-rad": {
+      "type": "OTHER",
+      "title": "RailAdventure – 103 222 für Versuchsfahrten",
+      "url": "https://www.railadventure.de/equipment/",
+      "kind": "DATABASE"
     }
   },
   "articles": [
@@ -14423,15 +14453,22 @@
           },
           "digital": {
             "decoder": "PREPARED",
-            "interface": "OWN"
-          }
+            "interface": "NEM651"
+          },
+          "runningNumber": "103 107-9",
+          "powered": true,
+          "vmaxKmh": 200
         }
       ],
       "src": "minitrix-einzelrecherche",
       "prov": {
-        "units[0].digital.interface": "trix-12194",
+        "units[0].digital.interface": "trix-anleitung-12194",
         "units[0].digital.decoder": "trix-12194",
-        "units[0].lighting": "trix-12194"
+        "units[0].lighting": "trix-12194",
+        "units[0].prototypeRef": "trix-12194",
+        "units[0].runningNumber": "dq17-db",
+        "units[0].powered": "trix-12194",
+        "units[0].vmaxKmh": "dq17-103"
       },
       "docs": [
         "trix-anleitung-12194"
@@ -18559,13 +18596,20 @@
                 "role": "FAN_SOUND"
               }
             ]
-          }
+          },
+          "runningNumber": "103 203-6",
+          "powered": true,
+          "vmaxKmh": 200
         }
       ],
       "src": "minitrix-neuheiten-2013",
       "prov": {
         "units[0].digital.functions": "trix-anleitung-16301",
-        "units[0].digital.decoder": "trix-16301"
+        "units[0].digital.decoder": "trix-16301",
+        "units[0].prototypeRef": "trix-16301",
+        "units[0].runningNumber": "dq17-db",
+        "units[0].powered": "trix-16301",
+        "units[0].vmaxKmh": "dq17-103"
       },
       "docs": [
         "trix-anleitung-16301"
@@ -18745,14 +18789,21 @@
                 "role": "SIFA_WARNING"
               }
             ]
-          }
+          },
+          "runningNumber": "103 128-5",
+          "powered": true,
+          "vmaxKmh": 200
         }
       ],
       "src": "minitrix-neuheiten-2019",
       "prov": {
         "units[0].digital.functions": "trix-anleitung-16304",
         "units[0].digital.protocols": "trix-16304",
-        "units[0].digital.decoder": "trix-16304"
+        "units[0].digital.decoder": "trix-16304",
+        "units[0].prototypeRef": "trix-16304",
+        "units[0].runningNumber": "trix-16304",
+        "units[0].powered": "trix-16304",
+        "units[0].vmaxKmh": "dq17-103"
       },
       "docs": [
         "trix-anleitung-16304"
@@ -18764,7 +18815,7 @@
       "name": "Elektrolokomotive Baureihe 103.1",
       "units": [
         {
-          "prototypeRef": "de-rail:br-103",
+          "prototypeRef": "de-rail:br-103-lang",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -18947,14 +18998,21 @@
                 "role": "HIGH_BEAM"
               }
             ]
-          }
+          },
+          "runningNumber": "103 237-4",
+          "powered": true,
+          "vmaxKmh": 200
         }
       ],
       "src": "minitrix-neuheiten-2022",
       "prov": {
         "units[0].digital.functions": "trix-anleitung-16345",
         "units[0].digital.protocols": "trix-16345",
-        "units[0].digital.decoder": "trix-16345"
+        "units[0].digital.decoder": "trix-16345",
+        "units[0].prototypeRef": "trix-16345",
+        "units[0].runningNumber": "trix-16345",
+        "units[0].powered": "trix-16345",
+        "units[0].vmaxKmh": "dq17-103"
       },
       "docs": [
         "trix-anleitung-16345"
@@ -18966,7 +19024,7 @@
       "name": "E-Lok BR 103 (103 003, Vorserie)",
       "units": [
         {
-          "prototypeRef": "de-rail:br-103",
+          "prototypeRef": "rail-plus:br-103-0-misch",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -19074,7 +19132,10 @@
                 "role": "FAN_SOUND"
               }
             ]
-          }
+          },
+          "runningNumber": "103 003-0",
+          "powered": true,
+          "vmaxKmh": 200
         }
       ],
       "src": "minitrix-neuheiten-2015",
@@ -19082,7 +19143,11 @@
         "name": "minitrix-einzelrecherche",
         "units[0].digital.functions": "trix-anleitung-16351",
         "units[0].digital.decoder": "trix-16351",
-        "units[0].lighting": "minitrix-einzelrecherche"
+        "units[0].lighting": "minitrix-einzelrecherche",
+        "units[0].prototypeRef": "trix-16351",
+        "units[0].runningNumber": "trix-16351",
+        "units[0].powered": "trix-16351",
+        "units[0].vmaxKmh": "dq17-103"
       },
       "docs": [
         "trix-anleitung-16351"
@@ -24840,13 +24905,28 @@
                 "role": "FAN_SOUND"
               }
             ]
+          },
+          "runningNumber": "103 101-2",
+          "powered": true,
+          "vmaxKmh": 200,
+          "livery": {
+            "body": "#f1f0e9",
+            "roof": "#787d80",
+            "chassis": "#30353a",
+            "stripe": "#ffbf00",
+            "label": "Lufthansa Airport Express"
           }
         }
       ],
       "src": "minitrix-herbstneuheiten-2016",
       "prov": {
         "units[0].digital.functions": "trix-anleitung-16303",
-        "units[0].digital.decoder": "trix-16303"
+        "units[0].digital.decoder": "trix-16303",
+        "units[0].prototypeRef": "trix-16303",
+        "units[0].runningNumber": "dq17-lh",
+        "units[0].powered": "trix-16303",
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].livery": "trix-16303"
       },
       "docs": [
         "trix-anleitung-16303"
@@ -24858,7 +24938,7 @@
       "name": "E-Lok Baureihe 103.1",
       "units": [
         {
-          "prototypeRef": "de-rail:br-103",
+          "prototypeRef": "de-rail:br-103-lang",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -24961,13 +25041,28 @@
                 "role": "FAN_SOUND"
               }
             ]
+          },
+          "runningNumber": "103 220-0",
+          "powered": true,
+          "vmaxKmh": 200,
+          "livery": {
+            "body": "#509ccb",
+            "roof": "#787d80",
+            "chassis": "#30353a",
+            "stripe": "#80ad52",
+            "label": "DB Touristikzug · mehrfarbig"
           }
         }
       ],
       "src": "minitrix-herbstneuheiten-2013",
       "prov": {
         "units[0].digital.functions": "dq-digital-manual-16343",
-        "units[0].digital.decoder": "trix-16343"
+        "units[0].digital.decoder": "trix-16343",
+        "units[0].prototypeRef": "trix-16343",
+        "units[0].runningNumber": "dq17-tour",
+        "units[0].powered": "trix-16343",
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].livery": "trix-16343"
       },
       "docs": [
         "dq-digital-manual-16343",
@@ -24980,7 +25075,7 @@
       "name": "Elektrolokomotive Baureihe 103",
       "units": [
         {
-          "prototypeRef": "de-rail:br-103",
+          "prototypeRef": "de-rail:br-103-lang",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -25139,6 +25234,16 @@
                 "role": "RAIL_JOINT_SOUND"
               }
             ]
+          },
+          "runningNumber": "103 228-3",
+          "powered": true,
+          "vmaxKmh": 200,
+          "livery": {
+            "body": "#ae2833",
+            "roof": "#787d80",
+            "chassis": "#30353a",
+            "stripe": "#edeae1",
+            "label": "Orientrot"
           }
         }
       ],
@@ -25146,7 +25251,12 @@
       "prov": {
         "units[0].digital.functions": "trix-anleitung-16344",
         "units[0].digital.protocols": "trix-16344",
-        "units[0].digital.decoder": "trix-16344"
+        "units[0].digital.decoder": "trix-16344",
+        "units[0].prototypeRef": "trix-16344",
+        "units[0].runningNumber": "trix-16344",
+        "units[0].powered": "trix-16344",
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].livery": "trix-16344"
       },
       "docs": [
         "trix-anleitung-16344"
@@ -30664,10 +30774,10 @@
     {
       "id": "n-minitrix:16341",
       "article": "16341",
-      "name": "E-Lok Baureihe 103.2",
+      "name": "E-Lok Baureihe 103.1 (103 235-8)",
       "units": [
         {
-          "prototypeRef": "de-rail:br-103",
+          "prototypeRef": "de-rail:br-103-lang",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -30683,13 +30793,21 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "14pol"
-          }
+          },
+          "runningNumber": "103 235-8",
+          "powered": true,
+          "vmaxKmh": 200
         }
       ],
       "src": "minitrix-neuheiten-2013",
       "prov": {
         "units[0].digital.interface": "trix-16341",
-        "units[0].digital.decoder": "trix-16341"
+        "units[0].digital.decoder": "trix-16341",
+        "units[0].prototypeRef": "trix-16341",
+        "units[0].runningNumber": "trix-16341",
+        "units[0].powered": "trix-16341",
+        "units[0].vmaxKmh": "dq17-103",
+        "name": "trix-16341"
       }
     },
     {
@@ -30698,11 +30816,11 @@
       "name": "E-Lok Baureihe 103.1",
       "units": [
         {
-          "prototypeRef": "de-rail:br-103",
+          "prototypeRef": "de-rail:br-103-lang",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
-            "DB"
+            "DB AG"
           ],
           "eras": [
             "VI"
@@ -30801,13 +30919,21 @@
                 "role": "TRAIN_RADIO"
               }
             ]
-          }
+          },
+          "runningNumber": "103 245-7",
+          "powered": true,
+          "vmaxKmh": 200
         }
       ],
       "src": "minitrix-neuheiten-2014",
       "prov": {
         "units[0].digital.functions": "trix-anleitung-16342",
-        "units[0].digital.decoder": "trix-16342"
+        "units[0].digital.decoder": "trix-16342",
+        "units[0].prototypeRef": "trix-16342",
+        "units[0].runningNumber": "trix-16342",
+        "units[0].powered": "trix-16342",
+        "units[0].vmaxKmh": "dq17-103",
+        "units[0].railways": "trix-16342"
       },
       "docs": [
         "trix-anleitung-16342"
@@ -30819,7 +30945,7 @@
       "name": "Elektrolokomotive Baureihe 103.1",
       "units": [
         {
-          "prototypeRef": "de-rail:br-103",
+          "prototypeRef": "de-rail:br-103-222",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -31001,14 +31127,21 @@
                 "role": "HIGH_BEAM"
               }
             ]
-          }
+          },
+          "runningNumber": "103 222-6",
+          "powered": true,
+          "vmaxKmh": 280
         }
       ],
       "src": "minitrix-neuheiten-2024",
       "prov": {
         "units[0].digital.functions": "trix-anleitung-16346",
         "units[0].digital.protocols": "trix-16346",
-        "units[0].digital.decoder": "trix-16346"
+        "units[0].digital.decoder": "trix-16346",
+        "units[0].prototypeRef": "trix-16346",
+        "units[0].runningNumber": "trix-16346",
+        "units[0].powered": "trix-16346",
+        "units[0].vmaxKmh": "dq17-rad"
       },
       "docs": [
         "trix-anleitung-16346"

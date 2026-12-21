@@ -386,3 +386,37 @@ test("DQ-16: render the short, Swiss Express, BLS, long and cross-border Re 4/4 
   assert.notEqual(colors.get("37300-0"), colors.get("37300-1"));
   assert.notEqual(colors.get("7560077-0"), colors.get("7560108-0"));
 });
+
+test("DQ-17: render the BR 103 pre-series, short and extended cabs and special liveries", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const articles = catalogs("vehicles").flatMap(c => c.articles);
+  const profiles: [string, number, number][] = [
+    ["rail-plus:br-103-0", 19500, 5940],
+    ["rail-plus:br-103-0-misch", 19500, 5940],
+    ["de-rail:br-103", 19500, 7440],
+    ["de-rail:br-103-lang", 20200, 7440],
+    ["de-rail:br-103-222", 20200, 7440],
+  ];
+  for (const [id, length, power] of profiles) {
+    const prototype = prototypes.find(p => p.id === id);
+    assert.ok(prototype.appearance && prototype.livery && prototype.silhouette.bodyPath, id);
+    assert.equal(prototype.lengthMm, length);
+    assert.equal(prototype.powerKw, power);
+    assert.equal(prototype.silhouette.wheels.length, 6);
+    assert.equal(Boolean(prototype.aliases?.includes("E 03")), id === "rail-plus:br-103-0");
+    const models = articles.filter(a => a.units?.[0]?.prototypeRef === id);
+    assert.ok(models.length, id);
+    for (const article of models) {
+      const unit = article.units[0];
+      const visual = resolveVehicleVisual({ prototype, unit, article });
+      assert.ok(visual.isPrototypeSpecific, article.id);
+      assert.equal(visual.appearance.pantographs?.length, 2);
+      assert.equal(visual.appearance.wheels?.length, 6);
+      assert.equal(visual.livery.body, (unit.livery ?? prototype.livery).body, article.id);
+      assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, article.id);
+    }
+  }
+  const profile = (code: string) => prototypes.find(p => p.code === code);
+  assert.notDeepEqual(profile("br-103").silhouette, profile("br-103-lang").silhouette);
+  assert.notDeepEqual(profile("br-103-0").silhouette, profile("br-103-0-misch").silhouette);
+});

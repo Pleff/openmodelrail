@@ -62,7 +62,11 @@
 
 ## DQ-18
 
-19 Verweise auf de-rail:br-101 prüfen, davon zehn Minitrix, fünf Fleischmann und vier Märklin. Betriebsnummern, Betreiber und Werbelackierungen abgleichen. Unverknüpfte Modelle einbeziehen und ausländische Baureihen getrennt betrachten.
+[DQ-18 abgeschlossen](DQ-18.md). [Datierung und Serienmodelle](DQ-18.md#offene-prüfungen) für 16081 und die beiden angekündigten Paare 7560106/7570106 und 7560117/7570117 nachprüfen.
+
+## DQ-19
+
+17 Verweise auf de-rail:br-86 prüfen, davon 14 Fleischmann und drei Märklin. Betriebsnummern, Betreiber, Wasserkästen und Unterschiede zwischen Regel- und Übergangsausführung abgleichen. Weitere unverknüpfte Modelle und die drei visuellen Felder einbeziehen.
 
 ## DQ-02
 

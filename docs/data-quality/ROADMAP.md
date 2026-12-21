@@ -3,7 +3,7 @@
 | Paket | Stand | Nächster messbarer Schritt |
 | --- | --- | --- |
 | A · Bestand | Erledigt | Bericht nach Änderungen wiederholen |
-| C/D · Bestehende Verweise | 485 von 916 geprüft | DQ-01 und DQ-04 bis DQ-17 erledigt. Weiter mit DQ-18 zur BR 101 |
+| C/D · Bestehende Verweise | 504 von 916 geprüft | DQ-01 und DQ-04 bis DQ-18 erledigt. Weiter mit DQ-19 zur BR 86 |
 | B · Vorbilder | Offen | 1.969 Artikel ohne Verweis nach Klasse, Bauart, Betreiber, Land, Epoche und Traktion gruppieren. Häufig belegte Vorbilder zuerst ergänzen. 150 Vorbilder erreicht, nächstes Ziel 250 |
 | D · Zuordnung | Offen | Nur eindeutige Treffer übernehmen und die übrigen mit Begründung ausgeben |
 | E · Artikelrecherche | Offen | Triebfahrzeuge von Minitrix, Fleischmann und Märklin in dieser Reihenfolge prüfen |

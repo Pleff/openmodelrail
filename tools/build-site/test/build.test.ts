@@ -420,3 +420,76 @@ test("DQ-17: render the BR 103 pre-series, short and extended cabs and special l
   assert.notDeepEqual(profile("br-103").silhouette, profile("br-103-lang").silhouette);
   assert.notDeepEqual(profile("br-103-0").silhouette, profile("br-103-0-misch").silhouette);
 });
+
+test("DQ-18: distinguish the Metropolitan equipment from the BR 101 paint scheme", () => {
+  const cases: [string, string, number][] = [
+    ["39376", "101 032-1", 200],
+    ["39377 16089", "101 088-3", 200],
+    ["39478", "101 131-1", 220],
+    ["39479 16080", "101 127-9", 200],
+    ["16081", "101 113-9", 200],
+    ["16083", "101 071-9", 200],
+    ["16085", "101 130-3", 220],
+    ["7560032 7570032", "101 003-2", 220],
+    ["735509 735579", "101 013-1", 200],
+    ["7560003 7570003", "101 019-8", 200],
+    ["7560106 7570106", "101 139-4", 200],
+    ["7560117 7570117", "101 110-5", 200],
+  ];
+  const checked = new Set<string>();
+  for (const { articles, sources } of catalogs("vehicles")) {
+    for (const a of articles) {
+      const expected = cases.find(([numbers]) => numbers.split(" ").includes(a.article));
+      if (!expected) continue;
+      const u = a.units[0];
+      const met = ["16085", "39478"].includes(a.article);
+      assert.equal(u.prototypeRef, met ? "de-rail:br-101-met" : "de-rail:br-101", a.id);
+      assert.equal(u.runningNumber, expected[1], a.id);
+      assert.equal(u.vmaxKmh, expected[2], a.id);
+      assert.deepEqual(u.railways, ["DB AG"], a.id);
+      assert.equal(u.powered, true, a.id);
+      if (met) assert.deepEqual(u.eras, [a.article === "16085" ? "V" : "VI"], a.id);
+      if (a.id.startsWith("n-fleischmann:")) {
+        assert.equal(u.minRadiusMm, 192, a.id);
+        assert.equal(u.digital.interface, "NEM651", a.id);
+      }
+      for (const field of ["runningNumber", "prototypeRef", "vmaxKmh", "powered"]) {
+        assert.ok(sources[a.prov["units[0]." + field]].url, a.id);
+      }
+      checked.add(a.id);
+    }
+  }
+  assert.equal(checked.size, 19);
+});
+
+test("DQ-18: BR 101 wheelbase and liveries survive portal resolution", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const articles = catalogs("vehicles").flatMap(c => c.articles);
+  const colors = new Map<string, string>();
+  for (const id of ["de-rail:br-101", "de-rail:br-101-met"]) {
+    const prototype = prototypes.find(p => p.id === id);
+    assert.ok(prototype.appearance && prototype.livery && prototype.silhouette.bodyPath, id);
+    assert.equal(prototype.silhouette.wheels.length, 4);
+    const wheels = prototype.appearance.wheels;
+    const distance = (i: number, j: number) => Math.round((wheels[j].pos - wheels[i].pos) * prototype.lengthMm);
+    assert.equal(distance(0, 3), 13600);
+    assert.equal(distance(0, 1), 2650);
+    assert.equal(distance(2, 3), 2650);
+    for (const article of articles.filter(a => a.units?.[0]?.prototypeRef === id)) {
+      const unit = article.units[0];
+      const visual = resolveVehicleVisual({ prototype, unit, article });
+      assert.ok(visual.isPrototypeSpecific, article.id);
+      assert.equal(visual.appearance.pantographStyle, "SINGLE_ARM");
+      assert.equal(visual.appearance.pantographs?.length, 2);
+      assert.equal(visual.appearance.wheels?.filter(w => w.driven).length, 4);
+      assert.equal(visual.livery.body, (unit.livery ?? prototype.livery).body, article.id);
+      assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, article.id);
+      colors.set(article.article, visual.livery.body);
+    }
+  }
+  assert.equal(colors.get("39478"), colors.get("39376"));
+  assert.notEqual(colors.get("16085"), colors.get("39478"));
+  assert.equal(colors.get("39377"), colors.get("16089"));
+  assert.equal(colors.get("39479"), colors.get("16080"));
+  assert.notEqual(colors.get("735509"), colors.get("7560117"));
+});

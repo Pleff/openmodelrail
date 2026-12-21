@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.5",
+  "revision": "2026.12.21.6",
   "kind": "vehicle-catalog",
   "id": "n-fleischmann",
   "name": "N – Fleischmann Fahrzeuge (Neuheiten ab 2018)",
@@ -2398,6 +2398,86 @@
       "title": "Fleischmann 7570034 – 103 233-3",
       "maker": "Fleischmann",
       "url": "https://www.fleischmann.de/fen/products/locomotives/electric-locomotives/7570034-electric-locomotive-103-233-3-db-ag.html"
+    },
+    "dq18-7560032": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 7560032 – 101 003-2",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fen/products/locomotives/electric-locomotives/7560032-electric-locomotive-101-003-2-db-ag.html"
+    },
+    "dq18-db": {
+      "type": "OTHER",
+      "title": "DB Reise & Touristik – Geschäftsbericht 2001, BR 101",
+      "url": "https://ir.deutschebahn.com/fileadmin/Deutsch/2001/Berichte/2001_gb_dbfernverkehr_de-ehemals-DB-Reise-Touristik-de.pdf#page=57"
+    },
+    "dq18-7570032": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 7570032 – 101 003-2",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fes/productos/locomotoras/locomotoras-electricas/7570032-electric-locomotive-101-003-2-db-ag.html"
+    },
+    "dq18-735509": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 735509 – 101 013-1",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/735509-elektrolokomotive-101-013-1-50-jahre-ic-db-ag.html"
+    },
+    "dq18-vmax": {
+      "type": "OTHER",
+      "title": "LOK Magazin 03/2025, S. 95 – Geschwindigkeitsbegrenzung und MET-Ausnahmen",
+      "url": "https://de.scribd.com/document/976905221/LOK-Magazin-03-2025"
+    },
+    "dq18-735579": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 735579 – 101 013-1",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/735579-elektrolokomotive-101-013-1-50-jahre-ic-db-ag.html"
+    },
+    "dq18-7560003": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 7560003 – 101 019-8",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/7560003-elektrolokomotive-101-019-8-db-ag.html"
+    },
+    "dq18-7560106": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 7560106 – 101 139-4",
+      "maker": "Fleischmann",
+      "url": "https://www.modellbahnshop.de/de/fleischmann-7560106-n-e-lok-br-101-139-4-db-ag-epvi/pd/235355"
+    },
+    "dq18-7560117": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 7560117 – 101 110-5",
+      "maker": "Fleischmann",
+      "url": "https://www.schmidt-wissen.de/fleischmann-7560117-db-ag-ellok-br-101-ep-6-55-jahre-ic"
+    },
+    "dq18-7570003": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 7570003 – 101 019-8",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fen/products/locomotives/electric-locomotives/7570003-electric-locomotive-101-019-8-db-ag.html"
+    },
+    "dq18-7570106": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 7570106 – 101 139-4",
+      "maker": "Fleischmann",
+      "url": "https://www.modellbahnshop.de/en/fleischmann-7570106-n-e-lok-br-101-139-4-db-ag-epvi-dc-sound/pd/235356"
+    },
+    "dq18-7570117": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann 7570117 – 101 110-5",
+      "maker": "Fleischmann",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/7570117-elektrolokomotive-101-110-5-db-ag.html"
     }
   },
   "articles": [
@@ -15161,17 +15241,31 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-101",
-          "runningNumber": "101 003-2"
+          "runningNumber": "101 003-2",
+          "powered": true,
+          "livery": {
+            "body": "#ae2833",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#edeae1",
+            "label": "Orientrot"
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq18-db",
+        "units[0].prototypeRef": "dq18-7560032",
+        "units[0].runningNumber": "dq18-7560032",
+        "units[0].powered": "dq18-7560032",
+        "units[0].livery": "dq18-7560032",
+        "units[0].digital.interface": "dq18-7560032",
+        "units[0].minRadiusMm": "dq18-7560032"
       }
     },
     {
@@ -15703,17 +15797,31 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-101",
-          "runningNumber": "101 003-2"
+          "runningNumber": "101 003-2",
+          "powered": true,
+          "livery": {
+            "body": "#ae2833",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#edeae1",
+            "label": "Orientrot"
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq18-db",
+        "units[0].prototypeRef": "dq18-7570032",
+        "units[0].runningNumber": "dq18-7570032",
+        "units[0].powered": "dq18-7570032",
+        "units[0].livery": "dq18-7570032",
+        "units[0].digital.interface": "dq18-7570032",
+        "units[0].minRadiusMm": "dq18-7570032"
       }
     },
     {
@@ -18346,22 +18454,36 @@
             "VI"
           ],
           "lengthMm": 119,
-          "vmaxKmh": 220,
+          "vmaxKmh": 200,
           "lighting": {
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-101",
-          "runningNumber": "101 013-1"
+          "runningNumber": "101 013-1",
+          "powered": true,
+          "livery": {
+            "body": "#e7e7e3",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#c1202b",
+            "label": "50 Jahre Intercity · Lichtgrau/Verkehrsrot"
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq18-vmax",
+        "units[0].prototypeRef": "dq18-735509",
+        "units[0].runningNumber": "dq18-735509",
+        "units[0].powered": "dq18-735509",
+        "units[0].livery": "dq18-735509",
+        "units[0].digital.interface": "dq18-735509",
+        "units[0].minRadiusMm": "dq18-735509"
       }
     },
     {
@@ -18380,7 +18502,7 @@
             "VI"
           ],
           "lengthMm": 119,
-          "vmaxKmh": 220,
+          "vmaxKmh": 200,
           "lighting": {
             "technology": "LED"
           },
@@ -18389,17 +18511,31 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-101",
-          "runningNumber": "101 013-1"
+          "runningNumber": "101 013-1",
+          "powered": true,
+          "livery": {
+            "body": "#e7e7e3",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#c1202b",
+            "label": "50 Jahre Intercity · Lichtgrau/Verkehrsrot"
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq18-vmax",
+        "units[0].prototypeRef": "dq18-735579",
+        "units[0].runningNumber": "dq18-735579",
+        "units[0].powered": "dq18-735579",
+        "units[0].livery": "dq18-735579",
+        "units[0].digital.interface": "dq18-735579",
+        "units[0].minRadiusMm": "dq18-735579"
       }
     },
     {
@@ -21782,22 +21918,36 @@
             "VI"
           ],
           "lengthMm": 119,
-          "vmaxKmh": 220,
+          "vmaxKmh": 200,
           "lighting": {
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-101",
-          "runningNumber": "101 019-8"
+          "runningNumber": "101 019-8",
+          "powered": true,
+          "livery": {
+            "body": "#638745",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#eed348",
+            "label": "Fahrtziel Natur · Grün/Gelb"
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq18-vmax",
+        "units[0].prototypeRef": "dq18-7560003",
+        "units[0].runningNumber": "dq18-7560003",
+        "units[0].powered": "dq18-7560003",
+        "units[0].livery": "dq18-7560003",
+        "units[0].digital.interface": "dq18-7560003",
+        "units[0].minRadiusMm": "dq18-7560003"
       }
     },
     {
@@ -23840,22 +23990,28 @@
             "VI"
           ],
           "lengthMm": 119,
-          "vmaxKmh": 220,
+          "vmaxKmh": 200,
           "lighting": {
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-101",
-          "runningNumber": "101 139-4"
+          "runningNumber": "101 139-4",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq18-vmax",
+        "units[0].prototypeRef": "dq18-7560106",
+        "units[0].runningNumber": "dq18-7560106",
+        "units[0].powered": "dq18-7560106",
+        "units[0].digital.interface": "dq18-7560106",
+        "units[0].minRadiusMm": "dq18-7560106"
       }
     },
     {
@@ -23918,22 +24074,36 @@
             "VI"
           ],
           "lengthMm": 119,
-          "vmaxKmh": 220,
+          "vmaxKmh": 200,
           "lighting": {
             "technology": "LED"
           },
           "digital": {
-            "decoder": "PREPARED"
+            "decoder": "PREPARED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-101",
-          "runningNumber": "101 110-5"
+          "runningNumber": "101 110-5",
+          "powered": true,
+          "livery": {
+            "body": "#e7d8b8",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#b9232c",
+            "label": "55 Jahre Intercity · Beige/Rot"
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq18-vmax",
+        "units[0].prototypeRef": "dq18-7560117",
+        "units[0].runningNumber": "dq18-7560117",
+        "units[0].powered": "dq18-7560117",
+        "units[0].livery": "dq18-7560117",
+        "units[0].digital.interface": "dq18-7560117",
+        "units[0].minRadiusMm": "dq18-7560117"
       }
     },
     {
@@ -23987,7 +24157,7 @@
             "VI"
           ],
           "lengthMm": 119,
-          "vmaxKmh": 220,
+          "vmaxKmh": 200,
           "lighting": {
             "technology": "LED"
           },
@@ -23996,17 +24166,31 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-101",
-          "runningNumber": "101 019-8"
+          "runningNumber": "101 019-8",
+          "powered": true,
+          "livery": {
+            "body": "#638745",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#eed348",
+            "label": "Fahrtziel Natur · Grün/Gelb"
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq18-vmax",
+        "units[0].prototypeRef": "dq18-7570003",
+        "units[0].runningNumber": "dq18-7570003",
+        "units[0].powered": "dq18-7570003",
+        "units[0].livery": "dq18-7570003",
+        "units[0].digital.interface": "dq18-7570003",
+        "units[0].minRadiusMm": "dq18-7570003"
       }
     },
     {
@@ -26229,7 +26413,7 @@
             "VI"
           ],
           "lengthMm": 119,
-          "vmaxKmh": 220,
+          "vmaxKmh": 200,
           "lighting": {
             "technology": "LED"
           },
@@ -26238,17 +26422,23 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-101",
-          "runningNumber": "101 139-4"
+          "runningNumber": "101 139-4",
+          "powered": true,
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq18-vmax",
+        "units[0].prototypeRef": "dq18-7570106",
+        "units[0].runningNumber": "dq18-7570106",
+        "units[0].powered": "dq18-7570106",
+        "units[0].digital.interface": "dq18-7570106",
+        "units[0].minRadiusMm": "dq18-7570106"
       }
     },
     {
@@ -26315,7 +26505,7 @@
             "VI"
           ],
           "lengthMm": 119,
-          "vmaxKmh": 220,
+          "vmaxKmh": 200,
           "lighting": {
             "technology": "LED"
           },
@@ -26324,17 +26514,31 @@
             "protocols": [
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "interface": "NEM651"
           },
           "prototypeRef": "de-rail:br-101",
-          "runningNumber": "101 110-5"
+          "runningNumber": "101 110-5",
+          "powered": true,
+          "livery": {
+            "body": "#e7d8b8",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#b9232c",
+            "label": "55 Jahre Intercity · Beige/Rot"
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].vmaxKmh": "dq18-vmax",
+        "units[0].prototypeRef": "dq18-7570117",
+        "units[0].runningNumber": "dq18-7570117",
+        "units[0].powered": "dq18-7570117",
+        "units[0].livery": "dq18-7570117",
+        "units[0].digital.interface": "dq18-7570117",
+        "units[0].minRadiusMm": "dq18-7570117"
       }
     },
     {

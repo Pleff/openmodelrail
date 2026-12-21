@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-18 · 21.12.2026
+
+[19 Artikelbelege](DQ-18.md#artikelbelege) sowie [Quellen zu Maßen, Geschwindigkeiten und MET-Ausrüstung](DQ-18.md#technische-entscheidungen). Die ursprüngliche Geschwindigkeit der Baureihe und den Betriebszustand der einzelnen Lok getrennt prüfen.
+
 ## DQ-17 · 21.12.2026
 
 [Artikelbelege](DQ-17.md#artikelbelege) und [technische Quellen](DQ-17.md#fachliche-entscheidungen) für die Baureihe 103. Daten der Hersteller zu Bauform, Aufschrift und Schnittstellen, Fahrzeuglisten zu Baujahren und RailAdventure zur Versuchsgeschwindigkeit.

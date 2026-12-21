@@ -78,3 +78,7 @@ Bei Re 420 oder Re 4/4 die Betriebsnummer und den dargestellten Zeitpunkt prüfe
 ## DQ-17 · Baureihe 103
 
 E 03 und 103 001 bis 004 gehören zur Vorserie. Die langen Führerstände beginnen bei 103 216. Bei Fantasiebeschriftungen die dokumentierte Bauform heranziehen. Geschwindigkeiten von Versuchsloks nur für den passenden Umbauzustand übernehmen. [Beispiele](DQ-17.md#fachliche-entscheidungen)
+
+## DQ-18 · Baureihe 101
+
+Die MET-Ausrüstung an den Betriebsnummern 101 124, 126, 130 und 131 erkennen. Eine verkehrsrote Lok kann ebenfalls zur MET-Gruppe gehören. Die zeitabhängige Geschwindigkeitsbegrenzung der übrigen Loks an der Einheit erfassen und die Werbefarbe auf den dargestellten Zeitpunkt beziehen. [Beispiele](DQ-18.md#technische-entscheidungen)

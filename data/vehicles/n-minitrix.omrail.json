@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.5",
+  "revision": "2026.12.21.6",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -7546,6 +7546,16 @@
       "title": "RailAdventure – 103 222 für Versuchsfahrten",
       "url": "https://www.railadventure.de/equipment/",
       "kind": "DATABASE"
+    },
+    "dq18-vmax": {
+      "type": "OTHER",
+      "title": "LOK Magazin 03/2025, S. 95 – Geschwindigkeitsbegrenzung und MET-Ausnahmen",
+      "url": "https://de.scribd.com/document/976905221/LOK-Magazin-03-2025"
+    },
+    "dq18-met": {
+      "type": "OTHER",
+      "title": "Metropolitan – Zugbus, Bordcomputer, Loknummern und Auslieferung",
+      "url": "https://de.wikipedia.org/wiki/Metropolitan"
     }
   },
   "articles": [
@@ -28485,6 +28495,16 @@
                 "role": "TRAIN_ANNOUNCEMENT"
               }
             ]
+          },
+          "runningNumber": "101 127-9",
+          "powered": true,
+          "vmaxKmh": 200,
+          "livery": {
+            "body": "#36383c",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#c9232d",
+            "label": "100 Jahre BR 01 · Anthrazit/Rot"
           }
         }
       ],
@@ -28492,7 +28512,12 @@
       "prov": {
         "units[0].digital.functions": "trix-anleitung-16080",
         "units[0].digital.protocols": "trix-16080",
-        "units[0].digital.decoder": "trix-16080"
+        "units[0].digital.decoder": "trix-16080",
+        "units[0].prototypeRef": "trix-16080",
+        "units[0].runningNumber": "trix-16080",
+        "units[0].powered": "trix-16080",
+        "units[0].vmaxKmh": "dq18-vmax",
+        "units[0].livery": "trix-16080"
       },
       "docs": [
         "trix-anleitung-16080"
@@ -28614,7 +28639,10 @@
                 "role": "FAN_SOUND"
               }
             ]
-          }
+          },
+          "runningNumber": "101 113-9",
+          "powered": true,
+          "vmaxKmh": 200
         }
       ],
       "src": "minitrix-neuheiten-2016",
@@ -28622,7 +28650,11 @@
         "name": "minitrix-einzelrecherche",
         "units[0].digital.functions": "trix-anleitung-16081",
         "units[0].digital.decoder": "trix-16081",
-        "units[0].lighting": "minitrix-einzelrecherche"
+        "units[0].lighting": "minitrix-einzelrecherche",
+        "units[0].prototypeRef": "trix-16081",
+        "units[0].runningNumber": "trix-16081",
+        "units[0].powered": "trix-16081",
+        "units[0].vmaxKmh": "dq18-vmax"
       },
       "docs": [
         "trix-anleitung-16081"
@@ -28743,13 +28775,28 @@
                 "role": "FAN_SOUND"
               }
             ]
+          },
+          "runningNumber": "101 071-9",
+          "powered": true,
+          "vmaxKmh": 200,
+          "livery": {
+            "body": "#eef0ee",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#3475ab",
+            "label": "25 Jahre MHI · Weiß/Blau"
           }
         }
       ],
       "src": "minitrix-neuheiten-2017",
       "prov": {
         "units[0].digital.functions": "trix-anleitung-16083",
-        "units[0].digital.decoder": "trix-16083"
+        "units[0].digital.decoder": "trix-16083",
+        "units[0].prototypeRef": "trix-16083",
+        "units[0].runningNumber": "trix-16083",
+        "units[0].powered": "trix-16083",
+        "units[0].vmaxKmh": "dq18-vmax",
+        "units[0].livery": "trix-16083"
       },
       "docs": [
         "trix-anleitung-16083"
@@ -28761,14 +28808,14 @@
       "name": "Elektrolokomotive Baureihe 101",
       "units": [
         {
-          "prototypeRef": "de-rail:br-101",
+          "prototypeRef": "de-rail:br-101-met",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
             "DB AG"
           ],
           "eras": [
-            "VI"
+            "V"
           ],
           "lengthMm": 119,
           "lighting": {
@@ -28919,6 +28966,16 @@
                 "role": "HORN"
               }
             ]
+          },
+          "runningNumber": "101 130-3",
+          "powered": true,
+          "vmaxKmh": 220,
+          "livery": {
+            "body": "#bec2c4",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#e4822e",
+            "label": "Metropolitan · Silbergrau/Orange"
           }
         }
       ],
@@ -28927,7 +28984,12 @@
         "units[0].digital.functions": "trix-anleitung-16085",
         "units[0].digital.protocols": "trix-16085",
         "units[0].digital.decoder": "trix-16085",
-        "units[0].eras": "trix-16085"
+        "units[0].eras": "dq18-met",
+        "units[0].prototypeRef": "dq18-met",
+        "units[0].runningNumber": "trix-16085",
+        "units[0].powered": "trix-16085",
+        "units[0].vmaxKmh": "dq18-vmax",
+        "units[0].livery": "trix-16085"
       },
       "docs": [
         "trix-anleitung-16085"
@@ -29067,6 +29129,16 @@
                 "role": "TRAIN_ANNOUNCEMENT"
               }
             ]
+          },
+          "runningNumber": "101 088-3",
+          "powered": true,
+          "vmaxKmh": 200,
+          "livery": {
+            "body": "#e4b446",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#326d49",
+            "label": "Dampfbahn-Route Sachsen · Goldgelb/Grün"
           }
         }
       ],
@@ -29074,7 +29146,12 @@
       "prov": {
         "units[0].digital.functions": "trix-anleitung-16089",
         "units[0].digital.protocols": "trix-16089",
-        "units[0].digital.decoder": "trix-16089"
+        "units[0].digital.decoder": "trix-16089",
+        "units[0].prototypeRef": "trix-16089",
+        "units[0].runningNumber": "trix-16089",
+        "units[0].powered": "trix-16089",
+        "units[0].vmaxKmh": "dq18-vmax",
+        "units[0].livery": "trix-16089"
       },
       "docs": [
         "trix-anleitung-16089"

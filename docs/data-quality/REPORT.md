@@ -28,12 +28,12 @@ Gültige Verweise: 917. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
 | lengthMm | 3662 | 3658 | 4 |
-| runningNumber | 3662 | 622 | 3040 |
-| minRadiusMm | 3662 | 469 | 3193 |
+| runningNumber | 3662 | 631 | 3031 |
+| minRadiusMm | 3662 | 479 | 3183 |
 | eras | 3830 | 3806 | 24 |
 | railways | 3830 | 3527 | 303 |
 | traction | 1377 | 1377 | 0 |
-| powered | 1377 | 533 | 844 |
+| powered | 1377 | 552 | 825 |
 | decoder | 1316 | 1305 | 11 |
 | functions | 836 | 185 | 651 |
 | setLengthMm | 168 | 168 | 0 |
@@ -43,12 +43,12 @@ Gültige Verweise: 917. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Feld | Lokomotiven | Triebwagen | Triebzüge | Personenwagen | Güterwagen | Sonderfahrzeuge | Unbestimmt | Gemischt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | lengthMm | 0/1200 | 0/49 | 0/125 | 0/740 | 0/1268 | 0/10 | 0/266 | 4/4 |
-| runningNumber | 592/1200 | 45/49 | 117/125 | 740/740 | 1268/1268 | 10/10 | 266/266 | 2/4 |
-| minRadiusMm | 916/1200 | 42/49 | 119/125 | 591/740 | 1268/1268 | 9/10 | 244/266 | 4/4 |
+| runningNumber | 583/1200 | 45/49 | 117/125 | 740/740 | 1268/1268 | 10/10 | 266/266 | 2/4 |
+| minRadiusMm | 906/1200 | 42/49 | 119/125 | 591/740 | 1268/1268 | 9/10 | 244/266 | 4/4 |
 | eras | 3/1200 | 0/49 | 0/125 | 0/839 | 5/1336 | 0/11 | 16/266 | 0/4 |
 | railways | 61/1200 | 5/49 | 24/125 | 99/839 | 82/1336 | 1/11 | 31/266 | 0/4 |
 | traction | 0/1200 | 0/49 | 0/125 | – | – | 0/1 | – | 0/2 |
-| powered | 672/1200 | 47/49 | 125/125 | – | – | 0/1 | – | 0/2 |
+| powered | 653/1200 | 47/49 | 125/125 | – | – | 0/1 | – | 0/2 |
 | decoder | 7/1200 | 3/49 | 0/50 | 1/12 | – | 0/2 | 0/1 | 0/2 |
 | functions | 581/760 | 32/35 | 23/25 | 11/11 | – | 2/2 | 1/1 | 1/2 |
 | setLengthMm | – | – | – | 0/99 | 0/68 | 0/1 | – | – |
@@ -76,25 +76,25 @@ Gültige Verweise: 917. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Vorbilder
 
-167 Baureihen, davon 0 ohne Modell. Potenzielle Dublettengruppen: 0.
+168 Baureihen, davon 0 ohne Modell. Potenzielle Dublettengruppen: 0.
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| aliases | 167 | 91 | 76 |
-| axleFormula | 167 | 167 | 0 |
-| lengthMm | 167 | 148 | 19 |
-| weightTonnes | 167 | 102 | 65 |
-| vmaxKmh | 167 | 153 | 14 |
-| builtFrom | 167 | 100 | 67 |
-| builtTo | 167 | 89 | 78 |
-| eras | 167 | 132 | 35 |
-| railways | 167 | 138 | 29 |
-| silhouette | 167 | 138 | 29 |
-| widthMm | 167 | 137 | 30 |
-| heightMm | 167 | 138 | 29 |
-| powerKw | 167 | 111 | 56 |
-| traction | 167 | 167 | 0 |
-| src | 167 | 167 | 0 |
+| aliases | 168 | 92 | 76 |
+| axleFormula | 168 | 168 | 0 |
+| lengthMm | 168 | 149 | 19 |
+| weightTonnes | 168 | 103 | 65 |
+| vmaxKmh | 168 | 154 | 14 |
+| builtFrom | 168 | 101 | 67 |
+| builtTo | 168 | 90 | 78 |
+| eras | 168 | 133 | 35 |
+| railways | 168 | 139 | 29 |
+| silhouette | 168 | 139 | 29 |
+| widthMm | 168 | 138 | 30 |
+| heightMm | 168 | 139 | 29 |
+| powerKw | 168 | 112 | 56 |
+| traction | 168 | 168 | 0 |
+| src | 168 | 168 | 0 |
 
 ## Prüfhinweise
 
@@ -133,7 +133,8 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-01-kurztender | 1 |
 | de-rail:br-01-witte | 12 |
 | de-rail:br-03 | 5 |
-| de-rail:br-101 | 19 |
+| de-rail:br-101 | 17 |
+| de-rail:br-101-met | 2 |
 | de-rail:br-103 | 6 |
 | de-rail:br-103-222 | 1 |
 | de-rail:br-103-lang | 12 |

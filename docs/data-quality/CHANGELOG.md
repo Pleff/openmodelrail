@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-18 · 21.12.2026
+
+[19 Modelle der Baureihe 101](DQ-18.md) extern geprüft. Zwei Verweise auf die neue Metropolitan-Variante präzisiert. Acht Geschwindigkeiten und eine Epoche korrigiert, 71 Modellangaben ergänzt. Eine Silhouette übernommen. Keine Erstverknüpfung oder Setaufteilung. 8.032 fehlende Modellfeldwerte (38 weniger als vorher, 1.136 weniger als zur Baseline). Unverändert 527 fehlende Vorbildwerte (187 mehr als zur Baseline bei 79 zusätzlichen Vorbildern).
+
 ## DQ-17 · 21.12.2026
 
 [22 Modelle der Baureihe 103](DQ-17.md) extern geprüft. 14 Verweise präzisiert, keine Erstverknüpfung oder Setaufteilung. Drei neue Vorbilder und vier neue Silhouetten. 75 ergänzte Modellangaben. 8.070 fehlende Modellfeldwerte (44 weniger als vorher, 1.098 weniger als zur Baseline). 527 fehlende Vorbildwerte (sieben weniger als vorher, 187 mehr als zur Baseline bei 78 zusätzlichen Vorbildern).

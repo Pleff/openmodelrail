@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.7",
+  "revision": "2026.12.21.8",
   "kind": "prototype-catalog",
   "id": "ch-at-rail",
   "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
@@ -67,6 +67,21 @@
       "type": "OTHER",
       "title": "DR-Baureihe 86 – technische Daten",
       "url": "https://de.wikipedia.org/wiki/DR-Baureihe_86"
+    },
+    "dq20-oebb": {
+      "type": "MANUFACTURER",
+      "title": "Märklin 39533 – ÖBB 52 3810",
+      "url": "https://www.modellbahnen-am-mierendorffplatz.de/service/neuheitenservice.html?file=files%2Fmam-uploads%2FNeuheiten%2F2025%2FM%C3%A4rklin+Neuheiten+2025.pdf#page=88"
+    },
+    "dq20-kabine": {
+      "type": "MANUFACTURER",
+      "title": "Fleischmann 715212 – ÖBB 52.3440 mit Kabinentender",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/715212-dampflokomotive-523440-obb.html"
+    },
+    "dq20-barren": {
+      "type": "OTHER",
+      "title": "Bundesbahnzeit – Barrenrahmen der 152.288",
+      "url": "https://www.bundesbahnzeit.de/seite.php?id=595&suchwort=152.288"
     }
   },
   "prototypes": [
@@ -2556,6 +2571,463 @@
         ]
       },
       "src": "dq19-technik",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:rh-52",
+      "code": "rh-52",
+      "class": "Rh 52",
+      "aliases": [
+        "ÖBB 52"
+      ],
+      "name": "ÖBB Reihe 52 mit Wannentender",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'E h2",
+      "lengthMm": 22975,
+      "vmaxKmh": 80,
+      "powerKw": 1192,
+      "weightTonnes": 84,
+      "eras": [
+        "III"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3100,
+        "heightMm": 4400,
+        "steam": {
+          "boilerDiameterMm": 1700,
+          "boilerCenterHeightMm": 2950,
+          "windDeflectors": "WITTE",
+          "domes": 2,
+          "tenderStyle": "TUB",
+          "locoFraction": 0.592
+        },
+        "wheels": [
+          {
+            "pos": 0.085745,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.198912,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.270729,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.342546,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.414363,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.486181,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.65593,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.734276,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.834385,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.912731,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#17191d",
+        "wheels": "#b02621",
+        "label": "ÖBB Schwarz mit roten Rädern"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 V24 H22 V14 H28 V24 H45 V22 A5 5 0 0 1 55 22 V24 H69 V22 A5 5 0 0 1 79 22 V24 H92 V14 H115 V44 Z M120 35 V21 H149 V26 H186 V35 Q186 44 177 44 H129 Q120 44 120 35 Z",
+        "detailPaths": [
+          "M96 18 H109 V28 H96 Z M14 41 H115 M120 41 H186 M9 42 H14 M186 42 H191",
+          "M16 21 H34 L36 32 H16 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 24.61,
+            "r": 3.37
+          },
+          {
+            "cx": 45.2,
+            "r": 5.55
+          },
+          {
+            "cx": 58.27,
+            "r": 5.55
+          },
+          {
+            "cx": 71.34,
+            "r": 5.55
+          },
+          {
+            "cx": 84.41,
+            "r": 5.55
+          },
+          {
+            "cx": 97.48,
+            "r": 5.55
+          },
+          {
+            "cx": 128.38,
+            "r": 3.96
+          },
+          {
+            "cx": 142.64,
+            "r": 3.96
+          },
+          {
+            "cx": 160.86,
+            "r": 3.96
+          },
+          {
+            "cx": 175.12,
+            "r": 3.96
+          }
+        ]
+      },
+      "src": "dq20-oebb",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:rh-52-kabinentender",
+      "code": "rh-52-kabinentender",
+      "class": "Rh 52 (Kabinentender)",
+      "aliases": [
+        "ÖBB 52.3440"
+      ],
+      "name": "ÖBB Reihe 52 mit Zugführerkabine im Wannentender",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'E h2",
+      "lengthMm": 22975,
+      "vmaxKmh": 80,
+      "powerKw": 1192,
+      "weightTonnes": 84,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3100,
+        "heightMm": 4400,
+        "steam": {
+          "boilerDiameterMm": 1700,
+          "boilerCenterHeightMm": 2950,
+          "windDeflectors": "WITTE",
+          "domes": 2,
+          "tenderStyle": "TUB",
+          "locoFraction": 0.592
+        },
+        "wheels": [
+          {
+            "pos": 0.085745,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.198912,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.270729,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.342546,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.414363,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.486181,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.65593,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.734276,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.834385,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.912731,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#17191d",
+        "wheels": "#b02621",
+        "label": "ÖBB Schwarz mit roten Rädern"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 V24 H22 V14 H28 V24 H45 V22 A5 5 0 0 1 55 22 V24 H69 V22 A5 5 0 0 1 79 22 V24 H92 V14 H115 V44 Z M120 35 V21 H149 V26 H153 V15 H169 V26 H186 V35 Q186 44 177 44 H129 Q120 44 120 35 Z",
+        "detailPaths": [
+          "M96 18 H109 V28 H96 Z M14 41 H115 M120 41 H186 M9 42 H14 M186 42 H191",
+          "M16 21 H34 L36 32 H16 Z",
+          "M156 18 H166 V24 H156 Z M153 26 V39 H169 V26"
+        ],
+        "wheels": [
+          {
+            "cx": 24.61,
+            "r": 3.37
+          },
+          {
+            "cx": 45.2,
+            "r": 5.55
+          },
+          {
+            "cx": 58.27,
+            "r": 5.55
+          },
+          {
+            "cx": 71.34,
+            "r": 5.55
+          },
+          {
+            "cx": 84.41,
+            "r": 5.55
+          },
+          {
+            "cx": 97.48,
+            "r": 5.55
+          },
+          {
+            "cx": 128.38,
+            "r": 3.96
+          },
+          {
+            "cx": 142.64,
+            "r": 3.96
+          },
+          {
+            "cx": 160.86,
+            "r": 3.96
+          },
+          {
+            "cx": 175.12,
+            "r": 3.96
+          }
+        ]
+      },
+      "src": "dq20-kabine",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:rh-152",
+      "code": "rh-152",
+      "class": "Rh 152",
+      "aliases": [
+        "ÖBB 152"
+      ],
+      "name": "ÖBB Reihe 152 mit Barrenrahmen und Giesl-Ejektor",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'E h2",
+      "lengthMm": 22975,
+      "vmaxKmh": 80,
+      "powerKw": 1192,
+      "weightTonnes": 84,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3100,
+        "heightMm": 4400,
+        "steam": {
+          "boilerDiameterMm": 1700,
+          "boilerCenterHeightMm": 2950,
+          "windDeflectors": "WITTE",
+          "domes": 2,
+          "tenderStyle": "TUB",
+          "locoFraction": 0.592
+        },
+        "wheels": [
+          {
+            "pos": 0.085745,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.198912,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.270729,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.342546,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.414363,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.486181,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.65593,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.734276,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.834385,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.912731,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#17191d",
+        "wheels": "#b02621",
+        "label": "ÖBB Schwarz mit roten Rädern"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 V24 H21 V18 H19 V14 H31 V18 H29 V24 H45 V22 A5 5 0 0 1 55 22 V24 H69 V22 A5 5 0 0 1 79 22 V24 H92 V14 H115 V44 Z M120 35 V21 H149 V26 H186 V35 Q186 44 177 44 H129 Q120 44 120 35 Z",
+        "detailPaths": [
+          "M96 18 H109 V28 H96 Z M14 41 H115 M120 41 H186 M9 42 H14 M186 42 H191",
+          "M16 21 H34 L36 32 H16 Z",
+          "M20 17 H30 M35 39 H90"
+        ],
+        "wheels": [
+          {
+            "cx": 24.61,
+            "r": 3.37
+          },
+          {
+            "cx": 45.2,
+            "r": 5.55
+          },
+          {
+            "cx": 58.27,
+            "r": 5.55
+          },
+          {
+            "cx": 71.34,
+            "r": 5.55
+          },
+          {
+            "cx": 84.41,
+            "r": 5.55
+          },
+          {
+            "cx": 97.48,
+            "r": 5.55
+          },
+          {
+            "cx": 128.38,
+            "r": 3.96
+          },
+          {
+            "cx": 142.64,
+            "r": 3.96
+          },
+          {
+            "cx": 160.86,
+            "r": 3.96
+          },
+          {
+            "cx": 175.12,
+            "r": 3.96
+          }
+        ]
+      },
+      "src": "dq20-barren",
       "certainty": "CONFIRMED"
     }
   ]

@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-20 · 21.12.2026
+
+[20 Artikelbelege](DQ-20.md#artikelbelege) sowie [Quellen zu Tendern, Generalreparatur, Rekonstruktion und Auslandsvarianten](DQ-20.md#technische-entscheidungen). [Quellenvergleich](DQ-20.md#offene-befunde) für 715212, 16521 und die Maße der 52.80.
+
 ## DQ-19 · 21.12.2026
 
 [19 Artikelbelege](DQ-19.md#artikelbelege) sowie [Quellen zu Laufachsen, Bremsen, Wasserkästen und Abmessungen](DQ-19.md#technische-entscheidungen). Zwei [abweichende Quellenangaben](DQ-19.md#offene-befunde) zur Geschwindigkeit und zur Schnittstelle.

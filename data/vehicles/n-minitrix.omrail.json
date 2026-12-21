@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.6",
+  "revision": "2026.12.21.8",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -7556,6 +7556,36 @@
       "type": "OTHER",
       "title": "Metropolitan – Zugbus, Bordcomputer, Loknummern und Auslieferung",
       "url": "https://de.wikipedia.org/wiki/Metropolitan"
+    },
+    "dq20-6884": {
+      "type": "OTHER",
+      "title": "Spurweite N – Minitrix 12325",
+      "url": "https://www.spurweite-n.de/ncontent/ndb/ndb-artdetails.asp?ID=453063095"
+    },
+    "dq20-basis": {
+      "type": "OTHER",
+      "title": "DR-Baureihe 52 – Grunddaten",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_52"
+    },
+    "dq20-radius-12325": {
+      "type": "OTHER",
+      "title": "DM-Toys – Minitrix 12325",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_12325.html"
+    },
+    "dq20-trix": {
+      "type": "MANUFACTURER",
+      "title": "Minitrix 16521 – 52 8154-8",
+      "url": "https://www.spielwarenbannert.at/upload/de-minitrix-nh2024-online.pdf#page=32"
+    },
+    "dq20-reko": {
+      "type": "OTHER",
+      "title": "DR-Baureihe 52.80 – Rekonstruktion",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_52.80"
+    },
+    "dq20-radius-16521": {
+      "type": "OTHER",
+      "title": "DM-Toys – Minitrix 16521",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_16521.html"
     }
   },
   "articles": [
@@ -9144,7 +9174,7 @@
       "name": "Dampflok Baureihe 52",
       "units": [
         {
-          "prototypeRef": "de-rail:br-52",
+          "prototypeRef": "de-rail:br-52-steifrahmentender",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -9155,21 +9185,29 @@
           ],
           "lengthMm": 143,
           "lighting": {
-            "headlights": "TRIPLE",
-            "rearLights": "DUAL_WHITE",
+            "headlights": "DUAL",
             "directional": true
           },
           "digital": {
             "decoder": "PREPARED",
-            "interface": "OWN"
-          }
+            "interface": "NEM651"
+          },
+          "runningNumber": "52 6884",
+          "powered": true,
+          "vmaxKmh": 80,
+          "minRadiusMm": 192
         }
       ],
       "src": "minitrix-neuheiten-2010",
       "prov": {
-        "units[0].digital.interface": "trix-12325",
+        "units[0].digital.interface": "trix-anleitung-12325",
         "units[0].digital.decoder": "trix-12325",
-        "units[0].lighting": "trix-12325"
+        "units[0].lighting": "trix-anleitung-12325",
+        "units[0].runningNumber": "dq20-6884",
+        "units[0].prototypeRef": "trix-12325",
+        "units[0].powered": "trix-12325",
+        "units[0].vmaxKmh": "dq20-basis",
+        "units[0].minRadiusMm": "dq20-radius-12325"
       },
       "docs": [
         "trix-anleitung-12325"
@@ -20087,7 +20125,7 @@
       "name": "Dampflokomotive Baureihe 52.80",
       "units": [
         {
-          "prototypeRef": "de-rail:br-52",
+          "prototypeRef": "de-rail:br-52-80",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -20098,7 +20136,10 @@
           ],
           "lengthMm": 145,
           "lighting": {
-            "technology": "LED"
+            "technology": "LED",
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -20254,7 +20295,11 @@
                 "role": "ANNOUNCEMENT"
               }
             ]
-          }
+          },
+          "runningNumber": "52 8154-8",
+          "powered": true,
+          "vmaxKmh": 80,
+          "minRadiusMm": 192
         }
       ],
       "src": "minitrix-neuheiten-2024",
@@ -20262,7 +20307,15 @@
         "units[0].digital.functions": "trix-anleitung-16521",
         "units[0].digital.protocols": "trix-16521",
         "units[0].digital.decoder": "trix-16521",
-        "units[0].eras": "minitrix-einzelrecherche"
+        "units[0].eras": "minitrix-einzelrecherche",
+        "units[0].runningNumber": "dq20-trix",
+        "units[0].prototypeRef": "trix-16521",
+        "units[0].powered": "trix-16521",
+        "units[0].vmaxKmh": "dq20-reko",
+        "units[0].minRadiusMm": "dq20-radius-16521",
+        "units[0].lighting.headlights": "trix-anleitung-16521",
+        "units[0].lighting.rearLights": "trix-anleitung-16521",
+        "units[0].lighting.directional": "trix-anleitung-16521"
       },
       "docs": [
         "trix-anleitung-16521"

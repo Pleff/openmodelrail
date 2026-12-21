@@ -560,3 +560,85 @@ test("DQ-19: BR 86 tank engines retain four coupled axles and distinct carrying 
   }
   assert.equal(profiles.size, 6);
 });
+
+const br52Cases: [string, string, string][] = [
+  ["39532", "52 1400", "de-rail:br-52-frostschutz"],
+  ["39530", "52 1530", "de-rail:br-52"],
+  ["39533", "52 3810", "ch-at-rail:rh-52"],
+  ["39535 12325", "52 6884", "de-rail:br-52-steifrahmentender"],
+  ["16521", "52 8154-8", "de-rail:br-52-80"],
+  ["715213 715293", "52 2606", "de-rail:br-52"],
+  ["7160037 7170037", "150.Y.3", "rail-plus:150-y"],
+  ["7160038 7170038", "52 5365", "de-rail:br-52"],
+  ["715212 715292", "52.3440", "ch-at-rail:rh-52-kabinentender"],
+  ["715214 715294", "52 5468-5", "de-rail:br-52-gr"],
+  ["7160001 7170001", "52 5354-7", "de-rail:br-52-gr"],
+  ["7160011 7170011", "152 288", "ch-at-rail:rh-152"],
+];
+
+test("DQ-20: distinguish BR 52, general repairs, reconstruction and foreign variants", () => {
+  const checked = new Set<string>();
+  for (const { articles, sources } of catalogs("vehicles")) {
+    for (const a of articles) {
+      const expected = br52Cases.find(([numbers]) => numbers.split(" ").includes(a.article));
+      if (!expected) continue;
+      const u = a.units[0];
+      assert.equal(u.runningNumber, expected[1], a.id);
+      assert.equal(u.prototypeRef, expected[2], a.id);
+      assert.equal(u.vmaxKmh, 80, a.id);
+      assert.equal(u.powered, true, a.id);
+      for (const field of ["runningNumber", "prototypeRef", "vmaxKmh", "powered"]) {
+        assert.ok(sources[a.prov["units[0]." + field]].url, a.id);
+      }
+      if (a.article === "16521") {
+        assert.equal(u.lighting.headlights, "TRIPLE");
+        assert.equal(u.lighting.rearLights, "DUAL_RED");
+        assert.equal(u.digital.functions.length, 29);
+      }
+      if (a.article === "39532") assert.deepEqual(u.railways, ["DRB"]);
+      if (a.article === "12325") {
+        assert.equal(u.digital.interface, "NEM651");
+        assert.deepEqual(u.lighting, { headlights: "DUAL", directional: true });
+      }
+      if (a.id.startsWith("n-fleischmann:")) {
+        assert.equal(u.digital.interface, "NEM651", a.id);
+        assert.equal(u.lighting.headlights, expected[2] === "de-rail:br-52-gr" ? "TRIPLE" : "DUAL", a.id);
+        if (u.railways.includes("ÖBB")) assert.deepEqual(u.eras, ["III", "IV"]);
+      }
+      checked.add(a.id);
+    }
+  }
+  assert.equal(checked.size, 20);
+});
+
+test("DQ-20: BR 52 tender geometry, deflectors and reconstruction survive visual resolution", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const articles = catalogs("vehicles").flatMap(c => c.articles);
+  const profile = (code: string) => prototypes.find(p => p.code === code);
+  assert.equal(profile("br-52-80").powerKw, 1177);
+  assert.equal(profile("br-52-gr").powerKw, 1192);
+  assert.ok(!profile("br-52").aliases.includes("BR 52.80"));
+  assert.notDeepEqual(profile("br-52-80").silhouette, profile("br-52-gr").silhouette);
+  assert.notDeepEqual(profile("rh-52").silhouette, profile("rh-52-kabinentender").silhouette);
+  assert.notDeepEqual(profile("rh-52").silhouette, profile("rh-152").silhouette);
+  for (const [numbers, , id] of br52Cases) {
+    const prototype = prototypes.find(p => p.id === id);
+    assert.ok(prototype.appearance && prototype.livery && prototype.silhouette.bodyPath, id);
+    assert.equal(prototype.silhouette.wheels.length, 10);
+    const wheels = prototype.appearance.wheels;
+    assert.equal(Math.round((wheels[5].pos - wheels[0].pos) * prototype.lengthMm), 9200);
+    for (const number of numbers.split(" ")) {
+      const article = articles.find(a => a.article === number);
+      const unit = article.units[0];
+      const visual = resolveVehicleVisual({ prototype, unit, article });
+      assert.ok(visual.isPrototypeSpecific, article.id);
+      assert.equal(visual.appearance.bodyStyle, "STEAM_TENDER");
+      assert.equal(visual.appearance.wheels?.filter(w => w.driven).length, 5);
+      assert.equal(visual.appearance.steam?.tenderStyle, unit.runningNumber === "52 6884" ? "BOX" : "TUB");
+      assert.equal(visual.appearance.steam?.windDeflectors, number === "39532" ? "NONE" : "WITTE");
+      if (number === "39532") assert.equal(visual.livery.body, "#373b3e");
+      if (id === "rail-plus:150-y") assert.equal(visual.livery.stripe, "#b02621");
+      assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, article.id);
+    }
+  }
+});

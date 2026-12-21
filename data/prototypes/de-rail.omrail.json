@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.7",
+  "revision": "2026.12.21.8",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -320,6 +320,31 @@
       "type": "MANUFACTURER",
       "title": "Roco 73026",
       "url": "https://www.roco.cc/rde/produkte/lokomotiven/dampflokomotiven/73026-dampflokomotive-86-261-drg.html"
+    },
+    "dq20-basis": {
+      "type": "OTHER",
+      "title": "DR-Baureihe 52 – Grunddaten",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_52"
+    },
+    "dq20-winter": {
+      "type": "MANUFACTURER",
+      "title": "Märklin 39532 – 52 1400",
+      "url": "https://www.modell-bahnhof.ospan.de/images/pdf%202024/2024%20M%C3%A4rkl.pdf#page=34"
+    },
+    "dq20-k4": {
+      "type": "MANUFACTURER",
+      "title": "Märklin 39535 – Steifrahmentender K4 T30",
+      "url": "https://www.modellbahnen-am-mierendorffplatz.de/service/neuheitenservice.html?file=files%2Fmam-uploads%2FNeuheiten%2F2026%2FM%C3%A4rklin+Neuheiten+2026.pdf#page=40"
+    },
+    "dq20-gr": {
+      "type": "MANUFACTURER",
+      "title": "Fleischmann 715214 – Generalreparatur im Raw Stendal",
+      "url": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/715214-dampflokomotive-br-52-gr-dr.html"
+    },
+    "dq20-reko": {
+      "type": "OTHER",
+      "title": "DR-Baureihe 52.80 – Rekonstruktion",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_52.80"
     }
   },
   "prototypes": [
@@ -814,10 +839,9 @@
       "code": "br-52",
       "class": "BR 52",
       "aliases": [
-        "52",
-        "BR 52.80"
+        "52"
       ],
-      "name": "Kriegslokomotive BR 52 (mit Wannentender)",
+      "name": "BR 52 mit Wannentender und Witte-Windleitblechen",
       "kind": "LOCO",
       "traction": "STEAM",
       "axleFormula": "1'E h2",
@@ -834,10 +858,8 @@
       ],
       "railways": [
         "DRB",
-        "DR",
         "DB",
-        "ÖBB",
-        "PKP"
+        "DR"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -849,61 +871,61 @@
           "windDeflectors": "WITTE",
           "domes": 2,
           "tenderStyle": "TUB",
-          "locoFraction": 0.61
+          "locoFraction": 0.592
         },
         "wheels": [
           {
-            "pos": 0.115,
+            "pos": 0.085745,
             "diameterMm": 850,
-            "spokes": true
+            "spokes": false
           },
           {
-            "pos": 0.2,
+            "pos": 0.198912,
             "diameterMm": 1400,
             "spokes": true,
             "driven": true
           },
           {
-            "pos": 0.275,
+            "pos": 0.270729,
             "diameterMm": 1400,
             "spokes": true,
             "driven": true
           },
           {
-            "pos": 0.35,
+            "pos": 0.342546,
             "diameterMm": 1400,
             "spokes": true,
             "driven": true
           },
           {
-            "pos": 0.425,
+            "pos": 0.414363,
             "diameterMm": 1400,
             "spokes": true,
             "driven": true
           },
           {
-            "pos": 0.5,
+            "pos": 0.486181,
             "diameterMm": 1400,
             "spokes": true,
             "driven": true
           },
           {
-            "pos": 0.69,
+            "pos": 0.65593,
             "diameterMm": 1000,
             "spokes": true
           },
           {
-            "pos": 0.745,
+            "pos": 0.734276,
             "diameterMm": 1000,
             "spokes": true
           },
           {
-            "pos": 0.855,
+            "pos": 0.834385,
             "diameterMm": 1000,
             "spokes": true
           },
           {
-            "pos": 0.91,
+            "pos": 0.912731,
             "diameterMm": 1000,
             "spokes": true
           }
@@ -918,59 +940,672 @@
       },
       "silhouette": {
         "viewBox": "0 0 200 60",
-        "bodyPath": "M 15 44 L 18 24 L 96 24 L 96 14 L 122 14 L 122 44 Z M 126 44 L 126 23 L 182 23 L 182 40 L 176 44 Z",
+        "bodyPath": "M14 44 V24 H22 V14 H28 V24 H45 V22 A5 5 0 0 1 55 22 V24 H69 V22 A5 5 0 0 1 79 22 V24 H92 V14 H115 V44 Z M120 35 V21 H149 V26 H186 V35 Q186 44 177 44 H129 Q120 44 120 35 Z",
         "detailPaths": [
-          "M 25 24 L 25 15 L 31 15 L 31 24",
-          "M 56 24 A 5 5 0 0 1 66 24",
-          "M 101 19 L 116 19 L 116 28 L 101 28 Z",
-          "M 15 44 L 184 44",
-          "M 9 42 L 15 42 M 182 42 L 190 42"
+          "M96 18 H109 V28 H96 Z M14 41 H115 M120 41 H186 M9 42 H14 M186 42 H191",
+          "M16 21 H34 L36 32 H16 Z"
         ],
         "wheels": [
           {
-            "cx": 26,
-            "r": 4
+            "cx": 24.61,
+            "r": 3.37
           },
           {
-            "cx": 42,
-            "r": 6
+            "cx": 45.2,
+            "r": 5.55
           },
           {
-            "cx": 56,
-            "r": 6
+            "cx": 58.27,
+            "r": 5.55
           },
           {
-            "cx": 70,
-            "r": 6
+            "cx": 71.34,
+            "r": 5.55
           },
           {
-            "cx": 84,
-            "r": 6
+            "cx": 84.41,
+            "r": 5.55
           },
           {
-            "cx": 98,
-            "r": 6
+            "cx": 97.48,
+            "r": 5.55
           },
           {
-            "cx": 136,
-            "r": 4.2
+            "cx": 128.38,
+            "r": 3.96
           },
           {
-            "cx": 146,
-            "r": 4.2
+            "cx": 142.64,
+            "r": 3.96
           },
           {
-            "cx": 162,
-            "r": 4.2
+            "cx": 160.86,
+            "r": 3.96
           },
           {
-            "cx": 172,
-            "r": 4.2
+            "cx": 175.12,
+            "r": 3.96
           }
         ]
       },
-      "src": "ref-facts",
+      "src": "dq20-basis",
+      "certainty": "CONFIRMED",
+      "note": "Grunddaten der deutschen Kriegsserie. Leistungs- und Masseangaben beziehen sich auf die Lok ohne Tender."
+    },
+    {
+      "id": "de-rail:br-52-frostschutz",
+      "code": "br-52-frostschutz",
+      "class": "BR 52 (Frostschutz)",
+      "aliases": [
+        "52 1400"
+      ],
+      "name": "BR 52 mit Frostschutzverkleidung ohne Windleitbleche",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'E h2",
+      "lengthMm": 22975,
+      "vmaxKmh": 80,
+      "powerKw": 1192,
+      "weightTonnes": 84,
+      "eras": [
+        "II"
+      ],
+      "railways": [
+        "DRB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3100,
+        "heightMm": 4400,
+        "steam": {
+          "boilerDiameterMm": 1700,
+          "boilerCenterHeightMm": 2950,
+          "windDeflectors": "NONE",
+          "domes": 2,
+          "tenderStyle": "TUB",
+          "locoFraction": 0.592
+        },
+        "wheels": [
+          {
+            "pos": 0.085745,
+            "diameterMm": 850,
+            "spokes": false
+          },
+          {
+            "pos": 0.198912,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.270729,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.342546,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.414363,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.486181,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.65593,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.734276,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.834385,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.912731,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#373b3e",
+        "roof": "#33373a",
+        "chassis": "#313538",
+        "wheels": "#383b3c",
+        "label": "Schwarzgrau, Kriegsanstrich"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 V24 H22 V14 H28 V24 H45 V22 A5 5 0 0 1 55 22 V24 H69 V22 A5 5 0 0 1 79 22 V24 H92 V14 H115 V44 Z M120 35 V21 H149 V26 H186 V35 Q186 44 177 44 H129 Q120 44 120 35 Z",
+        "detailPaths": [
+          "M96 18 H109 V28 H96 Z M14 41 H115 M120 41 H186 M9 42 H14 M186 42 H191",
+          "M32 44 V31 H41 V44 H32 M41 34 H92"
+        ],
+        "wheels": [
+          {
+            "cx": 24.61,
+            "r": 3.37
+          },
+          {
+            "cx": 45.2,
+            "r": 5.55
+          },
+          {
+            "cx": 58.27,
+            "r": 5.55
+          },
+          {
+            "cx": 71.34,
+            "r": 5.55
+          },
+          {
+            "cx": 84.41,
+            "r": 5.55
+          },
+          {
+            "cx": 97.48,
+            "r": 5.55
+          },
+          {
+            "cx": 128.38,
+            "r": 3.96
+          },
+          {
+            "cx": 142.64,
+            "r": 3.96
+          },
+          {
+            "cx": 160.86,
+            "r": 3.96
+          },
+          {
+            "cx": 175.12,
+            "r": 3.96
+          }
+        ]
+      },
+      "src": "dq20-winter",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "de-rail:br-52-steifrahmentender",
+      "code": "br-52-steifrahmentender",
+      "class": "BR 52 (K4 T30)",
+      "aliases": [
+        "52 6884"
+      ],
+      "name": "DB BR 52 mit vierachsigem Steifrahmentender K4 T30",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'E h2",
+      "lengthMm": 22975,
+      "vmaxKmh": 80,
+      "powerKw": 1192,
+      "weightTonnes": 84,
+      "eras": [
+        "III"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3100,
+        "heightMm": 4400,
+        "steam": {
+          "boilerDiameterMm": 1700,
+          "boilerCenterHeightMm": 2950,
+          "windDeflectors": "WITTE",
+          "domes": 2,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.592
+        },
+        "wheels": [
+          {
+            "pos": 0.085745,
+            "diameterMm": 850,
+            "spokes": false
+          },
+          {
+            "pos": 0.198912,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.270729,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.342546,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.414363,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.486181,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.65593,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.741545,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.827116,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.912731,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 V24 H22 V14 H28 V24 H45 V22 A5 5 0 0 1 55 22 V24 H69 V22 A5 5 0 0 1 79 22 V24 H92 V14 H115 V44 Z M120 44 V21 H186 V44 Z",
+        "detailPaths": [
+          "M96 18 H109 V28 H96 Z M14 41 H115 M120 41 H186 M9 42 H14 M186 42 H191",
+          "M16 21 H34 L36 32 H16 Z",
+          "M121 36 H185 M121 39 H185"
+        ],
+        "wheels": [
+          {
+            "cx": 24.61,
+            "r": 3.37
+          },
+          {
+            "cx": 45.2,
+            "r": 5.55
+          },
+          {
+            "cx": 58.27,
+            "r": 5.55
+          },
+          {
+            "cx": 71.34,
+            "r": 5.55
+          },
+          {
+            "cx": 84.41,
+            "r": 5.55
+          },
+          {
+            "cx": 97.48,
+            "r": 5.55
+          },
+          {
+            "cx": 128.38,
+            "r": 3.96
+          },
+          {
+            "cx": 143.96,
+            "r": 3.96
+          },
+          {
+            "cx": 159.54,
+            "r": 3.96
+          },
+          {
+            "cx": 175.12,
+            "r": 3.96
+          }
+        ]
+      },
+      "src": "dq20-k4",
+      "certainty": "CONFIRMED",
+      "note": "Der Steifrahmentender hat vier einzeln gelagerte Achsen. BOX beschreibt die äußere Form. Länge und Darstellung der Tenderachsen sind angenähert."
+    },
+    {
+      "id": "de-rail:br-52-gr",
+      "code": "br-52-gr",
+      "class": "BR 52 GR",
+      "aliases": [
+        "BR 52 Generalreparatur"
+      ],
+      "name": "DR BR 52 nach Generalreparatur im Raw Stendal",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'E h2",
+      "lengthMm": 22975,
+      "vmaxKmh": 80,
+      "powerKw": 1192,
+      "weightTonnes": 84,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3100,
+        "heightMm": 4400,
+        "steam": {
+          "boilerDiameterMm": 1700,
+          "boilerCenterHeightMm": 2950,
+          "windDeflectors": "WITTE",
+          "domes": 2,
+          "tenderStyle": "TUB",
+          "locoFraction": 0.592
+        },
+        "wheels": [
+          {
+            "pos": 0.085745,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.198912,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.270729,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.342546,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.414363,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.486181,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.65593,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.734276,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.834385,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.912731,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 V24 H22 V14 H28 V24 H45 V22 A5 5 0 0 1 55 22 V24 H69 V22 A5 5 0 0 1 79 22 V24 H92 V14 H115 V44 Z M120 35 V21 H149 V26 H186 V35 Q186 44 177 44 H129 Q120 44 120 35 Z",
+        "detailPaths": [
+          "M96 18 H109 V28 H96 Z M14 41 H115 M120 41 H186 M9 42 H14 M186 42 H191",
+          "M16 21 H34 L36 32 H16 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 24.61,
+            "r": 3.37
+          },
+          {
+            "cx": 45.2,
+            "r": 5.55
+          },
+          {
+            "cx": 58.27,
+            "r": 5.55
+          },
+          {
+            "cx": 71.34,
+            "r": 5.55
+          },
+          {
+            "cx": 84.41,
+            "r": 5.55
+          },
+          {
+            "cx": 97.48,
+            "r": 5.55
+          },
+          {
+            "cx": 128.38,
+            "r": 3.96
+          },
+          {
+            "cx": 142.64,
+            "r": 3.96
+          },
+          {
+            "cx": 160.86,
+            "r": 3.96
+          },
+          {
+            "cx": 175.12,
+            "r": 3.96
+          }
+        ]
+      },
+      "src": "dq20-gr",
+      "certainty": "CONFIRMED",
+      "builtFrom": 1959,
+      "note": "Generalreparatur unter Beibehaltung der Ordnungsnummer. Bauzeitangabe ab Beginn des Programms."
+    },
+    {
+      "id": "de-rail:br-52-80",
+      "code": "br-52-80",
+      "class": "BR 52.80",
+      "aliases": [
+        "52.80",
+        "BR 52.8",
+        "Reko 52"
+      ],
+      "name": "DR BR 52.80 mit Rekokessel und Mischvorwärmer",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'E h2",
+      "lengthMm": 22975,
+      "vmaxKmh": 80,
+      "powerKw": 1177,
+      "weightTonnes": 89.7,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3100,
+        "heightMm": 4500,
+        "steam": {
+          "boilerDiameterMm": 1700,
+          "boilerCenterHeightMm": 2950,
+          "windDeflectors": "WITTE",
+          "domes": 2,
+          "tenderStyle": "TUB",
+          "locoFraction": 0.592
+        },
+        "wheels": [
+          {
+            "pos": 0.085745,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.198912,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.270729,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.342546,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.414363,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.486181,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.65593,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.734276,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.834385,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.912731,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 V19 H21 V24 H22 V14 H28 V24 H45 V22 A5 5 0 0 1 55 22 V24 H69 V22 A5 5 0 0 1 79 22 V24 H92 V14 H115 V44 Z M120 35 V21 H149 V26 H186 V35 Q186 44 177 44 H129 Q120 44 120 35 Z",
+        "detailPaths": [
+          "M96 18 H109 V28 H96 Z M14 41 H115 M120 41 H186 M9 42 H14 M186 42 H191",
+          "M16 21 H34 L36 32 H16 Z",
+          "M15 22 H21 M31 33 H43 V39 H31 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 24.61,
+            "r": 3.37
+          },
+          {
+            "cx": 45.2,
+            "r": 5.55
+          },
+          {
+            "cx": 58.27,
+            "r": 5.55
+          },
+          {
+            "cx": 71.34,
+            "r": 5.55
+          },
+          {
+            "cx": 84.41,
+            "r": 5.55
+          },
+          {
+            "cx": 97.48,
+            "r": 5.55
+          },
+          {
+            "cx": 128.38,
+            "r": 3.96
+          },
+          {
+            "cx": 142.64,
+            "r": 3.96
+          },
+          {
+            "cx": 160.86,
+            "r": 3.96
+          },
+          {
+            "cx": 175.12,
+            "r": 3.96
+          }
+        ]
+      },
+      "src": "dq20-reko",
+      "certainty": "CONFIRMED",
+      "builtFrom": 1960,
+      "builtTo": 1967
     },
     {
       "id": "de-rail:br-86",

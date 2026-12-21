@@ -86,3 +86,7 @@ Die MET-Ausrüstung an den Betriebsnummern 101 124, 126, 130 und 131 erkennen. E
 ## DQ-19 · Baureihe 86
 
 Vor der Zuordnung die ursprüngliche Ordnungsnummer ermitteln. Länge, Laufachsbremsen und Lenkgestelle änderten sich an unterschiedlichen Nummerngrenzen. Bei späteren Betriebszuständen die sichtbaren Laufräder und Fenster separat belegen. ÖBB 86.453 der österreichischen Reihe zuordnen. [Beispiele](DQ-19.md#technische-entscheidungen)
+
+## DQ-20 · Baureihe 52
+
+Die Nummern 52 8001 bis 8200 der DR kennzeichnen die Rekonstruktion. Die GR behielt die Ordnungsnummer. Vor einer Zuordnung Betreiber, Tender, Vorlauf und Betriebszustand prüfen. Die ÖBB-Reihe 152 trägt einen Barrenrahmen. Bei der SNCF gehört die 150 Y zur BR 52. [Beispiele](DQ-20.md#technische-entscheidungen)

@@ -70,7 +70,11 @@
 
 ## DQ-20
 
-16 Verweise auf de-rail:br-52 prüfen (zwei Minitrix, zehn Fleischmann, vier Märklin). Ursprungsausführung, Rekonstruktion und ausländische Umbauten anhand der Betriebsnummern unterscheiden. Tenderbauart, Windleitbleche, Betreiber und alle drei visuellen Felder prüfen. Unverknüpfte Artikel einbeziehen.
+[DQ-20 abgeschlossen](DQ-20.md). [Quellenabweichungen und Prüflücken](DQ-20.md#offene-befunde) betreffen unter anderem die BR 52.80, den K4 T30 und vier fehlende Mindestradien.
+
+## DQ-21
+
+16 Verweise auf de-rail:br-120 prüfen (sieben Minitrix, acht Fleischmann und ein Märklin-Artikel). Vorserie 120.0, Serie 120.1 und Nahverkehrsumbau 120.2 anhand von Betriebsnummer, Ausrüstung und Betriebszustand unterscheiden. DR-Dieselloks der Baureihe 120 ausschließen. Unverknüpfte Artikel und alle drei visuellen Felder einbeziehen.
 
 ## DQ-02
 
@@ -78,7 +82,7 @@
 
 ## DQ-03
 
-**Abdeckung und Klassifikation.** 1.967 Artikel ohne Verweis, darunter 314 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
+**Abdeckung und Klassifikation.** 1.963 Artikel ohne Verweis, darunter 310 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
 
 ## DQ-01
 

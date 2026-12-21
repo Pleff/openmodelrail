@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.7",
+  "revision": "2026.12.21.8",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6655,6 +6655,11 @@
       "type": "OTHER",
       "title": "Modellbahninfo – Laufgestelle, Bremsen, Maße und ÖBB 86.453",
       "url": "https://modellbahninfo.org/modelle-20190401-02/"
+    },
+    "dq20-basis": {
+      "type": "OTHER",
+      "title": "DR-Baureihe 52 – Grunddaten",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_52"
     }
   },
   "articles": [
@@ -7078,11 +7083,11 @@
       "name": "Dampflokomotive Baureihe 52",
       "units": [
         {
-          "prototypeRef": "de-rail:br-52",
+          "prototypeRef": "de-rail:br-52-frostschutz",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
-            "DR"
+            "DRB"
           ],
           "eras": [
             "II"
@@ -7092,7 +7097,8 @@
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "DUAL",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -7102,10 +7108,21 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "52 1400",
+          "powered": true,
+          "vmaxKmh": 80
         }
       ],
-      "src": "maerklin-39532"
+      "src": "maerklin-39532",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39532",
+        "units[0].prototypeRef": "maerklin-39532",
+        "units[0].powered": "maerklin-39532",
+        "units[0].vmaxKmh": "dq20-basis",
+        "units[0].railways": "maerklin-39532",
+        "units[0].lighting.technology": "maerklin-39532"
+      }
     },
     {
       "id": "h0-maerklin:39662",
@@ -8560,7 +8577,8 @@
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "DUAL",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -8570,10 +8588,20 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "52 1530",
+          "powered": true,
+          "vmaxKmh": 80
         }
       ],
-      "src": "maerklin-39530"
+      "src": "maerklin-39530",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39530",
+        "units[0].prototypeRef": "maerklin-39530",
+        "units[0].powered": "maerklin-39530",
+        "units[0].vmaxKmh": "dq20-basis",
+        "units[0].lighting.technology": "maerklin-39530"
+      }
     },
     {
       "id": "h0-maerklin:39533",
@@ -8581,7 +8609,7 @@
       "name": "Dampflokomotive Baureihe 52",
       "units": [
         {
-          "prototypeRef": "de-rail:br-52",
+          "prototypeRef": "ch-at-rail:rh-52",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -8595,7 +8623,8 @@
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "DUAL",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -8605,10 +8634,20 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "52 3810",
+          "powered": true,
+          "vmaxKmh": 80
         }
       ],
-      "src": "maerklin-39533"
+      "src": "maerklin-39533",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39533",
+        "units[0].prototypeRef": "maerklin-39533",
+        "units[0].powered": "maerklin-39533",
+        "units[0].vmaxKmh": "dq20-basis",
+        "units[0].lighting.technology": "maerklin-39533"
+      }
     },
     {
       "id": "h0-maerklin:39535",
@@ -8616,7 +8655,7 @@
       "name": "Dampflokomotive Baureihe 52",
       "units": [
         {
-          "prototypeRef": "de-rail:br-52",
+          "prototypeRef": "de-rail:br-52-steifrahmentender",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -8630,7 +8669,8 @@
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "DUAL",
-            "directional": true
+            "directional": true,
+            "technology": "LED"
           },
           "digital": {
             "decoder": "INSTALLED",
@@ -8640,10 +8680,20 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "52 6884",
+          "powered": true,
+          "vmaxKmh": 80
         }
       ],
-      "src": "maerklin-39535"
+      "src": "maerklin-39535",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39535",
+        "units[0].prototypeRef": "maerklin-39535",
+        "units[0].powered": "maerklin-39535",
+        "units[0].vmaxKmh": "dq20-basis",
+        "units[0].lighting.technology": "maerklin-39535"
+      }
     },
     {
       "id": "h0-maerklin:39539",

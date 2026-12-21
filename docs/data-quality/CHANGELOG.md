@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-20 · 21.12.2026
+
+[20 Modelle der Baureihe 52](DQ-20.md) extern geprüft. 13 Artikel korrigiert oder präzisiert, 115 Einheitsfelder einschließlich Unterfeldern ergänzt. Vier Erstverknüpfungen, acht zusätzliche Vorbilder mit Silhouetten, keine Sets. Drei Quellenabweichungen dokumentiert. 7.946 fehlende Modellfeldwerte (48 weniger als vorher, 1.222 weniger als zur Baseline). 550 fehlende Vorbildwerte (13 mehr als vorher, 210 mehr als zur Baseline bei 92 zusätzlichen Vorbildern).
+
 ## DQ-19 · 21.12.2026
 
 [19 Modelle der Baureihe 86](DQ-19.md) extern geprüft. 13 Artikel korrigiert oder präzisiert, 47 Einheitsfelder ergänzt. Zwei Erstverknüpfungen, fünf zusätzliche Vorbilder mit Silhouetten, keine Sets. Zwei offene Quellenkonflikte. 7.994 fehlende Modellfeldwerte (38 weniger als vorher, 1.174 weniger als zur Baseline). 537 fehlende Vorbildwerte (zehn mehr als vorher, 197 mehr als zur Baseline bei 84 zusätzlichen Vorbildern).

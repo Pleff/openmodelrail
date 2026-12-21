@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.6",
+  "revision": "2026.12.21.7",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6650,6 +6650,11 @@
       "kind": "PRODUCT_PAGE",
       "title": "Schmidt – Märklin 39479, Betriebsnummer 101 127-9",
       "url": "https://www.schmidt-wissen.de/maerklin-39479-db-ag-ellok-br-101-werbelok-100-jahre-br-01-ep-6-mfx-decoder-sound"
+    },
+    "dq19-technik": {
+      "type": "OTHER",
+      "title": "Modellbahninfo – Laufgestelle, Bremsen, Maße und ÖBB 86.453",
+      "url": "https://modellbahninfo.org/modelle-20190401-02/"
     }
   },
   "articles": [
@@ -7430,7 +7435,7 @@
       "name": "Dampflokomotive Baureihe 86",
       "units": [
         {
-          "prototypeRef": "de-rail:br-86",
+          "prototypeRef": "de-rail:br-86-scheibe-vorn",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -7455,10 +7460,19 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "86 507",
+          "powered": true,
+          "vmaxKmh": 80
         }
       ],
-      "src": "maerklin-37086"
+      "src": "maerklin-37086",
+      "prov": {
+        "units[0].runningNumber": "maerklin-37086",
+        "units[0].prototypeRef": "maerklin-37086",
+        "units[0].powered": "maerklin-37086",
+        "units[0].vmaxKmh": "dq19-technik"
+      }
     },
     {
       "id": "h0-maerklin:37149",
@@ -9476,7 +9490,7 @@
       "name": "Dampflokomotive Baureihe 86",
       "units": [
         {
-          "prototypeRef": "de-rail:br-86",
+          "prototypeRef": "de-rail:br-86-scheibe-hinten",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -9501,10 +9515,19 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "86 1360-6",
+          "powered": true,
+          "vmaxKmh": 80
         }
       ],
-      "src": "maerklin-37087"
+      "src": "maerklin-37087",
+      "prov": {
+        "units[0].runningNumber": "maerklin-37087",
+        "units[0].prototypeRef": "maerklin-37087",
+        "units[0].powered": "maerklin-37087",
+        "units[0].vmaxKmh": "dq19-technik"
+      }
     },
     {
       "id": "h0-maerklin:37088",
@@ -9536,10 +9559,19 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "086 795-2",
+          "powered": true,
+          "vmaxKmh": 80
         }
       ],
-      "src": "maerklin-37088"
+      "src": "maerklin-37088",
+      "prov": {
+        "units[0].runningNumber": "maerklin-37088",
+        "units[0].prototypeRef": "maerklin-37088",
+        "units[0].powered": "maerklin-37088",
+        "units[0].vmaxKmh": "dq19-technik"
+      }
     },
     {
       "id": "h0-maerklin:37244",

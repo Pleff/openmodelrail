@@ -82,3 +82,7 @@ E 03 und 103 001 bis 004 gehören zur Vorserie. Die langen Führerstände beginn
 ## DQ-18 · Baureihe 101
 
 Die MET-Ausrüstung an den Betriebsnummern 101 124, 126, 130 und 131 erkennen. Eine verkehrsrote Lok kann ebenfalls zur MET-Gruppe gehören. Die zeitabhängige Geschwindigkeitsbegrenzung der übrigen Loks an der Einheit erfassen und die Werbefarbe auf den dargestellten Zeitpunkt beziehen. [Beispiele](DQ-18.md#technische-entscheidungen)
+
+## DQ-19 · Baureihe 86
+
+Vor der Zuordnung die ursprüngliche Ordnungsnummer ermitteln. Länge, Laufachsbremsen und Lenkgestelle änderten sich an unterschiedlichen Nummerngrenzen. Bei späteren Betriebszuständen die sichtbaren Laufräder und Fenster separat belegen. ÖBB 86.453 der österreichischen Reihe zuordnen. [Beispiele](DQ-19.md#technische-entscheidungen)

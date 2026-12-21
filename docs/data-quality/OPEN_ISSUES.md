@@ -66,7 +66,11 @@
 
 ## DQ-19
 
-17 Verweise auf de-rail:br-86 prüfen, davon 14 Fleischmann und drei Märklin. Betriebsnummern, Betreiber, Wasserkästen und Unterschiede zwischen Regel- und Übergangsausführung abgleichen. Weitere unverknüpfte Modelle und die drei visuellen Felder einbeziehen.
+[DQ-19 abgeschlossen](DQ-19.md). Die Zulassung von 86 261 und die Schnittstelle von Fleischmann 708702 bleiben [offen](DQ-19.md#offene-befunde).
+
+## DQ-20
+
+16 Verweise auf de-rail:br-52 prüfen (zwei Minitrix, zehn Fleischmann, vier Märklin). Ursprungsausführung, Rekonstruktion und ausländische Umbauten anhand der Betriebsnummern unterscheiden. Tenderbauart, Windleitbleche, Betreiber und alle drei visuellen Felder prüfen. Unverknüpfte Artikel einbeziehen.
 
 ## DQ-02
 
@@ -74,7 +78,7 @@
 
 ## DQ-03
 
-**Abdeckung und Klassifikation.** 1.979 Artikel ohne Verweis, darunter 326 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
+**Abdeckung und Klassifikation.** 1.967 Artikel ohne Verweis, darunter 314 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
 
 ## DQ-01
 

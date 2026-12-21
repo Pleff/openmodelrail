@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-19 · 21.12.2026
+
+[19 Artikelbelege](DQ-19.md#artikelbelege) sowie [Quellen zu Laufachsen, Bremsen, Wasserkästen und Abmessungen](DQ-19.md#technische-entscheidungen). Zwei [abweichende Quellenangaben](DQ-19.md#offene-befunde) zur Geschwindigkeit und zur Schnittstelle.
+
 ## DQ-18 · 21.12.2026
 
 [19 Artikelbelege](DQ-18.md#artikelbelege) sowie [Quellen zu Maßen, Geschwindigkeiten und MET-Ausrüstung](DQ-18.md#technische-entscheidungen). Die ursprüngliche Geschwindigkeit der Baureihe und den Betriebszustand der einzelnen Lok getrennt prüfen.

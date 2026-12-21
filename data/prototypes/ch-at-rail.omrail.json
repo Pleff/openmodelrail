@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.4",
+  "revision": "2026.12.21.7",
   "kind": "prototype-catalog",
   "id": "ch-at-rail",
   "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
@@ -57,6 +57,16 @@
       "type": "OTHER",
       "title": "SBB Cargo – Re 421, Höchstgeschwindigkeit CH und D",
       "url": "https://www.sbbcargo.com/content/dam/internet/cargo/downloads/de/angebot/rollmaterial/Broschuere_AssetManagement.pdf.sbbdownload.pdf#page=4"
+    },
+    "dq19-technik": {
+      "type": "OTHER",
+      "title": "Modellbahninfo – Laufgestelle, Bremsen, Maße und ÖBB 86.453",
+      "url": "https://modellbahninfo.org/modelle-20190401-02/"
+    },
+    "dq19-masse": {
+      "type": "OTHER",
+      "title": "DR-Baureihe 86 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_86"
     }
   },
   "prototypes": [
@@ -2429,6 +2439,123 @@
         ]
       },
       "src": "dq16-cargo",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "ch-at-rail:rh-86",
+      "code": "rh-86",
+      "class": "Rh 86",
+      "aliases": [
+        "ÖBB 86",
+        "86.453"
+      ],
+      "name": "ÖBB Reihe 86 im Zustand der 86.453",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D1' h2t",
+      "lengthMm": 13920,
+      "vmaxKmh": 80,
+      "powerKw": 758,
+      "weightTonnes": 88.5,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "widthMm": 3050,
+        "heightMm": 4165,
+        "steam": {
+          "boilerDiameterMm": 1500,
+          "boilerCenterHeightMm": 2780,
+          "windDeflectors": "NONE",
+          "domes": 4,
+          "tenderStyle": "NONE",
+          "locoFraction": 1
+        },
+        "wheels": [
+          {
+            "pos": 0.130029,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.31681,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.438937,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.561063,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.68319,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.869971,
+            "diameterMm": 850,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#17191d",
+        "wheels": "#b02621",
+        "label": "ÖBB Schwarz mit roten Rädern"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M32 44 L36 24 H44 V14 H50 V24 H58 V20 H60 v-2 a4 4 0 0 1 8 0 v2 H74 v-2 a4 4 0 0 1 8 0 v2 H88 v-2 a4 4 0 0 1 8 0 v2 H102 v-2 a4 4 0 0 1 8 0 v2 H116 V14 H146 V22 H164 V44 Z",
+        "detailPaths": [
+          "M121 19 h8 v9 h-8 Z M132 19 h8 v9 h-8 Z",
+          "M32 44 H166 M26 42 H32 M164 42 H172",
+          "M56 35 V26 H116 V40 H87 v-3 q0 -2 -2 -2 H56"
+        ],
+        "wheels": [
+          {
+            "cx": 44.98,
+            "r": 4.46
+          },
+          {
+            "cx": 72.25,
+            "r": 7.34
+          },
+          {
+            "cx": 90.08,
+            "r": 7.34
+          },
+          {
+            "cx": 107.92,
+            "r": 7.34
+          },
+          {
+            "cx": 125.75,
+            "r": 7.34
+          },
+          {
+            "cx": 153.02,
+            "r": 4.46
+          }
+        ]
+      },
+      "src": "dq19-technik",
       "certainty": "CONFIRMED"
     }
   ]

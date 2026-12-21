@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.6",
+  "revision": "2026.12.21.7",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -285,6 +285,41 @@
       "type": "OTHER",
       "title": "Metropolitan – Zugbus, Bordcomputer, Loknummern und Auslieferung",
       "url": "https://de.wikipedia.org/wiki/Metropolitan"
+    },
+    "dq19-technik": {
+      "type": "OTHER",
+      "title": "Modellbahninfo – Laufgestelle, Bremsen, Maße und ÖBB 86.453",
+      "url": "https://modellbahninfo.org/modelle-20190401-02/"
+    },
+    "dq19-sem": {
+      "type": "OTHER",
+      "title": "Sächsisches Eisenbahnmuseum – 86 001 und Laufachsbremsen",
+      "url": "https://www.sem-chemnitz.de/fahrzeuge/dampflok-86-001/"
+    },
+    "dq19-masse": {
+      "type": "OTHER",
+      "title": "DR-Baureihe 86 – technische Daten",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_86"
+    },
+    "dq19-37086": {
+      "type": "OTHER",
+      "title": "Märklin Store Stuttgart 37086",
+      "url": "https://maerklin-store-stuttgart.mhi.de/maerklin-br-86-37086"
+    },
+    "dq19-37087": {
+      "type": "MANUFACTURER",
+      "title": "Märklin 37087",
+      "url": "https://www.maerklin.de/de/produkte/details/article/37087"
+    },
+    "dq19-37088": {
+      "type": "MANUFACTURER",
+      "title": "Märklin 37088",
+      "url": "https://www.maerklin.de/de/produkte/details/article/37088"
+    },
+    "dq19-73026": {
+      "type": "MANUFACTURER",
+      "title": "Roco 73026",
+      "url": "https://www.roco.cc/rde/produkte/lokomotiven/dampflokomotiven/73026-dampflokomotive-86-261-drg.html"
     }
   },
   "prototypes": [
@@ -942,18 +977,17 @@
       "code": "br-86",
       "class": "BR 86",
       "aliases": [
-        "86"
+        "86",
+        "BR 086"
       ],
-      "name": "Nebenbahn-Tenderlokomotive BR 86",
+      "name": "BR 86 mit Krauss-Helmholtz-Lenkgestellen und Speichenlaufrädern",
       "kind": "LOCO",
       "traction": "STEAM",
       "axleFormula": "1'D1' h2t",
-      "lengthMm": 13900,
+      "lengthMm": 13920,
       "vmaxKmh": 80,
       "powerKw": 758,
-      "weightTonnes": 86,
-      "builtFrom": 1928,
-      "builtTo": 1943,
+      "weightTonnes": 88.5,
       "eras": [
         "II",
         "III",
@@ -962,53 +996,52 @@
       "railways": [
         "DRG",
         "DB",
-        "DR",
-        "ÖBB"
+        "DR"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TANK",
-        "widthMm": 3100,
-        "heightMm": 4260,
+        "widthMm": 3050,
+        "heightMm": 4165,
         "steam": {
-          "boilerDiameterMm": 1600,
+          "boilerDiameterMm": 1500,
           "boilerCenterHeightMm": 2780,
           "windDeflectors": "NONE",
-          "domes": 2,
+          "domes": 4,
           "tenderStyle": "NONE",
           "locoFraction": 1
         },
         "wheels": [
           {
-            "pos": 0.13,
+            "pos": 0.130029,
             "diameterMm": 850,
             "spokes": true
           },
           {
-            "pos": 0.27,
+            "pos": 0.31681,
             "diameterMm": 1400,
             "spokes": true,
             "driven": true
           },
           {
-            "pos": 0.417,
+            "pos": 0.438937,
             "diameterMm": 1400,
             "spokes": true,
             "driven": true
           },
           {
-            "pos": 0.563,
+            "pos": 0.561063,
             "diameterMm": 1400,
             "spokes": true,
             "driven": true
           },
           {
-            "pos": 0.71,
+            "pos": 0.68319,
             "diameterMm": 1400,
             "spokes": true,
             "driven": true
           },
           {
-            "pos": 0.86,
+            "pos": 0.869971,
             "diameterMm": 850,
             "spokes": true
           }
@@ -1023,42 +1056,508 @@
       },
       "silhouette": {
         "viewBox": "0 0 200 60",
-        "bodyPath": "M 32 44 L 36 24 L 62 24 L 62 20 L 116 20 L 116 14 L 146 14 L 146 22 L 164 22 L 164 44 Z",
+        "bodyPath": "M32 44 L36 24 H44 V14 H50 V24 H58 V20 H60 v-2 a4 4 0 0 1 8 0 v2 H74 v-2 a4 4 0 0 1 8 0 v2 H88 v-2 a4 4 0 0 1 8 0 v2 H102 v-2 a4 4 0 0 1 8 0 v2 H116 V14 H146 V22 H164 V44 Z",
         "detailPaths": [
-          "M 44 24 L 44 15 L 50 15 L 50 24",
-          "M 76 20 A 5 5 0 0 1 86 20",
-          "M 122 19 L 138 19 L 138 28 L 122 28 Z",
-          "M 32 44 L 166 44",
-          "M 26 42 L 32 42 M 164 42 L 172 42"
+          "M121 19 h8 v9 h-8 Z M132 19 h8 v9 h-8 Z",
+          "M32 44 H166 M26 42 H32 M164 42 H172",
+          "M56 35 V26 H116 V40 H87 v-3 q0 -2 -2 -2 H56"
         ],
         "wheels": [
           {
-            "cx": 46,
-            "r": 4
+            "cx": 44.98,
+            "r": 4.46
           },
           {
-            "cx": 66,
-            "r": 6.2
+            "cx": 72.25,
+            "r": 7.34
           },
           {
-            "cx": 82,
-            "r": 6.2
+            "cx": 90.08,
+            "r": 7.34
           },
           {
-            "cx": 98,
-            "r": 6.2
+            "cx": 107.92,
+            "r": 7.34
           },
           {
-            "cx": 114,
-            "r": 6.2
+            "cx": 125.75,
+            "r": 7.34
           },
           {
-            "cx": 138,
-            "r": 4
+            "cx": 153.02,
+            "r": 4.46
           }
         ]
       },
-      "src": "ref-facts",
+      "src": "dq19-technik",
+      "certainty": "CONFIRMED",
+      "builtTo": 1943,
+      "note": "Die Baureihe entstand 1928 bis 1943. Dieses Profil beschreibt die spätere Ausführung mit Speichenlaufrädern im dargestellten Betriebszustand. Die Dienstmasse ist ein Baureihenwert."
+    },
+    {
+      "id": "de-rail:br-86-frueh",
+      "code": "br-86-frueh",
+      "class": "BR 86 (frühe Serie)",
+      "aliases": [
+        "86 mit ungebremsten Laufachsen"
+      ],
+      "name": "BR 86 mit ungebremsten Bisselachsen und 13.820 mm Länge über Puffer",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D1' h2t",
+      "lengthMm": 13820,
+      "vmaxKmh": 70,
+      "powerKw": 758,
+      "weightTonnes": 88.5,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DRG",
+        "DB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "widthMm": 3050,
+        "heightMm": 4165,
+        "steam": {
+          "boilerDiameterMm": 1500,
+          "boilerCenterHeightMm": 2780,
+          "windDeflectors": "NONE",
+          "domes": 4,
+          "tenderStyle": "NONE",
+          "locoFraction": 1
+        },
+        "wheels": [
+          {
+            "pos": 0.127352,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.315485,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.438495,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.561505,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.684515,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.872648,
+            "diameterMm": 850,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M32 44 L36 24 H44 V14 H50 V24 H58 V20 H60 v-2 a4 4 0 0 1 8 0 v2 H74 v-2 a4 4 0 0 1 8 0 v2 H88 v-2 a4 4 0 0 1 8 0 v2 H102 v-2 a4 4 0 0 1 8 0 v2 H116 V14 H146 V22 H164 V44 Z",
+        "detailPaths": [
+          "M121 19 h8 v9 h-8 Z M132 19 h8 v9 h-8 Z",
+          "M32 44 H166 M26 42 H32 M164 42 H172",
+          "M56 40 V26 H116 V40 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 44.59,
+            "r": 4.49
+          },
+          {
+            "cx": 72.06,
+            "r": 7.4
+          },
+          {
+            "cx": 90.02,
+            "r": 7.4
+          },
+          {
+            "cx": 107.98,
+            "r": 7.4
+          },
+          {
+            "cx": 125.94,
+            "r": 7.4
+          },
+          {
+            "cx": 153.41,
+            "r": 4.49
+          }
+        ]
+      },
+      "src": "dq19-sem",
+      "certainty": "CONFIRMED",
+      "builtFrom": 1928
+    },
+    {
+      "id": "de-rail:br-86-bissel-gebremst",
+      "code": "br-86-bissel-gebremst",
+      "class": "BR 86 (gebremste Bisselachsen)",
+      "aliases": [
+        "86 mit gebremsten Bisselachsen"
+      ],
+      "name": "BR 86 mit gebremsten Bisselachsen und kurzem Wasserkastenausschnitt",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D1' h2t",
+      "lengthMm": 13920,
+      "vmaxKmh": 80,
+      "powerKw": 758,
+      "weightTonnes": 88.5,
+      "eras": [
+        "II"
+      ],
+      "railways": [
+        "DRG"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "widthMm": 3050,
+        "heightMm": 4165,
+        "steam": {
+          "boilerDiameterMm": 1500,
+          "boilerCenterHeightMm": 2780,
+          "windDeflectors": "NONE",
+          "domes": 4,
+          "tenderStyle": "NONE",
+          "locoFraction": 1
+        },
+        "wheels": [
+          {
+            "pos": 0.130029,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.31681,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.438937,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.561063,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.68319,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.869971,
+            "diameterMm": 850,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M32 44 L36 24 H44 V14 H50 V24 H58 V20 H60 v-2 a4 4 0 0 1 8 0 v2 H74 v-2 a4 4 0 0 1 8 0 v2 H88 v-2 a4 4 0 0 1 8 0 v2 H102 v-2 a4 4 0 0 1 8 0 v2 H116 V14 H146 V22 H164 V44 Z",
+        "detailPaths": [
+          "M121 19 h8 v9 h-8 Z M132 19 h8 v9 h-8 Z",
+          "M32 44 H166 M26 42 H32 M164 42 H172",
+          "M56 35 V26 H116 V40 H69 v-3 q0 -2 -2 -2 H56"
+        ],
+        "wheels": [
+          {
+            "cx": 44.98,
+            "r": 4.46
+          },
+          {
+            "cx": 72.25,
+            "r": 7.34
+          },
+          {
+            "cx": 90.08,
+            "r": 7.34
+          },
+          {
+            "cx": 107.92,
+            "r": 7.34
+          },
+          {
+            "cx": 125.75,
+            "r": 7.34
+          },
+          {
+            "cx": 153.02,
+            "r": 4.46
+          }
+        ]
+      },
+      "src": "dq19-73026",
+      "certainty": "CONFIRMED",
+      "note": "Zustand der 86 261. Die Geschwindigkeit folgt dem Sächsischen Eisenbahnmuseum für gebremste Laufachsen ab 86 234."
+    },
+    {
+      "id": "de-rail:br-86-scheibe-vorn",
+      "code": "br-86-scheibe-vorn",
+      "class": "BR 86 (Scheibenrad vorn)",
+      "aliases": [
+        "86 507"
+      ],
+      "name": "DB 86 507 mit Scheibenrad am Vorlauf",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D1' h2t",
+      "lengthMm": 13920,
+      "vmaxKmh": 80,
+      "powerKw": 758,
+      "weightTonnes": 88.5,
+      "eras": [
+        "III"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "widthMm": 3050,
+        "heightMm": 4165,
+        "steam": {
+          "boilerDiameterMm": 1500,
+          "boilerCenterHeightMm": 2780,
+          "windDeflectors": "NONE",
+          "domes": 4,
+          "tenderStyle": "NONE",
+          "locoFraction": 1
+        },
+        "wheels": [
+          {
+            "pos": 0.130029,
+            "diameterMm": 850,
+            "spokes": false
+          },
+          {
+            "pos": 0.31681,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.438937,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.561063,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.68319,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.869971,
+            "diameterMm": 850,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M32 44 L36 24 H44 V14 H50 V24 H58 V20 H60 v-2 a4 4 0 0 1 8 0 v2 H74 v-2 a4 4 0 0 1 8 0 v2 H88 v-2 a4 4 0 0 1 8 0 v2 H102 v-2 a4 4 0 0 1 8 0 v2 H116 V14 H146 V22 H164 V44 Z",
+        "detailPaths": [
+          "M121 19 h8 v9 h-8 Z M132 19 h8 v9 h-8 Z",
+          "M32 44 H166 M26 42 H32 M164 42 H172",
+          "M56 35 V26 H116 V40 H87 v-3 q0 -2 -2 -2 H56"
+        ],
+        "wheels": [
+          {
+            "cx": 44.98,
+            "r": 4.46
+          },
+          {
+            "cx": 72.25,
+            "r": 7.34
+          },
+          {
+            "cx": 90.08,
+            "r": 7.34
+          },
+          {
+            "cx": 107.92,
+            "r": 7.34
+          },
+          {
+            "cx": 125.75,
+            "r": 7.34
+          },
+          {
+            "cx": 153.02,
+            "r": 4.46
+          }
+        ]
+      },
+      "src": "dq19-37086",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "de-rail:br-86-scheibe-hinten",
+      "code": "br-86-scheibe-hinten",
+      "class": "BR 86 (Scheibenrad hinten)",
+      "aliases": [
+        "86 1360-6"
+      ],
+      "name": "DR 86 1360-6 mit Scheibenrad am Nachlauf",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D1' h2t",
+      "lengthMm": 13920,
+      "vmaxKmh": 80,
+      "powerKw": 758,
+      "weightTonnes": 88.5,
+      "eras": [
+        "IV"
+      ],
+      "railways": [
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "widthMm": 3050,
+        "heightMm": 4165,
+        "steam": {
+          "boilerDiameterMm": 1500,
+          "boilerCenterHeightMm": 2780,
+          "windDeflectors": "NONE",
+          "domes": 4,
+          "tenderStyle": "NONE",
+          "locoFraction": 1
+        },
+        "wheels": [
+          {
+            "pos": 0.130029,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.31681,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.438937,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.561063,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.68319,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.869971,
+            "diameterMm": 850,
+            "spokes": false
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M32 44 L36 24 H44 V14 H50 V24 H58 V20 H60 v-2 a4 4 0 0 1 8 0 v2 H74 v-2 a4 4 0 0 1 8 0 v2 H88 v-2 a4 4 0 0 1 8 0 v2 H102 v-2 a4 4 0 0 1 8 0 v2 H116 V14 H146 V22 H164 V44 Z",
+        "detailPaths": [
+          "M121 19 h8 v9 h-8 Z M132 19 h8 v9 h-8 Z",
+          "M32 44 H166 M26 42 H32 M164 42 H172",
+          "M56 35 V26 H116 V40 H87 v-3 q0 -2 -2 -2 H56"
+        ],
+        "wheels": [
+          {
+            "cx": 44.98,
+            "r": 4.46
+          },
+          {
+            "cx": 72.25,
+            "r": 7.34
+          },
+          {
+            "cx": 90.08,
+            "r": 7.34
+          },
+          {
+            "cx": 107.92,
+            "r": 7.34
+          },
+          {
+            "cx": 125.75,
+            "r": 7.34
+          },
+          {
+            "cx": 153.02,
+            "r": 4.46
+          }
+        ]
+      },
+      "src": "dq19-37087",
       "certainty": "CONFIRMED"
     },
     {

@@ -8,11 +8,11 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 
 | Gruppe | Artikel | Einheiten | Mehrteilig | Ohne Einheiten | Teilweise | Verknüpft | Ohne Ref. | Nur ungültig | Ohne Quelle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gesamt | 2885 | 3662 | 457 | 168 | 2 | 916 | 1969 | 0 | 0 |
+| Gesamt | 2885 | 3662 | 457 | 168 | 2 | 918 | 1967 | 0 | 0 |
 | h0-maerklin | 723 | 1146 | 172 | 0 | 0 | 173 | 550 | 0 | 0 |
-| n-fleischmann | 1452 | 1906 | 269 | 4 | 0 | 520 | 932 | 0 | 0 |
+| n-fleischmann | 1452 | 1906 | 269 | 4 | 0 | 522 | 930 | 0 | 0 |
 | n-minitrix | 710 | 610 | 16 | 164 | 2 | 223 | 487 | 0 | 0 |
-| Lokomotiven | 1197 | 1200 | 3 | 0 | 0 | 881 | 316 | 0 | 0 |
+| Lokomotiven | 1197 | 1200 | 3 | 0 | 0 | 883 | 314 | 0 | 0 |
 | Triebwagen | 49 | 49 | 0 | 0 | 0 | 12 | 37 | 0 | 0 |
 | Triebzüge | 50 | 125 | 27 | 0 | 0 | 22 | 28 | 0 | 0 |
 | Personenwagen | 598 | 740 | 119 | 99 | 0 | 0 | 598 | 0 | 0 |
@@ -21,19 +21,19 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 | Unbestimmt | 141 | 266 | 65 | 0 | 0 | 0 | 141 | 0 | 0 |
 | Gemischt | 2 | 4 | 2 | 0 | 2 | 1 | 1 | 0 | 0 |
 
-Gültige Verweise: 917. Ungültige Verweise: 0. Dublettengruppen: 0.
+Gültige Verweise: 919. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Fahrzeugfelder
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
 | lengthMm | 3662 | 3658 | 4 |
-| runningNumber | 3662 | 631 | 3031 |
-| minRadiusMm | 3662 | 479 | 3183 |
+| runningNumber | 3662 | 640 | 3022 |
+| minRadiusMm | 3662 | 489 | 3173 |
 | eras | 3830 | 3806 | 24 |
 | railways | 3830 | 3527 | 303 |
 | traction | 1377 | 1377 | 0 |
-| powered | 1377 | 552 | 825 |
+| powered | 1377 | 571 | 806 |
 | decoder | 1316 | 1305 | 11 |
 | functions | 836 | 185 | 651 |
 | setLengthMm | 168 | 168 | 0 |
@@ -43,12 +43,12 @@ Gültige Verweise: 917. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Feld | Lokomotiven | Triebwagen | Triebzüge | Personenwagen | Güterwagen | Sonderfahrzeuge | Unbestimmt | Gemischt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | lengthMm | 0/1200 | 0/49 | 0/125 | 0/740 | 0/1268 | 0/10 | 0/266 | 4/4 |
-| runningNumber | 583/1200 | 45/49 | 117/125 | 740/740 | 1268/1268 | 10/10 | 266/266 | 2/4 |
-| minRadiusMm | 906/1200 | 42/49 | 119/125 | 591/740 | 1268/1268 | 9/10 | 244/266 | 4/4 |
+| runningNumber | 574/1200 | 45/49 | 117/125 | 740/740 | 1268/1268 | 10/10 | 266/266 | 2/4 |
+| minRadiusMm | 896/1200 | 42/49 | 119/125 | 591/740 | 1268/1268 | 9/10 | 244/266 | 4/4 |
 | eras | 3/1200 | 0/49 | 0/125 | 0/839 | 5/1336 | 0/11 | 16/266 | 0/4 |
 | railways | 61/1200 | 5/49 | 24/125 | 99/839 | 82/1336 | 1/11 | 31/266 | 0/4 |
 | traction | 0/1200 | 0/49 | 0/125 | – | – | 0/1 | – | 0/2 |
-| powered | 653/1200 | 47/49 | 125/125 | – | – | 0/1 | – | 0/2 |
+| powered | 634/1200 | 47/49 | 125/125 | – | – | 0/1 | – | 0/2 |
 | decoder | 7/1200 | 3/49 | 0/50 | 1/12 | – | 0/2 | 0/1 | 0/2 |
 | functions | 581/760 | 32/35 | 23/25 | 11/11 | – | 2/2 | 1/1 | 1/2 |
 | setLengthMm | – | – | – | 0/99 | 0/68 | 0/1 | – | – |
@@ -76,25 +76,25 @@ Gültige Verweise: 917. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Vorbilder
 
-168 Baureihen, davon 0 ohne Modell. Potenzielle Dublettengruppen: 0.
+173 Baureihen, davon 0 ohne Modell. Potenzielle Dublettengruppen: 0.
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| aliases | 168 | 92 | 76 |
-| axleFormula | 168 | 168 | 0 |
-| lengthMm | 168 | 149 | 19 |
-| weightTonnes | 168 | 103 | 65 |
-| vmaxKmh | 168 | 154 | 14 |
-| builtFrom | 168 | 101 | 67 |
-| builtTo | 168 | 90 | 78 |
-| eras | 168 | 133 | 35 |
-| railways | 168 | 139 | 29 |
-| silhouette | 168 | 139 | 29 |
-| widthMm | 168 | 138 | 30 |
-| heightMm | 168 | 139 | 29 |
-| powerKw | 168 | 112 | 56 |
-| traction | 168 | 168 | 0 |
-| src | 168 | 168 | 0 |
+| aliases | 173 | 97 | 76 |
+| axleFormula | 173 | 173 | 0 |
+| lengthMm | 173 | 154 | 19 |
+| weightTonnes | 173 | 108 | 65 |
+| vmaxKmh | 173 | 159 | 14 |
+| builtFrom | 173 | 101 | 72 |
+| builtTo | 173 | 90 | 83 |
+| eras | 173 | 138 | 35 |
+| railways | 173 | 144 | 29 |
+| silhouette | 173 | 144 | 29 |
+| widthMm | 173 | 143 | 30 |
+| heightMm | 173 | 144 | 29 |
+| powerKw | 173 | 117 | 56 |
+| traction | 173 | 173 | 0 |
+| src | 173 | 173 | 0 |
 
 ## Prüfhinweise
 
@@ -122,6 +122,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | ch-at-rail:rh-2048 | 4 |
 | ch-at-rail:rh-44 | 1 |
 | ch-at-rail:rh-44-ohne-bleche | 2 |
+| ch-at-rail:rh-86 | 2 |
 | de-rail:br-01 | 8 |
 | de-rail:br-01-10-altbau | 2 |
 | de-rail:br-01-10-neubau | 3 |
@@ -198,7 +199,11 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-601 | 4 |
 | de-rail:br-64 | 8 |
 | de-rail:br-78 | 5 |
-| de-rail:br-86 | 17 |
+| de-rail:br-86 | 7 |
+| de-rail:br-86-bissel-gebremst | 2 |
+| de-rail:br-86-frueh | 6 |
+| de-rail:br-86-scheibe-hinten | 1 |
+| de-rail:br-86-scheibe-vorn | 1 |
 | de-rail:br-89 | 4 |
 | de-rail:br-92 | 6 |
 | de-rail:cths-232-002 | 1 |

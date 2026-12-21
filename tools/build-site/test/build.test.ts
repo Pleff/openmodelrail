@@ -493,3 +493,70 @@ test("DQ-18: BR 101 wheelbase and liveries survive portal resolution", () => {
   assert.equal(colors.get("39479"), colors.get("16080"));
   assert.notEqual(colors.get("735509"), colors.get("7560117"));
 });
+
+test("DQ-19: match BR 86 by original number, running gear and operator", () => {
+  const cases: [string, string, string, number][] = [
+    ["37086", "86 507", "de-rail:br-86-scheibe-vorn", 80],
+    ["37087", "86 1360-6", "de-rail:br-86-scheibe-hinten", 80],
+    ["37088", "086 795-2", "de-rail:br-86", 80],
+    ["7160036 7170036", "86 261", "de-rail:br-86-bissel-gebremst", 80],
+    ["708603 708683", "86 432", "de-rail:br-86", 80],
+    ["7160008 7170008", "86 201", "de-rail:br-86-frueh", 70],
+    ["7160016 7170016", "86 049", "de-rail:br-86-frueh", 70],
+    ["708604 708674", "086 400-9", "de-rail:br-86", 80],
+    ["708702 708782", "86.453", "ch-at-rail:rh-86", 80],
+    ["708703 708783", "86 1184-0", "de-rail:br-86-frueh", 70],
+    ["708704 708774", "86 1435-6", "de-rail:br-86", 80],
+  ];
+  const checked = new Set<string>();
+  for (const { articles, sources } of catalogs("vehicles")) {
+    for (const a of articles) {
+      const expected = cases.find(([numbers]) => numbers.split(" ").includes(a.article));
+      if (!expected) continue;
+      const u = a.units[0];
+      assert.equal(u.runningNumber, expected[1], a.id);
+      assert.equal(u.prototypeRef, expected[2], a.id);
+      assert.equal(u.vmaxKmh, expected[3], a.id);
+      assert.equal(u.powered, true, a.id);
+      if (u.runningNumber === "86.453") {
+        assert.deepEqual(u.railways, ["ÖBB"]);
+        assert.deepEqual(u.eras, ["III", "IV"]);
+      }
+      for (const field of ["runningNumber", "prototypeRef", "vmaxKmh", "powered"]) {
+        assert.ok(sources[a.prov["units[0]." + field]].url, a.id);
+      }
+      checked.add(a.id);
+    }
+  }
+  assert.equal(checked.size, 19);
+});
+
+test("DQ-19: BR 86 tank engines retain four coupled axles and distinct carrying wheels", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const articles = catalogs("vehicles").flatMap(c => c.articles);
+  const profiles = new Set<string>();
+  const numbers = new Set("37086 37087 37088 7160036 7170036 708603 708683 7160008 7160016 7170008 7170016 708604 708674 708702 708703 708704 708774 708782 708783".split(" "));
+  for (const article of articles) {
+    if (!numbers.has(article.article)) continue;
+    const unit = article.units[0];
+    const id = unit.prototypeRef;
+    const prototype = prototypes.find(p => p.id === id);
+    profiles.add(id);
+    assert.ok(prototype.appearance && prototype.livery && prototype.silhouette.bodyPath, id);
+    assert.equal(prototype.silhouette.wheels.length, 6);
+    assert.equal(prototype.lengthMm, unit.vmaxKmh === 70 ? 13820 : 13920);
+    const wheels = prototype.appearance.wheels;
+    assert.deepEqual(wheels.map((w: { diameterMm: number }) => w.diameterMm), [850, 1400, 1400, 1400, 1400, 850]);
+    assert.equal(Math.round((wheels[5].pos - wheels[0].pos) * prototype.lengthMm), 10300);
+    assert.equal(wheels[0].spokes, article.article !== "37086", article.id);
+    assert.equal(wheels[5].spokes, article.article !== "37087", article.id);
+    const visual = resolveVehicleVisual({ prototype, unit, article });
+    assert.ok(visual.isPrototypeSpecific, article.id);
+    assert.equal(visual.appearance.bodyStyle, "STEAM_TANK");
+    assert.equal(visual.appearance.steam?.domes, 4);
+    assert.equal(visual.appearance.wheels?.filter(w => w.driven).length, 4);
+    assert.equal(visual.livery.chassis, id === "ch-at-rail:rh-86" ? "#17191d" : "#9e2320");
+    assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, article.id);
+  }
+  assert.equal(profiles.size, 6);
+});

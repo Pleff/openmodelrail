@@ -65,6 +65,7 @@ Every `silhouette` uses a minimal, livery-tintable SVG coordinate frame:
 | `traction` | enum | yes | `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, or `NONE`. |
 | `axleFormula` | string | yes | Standard UIC wheel arrangement (`Co'Co'`, `Bo'Bo'`, `B'B'`, `2'C1' h2`). |
 | `lengthMm` | number > 0 | no | Real-world prototype length over buffers in mm. |
+| `gaugeMm` | number > 0 | no | Optional real-world prototype track gauge in mm (e.g. `1435`, `1000`, `750`, `760`). |
 | `vmaxKmh` | int > 0 | no | Prototype maximum operating speed in km/h. |
 | `powerKw` | number > 0 | no | Nominal/continuous prototype power output in kW. |
 | `weightTonnes` | number > 0 | no | Approximate prototype service mass in metric tonnes. |

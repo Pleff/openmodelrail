@@ -94,6 +94,8 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `scale` | enum | yes | Scale code (`Z`, `N`, `TT`, `H0`, `0`, `1`, `G`, …). |
 | `scaleRatio` | number > 0 | yes | Scale denominator (e.g. `160` for 1:160). |
 | `gaugeMm` | number > 0 | yes | Inner rail-to-rail gauge in mm (e.g. `9.0` for N). |
+| `additionalGaugesMm` | number[] | no | Optional additional track gauges carried by this multi-gauge catalog in mm (e.g. `[12.0]` for H0/H0m). |
+| `gaugeDesignation` | string | no | Optional NEM 010 / NMRA gauge designation (e.g. `H0e`, `H0m`, `H0/H0m`, `OO-9`). |
 | `powerSystem` | enum | no | `2L-DC`, `3L-AC`, `2L-AC`, `BATTERY`, `NONE`. |
 | `trackSpacingMm` | number > 0 | no | Standard parallel centerline spacing in mm. |
 | `railProfile` | string | no | Rail profile code (e.g. `Code 80`, `Code 55`). |
@@ -115,6 +117,9 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `name` | string | yes | Display name in catalog `lang`. |
 | `i18n` | `i18nMap` | no | Optional translated name/note. |
 | `kind` | enum | yes | `STRAIGHT`, `CURVE`, `TURNOUT`, `CROSSING`, `DOUBLE_SLIP`, `SINGLE_SLIP`, `THREE_WAY`, `BUFFER`, `TURNTABLE`, `OTHER`. |
+| `gaugeMm` | number > 0 | no | Optional item-level gauge override in mm (for `customTracks` or mixed-gauge catalogs). |
+| `powerSystem` | enum | no | Optional item-level electrical system override (`2L-DC`, `3L-AC`, …). |
+| `multiGauge` | object | no | Multi-gauge metadata with `gaugesMm` (`number[]`, min 2) and `railConfig` (`"SHARED_RAIL"` = dual-gauge track with shared rail; `"SEPARATE_RAILS"` = concentric four-rail track or multi-gauge crossing). |
 | `hand` | enum | no | Branch orientation viewed from port `a`: `LEFT`, `RIGHT`, `SYMMETRIC`. |
 | `mirrorRef` | `globalId` | no | Global ID of the mirror-image counterpart (e.g. `n-minitrix:14955`). |
 | `parametric` | map<number> | no | Nominal unit-suffixed numeric specs (`lengthMm`, `radiusMm`, `angleDeg`, `branchExtensionMm`, etc.). |
@@ -137,6 +142,7 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | --- | --- | --- | --- |
 | `omrail`, `kind`, `id`, `lang`, `license`, `note`, `extensions` | — | see above | `kind` is fixed to `"track-compatibility"`. |
 | `pairs[].systemA`, `pairs[].systemB` | slug | yes | Unordered symmetric pair of track system catalog IDs. |
+| `pairs[].gaugeMm` | number > 0 | no | Optional gauge scope in mm when declaring compatibility for one gauge of a multi-gauge track system. |
 | `pairs[].compatibility` | enum | yes | `DIRECT` (standard joiner), `ADAPTER` (transition track/joiner), `INCOMPATIBLE`. |
 | `pairs[].reasons` | enum[] | no | Structured reasons for `ADAPTER`/`INCOMPATIBLE`: `POWER_SYSTEM`, `PROFILE_HEIGHT`, `BALLAST_HEIGHT`, `JOINER`, `GAUGE`. |
 | `pairs[].adapterRefs` | `globalId[]` | no | Fully-qualified global IDs of transition tracks/adapters (e.g. `n-kato-unitrack:20-045`). |

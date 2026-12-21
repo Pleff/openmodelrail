@@ -190,8 +190,13 @@ Every field below is also documented inline via `"description"` in [`common.sche
 | `port.id` | string | yes | Unique port ID within track item (`a`, `b`, `c`, `d`, or `t0`/`t15` for turntables). |
 | `port.x`, `port.y` | number | yes | Local port coordinates on track centerline in mm. |
 | `port.headingDeg` | number | yes | **Outward** direction in degrees (direction in which the next connected track continues). |
+| `port.gaugeMm` | number > 0 | no | Optional track gauge at this port in mm (for multi-gauge tracks; overrides item/catalog `gaugeMm`). |
+| `port.jointId` | string | no | Optional shared physical track-end ID grouping co-located ports of different gauges on a multi-gauge track. |
+| `port.powerSystem` | enum | no | Optional electrical system override at this port (`2L-DC`, `3L-AC`, …). |
 | `path.id` | string | yes | Stable unique path ID within the track item (e.g. `p0`, `p1`, `main`, `branch`). |
 | `path.from`, `path.to` | string | yes | Start/end port IDs (`from === to` for stubs or turntable bridge `paths[0]`). |
+| `path.gaugeMm` | number > 0 | no | Optional track gauge of this path in mm (for multi-gauge tracks). |
+| `path.powerSystem` | enum | no | Optional electrical system override of this path (`2L-DC`, `3L-AC`, …). |
 | `path.lengthMm` | number >= 0 | yes | Total centerline length in mm (sum of segment lengths). |
 | `path.segments` | `segment[]` | yes | Ordered connected `line`/`arc`/`bezier` primitives. |
 | `trackState.id` | string | yes | Unique switch state ID (e.g. `straight`, `diverging`). |

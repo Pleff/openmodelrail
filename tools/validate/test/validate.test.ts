@@ -13,6 +13,9 @@ import {
   createAjv,
   validateDocumentSchema,
   validateRepository,
+  type CompatibilityPairInfo,
+  type TrackCatalogMeta,
+  type ValidationIssue,
 } from "../src/validate.js";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -2331,4 +2334,547 @@ test("DQ-17: verify BR 103 road numbers, variants and equipment", () => {
     }
   }
   assert.equal(checked.size, cases.length);
+});
+
+test("Multi-Gauge Phase 1: connection gauge, compatibility, scale, and powerSystem checks", () => {
+  const makeStraight = (id: string, article: string) => ({
+    id,
+    article,
+    kind: "STRAIGHT",
+    geometry: {
+      ports: [
+        { id: "a", x: 0, y: 0, headingDeg: 180 },
+        { id: "b", x: 100, y: 0, headingDeg: 0 },
+      ],
+      paths: [
+        {
+          id: "p0",
+          from: "a",
+          to: "b",
+          lengthMm: 100,
+          segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }],
+        },
+      ],
+    },
+  });
+
+  const items = new Map([
+    ["h0-roco-line:s1", makeStraight("h0-roco-line:s1", "s1")],
+    ["h0-maerklin-c:s1", makeStraight("h0-maerklin-c:s1", "s1")],
+    ["h0-ho-alias:s1", makeStraight("h0-ho-alias:s1", "s1")],
+    ["h0e-roco:s1", makeStraight("h0e-roco:s1", "s1")],
+    ["oo9-peco:s1", makeStraight("oo9-peco:s1", "s1")],
+    ["h0n3-a:s1", makeStraight("h0n3-a:s1", "s1")],
+    ["h0n3-b:s1", makeStraight("h0n3-b:s1", "s1")],
+    ["h0n3-c:s1", makeStraight("h0n3-c:s1", "s1")],
+  ]);
+  const knownIds = new Set(items.keys());
+
+  const meta = new Map<string, TrackCatalogMeta>([
+    ["h0-roco-line", { id: "h0-roco-line", scale: "H0", scaleRatio: 87, gaugeMm: 16.5, powerSystem: "2L-DC" }],
+    ["h0-maerklin-c", { id: "h0-maerklin-c", scale: "H0", scaleRatio: 87, gaugeMm: 16.5, powerSystem: "3L-AC" }],
+    ["h0-ho-alias", { id: "h0-ho-alias", scale: "HO", scaleRatio: 87, gaugeMm: 16.5, powerSystem: "2L-DC" }],
+    ["h0e-roco", { id: "h0e-roco", scale: "H0", scaleRatio: 87, gaugeMm: 9.0, powerSystem: "2L-DC" }],
+    ["oo9-peco", { id: "oo9-peco", scale: "OO", scaleRatio: 76.2, gaugeMm: 9.0, powerSystem: "2L-DC" }],
+    ["h0n3-a", { id: "h0n3-a", scale: "H0", scaleRatio: 87, gaugeMm: 10.5, powerSystem: "2L-DC" }],
+    ["h0n3-b", { id: "h0n3-b", scale: "H0", scaleRatio: 87, gaugeMm: 10.48, powerSystem: "2L-DC" }],
+    ["h0n3-c", { id: "h0n3-c", scale: "H0", scaleRatio: 87, gaugeMm: 10.35, powerSystem: "2L-DC" }],
+  ]);
+
+  const compat = new Map<string, CompatibilityPairInfo>([
+    [
+      "h0-maerklin-c|h0-roco-line",
+      {
+        systemA: "h0-maerklin-c",
+        systemB: "h0-roco-line",
+        compatibility: "INCOMPATIBLE",
+        reasons: ["POWER_SYSTEM", "BALLAST_HEIGHT"],
+      },
+    ],
+  ]);
+
+  const runCheck = (layout: Record<string, unknown>) => {
+    const errors: ValidationIssue[] = [];
+    const warnings: ValidationIssue[] = [];
+    checkLayout(
+      layout,
+      "test.omrail.json",
+      knownIds,
+      errors,
+      undefined,
+      items,
+      undefined,
+      warnings,
+      undefined,
+      undefined,
+      undefined,
+      meta,
+      compat
+    );
+    return { errors, warnings };
+  };
+
+  // 1. Connecting H0 (16.5 mm) to H0e (9.0 mm) emits E_CONNECTION_GAUGE_MISMATCH
+  const r1 = runCheck({
+    scale: "H0",
+    gaugeMm: 16.5,
+    powerSystem: "2L-DC",
+    tracks: [
+      { id: "t1", trackRef: "h0-roco-line:s1", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "t2", trackRef: "h0e-roco:s1", pose: { x: 100, y: 0, headingDeg: 0 } },
+    ],
+    connections: [{ a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "a" } }],
+  });
+  assert.ok(r1.errors.some((e) => e.code === "E_CONNECTION_GAUGE_MISMATCH"));
+  assert.ok(!r1.warnings.some((w) => w.code === "W_CONNECTION_SCALE_MISMATCH"));
+
+  // 2. Tolerance check: 10.5 <-> 10.48 passes, 10.5 <-> 10.35 fails
+  const r2ok = runCheck({
+    scale: "H0",
+    gaugeMm: 10.5,
+    tracks: [
+      { id: "t1", trackRef: "h0n3-a:s1", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "t2", trackRef: "h0n3-b:s1", pose: { x: 100, y: 0, headingDeg: 0 } },
+    ],
+    connections: [{ a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "a" } }],
+  });
+  assert.equal(r2ok.errors.length, 0);
+  assert.equal(r2ok.warnings.length, 0);
+
+  const r2bad = runCheck({
+    scale: "H0",
+    gaugeMm: 10.5,
+    tracks: [
+      { id: "t1", trackRef: "h0n3-a:s1", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "t2", trackRef: "h0n3-c:s1", pose: { x: 100, y: 0, headingDeg: 0 } },
+    ],
+    connections: [{ a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "a" } }],
+  });
+  assert.ok(r2bad.errors.some((e) => e.code === "E_CONNECTION_GAUGE_MISMATCH"));
+
+  // 3. Multi-gauge layout with separate unconnected H0 and H0e sub-networks emits 0 errors & 0 warnings
+  const r3 = runCheck({
+    scale: "H0",
+    gaugeMm: 16.5,
+    additionalGaugesMm: [9.0],
+    powerSystem: "2L-DC",
+    tracks: [
+      { id: "h1", trackRef: "h0-roco-line:s1", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "h2", trackRef: "h0-roco-line:s1", pose: { x: 100, y: 0, headingDeg: 0 } },
+      { id: "e1", trackRef: "h0e-roco:s1", pose: { x: 0, y: 100, headingDeg: 0 } },
+      { id: "e2", trackRef: "h0e-roco:s1", pose: { x: 100, y: 100, headingDeg: 0 } },
+    ],
+    connections: [
+      { a: { trackId: "h1", port: "b" }, b: { trackId: "h2", port: "a" } },
+      { a: { trackId: "e1", port: "b" }, b: { trackId: "e2", port: "a" } },
+    ],
+  });
+  assert.equal(r3.errors.length, 0);
+  assert.equal(r3.warnings.length, 0);
+
+  // 4. INCOMPATIBLE + powerSystem mismatch emits warnings only
+  const r4 = runCheck({
+    scale: "H0",
+    gaugeMm: 16.5,
+    tracks: [
+      { id: "t1", trackRef: "h0-maerklin-c:s1", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "t2", trackRef: "h0-roco-line:s1", pose: { x: 100, y: 0, headingDeg: 0 } },
+    ],
+    connections: [{ a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "a" } }],
+  });
+  assert.equal(r4.errors.length, 0);
+  assert.ok(r4.warnings.some((w) => w.code === "W_CONNECTION_INCOMPATIBLE_SYSTEMS"));
+  assert.ok(r4.warnings.some((w) => w.code === "W_CONNECTION_POWER_SYSTEM_MISMATCH"));
+
+  // 5. OO-9 <-> H0e at shared 9.0 mm emits W_CONNECTION_SCALE_MISMATCH warning only
+  const r5 = runCheck({
+    scale: "H0",
+    gaugeMm: 9.0,
+    tracks: [
+      { id: "t1", trackRef: "oo9-peco:s1", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "t2", trackRef: "h0e-roco:s1", pose: { x: 100, y: 0, headingDeg: 0 } },
+    ],
+    connections: [{ a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "a" } }],
+  });
+  assert.equal(r5.errors.length, 0);
+  assert.ok(r5.warnings.some((w) => w.code === "W_CONNECTION_SCALE_MISMATCH"));
+
+  // 6. Scale aliases H0 <-> HO at 16.5 mm emit 0 errors & 0 warnings
+  const r6 = runCheck({
+    scale: "H0",
+    gaugeMm: 16.5,
+    tracks: [
+      { id: "t1", trackRef: "h0-roco-line:s1", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "t2", trackRef: "h0-ho-alias:s1", pose: { x: 100, y: 0, headingDeg: 0 } },
+    ],
+    connections: [{ a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "a" } }],
+  });
+  assert.equal(r6.errors.length, 0);
+  assert.equal(r6.warnings.length, 0);
+
+  // 7. custom: track inheriting layout gaugeMm (16.5) connected to H0e (9.0) emits E_CONNECTION_GAUGE_MISMATCH
+  const r7 = runCheck({
+    scale: "H0",
+    gaugeMm: 16.5,
+    powerSystem: "2L-DC",
+    customTracks: [makeStraight("custom:s100", "s100")],
+    tracks: [
+      { id: "t1", trackRef: "custom:s100", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "t2", trackRef: "h0e-roco:s1", pose: { x: 100, y: 0, headingDeg: 0 } },
+    ],
+    connections: [{ a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "a" } }],
+  });
+  assert.ok(r7.errors.some((e) => e.code === "E_CONNECTION_GAUGE_MISMATCH"));
+
+  // 8. h0-compatibility.omrail.json contains complete 45 pairs across all 10 H0/H0e/H0m/H0n3 catalogs
+  const compatDoc = JSON.parse(
+    fs.readFileSync(path.join(REPO_ROOT, "data", "tracks", "h0-compatibility.omrail.json"), "utf8")
+  ) as { pairs: Array<{ systemA: string; systemB: string; gaugeMm?: number; compatibility: string; reasons?: string[] }> };
+  assert.equal(compatDoc.pairs.length, 45);
+  const findPair = (a: string, b: string) =>
+    compatDoc.pairs.find(
+      (p) => (p.systemA === a && p.systemB === b) || (p.systemA === b && p.systemB === a)
+    );
+  for (const [a, b] of [
+    ["h0e-roco", "h0-piko-a"],
+    ["h0e-roco", "h0-roco-line"],
+    ["h0e-roco", "h0-maerklin-c"],
+    ["h0e-roco", "h0-maerklin-m"],
+    ["h0n3-peco-code70", "h0-piko-a"],
+    ["h0n3-peco-code70", "h0-roco-line"],
+    ["h0n3-peco-code70", "h0-maerklin-c"],
+    ["h0n3-peco-code70", "h0-maerklin-m"],
+    ["h0e-roco", "h0n3-peco-code70"],
+    ["h0-h0m-tillig-elite", "h0e-roco"],
+    ["h0-h0m-tillig-elite", "h0n3-peco-code70"],
+    ["h0e-tillig-elite", "h0-h0m-tillig-elite"],
+    ["h0m-tillig-elite", "h0e-tillig-elite"],
+    ["h0-h0e-tillig-elite", "h0m-tillig-elite"],
+  ]) {
+    const pair = findPair(a, b);
+    assert.ok(pair, `Missing compatibility pair ${a} <-> ${b}`);
+    assert.equal(pair.compatibility, "INCOMPATIBLE");
+    assert.ok(pair.reasons?.includes("GAUGE"), `Pair ${a} <-> ${b} must include GAUGE reason`);
+  }
+  const tilligRoco = findPair("h0-h0m-tillig-elite", "h0-roco-line");
+  assert.equal(tilligRoco?.gaugeMm, 16.5);
+  assert.equal(tilligRoco?.compatibility, "DIRECT");
+  const tilligH0m = findPair("h0-h0m-tillig-elite", "h0m-tillig-elite");
+  assert.equal(tilligH0m?.gaugeMm, 12.0);
+  assert.equal(tilligH0m?.compatibility, "DIRECT");
+  const tilligH0e = findPair("h0-h0e-tillig-elite", "h0e-tillig-elite");
+  assert.equal(tilligH0e?.gaugeMm, 9.0);
+  assert.equal(tilligH0e?.compatibility, "DIRECT");
+  const tilligDualDual = findPair("h0-h0e-tillig-elite", "h0-h0m-tillig-elite");
+  assert.equal(tilligDualDual?.gaugeMm, 16.5);
+  assert.equal(tilligDualDual?.compatibility, "DIRECT");
+  const tilligH0eRoco = findPair("h0e-tillig-elite", "h0e-roco");
+  assert.equal(tilligH0eRoco?.compatibility, "DIRECT");
+});
+
+test("Multi-Gauge Phase 2: dual-gauge schema, Stage-2 validation rules, and Tillig Elite H0/H0m catalog", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const tilligDoc = JSON.parse(
+    fs.readFileSync(path.join(REPO_ROOT, "data", "tracks", "h0-h0m-tillig-elite.omrail.json"), "utf8")
+  ) as Record<string, unknown> & {
+    items: Array<{ id: string; article: string; geometry: Record<string, unknown> }>;
+  };
+  assert.equal(validateDocumentSchema(ajv, tilligDoc, "h0-h0m-tillig-elite.omrail.json").length, 0);
+  const tilligItems = new Map(tilligDoc.items.map((it) => [it.id, it as any]));
+  const flex = tilligItems.get("h0-h0m-tillig-elite:85127");
+  const swLeft = tilligItems.get("h0-h0m-tillig-elite:85194");
+  const splitRight = tilligItems.get("h0-h0m-tillig-elite:85183");
+  assert.ok(flex && swLeft && splitRight);
+
+  const rocoLineStraight = {
+    id: "h0-roco-line:s228",
+    article: "s228",
+    kind: "STRAIGHT",
+    geometry: {
+      ports: [
+        { id: "a", x: 0, y: 0, headingDeg: 180 },
+        { id: "b", x: 228, y: 0, headingDeg: 0 },
+      ],
+      paths: [
+        {
+          id: "p0",
+          from: "a",
+          to: "b",
+          lengthMm: 228,
+          segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 228, y: 0 } }],
+        },
+      ],
+    },
+  };
+  const h0eStraight = {
+    id: "h0e-roco:s100",
+    article: "s100",
+    kind: "STRAIGHT",
+    geometry: {
+      ports: [
+        { id: "a", x: 0, y: 0, headingDeg: 180 },
+        { id: "b", x: 100, y: 0, headingDeg: 0 },
+      ],
+      paths: [
+        {
+          id: "p0",
+          from: "a",
+          to: "b",
+          lengthMm: 100,
+          segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }],
+        },
+      ],
+    },
+  };
+
+  const trackItems = new Map<string, any>([
+    ...tilligItems.entries(),
+    ["h0-roco-line:s228", rocoLineStraight],
+    ["h0e-roco:s100", h0eStraight],
+  ]);
+  const knownTrackIds = new Set(trackItems.keys());
+  const meta = new Map<string, TrackCatalogMeta>([
+    ["h0-h0m-tillig-elite", { id: "h0-h0m-tillig-elite", scale: "H0", scaleRatio: 87, gaugeMm: 16.5, additionalGaugesMm: [12.0], gaugeDesignation: "H0/H0m", powerSystem: "2L-DC" }],
+    ["h0-roco-line", { id: "h0-roco-line", scale: "H0", scaleRatio: 87, gaugeMm: 16.5, powerSystem: "2L-DC" }],
+    ["h0e-roco", { id: "h0e-roco", scale: "H0", scaleRatio: 87, gaugeMm: 9.0, powerSystem: "2L-DC" }],
+  ]);
+
+  const vehArticles = new Map([
+    ["h0-test:loco", { catalogGaugeMm: 16.5, units: [{ id: "u1" }] }],
+    ["h0m-test:loco", { gaugeMm: 12.0, units: [{ id: "u1" }] }],
+  ]);
+  const knownVehIds = new Set(vehArticles.keys());
+
+  const checkLay = (layout: Record<string, unknown>) => {
+    const errors: ValidationIssue[] = [];
+    const warnings: ValidationIssue[] = [];
+    checkLayout(
+      layout,
+      "dg-test.omrail.json",
+      knownTrackIds,
+      errors,
+      knownVehIds,
+      trackItems,
+      undefined,
+      warnings,
+      undefined,
+      undefined,
+      vehArticles,
+      meta,
+      undefined
+    );
+    return { errors, warnings };
+  };
+
+  // 1. E_PATH_GAUGE_MISMATCH, E_PORT_JOINT_DUPLICATE_GAUGE, E_PORT_JOINT_HEADING_MISMATCH
+  const badGeomErrs: ValidationIssue[] = [];
+  checkTrackGeometry(
+    {
+      id: "bad:dg",
+      article: "dg",
+      geometry: {
+        ports: [
+          { id: "a", jointId: "a", x: 0, y: 0, headingDeg: 180, gaugeMm: 16.5 },
+          { id: "a_dup", jointId: "a", x: 0, y: 2.25, headingDeg: 185, gaugeMm: 16.5 },
+          { id: "b", x: 100, y: 0, headingDeg: 0, gaugeMm: 12.0 },
+        ],
+        paths: [
+          {
+            id: "p0",
+            from: "a",
+            to: "b",
+            gaugeMm: 16.5,
+            lengthMm: 100,
+            segments: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }],
+          },
+        ],
+      },
+    },
+    "bad.omrail.json",
+    badGeomErrs
+  );
+  assert.ok(badGeomErrs.some((e) => e.code === "E_PATH_GAUGE_MISMATCH"));
+  assert.ok(badGeomErrs.some((e) => e.code === "E_PORT_JOINT_DUPLICATE_GAUGE"));
+  assert.ok(badGeomErrs.some((e) => e.code === "E_PORT_JOINT_HEADING_MISMATCH"));
+
+  // 2. Positive dual-gauge layout: bent 85127 via pathSegments snapped cleanly to 85194
+  const arcDeg = 15;
+  const rH0 = 500;
+  const rH0m = 497.75;
+  const rad = (arcDeg * Math.PI) / 180;
+  const endH0 = { x: rH0 * Math.sin(rad), y: rH0 - rH0 * Math.cos(rad) };
+  const positiveLayout = {
+    omrail: "0.1.0",
+    kind: "layout",
+    id: "dg-pos",
+    name: "Dual-Gauge Test",
+    lang: "de",
+    scale: "H0",
+    scaleRatio: 87,
+    gaugeMm: 16.5,
+    additionalGaugesMm: [12.0],
+    gaugeDesignation: "H0/H0m",
+    powerSystem: "2L-DC",
+    profiles: { required: ["topology"], optional: ["rolling-stock"] },
+    tracks: [
+      {
+        id: "t1",
+        trackRef: "h0-h0m-tillig-elite:85127",
+        pose: { x: 0, y: 0, headingDeg: 0 },
+        pathSegments: {
+          p0: [{ type: "arc", center: { x: 0, y: rH0 }, radiusMm: rH0, startDeg: -90, sweepDeg: arcDeg }],
+          p1: [{ type: "arc", center: { x: 0, y: rH0 }, radiusMm: rH0m, startDeg: -90, sweepDeg: arcDeg }],
+        },
+      },
+      {
+        id: "t2",
+        trackRef: "h0-h0m-tillig-elite:85194",
+        pose: { x: endH0.x, y: endH0.y, headingDeg: arcDeg },
+      },
+    ],
+    connections: [
+      { a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "a" } },
+      { a: { trackId: "t1", port: "b_n" }, b: { trackId: "t2", port: "a_n" } },
+    ],
+    trains: [
+      {
+        id: "tr-h0m",
+        name: "H0m Triebwagen",
+        vehicles: [{ ref: "h0m-test:loco", unitId: "u1" }],
+        schedule: { mode: "STOP", stops: [{ trackId: "t1" }, { trackId: "t2" }] },
+      },
+    ],
+  };
+  assert.equal(validateDocumentSchema(ajv, positiveLayout, "dg-pos.omrail.json").length, 0);
+  const posRes = checkLay(positiveLayout);
+  assert.equal(posRes.errors.length, 0, JSON.stringify(posRes.errors));
+  assert.equal(posRes.warnings.length, 0, JSON.stringify(posRes.warnings));
+
+  // 3. E_SEGMENTS_AND_PATH_SEGMENTS_CONFLICT & E_UNKNOWN_PATH_SEGMENTS_KEY
+  const rConflict = checkLay({
+    scale: "H0",
+    gaugeMm: 16.5,
+    additionalGaugesMm: [12.0],
+    tracks: [
+      {
+        id: "t1",
+        trackRef: "h0-h0m-tillig-elite:85127",
+        pose: { x: 0, y: 0, headingDeg: 0 },
+        segments: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }],
+        pathSegments: { p0: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }] },
+      },
+      {
+        id: "t2",
+        trackRef: "h0-h0m-tillig-elite:85127",
+        pose: { x: 0, y: 100, headingDeg: 0 },
+        pathSegments: { nonexistent: [{ type: "line", start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }] },
+      },
+    ],
+  });
+  assert.ok(rConflict.errors.some((e) => e.code === "E_SEGMENTS_AND_PATH_SEGMENTS_CONFLICT"));
+  assert.ok(rConflict.errors.some((e) => e.code === "E_UNKNOWN_PATH_SEGMENTS_KEY"));
+
+  // 4. E_JOINT_HEIGHT_MISMATCH & W_LAYOUT_UNDECLARED_GAUGE
+  const rHeightUndecl = checkLay({
+    scale: "H0",
+    gaugeMm: 16.5,
+    tracks: [
+      {
+        id: "t1",
+        trackRef: "h0-h0m-tillig-elite:85127",
+        pose: { x: 0, y: 0, headingDeg: 0 },
+        portHeightsMm: { a: 0, a_n: 2.0 },
+      },
+    ],
+  });
+  assert.ok(rHeightUndecl.errors.some((e) => e.code === "E_JOINT_HEIGHT_MISMATCH"));
+  assert.ok(rHeightUndecl.warnings.some((w) => w.code === "W_LAYOUT_UNDECLARED_GAUGE"));
+
+  // 5. W_INCOMPLETE_MULTIGAUGE_JOINT & W_UNTERMINATED_GAUGE_AT_JOINT
+  const rIncomplete = checkLay({
+    scale: "H0",
+    gaugeMm: 16.5,
+    additionalGaugesMm: [12.0],
+    tracks: [
+      { id: "t1", trackRef: "h0-h0m-tillig-elite:85127", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "t2", trackRef: "h0-h0m-tillig-elite:85194", pose: { x: 680, y: 0, headingDeg: 0 } },
+    ],
+    connections: [{ a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "a" } }],
+  });
+  assert.ok(rIncomplete.warnings.some((w) => w.code === "W_INCOMPLETE_MULTIGAUGE_JOINT"));
+
+  const rUnterm = checkLay({
+    scale: "H0",
+    gaugeMm: 16.5,
+    additionalGaugesMm: [12.0],
+    tracks: [
+      { id: "t1", trackRef: "h0-h0m-tillig-elite:85127", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "t2", trackRef: "h0-roco-line:s228", pose: { x: 680, y: 0, headingDeg: 0 } },
+    ],
+    connections: [{ a: { trackId: "t1", port: "b" }, b: { trackId: "t2", port: "a" } }],
+  });
+  assert.ok(rUnterm.warnings.some((w) => w.code === "W_UNTERMINATED_GAUGE_AT_JOINT"));
+
+  // 6. E_TRAIN_GAUGE_MISMATCH (H0 train on H0e track)
+  const rTrain = checkLay({
+    scale: "H0",
+    gaugeMm: 16.5,
+    additionalGaugesMm: [9.0],
+    tracks: [{ id: "e1", trackRef: "h0e-roco:s100", pose: { x: 0, y: 0, headingDeg: 0 } }],
+    trains: [
+      {
+        id: "tr-bad",
+        name: "H0 auf H0e",
+        vehicles: [{ ref: "h0-test:loco", unitId: "u1" }],
+        schedule: { mode: "STOP", stops: [{ trackId: "e1" }] },
+      },
+    ],
+  });
+  assert.ok(rTrain.errors.some((e) => e.code === "E_TRAIN_GAUGE_MISMATCH"));
+
+  // 7. Mixed 3L-AC / 2L-DC per-port powerSystem check
+  const mixedItem = {
+    id: "custom:mixed-dg",
+    article: "mixed-dg",
+    kind: "STRAIGHT",
+    multiGauge: { gaugesMm: [16.5, 12.0], railConfig: "SHARED_RAIL" as const },
+    geometry: {
+      ports: [
+        { id: "a", jointId: "a", x: 0, y: 0, headingDeg: 180, gaugeMm: 16.5, powerSystem: "3L-AC" },
+        { id: "a_n", jointId: "a", x: 0, y: 2.25, headingDeg: 180, gaugeMm: 12.0, powerSystem: "2L-DC" },
+        { id: "b", jointId: "b", x: 100, y: 0, headingDeg: 0, gaugeMm: 16.5, powerSystem: "3L-AC" },
+        { id: "b_n", jointId: "b", x: 100, y: 2.25, headingDeg: 0, gaugeMm: 12.0, powerSystem: "2L-DC" },
+      ],
+      paths: [
+        { id: "p0", from: "a", to: "b", gaugeMm: 16.5, powerSystem: "3L-AC", lengthMm: 100, segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }] },
+        { id: "p1", from: "a_n", to: "b_n", gaugeMm: 12.0, powerSystem: "2L-DC", lengthMm: 100, segments: [{ type: "line" as const, start: { x: 0, y: 2.25 }, end: { x: 100, y: 2.25 } }] },
+      ],
+    },
+  };
+  const rMixed = checkLay({
+    scale: "H0",
+    gaugeMm: 16.5,
+    additionalGaugesMm: [12.0],
+    powerSystem: "2L-DC",
+    customTracks: [mixedItem],
+    tracks: [
+      { id: "m1", trackRef: "custom:mixed-dg", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "r1", trackRef: "h0-roco-line:s228", pose: { x: 100, y: 0, headingDeg: 0 } },
+    ],
+    connections: [{ a: { trackId: "m1", port: "b" }, b: { trackId: "r1", port: "a" } }],
+  });
+  assert.ok(rMixed.warnings.some((w) => w.code === "W_CONNECTION_POWER_SYSTEM_MISMATCH"));
+
+  // 8. 85183 port c (12.0 mm) connected to h0-roco-line (16.5 mm) fails with E_CONNECTION_GAUGE_MISMATCH
+  const rSplitBad = checkLay({
+    scale: "H0",
+    gaugeMm: 16.5,
+    additionalGaugesMm: [12.0],
+    tracks: [
+      { id: "s1", trackRef: "h0-h0m-tillig-elite:85183", pose: { x: 0, y: 0, headingDeg: 0 } },
+      { id: "r1", trackRef: "h0-roco-line:s228", pose: { x: 228, y: -50.537162, headingDeg: -15 } },
+    ],
+    connections: [{ a: { trackId: "s1", port: "c" }, b: { trackId: "r1", port: "a" } }],
+  });
+  assert.ok(rSplitBad.errors.some((e) => e.code === "E_CONNECTION_GAUGE_MISMATCH"));
 });

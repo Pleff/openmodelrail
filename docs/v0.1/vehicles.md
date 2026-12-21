@@ -108,6 +108,7 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `appearance` | `appearanceSpec` | no | Optional article-level parametric 2D/3D body proportions (defined in `common.schema.json`) overriding linked prototype appearance. |
 | `livery` | `livery` | no | Optional article-level color scheme (`body`, `secondary?`, `roof?`, `chassis?`, `wheels?`, `stripe?`, `label?`) overriding the linked prototype livery. |
 | `setLengthMm` | number > 0 | no | Required when `units` is omitted or any unit lacks `lengthMm`; otherwise set when coupled length differs from `sum(units[].lengthMm)`. |
+| `gaugeMm` | number > 0 | no | Optional article-level model track gauge override in mm (for mixed-gauge catalogs). |
 | `fixedConsist` | boolean | no | `true` for operationally indivisible fixed trainsets (`false` when units can be uncoupled and run separately). |
 | `complements` | string[] | no | Article numbers of base trainsets/packs this expansion article complements. |
 | `units` | `vehicleUnit[]` | conditional | Explicit list of physical units on the rails (may be omitted when only total `setLengthMm` is known). |
@@ -133,6 +134,7 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `railways` | string[] | no | Model-specific prototype railway operator(s)/administration(s) (e.g. `["DB"]`, `["MRCE", "SBB Cargo"]`), using shared `railwayList` from `common.schema.json`. Identical to `prototype-catalog`; overrides linked prototype `railways` when set. |
 | `eras` | string[] | no | Model-specific NEM 800 era code(s) (e.g. `["III"]`, `["V", "VI"]`), using shared `eraList` from `common.schema.json`. Identical to `prototype-catalog`; overrides linked prototype `eras` when set. |
 | `lengthMm` | number > 0 | conditional | Length over buffers of this single physical unit in mm (may be omitted when `setLengthMm` is given on the parent article). |
+| `gaugeMm` | number > 0 | no | Optional unit-level model track gauge override in mm (overrides article and catalog `gaugeMm`). |
 | `vmaxKmh` | int > 0 | no | Prototype maximum operating speed in km/h (omitted on linked models when identical to the prototype). |
 | `minRadiusMm` | number > 0 | no | Minimum traversable track centerline radius in mm. |
 | `coupler` | string | no | Coupler/pocket standard overriding `defaults.coupler`. |

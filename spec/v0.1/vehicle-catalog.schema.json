@@ -404,6 +404,11 @@
           "exclusiveMinimum": 0,
           "description": "Length over buffers of this single physical unit in millimeters."
         },
+        "gaugeMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Optional model track gauge override for this unit in millimeters (overrides article and catalog gaugeMm)."
+        },
         "vmaxKmh": {
           "type": "integer",
           "exclusiveMinimum": 0,
@@ -523,6 +528,11 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "description": "Total coupled length over buffers in millimeters; required when units are omitted or any unit lacks lengthMm, otherwise set when coupled length differs from sum(units[].lengthMm)."
+        },
+        "gaugeMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Optional model track gauge override for this article in millimeters (overrides catalog gaugeMm in mixed-gauge catalogs)."
         },
         "fixedConsist": {
           "type": "boolean",

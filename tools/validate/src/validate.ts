@@ -8,6 +8,66 @@ import type { ValidateFunction } from "ajv";
 
 const SCHEMA_BASE = "https://openmodelrail.org/schema/v0.1/";
 const GEOMETRY_TOLERANCE_MM = 0.5;
+export const GAUGE_TOLERANCE_MM = 0.1;
+
+export interface TrackCatalogMeta {
+  id: string;
+  scale: string;
+  scaleRatio: number;
+  gaugeMm: number;
+  additionalGaugesMm?: number[];
+  gaugeDesignation?: string;
+  powerSystem?: string;
+}
+
+export interface CompatibilityPairInfo {
+  systemA: string;
+  systemB: string;
+  gaugeMm?: number;
+  compatibility: "DIRECT" | "ADAPTER" | "INCOMPATIBLE";
+  reasons?: string[];
+}
+
+function lookupCompatPair(
+  pairs: Map<string, CompatibilityPairInfo> | undefined,
+  a: string,
+  b: string,
+  gaugeMm?: number
+): CompatibilityPairInfo | undefined {
+  if (!pairs) return undefined;
+  const baseKey = compatPairKey(a, b);
+  if (gaugeMm !== undefined) {
+    const exact = pairs.get(`${baseKey}|${gaugeMm}`);
+    if (exact) return exact;
+    for (const info of pairs.values()) {
+      if (
+        info.gaugeMm !== undefined &&
+        compatPairKey(info.systemA, info.systemB) === baseKey &&
+        Math.abs(info.gaugeMm - gaugeMm) <= GAUGE_TOLERANCE_MM
+      ) {
+        return info;
+      }
+    }
+  }
+  return pairs.get(baseKey);
+}
+
+function trackRefCatalogId(trackRef: string): string | undefined {
+  const idx = trackRef.indexOf(":");
+  if (idx <= 0) return undefined;
+  const ns = trackRef.slice(0, idx);
+  return ns === "custom" ? undefined : ns;
+}
+
+function compatPairKey(a: string, b: string): string {
+  return [a, b].sort().join("|");
+}
+
+function canonicalScale(scale: string): string {
+  if (scale === "HO") return "H0";
+  if (scale === "O") return "0";
+  return scale;
+}
 
 const KIND_TO_SCHEMA: Record<string, string> = {
   "track-system": `${SCHEMA_BASE}track-system.schema.json`,
@@ -65,12 +125,17 @@ interface PortDef {
   x: number;
   y: number;
   headingDeg: number;
+  gaugeMm?: number;
+  jointId?: string;
+  powerSystem?: string;
 }
 
 export interface PathDef {
   id: string;
   from: string;
   to: string;
+  gaugeMm?: number;
+  powerSystem?: string;
   lengthMm: number;
   segments: Segment[];
 }
@@ -82,6 +147,12 @@ export interface TrackItemDoc {
   hand?: string;
   mirrorRef?: string;
   src?: string;
+  gaugeMm?: number;
+  powerSystem?: string;
+  multiGauge?: {
+    gaugesMm: number[];
+    railConfig: "SHARED_RAIL" | "SEPARATE_RAILS";
+  };
   geometry: {
     ports: PortDef[];
     paths: PathDef[];
@@ -225,11 +296,104 @@ export interface EffectivePlacedGeometry {
 }
 
 export function resolvePlacedTrackGeometry(
-  placed: { id: string; pose?: { x: number; y: number; headingDeg: number }; segments?: Segment[] },
+  placed: {
+    id: string;
+    pose?: { x: number; y: number; headingDeg: number };
+    segments?: Segment[];
+    pathSegments?: Record<string, Segment[]>;
+  },
   item?: TrackItemDoc
 ): EffectivePlacedGeometry {
   const pose = placed.pose ?? { x: 0, y: 0, headingDeg: 0 };
   const ports = new Map<string, { x: number; y: number; headingDeg: number }>();
+
+  const hasSegments = !!(placed.segments && placed.segments.length > 0);
+  const pathSegKeys = placed.pathSegments ? Object.keys(placed.pathSegments) : [];
+  const hasPathSegments = pathSegKeys.length > 0;
+
+  if (hasSegments && hasPathSegments) {
+    return {
+      ports,
+      paths: [],
+      error: {
+        code: "E_SEGMENTS_AND_PATH_SEGMENTS_CONFLICT",
+        message: `track '${placed.id}': cannot specify both 'segments' and 'pathSegments'`,
+      },
+    };
+  }
+
+  if (hasPathSegments && placed.pathSegments) {
+    if (item) {
+      const validPathIds = new Set(item.geometry.paths.map((p, idx) => p.id ?? `p${idx}`));
+      for (const k of pathSegKeys) {
+        if (!validPathIds.has(k)) {
+          return {
+            ports,
+            paths: [],
+            error: {
+              code: "E_UNKNOWN_PATH_SEGMENTS_KEY",
+              message: `track '${placed.id}': pathSegments key '${k}' does not exist in '${item.id}'`,
+            },
+          };
+        }
+      }
+      for (const p of item.geometry.ports) {
+        const wp = transformPortToWorld(p, pose);
+        ports.set(p.id, {
+          x: wp.x,
+          y: wp.y,
+          headingDeg: normDeg(p.headingDeg + pose.headingDeg),
+        });
+      }
+      const paths = item.geometry.paths.map((p, idx) => {
+        const pid = p.id ?? `p${idx}`;
+        const overrideSegs = placed.pathSegments?.[pid];
+        if (overrideSegs && overrideSegs.length > 0) {
+          const firstSeg = overrideSegs[0];
+          const lastSeg = overrideSegs[overrideSegs.length - 1];
+          const startWorld = transformPortToWorld(segmentStart(firstSeg), pose);
+          const endWorld = transformPortToWorld(segmentEnd(lastSeg), pose);
+          const len = overrideSegs.reduce((s, seg) => s + segmentLength(seg), 0);
+          ports.set(p.from, {
+            x: startWorld.x,
+            y: startWorld.y,
+            headingDeg: normDeg(segmentStartOutwardDeg(firstSeg) + pose.headingDeg),
+          });
+          ports.set(p.to, {
+            x: endWorld.x,
+            y: endWorld.y,
+            headingDeg: normDeg(segmentEndOutwardDeg(lastSeg) + pose.headingDeg),
+          });
+          return { id: pid, from: p.from, to: p.to, lengthMm: len, segments: overrideSegs };
+        }
+        return { id: pid, from: p.from, to: p.to, lengthMm: p.lengthMm, segments: p.segments };
+      });
+      return { ports, paths };
+    }
+    const paths: Array<{ id: string; from: string; to: string; lengthMm: number; segments: Segment[] }> = [];
+    for (const [pid, segs] of Object.entries(placed.pathSegments)) {
+      if (!segs || segs.length === 0) continue;
+      const firstSeg = segs[0];
+      const lastSeg = segs[segs.length - 1];
+      const fromId = `${pid}:a`;
+      const toId = `${pid}:b`;
+      const startWorld = transformPortToWorld(segmentStart(firstSeg), pose);
+      const endWorld = transformPortToWorld(segmentEnd(lastSeg), pose);
+      const len = segs.reduce((s, seg) => s + segmentLength(seg), 0);
+      ports.set(fromId, {
+        x: startWorld.x,
+        y: startWorld.y,
+        headingDeg: normDeg(segmentStartOutwardDeg(firstSeg) + pose.headingDeg),
+      });
+      ports.set(toId, {
+        x: endWorld.x,
+        y: endWorld.y,
+        headingDeg: normDeg(segmentEndOutwardDeg(lastSeg) + pose.headingDeg),
+      });
+      paths.push({ id: pid, from: fromId, to: toId, lengthMm: len, segments: segs });
+    }
+    return { ports, paths };
+  }
 
   if (placed.segments && placed.segments.length > 0) {
     if (item && item.geometry.paths.length > 1) {
@@ -346,14 +510,53 @@ export function validateDocumentSchema(
 export function checkTrackGeometry(
   item: TrackItemDoc,
   fileLabel: string,
-  errors: ValidationIssue[]
+  errors: ValidationIssue[],
+  catalogGaugeMm?: number
 ): void {
   const portMap = new Map<string, PortDef>();
+  const jointGroups = new Map<string, PortDef[]>();
+  const effPortGauge = (p: PortDef): number | undefined => p.gaugeMm ?? item.gaugeMm ?? catalogGaugeMm;
+  const effPathGauge = (pd: PathDef): number | undefined => pd.gaugeMm ?? item.gaugeMm ?? catalogGaugeMm;
+
   for (const p of item.geometry.ports) {
     if (portMap.has(p.id)) {
       errors.push({ file: fileLabel, message: `${item.id}: duplicate port '${p.id}'` });
     }
     portMap.set(p.id, p);
+    if (p.jointId) {
+      const grp = jointGroups.get(p.jointId) ?? [];
+      grp.push(p);
+      jointGroups.set(p.jointId, grp);
+    }
+  }
+  for (const [jid, grp] of jointGroups.entries()) {
+    if (grp.length < 2) continue;
+    const baseHeading = grp[0].headingDeg;
+    for (let i = 0; i < grp.length; i++) {
+      if (i > 0 && shortestAngleDiffDeg(grp[i].headingDeg, baseHeading) > 1.0) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_PORT_JOINT_HEADING_MISMATCH",
+          message: `${item.id} joint '${jid}': port '${grp[i].id}' heading ${grp[i].headingDeg}° differs from '${grp[0].id}' heading ${baseHeading}°`,
+        });
+      }
+      const gi = effPortGauge(grp[i]);
+      for (let j = i + 1; j < grp.length; j++) {
+        const gj = effPortGauge(grp[j]);
+        const sameGauge =
+          (gi === undefined && gj === undefined) ||
+          (gi !== undefined && gj !== undefined && Math.abs(gi - gj) <= GAUGE_TOLERANCE_MM);
+        if (sameGauge) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_PORT_JOINT_DUPLICATE_GAUGE",
+            message: `${item.id} joint '${jid}': ports '${grp[i].id}' and '${grp[j].id}' share duplicate gauge ${gi ?? "default"} mm`,
+          });
+        }
+      }
+    }
   }
   const pathIds = new Set<string>();
   for (let i = 0; i < item.geometry.paths.length; i++) {
@@ -384,6 +587,28 @@ export function checkTrackGeometry(
         message: `${item.id} path[${i}]: missing port '${pathDef.to}'`,
       });
       continue;
+    }
+    const gFrom = effPortGauge(fromPort);
+    const gTo = effPortGauge(toPort);
+    const gPath = effPathGauge(pathDef);
+    if (gFrom !== undefined && gTo !== undefined && Math.abs(gFrom - gTo) > GAUGE_TOLERANCE_MM) {
+      errors.push({
+        file: fileLabel,
+        severity: "error",
+        code: "E_PATH_GAUGE_MISMATCH",
+        message: `${item.id} path[${i}] ('${pathDef.id}'): port '${fromPort.id}' gauge ${gFrom} mm != port '${toPort.id}' gauge ${gTo} mm`,
+      });
+    } else if (
+      gPath !== undefined &&
+      ((gFrom !== undefined && Math.abs(gPath - gFrom) > GAUGE_TOLERANCE_MM) ||
+        (gTo !== undefined && Math.abs(gPath - gTo) > GAUGE_TOLERANCE_MM))
+    ) {
+      errors.push({
+        file: fileLabel,
+        severity: "error",
+        code: "E_PATH_GAUGE_MISMATCH",
+        message: `${item.id} path[${i}] ('${pathDef.id}'): path gauge ${gPath} mm does not match endpoint gauge (${gFrom ?? "?"} / ${gTo ?? "?"} mm)`,
+      });
     }
     const segs = pathDef.segments;
     const firstStart = segmentStart(segs[0]);
@@ -490,7 +715,12 @@ export function checkTrackCatalog(
         message: `${item.id}: hand '${item.hand}' is not valid on track kind '${item.kind}'`,
       });
     }
-    checkTrackGeometry(item, fileLabel, errors);
+    checkTrackGeometry(
+      item,
+      fileLabel,
+      errors,
+      typeof doc.gaugeMm === "number" ? doc.gaugeMm : undefined
+    );
   }
   for (const item of items) {
     if (item.mirrorRef) {
@@ -525,6 +755,7 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
   "appearance",
   "livery",
   "setLengthMm",
+  "gaugeMm",
   "fixedConsist",
   "certainty",
   "complements",
@@ -533,7 +764,7 @@ const ALLOWED_VEHICLE_TOP_PROV = new Set([
 const VEHICLE_TOP_LIGHTING_PROV_RE =
   /^lighting\.(technology|headlights|rearLights|directional|cab|interior|features)$/;
 const VEHICLE_UNIT_PROV_RE =
-  /^units\[(\d+)\]\.(id|name|runningNumber|prototypeRef|kind|category|traction|powered|axleFormula|railways|eras|lengthMm|vmaxKmh|minRadiusMm|coupler|lighting|appearance|livery|contents)$/;
+  /^units\[(\d+)\]\.(id|name|runningNumber|prototypeRef|kind|category|traction|powered|axleFormula|railways|eras|lengthMm|gaugeMm|vmaxKmh|minRadiusMm|coupler|lighting|appearance|livery|contents)$/;
 const VEHICLE_LIGHTING_PROV_RE =
   /^units\[(\d+)\]\.lighting\.(technology|headlights|rearLights|directional|cab|interior|features)$/;
 const VEHICLE_DIGITAL_PROV_RE =
@@ -796,16 +1027,78 @@ export function checkLayout(
   warnings?: ValidationIssue[],
   catalogChecksums?: Map<string, string>,
   loadedCatalogIds?: Set<string>,
-  knownVehicleArticles?: Map<string, { units?: Array<{ id?: string }> }>
+  knownVehicleArticles?: Map<string, { gaugeMm?: number; catalogGaugeMm?: number; units?: Array<{ id?: string; gaugeMm?: number }> }>,
+  trackCatalogMeta?: Map<string, TrackCatalogMeta>,
+  compatibilityPairs?: Map<string, CompatibilityPairInfo>
 ): void {
   const customTracks = (doc.customTracks as TrackItemDoc[] | undefined) ?? [];
   const localTrackIds = new Set<string>(knownTrackIds);
   const localTrackItems = new Map<string, TrackItemDoc>(knownTrackItems ?? []);
+  const docGaugeMm = typeof doc.gaugeMm === "number" ? doc.gaugeMm : undefined;
+  const docScale = typeof doc.scale === "string" ? doc.scale : undefined;
+  const docPowerSystem = typeof doc.powerSystem === "string" ? doc.powerSystem : undefined;
   for (const ct of customTracks) {
     localTrackIds.add(ct.id);
     localTrackItems.set(ct.id, ct);
-    checkTrackGeometry(ct, fileLabel, errors);
+    checkTrackGeometry(ct, fileLabel, errors, docGaugeMm);
   }
+
+  const resolveTrackMeta = (
+    trackRef: string,
+    portId?: string
+  ): { catalogId?: string; gaugeMm?: number; scale?: string; powerSystem?: string } => {
+    const item = localTrackItems.get(trackRef);
+    const portDef = portId ? item?.geometry.ports.find((p) => p.id === portId) : undefined;
+    const catId = trackRefCatalogId(trackRef);
+    if (catId) {
+      const meta = trackCatalogMeta?.get(catId);
+      const gaugeMm = portDef?.gaugeMm ?? item?.gaugeMm ?? meta?.gaugeMm;
+      const powerSystem = portDef?.powerSystem ?? item?.powerSystem ?? meta?.powerSystem;
+      if (meta || item) {
+        return {
+          catalogId: meta?.id,
+          gaugeMm,
+          scale: meta?.scale,
+          powerSystem,
+        };
+      }
+      return {};
+    }
+    if (trackRef.startsWith("custom:")) {
+      return {
+        gaugeMm: portDef?.gaugeMm ?? item?.gaugeMm ?? docGaugeMm,
+        scale: docScale,
+        powerSystem: portDef?.powerSystem ?? item?.powerSystem ?? docPowerSystem,
+      };
+    }
+    return {};
+  };
+
+  const resolveSupportedGauges = (trackRef: string, pathId?: string): number[] => {
+    const item = localTrackItems.get(trackRef);
+    const base = resolveTrackMeta(trackRef).gaugeMm;
+    if (pathId && item) {
+      const pdef = item.geometry.paths.find((p) => p.id === pathId);
+      if (pdef) {
+        const pg = pdef.gaugeMm ?? item.gaugeMm ?? base;
+        return pg !== undefined ? [pg] : [];
+      }
+    }
+    if (item?.multiGauge?.gaugesMm && item.multiGauge.gaugesMm.length > 0) {
+      return item.multiGauge.gaugesMm;
+    }
+    if (item) {
+      const fromPorts: number[] = [];
+      for (const p of item.geometry.ports) {
+        const pg = p.gaugeMm ?? item.gaugeMm ?? base;
+        if (pg !== undefined && !fromPorts.some((g) => Math.abs(g - pg) <= GAUGE_TOLERANCE_MM)) {
+          fromPorts.push(pg);
+        }
+      }
+      if (fromPorts.length > 0) return fromPorts;
+    }
+    return base !== undefined ? [base] : [];
+  };
 
   // Validate profiles.required / profiles.optional consistency
   const profiles = doc.profiles as { required?: string[]; optional?: string[] } | undefined;
@@ -926,7 +1219,12 @@ export function checkLayout(
     pose?: { x: number; y: number; headingDeg: number };
     portHeightsMm?: Record<string, number>;
     segments?: Segment[];
+    pathSegments?: Record<string, Segment[]>;
   }>;
+  const declaredGauges =
+    docGaugeMm !== undefined
+      ? [docGaugeMm, ...((doc.additionalGaugesMm as number[] | undefined) ?? [])]
+      : [];
   const placedMap = new Map<string, (typeof tracks)[number]>();
   const effectiveMap = new Map<string, EffectivePlacedGeometry>();
   const placedIds = new Set<string>();
@@ -954,6 +1252,45 @@ export function checkLayout(
       errors.push({ file: fileLabel, severity: "error", code: eff.error.code, message: eff.error.message });
     }
     effectiveMap.set(t.id, eff);
+    const placedItem = localTrackItems.get(t.trackRef);
+    if (placedItem && t.portHeightsMm) {
+      const byJoint = new Map<string, PortDef[]>();
+      for (const p of placedItem.geometry.ports) {
+        if (!p.jointId) continue;
+        const list = byJoint.get(p.jointId) ?? [];
+        list.push(p);
+        byJoint.set(p.jointId, list);
+      }
+      for (const [jid, grp] of byJoint.entries()) {
+        for (let i = 0; i < grp.length; i++) {
+          const hi = t.portHeightsMm[grp[i].id];
+          if (hi === undefined) continue;
+          for (let j = i + 1; j < grp.length; j++) {
+            const hj = t.portHeightsMm[grp[j].id];
+            if (hj !== undefined && Math.abs(hi - hj) > 0.5) {
+              errors.push({
+                file: fileLabel,
+                severity: "error",
+                code: "E_JOINT_HEIGHT_MISMATCH",
+                message: `track '${t.id}' joint '${jid}': height mismatch ${hi} mm vs ${hj} mm between ports '${grp[i].id}' and '${grp[j].id}'`,
+              });
+            }
+          }
+        }
+      }
+    }
+    if (warnings && declaredGauges.length > 0) {
+      for (const g of resolveSupportedGauges(t.trackRef)) {
+        if (!declaredGauges.some((dg) => Math.abs(dg - g) <= GAUGE_TOLERANCE_MM)) {
+          warnings.push({
+            file: fileLabel,
+            severity: "warning",
+            code: "W_LAYOUT_UNDECLARED_GAUGE",
+            message: `track '${t.id}' (${t.trackRef}): gauge ${g} mm is not declared in layout gaugeMm or additionalGaugesMm`,
+          });
+        }
+      }
+    }
   }
   const checkEnd = (ctx: string, end: { trackId: string; port: string }) => {
     if (end.trackId.startsWith("#")) return;
@@ -974,8 +1311,13 @@ export function checkLayout(
   };
   const conns = (doc.connections as Array<{ a: { trackId: string; port: string }; b: { trackId: string; port: string } }> | undefined) ?? [];
   const usedPorts = new Map<string, number>();
+  const portPartner = new Map<string, { trackId: string; port: string }>();
   for (let i = 0; i < conns.length; i++) {
     const conn = conns[i];
+    if (!conn.a.trackId.startsWith("#") && !conn.b.trackId.startsWith("#")) {
+      portPartner.set(`${conn.a.trackId}:${conn.a.port}`, conn.b);
+      portPartner.set(`${conn.b.trackId}:${conn.b.port}`, conn.a);
+    }
     checkEnd(`connections[${i}].a`, conn.a);
     checkEnd(`connections[${i}].b`, conn.b);
     for (const end of [conn.a, conn.b]) {
@@ -1029,6 +1371,114 @@ export function checkLayout(
           }
         }
       }
+      const infoA = resolveTrackMeta(ta.trackRef, conn.a.port);
+      const infoB = resolveTrackMeta(tb.trackRef, conn.b.port);
+      const gaugesKnown = infoA.gaugeMm !== undefined && infoB.gaugeMm !== undefined;
+      const gaugeDiff = gaugesKnown ? Math.abs(infoA.gaugeMm! - infoB.gaugeMm!) : 0;
+      if (gaugesKnown && gaugeDiff > GAUGE_TOLERANCE_MM) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_CONNECTION_GAUGE_MISMATCH",
+          message: `connections[${i}]: gauge mismatch ${infoA.gaugeMm} mm vs ${infoB.gaugeMm} mm between ${conn.a.trackId}.${conn.a.port} (${ta.trackRef}) and ${conn.b.trackId}.${conn.b.port} (${tb.trackRef})`,
+        });
+      }
+      if (warnings) {
+        if (infoA.catalogId && infoB.catalogId && infoA.catalogId !== infoB.catalogId) {
+          const sharedGauge = gaugesKnown && gaugeDiff <= GAUGE_TOLERANCE_MM ? infoA.gaugeMm : undefined;
+          const pair = lookupCompatPair(compatibilityPairs, infoA.catalogId, infoB.catalogId, sharedGauge);
+          if (pair?.compatibility === "INCOMPATIBLE") {
+            const reasonsText = pair.reasons && pair.reasons.length > 0 ? ` (${pair.reasons.join(", ")})` : "";
+            warnings.push({
+              file: fileLabel,
+              severity: "warning",
+              code: "W_CONNECTION_INCOMPATIBLE_SYSTEMS",
+              message: `connections[${i}]: track systems '${infoA.catalogId}' and '${infoB.catalogId}' are marked INCOMPATIBLE${reasonsText}`,
+            });
+          }
+        }
+        if (infoA.powerSystem !== undefined && infoB.powerSystem !== undefined && infoA.powerSystem !== infoB.powerSystem) {
+          warnings.push({
+            file: fileLabel,
+            severity: "warning",
+            code: "W_CONNECTION_POWER_SYSTEM_MISMATCH",
+            message: `connections[${i}]: powerSystem mismatch ${infoA.powerSystem} vs ${infoB.powerSystem} between ${conn.a.trackId}.${conn.a.port} (${ta.trackRef}) and ${conn.b.trackId}.${conn.b.port} (${tb.trackRef})`,
+          });
+        }
+        if (
+          gaugesKnown &&
+          gaugeDiff <= GAUGE_TOLERANCE_MM &&
+          infoA.scale !== undefined &&
+          infoB.scale !== undefined &&
+          canonicalScale(infoA.scale) !== canonicalScale(infoB.scale)
+        ) {
+          warnings.push({
+            file: fileLabel,
+            severity: "warning",
+            code: "W_CONNECTION_SCALE_MISMATCH",
+            message: `connections[${i}]: scale mismatch ${infoA.scale} vs ${infoB.scale} at shared gauge ${infoA.gaugeMm} mm between ${conn.a.trackId}.${conn.a.port} (${ta.trackRef}) and ${conn.b.trackId}.${conn.b.port} (${tb.trackRef})`,
+          });
+        }
+      }
+    }
+  }
+  if (warnings) {
+    const checkedJointPairs = new Set<string>();
+    const getJointGroup = (trackRef: string, portId: string): { jid?: string; ports: PortDef[] } => {
+      const item = localTrackItems.get(trackRef);
+      const pd = item?.geometry.ports.find((p) => p.id === portId);
+      if (!item || !pd) return { ports: [] };
+      if (!pd.jointId) return { ports: [pd] };
+      return { jid: pd.jointId, ports: item.geometry.ports.filter((p) => p.jointId === pd.jointId) };
+    };
+    const checkSide = (
+      srcTrack: { id: string; trackRef: string },
+      srcGroup: PortDef[],
+      dstTrack: { id: string; trackRef: string },
+      dstGroup: PortDef[]
+    ) => {
+      const dstPortIds = new Set(dstGroup.map((p) => p.id));
+      for (const sp of srcGroup) {
+        const partner = portPartner.get(`${srcTrack.id}:${sp.id}`);
+        if (partner && partner.trackId === dstTrack.id && dstPortIds.has(partner.port)) continue;
+        const sg = resolveTrackMeta(srcTrack.trackRef, sp.id).gaugeMm;
+        const dstHasMatchingGauge =
+          sg !== undefined &&
+          dstGroup.some((dp) => {
+            const dg = resolveTrackMeta(dstTrack.trackRef, dp.id).gaugeMm;
+            return dg !== undefined && Math.abs(dg - sg) <= GAUGE_TOLERANCE_MM;
+          });
+        if (dstHasMatchingGauge) {
+          warnings.push({
+            file: fileLabel,
+            severity: "warning",
+            code: "W_INCOMPLETE_MULTIGAUGE_JOINT",
+            message: `joint between '${srcTrack.id}' and '${dstTrack.id}': port '${srcTrack.id}.${sp.id}' (${sg} mm) is not connected to its matching gauge on '${dstTrack.id}'`,
+          });
+        } else if (!partner) {
+          warnings.push({
+            file: fileLabel,
+            severity: "warning",
+            code: "W_UNTERMINATED_GAUGE_AT_JOINT",
+            message: `joint between '${srcTrack.id}' and '${dstTrack.id}': port '${srcTrack.id}.${sp.id}' (${sg ?? "?"} mm) terminates without a counterpart on '${dstTrack.id}'`,
+          });
+        }
+      }
+    };
+    for (const conn of conns) {
+      const ta = placedMap.get(conn.a.trackId);
+      const tb = placedMap.get(conn.b.trackId);
+      if (!ta || !tb) continue;
+      const ga = getJointGroup(ta.trackRef, conn.a.port);
+      const gb = getJointGroup(tb.trackRef, conn.b.port);
+      if (ga.ports.length <= 1 && gb.ports.length <= 1) continue;
+      const keyA = `${ta.id}#${ga.jid ?? conn.a.port}`;
+      const keyB = `${tb.id}#${gb.jid ?? conn.b.port}`;
+      const pairKey = [keyA, keyB].sort().join("|");
+      if (checkedJointPairs.has(pairKey)) continue;
+      checkedJointPairs.add(pairKey);
+      checkSide(ta, ga.ports, tb, gb.ports);
+      checkSide(tb, gb.ports, ta, ga.ports);
     }
   }
   const heightPoints = (doc.heightPoints as Array<{ trackId: string; pathId?: string; offsetMm?: number; heightMm: number }> | undefined) ?? [];
@@ -1435,7 +1885,18 @@ export function checkLayout(
     vehicles?: Array<{ ref: string; unitId?: string; instanceId?: string; reversed?: boolean; dccAddress?: number }>;
     schedule?: { stops?: Array<{ stoppingPointId?: string; blockId?: string; trackId?: string }> };
   }> | undefined) ?? [];
+  const blockMap = new Map<string, { trackIds?: string[]; sections?: Array<{ trackId: string; pathId?: string }> }>();
+  const stoppingPointMap = new Map<string, { trackId: string; pathId?: string }>();
+  if (digital) {
+    for (const b of (digital.blocks as Array<{ id: string; trackIds?: string[]; sections?: Array<{ trackId: string; pathId?: string }> }> | undefined) ?? []) {
+      blockMap.set(b.id, b);
+    }
+    for (const sp of (digital.stoppingPoints as Array<{ id: string; at: { trackId: string; pathId?: string } }> | undefined) ?? []) {
+      stoppingPointMap.set(sp.id, sp.at);
+    }
+  }
   for (const tr of trains) {
+    const trainGauges: Array<{ ref: string; gaugeMm: number }> = [];
     if (tr.vehicles) {
       for (let i = 0; i < tr.vehicles.length; i++) {
         const v = tr.vehicles[i];
@@ -1444,10 +1905,10 @@ export function checkLayout(
             file: fileLabel,
             message: `trains['${tr.id}'].vehicles[${i}]: unresolved vehicle id '${v.ref}'`,
           });
-        } else if (v.unitId && knownVehicleArticles) {
+        } else if (knownVehicleArticles) {
           const art = knownVehicleArticles.get(v.ref);
-          const validUnits = new Set((art?.units ?? []).map((u) => u.id).filter(Boolean));
-          if (art && !validUnits.has(v.unitId)) {
+          const matchedUnit = v.unitId ? art?.units?.find((u) => u.id === v.unitId) : art?.units?.[0];
+          if (v.unitId && art && !matchedUnit) {
             errors.push({
               file: fileLabel,
               severity: "error",
@@ -1455,31 +1916,69 @@ export function checkLayout(
               message: `trains['${tr.id}'].vehicles[${i}]: unknown unitId '${v.unitId}' in article '${v.ref}'`,
             });
           }
+          const vehGauge = matchedUnit?.gaugeMm ?? art?.gaugeMm ?? art?.catalogGaugeMm;
+          if (vehGauge !== undefined) {
+            trainGauges.push({ ref: v.ref, gaugeMm: vehGauge });
+          }
         }
       }
     }
     const stops = tr.schedule?.stops ?? [];
     for (let i = 0; i < stops.length; i++) {
       const stop = stops[i];
-      if (stop.stoppingPointId && !stoppingPointIds.has(stop.stoppingPointId)) {
-        errors.push({
-          file: fileLabel,
-          severity: "error",
-          code: "E_UNKNOWN_STOPPING_POINT_ID",
-          message: `trains['${tr.id}'].schedule.stops[${i}]: unknown stoppingPointId '${stop.stoppingPointId}'`,
-        });
+      const stopTargets: Array<{ trackId: string; pathId?: string }> = [];
+      if (stop.stoppingPointId) {
+        if (!stoppingPointIds.has(stop.stoppingPointId)) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_UNKNOWN_STOPPING_POINT_ID",
+            message: `trains['${tr.id}'].schedule.stops[${i}]: unknown stoppingPointId '${stop.stoppingPointId}'`,
+          });
+        } else {
+          const spAt = stoppingPointMap.get(stop.stoppingPointId);
+          if (spAt) stopTargets.push({ trackId: spAt.trackId, pathId: spAt.pathId });
+        }
       }
-      if (stop.blockId && !blockIds.has(stop.blockId)) {
-        errors.push({
-          file: fileLabel,
-          message: `trains['${tr.id}'].schedule.stops[${i}]: unknown blockId '${stop.blockId}'`,
-        });
+      if (stop.blockId) {
+        if (!blockIds.has(stop.blockId)) {
+          errors.push({
+            file: fileLabel,
+            message: `trains['${tr.id}'].schedule.stops[${i}]: unknown blockId '${stop.blockId}'`,
+          });
+        } else {
+          const blk = blockMap.get(stop.blockId);
+          for (const tid of blk?.trackIds ?? []) stopTargets.push({ trackId: tid });
+          for (const sec of blk?.sections ?? []) stopTargets.push({ trackId: sec.trackId, pathId: sec.pathId });
+        }
       }
-      if (stop.trackId && !placedIds.has(stop.trackId)) {
-        errors.push({
-          file: fileLabel,
-          message: `trains['${tr.id}'].schedule.stops[${i}]: unknown trackId '${stop.trackId}'`,
-        });
+      if (stop.trackId) {
+        if (!placedIds.has(stop.trackId)) {
+          errors.push({
+            file: fileLabel,
+            message: `trains['${tr.id}'].schedule.stops[${i}]: unknown trackId '${stop.trackId}'`,
+          });
+        } else {
+          stopTargets.push({ trackId: stop.trackId });
+        }
+      }
+      if (trainGauges.length > 0 && stopTargets.length > 0) {
+        for (const tgt of stopTargets) {
+          const placed = placedMap.get(tgt.trackId);
+          if (!placed) continue;
+          const supported = resolveSupportedGauges(placed.trackRef, tgt.pathId);
+          if (supported.length === 0) continue;
+          for (const vg of trainGauges) {
+            if (!supported.some((sg) => Math.abs(sg - vg.gaugeMm) <= GAUGE_TOLERANCE_MM)) {
+              errors.push({
+                file: fileLabel,
+                severity: "error",
+                code: "E_TRAIN_GAUGE_MISMATCH",
+                message: `trains['${tr.id}'].schedule.stops[${i}]: vehicle '${vg.ref}' (${vg.gaugeMm} mm) does not match track '${tgt.trackId}' (${placed.trackRef}) supported gauge(s) [${supported.join(", ")} mm]`,
+              });
+            }
+          }
+        }
       }
     }
   }
@@ -1543,13 +2042,15 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   };
 
   const trackCatalogIds = new Set<string>();
+  const trackCatalogMeta = new Map<string, TrackCatalogMeta>();
+  const compatibilityPairs = new Map<string, CompatibilityPairInfo>();
   const catalogRevisions = new Map<string, string>();
   const catalogChecksums = new Map<string, string>();
   const allTrackItemIds = new Set<string>();
   const allTrackItems = new Map<string, TrackItemDoc>();
   const allPrototypeIds = new Set<string>();
   const allVehicleIds = new Set<string>();
-  const allVehicleArticles = new Map<string, { units?: Array<{ id?: string }> }>();
+  const allVehicleArticles = new Map<string, { gaugeMm?: number; catalogGaugeMm?: number; units?: Array<{ id?: string; gaugeMm?: number }> }>();
   const compatDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const vehicleDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const layoutDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
@@ -1580,6 +2081,15 @@ export function validateRepository(repoRoot: string): ValidationSummary {
         summary.trackItems += items.length;
         const cid = String(doc.id);
         trackCatalogIds.add(cid);
+        trackCatalogMeta.set(cid, {
+          id: cid,
+          scale: String(doc.scale),
+          scaleRatio: Number(doc.scaleRatio),
+          gaugeMm: Number(doc.gaugeMm),
+          additionalGaugesMm: Array.isArray(doc.additionalGaugesMm) ? (doc.additionalGaugesMm as number[]) : undefined,
+          gaugeDesignation: typeof doc.gaugeDesignation === "string" ? doc.gaugeDesignation : undefined,
+          powerSystem: typeof doc.powerSystem === "string" ? doc.powerSystem : undefined,
+        });
         // Layout catalogRefs pin tracks only. Vehicle catalogs can share the same ID.
         catalogChecksums.set(cid, crypto.createHash("sha256").update(rawBuf).digest("hex"));
         if (typeof doc.revision === "string") catalogRevisions.set(cid, doc.revision);
@@ -1621,7 +2131,14 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   }
 
   for (const { file, doc } of compatDocs) {
-    const pairs = doc.pairs as Array<{ systemA: string; systemB: string; adapterRefs?: string[] }>;
+    const pairs = doc.pairs as Array<{
+      systemA: string;
+      systemB: string;
+      gaugeMm?: number;
+      compatibility: "DIRECT" | "ADAPTER" | "INCOMPATIBLE";
+      reasons?: string[];
+      adapterRefs?: string[];
+    }>;
     const seen = new Set<string>();
     for (const pair of pairs) {
       if (!trackCatalogIds.has(pair.systemA)) {
@@ -1640,19 +2157,31 @@ export function validateRepository(repoRoot: string): ValidationSummary {
           });
         }
       }
-      const key = [pair.systemA, pair.systemB].sort().join("|");
-      if (seen.has(key)) {
-        summary.errors.push({ file, message: `Duplicate compatibility pair '${pair.systemA}' <-> '${pair.systemB}'` });
+      const baseKey = compatPairKey(pair.systemA, pair.systemB);
+      const dedupeKey = `${baseKey}|${pair.gaugeMm !== undefined ? pair.gaugeMm : "*"}`;
+      if (seen.has(dedupeKey)) {
+        summary.errors.push({
+          file,
+          message: `Duplicate compatibility pair '${pair.systemA}' <-> '${pair.systemB}'${pair.gaugeMm !== undefined ? ` (gauge ${pair.gaugeMm} mm)` : ""}`,
+        });
       }
-      seen.add(key);
+      seen.add(dedupeKey);
+      compatibilityPairs.set(pair.gaugeMm !== undefined ? `${baseKey}|${pair.gaugeMm}` : baseKey, {
+        systemA: pair.systemA,
+        systemB: pair.systemB,
+        gaugeMm: pair.gaugeMm,
+        compatibility: pair.compatibility,
+        reasons: pair.reasons,
+      });
     }
   }
 
   for (const { file, doc } of vehicleDocs) {
     const vids = checkVehicleCatalog(doc, file, summary.errors, allPrototypeIds);
     for (const vid of vids) allVehicleIds.add(vid);
-    for (const art of (doc.articles as Array<{ id: string; units?: Array<{ id?: string }> }>)) {
-      allVehicleArticles.set(art.id, art);
+    const catalogGaugeMm = typeof doc.gaugeMm === "number" ? doc.gaugeMm : undefined;
+    for (const art of (doc.articles as Array<{ id: string; gaugeMm?: number; units?: Array<{ id?: string; gaugeMm?: number }> }>)) {
+      allVehicleArticles.set(art.id, { ...art, catalogGaugeMm });
     }
   }
 
@@ -1668,7 +2197,9 @@ export function validateRepository(repoRoot: string): ValidationSummary {
       summary.warnings,
       catalogChecksums,
       trackCatalogIds,
-      allVehicleArticles
+      allVehicleArticles,
+      trackCatalogMeta,
+      compatibilityPairs
     );
   }
 

@@ -1,0 +1,1067 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "h0-h0m-tillig-elite",
+  "name": "H0/H0m – Tillig Elite Dreischienengleis",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Tillig",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "additionalGaugesMm": [
+    12.0
+  ],
+  "gaugeDesignation": "H0/H0m",
+  "powerSystem": "2L-DC",
+  "railProfile": "Code 83 (2,07 mm)",
+  "ballast": {
+    "integrated": false
+  },
+  "features": [
+    "Dreischienengleis für Regelspur H0 (16,5 mm) und Meterspur H0m (12,0 mm) mit gemeinsamer Fahrschiene",
+    "Mittellinien-Versatz der H0m-Spur zur H0-Spur: 2,25 mm ((16,5 - 12,0) / 2)",
+    "Schienenprofil Code 83 (2,07 mm), ohne Bettung"
+  ],
+  "sources": {
+    "src-85127": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tillig 85127 Produktinfo (Dreischienen-Flexgleis H0-H0m)",
+      "maker": "TILLIG Modellbahnen GmbH",
+      "date": "2026-12-21",
+      "url": "https://www.tillig.com/Produkte/produktinfo-85127.html"
+    },
+    "src-85183": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tillig 85183 Produktinfo (Abzweig rechts H0-H0m)",
+      "maker": "TILLIG Modellbahnen GmbH",
+      "date": "2026-12-21",
+      "url": "https://www.tillig.com/Produkte/produktinfo-85183.html"
+    },
+    "src-85184": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tillig 85184 Produktinfo (Abzweig links H0-H0m)",
+      "maker": "TILLIG Modellbahnen GmbH",
+      "date": "2026-12-21",
+      "url": "https://www.tillig.com/Produkte/produktinfo-85184.html"
+    },
+    "src-85187": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tillig 85187 Produktinfo (Gleiswechsel links/rechts H0-H0m)",
+      "maker": "TILLIG Modellbahnen GmbH",
+      "date": "2026-12-21",
+      "url": "https://www.tillig.com/Produkte/produktinfo-85187.html"
+    },
+    "src-85188": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tillig 85188 Produktinfo (Gleiswechsel rechts/links H0-H0m)",
+      "maker": "TILLIG Modellbahnen GmbH",
+      "date": "2026-12-21",
+      "url": "https://www.tillig.com/Produkte/produktinfo-85188.html"
+    },
+    "src-85193": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tillig 85193 Produktinfo (Dreischienen-Schmalspurweiche rechts H0/H0m-H0m)",
+      "maker": "TILLIG Modellbahnen GmbH",
+      "date": "2026-12-21",
+      "url": "https://www.tillig.com/Produkte/produktinfo-85193.html"
+    },
+    "src-85194": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tillig 85194 Produktinfo (Dreischienen-Schmalspurweiche links H0/H0m-H0m)",
+      "maker": "TILLIG Modellbahnen GmbH",
+      "date": "2026-12-21",
+      "url": "https://www.tillig.com/Produkte/produktinfo-85194.html"
+    },
+    "src-85197": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tillig 85197 Produktinfo (Dreischienen-Schmalspurweiche rechts H0/H0m-H0)",
+      "maker": "TILLIG Modellbahnen GmbH",
+      "date": "2026-12-21",
+      "url": "https://www.tillig.com/Produkte/produktinfo-85197.html"
+    },
+    "src-85198": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tillig 85198 Produktinfo (Dreischienen-Schmalspurweiche links H0/H0m-H0)",
+      "maker": "TILLIG Modellbahnen GmbH",
+      "date": "2026-12-21",
+      "url": "https://www.tillig.com/Produkte/produktinfo-85198.html"
+    }
+  },
+  "items": [
+    {
+      "id": "h0-h0m-tillig-elite:85127",
+      "article": "85127",
+      "name": "Dreischienen-Flexgleis H0–H0m (680 mm)",
+      "kind": "STRAIGHT",
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          12.0
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 680
+      },
+      "flex": {
+        "pieceLengthMm": 680,
+        "minRadiusMm": 366
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": 2.25,
+            "headingDeg": 180,
+            "gaugeMm": 12.0
+          },
+          {
+            "id": "b",
+            "jointId": "b",
+            "x": 680,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "b_n",
+            "jointId": "b",
+            "x": 680,
+            "y": 2.25,
+            "headingDeg": 0,
+            "gaugeMm": 12.0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "gaugeMm": 16.5,
+            "lengthMm": 680,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 680,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a_n",
+            "to": "b_n",
+            "gaugeMm": 12.0,
+            "lengthMm": 680,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 2.25
+                },
+                "end": {
+                  "x": 680,
+                  "y": 2.25
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-85127",
+      "certainty": "CONFIRMED",
+      "note": "Referenzlage mit gemeinsamer linker Schiene (+y); H0m-Mittellinie bei y = +2,25 mm."
+    },
+    {
+      "id": "h0-h0m-tillig-elite:85187",
+      "article": "85187",
+      "name": "Dreischienen-Gleiswechsel H0–H0m links/rechts (228 mm)",
+      "kind": "OTHER",
+      "hand": "LEFT",
+      "mirrorRef": "h0-h0m-tillig-elite:85188",
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          12.0
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": 2.25,
+            "headingDeg": 180,
+            "gaugeMm": 12.0
+          },
+          {
+            "id": "b",
+            "jointId": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "b_n",
+            "jointId": "b",
+            "x": 228,
+            "y": -2.25,
+            "headingDeg": 0,
+            "gaugeMm": 12.0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "gaugeMm": 16.5,
+            "lengthMm": 228,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a_n",
+            "to": "b_n",
+            "gaugeMm": 12.0,
+            "lengthMm": 228.05327,
+            "segments": [
+              {
+                "type": "bezier",
+                "p0": {
+                  "x": 0,
+                  "y": 2.25
+                },
+                "p1": {
+                  "x": 76,
+                  "y": 2.25
+                },
+                "p2": {
+                  "x": 152,
+                  "y": -2.25
+                },
+                "p3": {
+                  "x": 228,
+                  "y": -2.25
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-85187",
+      "certainty": "ASSUMED",
+      "note": "Gesamtlänge 228 mm lt. Hersteller; S-Kurve der H0m-Mittellinie (+2,25 mm auf -2,25 mm) als kubische Bézier-Kurve angenähert."
+    },
+    {
+      "id": "h0-h0m-tillig-elite:85188",
+      "article": "85188",
+      "name": "Dreischienen-Gleiswechsel H0–H0m rechts/links (228 mm)",
+      "kind": "OTHER",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-h0m-tillig-elite:85187",
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          12.0
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": -2.25,
+            "headingDeg": 180,
+            "gaugeMm": 12.0
+          },
+          {
+            "id": "b",
+            "jointId": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "b_n",
+            "jointId": "b",
+            "x": 228,
+            "y": 2.25,
+            "headingDeg": 0,
+            "gaugeMm": 12.0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "gaugeMm": 16.5,
+            "lengthMm": 228,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a_n",
+            "to": "b_n",
+            "gaugeMm": 12.0,
+            "lengthMm": 228.05327,
+            "segments": [
+              {
+                "type": "bezier",
+                "p0": {
+                  "x": 0,
+                  "y": -2.25
+                },
+                "p1": {
+                  "x": 76,
+                  "y": -2.25
+                },
+                "p2": {
+                  "x": 152,
+                  "y": 2.25
+                },
+                "p3": {
+                  "x": 228,
+                  "y": 2.25
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-85188",
+      "certainty": "ASSUMED",
+      "note": "Gesamtlänge 228 mm lt. Hersteller; S-Kurve der H0m-Mittellinie (-2,25 mm auf +2,25 mm) als kubische Bézier-Kurve angenähert."
+    },
+    {
+      "id": "h0-h0m-tillig-elite:85184",
+      "article": "85184",
+      "name": "Dreischienen-Abzweig H0–H0m links 15° (228 mm, R363)",
+      "kind": "OTHER",
+      "hand": "LEFT",
+      "mirrorRef": "h0-h0m-tillig-elite:85183",
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          12.0
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228,
+        "radiusMm": 363,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": 2.25,
+            "headingDeg": 180,
+            "gaugeMm": 12.0
+          },
+          {
+            "id": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "c",
+            "x": 228,
+            "y": 50.537162,
+            "headingDeg": 15,
+            "gaugeMm": 12.0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "gaugeMm": 16.5,
+            "lengthMm": 228,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a_n",
+            "to": "c",
+            "gaugeMm": 12.0,
+            "lengthMm": 233.81059,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 365.25
+                },
+                "radiusMm": 363,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 93.951313,
+                  "y": 14.618925
+                },
+                "end": {
+                  "x": 228,
+                  "y": 50.537162
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-85184",
+      "certainty": "ASSUMED",
+      "note": "Länge 228 mm, Radius 363 mm und Winkel 15° lt. Hersteller; Ausfädelung ohne bewegliche Weichenzunge. Tangentiale Restgerade bis x = 228 mm rechnerisch ergänzt."
+    },
+    {
+      "id": "h0-h0m-tillig-elite:85183",
+      "article": "85183",
+      "name": "Dreischienen-Abzweig H0–H0m rechts 15° (228 mm, R363)",
+      "kind": "OTHER",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-h0m-tillig-elite:85184",
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          12.0
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228,
+        "radiusMm": 363,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": -2.25,
+            "headingDeg": 180,
+            "gaugeMm": 12.0
+          },
+          {
+            "id": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "c",
+            "x": 228,
+            "y": -50.537162,
+            "headingDeg": -15,
+            "gaugeMm": 12.0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "gaugeMm": 16.5,
+            "lengthMm": 228,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a_n",
+            "to": "c",
+            "gaugeMm": 12.0,
+            "lengthMm": 233.81059,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -365.25
+                },
+                "radiusMm": 363,
+                "startDeg": 90,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 93.951313,
+                  "y": -14.618925
+                },
+                "end": {
+                  "x": 228,
+                  "y": -50.537162
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-85183",
+      "certainty": "ASSUMED",
+      "note": "Länge 228 mm, Radius 363 mm und Winkel 15° lt. Hersteller; Ausfädelung ohne bewegliche Weichenzunge. Tangentiale Restgerade bis x = 228 mm rechnerisch ergänzt."
+    },
+    {
+      "id": "h0-h0m-tillig-elite:85194",
+      "article": "85194",
+      "name": "Dreischienen-Schmalspurweiche H0/H0m–H0m links 15° (228 mm, R866)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-h0m-tillig-elite:85193",
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          12.0
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228,
+        "radiusMm": 866,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": 2.25,
+            "headingDeg": 180,
+            "gaugeMm": 12.0
+          },
+          {
+            "id": "b",
+            "jointId": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "b_n",
+            "jointId": "b",
+            "x": 228,
+            "y": 2.25,
+            "headingDeg": 0,
+            "gaugeMm": 12.0
+          },
+          {
+            "id": "c",
+            "x": 228,
+            "y": 32.793244,
+            "headingDeg": 15,
+            "gaugeMm": 12.0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "gaugeMm": 16.5,
+            "lengthMm": 228,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a_n",
+            "to": "b_n",
+            "gaugeMm": 12.0,
+            "lengthMm": 228,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 2.25
+                },
+                "end": {
+                  "x": 228,
+                  "y": 2.25
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a_n",
+            "to": "c",
+            "gaugeMm": 12.0,
+            "lengthMm": 230.717238,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 868.25
+                },
+                "radiusMm": 866,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 224.137293,
+                  "y": 31.758234
+                },
+                "end": {
+                  "x": 228,
+                  "y": 32.793244
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Gerade (H0 / H0m)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Abzweig (H0m)",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-85194",
+      "certainty": "ASSUMED",
+      "note": "Länge 228 mm, Radius 866 mm und Winkel 15° lt. Hersteller; tangentiale Restgerade bis x = 228 mm rechnerisch ergänzt."
+    },
+    {
+      "id": "h0-h0m-tillig-elite:85193",
+      "article": "85193",
+      "name": "Dreischienen-Schmalspurweiche H0/H0m–H0m rechts 15° (228 mm, R866)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-h0m-tillig-elite:85194",
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          12.0
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228,
+        "radiusMm": 866,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": -2.25,
+            "headingDeg": 180,
+            "gaugeMm": 12.0
+          },
+          {
+            "id": "b",
+            "jointId": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "b_n",
+            "jointId": "b",
+            "x": 228,
+            "y": -2.25,
+            "headingDeg": 0,
+            "gaugeMm": 12.0
+          },
+          {
+            "id": "c",
+            "x": 228,
+            "y": -32.793244,
+            "headingDeg": -15,
+            "gaugeMm": 12.0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "gaugeMm": 16.5,
+            "lengthMm": 228,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a_n",
+            "to": "b_n",
+            "gaugeMm": 12.0,
+            "lengthMm": 228,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -2.25
+                },
+                "end": {
+                  "x": 228,
+                  "y": -2.25
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a_n",
+            "to": "c",
+            "gaugeMm": 12.0,
+            "lengthMm": 230.717238,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -868.25
+                },
+                "radiusMm": 866,
+                "startDeg": 90,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 224.137293,
+                  "y": -31.758234
+                },
+                "end": {
+                  "x": 228,
+                  "y": -32.793244
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Gerade (H0 / H0m)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Abzweig (H0m)",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-85193",
+      "certainty": "ASSUMED",
+      "note": "Länge 228 mm, Radius 866 mm und Winkel 15° lt. Hersteller; tangentiale Restgerade bis x = 228 mm rechnerisch ergänzt."
+    },
+    {
+      "id": "h0-h0m-tillig-elite:85198",
+      "article": "85198",
+      "name": "Dreischienen-Schmalspurweiche H0/H0m–H0 links 15° (228 mm, R866)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-h0m-tillig-elite:85197",
+      "multiGauge": { "gaugesMm": [16.5, 12.0], "railConfig": "SHARED_RAIL" },
+      "parametric": { "lengthMm": 228, "radiusMm": 866, "angleDeg": 15 },
+      "geometry": {
+        "ports": [
+          { "id": "a", "jointId": "a", "x": 0, "y": 0, "headingDeg": 180, "gaugeMm": 16.5 },
+          { "id": "a_n", "jointId": "a", "x": 0, "y": 2.25, "headingDeg": 180, "gaugeMm": 12.0 },
+          { "id": "b", "jointId": "b", "x": 228, "y": 0, "headingDeg": 0, "gaugeMm": 16.5 },
+          { "id": "b_n", "jointId": "b", "x": 228, "y": 2.25, "headingDeg": 0, "gaugeMm": 12.0 },
+          { "id": "c", "x": 228, "y": 30.543244, "headingDeg": 15, "gaugeMm": 16.5 }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "gaugeMm": 16.5,
+            "lengthMm": 228,
+            "segments": [{ "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 228, "y": 0 } }]
+          },
+          {
+            "id": "p1",
+            "from": "a_n",
+            "to": "b_n",
+            "gaugeMm": 12.0,
+            "lengthMm": 228,
+            "segments": [{ "type": "line", "start": { "x": 0, "y": 2.25 }, "end": { "x": 228, "y": 2.25 } }]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "c",
+            "gaugeMm": 16.5,
+            "lengthMm": 230.717238,
+            "segments": [
+              { "type": "arc", "center": { "x": 0, "y": 866 }, "radiusMm": 866, "startDeg": -90, "sweepDeg": 15 },
+              { "type": "line", "start": { "x": 224.137293, "y": 29.508234 }, "end": { "x": 228, "y": 30.543244 } }
+            ]
+          }
+        ],
+        "states": [
+          { "id": "straight", "name": "Gerade (H0 / H0m)", "activePaths": ["p0", "p1"] },
+          { "id": "diverging", "name": "Abzweig (H0)", "activePaths": ["p2"] }
+        ]
+      },
+      "electric": { "drive": "PREPARED", "driveAddresses": 1 },
+      "src": "src-85198",
+      "certainty": "ASSUMED",
+      "note": "Länge 228 mm, Radius 866 mm und Winkel 15° lt. Hersteller; tangentiale Restgerade bis x = 228 mm rechnerisch ergänzt."
+    },
+    {
+      "id": "h0-h0m-tillig-elite:85197",
+      "article": "85197",
+      "name": "Dreischienen-Schmalspurweiche H0/H0m–H0 rechts 15° (228 mm, R866)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-h0m-tillig-elite:85198",
+      "multiGauge": { "gaugesMm": [16.5, 12.0], "railConfig": "SHARED_RAIL" },
+      "parametric": { "lengthMm": 228, "radiusMm": 866, "angleDeg": 15 },
+      "geometry": {
+        "ports": [
+          { "id": "a", "jointId": "a", "x": 0, "y": 0, "headingDeg": 180, "gaugeMm": 16.5 },
+          { "id": "a_n", "jointId": "a", "x": 0, "y": -2.25, "headingDeg": 180, "gaugeMm": 12.0 },
+          { "id": "b", "jointId": "b", "x": 228, "y": 0, "headingDeg": 0, "gaugeMm": 16.5 },
+          { "id": "b_n", "jointId": "b", "x": 228, "y": -2.25, "headingDeg": 0, "gaugeMm": 12.0 },
+          { "id": "c", "x": 228, "y": -30.543244, "headingDeg": -15, "gaugeMm": 16.5 }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "gaugeMm": 16.5,
+            "lengthMm": 228,
+            "segments": [{ "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 228, "y": 0 } }]
+          },
+          {
+            "id": "p1",
+            "from": "a_n",
+            "to": "b_n",
+            "gaugeMm": 12.0,
+            "lengthMm": 228,
+            "segments": [{ "type": "line", "start": { "x": 0, "y": -2.25 }, "end": { "x": 228, "y": -2.25 } }]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "c",
+            "gaugeMm": 16.5,
+            "lengthMm": 230.717238,
+            "segments": [
+              { "type": "arc", "center": { "x": 0, "y": -866 }, "radiusMm": 866, "startDeg": 90, "sweepDeg": -15 },
+              { "type": "line", "start": { "x": 224.137293, "y": -29.508234 }, "end": { "x": 228, "y": -30.543244 } }
+            ]
+          }
+        ],
+        "states": [
+          { "id": "straight", "name": "Gerade (H0 / H0m)", "activePaths": ["p0", "p1"] },
+          { "id": "diverging", "name": "Abzweig (H0)", "activePaths": ["p2"] }
+        ]
+      },
+      "electric": { "drive": "PREPARED", "driveAddresses": 1 },
+      "src": "src-85197",
+      "certainty": "ASSUMED",
+      "note": "Länge 228 mm, Radius 866 mm und Winkel 15° lt. Hersteller; tangentiale Restgerade bis x = 228 mm rechnerisch ergänzt."
+    }
+  ]
+}

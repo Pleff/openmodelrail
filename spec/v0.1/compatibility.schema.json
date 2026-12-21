@@ -49,6 +49,11 @@
             "$ref": "common.schema.json#/$defs/slug",
             "description": "Slug of the second track system catalog (relation is symmetric)."
           },
+          "gaugeMm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Optional gauge scope in millimeters when declaring compatibility for one gauge of a multi-gauge track system."
+          },
           "compatibility": {
             "type": "string",
             "enum": ["DIRECT", "ADAPTER", "INCOMPATIBLE"],

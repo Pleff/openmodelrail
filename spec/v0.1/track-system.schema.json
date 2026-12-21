@@ -59,6 +59,18 @@
       "exclusiveMinimum": 0,
       "description": "Distance between inner rail edges in millimeters (e.g. 9.0 for N, 16.5 for H0)."
     },
+    "additionalGaugesMm": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "number", "exclusiveMinimum": 0 },
+      "description": "Optional additional track gauges carried by this multi-gauge track catalog in millimeters (e.g. [12.0] for H0/H0m)."
+    },
+    "gaugeDesignation": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional human-readable NEM 010 or NMRA gauge designation (e.g. H0e, H0m, H0n3, H0/H0m, OO-9)."
+    },
     "powerSystem": {
       "$ref": "common.schema.json#/$defs/powerSystem",
       "description": "Electrical rail feeding system (e.g. 2L-DC for two-rail DC, 3L-AC for center-stud AC)."
@@ -356,6 +368,26 @@
         }
       }
     },
+    "multiGaugeSpec": {
+      "type": "object",
+      "description": "Multi-gauge track metadata distinguishing shared-rail dual-gauge tracks from separate-rail crossings or concentric four-rail tracks.",
+      "required": ["gaugesMm", "railConfig"],
+      "additionalProperties": false,
+      "properties": {
+        "gaugesMm": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "number", "exclusiveMinimum": 0 },
+          "description": "All track gauges carried on this track piece in millimeters (e.g. [16.5, 12.0] for H0/H0m)."
+        },
+        "railConfig": {
+          "type": "string",
+          "enum": ["SHARED_RAIL", "SEPARATE_RAILS"],
+          "description": "Physical rail arrangement: SHARED_RAIL for dual-gauge tracks sharing one rail, SEPARATE_RAILS for concentric four-rail tracks or multi-gauge crossings."
+        }
+      }
+    },
     "trackItem": {
       "type": "object",
       "description": "A single track catalog item combining parametric specs with canonical centerline geometry.",
@@ -383,6 +415,19 @@
         "kind": {
           "$ref": "#/$defs/trackKind",
           "description": "Track element category (STRAIGHT, CURVE, TURNOUT, CROSSING, DOUBLE_SLIP, etc.)."
+        },
+        "gaugeMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Optional item-level track gauge override in millimeters (useful for customTracks or mixed-gauge catalogs)."
+        },
+        "powerSystem": {
+          "$ref": "common.schema.json#/$defs/powerSystem",
+          "description": "Optional item-level electrical rail feeding system override."
+        },
+        "multiGauge": {
+          "$ref": "#/$defs/multiGaugeSpec",
+          "description": "Optional multi-gauge specification for dual-gauge tracks, concentric four-rail tracks, or multi-gauge crossings."
         },
         "hand": {
           "type": "string",

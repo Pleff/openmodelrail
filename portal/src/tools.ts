@@ -386,6 +386,7 @@ async function processInput(raw: string, baseName: string, resultEl: HTMLElement
   if (workingDoc.kind === "layout") {
     const layout = workingDoc as unknown as BrowserLayoutDoc;
     const lookup = new Map<string, TrackItem>();
+    const catalogGauges = new Map<string, number>();
     for (const ct of layout.customTracks ?? []) lookup.set(ct.id, ct);
     const catalogUrls = host.getTrackCatalogUrls();
     const neededCatalogs = new Set<string>();
@@ -397,14 +398,15 @@ async function processInput(raw: string, baseName: string, resultEl: HTMLElement
       const entry = catalogUrls.find((c) => c.id === cid);
       if (entry) {
         try {
-          const cat = await host.fetchJson<{ items: TrackItem[] }>(entry.url);
+          const cat = await host.fetchJson<{ gaugeMm?: number; items: TrackItem[] }>(entry.url);
+          if (typeof cat.gaugeMm === "number") catalogGauges.set(cid, cat.gaugeMm);
           for (const it of cat.items) lookup.set(it.id, it);
         } catch {
           // ignore offline catalog fetch errors
         }
       }
     }
-    svgHtml = `<div class="svg-box svg-layout">${renderLayoutSvg(layout, lookup)}</div>`;
+    svgHtml = `<div class="svg-box svg-layout">${renderLayoutSvg(layout, lookup, catalogGauges)}</div>`;
     statsHtml = `
       <div class="pill-row">
         <span class="pill pill-mono">${esc(layout.scale)} (${esc(layout.gaugeMm)} mm)</span>
@@ -426,8 +428,11 @@ async function processInput(raw: string, baseName: string, resultEl: HTMLElement
     }
   } else if (workingDoc.kind === "track-system") {
     const items = (workingDoc.items as TrackItem[] | undefined) ?? [];
-    statsHtml = `<div class="pill-row"><span class="pill pill-mono">${esc(workingDoc.scale)} (${esc(workingDoc.gaugeMm)} mm)</span><span class="pill">${items.length} items</span></div>`;
-    if (items[0]) svgHtml = `<div class="svg-box">${renderTrackSvg(items[0], items[0].geometry.states?.length ? 0 : undefined)}</div>`;
+    const defaultGauge = typeof workingDoc.gaugeMm === "number" ? workingDoc.gaugeMm : undefined;
+    const extraGauges = Array.isArray(workingDoc.additionalGaugesMm) ? (workingDoc.additionalGaugesMm as number[]) : [];
+    const gaugeText = [defaultGauge, ...extraGauges].filter((g) => g !== undefined).join(" / ");
+    statsHtml = `<div class="pill-row"><span class="pill pill-mono">${esc(workingDoc.gaugeDesignation ?? workingDoc.scale)} (${esc(gaugeText)} mm)</span><span class="pill">${items.length} items</span></div>`;
+    if (items[0]) svgHtml = `<div class="svg-box">${renderTrackSvg(items[0], items[0].geometry.states?.length ? 0 : undefined, defaultGauge)}</div>`;
   }
 
   resultEl.innerHTML = `

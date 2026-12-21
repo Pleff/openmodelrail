@@ -1077,7 +1077,8 @@ export interface OmrifExportWarning {
     | "W_MISSING_TRACK_CATALOG"
     | "W_DROPPED_CONNECTION"
     | "W_OMRIF_SECTION_BOUNDS_LOST"
-    | "W_OVERLAPPING_BLOCK_SECTION";
+    | "W_OVERLAPPING_BLOCK_SECTION"
+    | "W_OMRIF_MULTIGAUGE_LOST";
   message: string;
 }
 
@@ -1144,6 +1145,80 @@ export function resolvePlacedTrackGeometry(
 ): EffectivePlacedGeometry {
   const pose = pt.pose ?? { x: 0, y: 0, headingDeg: 0 };
   const ports = new Map<string, { x: number; y: number; headingDeg: number }>();
+
+  const hasSegments = !!(pt.segments && pt.segments.length > 0);
+  const pathSegKeys = pt.pathSegments ? Object.keys(pt.pathSegments) : [];
+  const hasPathSegments = pathSegKeys.length > 0;
+
+  if (hasSegments && hasPathSegments) {
+    throw new Error(`track '${pt.id}': cannot specify both 'segments' and 'pathSegments'`);
+  }
+
+  if (hasPathSegments && pt.pathSegments) {
+    if (item) {
+      const validIds = new Set(item.geometry.paths.map((p, idx) => p.id ?? `p${idx}`));
+      for (const k of pathSegKeys) {
+        if (!validIds.has(k)) {
+          throw new Error(`track '${pt.id}': pathSegments key '${k}' does not exist in '${item.id}'`);
+        }
+      }
+      for (const port of item.geometry.ports) {
+        const wp = transformPoint({ x: port.x, y: port.y }, pose);
+        ports.set(port.id, {
+          x: wp.x,
+          y: wp.y,
+          headingDeg: round(normalizeDeg(port.headingDeg + pose.headingDeg)),
+        });
+      }
+      const paths = item.geometry.paths.map((p, idx) => {
+        const pid = p.id ?? `p${idx}`;
+        const overrideSegs = pt.pathSegments?.[pid];
+        if (overrideSegs && overrideSegs.length > 0) {
+          const firstSeg = overrideSegs[0];
+          const lastSeg = overrideSegs[overrideSegs.length - 1];
+          const startWorld = transformPoint(segmentStart(firstSeg), pose);
+          const endWorld = transformPoint(segmentEnd(lastSeg), pose);
+          const len = overrideSegs.reduce((s, seg) => s + segmentLength(seg), 0);
+          ports.set(p.from, {
+            x: startWorld.x,
+            y: startWorld.y,
+            headingDeg: round(normalizeDeg(segmentStartOutwardDeg(firstSeg) + pose.headingDeg)),
+          });
+          ports.set(p.to, {
+            x: endWorld.x,
+            y: endWorld.y,
+            headingDeg: round(normalizeDeg(segmentEndOutwardDeg(lastSeg) + pose.headingDeg)),
+          });
+          return { id: pid, from: p.from, to: p.to, lengthMm: len, segments: overrideSegs };
+        }
+        return { id: pid, from: p.from, to: p.to, lengthMm: p.lengthMm, segments: p.segments };
+      });
+      return { ports, paths };
+    }
+    const paths: Array<{ id: string; from: string; to: string; lengthMm: number; segments: OmrailSegment[] }> = [];
+    for (const [pid, segs] of Object.entries(pt.pathSegments)) {
+      if (!segs || segs.length === 0) continue;
+      const firstSeg = segs[0];
+      const lastSeg = segs[segs.length - 1];
+      const fromId = `${pid}:a`;
+      const toId = `${pid}:b`;
+      const startWorld = transformPoint(segmentStart(firstSeg), pose);
+      const endWorld = transformPoint(segmentEnd(lastSeg), pose);
+      const len = segs.reduce((s, seg) => s + segmentLength(seg), 0);
+      ports.set(fromId, {
+        x: startWorld.x,
+        y: startWorld.y,
+        headingDeg: round(normalizeDeg(segmentStartOutwardDeg(firstSeg) + pose.headingDeg)),
+      });
+      ports.set(toId, {
+        x: endWorld.x,
+        y: endWorld.y,
+        headingDeg: round(normalizeDeg(segmentEndOutwardDeg(lastSeg) + pose.headingDeg)),
+      });
+      paths.push({ id: pid, from: fromId, to: toId, lengthMm: len, segments: segs });
+    }
+    return { ports, paths };
+  }
 
   if (pt.segments && pt.segments.length > 0) {
     if (item && item.geometry.paths.length > 1) {
@@ -1354,6 +1429,29 @@ export function omrailToOmrifWithReport(
       ...(blk.name ? { name: blk.name } : {}),
       ...(computedLen > 0 ? { length: round(computedLen, 2) } : {}),
       parts: memberIds,
+    });
+  }
+
+  const distinctGauges: number[] = [];
+  const addGauge = (g?: number): void => {
+    if (typeof g !== "number" || !Number.isFinite(g) || g <= 0) return;
+    if (!distinctGauges.some((existing) => Math.abs(existing - g) <= 0.1)) {
+      distinctGauges.push(g);
+    }
+  };
+  addGauge(layoutDoc.gaugeMm);
+  for (const g of layoutDoc.additionalGaugesMm ?? []) addGauge(g);
+  for (const pt of layoutDoc.tracks) {
+    const item = combinedLookup.get(pt.trackRef);
+    if (!item) continue;
+    addGauge(item.gaugeMm);
+    for (const g of item.multiGauge?.gaugesMm ?? []) addGauge(g);
+    for (const p of item.geometry.ports) addGauge(p.gaugeMm);
+  }
+  if (distinctGauges.length > 1) {
+    warnings.push({
+      code: "W_OMRIF_MULTIGAUGE_LOST",
+      message: `Layout uses multiple track gauges (${distinctGauges.join(", ")} mm); OMRIF v1.0 only supports a single document-level gauge (${layoutDoc.gaugeMm} mm).`,
     });
   }
 

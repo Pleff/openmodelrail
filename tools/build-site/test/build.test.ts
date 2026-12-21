@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { resolveVehicleVisual } from "../../../portal/src/vehicle-appearance.js";
-import { renderVehicleElevationSvg } from "../../../portal/src/svg.js";
+import { renderTrackSvg, renderVehicleElevationSvg } from "../../../portal/src/svg.js";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const DIST = path.join(REPO_ROOT, "dist");
@@ -492,6 +492,48 @@ test("DQ-18: BR 101 wheelbase and liveries survive portal resolution", () => {
   assert.equal(colors.get("39377"), colors.get("16089"));
   assert.equal(colors.get("39479"), colors.get("16080"));
   assert.notEqual(colors.get("735509"), colors.get("7560117"));
+});
+
+test("Multi-Gauge Phase 3: api index metadata and gauge-aware SVG rail rendering for Tillig catalogs", () => {
+  const index = JSON.parse(fs.readFileSync(path.join(DIST, "api/v0.1/index.json"), "utf8"));
+  const h0h0m = index.tracks.find((c: { id: string }) => c.id === "h0-h0m-tillig-elite");
+  const h0h0e = index.tracks.find((c: { id: string }) => c.id === "h0-h0e-tillig-elite");
+  const h0e = index.tracks.find((c: { id: string }) => c.id === "h0e-tillig-elite");
+  const h0m = index.tracks.find((c: { id: string }) => c.id === "h0m-tillig-elite");
+  assert.ok(h0h0m && h0h0e && h0e && h0m);
+  assert.deepEqual(h0h0m.additionalGaugesMm, [12.0]);
+  assert.equal(h0h0m.gaugeDesignation, "H0/H0m");
+  assert.deepEqual(h0h0e.additionalGaugesMm, [9.0]);
+  assert.equal(h0h0e.gaugeDesignation, "H0/H0e");
+  assert.equal(h0e.gaugeDesignation, "H0e");
+  assert.equal(h0m.gaugeDesignation, "H0m");
+
+  const trackDocs = catalogs("tracks").filter((c) => c.kind === "track-system");
+  const findItem = (catId: string, art: string) =>
+    trackDocs.find((c) => c.id === catId)?.items.find((it: { article: string }) => it.article === art);
+
+  for (const [catId, art, defaultGauge] of [
+    ["h0-h0m-tillig-elite", "85127", 16.5],
+    ["h0-h0m-tillig-elite", "85187", 16.5],
+    ["h0-h0m-tillig-elite", "85198", 16.5],
+    ["h0-h0e-tillig-elite", "85126", 16.5],
+    ["h0-h0e-tillig-elite", "85196", 16.5],
+    ["h0e-tillig-elite", "85638", 9],
+    ["h0m-tillig-elite", "85632", 12],
+  ] as const) {
+    const item = findItem(catId, art);
+    assert.ok(item, `Missing ${catId}:${art}`);
+    const svg = renderTrackSvg(item, item.geometry.states?.length ? 0 : undefined, defaultGauge);
+    assert.ok(svg.includes("<svg") && svg.includes("<path"), `${catId}:${art} SVG missing path`);
+    assert.doesNotMatch(svg, /NaN|undefined|Infinity/, `${catId}:${art} SVG contains invalid number`);
+  }
+
+  // On straight dual-gauge 85127 (H0 16.5 mm + H0m 12.0 mm, offset +2.25 mm), left rail of both paths shares y = -8.25 in SVG
+  const flex85127 = findItem("h0-h0m-tillig-elite", "85127");
+  const svg85127 = renderTrackSvg(flex85127, undefined, 16.5);
+  assert.ok(svg85127.includes("-8.250"), "Expected shared rail at SVG y = -8.250");
+  assert.ok(svg85127.includes("8.250"), "Expected outer H0 rail at SVG y = 8.250");
+  assert.ok(svg85127.includes("3.750"), "Expected inner H0m rail at SVG y = 3.750");
 });
 
 test("DQ-19: match BR 86 by original number, running gear and operator", () => {

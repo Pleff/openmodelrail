@@ -19,12 +19,17 @@ export interface OmrailPort {
   x: number;
   y: number;
   headingDeg: number;
+  gaugeMm?: number;
+  jointId?: string;
+  powerSystem?: string;
 }
 
 export interface OmrailPath {
   id: string;
   from: string;
   to: string;
+  gaugeMm?: number;
+  powerSystem?: string;
   lengthMm: number;
   segments: OmrailSegment[];
 }
@@ -52,6 +57,9 @@ export interface OmrailTrackItem {
   article: string;
   name: string;
   kind: OmrailTrackKind;
+  gaugeMm?: number;
+  powerSystem?: string;
+  multiGauge?: { gaugesMm: number[]; railConfig: "SHARED_RAIL" | "SEPARATE_RAILS" };
   externalRefs?: Record<string, string | string[]>;
   geometry: {
     ports: OmrailPort[];
@@ -75,6 +83,7 @@ export interface OmrailPlacedTrack {
   structure?: "SURFACE" | "BRIDGE" | "TUNNEL";
   hidden?: boolean;
   segments?: OmrailSegment[];
+  pathSegments?: Record<string, OmrailSegment[]>;
 }
 
 export interface OmrailBlock {
@@ -119,6 +128,8 @@ export interface OmrailLayoutDoc {
   scale: string;
   scaleRatio: number;
   gaugeMm: number;
+  additionalGaugesMm?: number[];
+  gaugeDesignation?: string;
   powerSystem?: string;
   profiles: OmrailProfiles;
   catalogRefs?: OmrailCatalogRef[];

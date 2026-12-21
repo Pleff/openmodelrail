@@ -1,0 +1,208 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "h0e-tillig-elite",
+  "name": "H0e – Tillig Elite Schmalspurgleis",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Tillig",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 9,
+  "gaugeDesignation": "H0e",
+  "powerSystem": "2L-DC",
+  "railProfile": "Code 83 (2,07 mm)",
+  "ballast": {
+    "integrated": false
+  },
+  "features": [
+    "Schmalspurgleis 9 mm (H0e, 1:87) im Tillig-Elite-Profil Code 83 (2,07 mm), ohne Bettung",
+    "Flexgleis 680 mm (85626) sowie 18°-Weichen mit Länge 128 mm und Radius 409 mm (85637/85638)"
+  ],
+  "sources": {
+    "src-85626": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tillig 85626 Produktinfo (Flexgleis H0e)",
+      "maker": "TILLIG Modellbahnen GmbH",
+      "date": "2026-12-21",
+      "url": "https://www.tillig.com/Produkte/produktinfo-85626.html"
+    },
+    "src-85637": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tillig 85637 Produktinfo (Weiche rechts H0e)",
+      "maker": "TILLIG Modellbahnen GmbH",
+      "date": "2026-12-21",
+      "url": "https://www.tillig.com/Produkte/produktinfo-85637.html"
+    },
+    "src-85638": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tillig 85638 Produktinfo (Weiche links H0e)",
+      "maker": "TILLIG Modellbahnen GmbH",
+      "date": "2026-12-21",
+      "url": "https://www.tillig.com/Produkte/produktinfo-85638.html"
+    }
+  },
+  "items": [
+    {
+      "id": "h0e-tillig-elite:85626",
+      "article": "85626",
+      "name": "Flexgleis H0e (680 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 680
+      },
+      "flex": {
+        "pieceLengthMm": 680,
+        "minRadiusMm": 260
+      },
+      "geometry": {
+        "ports": [
+          { "id": "a", "x": 0, "y": 0, "headingDeg": 180 },
+          { "id": "b", "x": 680, "y": 0, "headingDeg": 0 }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 680,
+            "segments": [
+              { "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 680, "y": 0 } }
+            ]
+          }
+        ]
+      },
+      "src": "src-85626",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0e-tillig-elite:85638",
+      "article": "85638",
+      "name": "Weiche links H0e 18° (128 mm, R409)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0e-tillig-elite:85637",
+      "parametric": {
+        "lengthMm": 128,
+        "radiusMm": 409,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          { "id": "a", "x": 0, "y": 0, "headingDeg": 180 },
+          { "id": "b", "x": 128, "y": 0, "headingDeg": 0 },
+          { "id": "c", "x": 128, "y": 20.541671, "headingDeg": 18 }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 128,
+            "segments": [
+              { "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 128, "y": 0 } }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 130.186148,
+            "segments": [
+              {
+                "type": "arc",
+                "center": { "x": 0, "y": 409 },
+                "radiusMm": 409,
+                "startDeg": -90,
+                "sweepDeg": 18
+              },
+              {
+                "type": "line",
+                "start": { "x": 126.387951, "y": 20.017885 },
+                "end": { "x": 128, "y": 20.541671 }
+              }
+            ]
+          }
+        ],
+        "states": [
+          { "id": "straight", "name": "Gerade", "activePaths": ["p0"] },
+          { "id": "diverging", "name": "Abzweig", "activePaths": ["p1"] }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-85638",
+      "certainty": "ASSUMED",
+      "note": "Länge 128 mm, theoretischer Radius 409 mm und Ausgangswinkel 18° lt. Hersteller; tangentiale Restgerade bis x = 128 mm rechnerisch ergänzt."
+    },
+    {
+      "id": "h0e-tillig-elite:85637",
+      "article": "85637",
+      "name": "Weiche rechts H0e 18° (128 mm, R409)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0e-tillig-elite:85638",
+      "parametric": {
+        "lengthMm": 128,
+        "radiusMm": 409,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          { "id": "a", "x": 0, "y": 0, "headingDeg": 180 },
+          { "id": "b", "x": 128, "y": 0, "headingDeg": 0 },
+          { "id": "c", "x": 128, "y": -20.541671, "headingDeg": -18 }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 128,
+            "segments": [
+              { "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 128, "y": 0 } }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 130.186148,
+            "segments": [
+              {
+                "type": "arc",
+                "center": { "x": 0, "y": -409 },
+                "radiusMm": 409,
+                "startDeg": 90,
+                "sweepDeg": -18
+              },
+              {
+                "type": "line",
+                "start": { "x": 126.387951, "y": -20.017885 },
+                "end": { "x": 128, "y": -20.541671 }
+              }
+            ]
+          }
+        ],
+        "states": [
+          { "id": "straight", "name": "Gerade", "activePaths": ["p0"] },
+          { "id": "diverging", "name": "Abzweig", "activePaths": ["p1"] }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-85637",
+      "certainty": "ASSUMED",
+      "note": "Länge 128 mm, theoretischer Radius 409 mm und Ausgangswinkel 18° lt. Hersteller; tangentiale Restgerade bis x = 128 mm rechnerisch ergänzt."
+    }
+  ]
+}

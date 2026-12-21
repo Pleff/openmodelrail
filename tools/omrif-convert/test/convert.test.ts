@@ -454,4 +454,47 @@ test("Review-02 P0: mixed block B1 includes union of trackIds and sections, dedu
   assert.equal(b2.length, 100);
   assert.ok(report.warnings.some((w) => w.code === "W_OMRIF_SECTION_BOUNDS_LOST" && w.message.includes("B1") && w.message.includes("20..80")));
   assert.ok(report.warnings.some((w) => w.code === "W_OVERLAPPING_BLOCK_SECTION" && w.message.includes("B2")));
+  assert.ok(!report.warnings.some((w) => w.code === "W_OMRIF_MULTIGAUGE_LOST"));
+});
+
+test("Multi-Gauge Phase 3: exports pathSegments on dual-gauge flex track and emits W_OMRIF_MULTIGAUGE_LOST", () => {
+  const catalogItems = loadAllTrackItems();
+  const flex = catalogItems.get("h0-h0m-tillig-elite:85127");
+  assert.ok(flex, "Expected h0-h0m-tillig-elite:85127 in track catalogs");
+
+  const layout: OmrailLayoutDoc = {
+    omrail: "0.1.0",
+    kind: "layout",
+    id: "dual-gauge-export",
+    name: "Dual-Gauge Export Test",
+    lang: "de",
+    scale: "H0",
+    scaleRatio: 87,
+    gaugeMm: 16.5,
+    additionalGaugesMm: [12.0],
+    gaugeDesignation: "H0/H0m",
+    profiles: { required: ["topology"] },
+    tracks: [
+      {
+        id: "t1",
+        trackRef: "h0-h0m-tillig-elite:85127",
+        pose: { x: 0, y: 0, headingDeg: 0 },
+        pathSegments: {
+          p0: [{ type: "arc", center: { x: 0, y: 500 }, radiusMm: 500, startDeg: -90, sweepDeg: 15 }],
+          p1: [{ type: "arc", center: { x: 0, y: 500 }, radiusMm: 497.75, startDeg: -90, sweepDeg: 15 }],
+        },
+      },
+    ],
+  };
+
+  const report = omrailToOmrifWithReport(layout, catalogItems);
+  assert.ok(report.warnings.some((w) => w.code === "W_OMRIF_MULTIGAUGE_LOST"));
+  assert.equal(report.document.layout.attributes?.gauge, 16.5);
+  const part = report.document.layout.parts?.[0];
+  assert.ok(part?.routes && part.routes.length === 2);
+  const r0 = part.routes.find((r) => r.id === "p0");
+  const r1 = part.routes.find((r) => r.id === "p1");
+  assert.ok(r0 && r1);
+  assert.ok(Math.abs((r0.length ?? 0) - 130.9) < 0.1);
+  assert.ok(Math.abs((r1.length ?? 0) - 130.31) < 0.1);
 });

@@ -25,12 +25,17 @@ export interface PortDef {
   x: number;
   y: number;
   headingDeg: number;
+  gaugeMm?: number;
+  jointId?: string;
+  powerSystem?: string;
 }
 
 export interface PathDef {
   id: string;
   from: string;
   to: string;
+  gaugeMm?: number;
+  powerSystem?: string;
   lengthMm: number;
   segments: Segment[];
 }
@@ -40,6 +45,9 @@ export interface TrackItem {
   article: string;
   name: string;
   kind: string;
+  gaugeMm?: number;
+  powerSystem?: string;
+  multiGauge?: { gaugesMm: number[]; railConfig: "SHARED_RAIL" | "SEPARATE_RAILS" };
   geometry: {
     ports: PortDef[];
     paths: PathDef[];
@@ -54,11 +62,15 @@ export interface PlacedTrack {
   structure?: string;
   hidden?: boolean;
   segments?: Segment[];
+  pathSegments?: Record<string, Segment[]>;
 }
 
 export interface LayoutDoc {
   id: string;
   name: string;
+  gaugeMm?: number;
+  additionalGaugesMm?: number[];
+  gaugeDesignation?: string;
   board?: { xMm: number; yMm: number; widthMm: number; depthMm: number };
   tracks: PlacedTrack[];
   customTracks?: TrackItem[];
@@ -168,6 +180,49 @@ function segmentToSvgPath(seg: Segment): string {
   return `M ${p0.x.toFixed(3)} ${(-p0.y).toFixed(3)} A ${seg.radiusMm.toFixed(3)} ${seg.radiusMm.toFixed(3)} 0 ${largeArc} ${sweepFlag} ${p1.x.toFixed(3)} ${(-p1.y).toFixed(3)}`;
 }
 
+function evalCubicBezierDeriv(p0: Vec2, p1: Vec2, p2: Vec2, p3: Vec2, t: number): Vec2 {
+  const u = 1 - t;
+  return {
+    x: 3 * u * u * (p1.x - p0.x) + 6 * u * t * (p2.x - p1.x) + 3 * t * t * (p3.x - p2.x),
+    y: 3 * u * u * (p1.y - p0.y) + 6 * u * t * (p2.y - p1.y) + 3 * t * t * (p3.y - p2.y),
+  };
+}
+
+function offsetSegmentToSvgPath(seg: Segment, offsetMm: number): string {
+  if (Math.abs(offsetMm) < 1e-6) return segmentToSvgPath(seg);
+  if (seg.type === "line") {
+    const dx = seg.end.x - seg.start.x;
+    const dy = seg.end.y - seg.start.y;
+    const len = Math.hypot(dx, dy);
+    if (len < 1e-9) return segmentToSvgPath(seg);
+    const nx = (-dy / len) * offsetMm;
+    const ny = (dx / len) * offsetMm;
+    return `M ${(seg.start.x + nx).toFixed(3)} ${(-(seg.start.y + ny)).toFixed(3)} L ${(seg.end.x + nx).toFixed(3)} ${(-(seg.end.y + ny)).toFixed(3)}`;
+  }
+  if (seg.type === "arc") {
+    // For CCW arc (sweepDeg >= 0), center lies on the left (+normal), so left offset shrinks radius.
+    const r = seg.sweepDeg >= 0 ? seg.radiusMm - offsetMm : seg.radiusMm + offsetMm;
+    if (r <= 0.1) return segmentToSvgPath(seg);
+    const p0 = arcPoint(seg.center, r, seg.startDeg);
+    const p1 = arcPoint(seg.center, r, seg.startDeg + seg.sweepDeg);
+    const largeArc = Math.abs(seg.sweepDeg) > 180 ? 1 : 0;
+    const sweepFlag = seg.sweepDeg >= 0 ? 0 : 1;
+    return `M ${p0.x.toFixed(3)} ${(-p0.y).toFixed(3)} A ${r.toFixed(3)} ${r.toFixed(3)} 0 ${largeArc} ${sweepFlag} ${p1.x.toFixed(3)} ${(-p1.y).toFixed(3)}`;
+  }
+  const steps = 24;
+  const parts: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const pt = evalCubicBezier(seg.p0, seg.p1, seg.p2, seg.p3, t);
+    const d = evalCubicBezierDeriv(seg.p0, seg.p1, seg.p2, seg.p3, t);
+    const len = Math.hypot(d.x, d.y);
+    const ox = len > 1e-9 ? pt.x + (-d.y / len) * offsetMm : pt.x;
+    const oy = len > 1e-9 ? pt.y + (d.x / len) * offsetMm : pt.y;
+    parts.push(`${i === 0 ? "M" : "L"} ${ox.toFixed(3)} ${(-oy).toFixed(3)}`);
+  }
+  return parts.join(" ");
+}
+
 interface Bounds {
   minX: number;
   maxX: number;
@@ -209,7 +264,7 @@ function expandSegmentBounds(b: Bounds, seg: Segment): void {
   }
 }
 
-export function renderTrackSvg(item: TrackItem, activeStateIndex?: number): string {
+export function renderTrackSvg(item: TrackItem, activeStateIndex?: number, defaultGaugeMm?: number): string {
   const bounds = createBounds();
   const { ports, paths, states } = item.geometry;
   const activeSet =
@@ -217,13 +272,26 @@ export function renderTrackSvg(item: TrackItem, activeStateIndex?: number): stri
       ? new Set(states[activeStateIndex].activePaths)
       : null;
 
+  const pathGauge = (p: PathDef): number | undefined => p.gaugeMm ?? item.gaugeMm ?? defaultGaugeMm;
+
+  let maxGauge = 0;
   for (const p of paths) {
+    const g = pathGauge(p);
+    if (g && g > maxGauge) maxGauge = g;
     for (const seg of p.segments) expandSegmentBounds(bounds, seg);
   }
   for (const port of ports) expandBounds(bounds, port.x, port.y);
 
   if (!Number.isFinite(bounds.minX)) {
     return `<svg viewBox="-10 -10 20 20" xmlns="http://www.w3.org/2000/svg"></svg>`;
+  }
+
+  if (maxGauge > 0) {
+    const half = maxGauge / 2;
+    bounds.minX -= half;
+    bounds.maxX += half;
+    bounds.minY -= half;
+    bounds.maxY += half;
   }
 
   const w = Math.max(20, bounds.maxX - bounds.minX);
@@ -241,23 +309,61 @@ export function renderTrackSvg(item: TrackItem, activeStateIndex?: number): stri
   paths.forEach((p) => {
     const isActive = activeSet === null || activeSet.has(p.id);
     if (!isActive) {
+      const g = pathGauge(p);
+      if (g && g > 0) {
+        const half = g / 2;
+        const leftD = p.segments.map((s) => offsetSegmentToSvgPath(s, half)).join(" ");
+        const rightD = p.segments.map((s) => offsetSegmentToSvgPath(s, -half)).join(" ");
+        const sw = Math.max(0.7, stroke * 0.5).toFixed(2);
+        const da = `${(stroke * 2.0).toFixed(1)} ${(stroke * 1.4).toFixed(1)}`;
+        pathEls.push(
+          `<path d="${leftD}" fill="none" stroke="#94a3b8" stroke-width="${sw}" stroke-dasharray="${da}" stroke-linecap="round"/>`
+        );
+        pathEls.push(
+          `<path d="${rightD}" fill="none" stroke="#94a3b8" stroke-width="${sw}" stroke-dasharray="${da}" stroke-linecap="round"/>`
+        );
+      } else {
+        const d = p.segments.map(segmentToSvgPath).join(" ");
+        pathEls.push(
+          `<path d="${d}" fill="none" stroke="#94a3b8" stroke-width="${(stroke * 0.9).toFixed(2)}" stroke-dasharray="${(stroke * 2.2).toFixed(1)} ${(stroke * 1.6).toFixed(1)}" stroke-linecap="round"/>`
+        );
+      }
+    }
+  });
+  // Draw ballast ribbons underneath active rails so shared rails remain crisp on top
+  paths.forEach((p) => {
+    const isActive = activeSet === null || activeSet.has(p.id);
+    if (isActive) {
+      const g = pathGauge(p);
       const d = p.segments.map(segmentToSvgPath).join(" ");
+      const bedW = g && g > 0 ? Math.max(stroke * 3.1, g + stroke * 1.8) : stroke * 3.1;
       pathEls.push(
-        `<path d="${d}" fill="none" stroke="#94a3b8" stroke-width="${(stroke * 0.9).toFixed(2)}" stroke-dasharray="${(stroke * 2.2).toFixed(1)} ${(stroke * 1.6).toFixed(1)}" stroke-linecap="round"/>`
+        `<path d="${d}" fill="none" stroke="#cbd5e1" stroke-width="${bedW.toFixed(2)}" stroke-linecap="round" opacity="0.5"/>`
       );
     }
   });
   paths.forEach((p) => {
     const isActive = activeSet === null || activeSet.has(p.id);
     if (isActive) {
-      const d = p.segments.map(segmentToSvgPath).join(" ");
-      // Subtle ballast bed line behind rail centerline
-      pathEls.push(
-        `<path d="${d}" fill="none" stroke="#cbd5e1" stroke-width="${(stroke * 3.1).toFixed(2)}" stroke-linecap="round" opacity="0.55"/>`
-      );
-      pathEls.push(
-        `<path d="${d}" fill="none" stroke="${activeSet ? "#1d4ed8" : "#0f172a"}" stroke-width="${stroke.toFixed(2)}" stroke-linecap="round"/>`
-      );
+      const g = pathGauge(p);
+      const railColor = activeSet ? "#1d4ed8" : "#0f172a";
+      if (g && g > 0) {
+        const half = g / 2;
+        const leftD = p.segments.map((s) => offsetSegmentToSvgPath(s, half)).join(" ");
+        const rightD = p.segments.map((s) => offsetSegmentToSvgPath(s, -half)).join(" ");
+        const railW = Math.max(0.85, Math.min(stroke * 0.68, g * 0.22)).toFixed(2);
+        pathEls.push(
+          `<path d="${leftD}" fill="none" stroke="${railColor}" stroke-width="${railW}" stroke-linecap="round"/>`
+        );
+        pathEls.push(
+          `<path d="${rightD}" fill="none" stroke="${railColor}" stroke-width="${railW}" stroke-linecap="round"/>`
+        );
+      } else {
+        const d = p.segments.map(segmentToSvgPath).join(" ");
+        pathEls.push(
+          `<path d="${d}" fill="none" stroke="${railColor}" stroke-width="${stroke.toFixed(2)}" stroke-linecap="round"/>`
+        );
+      }
     }
   });
 
@@ -287,7 +393,11 @@ export function renderTrackSvg(item: TrackItem, activeStateIndex?: number): stri
   </svg>`;
 }
 
-export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem>): string {
+export function renderLayoutSvg(
+  layout: LayoutDoc,
+  lookup: Map<string, TrackItem>,
+  catalogGauges?: Map<string, number>
+): string {
   const bounds = createBounds();
   if (layout.board) {
     expandBounds(bounds, layout.board.xMm, layout.board.yMm);
@@ -297,7 +407,25 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
   const placedMap = new Map<string, PlacedTrack>();
   const trackEls: string[] = [];
 
-  const pushTrackPath = (d: string, color: string, structure?: string, hidden?: boolean): void => {
+  const pushTrackSeg = (seg: Segment, color: string, structure?: string, hidden?: boolean, gaugeMm?: number): void => {
+    if (gaugeMm && gaugeMm > 0) {
+      const half = gaugeMm / 2;
+      const dCenter = segmentToSvgPath(seg);
+      const dL = offsetSegmentToSvgPath(seg, half);
+      const dR = offsetSegmentToSvgPath(seg, -half);
+      const dash = structure === "TUNNEL" || hidden ? ' stroke-dasharray="8 6"' : "";
+      const opacity = structure === "TUNNEL" || hidden ? ' opacity="0.55"' : "";
+      const railW = Math.max(1.1, Math.min(2.2, gaugeMm * 0.16)).toFixed(2);
+      if (structure === "BRIDGE") {
+        trackEls.push(
+          `<path d="${dCenter}" fill="none" stroke="#94a3b8" stroke-width="${(gaugeMm + 4).toFixed(1)}" stroke-linecap="round" opacity="0.4"${dash}/>`
+        );
+      }
+      trackEls.push(`<path d="${dL}" fill="none" stroke="${color}" stroke-width="${railW}" stroke-linecap="round"${dash}${opacity}/>`);
+      trackEls.push(`<path d="${dR}" fill="none" stroke="${color}" stroke-width="${railW}" stroke-linecap="round"${dash}${opacity}/>`);
+      return;
+    }
+    const d = segmentToSvgPath(seg);
     if (structure === "BRIDGE") {
       trackEls.push(
         `<path d="${d}" fill="none" stroke="#94a3b8" stroke-width="6.5" stroke-linecap="round" opacity="0.45"${hidden ? ' stroke-dasharray="8 6"' : ""}/>`
@@ -318,25 +446,66 @@ export function renderLayoutSvg(layout: LayoutDoc, lookup: Map<string, TrackItem
     );
   };
 
+  const trackCatalogGauge = (trackRef: string): number | undefined => {
+    const idx = trackRef.indexOf(":");
+    if (idx > 0) {
+      const ns = trackRef.slice(0, idx);
+      if (ns !== "custom") {
+        const g = catalogGauges?.get(ns);
+        if (g !== undefined) return g;
+      }
+    }
+    return layout.gaugeMm;
+  };
+
   for (const pt of layout.tracks) {
     placedMap.set(pt.id, pt);
     const item = lookup.get(pt.trackRef);
+    const catGauge = trackCatalogGauge(pt.trackRef);
+    const isCustom = pt.trackRef.startsWith("custom:");
+    const color = isCustom
+      ? "#7c3aed"
+      : item && (item.kind === "TURNOUT" || item.kind === "DOUBLE_SLIP")
+        ? "#1d4ed8"
+        : "#0f172a";
     if (pt.segments && pt.segments.length > 0) {
+      const g = item?.geometry.paths[0]?.gaugeMm ?? item?.gaugeMm ?? catGauge;
       for (const seg of pt.segments) {
         const ts = transformSegment(seg, pt.pose);
         expandSegmentBounds(bounds, ts);
-        pushTrackPath(segmentToSvgPath(ts), "#0f172a", pt.structure, pt.hidden);
+        pushTrackSeg(ts, color, pt.structure, pt.hidden, g);
+      }
+      continue;
+    }
+    if (pt.pathSegments && Object.keys(pt.pathSegments).length > 0) {
+      if (item) {
+        for (const p of item.geometry.paths) {
+          const segs = pt.pathSegments[p.id] ?? p.segments;
+          const g = p.gaugeMm ?? item.gaugeMm ?? catGauge;
+          for (const seg of segs) {
+            const ts = transformSegment(seg, pt.pose);
+            expandSegmentBounds(bounds, ts);
+            pushTrackSeg(ts, color, pt.structure, pt.hidden, g);
+          }
+        }
+      } else {
+        for (const segs of Object.values(pt.pathSegments)) {
+          for (const seg of segs) {
+            const ts = transformSegment(seg, pt.pose);
+            expandSegmentBounds(bounds, ts);
+            pushTrackSeg(ts, color, pt.structure, pt.hidden, catGauge);
+          }
+        }
       }
       continue;
     }
     if (!item) continue;
-    const isCustom = pt.trackRef.startsWith("custom:");
-    const color = isCustom ? "#7c3aed" : item.kind === "TURNOUT" || item.kind === "DOUBLE_SLIP" ? "#1d4ed8" : "#0f172a";
     for (const p of item.geometry.paths) {
+      const g = p.gaugeMm ?? item.gaugeMm ?? catGauge;
       for (const seg of p.segments) {
         const ts = transformSegment(seg, pt.pose);
         expandSegmentBounds(bounds, ts);
-        pushTrackPath(segmentToSvgPath(ts), color, pt.structure, pt.hidden);
+        pushTrackSeg(ts, color, pt.structure, pt.hidden, g);
       }
     }
   }

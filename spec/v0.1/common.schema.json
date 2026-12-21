@@ -306,6 +306,20 @@
         "headingDeg": {
           "type": "number",
           "description": "Outward direction in degrees from the track end (direction in which the next connected track continues)."
+        },
+        "gaugeMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Optional track gauge at this port in millimeters (overrides track item and catalog gaugeMm for multi-gauge tracks)."
+        },
+        "jointId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional shared physical track-end identifier grouping co-located ports of different gauges on a multi-gauge track."
+        },
+        "powerSystem": {
+          "$ref": "#/$defs/powerSystem",
+          "description": "Optional electrical rail feeding system at this port (overrides track item and catalog powerSystem when mixed)."
         }
       }
     },
@@ -329,6 +343,15 @@
           "type": "string",
           "minLength": 1,
           "description": "ID of the ending port."
+        },
+        "gaugeMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Optional track gauge of this drivable path in millimeters (overrides track item and catalog gaugeMm for multi-gauge tracks)."
+        },
+        "powerSystem": {
+          "$ref": "#/$defs/powerSystem",
+          "description": "Optional electrical rail feeding system of this path (overrides track item and catalog powerSystem when mixed)."
         },
         "lengthMm": {
           "type": "number",

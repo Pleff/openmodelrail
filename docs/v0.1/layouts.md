@@ -61,6 +61,8 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `description` | string | no | Free-text summary of the layout plan, era, or operating concept. |
 | `createdBy` | object | no | Exporting tool metadata `{ app, version? }`. |
 | `scale`, `scaleRatio`, `gaugeMm`, `powerSystem` | — | `scale`, `scaleRatio`, `gaugeMm` | Scale code, denominator, gauge (mm), and power system. |
+| `additionalGaugesMm` | number[] | no | Optional additional track gauges present in a multi-gauge layout in mm (e.g. `[12.0]`, `[9.0]`). |
+| `gaugeDesignation` | string | no | Optional NEM 010 / NMRA gauge designation (e.g. `H0/H0m`, `H0e`, `OO-9`). |
 | `profiles` | object | yes | `{ required, optional? }` — `required` must contain `topology`; `optional` lists ignorable profiles preserved on save. External profiles may use `vendor:name`. |
 | `catalogRefs` | object[] | no | Pinned track catalog dependencies (`id`, optional `revision`, optional `sha256` hex digest) for reproducible imports across catalog updates. |
 | `board` | object | no | `{ xMm, yMm, widthMm, depthMm, outline? }` — baseboard footprint in world mm (`outline` is optional polygon `vec2[]`). |
@@ -89,6 +91,7 @@ Not every tool supports scenery, construction woodwork, or train schedules. Ever
 | `tracks[].structure` | enum | no | Optional structural form: `SURFACE`, `BRIDGE`, or `TUNNEL` (independent of `hidden`). |
 | `tracks[].hidden` | boolean | no | `true` if concealed below scenery or inside a hidden/staging yard (allows e.g. a hidden bridge). |
 | `tracks[].segments` | `segment[]` | no | Optional resolved `line`/`arc`/`bezier` centerline segments (local mm) overriding catalog geometry for flex, bent, or adjustable tracks. |
+| `tracks[].pathSegments` | map<`segment[]`> | no | Optional per-path resolved centerline geometry overrides keyed by `geometry.paths[].id` for bent/flexible multi-gauge tracks (mutually exclusive with `segments`). |
 | `tracks[].turntableExitsDeg` | number[] | no | Active local rim exit angles (deg) on a placed turntable. |
 | `tracks[].turntableBridgeDeg` | number | no | Current local rotation angle (deg) of the turntable bridge. |
 | `tracks[].extensions` | object | no | App-specific extension data. |

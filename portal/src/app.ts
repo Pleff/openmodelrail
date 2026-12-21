@@ -23,6 +23,8 @@ interface ApiIndexEntry {
   maker?: string;
   scale?: string;
   gaugeMm?: number;
+  additionalGaugesMm?: number[];
+  gaugeDesignation?: string;
   domain?: string;
   itemCount?: number;
   articleCount?: number;
@@ -49,6 +51,8 @@ interface ApiIndex {
 interface SearchTrack {
   catalogId: string;
   scale?: string;
+  gaugeMm?: number;
+  gaugeDesignation?: string;
   powerSystem?: string;
   id: string;
   article: string;
@@ -133,6 +137,8 @@ interface TrackCatalogDoc {
   maker?: string;
   scale: string;
   gaugeMm: number;
+  additionalGaugesMm?: number[];
+  gaugeDesignation?: string;
   buildHeightMm?: number;
   trackSpacingMm?: number;
   railProfile?: string;
@@ -160,6 +166,7 @@ interface CompatDoc {
   pairs: Array<{
     systemA: string;
     systemB: string;
+    gaugeMm?: number;
     compatibility: string;
     reasons?: string[];
     adapterRefs?: string[];
@@ -467,7 +474,7 @@ function renderTrackList(): void {
           <div class="list-name">${esc(m.name)}</div>
           <div class="list-meta">
             <span>${esc(m.catalogId)}</span>
-            ${m.scale ? `<span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(m.scale)}</span>` : ""}
+            ${m.gaugeDesignation || m.scale ? `<span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(m.gaugeDesignation ?? m.scale)}</span>` : ""}
             ${m.certainty ? `<span>${esc(m.certainty)}</span>` : ""}
           </div>
         </button>`
@@ -559,8 +566,13 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
         initialField,
       });
 
+    const gaugeLabel = [doc.gaugeMm, ...(doc.additionalGaugesMm ?? [])].join(" / ");
+    const scaleLabel = doc.gaugeDesignation ?? doc.scale;
     const baseRows = [
-      kvRow("catalog", `${esc(doc.id)} (${esc(doc.scale)}, ${esc(doc.gaugeMm)} mm)`, undefined, true, "track"),
+      kvRow("catalog", `${esc(doc.id)} (${esc(scaleLabel)}, ${esc(gaugeLabel)} mm)`, undefined, true, "track"),
+      ...(item.multiGauge
+        ? [kvRow("multiGauge", `${esc(item.multiGauge.gaugesMm.join(" / "))} mm (${esc(item.multiGauge.railConfig)})`, undefined, true, "track")]
+        : []),
       kvRow("name", valOrMuted(item.name), "name", false, "track"),
       kvRow("kind", valOrMuted(item.kind), "kind", true, "track"),
       ...(isBranching || item.hand ? [kvRow("hand", valOrMuted(item.hand), "hand", true, "track")] : []),
@@ -621,14 +633,18 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
           .join("")
       : "";
 
+    const hasPortGauge = item.geometry.ports.some((p) => p.gaugeMm !== undefined || p.jointId !== undefined);
     const portsTableRows = item.geometry.ports
       .map(
-        (p) => `<tr><td class="mono"><strong>${esc(p.id)}</strong></td><td class="mono">${esc(p.x)}</td><td class="mono">${esc(p.y)}</td><td class="mono">${esc(p.headingDeg)}°</td></tr>`
+        (p) =>
+          `<tr><td class="mono"><strong>${esc(p.id)}</strong>${p.jointId ? ` <span style="color:var(--muted);font-size:11px">[${esc(p.jointId)}]</span>` : ""}</td><td class="mono">${esc(p.x)}</td><td class="mono">${esc(p.y)}</td><td class="mono">${esc(p.headingDeg)}°</td>${hasPortGauge ? `<td class="mono">${p.gaugeMm !== undefined ? `${esc(p.gaugeMm)} mm` : "—"}</td>` : ""}</tr>`
       )
       .join("");
+    const hasPathGauge = item.geometry.paths.some((p) => p.gaugeMm !== undefined);
     const pathsTableRows = item.geometry.paths
       .map(
-        (p, idx) => `<tr><td class="mono">${esc(p.id ?? `p${idx}`)}</td><td class="mono">${esc(p.from)} → ${esc(p.to)}</td><td class="mono">${esc(p.lengthMm)} mm</td><td class="mono">${esc(p.segments.map((s) => s.type).join(" + "))}</td></tr>`
+        (p, idx) =>
+          `<tr><td class="mono">${esc(p.id ?? `p${idx}`)}</td><td class="mono">${esc(p.from)} → ${esc(p.to)}</td>${hasPathGauge ? `<td class="mono">${p.gaugeMm !== undefined ? `${esc(p.gaugeMm)} mm` : "—"}</td>` : ""}<td class="mono">${esc(p.lengthMm)} mm</td><td class="mono">${esc(p.segments.map((s) => s.type).join(" + "))}</td></tr>`
       )
       .join("");
 
@@ -652,7 +668,7 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
         </div>
       </div>
 
-      <div class="svg-box" id="track-svg-wrap">${renderTrackSvg(item, selectedTrackStateIdx)}</div>
+      <div class="svg-box" id="track-svg-wrap">${renderTrackSvg(item, selectedTrackStateIdx, doc.gaugeMm)}</div>
       ${
         states.length > 0
           ? `<div class="state-bar"><span class="inline-label">${esc(t("geometryState"))}</span>` +
@@ -691,11 +707,11 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       <div class="section-block">
         <h3>${esc(t("geometrySummary"))}</h3>
         <table class="data-table" style="margin-bottom:8px">
-          <thead><tr><th>Port</th><th>X (mm)</th><th>Y (mm)</th><th>Heading</th></tr></thead>
+          <thead><tr><th>Port</th><th>X (mm)</th><th>Y (mm)</th><th>Heading</th>${hasPortGauge ? `<th>Gauge</th>` : ""}</tr></thead>
           <tbody>${portsTableRows}</tbody>
         </table>
         <table class="data-table">
-          <thead><tr><th>Path</th><th>From → To</th><th>Length</th><th>Segments</th></tr></thead>
+          <thead><tr><th>Path</th><th>From → To</th>${hasPathGauge ? `<th>Gauge</th>` : ""}<th>Length</th><th>Segments</th></tr></thead>
           <tbody>${pathsTableRows}</tbody>
         </table>
       </div>
@@ -712,11 +728,12 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
               .map((p) => {
                 const other = p.systemA === catalogId ? p.systemB : p.systemA;
                 const cls = p.compatibility === "DIRECT" ? "pill-ok" : p.compatibility === "ADAPTER" ? "pill-warn" : "pill-err";
+                const gaugePill = p.gaugeMm !== undefined ? `<span class="pill pill-mono" style="margin-right:4px;font-size:10.5px">${esc(p.gaugeMm)} mm</span>` : "";
                 const reasonsHtml = (p.reasons ?? []).map((r) => `<span class="pill" style="margin-right:4px;font-size:10.5px">${esc(r)}</span>`).join("");
                 const adaptersHtml = (p.adapterRefs ?? [])
                   .map((ref) => `<button type="button" class="btn-link mono" data-jump-track="${esc(ref)}" style="margin-right:6px;font-size:12px">${esc(ref)}</button>`)
                   .join("");
-                const detail = [reasonsHtml, adaptersHtml, esc(p.adapterNote ?? p.note ?? "")].filter(Boolean).join(" ");
+                const detail = [gaugePill, reasonsHtml, adaptersHtml, esc(p.adapterNote ?? p.note ?? "")].filter(Boolean).join(" ");
                 return `<tr><td class="mono">${esc(other)}</td><td><span class="pill ${cls}">${esc(p.compatibility)}</span></td><td>${detail}</td></tr>`;
               })
               .join("") +
@@ -732,7 +749,7 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
         selectedTrackStateIdx = Number(b.dataset.stateIdx);
         pane.querySelectorAll(".btn-state").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
-        document.getElementById("track-svg-wrap")!.innerHTML = renderTrackSvg(item, selectedTrackStateIdx);
+        document.getElementById("track-svg-wrap")!.innerHTML = renderTrackSvg(item, selectedTrackStateIdx, doc.gaugeMm);
       });
     });
 
@@ -1511,6 +1528,7 @@ async function showLayout(url: string): Promise<void> {
   >(url);
 
   const lookup = new Map<string, TrackItem>();
+  const catalogGauges = new Map<string, number>();
   for (const ct of layout.customTracks ?? []) lookup.set(ct.id, ct);
   const catalogSlugs = Array.from(
     new Set(
@@ -1523,10 +1541,12 @@ async function showLayout(url: string): Promise<void> {
     const entry = apiIndex.tracks.find((c) => c.id === ref);
     if (!entry) continue;
     const catDoc = await fetchJson<TrackCatalogDoc>(entry.url);
+    catalogGauges.set(catDoc.id, catDoc.gaugeMm);
     for (const it of catDoc.items) lookup.set(it.id, it);
   }
 
-  document.getElementById("layout-meta")!.textContent = `${layout.scale} · ${layout.gaugeMm} mm · ${layout.tracks.length} tracks`;
+  const layoutGaugeText = [layout.gaugeMm, ...(layout.additionalGaugesMm ?? [])].join(" / ");
+  document.getElementById("layout-meta")!.textContent = `${layout.gaugeDesignation ?? layout.scale} · ${layoutGaugeText} mm · ${layout.tracks.length} tracks`;
 
   host.innerHTML = `
     <div class="card">
@@ -1545,7 +1565,7 @@ async function showLayout(url: string): Promise<void> {
         </div>
       </div>
 
-      <div class="svg-box svg-layout">${renderLayoutSvg(layout, lookup)}</div>
+      <div class="svg-box svg-layout">${renderLayoutSvg(layout, lookup, catalogGauges)}</div>
 
       ${
         (layout.levels?.length ?? 0) > 0 ||

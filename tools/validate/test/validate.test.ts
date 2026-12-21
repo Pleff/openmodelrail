@@ -2185,3 +2185,46 @@ test("Minitrix DCC tables preserve gaps, ranges, alternate key columns and manua
   assert.match(keys(16240).get(10)!.label, /F2/);
   assert.match(keys(16240).get(12)!.label, /F3/);
 });
+
+test("DQ-15: distinguish DB 043/044, DR 44.0, BBÖ and SNCF by operating number", () => {
+  const expected = new Map<string, [string, string, string]>([
+    ["150 X 192", ["rail-plus:150-x", "SNCF", "39744"]],
+    ["44 1143", ["de-rail:br-44-wanne", "DB", "39745"]],
+    ["44 542", ["ch-at-rail:rh-44", "BBÖ", "39888"]],
+    ["44 1315", ["de-rail:br-44-db-oel", "DB", "39889 16445"]],
+    ["043 087-6", ["de-rail:br-44-db-oel", "DB", "39884"]],
+    ["044 657-5", ["de-rail:br-44-db", "DB", "39885"]],
+    ["44 141", ["de-rail:br-44", "DRG", "714403 714473"]],
+    ["44 089", ["de-rail:br-44", "DRG", "7160026 7170026"]],
+    ["150 X 5", ["rail-plus:150-x", "SNCF", "714407 714477"]],
+    ["44 1098", ["ch-at-rail:rh-44-ohne-bleche", "BBÖ", "714408 714478"]],
+    ["44 1325", ["de-rail:br-44-db", "DB", "714409 714479"]],
+    ["044 256-6", ["de-rail:br-44-db", "DB", "714401 714471"]],
+    ["44 0592-4", ["de-rail:br-44-dr-oel", "DR", "714402 714472"]],
+    ["043 574-3", ["de-rail:br-44-db-oel", "DB", "714404 714474"]],
+    ["044 119-6", ["de-rail:br-44-db", "DB", "714405 714475"]],
+    ["44 1281-3", ["de-rail:br-44-dr", "DR", "714406 714476"]],
+    ["44 0104-8", ["de-rail:br-44-dr-oel", "DR", "7160028 7170028"]],
+    ["44 618", ["de-rail:br-44-db", "DB", "12344"]],
+    ["150 X 6", ["rail-plus:150-x", "SNCF", "16442"]],
+  ]);
+  const seen = new Set<string>();
+  for (const catalog of ["h0-maerklin", "n-minitrix", "n-fleischmann"]) {
+    const file = path.join(REPO_ROOT, "data", "vehicles", catalog + ".omrail.json");
+    const { articles, sources } = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const a of articles) {
+      const u = a.units?.[0];
+      const entry = expected.get(u?.runningNumber);
+      if (!entry || !entry[2].split(" ").includes(a.article)) continue;
+      assert.equal(u.prototypeRef, entry[0], a.id);
+      assert.deepEqual(u.railways, [entry[1]], a.id);
+      assert.equal(u.powered, true, a.id);
+      assert.equal(u.vmaxKmh, 80, a.id);
+      for (const field of ["prototypeRef", "railways", "powered", "runningNumber", "vmaxKmh"]) {
+        assert.ok(sources[a.prov["units[0]." + field]].url, a.id);
+      }
+      seen.add(a.id);
+    }
+  }
+  assert.equal(seen.size, 31);
+});

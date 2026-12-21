@@ -50,7 +50,11 @@
 
 ## DQ-15
 
-Die 25 Verweise auf de-rail:br-44 prüfen, davon 18 Fleischmann, fünf Märklin und zwei Minitrix. Betreiber und Umzeichnungen, Feuerung, Tender und Windleitbleche je Betriebszustand abgleichen. Alle drei visuellen Felder berücksichtigen.
+[DQ-15 abgeschlossen](DQ-15.md). Die Länge mit T30 bei 44 1143 und die Windleitbleche bei Minitrix 12344 nachprüfen. Baujahresgrenzen der Varianten bleiben offen.
+
+## DQ-16
+
+22 Verweise auf ch-at-rail:re-4-4-ii prüfen, davon 14 Fleischmann, vier Märklin und vier Minitrix. Betriebsnummern, Baulose, Umzeichnungen und Betreiber abgleichen. Bei Varianten insbesondere Länge und Stromabnehmer in den visuellen Feldern berücksichtigen.
 
 ## DQ-02
 

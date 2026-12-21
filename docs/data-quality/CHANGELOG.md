@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-15 · 21.12.2026
+
+[31 Modelle der Baureihe 44](DQ-15.md) extern geprüft. 21 Verweise präzisiert, sechs erstmals gesetzt, acht Vorbilder mit Silhouetten hinzugefügt. 82 zusätzliche Modellfeldwerte einschließlich neuer Verweise. Keine Sets aufgeteilt. Die 8.178 fehlenden Modellfeldwerte liegen 56 unter dem vorigen Stand und 990 unter der Baseline. Die 526 fehlenden Vorbildwerte liegen 20 über dem vorigen Stand und 186 über der Baseline bei 71 zusätzlichen Vorbildern.
+
 ## DQ-DIGITAL-02 · 21.12.2026
 
 [Minitrix-Funktionstabellen](DQ-DIGITAL-02.md) · 119 Artikel geprüft, davon 117 mit nummerierter DCC-Tabelle. 137 Belegungen ergänzt, 14 unbestätigte Positionen dokumentiert und aus der Tastenliste genommen. 42 OTHER bei 3.619 Belegungen. 16 zusätzliche Rollen bei Format 0.1.0.

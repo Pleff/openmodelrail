@@ -315,3 +315,36 @@ test("DQ-14: render Lok 2000 profiles and preserve operator and advertising colo
   assert.ok(examples.every(n => colors.has(n)));
   assert.equal(new Set(examples.map(n => colors.get(n))).size, examples.length);
 });
+
+test("DQ-15: render the BR 44 family with matching deflectors, running gear and tenders", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const articles = catalogs("vehicles").flatMap(c => c.articles);
+  for (const [id, deflectors] of [
+    ["de-rail:br-44", "WAGNER"],
+    ["de-rail:br-44-db", "WITTE"],
+    ["de-rail:br-44-wanne", "WITTE"],
+    ["de-rail:br-44-db-oel", "WITTE"],
+    ["de-rail:br-44-dr", "WITTE"],
+    ["de-rail:br-44-dr-oel", "WITTE"],
+    ["ch-at-rail:rh-44", "WAGNER"],
+    ["ch-at-rail:rh-44-ohne-bleche", "NONE"],
+    ["rail-plus:150-x", "NONE"],
+  ]) {
+    const prototype = prototypes.find(p => p.id === id);
+    assert.ok(prototype.appearance && prototype.livery && prototype.silhouette.bodyPath, id);
+    assert.equal(prototype.silhouette.wheels.length, 10);
+    assert.equal(prototype.powerKw, id.endsWith("-oel") ? 1545 : 1405);
+    const models = articles.filter(a => a.units?.[0]?.prototypeRef === id);
+    assert.ok(models.length, id);
+    for (const article of models) {
+      const visual = resolveVehicleVisual({ prototype, unit: article.units[0], article });
+      assert.ok(visual.isPrototypeSpecific, article.id);
+      assert.equal(visual.appearance.bodyStyle, "STEAM_TENDER");
+      assert.equal(visual.appearance.steam?.windDeflectors, deflectors);
+      assert.equal(visual.appearance.steam?.tenderStyle, id.endsWith("-wanne") ? "TUB" : "BOX");
+      assert.equal(visual.appearance.wheels?.filter(w => w.driven).length, 5);
+      assert.equal(visual.livery.wheels, prototype.livery.wheels);
+      assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, article.id);
+    }
+  }
+});

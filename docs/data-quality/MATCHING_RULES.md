@@ -66,3 +66,7 @@ Nur eindeutige Gesamtbezeichnungen zuordnen. Geräusche von mechanischen Funktio
 ## DQ-DIGITAL-02 · Nummerierte Tastentabellen
 
 Die Artikelnummer am Titelblatt und die Protokollspalte prüfen. Unbelegte Zeilen überspringen, spätere Tasten nicht nach vorne verschieben. Bereiche auflösen und Kombinationen als Bedingungen behandeln. Bei mehreren Decodern die betroffene Einheit anhand der Anleitung kennzeichnen. [Beispiele und Ausnahmen](DQ-DIGITAL-02.md)
+
+## DQ-15 · Baureihe 44
+
+Bei DB 043 und 044 die führende Null erhalten. 043 bezeichnet die ölgefeuerte 44, 044 die Kohleausführung. 44.0 bei der DR getrennt behandeln. Vor der Umzeichnung die Feuerung am konkreten Betriebszustand prüfen. Tenderform und Windleitbleche können auch beim selben Betreiber abweichen. [Artikelbeispiele](DQ-15.md#artikelbelege)

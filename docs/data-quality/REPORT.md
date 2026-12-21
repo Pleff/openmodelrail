@@ -8,11 +8,11 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 
 | Gruppe | Artikel | Einheiten | Mehrteilig | Ohne Einheiten | Teilweise | Verknüpft | Ohne Ref. | Nur ungültig | Ohne Quelle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gesamt | 2885 | 3661 | 456 | 168 | 2 | 906 | 1979 | 0 | 0 |
-| h0-maerklin | 723 | 1145 | 171 | 0 | 0 | 172 | 551 | 0 | 0 |
-| n-fleischmann | 1452 | 1906 | 269 | 4 | 0 | 514 | 938 | 0 | 0 |
-| n-minitrix | 710 | 610 | 16 | 164 | 2 | 220 | 490 | 0 | 0 |
-| Lokomotiven | 1197 | 1199 | 2 | 0 | 0 | 871 | 326 | 0 | 0 |
+| Gesamt | 2885 | 3661 | 456 | 168 | 2 | 912 | 1973 | 0 | 0 |
+| h0-maerklin | 723 | 1145 | 171 | 0 | 0 | 173 | 550 | 0 | 0 |
+| n-fleischmann | 1452 | 1906 | 269 | 4 | 0 | 518 | 934 | 0 | 0 |
+| n-minitrix | 710 | 610 | 16 | 164 | 2 | 221 | 489 | 0 | 0 |
+| Lokomotiven | 1197 | 1199 | 2 | 0 | 0 | 877 | 320 | 0 | 0 |
 | Triebwagen | 49 | 49 | 0 | 0 | 0 | 12 | 37 | 0 | 0 |
 | Triebzüge | 50 | 125 | 27 | 0 | 0 | 22 | 28 | 0 | 0 |
 | Personenwagen | 598 | 740 | 119 | 99 | 0 | 0 | 598 | 0 | 0 |
@@ -21,19 +21,19 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 | Unbestimmt | 141 | 266 | 65 | 0 | 0 | 0 | 141 | 0 | 0 |
 | Gemischt | 2 | 4 | 2 | 0 | 2 | 1 | 1 | 0 | 0 |
 
-Gültige Verweise: 906. Ungültige Verweise: 0. Dublettengruppen: 0.
+Gültige Verweise: 912. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Fahrzeugfelder
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
 | lengthMm | 3661 | 3657 | 4 |
-| runningNumber | 3661 | 560 | 3101 |
+| runningNumber | 3661 | 583 | 3078 |
 | minRadiusMm | 3661 | 445 | 3216 |
 | eras | 3829 | 3805 | 24 |
-| railways | 3829 | 3524 | 305 |
+| railways | 3829 | 3526 | 303 |
 | traction | 1376 | 1376 | 0 |
-| powered | 1376 | 453 | 923 |
+| powered | 1376 | 484 | 892 |
 | decoder | 1315 | 1304 | 11 |
 | functions | 835 | 185 | 650 |
 | setLengthMm | 168 | 168 | 0 |
@@ -43,12 +43,12 @@ Gültige Verweise: 906. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Feld | Lokomotiven | Triebwagen | Triebzüge | Personenwagen | Güterwagen | Sonderfahrzeuge | Unbestimmt | Gemischt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | lengthMm | 0/1199 | 0/49 | 0/125 | 0/740 | 0/1268 | 0/10 | 0/266 | 4/4 |
-| runningNumber | 653/1199 | 45/49 | 117/125 | 740/740 | 1268/1268 | 10/10 | 266/266 | 2/4 |
+| runningNumber | 630/1199 | 45/49 | 117/125 | 740/740 | 1268/1268 | 10/10 | 266/266 | 2/4 |
 | minRadiusMm | 939/1199 | 42/49 | 119/125 | 591/740 | 1268/1268 | 9/10 | 244/266 | 4/4 |
 | eras | 3/1199 | 0/49 | 0/125 | 0/839 | 5/1336 | 0/11 | 16/266 | 0/4 |
-| railways | 63/1199 | 5/49 | 24/125 | 99/839 | 82/1336 | 1/11 | 31/266 | 0/4 |
+| railways | 61/1199 | 5/49 | 24/125 | 99/839 | 82/1336 | 1/11 | 31/266 | 0/4 |
 | traction | 0/1199 | 0/49 | 0/125 | – | – | 0/1 | – | 0/2 |
-| powered | 751/1199 | 47/49 | 125/125 | – | – | 0/1 | – | 0/2 |
+| powered | 720/1199 | 47/49 | 125/125 | – | – | 0/1 | – | 0/2 |
 | decoder | 7/1199 | 3/49 | 0/50 | 1/12 | – | 0/2 | 0/1 | 0/2 |
 | functions | 580/759 | 32/35 | 23/25 | 11/11 | – | 2/2 | 1/1 | 1/2 |
 | setLengthMm | – | – | – | 0/99 | 0/68 | 0/1 | – | – |
@@ -76,25 +76,25 @@ Gültige Verweise: 906. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Vorbilder
 
-152 Baureihen, davon 0 ohne Modell. Potenzielle Dublettengruppen: 0.
+160 Baureihen, davon 0 ohne Modell. Potenzielle Dublettengruppen: 0.
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| aliases | 152 | 82 | 70 |
-| axleFormula | 152 | 152 | 0 |
-| lengthMm | 152 | 134 | 18 |
-| weightTonnes | 152 | 86 | 66 |
-| vmaxKmh | 152 | 138 | 14 |
-| builtFrom | 152 | 96 | 56 |
-| builtTo | 152 | 84 | 68 |
-| eras | 152 | 116 | 36 |
-| railways | 152 | 122 | 30 |
-| silhouette | 152 | 122 | 30 |
-| widthMm | 152 | 121 | 31 |
-| heightMm | 152 | 122 | 30 |
-| powerKw | 152 | 95 | 57 |
-| traction | 152 | 152 | 0 |
-| src | 152 | 152 | 0 |
+| aliases | 160 | 87 | 73 |
+| axleFormula | 160 | 160 | 0 |
+| lengthMm | 160 | 141 | 19 |
+| weightTonnes | 160 | 94 | 66 |
+| vmaxKmh | 160 | 146 | 14 |
+| builtFrom | 160 | 96 | 64 |
+| builtTo | 160 | 84 | 76 |
+| eras | 160 | 124 | 36 |
+| railways | 160 | 130 | 30 |
+| silhouette | 160 | 130 | 30 |
+| widthMm | 160 | 129 | 31 |
+| heightMm | 160 | 130 | 30 |
+| powerKw | 160 | 103 | 57 |
+| traction | 160 | 160 | 0 |
+| src | 160 | 160 | 0 |
 
 ## Prüfhinweise
 
@@ -116,6 +116,8 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | ch-at-rail:rh-1116 | 10 |
 | ch-at-rail:rh-1116-ch | 4 |
 | ch-at-rail:rh-2048 | 4 |
+| ch-at-rail:rh-44 | 1 |
+| ch-at-rail:rh-44-ohne-bleche | 2 |
 | de-rail:br-01 | 8 |
 | de-rail:br-01-10-altbau | 2 |
 | de-rail:br-01-10-neubau | 3 |
@@ -177,7 +179,12 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-38 | 10 |
 | de-rail:br-41 | 4 |
 | de-rail:br-411 | 6 |
-| de-rail:br-44 | 25 |
+| de-rail:br-44 | 4 |
+| de-rail:br-44-db | 8 |
+| de-rail:br-44-db-oel | 5 |
+| de-rail:br-44-dr | 2 |
+| de-rail:br-44-dr-oel | 4 |
+| de-rail:br-44-wanne | 1 |
 | de-rail:br-50 | 9 |
 | de-rail:br-515 | 6 |
 | de-rail:br-52 | 16 |
@@ -211,6 +218,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:v-60 | 15 |
 | de-rail:v-90 | 8 |
 | de-rail:vt-98 | 2 |
+| rail-plus:150-x | 4 |
 | rail-plus:bb-22200 | 4 |
 | rail-plus:bb-67400 | 4 |
 | rail-plus:bb-9200 | 5 |

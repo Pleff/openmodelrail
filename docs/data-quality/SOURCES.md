@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-15 · 21.12.2026
+
+[Artikelbelege und technische Quellen](DQ-15.md#artikelbelege) für 31 Modelle der Baureihe 44. Nummern aus Ersatzteillisten und Modellverzeichnissen mit Betreiber, Feuerung und Beschriftung der Hersteller abgleichen.
+
 ## DQ-DIGITAL-02 · 21.12.2026
 
 [117 Bedienungsanleitungen mit Seite und DCC-Bereichen](DQ-DIGITAL-02.md#herstellerbelege) sowie die Produktseiten 16105 und 16403. Bei Abweichungen zwischen Listenposition und beschrifteter Taste gilt die Nummer der DCC-Spalte.

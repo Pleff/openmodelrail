@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.2",
+  "revision": "2026.12.21.3",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -7462,6 +7462,36 @@
       "maker": "Minitrix",
       "date": "2026-12-21",
       "url": "https://static.maerklin.de/damcontent/e1/e2/e1e23b05e2fc9e60b7376089c5ea728a1626947052.pdf"
+    },
+    "dq15-44": {
+      "type": "OTHER",
+      "title": "Baureihe 44 – technische Daten, Feuerung und Umzeichnungen",
+      "url": "https://de.wikipedia.org/wiki/DR-Baureihe_44",
+      "kind": "DATABASE"
+    },
+    "dq15-150-x": {
+      "type": "OTHER",
+      "title": "SNCF 150 X – technische Daten und Tender",
+      "url": "https://www.patrimoine-ferroviaire.fr/sncf-vapeur-150-x-82/",
+      "kind": "DATABASE"
+    },
+    "dq15-12344": {
+      "type": "OTHER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Spur-N-Datenbank – 12344 · 44 618",
+      "url": "https://www.spur-n-datenbank.de/cb_ergebnis.php?s_hersteller=Minitrix&s_katid=841"
+    },
+    "dq15-16442": {
+      "type": "DEALER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Trains160 – 16442 · 150 X 6",
+      "url": "https://www.trains160.com/fr/locomotives-a-vapeur/8332-locomotive-150-x-sncf-sonorisee.html"
+    },
+    "dq15-16445": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Minitrix Neuheiten 2026 – 16445 · 44 1315",
+      "url": "https://www.dm-toys.de/de/produktdetails/Minitrix_429114.html?cid=3629&file=files%2Fmanuals%2FMinitrix%2FMinitrix_429114.pdf#page=13"
     }
   },
   "articles": [
@@ -9161,7 +9191,7 @@
       "name": "Dampflok Baureihe 44",
       "units": [
         {
-          "prototypeRef": "de-rail:br-44",
+          "prototypeRef": "de-rail:br-44-db",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -9210,7 +9240,10 @@
                 "role": "WHISTLE"
               }
             ]
-          }
+          },
+          "powered": true,
+          "runningNumber": "44 618",
+          "vmaxKmh": 80
         }
       ],
       "src": "minitrix-herbstneuheiten-2011",
@@ -9218,7 +9251,12 @@
         "units[0].digital.functions": "trix-12344",
         "units[0].digital.protocols": "trix-12344",
         "units[0].digital.decoder": "trix-12344",
-        "units[0].lighting": "trix-12344"
+        "units[0].lighting": "trix-12344",
+        "units[0].prototypeRef": "trix-12344",
+        "units[0].railways": "trix-12344",
+        "units[0].powered": "trix-12344",
+        "units[0].runningNumber": "dq15-12344",
+        "units[0].vmaxKmh": "dq15-44"
       },
       "docs": [
         "trix-anleitung-12344"
@@ -12951,14 +12989,22 @@
                 "role": "RAIL_JOINT_SOUND"
               }
             ]
-          }
+          },
+          "prototypeRef": "rail-plus:150-x",
+          "powered": true,
+          "runningNumber": "150 X 6"
         }
       ],
       "src": "minitrix-einzelrecherche",
       "prov": {
         "units[0].digital.functions": "trix-anleitung-16442",
         "units[0].digital.protocols": "trix-16442",
-        "units[0].digital.decoder": "trix-16442"
+        "units[0].digital.decoder": "trix-16442",
+        "units[0].prototypeRef": "trix-16442",
+        "units[0].railways": "trix-16442",
+        "units[0].powered": "trix-16442",
+        "units[0].runningNumber": "dq15-16442",
+        "units[0].vmaxKmh": "dq15-150-x"
       },
       "docs": [
         "trix-anleitung-16442"
@@ -12970,7 +13016,7 @@
       "name": "Dampflokomotive Baureihe 44",
       "units": [
         {
-          "prototypeRef": "de-rail:br-44",
+          "prototypeRef": "de-rail:br-44-db-oel",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -13138,14 +13184,22 @@
                 "role": "ANNOUNCEMENT"
               }
             ]
-          }
+          },
+          "powered": true,
+          "runningNumber": "44 1315",
+          "vmaxKmh": 80
         }
       ],
       "src": "minitrix-neuheiten-2026",
       "prov": {
         "units[0].digital.functions": "dq-digital-manual-16445",
         "units[0].digital.protocols": "trix-16445",
-        "units[0].digital.decoder": "trix-16445"
+        "units[0].digital.decoder": "trix-16445",
+        "units[0].prototypeRef": "trix-16445",
+        "units[0].railways": "trix-16445",
+        "units[0].powered": "trix-16445",
+        "units[0].runningNumber": "dq15-16445",
+        "units[0].vmaxKmh": "dq15-44"
       },
       "docs": [
         "dq-digital-manual-16445"

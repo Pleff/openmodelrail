@@ -2124,7 +2124,7 @@ test("DQ-DIGITAL: v0.1 accepts the role dictionary and rejects unknown roles and
   const schemaId = "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json";
   const validate = ajv.compile({ $ref: schemaId + "#/$defs/digitalFunction" });
   const dictionary = JSON.parse(fs.readFileSync(
-    path.join(REPO_ROOT, "tools/export-railplanner/function-roles.json"), "utf8"));
+    path.join(REPO_ROOT, "tools/data-quality/function-roles.json"), "utf8"));
   for (const role of [...Object.keys(dictionary), "AUX", "OTHER"]) {
     assert.ok(validate({ key: 68, label: "Test", role }), role);
   }

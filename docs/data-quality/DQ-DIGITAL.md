@@ -20,7 +20,7 @@ Diese Zahlen betreffen die vorhandenen Listen von 185 Artikeln. Fleischmann enth
 
 Das [Fahrzeugschema](../../spec/v0.1/vehicle-catalog.schema.json) definiert die zulässigen Rollen. Die [Formatdokumentation](../v0.1/vehicles.md#decoder-function-roles) beschreibt die Abgrenzung. Alle 18 bisherigen Werte bleiben gültig. Programme mit einer älteren festen Werteliste müssen das aktualisierte Schema übernehmen, bevor sie die neuen Kataloge streng validieren können.
 
-- Der Railplanner-Exporter und das Prüfwerkzeug teilen sich ein [Wörterbuch](../../tools/export-railplanner/function-roles.json) mit 157 Bezeichnungen. Beide normalisieren Unicode (NFC), Leerraum und Groß-/Kleinschreibung. Nur vollständige Treffer gelten. Das Wörterbuch ist für deutschsprachige Beschriftungen ausgelegt.
+- Das Prüfwerkzeug nutzt das [Wörterbuch](../../tools/data-quality/function-roles.json) mit 157 Bezeichnungen (ursprünglich geteilt mit dem inzwischen entfernten Railplanner-Exporter). Beide normalisieren Unicode (NFC), Leerraum und Groß-/Kleinschreibung. Nur vollständige Treffer gelten. Das Wörterbuch ist für deutschsprachige Beschriftungen ausgelegt.
 - Eine Geräuschfunktion beweist keinen mechanischen Antrieb. 61 Kupplungsgeräusche und 16 Entkupplungsgeräusche waren bisher als betätigbare Kupplungen erfasst. Sechs Stromabnehmergeräusche galten als Stromabnehmersteuerung. Dampfablassen belegt keinen Rauchgenerator.
 - Licht, Türen und Besatzung getrennt prüfen. Eine Führerstandstür ist keine Beleuchtung. Lokpfiff und Schaffnerpfiff sowie Bahnhofs- und Zugansagen besitzen eigene Rollen.
 - Der Originaltext erhält Zusätze wie „aus“, die Seite und weitere Effekte. Eine Rolle allein belegt weder Tastverhalten noch Hardware. Bei mehreren gleichwertigen Bedeutungen ohne geeignete Rolle bleibt OTHER bestehen.
@@ -46,7 +46,7 @@ Im Verzeichnis `tools/data-quality` zeigt `npm run functions` die vorgeschlagene
 
 Mit Node.js 22.24.0 in tools/validate, tools/omrif-convert, tools/build-site, tools/data-quality und tools/ingest jeweils `npm run typecheck` und `npm test` ausführen. Zusätzlich `npm run validate`, `npm run build` und `npm run report` in den zugehörigen Werkzeugen. In einer isolierten Git-Kopie mit LF bestanden alle 70 Tests. Im Windows-Arbeitsverzeichnis bestanden die 65 Tests der ersten vier Werkzeuge. Der zusätzliche Importtest zum M-Gleis vergleicht generierte LF-Dateien byteweise mit der CRLF-Arbeitskopie. Der unveränderte Git-Stand mit LF bestand auch diesen Test.
 
-Für den Java-Test vom Repository-Stamm aus mit vorhandenem track-core-JAR und einem leeren Ausgabeordner ausführen (Windows, JDK 24).
+*(Historisch — `tools/export-railplanner/` wurde inzwischen entfernt, da der Gleisplaner die OpenModelRail-Daten direkt konsumiert.)* Für den damaligen Java-Test vom Repository-Stamm aus mit vorhandenem track-core-JAR und einem leeren Ausgabeordner ausführen (Windows, JDK 24).
 
 ```powershell
 javac -encoding UTF-8 -cp $jar -d $classes tools/export-railplanner/ExportFromRailplanner.java tools/export-railplanner/FunctionRolesTest.java

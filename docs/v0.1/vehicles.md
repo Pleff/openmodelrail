@@ -53,7 +53,7 @@ A role describes the primary function of the key. It does not specify the state 
 * `DIPPING_LIGHT` describes brief dimming, `SWISS_LIGHTING` the Swiss light change. `BRAKE_SOUND` covers brake application and release, distinct from squealing. `DOOR_RELEASE_SOUND` does not unlock a door. `ROD_INSPECTION` represents tapping the running gear and `TUBE_BLOWING` cleaning boiler tubes.
 * Use `AUX` for a documented auxiliary output. Use `OTHER` when the label is ambiguous or the vocabulary has no appropriate role. A missing role remains valid. Never use a guessed role to trigger an actuator.
 
-The [role dictionary](../../tools/export-railplanner/function-roles.json) contains examples for importers. The [vehicle schema](../../spec/v0.1/vehicle-catalog.schema.json) defines the accepted values. Format 0.1.0 retains all earlier roles. Validators with a cached earlier enum need the updated schema before they can accept the additional roles. Readers should display the label for unfamiliar roles.
+The [role dictionary](../../tools/data-quality/function-roles.json) contains examples for importers. The [vehicle schema](../../spec/v0.1/vehicle-catalog.schema.json) defines the accepted values. Format 0.1.0 retains all earlier roles. Validators with a cached earlier enum need the updated schema before they can accept the additional roles. Readers should display the label for unfamiliar roles.
 
 ---
 

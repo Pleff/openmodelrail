@@ -2,7 +2,7 @@ import fs from "node:fs";
 
 const root = new URL("../../../", import.meta.url);
 const groups: Record<string, string[]> = JSON.parse(fs.readFileSync(
-  new URL("tools/export-railplanner/function-roles.json", root), "utf8"));
+  new URL("tools/data-quality/function-roles.json", root), "utf8"));
 const schema = JSON.parse(fs.readFileSync(new URL("spec/v0.1/vehicle-catalog.schema.json", root), "utf8"));
 const allowed = new Set<string>(schema.$defs.functionRole.enum);
 const roles = new Map<string, string>();

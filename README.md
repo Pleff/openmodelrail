@@ -59,8 +59,7 @@ openmodelrail/
 ├── tools/
 │   ├── validate/                 # Node.js + TypeScript schema & geometry validator (MIT)
 │   ├── build-site/               # Builds dist/: portal + api/v0.1/index.json + llms.txt (MIT)
-│   ├── omrif-convert/            # Bidirectional OMRIF v1.0 ↔ OpenModelRail converter (MIT)
-│   └── export-railplanner/       # Reproducible vehicle exporter from railplanner/track-core (MIT)
+│   └── omrif-convert/            # Bidirectional OMRIF v1.0 ↔ OpenModelRail converter (MIT)
 └── .github/
     ├── ISSUE_TEMPLATE/           # Forms for data corrections, missing items & schema proposals
     └── workflows/                # CI validation + GitHub Pages deployment

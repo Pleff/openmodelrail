@@ -1,0 +1,2370 @@
+{
+  "$schema": "../../spec/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "h0-kato-unitrack",
+  "name": "H0 – Kato Unitrack",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Kato",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "2L-DC",
+  "standard": "NMRA",
+  "trackSpacingMm": 60,
+  "railCode": 83,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 2.1,
+  "buildHeightMm": 7.2,
+  "ballast": {
+    "integrated": true,
+    "heightMm": 5.1,
+    "widthMm": 41,
+    "topWidthMm": 31,
+    "note": "Integrierte graue Kunststoff-Schotterbettung mit UniJoiner-Stecksystem (Breite 41 mm, Gesamtaufbauhöhe 7,2 mm, Schienenprofil Code 83 / 2,1 mm)."
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Kato UniJoiner (Code 83)",
+  "features": [
+    "H0 (1:87, 16,5 mm, 2L-DC), Neusilber-Vollprofil Code 83 (2,1 mm) mit grauer Schotterbettung und UniJoiner-Stecksystem",
+    "Grundgerade 246 mm, Parallelgleisabstand 60 mm, Radien R370 bis R790 im 60-mm-Raster",
+    "Überhöhte Betonschwellen-Bögen, #4- und #6-Weichen sowie 90°-Kreuzung"
+  ],
+  "sources": {
+    "src-kato": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "KATO HO Unitrack Track System Geometry (Code 83, 2-xxx)",
+      "maker": "KATO / Sekisui Kinzoku Co., Ltd.",
+      "url": "https://www.katousa.com/"
+    }
+  },
+  "items": [
+    {
+      "id": "h0-kato-unitrack:2-105",
+      "article": "2-105",
+      "name": "Gerade S60 (60 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 60
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 60,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 60,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 60,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "S60"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-111",
+      "article": "2-111",
+      "name": "Gerade S94 (94 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 94
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 94,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 94,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 94,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "S94"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-192",
+      "article": "2-192",
+      "name": "Gerade S97 (97 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 97
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 97,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 97,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 97,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "S97"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-120",
+      "article": "2-120",
+      "name": "Gerade S114 (114 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 114
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 114,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 114,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 114,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "S114"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-140",
+      "article": "2-140",
+      "name": "Gerade S123 (123 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 123
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 123,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 123,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 123,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "S123"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-193",
+      "article": "2-193",
+      "name": "Gerade S149 (149 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 149
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 149,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 149,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 149,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "S149"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-130",
+      "article": "2-130",
+      "name": "Gerade S174 (174 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 174
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 174,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 174,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 174,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "S174"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-160",
+      "article": "2-160",
+      "name": "Gerade S227 (227 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 227
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 227,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 227,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 227,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "S227"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-150",
+      "article": "2-150",
+      "name": "Gerade S246 (246 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 246
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 246,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 246,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 246,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "S246"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-180",
+      "article": "2-180",
+      "name": "Gerade S369 (369 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 369
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 369,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 369,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 369,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "S369"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-141",
+      "article": "2-141",
+      "name": "Gerade Betonschwellen (123 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 123
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 123,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 123,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 123,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-152",
+      "article": "2-152",
+      "name": "Gerade Betonschwellen (246 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 246
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 246,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 246,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 246,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-181",
+      "article": "2-181",
+      "name": "Gerade Betonschwellen (369 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 369
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 369,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 369,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 369,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-153",
+      "article": "2-153",
+      "name": "Anschlussgleis Betonschwellen (246 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 246
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 246,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 246,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 246,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-151",
+      "article": "2-151",
+      "name": "Anschlussgleis Holzschwellen (246 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 246
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 246,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 246,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 246,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-142",
+      "article": "2-142",
+      "name": "Bahnübergang / Aufgleiser (123 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 123
+      },
+      "structure": {
+        "kind": "LEVEL_CROSSING",
+        "roadWidthMm": 50,
+        "barriers": false
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 123,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 123,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 123,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-143",
+      "article": "2-143",
+      "name": "Entkupplungsgleis (123 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 123
+      },
+      "electric": {
+        "function": "UNCOUPLER",
+        "drive": "NONE"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 123,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 123,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 123,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-194",
+      "article": "2-194",
+      "name": "Längenausgleichsgleis (212–252 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 246
+      },
+      "adjustable": {
+        "minLengthMm": 212,
+        "maxLengthMm": 252
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 246,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 246,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 246,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-170",
+      "article": "2-170",
+      "name": "Prellbockgleis (109 mm)",
+      "kind": "BUFFER",
+      "parametric": {
+        "lengthMm": 109
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "a",
+            "lengthMm": 109,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 109,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-280",
+      "article": "2-280",
+      "name": "Bogen R370 22,5°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 370,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 141.59287,
+            "y": 28.164573,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 145.29866,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 370
+                },
+                "radiusMm": 370,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-260",
+      "article": "2-260",
+      "name": "Bogen R430 22,5°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 430,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 164.553876,
+            "y": 32.731801,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 168.860605,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 430
+                },
+                "radiusMm": 430,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-270",
+      "article": "2-270",
+      "name": "Bogen R490 22,5°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 490,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 187.514882,
+            "y": 37.299029,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 192.42255,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 490
+                },
+                "radiusMm": 490,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-210",
+      "article": "2-210",
+      "name": "Bogen R550 22,5°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 550,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 210.475888,
+            "y": 41.866257,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 215.984495,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 550
+                },
+                "radiusMm": 550,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-220",
+      "article": "2-220",
+      "name": "Bogen R610 22,5°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 610,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 233.436894,
+            "y": 46.433485,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 239.54644,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 610
+                },
+                "radiusMm": 610,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-230",
+      "article": "2-230",
+      "name": "Bogen R670 22,5°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 670,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 256.3979,
+            "y": 51.000713,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 263.108385,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 670
+                },
+                "radiusMm": 670,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-240",
+      "article": "2-240",
+      "name": "Bogen R730 22,5°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 730,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 279.358906,
+            "y": 55.567941,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 286.67033,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 730
+                },
+                "radiusMm": 730,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-250",
+      "article": "2-250",
+      "name": "Bogen R790 22,5°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 790,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 302.319912,
+            "y": 60.135169,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 310.232275,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 790
+                },
+                "radiusMm": 790,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-290",
+      "article": "2-290",
+      "name": "Bogen R867 10°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 867,
+        "angleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 150.55297,
+            "y": 13.171678,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 151.320046,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 867
+                },
+                "radiusMm": 867,
+                "startDeg": -90,
+                "sweepDeg": 10
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-241",
+      "article": "2-241",
+      "name": "Bogen Betonschwellen überhöht R730 22,5°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 730,
+        "angleDeg": 22.5
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 279.358906,
+            "y": 55.567941,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 286.67033,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 730
+                },
+                "radiusMm": 730,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-251",
+      "article": "2-251",
+      "name": "Bogen Betonschwellen überhöht R790 22,5°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 790,
+        "angleDeg": 22.5
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 302.319912,
+            "y": 60.135169,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 310.232275,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 790
+                },
+                "radiusMm": 790,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-321",
+      "article": "2-321",
+      "name": "Bogen Betonschwellen R1546 11,25°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1546,
+        "angleDeg": 11.25
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 301.609638,
+            "y": 29.705956,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 303.55639,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1546
+                },
+                "radiusMm": 1546,
+                "startDeg": -90,
+                "sweepDeg": 11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-331",
+      "article": "2-331",
+      "name": "Bogen Betonschwellen R1606 11,25°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1606,
+        "angleDeg": 11.25
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 313.315057,
+            "y": 30.85884,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 315.337363,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1606
+                },
+                "radiusMm": 1606,
+                "startDeg": -90,
+                "sweepDeg": 11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-840",
+      "article": "2-840",
+      "name": "Handweiche #4 links 22,5° (246 mm / R 490 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "frogNumber": 4,
+      "mirrorRef": "h0-kato-unitrack:2-841",
+      "parametric": {
+        "lengthMm": 246,
+        "radiusMm": 490,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 246,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 187.514882,
+            "y": 37.299029,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 246,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 246,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 192.42255,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 490
+                },
+                "radiusMm": 490,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "NONE"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-841",
+      "article": "2-841",
+      "name": "Handweiche #4 rechts 22,5° (246 mm / R 490 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "frogNumber": 4,
+      "mirrorRef": "h0-kato-unitrack:2-840",
+      "parametric": {
+        "lengthMm": 246,
+        "radiusMm": 490,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 246,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 187.514882,
+            "y": -37.299029,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 246,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 246,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 192.42255,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -490
+                },
+                "radiusMm": 490,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "NONE"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-852",
+      "article": "2-852",
+      "name": "Weiche #4 links elektrisch 19° (185 mm / R 550 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "frogNumber": 4,
+      "mirrorRef": "h0-kato-unitrack:2-853",
+      "parametric": {
+        "lengthMm": 185,
+        "radiusMm": 550,
+        "angleDeg": 19
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 185,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 179.062485,
+            "y": 29.964783,
+            "headingDeg": 19
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 185,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 185,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 182.386907,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 550
+                },
+                "radiusMm": 550,
+                "startDeg": -90,
+                "sweepDeg": 19
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "replaces": "2-850"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-853",
+      "article": "2-853",
+      "name": "Weiche #4 rechts elektrisch 19° (185 mm / R 550 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "frogNumber": 4,
+      "mirrorRef": "h0-kato-unitrack:2-852",
+      "parametric": {
+        "lengthMm": 185,
+        "radiusMm": 550,
+        "angleDeg": 19
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 185,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 179.062485,
+            "y": -29.964783,
+            "headingDeg": 341
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 185,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 185,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 182.386907,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -550
+                },
+                "radiusMm": 550,
+                "startDeg": 90,
+                "sweepDeg": -19
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "replaces": "2-851"
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-860",
+      "article": "2-860",
+      "name": "Weiche #6 links elektrisch 10° (249 mm / R 867 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "frogNumber": 6,
+      "mirrorRef": "h0-kato-unitrack:2-861",
+      "parametric": {
+        "lengthMm": 249,
+        "radiusMm": 867,
+        "angleDeg": 10,
+        "branchExtensionMm": 96.910443
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 249,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 249,
+            "y": 30,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 249,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 249,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 251.239363,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 3.008874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 3.008874,
+                  "y": 867
+                },
+                "radiusMm": 867,
+                "startDeg": -90,
+                "sweepDeg": 10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 153.561844,
+                  "y": 13.171678
+                },
+                "end": {
+                  "x": 249,
+                  "y": 30
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-861",
+      "article": "2-861",
+      "name": "Weiche #6 rechts elektrisch 10° (249 mm / R 867 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "frogNumber": 6,
+      "mirrorRef": "h0-kato-unitrack:2-860",
+      "parametric": {
+        "lengthMm": 249,
+        "radiusMm": 867,
+        "angleDeg": 10,
+        "branchExtensionMm": 96.910443
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 249,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 249,
+            "y": -30,
+            "headingDeg": 350
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 249,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 249,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 251.239363,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 3.008874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 3.008874,
+                  "y": -867
+                },
+                "radiusMm": 867,
+                "startDeg": 90,
+                "sweepDeg": -10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 153.561844,
+                  "y": -13.171678
+                },
+                "end": {
+                  "x": 249,
+                  "y": -30
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-kato-unitrack:2-401",
+      "article": "2-401",
+      "name": "Kreuzung 90° (60 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 60,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 60,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 30,
+            "y": -30,
+            "headingDeg": 270
+          },
+          {
+            "id": "d",
+            "x": 30,
+            "y": 30,
+            "headingDeg": 90
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 60,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 60,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 60,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 30,
+                  "y": -30
+                },
+                "end": {
+                  "x": 30,
+                  "y": 30
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-kato",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

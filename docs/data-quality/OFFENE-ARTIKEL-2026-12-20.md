@@ -194,6 +194,10 @@ Für diese Systeme fehlt jede Herstellerquelle mit Maßen (Grund Q für alle Art
 
 ### Shinohara Code 70 (H0e und H0n3)
 
+> **Teilweise angelegt:** [`data/tracks/h0n3-shinohara-code70.omrail.json`](../../data/tracks/h0n3-shinohara-code70.omrail.json) (5 Artikel: `401`, `402`, `403`, `404`, `415`; jeweils `ASSUMED`). Offen bleiben `493` (#3-Y-Weiche, im Excel irrtümlich als Bogenweiche geführt) und die Kreuzungen `430–433` mangels belegter Länge/Geometrie (Grund **G**).
+>
+> **Korrektur zum Excel:** `D-1001R`, `D-1002L`, `D-1011R`, `D-1012L` sind **keine H0e-Weichen (9 mm)**, sondern **Shinohara Code 70 H0/H0n3 Dreischienen-Weichen #6 (Dual Gauge 16,5/10,5 mm)** ohne belegte Maßzeichnung (Grund **G**).
+
 D-1001R, D-1002L, D-1011R, D-1012L (Weichen) · 401, 402, 403, 404 (Weichen #4/#6) · 493 (Bogenweiche #3) · 415 (Flexgleis, zusätzlich F) · 430, 431, 432, 433 (Kreuzungen 30–90°)
 
 ### Kato OO-9 (52-xxx)

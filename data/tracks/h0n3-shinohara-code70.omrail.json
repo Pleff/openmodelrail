@@ -1,0 +1,559 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "h0n3-shinohara-code70",
+  "name": "H0n3 – Shinohara Code 70 (historisch, bis 2018)",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Shinohara",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 10.5,
+  "gaugeDesignation": "H0n3",
+  "powerSystem": "2L-DC",
+  "standard": "NMRA",
+  "railProfile": "Code 70 (1,78 mm)",
+  "railCode": 70,
+  "railHeightMm": 1.78,
+  "buildHeightMm": 2.9,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Neusilber-Schienenverbinder Code 70 (1,78 mm Profilhöhe)",
+  "features": [
+    "Amerikanische Schmalspur 3 Fuß in H0 (1:87, Spurweite 10,5 mm)",
+    "Neusilber-Profil Code 70 (1,78 mm) nach NMRA ohne integrierte Bettung",
+    "Historisches System (Produktion 2018 eingestellt); Flexgleis 1000 mm sowie #4- und #6-Weichen"
+  ],
+  "sources": {
+    "src-enigon-raily": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "Enigon / Raily Gleisbibliothek HOn3 Shinohara Code 70",
+      "date": "2026-12-22",
+      "url": "https://enigon.com/g/track/en/shinohara-hon3-code-70.html"
+    },
+    "src-scalelink": {
+      "type": "DEALER",
+      "kind": "CATALOG",
+      "title": "Scale Link HOn3 Code 70 Shinohara Track & Pointwork (SDG401–SDG493)",
+      "date": "2026-12-22",
+      "url": "https://www.scalelink.co.uk/"
+    }
+  },
+  "items": [
+    {
+      "id": "h0n3-shinohara-code70:415",
+      "article": "415",
+      "name": "Flexgleis 1000 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 1000
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 1000,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 1000,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1000,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 1000,
+        "minRadiusMm": 300
+      },
+      "externalRefs": {
+        "walthers": "669-415"
+      },
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED",
+      "note": "Lieferlänge 1000 mm (39-3/8 Zoll) laut Enigon/Raily und Katalogangaben; Mindestradius 300 mm mangels Herstellerangabe angenommen."
+    },
+    {
+      "id": "h0n3-shinohara-code70:401",
+      "article": "401",
+      "name": "#4-Weiche links (175 mm, R 400 mm, 14,25°)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "frogNumber": 4,
+      "mirrorRef": "h0n3-shinohara-code70:402",
+      "parametric": {
+        "lengthMm": 175,
+        "radiusMm": 400,
+        "angleDeg": 14.25,
+        "branchExtensionMm": 78.968471
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 175,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 175,
+            "y": 31.745985,
+            "headingDeg": 14.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 175,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 175,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 178.452238,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 400
+                },
+                "radiusMm": 400,
+                "startDeg": -90,
+                "sweepDeg": 14.25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 98.461317,
+                  "y": 12.307636
+                },
+                "end": {
+                  "x": 175,
+                  "y": 31.745985
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED"
+      },
+      "externalRefs": {
+        "walthers": "669-401",
+        "scalelink": "SDG401"
+      },
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED",
+      "note": "Stammgleis 175 mm, Radius 400 mm, Herzstückwinkel 14,25° laut Enigon/Raily. Interner Abzweigverlauf als Bogen R 400 mm mit gerader Verlängerung bis x = 175 mm angenähert."
+    },
+    {
+      "id": "h0n3-shinohara-code70:402",
+      "article": "402",
+      "name": "#4-Weiche rechts (175 mm, R 400 mm, 14,25°)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "frogNumber": 4,
+      "mirrorRef": "h0n3-shinohara-code70:401",
+      "parametric": {
+        "lengthMm": 175,
+        "radiusMm": 400,
+        "angleDeg": 14.25,
+        "branchExtensionMm": 78.968471
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 175,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 175,
+            "y": -31.745985,
+            "headingDeg": -14.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 175,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 175,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 178.452238,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -400
+                },
+                "radiusMm": 400,
+                "startDeg": 90,
+                "sweepDeg": -14.25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 98.461317,
+                  "y": -12.307636
+                },
+                "end": {
+                  "x": 175,
+                  "y": -31.745985
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED"
+      },
+      "externalRefs": {
+        "walthers": "669-402",
+        "scalelink": "SDG402"
+      },
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED",
+      "note": "Stammgleis 175 mm, Radius 400 mm, Herzstückwinkel 14,25° laut Enigon/Raily. Interner Abzweigverlauf als Bogen R 400 mm mit gerader Verlängerung bis x = 175 mm angenähert."
+    },
+    {
+      "id": "h0n3-shinohara-code70:403",
+      "article": "403",
+      "name": "#6-Weiche links (217 mm, R 600 mm, 9,5°)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "frogNumber": 6,
+      "mirrorRef": "h0n3-shinohara-code70:404",
+      "parametric": {
+        "lengthMm": 217,
+        "radiusMm": 600,
+        "angleDeg": 9.5,
+        "branchExtensionMm": 119.611841
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 217,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 217,
+            "y": 27.970287,
+            "headingDeg": 9.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 217,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 217,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 219.095608,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 600
+                },
+                "radiusMm": 600,
+                "startDeg": -90,
+                "sweepDeg": 9.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 99.028564,
+                  "y": 8.228639
+                },
+                "end": {
+                  "x": 217,
+                  "y": 27.970287
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED"
+      },
+      "externalRefs": {
+        "walthers": "669-403",
+        "scalelink": "SDG403"
+      },
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED",
+      "note": "Stammgleis 217 mm, Radius 600 mm, Herzstückwinkel 9,5° laut Enigon/Raily. Interner Abzweigverlauf als Bogen R 600 mm mit gerader Verlängerung bis x = 217 mm angenähert."
+    },
+    {
+      "id": "h0n3-shinohara-code70:404",
+      "article": "404",
+      "name": "#6-Weiche rechts (217 mm, R 600 mm, 9,5°)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "frogNumber": 6,
+      "mirrorRef": "h0n3-shinohara-code70:403",
+      "parametric": {
+        "lengthMm": 217,
+        "radiusMm": 600,
+        "angleDeg": 9.5,
+        "branchExtensionMm": 119.611841
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 217,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 217,
+            "y": -27.970287,
+            "headingDeg": -9.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 217,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 217,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 219.095608,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -600
+                },
+                "radiusMm": 600,
+                "startDeg": 90,
+                "sweepDeg": -9.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 99.028564,
+                  "y": -8.228639
+                },
+                "end": {
+                  "x": 217,
+                  "y": -27.970287
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED"
+      },
+      "externalRefs": {
+        "walthers": "669-404",
+        "scalelink": "SDG404"
+      },
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED",
+      "note": "Stammgleis 217 mm, Radius 600 mm, Herzstückwinkel 9,5° laut Enigon/Raily. Interner Abzweigverlauf als Bogen R 600 mm mit gerader Verlängerung bis x = 217 mm angenähert."
+    }
+  ]
+}

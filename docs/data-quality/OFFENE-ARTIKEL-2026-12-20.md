@@ -1,0 +1,212 @@
+# Offene Artikel aus dem Excel-Import (Stand 2026-12-20)
+
+Diese Liste enthält alle Artikel aus `Gleissysteme N H0e Z ChatGPT.xlsx`, die **nicht** in OMRAIL übernommen wurden, jeweils mit Grund. Hintergrund und Quellen stehen in [EXCEL-IMPORT-2026-12-20.md](EXCEL-IMPORT-2026-12-20.md).
+
+Grundlage: maschineller Abgleich aller Excel-Artikelnummern mit den Katalogen in `data/tracks/` (Artikelnummer und `externalRefs`). Abweichende Schreibweisen wurden von Hand zugeordnet und stehen nicht in der Liste. Beispiele: Roco `032204` = `32204`, Peco `SL-1551` = `SL-U1551`, Tomix `1111A` = `1111-C103-30`, `1781L` = `1781-CL`.
+
+## Gründe
+
+| Kürzel | Bedeutung | Was zum Nachholen fehlt |
+|---|---|---|
+| **Q** | Keine Herstellerquelle: Der Artikel steht auf keiner aktuellen Herstellerseite und in keinem Herstellerkatalog mit Maßen. Die Werte gibt es nur im Excel oder bei Händlern. | Herstellerkatalog (auch historisch, z. B. als PDF) oder Anleitung mit Maßen |
+| **G** | Geometrie unvollständig: Der Artikel ist belegt, aber ein Maß fehlt, das für das Modell nötig ist (Winkel, Radius, Länge, Versatz). | das fehlende Maß aus Anleitung, Gleisplanheft oder Maßzeichnung |
+| **F** | Flexgleis ohne Mindestradius: Das Schema verlangt `flex.minRadiusMm`, der Hersteller nennt keinen. | eine Herstellerangabe zum Mindestradius |
+| **D** | Drehscheibe oder Schiebebühne: Durchmesser oder Außenmaß ist bekannt, Abgänge, Teilung oder Gleisabstand nicht. | Teilung, Anzahl und Lage der Abgänge, Brückenlänge |
+| **T** | Teilstück, Set oder Zubehör: kein eigenständiges Gleis, oder schon über einen anderen Artikel abgedeckt. | meist nichts. Prüfen, ob OMRAIL Sets abbilden soll. |
+| **K** | Kein Gleis: Antrieb, Gebäude oder Ähnliches. | nichts, gehört nicht in den Gleiskatalog |
+
+Tomix 1750 (Bogen C605-10-WP) stand zunächst in dieser Liste und ist inzwischen nachgetragen.
+
+---
+
+## N – vorhandene Systeme
+
+### Fleischmann N (`n-fleischmann`)
+
+| Artikel | Excel | Grund |
+|---|---|---|
+| 22216 | Prellbock 2,1 cm | G: fleischmann.de nennt einen Prellbock-Bausatz zum Aufsetzen an beliebiger Stelle, ohne Länge |
+
+### Fleischmann piccolo (`n-fleischmann-piccolo`)
+
+| Artikel | Excel | Grund |
+|---|---|---|
+| 9158 | Dreiwegweiche mit Antrieb | Q: nicht auf fleischmann.de, OMRAIL hat 9157 |
+| 9182, 9183 | Bogenweiche 45° li/re mit Antrieb | Q: nicht auf fleischmann.de, Seitenzuordnung unklar (vgl. 9176/9177) |
+| 9151 | Drehscheiben-Übergangsgleis 2,85 cm | Q: keine Maße beim Hersteller |
+| 9119 | Flexgleis Zahnradbahn 22,2 cm | Q |
+| 9150 | Drehscheibe Hand | D |
+| 640000, 942101 | „Motor“ | K: Antrieb (640000 steht schon unter `accessories.turnoutDrive`) |
+
+### Minitrix (`n-minitrix`)
+
+| Artikel | Excel | Grund |
+|---|---|---|
+| 14959 | DKW 15° Hand | Q: kein Produkt auf trix.de |
+| 14978 | DKW 30° Hand | Q: kein Produkt auf trix.de |
+| 14964, 14965 | Weiche 15° li/re mit Antrieb | Q: kein Produkt auf trix.de |
+| 14940, 14949 | Dreiwegweiche mit Antrieb / Hand | Q: kein Produkt auf trix.de |
+| 66540 | Schiebebühne | D: trix.de nennt 220 × 300 mm sowie 2 Zufahrts- und 6 Abstellgleise, aber keinen Gleisabstand |
+| 66571 | Drehscheiben-Übergangsgleis 1,9 cm | T: Erweiterungssatz, schon als `66570.turntable.extensionArticle` erfasst |
+
+### Kato Unitrack (`n-kato-unitrack`)
+
+| Artikel | Excel | Grund |
+|---|---|---|
+| 20-435 | Brücke gerade 24,8 cm grün | Q: nicht auf katousa.com. Laut Händler zweigleisig, im Excel eingleisig |
+| 20-541 | Viaduktbogen R381/414 45° zweigleisig | Q: nicht auf katousa.com |
+| 20-605 | Signalgleis 12,4 cm | Q: nicht auf katousa.com, nur Händlerangabe |
+| 20-875 | Gerade Beton 24,8 cm | Q: nicht auf katousa.com, nur Händlerangabe |
+| 20-112 | Doppelgleisbogen R282/315 45° | Q: nicht auf katousa.com |
+| 20-650A, 20-650SA, 20-650C, 20-651, 20-652A, 20-652B, 20-652-1A, 20-652-1B | Bahnübergänge, Schaltgleis 6,2 cm | Q: Varianten nicht auf katousa.com |
+| 20-283B, 20-283FS, 20-283FSL, 20-283FSR, 20-283S | Teile der Drehscheibe 20-283 | D/T: Teilstücke der Drehscheibe, Geometrie nicht belegt |
+| 20-871a, 20-871b | Teile aus Set V12 | T: Teilstücke eines Sets, nicht einzeln belegt |
+| R381-10 | Bogen R381 10° | Q: keine Kato-Artikelnummer |
+| 9153 | „Übergangsgleis Drehscheibe (Fleischmann)“ | T: gehört zu Fleischmann piccolo |
+| 23-240 | Ringlokschuppen | K |
+
+### Peco Code 80 / Code 55 (`n-peco-code80`, `n-peco-code55`)
+
+| Artikel | Excel | Grund |
+|---|---|---|
+| ST-20A, ST-20B, ST-21 | Bahnübergang 8,7 cm | Q: Geometrie nicht verifiziert (peco-uk.com sperrte damals automatische Abfragen) |
+| ST-43 | Gerade | Q: im Excel widersprüchlich (4,31 / 2,16 cm) |
+| ST-44, ST-45 | Bogenweiche re/li R2/R3 | G: Peco hat nur ein Gleisplan-PDF, die Geometrie der Bogenweiche ist daraus nicht sicher ablesbar |
+| ST-47 | Bogen 11,25° | G: kein Radius angegeben |
+| SL-384, SL-385 | Entgleisungseinrichtung re/li | Q |
+| NB-56F | Untersuchungsgrube 2,85 cm | Q |
+| SL-394F, SL-390F | Kreuzung / DKW 10° | Q: ältere Insulfrog-Nummern, vermutlich durch die E-Varianten ersetzt |
+
+NB-55 (Drehscheibe) wird beim Abgleich als fehlend gemeldet, weil das Excel sie unter Code 55 führt. Sie steht aber schon in `n-peco-code80`.
+
+## Z – vorhandenes System
+
+### Märklin Z (`z-maerklin`)
+
+| Artikel | Excel | Grund |
+|---|---|---|
+| 8597 | Entkupplungsgleis 110 mm | Q: kein Produkt auf maerklin.de / marklin.com |
+| 8598 | Trenngleis 110 mm | Q: nur eBay-Händler |
+| 8599 | Schaltgleis 110 mm | Q |
+| 8993 | „Kehrschleife 11 cm“ | T: Set aus 3 Trenngleisen 110 mm und 1 Gerade 25 mm. Die Einzel-Trenngleise haben keine eigene Herstellerseite. |
+| 8997 | Drehscheiben-Übergangsgleis 1,9 cm | T: Erweiterungssatz mit 8 Randsegmenten, ohne Gleislänge |
+| 8998, 89981 | Drehscheibe Ø 13,2 cm | D |
+| 8994, 89941 | Schiebebühne | D |
+
+---
+
+## Neue Systeme – teilweise übernommen
+
+### Tomix Fine Track / Wide Tram (`n-tomix-finetrack`)
+
+| Artikel | Excel | Grund |
+|---|---|---|
+| 1240 | Y-Weiche N-PY280-15 | G: Verlauf nicht angegeben |
+| 1261, 1262 | Dreiwegweiche N-PRL/PLR541/280-15 | G: versetzte Abzweige R541/R280, Versatz unbekannt |
+| 1247 | Gleiswechsel N-PX280-15 | G: Geometrie der Verbindung nicht belegt |
+| 1633, 93552 | Drehscheibe N-AT212-15 | D |
+| 93543, 93543A, 93543B | Drehscheibe T140-15 mit Übergangsgleis und Prellbock | D/T |
+| 1632 | Drehscheiben-Übergangsgleis 2,45 cm | T: Zubehör zu 1633 |
+| 91045, 91045L, 91045R | Bogen und Übergangsbögen C1641-5-EM | T: nur als Set 91045 erhältlich, nicht einzeln belegt |
+| 91036P | Untersuchungsgrube S175-PT | T: Teil von Set 91036 |
+| 3027–3033, 3051–3053, 3221, 3222, 3226, 3237, 3238, 3241, 3247–3250, 3257, 3264–3267 | Brücken | T: teils ohne Gleis geliefert, Zuordnung zum Gleis nicht geprüft |
+| 1071, 1072, 1075, 1076 | Viaduktgeraden HS140/280/99/158.5 | Q: alte Nummern, keine Produktseite |
+| 1171–1174 | Viaduktbögen HC280/317/243/354-45 | Q: alte Nummern |
+| 1127, 1143, 1144, 1145 | Bögen C317/243/354/391-15 | Q: alte Nummern |
+| 1099B | Gerade S18.5 | Q: alte Nummer (S18.5-WP ist als 1738-S18.5 erfasst) |
+| 1215, 1216 | Weiche N-PR/PL541-15 Hand | Q: alte Nummern |
+| 1422 | Prellbock E mit LED | Q: alte Nummer |
+| 1790, 1791 | Wide Tram S70-WT / S140-WT | Q: alte Nummern |
+| 1799A, 1799B, 1799C | Wide Tram S47.5/S37/S18.5-WT aus Set 1799 | T: Beipack der Kreuzung 1799, Geometrie wie 1798-S47.5/S37/S18.5 (erfasst) |
+
+### Rokuhan Z (`z-rokuhan`)
+
+| Artikel | Excel | Grund |
+|---|---|---|
+| R022, R023 | Weiche 55 mm 26° li/re | G: rokuhan.com nennt keinen Winkel und keinen Radius |
+| R013, R029 | Prellbock 4,2 cm | G: keine Länge beim Hersteller |
+| R077 | Entkupplungsgleis elektrisch 5,5 cm | G: keine Länge beim Hersteller |
+| R016 | Flexgleis | F |
+| S037 | Drehscheibe | D |
+| A035 | Drehscheiben-Übergangsgleis 2 cm | D/T: gehört zu S037 |
+| R078, R082 | Gleiswechsel PX220 Holz / Beton | G |
+| R006, R007, R008, A013 | Weiche 110 mm 13°, Teile | Q: nur im Excel, nicht auf rokuhan.com |
+| R020A, R022A, R023A, R026A, R027A, R034A, R035A, R039A, R040A, R055A, R056A, R057A, R058A, R068A, R069A | „A“-Passstücke der Weichen und Kreuzungen | T: Beipack zum Hauptartikel, kein eigener Artikel |
+
+### Kato Unitram (`n-kato-unitram`)
+
+| Artikel | Excel | Grund |
+|---|---|---|
+| 40-101, 40-102 | Doppelgleisbogen TWR180 L/R 45° | G: nicht angegeben, welches Gleis R180 hat |
+| 40-210, 40-211 | Doppelweiche TWT180 L/R | G: wie oben |
+| 40-300 | Kreuzung TW-X90 | Q: alte Nummer, keine Herstellerseite |
+| 40-010, 40-020, 40-021, 40-031 | Geraden TWS186/124, TWA124PC, TWS62 | Q: alte Nummern. Ersetzt durch 40-014/024/033 (erfasst) |
+
+### Peco OO-9 (`oo9-peco`)
+
+| Artikel | Excel | Grund |
+|---|---|---|
+| SL-400, SL-404 | Flexgleis Holz / Standard | F |
+| SL-427 | Drehscheibe | D |
+
+### Peco H0n3 Code 70 (`h0n3-peco-code70`)
+
+| Artikel | Excel | Grund |
+|---|---|---|
+| SL-1500 | Flexgleis 91,4 cm | F |
+
+### Roco H0e (`h0e-roco`)
+
+| Artikel | Excel | Grund |
+|---|---|---|
+| 32200, 32201 | Flexgleis 73 cm | F |
+| 32401, 32403 | Weiche 24° li/re | G: Abzweigradius nicht belegt |
+
+---
+
+## Neue Systeme – nicht angelegt
+
+Für diese Systeme fehlt jede Herstellerquelle mit Maßen (Grund Q für alle Artikel). Zum Nachholen braucht es einen historischen Herstellerkatalog oder ein Gleisplanheft.
+
+### Arnold N (Gleissystem bis 1995, „HN“)
+
+8000, 8001, 8002 (Geraden 222/111/57,5 mm) · 8003 (Flexgleis) · 8004–8012 (Bögen R1–R4) · 8013, 8014 (Weichen) · 8015, 8016 (Bogenweichen 30°) · 8017 (DKW) · 8018 (Dreiwegweiche) · 8021, 8022, 8023 (Kreuzungen) · 8024 (Ausgleichsgleis) · 8025, 8026 (Trenngleise) · 8027, 8028 (Kontaktgleise) · 8031 (Entkupplungsgleis)
+
+### Arnold N (ab 1995)
+
+1010, 1020, 1030 (Geraden) · 1110 (Flexgleis) · 1200, 1210 (Trenngleise) · 1220, 1230 (Kontaktgleise) · 1260 (Entkupplungsgleis) · 1310, 1320, 1340, 1420, 1440, 1540, 1630, 1640 (Bögen R1–R4) · 1720L/R, 1721L/R (DKW) · 1741, 1742, 1746, 1747 (Weichen) · 1748, 1749 (Dreiwegweichen) · 1766 (Bogenweiche) · 1800A/B/C (Ausgleichsstücke) · 6381, 6388 (Drehscheibe, zusätzlich D) · 6381A (Übergangsgleis)
+
+### Egger-Bahn H0e (1963–65 und 1965–67)
+
+301-1, 301-2, 301-3, 3001, 3002, 3006 (Geraden) · 302-1, 302-2, 3101, 3102 (Bögen R139) · 303, 3003 (Anschlussgleise) · 304, 3004 (Trenngleise) · 305, 3005 (Prellböcke) · 306L/R, 306HL/HR, 3601L/R, 3602L/R, 3611L/R, 3612L/R (Weichen) · 307, 307H, 3700 (Entkupplungsgleise) · 308, 3008 (Kreuzungen)
+
+### Bemo H0e
+
+4002 (Flexgleis, zusätzlich F) · 4006, 4007, 4010, 4011 (Weichen)
+
+### Shinohara Code 70 (H0e und H0n3)
+
+D-1001R, D-1002L, D-1011R, D-1012L (Weichen) · 401, 402, 403, 404 (Weichen #4/#6) · 493 (Bogenweiche #3) · 415 (Flexgleis, zusätzlich F) · 430, 431, 432, 433 (Kreuzungen 30–90°)
+
+### Kato OO-9 (52-xxx)
+
+52-120, 52-140, 52-141 (Geraden) · 52-220 (Bogen R183)
+
+---
+
+## Übernommen, aber unsicher (`certainty: ASSUMED`)
+
+Diese Artikel sind im Katalog, ihr Verlauf innerhalb der Weiche ist aber angenähert. Sie lohnen eine zweite Prüfung, sobald eine Maßzeichnung auftaucht.
+
+| Katalog | Artikel | Was angenommen ist |
+|---|---|---|
+| `z-rokuhan` | R026, R027, R057, R058 (Bogenweichen) | `R026`/`R027` in `3beaa6b` auf Parallelraster (`25 mm` Vorlauf + `R195 30°`) umgestellt (weiterhin `ASSUMED` bis zur Messung am Gleis); `R057`/`R058` weiter angenähert |
+| `z-rokuhan` | R034, R035, R068, R069 (DKW) | Bogenverlauf der Zungen |
+| `z-rokuhan` | R020 (Kreuzung) | Inzwischen im Katalog `CONFIRMED` (Länge `112,8 mm` bestätigt) |
+| `n-tomix-finetrack` | 1278, 1279 (Bogenweichen CPR/CPL317/280-45) | Verlauf innerhalb der Weiche |
+| `n-tomix-finetrack` | 1245, 1246 (DKW PXR/PXL140-15) | Radius der Weichenzungen |
+| `oo9-peco` | ST-403 | Winkel 22,5° als halber Doppelbogen |
+| `h0e-roco` | 32409, 32411 | Abzweig 15° gegenüber empfohlenem Gegenbogen 13,1° |
+| `n-minitrix` | 14981, 14983 | Innenbogen angenähert wie Vorlage 14947/14948 |
+
+> **Hinweis:** Diese Liste dokumentiert ausschließlich den Excel-Import vom 2026-12-20 (N / H0e / H0n3 / OO-9 / Z). Spätere H0-, H0m-, TT- und G-Kataloge (u. a. `h0-piko-a`, `h0-piko-a-bettung`, `h0m-tillig-bettung`, `h0-tillig-elite`, `tt-tillig-modellgleis`, `g-lgb`) führen eigene `ASSUMED`-Markierungen direkt am jeweiligen Artikel.

@@ -184,6 +184,7 @@ interface TrackCatalogDoc {
       flex?: Record<string, number>;
       adjustable?: Record<string, number>;
       turntable?: Record<string, unknown>;
+      transferTable?: Record<string, unknown>;
       bedCut?: Record<string, unknown>;
       electric?: Record<string, unknown>;
       structure?: Record<string, unknown>;
@@ -588,6 +589,7 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       ...Object.entries(item.flex ?? {}).map(([k, v]) => ({ path: `flex.${k}`, label: `Flex: ${k}`, current: String(v) })),
       ...Object.entries(item.adjustable ?? {}).map(([k, v]) => ({ path: `adjustable.${k}`, label: `Adjustable: ${k}`, current: String(v) })),
       ...Object.entries(item.turntable ?? {}).map(([k, v]) => ({ path: `turntable.${k}`, label: `Turntable: ${k}`, current: Array.isArray(v) ? v.join(", ") : String(v) })),
+      ...Object.entries(item.transferTable ?? {}).map(([k, v]) => ({ path: `transferTable.${k}`, label: `Transfer table: ${k}`, current: Array.isArray(v) ? v.join(", ") : String(v) })),
       ...Object.entries(item.bedCut ?? {}).map(([k, v]) => ({ path: `bedCut.${k}`, label: `Ballast cut: ${k}`, current: String(v) })),
       ...Object.entries(item.structure ?? {}).map(([k, v]) => ({ path: `structure.${k}`, label: `Structure: ${k}`, current: String(v) })),
       { path: "geometry", label: "Geometry (ports/paths)", current: `${item.geometry.ports.length} ports / ${item.geometry.paths.length} paths` },
@@ -640,6 +642,9 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       ...Object.entries(item.adjustable ?? {}).map(([k, v]) => kvRow(`adjustable.${k}`, esc(v), `adjustable.${k}`, true, "track")),
       ...Object.entries(item.turntable ?? {}).map(([k, v]) =>
         kvRow(`turntable.${k}`, esc(Array.isArray(v) ? v.join(", ") : v), `turntable.${k}`, true, "track")
+      ),
+      ...Object.entries(item.transferTable ?? {}).map(([k, v]) =>
+        kvRow(`transferTable.${k}`, esc(Array.isArray(v) ? v.join(", ") : v), `transferTable.${k}`, true, "track")
       ),
       ...Object.entries(item.bedCut ?? {}).map(([k, v]) => kvRow(`bedCut.${k}`, esc(v), `bedCut.${k}`, true, "track")),
     ].join("");

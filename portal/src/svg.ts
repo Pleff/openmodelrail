@@ -49,6 +49,24 @@ export interface TrackItem {
   gaugeMm?: number;
   powerSystem?: string;
   multiGauge?: { gaugesMm: number[]; railConfig: "SHARED_RAIL" | "SEPARATE_RAILS" };
+  turntable?: {
+    bridgeLengthMm: number;
+    pitDiameterMm: number;
+    outerDiameterMm: number;
+    pitDepthMm?: number;
+    squarePlate?: boolean;
+  };
+  transferTable?: {
+    bridgeLengthMm: number;
+    pitLengthMm: number;
+    pitWidthMm: number;
+    outerLengthMm: number;
+    outerWidthMm: number;
+    pitDepthMm?: number;
+    travelRangeMm?: number;
+    leftTracksYmm?: number[];
+    rightTracksYmm?: number[];
+  };
   geometry: {
     ports: PortDef[];
     paths: PathDef[];
@@ -282,6 +300,17 @@ export function renderTrackSvg(item: TrackItem, activeStateIndex?: number, defau
     for (const seg of p.segments) expandSegmentBounds(bounds, seg);
   }
   for (const port of ports) expandBounds(bounds, port.x, port.y);
+  if (item.kind === "TURNTABLE" && item.turntable) {
+    const r = item.turntable.outerDiameterMm / 2;
+    expandBounds(bounds, -r, -r);
+    expandBounds(bounds, r, r);
+  }
+  if (item.kind === "TRANSFERTABLE" && item.transferTable) {
+    const hx = item.transferTable.outerLengthMm / 2;
+    const hy = item.transferTable.outerWidthMm / 2;
+    expandBounds(bounds, -hx, -hy);
+    expandBounds(bounds, hx, hy);
+  }
 
   if (!Number.isFinite(bounds.minX)) {
     return `<svg viewBox="-10 -10 20 20" xmlns="http://www.w3.org/2000/svg"></svg>`;
@@ -306,6 +335,51 @@ export function renderTrackSvg(item: TrackItem, activeStateIndex?: number, defau
   const fontSize = Math.max(6, Math.min(18, Math.max(vbW, vbH) * 0.055));
 
   const pathEls: string[] = [];
+  if (item.kind === "TURNTABLE" && item.turntable) {
+    const tt = item.turntable;
+    const outerR = tt.outerDiameterMm / 2;
+    const pitR = tt.pitDiameterMm / 2;
+    const brHalfL = tt.bridgeLengthMm / 2;
+    const brHalfW = Math.max(4, (defaultGaugeMm ?? item.gaugeMm ?? 12) * 0.9);
+    if (tt.squarePlate) {
+      pathEls.push(
+        `<rect data-part="turntable-frame" x="${(-outerR).toFixed(2)}" y="${(-outerR).toFixed(2)}" width="${tt.outerDiameterMm.toFixed(2)}" height="${tt.outerDiameterMm.toFixed(2)}" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="${(stroke * 0.5).toFixed(2)}"/>`
+      );
+    } else {
+      pathEls.push(
+        `<circle data-part="turntable-frame" cx="0" cy="0" r="${outerR.toFixed(2)}" fill="#e2e8f0" stroke="#94a3b8" stroke-width="${(stroke * 0.5).toFixed(2)}"/>`
+      );
+    }
+    pathEls.push(
+      `<circle data-part="turntable-pit" cx="0" cy="0" r="${pitR.toFixed(2)}" fill="#cbd5e1" stroke="#64748b" stroke-width="${(stroke * 0.55).toFixed(2)}"/>`
+    );
+    pathEls.push(
+      `<rect data-part="turntable-bridge" x="${(-brHalfL).toFixed(2)}" y="${(-brHalfW).toFixed(2)}" width="${tt.bridgeLengthMm.toFixed(2)}" height="${(brHalfW * 2).toFixed(2)}" rx="1.5" fill="#94a3b8" stroke="#475569" stroke-width="${(stroke * 0.45).toFixed(2)}"/>`
+    );
+  } else if (item.kind === "TRANSFERTABLE" && item.transferTable) {
+    const tf = item.transferTable;
+    const ox = tf.outerLengthMm / 2;
+    const oy = tf.outerWidthMm / 2;
+    const px = tf.pitLengthMm / 2;
+    const py = tf.pitWidthMm / 2;
+    const brHalfL = tf.bridgeLengthMm / 2;
+    const brHalfW = Math.max(4, (defaultGaugeMm ?? item.gaugeMm ?? 12) * 0.9);
+    const guideX = px * 0.7;
+    pathEls.push(
+      `<rect data-part="transfertable-frame" x="${(-ox).toFixed(2)}" y="${(-oy).toFixed(2)}" width="${tf.outerLengthMm.toFixed(2)}" height="${tf.outerWidthMm.toFixed(2)}" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="${(stroke * 0.5).toFixed(2)}"/>`
+    );
+    pathEls.push(
+      `<rect data-part="transfertable-pit" x="${(-px).toFixed(2)}" y="${(-py).toFixed(2)}" width="${tf.pitLengthMm.toFixed(2)}" height="${tf.pitWidthMm.toFixed(2)}" fill="#cbd5e1" stroke="#64748b" stroke-width="${(stroke * 0.55).toFixed(2)}"/>`
+    );
+    for (const gx of [-guideX, guideX]) {
+      pathEls.push(
+        `<line data-part="transfertable-guide" x1="${gx.toFixed(2)}" y1="${(-py).toFixed(2)}" x2="${gx.toFixed(2)}" y2="${py.toFixed(2)}" stroke="#475569" stroke-width="${(stroke * 0.45).toFixed(2)}" stroke-dasharray="${(stroke * 1.5).toFixed(1)} ${(stroke * 1.0).toFixed(1)}"/>`
+      );
+    }
+    pathEls.push(
+      `<rect data-part="transfertable-bridge" x="${(-brHalfL).toFixed(2)}" y="${(-brHalfW).toFixed(2)}" width="${tf.bridgeLengthMm.toFixed(2)}" height="${(brHalfW * 2).toFixed(2)}" rx="1.5" fill="#94a3b8" stroke="#475569" stroke-width="${(stroke * 0.45).toFixed(2)}"/>`
+    );
+  }
   // Draw inactive paths first so active paths stand out on top
   paths.forEach((p) => {
     const isActive = activeSet === null || activeSet.has(p.id);

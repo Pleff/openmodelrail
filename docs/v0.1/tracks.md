@@ -62,8 +62,8 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 ### Validation Invariants
 * Every through-path (`from !== to`) must have its segment endpoints match the referenced `ports` within **`0.5 mm`**.
 * Consecutive segments inside a single path must meet within **`0.5 mm`**.
-* Dead-end stubs (`from === to`, e.g., buffer stops or turntable approach aprons) must have one endpoint touch the named port within **`0.5 mm`**.
-* For `TURNTABLE` items, `paths[0]` represents the rotating bridge centered at `(0, 0)`.
+* Dead-end stubs (`from === to`, e.g., buffer stops, turntable approach aprons, or transfer-table approach tracks) must have one endpoint touch the named port within **`0.5 mm`**.
+* For `TURNTABLE` and `TRANSFERTABLE` items, `paths[0]` represents the movable bridge centered at `(0, 0)`.
 
 ---
 
@@ -74,7 +74,8 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `electric` | `frogType` (`INSULATED`, `POLARIZED`, `CONDUCTIVE`, `UNIFROG`), `drive` (`NONE`, `PREPARED`, `INSTALLED`), `driveAddresses`, `function` (`FEEDER`, `ISOLATOR`, `UNCOUPLER`, `CONTACT`, `SENSOR`) |
 | `flex` | Flexible track metadata: `pieceLengthMm`, `minRadiusMm` |
 | `adjustable` | Telescoping compensation straight: `minLengthMm`, `maxLengthMm` |
-| `turntable` | `bridgeLengthMm`, `pitDiameterMm`, `outerDiameterMm`, `pitDepthMm`, `stepDeg`, `minSpacingDeg`, `maxExits`, `includedExits`, `defaultExitsDeg`, `squarePlate`, `extensionArticle`, `extensionPack` |
+| `turntable` | `bridgeLengthMm`, `pitDiameterMm`, `outerDiameterMm`, `stepDeg`, `minSpacingDeg`, `maxExits`, `defaultExitsDeg` (optional: `pitDepthMm`, `includedExits`, `squarePlate`, `extensionArticle`, `extensionPack`) |
+| `transferTable` | `bridgeLengthMm`, `pitLengthMm`, `pitWidthMm`, `outerLengthMm`, `outerWidthMm`, `travelRangeMm`, `leftTracksYmm`, `rightTracksYmm` (optional: `pitDepthMm`, `trackSpacingMm`, `maxTracksPerSide`, `extensionArticle`) |
 | `bedCut` | One-sided ballast chamfer next to turnouts (`side: "LEFT" \| "RIGHT"`, optional `lengthMm`) |
 | `structure` | Self-supporting bridge or crossing look (`kind`, `colorHex`, `roadWidthMm`, `barriers`) |
 | `externalRefs` | Aliases & legacy codes from external tools (e.g. `manufacturerCode`, `wintrack`, `winrail`, `xtrackcad`, `replaces`) |
@@ -129,7 +130,7 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `article` | string | yes | Manufacturer article number unique within the catalog. |
 | `name` | string | yes | Display name in catalog `lang`. |
 | `i18n` | `i18nMap` | no | Optional translated name/note. |
-| `kind` | enum | yes | `STRAIGHT`, `CURVE`, `TURNOUT`, `CROSSING`, `DOUBLE_SLIP`, `SINGLE_SLIP`, `THREE_WAY`, `BUFFER`, `TURNTABLE`, `OTHER`. |
+| `kind` | enum | yes | `STRAIGHT`, `CURVE`, `TURNOUT`, `CROSSING`, `DOUBLE_SLIP`, `SINGLE_SLIP`, `THREE_WAY`, `BUFFER`, `TURNTABLE`, `TRANSFERTABLE`, `OTHER`. |
 | `gaugeMm` | number > 0 | no | Optional item-level gauge override in mm (for `customTracks` or mixed-gauge catalogs). |
 | `powerSystem` | enum | no | Optional item-level electrical system override (`2L-DC`, `3L-AC`, …). |
 | `multiGauge` | object | no | Multi-gauge metadata with `gaugesMm` (`number[]`, min 2) and `railConfig` (`"SHARED_RAIL"` = dual-gauge track with shared rail; `"SEPARATE_RAILS"` = concentric four-rail track or multi-gauge crossing). |
@@ -140,7 +141,8 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `geometry` | `trackGeometry` | yes | Canonical `ports`, `paths`, and optional `states`. |
 | `flex` | object | no | `{ pieceLengthMm, minRadiusMm }` for flexible tracks. |
 | `adjustable` | object | no | `{ minLengthMm, maxLengthMm }` for telescoping compensation straights. |
-| `turntable` | object | no | `{ bridgeLengthMm, pitDiameterMm, outerDiameterMm, pitDepthMm, stepDeg, minSpacingDeg, maxExits, includedExits, defaultExitsDeg, squarePlate, extensionArticle?, extensionPack? }`. |
+| `turntable` | object | no | `{ bridgeLengthMm, pitDiameterMm, outerDiameterMm, pitDepthMm?, stepDeg, minSpacingDeg, maxExits, includedExits?, defaultExitsDeg, squarePlate?, extensionArticle?, extensionPack? }`. |
+| `transferTable` | object | no | `{ bridgeLengthMm, pitLengthMm, pitWidthMm, outerLengthMm, outerWidthMm, pitDepthMm?, trackSpacingMm?, travelRangeMm, leftTracksYmm, rightTracksYmm, maxTracksPerSide?, extensionArticle? }`. |
 | `bedCut` | object | no | Ballast chamfer viewed from `a` toward `b`: `side` (`"LEFT"` or `"RIGHT"`) and optional `lengthMm`. |
 | `sleeper` | object | no | Optional item-level sleeper/tie override (`widthMm`, `heightMm`, `lengthMm`, `pitchMm`, `material`: `WOOD` \| `CONCRETE` \| `STEEL`) for mixed-sleeper catalogs. |
 | `electric` | object | no | `{ frogType?, drive?, driveAddresses?, function? }`. |

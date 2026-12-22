@@ -223,6 +223,7 @@
         "THREE_WAY",
         "BUFFER",
         "TURNTABLE",
+        "TRANSFERTABLE",
         "OTHER"
       ]
     },
@@ -301,13 +302,10 @@
         "bridgeLengthMm",
         "pitDiameterMm",
         "outerDiameterMm",
-        "pitDepthMm",
         "stepDeg",
         "minSpacingDeg",
         "maxExits",
-        "includedExits",
-        "defaultExitsDeg",
-        "squarePlate"
+        "defaultExitsDeg"
       ],
       "additionalProperties": false,
       "properties": {
@@ -370,6 +368,83 @@
           "type": "integer",
           "minimum": 0,
           "description": "Number of additional exit stubs contained in one extension kit."
+        }
+      }
+    },
+    "transferTableSpec": {
+      "type": "object",
+      "description": "Mechanical dimensions, travel stroke, and fixed track exit positions for a transfer table (traverser).",
+      "required": [
+        "bridgeLengthMm",
+        "pitLengthMm",
+        "pitWidthMm",
+        "outerLengthMm",
+        "outerWidthMm",
+        "travelRangeMm",
+        "leftTracksYmm",
+        "rightTracksYmm"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bridgeLengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Usable rail length of the sliding transfer bridge along the X axis in millimeters."
+        },
+        "pitLengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Pit cutout length parallel to the bridge rails (along X) in millimeters."
+        },
+        "pitWidthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Pit cutout width perpendicular to the bridge rails / travel axis (along Y) in millimeters."
+        },
+        "outerLengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Overall outer frame length along X including left/right approach aprons in millimeters."
+        },
+        "outerWidthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Overall outer frame width along Y in millimeters."
+        },
+        "pitDepthMm": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Optional depth of the recessed pit below railhead/table level in millimeters (0 = surface-mounted)."
+        },
+        "trackSpacingMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Optional nominal center-to-center spacing between adjacent parallel tracks along Y in millimeters."
+        },
+        "travelRangeMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Maximum lateral travel stroke of the bridge centerline along Y in millimeters."
+        },
+        "leftTracksYmm": {
+          "type": "array",
+          "items": { "type": "number" },
+          "description": "Y-coordinates in millimeters (relative to pit center) of fixed track exits on the -X rim."
+        },
+        "rightTracksYmm": {
+          "type": "array",
+          "items": { "type": "number" },
+          "description": "Y-coordinates in millimeters (relative to pit center) of fixed track exits on the +X rim."
+        },
+        "maxTracksPerSide": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional maximum number of track exits supported per side."
+        },
+        "extensionArticle": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional article number of an expansion kit adding extra exit tracks or pit length."
         }
       }
     },
@@ -539,6 +614,10 @@
         "turntable": {
           "$ref": "#/$defs/turntableSpec",
           "description": "Present on TURNTABLE items; specifies pit, bridge, and exit-indexing dimensions."
+        },
+        "transferTable": {
+          "$ref": "#/$defs/transferTableSpec",
+          "description": "Present on TRANSFERTABLE items; specifies pit, bridge, travel stroke, and fixed track exit coordinates."
         },
         "bedCut": {
           "$ref": "#/$defs/bedCutSpec",

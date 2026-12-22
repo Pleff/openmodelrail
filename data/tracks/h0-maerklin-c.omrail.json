@@ -44,6 +44,14 @@
     "src-manufacturer": {
       "type": "MANUFACTURER",
       "title": "Manufacturer catalog / technical specification"
+    },
+    "src-mrkln-74861": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin H0 C-Gleis Drehscheibe 74861 Produktseite",
+      "maker": "Gebr. Märklin & Cie. GmbH",
+      "date": "2026-12-22",
+      "url": "https://www.maerklin.de/"
     }
   },
   "items": [
@@ -2427,6 +2435,213 @@
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-c:74861",
+      "article": "74861",
+      "name": "C-Gleis Drehscheibe 23 m (Brücke 263 mm, 12°)",
+      "kind": "TURNTABLE",
+      "geometry": {
+        "ports": [
+          {
+            "id": "t0",
+            "x": 189,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "t12",
+            "x": 184.869897,
+            "y": 39.29531,
+            "headingDeg": 12
+          },
+          {
+            "id": "t24",
+            "x": 172.660091,
+            "y": 76.873226,
+            "headingDeg": 24
+          },
+          {
+            "id": "t36",
+            "x": 152.904212,
+            "y": 111.091413,
+            "headingDeg": 36
+          },
+          {
+            "id": "t180",
+            "x": -189,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "t192",
+            "x": -184.869897,
+            "y": -39.29531,
+            "headingDeg": 192
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 263,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -131.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 131.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 50,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 189,
+                  "y": 0
+                },
+                "end": {
+                  "x": 139,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "t12",
+            "to": "t12",
+            "lengthMm": 50,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 184.869897,
+                  "y": 39.29531
+                },
+                "end": {
+                  "x": 135.962517,
+                  "y": 28.899725
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "t24",
+            "to": "t24",
+            "lengthMm": 50,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 172.660091,
+                  "y": 76.873226
+                },
+                "end": {
+                  "x": 126.982819,
+                  "y": 56.536393
+                }
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "t36",
+            "to": "t36",
+            "lengthMm": 50,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 152.904212,
+                  "y": 111.091413
+                },
+                "end": {
+                  "x": 112.453362,
+                  "y": 81.70215
+                }
+              }
+            ]
+          },
+          {
+            "id": "p5",
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 50,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -189,
+                  "y": 0
+                },
+                "end": {
+                  "x": -139,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p6",
+            "from": "t192",
+            "to": "t192",
+            "lengthMm": 50,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -184.869897,
+                  "y": -39.29531
+                },
+                "end": {
+                  "x": -135.962517,
+                  "y": -28.899725
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "turntable": {
+        "bridgeLengthMm": 263,
+        "pitDiameterMm": 278,
+        "outerDiameterMm": 378,
+        "stepDeg": 12,
+        "minSpacingDeg": 12,
+        "maxExits": 30,
+        "includedExits": 6,
+        "defaultExitsDeg": [
+          0,
+          12,
+          24,
+          36,
+          180,
+          192
+        ],
+        "squarePlate": false,
+        "extensionArticle": "74871"
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-mrkln-74861",
+      "certainty": "CONFIRMED",
+      "note": "Brückenlänge 263 mm (23 m Vorbild), Einbaudurchmesser 278 mm, Außendurchmesser ca. 378 mm, 12°-Teilung (bis 30 Anschlüsse)."
     }
   ]
 }

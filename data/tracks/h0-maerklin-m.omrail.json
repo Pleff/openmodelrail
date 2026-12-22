@@ -115,6 +115,14 @@
       "date": "2026-12-20",
       "title": "3rail Wiki – M-Rail Componenten (Sekundärabgleich)",
       "url": "https://wiki.3rail.nl/index.php/M-Rail_Componenten"
+    },
+    "src-mrkln-m-tt": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Märklin H0 M-Gleis Drehscheibe 7186 & Schiebebühne 7294",
+      "maker": "Gebr. Märklin & Cie. GmbH",
+      "date": "2026-12-22",
+      "url": "https://www.maerklin.de/"
     }
   },
   "items": [
@@ -725,6 +733,525 @@
       "src": "maerklin-5204",
       "certainty": "CONFIRMED",
       "note": "Gerader Strang 180 mm, Abzweig entspricht Bogen 5206 (R 437,4 mm, 24° 17'). Reines Kreisbogenmodell (Sehne X = 179,88 mm, Abweichung 0,12 mm zur Geraden). Mit elektromagnetischem Antrieb und Laterne; Teil des Weichenpaars 5202."
+    },
+    {
+      "id": "h0-maerklin-m:7186",
+      "article": "7186",
+      "name": "M-Gleis Blech-Drehscheibe 7186 (Brücke 270 mm, 15°)",
+      "kind": "TURNTABLE",
+      "geometry": {
+        "ports": [
+          {
+            "id": "t0",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "t15",
+            "x": 173.866649,
+            "y": 46.587428,
+            "headingDeg": 15
+          },
+          {
+            "id": "t30",
+            "x": 155.884573,
+            "y": 90,
+            "headingDeg": 30
+          },
+          {
+            "id": "t45",
+            "x": 127.279221,
+            "y": 127.279221,
+            "headingDeg": 45
+          },
+          {
+            "id": "t180",
+            "x": -180,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "t195",
+            "x": -173.866649,
+            "y": -46.587428,
+            "headingDeg": 195
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 270,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -135,
+                  "y": 0
+                },
+                "end": {
+                  "x": 135,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 25,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 180,
+                  "y": 0
+                },
+                "end": {
+                  "x": 155,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "t15",
+            "to": "t15",
+            "lengthMm": 25,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 173.866649,
+                  "y": 46.587428
+                },
+                "end": {
+                  "x": 149.718503,
+                  "y": 40.116952
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "t30",
+            "to": "t30",
+            "lengthMm": 25,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 155.884573,
+                  "y": 90
+                },
+                "end": {
+                  "x": 134.233938,
+                  "y": 77.5
+                }
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "t45",
+            "to": "t45",
+            "lengthMm": 25,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 127.279221,
+                  "y": 127.279221
+                },
+                "end": {
+                  "x": 109.601551,
+                  "y": 109.601551
+                }
+              }
+            ]
+          },
+          {
+            "id": "p5",
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 25,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -180,
+                  "y": 0
+                },
+                "end": {
+                  "x": -155,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p6",
+            "from": "t195",
+            "to": "t195",
+            "lengthMm": 25,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -173.866649,
+                  "y": -46.587428
+                },
+                "end": {
+                  "x": -149.718503,
+                  "y": -40.116952
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "turntable": {
+        "bridgeLengthMm": 270,
+        "pitDiameterMm": 310,
+        "outerDiameterMm": 360,
+        "stepDeg": 15,
+        "minSpacingDeg": 15,
+        "maxExits": 24,
+        "defaultExitsDeg": [
+          0,
+          15,
+          30,
+          45,
+          180,
+          195
+        ],
+        "squarePlate": false
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-mrkln-m-tt",
+      "certainty": "ASSUMED",
+      "note": "Klassische Blech-Drehscheibe: Bühne ca. 270 mm, Grube ca. 310 mm, Außendurchmesser ca. 360 mm, 15°-Raster (24 Positionen)."
+    },
+    {
+      "id": "h0-maerklin-m:7294",
+      "article": "7294",
+      "name": "Elektrische Schiebebühne 7294 (Brücke 288 mm, 360 × 420 mm)",
+      "kind": "TRANSFERTABLE",
+      "geometry": {
+        "ports": [
+          {
+            "id": "l0",
+            "x": -180,
+            "y": -154.8,
+            "headingDeg": 180
+          },
+          {
+            "id": "l1",
+            "x": -180,
+            "y": -77.4,
+            "headingDeg": 180
+          },
+          {
+            "id": "l2",
+            "x": -180,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "l3",
+            "x": -180,
+            "y": 77.4,
+            "headingDeg": 180
+          },
+          {
+            "id": "l4",
+            "x": -180,
+            "y": 154.8,
+            "headingDeg": 180
+          },
+          {
+            "id": "r0",
+            "x": 180,
+            "y": -154.8,
+            "headingDeg": 0
+          },
+          {
+            "id": "r1",
+            "x": 180,
+            "y": -90.2,
+            "headingDeg": 0
+          },
+          {
+            "id": "r2",
+            "x": 180,
+            "y": -12.8,
+            "headingDeg": 0
+          },
+          {
+            "id": "r3",
+            "x": 180,
+            "y": 64.6,
+            "headingDeg": 0
+          },
+          {
+            "id": "r4",
+            "x": 180,
+            "y": 142,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "l0",
+            "to": "l0",
+            "lengthMm": 288,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -144,
+                  "y": 0
+                },
+                "end": {
+                  "x": 144,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "pl0",
+            "from": "l0",
+            "to": "l0",
+            "lengthMm": 36,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -180,
+                  "y": -154.8
+                },
+                "end": {
+                  "x": -144,
+                  "y": -154.8
+                }
+              }
+            ]
+          },
+          {
+            "id": "pl1",
+            "from": "l1",
+            "to": "l1",
+            "lengthMm": 36,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -180,
+                  "y": -77.4
+                },
+                "end": {
+                  "x": -144,
+                  "y": -77.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "pl2",
+            "from": "l2",
+            "to": "l2",
+            "lengthMm": 36,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -180,
+                  "y": 0
+                },
+                "end": {
+                  "x": -144,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "pl3",
+            "from": "l3",
+            "to": "l3",
+            "lengthMm": 36,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -180,
+                  "y": 77.4
+                },
+                "end": {
+                  "x": -144,
+                  "y": 77.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "pl4",
+            "from": "l4",
+            "to": "l4",
+            "lengthMm": 36,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -180,
+                  "y": 154.8
+                },
+                "end": {
+                  "x": -144,
+                  "y": 154.8
+                }
+              }
+            ]
+          },
+          {
+            "id": "pr0",
+            "from": "r0",
+            "to": "r0",
+            "lengthMm": 36,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 180,
+                  "y": -154.8
+                },
+                "end": {
+                  "x": 144,
+                  "y": -154.8
+                }
+              }
+            ]
+          },
+          {
+            "id": "pr1",
+            "from": "r1",
+            "to": "r1",
+            "lengthMm": 36,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 180,
+                  "y": -90.2
+                },
+                "end": {
+                  "x": 144,
+                  "y": -90.2
+                }
+              }
+            ]
+          },
+          {
+            "id": "pr2",
+            "from": "r2",
+            "to": "r2",
+            "lengthMm": 36,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 180,
+                  "y": -12.8
+                },
+                "end": {
+                  "x": 144,
+                  "y": -12.8
+                }
+              }
+            ]
+          },
+          {
+            "id": "pr3",
+            "from": "r3",
+            "to": "r3",
+            "lengthMm": 36,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 180,
+                  "y": 64.6
+                },
+                "end": {
+                  "x": 144,
+                  "y": 64.6
+                }
+              }
+            ]
+          },
+          {
+            "id": "pr4",
+            "from": "r4",
+            "to": "r4",
+            "lengthMm": 36,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 180,
+                  "y": 142
+                },
+                "end": {
+                  "x": 144,
+                  "y": 142
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "transferTable": {
+        "bridgeLengthMm": 288,
+        "pitLengthMm": 288,
+        "pitWidthMm": 390,
+        "outerLengthMm": 360,
+        "outerWidthMm": 420,
+        "trackSpacingMm": 77.4,
+        "travelRangeMm": 309.6,
+        "leftTracksYmm": [
+          -154.8,
+          -77.4,
+          0,
+          77.4,
+          154.8
+        ],
+        "rightTracksYmm": [
+          -154.8,
+          -90.2,
+          -12.8,
+          64.6,
+          142
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "successor": "72941"
+      },
+      "src": "src-mrkln-m-tt",
+      "certainty": "ASSUMED",
+      "note": "Brückenlänge 288 mm, Außenmaß 360 × 420 mm, Gleisabstand ca. 77,4 mm (M-Gleis-Raster); exakte Positionen der versetzten Gegengleise angenähert."
     }
   ]
 }

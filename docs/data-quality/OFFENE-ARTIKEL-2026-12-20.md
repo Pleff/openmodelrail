@@ -29,25 +29,23 @@ Tomix 1750 (Bogen C605-10-WP) stand zunächst in dieser Liste und ist inzwischen
 
 ### Fleischmann piccolo (`n-fleischmann-piccolo`)
 
-> **Nachgetragen (2026-12-22):** `9158` (elektrische Dreiwegweiche, Geometrie wie `9157`), `9182`/`9183` (elektrische Bogenweichen R1/R2 45° mit leitendem Herzstück, Geometrie wie `9174`/`9175`, alle `ASSUMED`).
+> **Nachgetragen (2026-12-22):** `9158` (elektrische Dreiwegweiche, Geometrie wie `9157`), `9182`/`9183` (elektrische Bogenweichen R1/R2 45° mit leitendem Herzstück, Geometrie wie `9174`/`9175`, alle `ASSUMED`), `9150` (Hand-Drehscheibe, Brücke 165 mm, `ASSUMED`).
 
 | Artikel | Excel | Grund |
 |---|---|---|
 | 9151 | Drehscheiben-Übergangsgleis 2,85 cm | Q: keine Maße beim Hersteller |
 | 9119 | Flexgleis Zahnradbahn 22,2 cm | Q |
-| 9150 | Drehscheibe Hand | D |
 | 640000, 942101 | „Motor“ | K: Antrieb (640000 steht schon unter `accessories.turnoutDrive`) |
 
 ### Minitrix (`n-minitrix`)
 
-> **Nachgetragen (2026-12-22):** `14940` (elektrische Dreiwegweiche 15°, 112,6 mm, R4) und `14949` (Hand-Dreiwegweiche), jeweils symmetrisch aus `14954`/`14955` abgeleitet (`ASSUMED`).
+> **Nachgetragen (2026-12-22):** `14940` (elektrische Dreiwegweiche 15°, 112,6 mm, R4) und `14949` (Hand-Dreiwegweiche), jeweils symmetrisch aus `14954`/`14955` abgeleitet (`ASSUMED`), sowie `66540` (elektrische Schiebebühne, `TRANSFERTABLE`, `CONFIRMED`).
 
 | Artikel | Excel | Grund |
 |---|---|---|
 | 14959 | DKW 15° Hand | Q: kein Produkt auf trix.de |
 | 14978 | DKW 30° Hand | Q: kein Produkt auf trix.de |
 | 14964, 14965 | Weiche 15° li/re mit Antrieb | Q: kein Produkt auf trix.de |
-| 66540 | Schiebebühne | D: trix.de nennt 220 × 300 mm sowie 2 Zufahrts- und 6 Abstellgleise, aber keinen Gleisabstand |
 | 66571 | Drehscheiben-Übergangsgleis 1,9 cm | T: Erweiterungssatz, schon als `66570.turntable.extensionArticle` erfasst |
 
 ### Kato Unitrack (`n-kato-unitrack`)
@@ -82,6 +80,8 @@ NB-55 (Drehscheibe) wird beim Abgleich als fehlend gemeldet, weil das Excel sie 
 
 ### Märklin Z (`z-maerklin`)
 
+> **Nachgetragen (2026-12-22):** `89981` (Drehscheibe 132 mm, `externalRefs.replaces: "8998"`, `CONFIRMED`) und `89941` (Schiebebühne 220 × 220 mm, `TRANSFERTABLE`, `externalRefs.replaces: "8994"`, `ASSUMED`).
+
 | Artikel | Excel | Grund |
 |---|---|---|
 | 8597 | Entkupplungsgleis 110 mm | Q: kein Produkt auf maerklin.de / marklin.com |
@@ -89,8 +89,6 @@ NB-55 (Drehscheibe) wird beim Abgleich als fehlend gemeldet, weil das Excel sie 
 | 8599 | Schaltgleis 110 mm | Q |
 | 8993 | „Kehrschleife 11 cm“ | T: Set aus 3 Trenngleisen 110 mm und 1 Gerade 25 mm. Die Einzel-Trenngleise haben keine eigene Herstellerseite. |
 | 8997 | Drehscheiben-Übergangsgleis 1,9 cm | T: Erweiterungssatz mit 8 Randsegmenten, ohne Gleislänge |
-| 8998, 89981 | Drehscheibe Ø 13,2 cm | D |
-| 8994, 89941 | Schiebebühne | D |
 
 ---
 
@@ -98,13 +96,11 @@ NB-55 (Drehscheibe) wird beim Abgleich als fehlend gemeldet, weil das Excel sie 
 
 ### Tomix Fine Track / Wide Tram (`n-tomix-finetrack`)
 
-> **Nachgetragen (2026-12-22):** `1240` (Y-Weiche N-PY280-15, `ASSUMED`) und `1247` (doppelter Gleiswechsel N-PX280, 280 mm / 37 mm, `ASSUMED`). `1261`/`1262` bleiben offen, da XTrackCAD sie fälschlich symmetrisch mit R541 modelliert (statt versetzt R541/R280).
+> **Nachgetragen (2026-12-22):** `1240` (Y-Weiche N-PY280-15, `ASSUMED`), `1247` (doppelter Gleiswechsel N-PX280, 280 mm / 37 mm, `ASSUMED`), `1633` (Drehscheibe II N-AT212-15, Nachfolger `93552` in `externalRefs.successor`, `ASSUMED`) und `93543` (Hand-Drehscheibe T140-15, `ASSUMED`). `1261`/`1262` bleiben offen, da XTrackCAD sie fälschlich symmetrisch mit R541 modelliert (statt versetzt R541/R280).
 
 | Artikel | Excel | Grund |
 |---|---|---|
 | 1261, 1262 | Dreiwegweiche N-PRL/PLR541/280-15 | G: versetzte Abzweige R541/R280, Versatz unbekannt (XTrackCAD weicht ab) |
-| 1633, 93552 | Drehscheibe N-AT212-15 | D |
-| 93543, 93543A, 93543B | Drehscheibe T140-15 mit Übergangsgleis und Prellbock | D/T |
 | 1632 | Drehscheiben-Übergangsgleis 2,45 cm | T: Zubehör zu 1633 |
 | 91045, 91045L, 91045R | Bogen und Übergangsbögen C1641-5-EM | T: nur als Set 91045 erhältlich, nicht einzeln belegt |
 | 91036P | Untersuchungsgrube S175-PT | T: Teil von Set 91036 |
@@ -120,12 +116,11 @@ NB-55 (Drehscheibe) wird beim Abgleich als fehlend gemeldet, weil das Excel sie 
 
 ### Rokuhan Z (`z-rokuhan`)
 
-> **Nachgetragen (2026-12-22):** `R016` (Flexgleis 330 mm, `ASSUMED`), `R013`/`R029` (Prellböcke 42 mm, `CONFIRMED`), `R077` (elektrisches Entkupplungsgleis 55 mm, `CONFIRMED`), `R022`/`R023` (Weichen 55 mm, R127 / 26°, `CONFIRMED`), `R078`/`R082` (doppelter Gleiswechsel Classic/PC 220 mm, `ASSUMED`).
+> **Nachgetragen (2026-12-22):** `R016` (Flexgleis 330 mm, `ASSUMED`), `R013`/`R029` (Prellböcke 42 mm, `CONFIRMED`), `R077` (elektrisches Entkupplungsgleis 55 mm, `CONFIRMED`), `R022`/`R023` (Weichen 55 mm, R127 / 26°, `CONFIRMED`), `R078`/`R082` (doppelter Gleiswechsel Classic/PC 220 mm, `ASSUMED`), `S037` (Digital-Drehscheibe 130 mm, `CONFIRMED`).
 
 | Artikel | Excel | Grund |
 |---|---|---|
-| S037 | Drehscheibe | D |
-| A035 | Drehscheiben-Übergangsgleis 2 cm | D/T: gehört zu S037 |
+| A035 | Drehscheiben-Übergangsgleis 2 cm | T: Zubehör zu S037 |
 | R006, R007, R008, A013 | Weiche 110 mm 13°, Teile | Q: nur im Excel, nicht auf rokuhan.com |
 | R020A, R022A, R023A, R026A, R027A, R034A, R035A, R039A, R040A, R055A, R056A, R057A, R058A, R068A, R069A | „A“-Passstücke der Weichen und Kreuzungen | T: Beipack zum Hauptartikel, kein eigener Artikel |
 
@@ -141,11 +136,7 @@ NB-55 (Drehscheibe) wird beim Abgleich als fehlend gemeldet, weil das Excel sie 
 
 ### Peco OO-9 (`oo9-peco`)
 
-> **Nachgetragen (2026-12-22):** `SL-400` und `SL-404` (Flexgleise 914 mm, `minRadiusMm: 228`, `ASSUMED`).
-
-| Artikel | Excel | Grund |
-|---|---|---|
-| SL-427 | Drehscheibe | D |
+> **Nachgetragen (2026-12-22):** `SL-400` und `SL-404` (Flexgleise 914 mm, `minRadiusMm: 228`, `ASSUMED`), `SL-427` (Waggon-Drehscheibe Bausatz, 90°, `ASSUMED`). Alle offenen Artikel dieses Abschnitts sind damit erledigt.
 
 ### Peco H0n3 Code 70 (`h0n3-peco-code70`)
 
@@ -163,7 +154,7 @@ Für diese Systeme fehlt jede Herstellerquelle mit Maßen (Grund Q für alle Art
 
 ### Arnold N (Gleissystem bis 1995, „HN“)
 
-> **Inzwischen angelegt:** Als gemeinsamer Katalog [`data/tracks/n-arnold.omrail.json`](../../data/tracks/n-arnold.omrail.json) (34 Artikel: `HN80xx` mit `externalRefs.replaces` auf die klassischen `10xx–18xx`-Nummern sowie elektrische Alt-Varianten `1721`, `1746`, `1747`, `1749`, `1766`, `1767` und Prellbock `1810`). Offen bleiben nur die Drehscheiben `6381`/`6388`, `6381A`, Kontaktgleise und einzelne Spezial-Ausgleichssets.
+> **Inzwischen angelegt:** Als gemeinsamer Katalog [`data/tracks/n-arnold.omrail.json`](../../data/tracks/n-arnold.omrail.json) (36 Artikel: `HN80xx` mit `externalRefs.replaces` auf die klassischen `10xx–18xx`-Nummern, elektrische Alt-Varianten `1721`, `1746`, `1747`, `1749`, `1766`, `1767`, Prellbock `1810` sowie die Drehscheiben `6381`/`6388`). Offen bleiben nur `6381A`, Kontaktgleise und einzelne Spezial-Ausgleichssets.
 
 8000, 8001, 8002 (Geraden 222/111/57,5 mm) · 8003 (Flexgleis) · 8004–8012 (Bögen R1–R4) · 8013, 8014 (Weichen) · 8015, 8016 (Bogenweichen 30°) · 8017 (DKW) · 8018 (Dreiwegweiche) · 8021, 8022, 8023 (Kreuzungen) · 8024 (Ausgleichsgleis) · 8025, 8026 (Trenngleise) · 8027, 8028 (Kontaktgleise) · 8031 (Entkupplungsgleis)
 

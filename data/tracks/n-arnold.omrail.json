@@ -59,6 +59,14 @@
     "src-derived": {
       "type": "DERIVED",
       "title": "Geometrisch abgeleitet aus den offiziellen Arnold-Rastermaßen (111 mm, R1–R4, 30 mm Gleisabstand)"
+    },
+    "src-arnold-tt": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "Arnold Spur N Drehscheiben 6381 (elektrisch) & 6388 (Hand)",
+      "maker": "Arnold",
+      "date": "2026-12-22",
+      "url": "https://www.9-mm.ch/"
     }
   },
   "items": [
@@ -2759,6 +2767,419 @@
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:6381",
+      "article": "6381",
+      "name": "Elektrische Drehscheibe 6381 (Brücke 179 mm, 7,5°)",
+      "kind": "TURNTABLE",
+      "geometry": {
+        "ports": [
+          {
+            "id": "t0",
+            "x": 107.5,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "t15",
+            "x": 103.837026,
+            "y": 27.823047,
+            "headingDeg": 15
+          },
+          {
+            "id": "t30",
+            "x": 93.097731,
+            "y": 53.75,
+            "headingDeg": 30
+          },
+          {
+            "id": "t45",
+            "x": 76.013979,
+            "y": 76.013979,
+            "headingDeg": 45
+          },
+          {
+            "id": "t180",
+            "x": -107.5,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "t195",
+            "x": -103.837026,
+            "y": -27.823047,
+            "headingDeg": 195
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 179,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -89.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 89.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 107.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 91.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "t15",
+            "to": "t15",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 103.837026,
+                  "y": 27.823047
+                },
+                "end": {
+                  "x": 88.382213,
+                  "y": 23.681943
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "t30",
+            "to": "t30",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 93.097731,
+                  "y": 53.75
+                },
+                "end": {
+                  "x": 79.241324,
+                  "y": 45.75
+                }
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "t45",
+            "to": "t45",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 76.013979,
+                  "y": 76.013979
+                },
+                "end": {
+                  "x": 64.70027,
+                  "y": 64.70027
+                }
+              }
+            ]
+          },
+          {
+            "id": "p5",
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -107.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": -91.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p6",
+            "from": "t195",
+            "to": "t195",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -103.837026,
+                  "y": -27.823047
+                },
+                "end": {
+                  "x": -88.382213,
+                  "y": -23.681943
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "turntable": {
+        "bridgeLengthMm": 179,
+        "pitDiameterMm": 183,
+        "outerDiameterMm": 215,
+        "stepDeg": 7.5,
+        "minSpacingDeg": 7.5,
+        "maxExits": 48,
+        "includedExits": 6,
+        "defaultExitsDeg": [
+          0,
+          15,
+          30,
+          45,
+          180,
+          195
+        ],
+        "squarePlate": false,
+        "extensionArticle": "6381A"
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-arnold-tt",
+      "certainty": "ASSUMED",
+      "note": "Brückenlänge 179 mm, Außendurchmesser 215 mm, 7,5°-Teilung (bis 48 Abgänge, 6 Grundabgänge); Grubendurchmesser 183 mm geschätzt."
+    },
+    {
+      "id": "n-arnold:6388",
+      "article": "6388",
+      "name": "Hand-Drehscheibe 6388 (Brücke 179 mm, 7,5°)",
+      "kind": "TURNTABLE",
+      "geometry": {
+        "ports": [
+          {
+            "id": "t0",
+            "x": 107.5,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "t15",
+            "x": 103.837026,
+            "y": 27.823047,
+            "headingDeg": 15
+          },
+          {
+            "id": "t30",
+            "x": 93.097731,
+            "y": 53.75,
+            "headingDeg": 30
+          },
+          {
+            "id": "t45",
+            "x": 76.013979,
+            "y": 76.013979,
+            "headingDeg": 45
+          },
+          {
+            "id": "t180",
+            "x": -107.5,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "t195",
+            "x": -103.837026,
+            "y": -27.823047,
+            "headingDeg": 195
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 179,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -89.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 89.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 107.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 91.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "t15",
+            "to": "t15",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 103.837026,
+                  "y": 27.823047
+                },
+                "end": {
+                  "x": 88.382213,
+                  "y": 23.681943
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "t30",
+            "to": "t30",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 93.097731,
+                  "y": 53.75
+                },
+                "end": {
+                  "x": 79.241324,
+                  "y": 45.75
+                }
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "t45",
+            "to": "t45",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 76.013979,
+                  "y": 76.013979
+                },
+                "end": {
+                  "x": 64.70027,
+                  "y": 64.70027
+                }
+              }
+            ]
+          },
+          {
+            "id": "p5",
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -107.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": -91.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p6",
+            "from": "t195",
+            "to": "t195",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -103.837026,
+                  "y": -27.823047
+                },
+                "end": {
+                  "x": -88.382213,
+                  "y": -23.681943
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "turntable": {
+        "bridgeLengthMm": 179,
+        "pitDiameterMm": 183,
+        "outerDiameterMm": 215,
+        "stepDeg": 7.5,
+        "minSpacingDeg": 7.5,
+        "maxExits": 48,
+        "includedExits": 6,
+        "defaultExitsDeg": [
+          0,
+          15,
+          30,
+          45,
+          180,
+          195
+        ],
+        "squarePlate": false,
+        "extensionArticle": "6381A"
+      },
+      "electric": {
+        "drive": "NONE"
+      },
+      "src": "src-arnold-tt",
+      "certainty": "ASSUMED",
+      "note": "Baugleich zur elektrischen Drehscheibe 6381 (Brücke 179 mm, Außendurchmesser 215 mm, 7,5°-Teilung), Handbetrieb."
     }
   ]
 }

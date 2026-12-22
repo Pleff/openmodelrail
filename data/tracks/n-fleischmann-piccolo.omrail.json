@@ -63,6 +63,13 @@
     "src-dealer": {
       "type": "DEALER",
       "title": "Retailer / dealer specification"
+    },
+    "src-fl-9150": {
+      "type": "DEALER",
+      "kind": "CATALOG",
+      "title": "Fleischmann piccolo Hand-Drehscheibe 9150 Katalog-/Referenzmaße",
+      "maker": "Fleischmann",
+      "date": "2026-12-22"
     }
   },
   "items": [
@@ -3293,6 +3300,211 @@
       "src": "src-manufacturer",
       "certainty": "ASSUMED",
       "note": "Geometrie wie Bogenweiche 9175 (R1/R2, 45°), historische Ausführung mit leitendem Herzstück und elektrischem Antrieb."
+    },
+    {
+      "id": "n-fleischmann-piccolo:9150",
+      "article": "9150",
+      "name": "Hand-Drehscheibe 9150 (Brücke 165 mm, 7,5°)",
+      "kind": "TURNTABLE",
+      "geometry": {
+        "ports": [
+          {
+            "id": "t0",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "t15",
+            "x": 107.217767,
+            "y": 28.728914,
+            "headingDeg": 15
+          },
+          {
+            "id": "t30",
+            "x": 96.12882,
+            "y": 55.5,
+            "headingDeg": 30
+          },
+          {
+            "id": "t45",
+            "x": 78.488853,
+            "y": 78.488853,
+            "headingDeg": 45
+          },
+          {
+            "id": "t180",
+            "x": -111,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "t195",
+            "x": -107.217767,
+            "y": -28.728914,
+            "headingDeg": 195
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 165,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -82.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 82.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 8.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 111,
+                  "y": 0
+                },
+                "end": {
+                  "x": 102.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "t15",
+            "to": "t15",
+            "lengthMm": 8.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 107.217767,
+                  "y": 28.728914
+                },
+                "end": {
+                  "x": 99.007397,
+                  "y": 26.528952
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "t30",
+            "to": "t30",
+            "lengthMm": 8.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 96.12882,
+                  "y": 55.5
+                },
+                "end": {
+                  "x": 88.767604,
+                  "y": 51.25
+                }
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "t45",
+            "to": "t45",
+            "lengthMm": 8.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 78.488853,
+                  "y": 78.488853
+                },
+                "end": {
+                  "x": 72.478445,
+                  "y": 72.478445
+                }
+              }
+            ]
+          },
+          {
+            "id": "p5",
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 8.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -111,
+                  "y": 0
+                },
+                "end": {
+                  "x": -102.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p6",
+            "from": "t195",
+            "to": "t195",
+            "lengthMm": 8.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -107.217767,
+                  "y": -28.728914
+                },
+                "end": {
+                  "x": -99.007397,
+                  "y": -26.528952
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "turntable": {
+        "bridgeLengthMm": 165,
+        "pitDiameterMm": 205,
+        "outerDiameterMm": 222,
+        "stepDeg": 7.5,
+        "minSpacingDeg": 7.5,
+        "maxExits": 48,
+        "includedExits": 6,
+        "defaultExitsDeg": [
+          0,
+          15,
+          30,
+          45,
+          180,
+          195
+        ],
+        "squarePlate": false
+      },
+      "electric": {
+        "drive": "NONE"
+      },
+      "src": "src-fl-9150",
+      "certainty": "ASSUMED",
+      "note": "Brückenlänge 165 mm, Außendurchmesser 222 mm, Einbaumaß ca. 205 mm; Teilung 7,5° (bis 48 Abgänge) analog zur 9152."
     }
   ]
 }

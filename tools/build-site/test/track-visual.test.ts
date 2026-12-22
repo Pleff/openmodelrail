@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { renderTrackCrossSectionSvg, resolveTrackProfile } from "../../../portal/src/track-profile.js";
+import { renderTrackSvg } from "../../../portal/src/svg.js";
 import { buildTrackMesh } from "../../../portal/src/track3d.js";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -176,4 +177,38 @@ test("item-level sleeper override applies in resolveTrackProfile and new ballast
   const pikoBProf = resolveTrackProfile(pikoABettung, pikoABettung.items[0]);
   assert.equal(pikoBProf.railCode, 100);
   assert.equal(pikoBProf.sleeper.material, "WOOD");
+});
+
+test("all TURNTABLE and TRANSFERTABLE items render valid 2D SVG and finite 3D meshes", () => {
+  const cats = trackCatalogs();
+  let turntables = 0;
+  let transferTables = 0;
+  for (const cat of cats) {
+    for (const item of cat.items) {
+      if (item.kind !== "TURNTABLE" && item.kind !== "TRANSFERTABLE") continue;
+      if (item.kind === "TURNTABLE") turntables++;
+      if (item.kind === "TRANSFERTABLE") transferTables++;
+
+      const svg = renderTrackSvg(item, undefined, cat.gaugeMm);
+      assert.match(svg, /^<svg /, item.id);
+      assert.doesNotMatch(svg, /NaN|undefined|Infinity/, item.id);
+      if (item.kind === "TURNTABLE") {
+        assert.match(svg, /data-part="turntable-pit"/, item.id);
+        assert.match(svg, /data-part="turntable-bridge"/, item.id);
+      } else {
+        assert.match(svg, /data-part="transfertable-pit"/, item.id);
+        assert.match(svg, /data-part="transfertable-bridge"/, item.id);
+      }
+
+      const profile = resolveTrackProfile(cat, item);
+      const { mesh, span } = buildTrackMesh(item, profile);
+      assert.ok(span > 0 && Number.isFinite(span), item.id);
+      assert.ok(mesh.pos.length > 0 && mesh.pos.length % 9 === 0, item.id);
+      for (const arr of [mesh.pos, mesh.nrm, mesh.col, mesh.spec]) {
+        assert.ok(arr.every(Number.isFinite), item.id);
+      }
+    }
+  }
+  assert.ok(turntables >= 17, `Expected >= 17 turntables, got ${turntables}`);
+  assert.ok(transferTables >= 3, `Expected >= 3 transfer tables, got ${transferTables}`);
 });

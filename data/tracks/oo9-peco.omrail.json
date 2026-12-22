@@ -130,6 +130,13 @@
       "title": "Peco Streamline OO-9 Flexgleise SL-400 / SL-404 (914 mm, Code 80)",
       "maker": "Peco",
       "date": "2026-12-22"
+    },
+    "src-peco-sl427": {
+      "type": "DEALER",
+      "kind": "CATALOG",
+      "title": "Peco OO-9 Waggon-Drehscheibe Bausatz SL-427",
+      "maker": "Peco",
+      "date": "2026-12-22"
     }
   },
   "items": [
@@ -1202,6 +1209,158 @@
       "src": "src-peco-flex",
       "certainty": "ASSUMED",
       "note": "Lieferlänge 914 mm (36 Zoll); Mindestradius 228 mm (Setrack Radius 1) mangels Herstellerangabe angenommen."
+    },
+    {
+      "id": "oo9-peco:SL-427",
+      "article": "SL-427",
+      "name": "Waggon-Drehscheibe Bausatz (Brücke 25 mm, 90°)",
+      "kind": "TURNTABLE",
+      "geometry": {
+        "ports": [
+          {
+            "id": "t0",
+            "x": 16,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "t90",
+            "x": 0,
+            "y": 16,
+            "headingDeg": 90
+          },
+          {
+            "id": "t180",
+            "x": -16,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "t270",
+            "x": 0,
+            "y": -16,
+            "headingDeg": 270
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 25,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -12.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 12.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 3.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 16,
+                  "y": 0
+                },
+                "end": {
+                  "x": 12.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "t90",
+            "to": "t90",
+            "lengthMm": 3.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 16
+                },
+                "end": {
+                  "x": 0,
+                  "y": 12.5
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 3.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -16,
+                  "y": 0
+                },
+                "end": {
+                  "x": -12.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "t270",
+            "to": "t270",
+            "lengthMm": 3.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -16
+                },
+                "end": {
+                  "x": 0,
+                  "y": -12.5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "turntable": {
+        "bridgeLengthMm": 25,
+        "pitDiameterMm": 25,
+        "outerDiameterMm": 32,
+        "stepDeg": 90,
+        "minSpacingDeg": 90,
+        "maxExits": 4,
+        "defaultExitsDeg": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "squarePlate": false
+      },
+      "electric": {
+        "drive": "NONE"
+      },
+      "src": "src-peco-sl427",
+      "certainty": "ASSUMED",
+      "note": "Kleine Feldbahn-/Industriebahn-Waggondrehscheibe für 90°-Schwenks; genaue Gruben- und Außenmaße angenähert."
     }
   ]
 }

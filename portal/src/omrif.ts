@@ -236,6 +236,9 @@ function mapOfficialKind(rawType: string | undefined, epCount: number, segs: Seg
       return "BUFFER";
     case "turntable":
       return "TURNTABLE";
+    case "transfertable":
+    case "traverser":
+      return "TRANSFERTABLE";
     default:
       if (epCount === 1) return "BUFFER";
       if (epCount === 4) return "CROSSING";

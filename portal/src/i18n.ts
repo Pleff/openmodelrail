@@ -150,8 +150,8 @@ const DICT: Record<string, { de: string; en: string }> = {
     en: "Canonical geometry (ports & paths)",
   },
   specialFeatures: {
-    de: "Besonderheiten (Flex / Ausgleich / Drehscheibe / Bettung)",
-    en: "Special features (flex / adjustable / turntable / ballast cut)",
+    de: "Besonderheiten (Flex / Ausgleich / Drehscheibe / Schiebebühne / Bettung)",
+    en: "Special features (flex / adjustable / turntable / transfer table / ballast cut)",
   },
   structure: { de: "Bauwerk / Darstellung", en: "Structure / appearance" },
   documents: { de: "Dokumente & Verknüpfungen", en: "Documents & relations" },

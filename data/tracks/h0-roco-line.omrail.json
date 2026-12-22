@@ -37,6 +37,14 @@
       "title": "Roco Line Gleisgeometrie (Spur H0, Code 83, ohne Bettung)",
       "maker": "Roco / Modelleisenbahn GmbH",
       "url": "https://www.roco.cc/"
+    },
+    "src-roco-42615": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Roco H0 Drehscheibe 42615 (22 m Vorbild) Produktangaben",
+      "maker": "Modelleisenbahn GmbH (Roco)",
+      "date": "2026-12-22",
+      "url": "https://www.roco.cc/"
     }
   },
   "items": [
@@ -2102,6 +2110,213 @@
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line:42615",
+      "article": "42615",
+      "name": "Drehscheibe 22 m (Brücke 253 mm, ab 9° in 1°-Schritten)",
+      "kind": "TURNTABLE",
+      "geometry": {
+        "ports": [
+          {
+            "id": "t0",
+            "x": 153.5,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "t9",
+            "x": 151.61016,
+            "y": 24.01269,
+            "headingDeg": 9
+          },
+          {
+            "id": "t18",
+            "x": 145.987175,
+            "y": 47.434109,
+            "headingDeg": 18
+          },
+          {
+            "id": "t27",
+            "x": 136.769501,
+            "y": 69.687542,
+            "headingDeg": 27
+          },
+          {
+            "id": "t180",
+            "x": -153.5,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "t189",
+            "x": -151.61016,
+            "y": -24.01269,
+            "headingDeg": 189
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 253,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -126.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 126.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 13.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 153.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 140,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "t9",
+            "to": "t9",
+            "lengthMm": 13.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 151.61016,
+                  "y": 24.01269
+                },
+                "end": {
+                  "x": 138.276368,
+                  "y": 21.900825
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "t18",
+            "to": "t18",
+            "lengthMm": 13.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 145.987175,
+                  "y": 47.434109
+                },
+                "end": {
+                  "x": 133.147912,
+                  "y": 43.262379
+                }
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "t27",
+            "to": "t27",
+            "lengthMm": 13.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 136.769501,
+                  "y": 69.687542
+                },
+                "end": {
+                  "x": 124.740913,
+                  "y": 63.55867
+                }
+              }
+            ]
+          },
+          {
+            "id": "p5",
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 13.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -153.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": -140,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p6",
+            "from": "t189",
+            "to": "t189",
+            "lengthMm": 13.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -151.61016,
+                  "y": -24.01269
+                },
+                "end": {
+                  "x": -138.276368,
+                  "y": -21.900825
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "turntable": {
+        "bridgeLengthMm": 253,
+        "pitDiameterMm": 280,
+        "outerDiameterMm": 307,
+        "pitDepthMm": 50,
+        "stepDeg": 1,
+        "minSpacingDeg": 9,
+        "maxExits": 40,
+        "defaultExitsDeg": [
+          0,
+          9,
+          18,
+          27,
+          180,
+          189
+        ],
+        "squarePlate": false,
+        "extensionArticle": "42616"
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-roco-42615",
+      "certainty": "CONFIRMED",
+      "note": "Brückenlänge 253 mm (22 m Vorbild), Einbaudurchmesser 280 mm, Außendurchmesser 307 mm, Einbautiefe 50 mm; ab 9° in 1°-Schritten bestückbar (max. 40 Abgänge)."
     }
   ]
 }

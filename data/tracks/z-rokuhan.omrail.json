@@ -128,6 +128,14 @@
       "title": "Rokuhan Deutschland / Fachhandel Katalogangaben (R013, R016, R022/R023, R029, R077, R078/R082)",
       "date": "2026-12-22",
       "url": "https://www.rokuhan.de/"
+    },
+    "src-rokuhan-s037": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Rokuhan Digital-Drehscheibe S037 Produktangaben",
+      "maker": "Rokuhan Co., Ltd.",
+      "date": "2026-12-22",
+      "url": "https://www.rokuhan.de/"
     }
   },
   "items": [
@@ -4835,6 +4843,160 @@
       "src": "src-rokuhan-de",
       "certainty": "ASSUMED",
       "note": "Außenlänge 220 mm und Gleisabstand 25 mm belegt; Betonschwellen-Ausführung von R078, innerer Bogenverlauf (R 392,5 mm, 13,58°) abgeleitet."
+    },
+    {
+      "id": "z-rokuhan:S037",
+      "article": "S037",
+      "name": "Digital-Drehscheibe S037 (Brücke 130 mm, 15°)",
+      "kind": "TURNTABLE",
+      "geometry": {
+        "ports": [
+          {
+            "id": "t0",
+            "x": 85,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "t15",
+            "x": 82.103695,
+            "y": 21.999619,
+            "headingDeg": 15
+          },
+          {
+            "id": "t30",
+            "x": 73.612159,
+            "y": 42.5,
+            "headingDeg": 30
+          },
+          {
+            "id": "t180",
+            "x": -85,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 130,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -65,
+                  "y": 0
+                },
+                "end": {
+                  "x": 65,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 85,
+                  "y": 0
+                },
+                "end": {
+                  "x": 69,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "t15",
+            "to": "t15",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 82.103695,
+                  "y": 21.999619
+                },
+                "end": {
+                  "x": 66.648882,
+                  "y": 17.858514
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "t30",
+            "to": "t30",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 73.612159,
+                  "y": 42.5
+                },
+                "end": {
+                  "x": 59.755753,
+                  "y": 34.5
+                }
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -85,
+                  "y": 0
+                },
+                "end": {
+                  "x": -69,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "turntable": {
+        "bridgeLengthMm": 130,
+        "pitDiameterMm": 138,
+        "outerDiameterMm": 170,
+        "stepDeg": 15,
+        "minSpacingDeg": 15,
+        "maxExits": 24,
+        "defaultExitsDeg": [
+          0,
+          15,
+          30,
+          180
+        ],
+        "squarePlate": false,
+        "extensionArticle": "A035"
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-rokuhan-s037",
+      "certainty": "CONFIRMED",
+      "note": "Brückenlänge 130 mm, Einbauöffnung 138 mm, Außendurchmesser 170 mm, 15°-Teilung (bis 24 Anschlüsse)."
     }
   ]
 }

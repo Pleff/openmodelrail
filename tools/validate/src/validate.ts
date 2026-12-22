@@ -153,6 +153,34 @@ export interface TrackItemDoc {
     pitchMm?: number;
     material?: string;
   };
+  turntable?: {
+    bridgeLengthMm: number;
+    pitDiameterMm: number;
+    outerDiameterMm: number;
+    pitDepthMm?: number;
+    stepDeg: number;
+    minSpacingDeg: number;
+    maxExits: number;
+    includedExits?: number;
+    defaultExitsDeg: number[];
+    squarePlate?: boolean;
+    extensionArticle?: string;
+    extensionPack?: number;
+  };
+  transferTable?: {
+    bridgeLengthMm: number;
+    pitLengthMm: number;
+    pitWidthMm: number;
+    outerLengthMm: number;
+    outerWidthMm: number;
+    pitDepthMm?: number;
+    trackSpacingMm?: number;
+    travelRangeMm: number;
+    leftTracksYmm: number[];
+    rightTracksYmm: number[];
+    maxTracksPerSide?: number;
+    extensionArticle?: string;
+  };
   mirrorRef?: string;
   src?: string;
   gaugeMm?: number;
@@ -623,10 +651,10 @@ export function checkTrackGeometry(
     const lastEnd = segmentEnd(segs[segs.length - 1]);
 
     if (pathDef.from === pathDef.to) {
-      // Turntable bridge (path[0]) rotates freely across the pit center and does not attach to a fixed rim port.
-      const isTurntableBridge = item.kind === "TURNTABLE" && i === 0;
-      if (!isTurntableBridge) {
-        // Dead-end stub (buffer stop or turntable approach apron): one end must attach to the named port.
+      // Movable turntable/transfer-table bridge (path[0]) floats centered at the pit origin and does not attach to a fixed rim port.
+      const isMovableBridge = (item.kind === "TURNTABLE" || item.kind === "TRANSFERTABLE") && i === 0;
+      if (!isMovableBridge) {
+        // Dead-end stub (buffer stop, turntable approach apron, or transfer-table approach track): one end must attach to the named port.
         const attachErr = Math.min(distance(firstStart, fromPort), distance(lastEnd, fromPort));
         if (attachErr > GEOMETRY_TOLERANCE_MM) {
           errors.push({
@@ -687,7 +715,7 @@ export function checkTrackGeometry(
   }
 }
 
-const NON_BRANCHING_KINDS = new Set(["STRAIGHT", "CURVE", "BUFFER", "TURNTABLE"]);
+const NON_BRANCHING_KINDS = new Set(["STRAIGHT", "CURVE", "BUFFER", "TURNTABLE", "TRANSFERTABLE"]);
 
 export function checkTrackCatalog(
   doc: Record<string, unknown>,
@@ -805,6 +833,77 @@ export function checkTrackCatalog(
           code: "E_SLEEPER_LENGTH_EXCEEDS_PITCH",
           message: `${item.id}: sleeper.lengthMm (${effLen}) > sleeper.pitchMm (${effPitch})`,
         });
+      }
+    }
+    if (item.kind === "TURNTABLE" && item.turntable) {
+      const tt = item.turntable;
+      if (tt.bridgeLengthMm > tt.pitDiameterMm + 1e-6) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_TURNTABLE_DIMENSIONS",
+          message: `${item.id}: turntable.bridgeLengthMm (${tt.bridgeLengthMm}) > pitDiameterMm (${tt.pitDiameterMm})`,
+        });
+      }
+      if (tt.pitDiameterMm > tt.outerDiameterMm + 1e-6) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_TURNTABLE_DIMENSIONS",
+          message: `${item.id}: turntable.pitDiameterMm (${tt.pitDiameterMm}) > outerDiameterMm (${tt.outerDiameterMm})`,
+        });
+      }
+    }
+    if (item.kind === "TRANSFERTABLE") {
+      const tf = item.transferTable;
+      if (!tf) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_MISSING_TRANSFERTABLE_SPEC",
+          message: `${item.id}: TRANSFERTABLE item requires transferTable spec`,
+        });
+      } else {
+        if (tf.bridgeLengthMm > tf.outerLengthMm + 1e-6) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_TRANSFERTABLE_DIMENSIONS",
+            message: `${item.id}: transferTable.bridgeLengthMm (${tf.bridgeLengthMm}) > outerLengthMm (${tf.outerLengthMm})`,
+          });
+        }
+        if (tf.pitLengthMm > tf.outerLengthMm + 1e-6) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_TRANSFERTABLE_DIMENSIONS",
+            message: `${item.id}: transferTable.pitLengthMm (${tf.pitLengthMm}) > outerLengthMm (${tf.outerLengthMm})`,
+          });
+        }
+        if (tf.pitWidthMm > tf.outerWidthMm + 1e-6) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_TRANSFERTABLE_DIMENSIONS",
+            message: `${item.id}: transferTable.pitWidthMm (${tf.pitWidthMm}) > outerWidthMm (${tf.outerWidthMm})`,
+          });
+        }
+        if (tf.travelRangeMm > tf.pitWidthMm + 1e-6) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_TRANSFERTABLE_DIMENSIONS",
+            message: `${item.id}: transferTable.travelRangeMm (${tf.travelRangeMm}) > pitWidthMm (${tf.pitWidthMm})`,
+          });
+        }
+        if (tf.leftTracksYmm.length + tf.rightTracksYmm.length === 0) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_TRANSFERTABLE_NO_EXITS",
+            message: `${item.id}: transferTable must declare at least one exit track in leftTracksYmm or rightTracksYmm`,
+          });
+        }
       }
     }
     checkTrackGeometry(

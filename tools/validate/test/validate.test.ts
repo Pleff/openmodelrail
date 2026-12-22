@@ -2984,3 +2984,127 @@ test("Track cross-section schema fields and consistency invariants", () => {
   assert.ok(ovErrs.some((e) => e.code === "E_SLEEPER_LENGTH_EXCEEDS_PITCH" && e.message.includes("cs-override:2")));
   assert.ok(!ovErrs.some((e) => e.message.includes("cs-override:1")));
 });
+
+test("TRANSFERTABLE schema & semantics and relaxed turntableSpec optional fields", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const tfGeom = {
+    ports: [
+      { id: "l0", x: -110, y: 0, headingDeg: 180 },
+      { id: "r0", x: 110, y: 0, headingDeg: 0 },
+    ],
+    paths: [
+      { id: "p0", from: "l0", to: "l0", lengthMm: 170, segments: [{ type: "line", start: { x: -85, y: 0 }, end: { x: 85, y: 0 } }] },
+      { id: "pl0", from: "l0", to: "l0", lengthMm: 25, segments: [{ type: "line", start: { x: -110, y: 0 }, end: { x: -85, y: 0 } }] },
+      { id: "pr0", from: "r0", to: "r0", lengthMm: 25, segments: [{ type: "line", start: { x: 110, y: 0 }, end: { x: 85, y: 0 } }] },
+    ],
+  };
+  const ttGeom = {
+    ports: [
+      { id: "t0", x: 100, y: 0, headingDeg: 0 },
+      { id: "t180", x: -100, y: 0, headingDeg: 180 },
+    ],
+    paths: [
+      { id: "p0", from: "t0", to: "t0", lengthMm: 150, segments: [{ type: "line", start: { x: -75, y: 0 }, end: { x: 75, y: 0 } }] },
+      { id: "p1", from: "t0", to: "t0", lengthMm: 20, segments: [{ type: "line", start: { x: 100, y: 0 }, end: { x: 80, y: 0 } }] },
+      { id: "p2", from: "t180", to: "t180", lengthMm: 20, segments: [{ type: "line", start: { x: -100, y: 0 }, end: { x: -80, y: 0 } }] },
+    ],
+  };
+  const validDoc = {
+    omrail: "0.1.0",
+    kind: "track-system",
+    id: "tt-test",
+    name: "Turntable & TransferTable Test",
+    lang: "de",
+    scale: "N",
+    scaleRatio: 160,
+    gaugeMm: 9,
+    items: [
+      {
+        id: "tt-test:tf1",
+        article: "tf1",
+        name: "Transfer Table",
+        kind: "TRANSFERTABLE",
+        geometry: tfGeom,
+        transferTable: {
+          bridgeLengthMm: 170,
+          pitLengthMm: 170,
+          pitWidthMm: 240,
+          outerLengthMm: 220,
+          outerWidthMm: 260,
+          travelRangeMm: 160,
+          leftTracksYmm: [0],
+          rightTracksYmm: [0],
+        },
+      },
+      {
+        id: "tt-test:tt1",
+        article: "tt1",
+        name: "Minimal Turntable",
+        kind: "TURNTABLE",
+        geometry: ttGeom,
+        turntable: {
+          bridgeLengthMm: 150,
+          pitDiameterMm: 160,
+          outerDiameterMm: 200,
+          stepDeg: 15,
+          minSpacingDeg: 15,
+          maxExits: 24,
+          defaultExitsDeg: [0, 180],
+        },
+      },
+    ],
+  };
+  assert.equal(validateDocumentSchema(ajv, validDoc, "tt-valid.omrail.json").length, 0);
+  const okErrs: ValidationIssue[] = [];
+  checkTrackCatalog(validDoc, "tt-valid.omrail.json", okErrs);
+  assert.equal(okErrs.length, 0, JSON.stringify(okErrs));
+
+  const badDoc = {
+    ...validDoc,
+    id: "tt-bad",
+    items: [
+      { id: "tt-bad:no-spec", article: "no-spec", name: "Missing spec", kind: "TRANSFERTABLE", geometry: tfGeom },
+      {
+        id: "tt-bad:bad-dims",
+        article: "bad-dims",
+        name: "Bad dims",
+        kind: "TRANSFERTABLE",
+        geometry: tfGeom,
+        transferTable: {
+          bridgeLengthMm: 250,
+          pitLengthMm: 230,
+          pitWidthMm: 280,
+          outerLengthMm: 220,
+          outerWidthMm: 260,
+          travelRangeMm: 300,
+          leftTracksYmm: [],
+          rightTracksYmm: [],
+        },
+      },
+      {
+        id: "tt-bad:tt-dims",
+        article: "tt-dims",
+        name: "Bad turntable dims",
+        kind: "TURNTABLE",
+        geometry: ttGeom,
+        turntable: {
+          bridgeLengthMm: 190,
+          pitDiameterMm: 160,
+          outerDiameterMm: 150,
+          stepDeg: 15,
+          minSpacingDeg: 15,
+          maxExits: 24,
+          defaultExitsDeg: [0, 180],
+        },
+      },
+    ],
+  };
+  const badErrs: ValidationIssue[] = [];
+  checkTrackCatalog(badDoc, "tt-bad.omrail.json", badErrs);
+  assert.ok(badErrs.some((e) => e.code === "E_MISSING_TRANSFERTABLE_SPEC"));
+  assert.ok(badErrs.some((e) => e.code === "E_TRANSFERTABLE_DIMENSIONS" && e.message.includes("bridgeLengthMm")));
+  assert.ok(badErrs.some((e) => e.code === "E_TRANSFERTABLE_DIMENSIONS" && e.message.includes("travelRangeMm")));
+  assert.ok(badErrs.some((e) => e.code === "E_TRANSFERTABLE_NO_EXITS"));
+  assert.ok(badErrs.some((e) => e.code === "E_TURNTABLE_DIMENSIONS" && e.message.includes("bridgeLengthMm")));
+  assert.ok(badErrs.some((e) => e.code === "E_TURNTABLE_DIMENSIONS" && e.message.includes("pitDiameterMm")));
+});

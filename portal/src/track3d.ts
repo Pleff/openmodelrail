@@ -313,6 +313,21 @@ export function buildTrackMesh(
       if (f.y > maxY) maxY = f.y;
     }
   }
+  if (item.kind === "TURNTABLE" && item.turntable) {
+    const r = item.turntable.outerDiameterMm / 2;
+    minX = Math.min(minX, -r);
+    maxX = Math.max(maxX, r);
+    minY = Math.min(minY, -r);
+    maxY = Math.max(maxY, r);
+  }
+  if (item.kind === "TRANSFERTABLE" && item.transferTable) {
+    const hx = item.transferTable.outerLengthMm / 2;
+    const hy = item.transferTable.outerWidthMm / 2;
+    minX = Math.min(minX, -hx);
+    maxX = Math.max(maxX, hx);
+    minY = Math.min(minY, -hy);
+    maxY = Math.max(maxY, hy);
+  }
   if (!Number.isFinite(minX)) {
     minX = -50; maxX = 50; minY = -10; maxY = 10;
   }
@@ -329,6 +344,114 @@ export function buildTrackMesh(
   const railFootZ = Math.max(0, profile.buildHeightMm - profile.railHeightMm);
   const slTopZ = railFootZ;
   const slBotZ = Math.max(0, railFootZ - profile.sleeper.heightMm);
+
+  // 0. Turntable / transfer-table pit, deck apron, and movable steel bridge
+  if (item.kind === "TURNTABLE" && item.turntable) {
+    const tt = item.turntable;
+    const outerR = tt.outerDiameterMm / 2;
+    const pitR = tt.pitDiameterMm / 2;
+    const ox = -cx;
+    const oy = -cy;
+    const pitFloorZ = -Math.max(3, Math.min(tt.pitDepthMm ?? 10, tt.pitDiameterMm * 0.1));
+    const pitFloorCol = parseHex("#64748b");
+    const pitWallCol = parseHex("#475569");
+    const apronCol = parseHex("#94a3b8");
+    const deckCol = parseHex("#334155");
+    const segs = 32;
+    for (let i = 0; i < segs; i++) {
+      const a0 = (i / segs) * Math.PI * 2;
+      const a1 = ((i + 1) / segs) * Math.PI * 2;
+      const c0 = Math.cos(a0), s0 = Math.sin(a0);
+      const c1 = Math.cos(a1), s1 = Math.sin(a1);
+      // Pit floor wedge
+      b.quad(
+        [ox, oy, pitFloorZ],
+        [ox + c0 * pitR, oy + s0 * pitR, pitFloorZ],
+        [ox + c1 * pitR, oy + s1 * pitR, pitFloorZ],
+        [ox, oy, pitFloorZ],
+        pitFloorCol,
+        0.08,
+        0,
+        0,
+        1
+      );
+      // Pit wall facing inward
+      const mnX = -(c0 + c1) * 0.5;
+      const mnY = -(s0 + s1) * 0.5;
+      const mnL = Math.hypot(mnX, mnY) || 1;
+      b.quad(
+        [ox + c0 * pitR, oy + s0 * pitR, pitFloorZ],
+        [ox + c1 * pitR, oy + s1 * pitR, pitFloorZ],
+        [ox + c1 * pitR, oy + s1 * pitR, slBotZ],
+        [ox + c0 * pitR, oy + s0 * pitR, slBotZ],
+        pitWallCol,
+        0.1,
+        mnX / mnL,
+        mnY / mnL,
+        0
+      );
+      // Outer circular apron ring top
+      if (outerR > pitR + 0.1) {
+        const er0 = tt.squarePlate ? outerR / Math.max(Math.abs(c0), Math.abs(s0), 1e-4) : outerR;
+        const er1 = tt.squarePlate ? outerR / Math.max(Math.abs(c1), Math.abs(s1), 1e-4) : outerR;
+        b.quad(
+          [ox + c0 * pitR, oy + s0 * pitR, slBotZ],
+          [ox + c0 * er0, oy + s0 * er0, slBotZ],
+          [ox + c1 * er1, oy + s1 * er1, slBotZ],
+          [ox + c1 * pitR, oy + s1 * pitR, slBotZ],
+          apronCol,
+          0.12,
+          0,
+          0,
+          1
+        );
+      }
+    }
+    b.orientedBox(ox, oy, 1, 0, 0, 1, tt.bridgeLengthMm / 2, Math.max(4, profile.gaugeMm * 0.85), Math.max(pitFloorZ + 0.6, slBotZ - 3.2), slBotZ, deckCol, 0.35);
+  } else if (item.kind === "TRANSFERTABLE" && item.transferTable) {
+    const tf = item.transferTable;
+    const ox = -cx;
+    const oy = -cy;
+    const halfOL = tf.outerLengthMm / 2;
+    const halfOW = tf.outerWidthMm / 2;
+    const halfPL = tf.pitLengthMm / 2;
+    const halfPW = tf.pitWidthMm / 2;
+    const pitFloorZ = -Math.max(3, Math.min(tf.pitDepthMm ?? 10, tf.pitWidthMm * 0.08));
+    const pitFloorCol = parseHex("#64748b");
+    const apronCol = parseHex("#94a3b8");
+    const deckCol = parseHex("#334155");
+    // Pit floor
+    b.quad(
+      [ox - halfPL, oy - halfPW, pitFloorZ],
+      [ox + halfPL, oy - halfPW, pitFloorZ],
+      [ox + halfPL, oy + halfPW, pitFloorZ],
+      [ox - halfPL, oy + halfPW, pitFloorZ],
+      pitFloorCol,
+      0.08,
+      0,
+      0,
+      1
+    );
+    // 4 outer deck/apron strips around pit
+    if (halfOL > halfPL + 0.1) {
+      const stripHalfL = (halfOL - halfPL) / 2;
+      b.orientedBox(ox - halfPL - stripHalfL, oy, 1, 0, 0, 1, stripHalfL, halfOW, pitFloorZ, slBotZ, apronCol, 0.12);
+      b.orientedBox(ox + halfPL + stripHalfL, oy, 1, 0, 0, 1, stripHalfL, halfOW, pitFloorZ, slBotZ, apronCol, 0.12);
+    }
+    if (halfOW > halfPW + 0.1) {
+      const stripHalfW = (halfOW - halfPW) / 2;
+      b.orientedBox(ox, oy - halfPW - stripHalfW, 1, 0, 0, 1, halfPL, stripHalfW, pitFloorZ, slBotZ, apronCol, 0.12);
+      b.orientedBox(ox, oy + halfPW + stripHalfW, 1, 0, 0, 1, halfPL, stripHalfW, pitFloorZ, slBotZ, apronCol, 0.12);
+    }
+    // Two lateral guide rails inside pit running along Y
+    const railX = halfPL * 0.7;
+    const guideCol = parseHex("#cbd5e1");
+    for (const gx of [-railX, railX]) {
+      b.orientedBox(ox + gx, oy, 0, 1, -1, 0, halfPW, Math.max(0.5, profile.railHeadWidthMm * 0.55), pitFloorZ, pitFloorZ + Math.max(1.2, profile.railHeightMm * 0.9), guideCol, 0.7);
+    }
+    // Sliding steel bridge deck underneath paths[0]
+    b.orientedBox(ox, oy, 1, 0, 0, 1, tf.bridgeLengthMm / 2, Math.max(4, profile.gaugeMm * 0.85), Math.max(pitFloorZ + 0.6, slBotZ - 3.2), slBotZ, deckCol, 0.35);
+  }
 
   // 1. Ballast roadbed prism (deduplicate close parallel secondary paths, e.g. dual-gauge SHARED_RAIL)
   // Lower the ballast crown slightly below railFootZ so sleepers sit visibly proud without Z-fighting.

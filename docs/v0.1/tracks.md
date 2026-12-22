@@ -104,11 +104,12 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `gaugeDesignation` | string | no | Optional NEM 010 / NMRA gauge designation (e.g. `H0e`, `H0m`, `H0/H0m`, `OO-9`). |
 | `powerSystem` | enum | no | `2L-DC`, `3L-AC`, `2L-AC`, `BATTERY`, `NONE`. |
 | `trackSpacingMm` | number > 0 | no | Standard parallel centerline spacing in mm. |
-| `railProfile` | string | no | Rail profile code (e.g. `Code 80`, `Code 55`). |
 | `standard` | enum | no | Primary wheel-rail trackwork standard family: `NEM`, `NMRA`, `FINESCALE`, or `PROPRIETARY`. |
 | `maxFlangeHeightMm` | number > 0 | no | Maximum wheel flange depth/height safely cleared by rail clips and frogs in mm. |
 | `flangewayWidthMm` | number > 0 | no | Flangeway channel width at frogs and guard rails in mm (per NEM 110 or NMRA S-3.2). |
 | `railCode` | integer > 0 | no | NMRA rail profile code in thousandths of an inch (e.g. `55`, `60`, `70`, `75`, `80`, `83`, `100`, `124`, `143`, `250`, `332`; nominal height ≈ `Code × 0.0254 mm`). |
+| `railMaterial` | enum | no | Base metal alloy of the model rails: `NICKEL_SILVER`, `BRASS`, or `STEEL`. |
+| `railShape` | enum | no | Cross-sectional rail construction form: `VIGNOLES` (solid I-profile), `HOLLOW` (stamped sheet-metal profile), or `GROOVED` (streetcar/tramway rail). |
 | `railHeightMm` | number > 0 | no | Single rail profile height from rail foot to railhead in mm (e.g. `2.07` for Code 83, `2.5` for Code 100, `8.5` for Code 332). |
 | `railHeadWidthMm` | number > 0 | no | Single railhead width in mm (e.g. `0.9` for NEM Profil 20 / Code 83). |
 | `railFootWidthMm` | number > 0 | no | Single rail foot flange width in mm (e.g. `1.8` for NEM Profil 20 / Code 83). |
@@ -188,7 +189,9 @@ Contains a straight (`104.2 mm`), a curve (`R=194.6 mm`, `30°`), and a left tur
   "gaugeMm": 9.0,
   "powerSystem": "2L-DC",
   "trackSpacingMm": 33.6,
-  "railProfile": "Code 80",
+  "railCode": 80,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
   "buildHeightMm": 3.7,
   "ballast": { "integrated": false },
   "sources": {

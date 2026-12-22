@@ -212,19 +212,31 @@ test("all TURNTABLE and TRANSFERTABLE items render valid 2D SVG and finite 3D me
   assert.ok(transferTables >= 3, `Expected >= 3 transfer tables, got ${transferTables}`);
 });
 
-test("railProfile consistency across all 36 track catalogs and LGB brass color", () => {
+test("railMaterial and railShape enums replace legacy railProfile across all 36 track catalogs", () => {
   const cats = trackCatalogs();
   assert.equal(cats.length, 36);
+  const validMaterials = new Set(["NICKEL_SILVER", "BRASS", "STEEL"]);
+  const validShapes = new Set(["VIGNOLES", "HOLLOW", "GROOVED"]);
   for (const cat of cats) {
-    if (cat.railProfile !== undefined) {
-      assert.doesNotMatch(cat.railProfile, /\d+[.,]\d+\s*mm/i, `${cat.id}: railProfile must not duplicate mm height`);
-      assert.doesNotMatch(cat.railProfile, /Mittelleiter/i, `${cat.id}: railProfile must not duplicate powerSystem`);
-      if (cat.railCode !== undefined) {
-        assert.ok(cat.railProfile.startsWith(`Code ${cat.railCode}`), `${cat.id}: railProfile '${cat.railProfile}' should start with 'Code ${cat.railCode}'`);
-      }
-    }
+    assert.equal(cat.railProfile, undefined, `${cat.id}: legacy railProfile must be removed`);
+    assert.ok(validMaterials.has(cat.railMaterial), `${cat.id}: invalid railMaterial '${cat.railMaterial}'`);
+    assert.ok(validShapes.has(cat.railShape), `${cat.id}: invalid railShape '${cat.railShape}'`);
   }
   const lgb = cats.find((c) => c.id === "g-lgb");
   assert.ok(lgb);
+  assert.equal(lgb.railMaterial, "BRASS");
   assert.equal(resolveTrackProfile(lgb, lgb.items[0]).railColorHex, "#b88928");
+
+  const customBrass = resolveTrackProfile({
+    id: "custom-brass",
+    scale: "G",
+    scaleRatio: 22.5,
+    gaugeMm: 45,
+    railMaterial: "BRASS",
+  });
+  assert.equal(customBrass.railColorHex, "#b88928");
+
+  const descs = JSON.parse(fs.readFileSync(path.join(DIST, "data", "field-descriptions.json"), "utf8"));
+  assert.ok(typeof descs.track.railMaterial === "string" && descs.track.railMaterial.length > 0);
+  assert.ok(typeof descs.track.railShape === "string" && descs.track.railShape.length > 0);
 });

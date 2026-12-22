@@ -1,6 +1,8 @@
 // Pure track cross-section profile resolver for OpenModelRail portal (2D SVG & 3D WebGL).
 
 export type SleeperMaterial = "WOOD" | "CONCRETE" | "STEEL";
+export type RailMaterial = "NICKEL_SILVER" | "BRASS" | "STEEL";
+export type RailShape = "VIGNOLES" | "HOLLOW" | "GROOVED";
 export type TrackStandard = "NEM" | "NMRA" | "FINESCALE" | "PROPRIETARY";
 export type ClearanceMode = "NONE" | "NEM102" | "NMRA_CLASSIC" | "NMRA_MODERN";
 
@@ -45,8 +47,9 @@ export interface TrackProfileCatalogInput {
   standard?: TrackStandard;
   maxFlangeHeightMm?: number;
   flangewayWidthMm?: number;
-  railProfile?: string;
   railCode?: number;
+  railMaterial?: RailMaterial;
+  railShape?: RailShape;
   railHeightMm?: number;
   railHeadWidthMm?: number;
   railFootWidthMm?: number;
@@ -88,6 +91,8 @@ export interface ResolvedTrackProfile {
   maxFlangeHeightMm?: number;
   flangewayWidthMm?: number;
   railCode?: number;
+  railMaterial: RailMaterial;
+  railShape: RailShape;
   railHeightMm: number;
   railHeadWidthMm: number;
   railFootWidthMm: number;
@@ -127,32 +132,6 @@ export interface ResolvedTrackProfile {
 }
 
 const round2 = (n: number): number => Math.round(n * 100) / 100;
-
-function parseRailHeightFromCode(railProfile?: string): number | undefined {
-  if (!railProfile) return undefined;
-  const codeMap: Array<[RegExp, number]> = [
-    [/Code\s*332/i, 8.5],
-    [/Code\s*250/i, 6.35],
-    [/Code\s*148/i, 3.8],
-    [/Code\s*125/i, 3.2],
-    [/Code\s*100/i, 2.5],
-    [/Code\s*83/i, 2.1],
-    [/Code\s*80/i, 2.0],
-    [/Code\s*70/i, 1.8],
-    [/Code\s*60/i, 1.5],
-    [/Code\s*55/i, 1.4],
-    [/Code\s*40/i, 1.0],
-  ];
-  for (const [re, h] of codeMap) {
-    if (re.test(railProfile)) return h;
-  }
-  const mmMatch = /(\d+(?:[.,]\d+)?)\s*mm/i.exec(railProfile);
-  if (mmMatch) {
-    const parsed = Number(mmMatch[1].replace(",", "."));
-    if (Number.isFinite(parsed) && parsed > 0 && parsed < 20) return parsed;
-  }
-  return undefined;
-}
 
 function defaultScaleRatio(scale?: string): number {
   switch (scale) {
@@ -210,9 +189,7 @@ export function resolveTrackProfile(
     ? catalog.railHeightMm!
     : round2(
         codeSpec?.heightMm ??
-          (railCode !== undefined
-            ? railCode * 0.0254
-            : parseRailHeightFromCode(catalog.railProfile) ?? Math.max(1.2, 180 / scaleRatio))
+          (railCode !== undefined ? railCode * 0.0254 : Math.max(1.2, 180 / scaleRatio))
       );
 
   const hasExactFoot = typeof catalog.railFootWidthMm === "number" && catalog.railFootWidthMm > 0;
@@ -312,9 +289,11 @@ export function resolveTrackProfile(
   const powerSystem = item?.powerSystem ?? catalog.powerSystem;
   const hasCenterStuds = powerSystem === "3L-AC";
 
+  const railMaterial: RailMaterial = catalog.railMaterial ?? "NICKEL_SILVER";
+  const railShape: RailShape = catalog.railShape ?? "VIGNOLES";
+
   const idLow = catalog.id.toLowerCase();
-  const profLow = (catalog.railProfile ?? "").toLowerCase();
-  const isBrass = idLow === "g-lgb" || profLow.includes("messing") || profLow.includes("brass");
+  const isBrass = railMaterial === "BRASS";
   const isBurnished = idLow.includes("tillig-elite");
   const railColorHex = isBrass ? "#b88928" : isBurnished ? "#6b5d52" : "#8b96a3";
   const railTopColorHex = isBrass ? "#e6c36a" : isBurnished ? "#b8afa6" : "#d4dde7";
@@ -351,6 +330,8 @@ export function resolveTrackProfile(
     ...(catalog.maxFlangeHeightMm !== undefined ? { maxFlangeHeightMm: catalog.maxFlangeHeightMm } : {}),
     ...(catalog.flangewayWidthMm !== undefined ? { flangewayWidthMm: catalog.flangewayWidthMm } : {}),
     ...(railCode !== undefined ? { railCode } : {}),
+    railMaterial,
+    railShape,
     railHeightMm,
     railHeadWidthMm,
     railFootWidthMm,

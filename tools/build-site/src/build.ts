@@ -111,7 +111,7 @@ function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "
   if (typeof trackRootProps?.id?.description === "string") {
     track.catalog = trackRootProps.id.description;
   }
-  for (const key of ["standard", "maxFlangeHeightMm", "flangewayWidthMm", "railCode", "buildHeightMm", "railHeightMm", "railHeadWidthMm", "railFootWidthMm", "ballast", "sleeper"]) {
+  for (const key of ["standard", "maxFlangeHeightMm", "flangewayWidthMm", "railCode", "railMaterial", "railShape", "buildHeightMm", "railHeightMm", "railHeadWidthMm", "railFootWidthMm", "ballast", "sleeper"]) {
     const prop = trackRootProps?.[key];
     if (!prop) continue;
     if (typeof prop.description === "string" && !track[key]) {

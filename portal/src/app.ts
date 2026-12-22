@@ -14,6 +14,8 @@ import {
   renderTrackCrossSectionSvg,
   resolveTrackProfile,
   type ClearanceMode,
+  type RailMaterial,
+  type RailShape,
   type SleeperMaterial,
   type TrackStandard,
 } from "./track-profile.js";
@@ -155,8 +157,9 @@ interface TrackCatalogDoc {
   flangewayWidthMm?: number;
   buildHeightMm?: number;
   trackSpacingMm?: number;
-  railProfile?: string;
   railCode?: number;
+  railMaterial?: RailMaterial;
+  railShape?: RailShape;
   railHeightMm?: number;
   railHeadWidthMm?: number;
   railFootWidthMm?: number;
@@ -699,8 +702,11 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       ...(doc.railCode !== undefined
         ? [kvRow("railCode", `Code ${esc(doc.railCode)}`, undefined, true, "track")]
         : []),
-      ...(doc.railProfile && doc.railProfile !== (doc.railCode !== undefined ? `Code ${doc.railCode}` : "")
-        ? [kvRow("railProfile", esc(doc.railProfile), undefined, false, "track")]
+      ...(doc.railMaterial !== undefined
+        ? [kvRow("railMaterial", esc(doc.railMaterial), undefined, true, "track")]
+        : []),
+      ...(doc.railShape !== undefined
+        ? [kvRow("railShape", esc(doc.railShape), undefined, true, "track")]
         : []),
       ...(doc.maxFlangeHeightMm !== undefined
         ? [kvRow("maxFlangeHeightMm", `${esc(doc.maxFlangeHeightMm)} mm`, undefined, true, "track")]
@@ -771,7 +777,7 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
           <div class="pill-row">
             <span class="pill pill-mono">${esc(t("badgeGauge"))} ${esc(profile.gaugesMm.join(" / "))} mm</span>
             ${doc.powerSystem ? `<span class="pill">${esc(doc.powerSystem)}</span>` : ""}
-            ${profile.railCode !== undefined ? `<span class="pill pill-mono">Code ${esc(profile.railCode)}</span>` : doc.railProfile ? `<span class="pill">${esc(doc.railProfile)}</span>` : ""}
+            ${profile.railCode !== undefined ? `<span class="pill pill-mono">Code ${esc(profile.railCode)}</span>` : `<span class="pill">${esc(t(profile.railShape === "HOLLOW" ? "railShapeHollow" : profile.railShape === "GROOVED" ? "railShapeGrooved" : "railShapeVignoles"))}</span>`}
             <span class="pill pill-mono">${esc(t("badgeRail"))} ${profile.exact.railHeight ? "" : "~"}${esc(profile.railHeightMm)} mm</span>
             <span class="pill pill-mono">${esc(t("badgeBuildHeight"))} ${profile.exact.buildHeight ? "" : "~"}${esc(profile.buildHeightMm)} mm</span>
             <span class="pill ${profile.allExact ? "pill-ok" : ""}">${esc(profile.allExact ? t("crossSectionBadgeExact") : t("crossSectionBadgeEst"))}</span>

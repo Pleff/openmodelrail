@@ -80,10 +80,6 @@
       "exclusiveMinimum": 0,
       "description": "Standard parallel track centerline-to-centerline spacing in millimeters."
     },
-    "railProfile": {
-      "type": "string",
-      "description": "Rail code/height designation (e.g. Code 80, Code 55)."
-    },
     "standard": {
       "type": "string",
       "enum": ["NEM", "NMRA", "FINESCALE", "PROPRIETARY"],
@@ -103,6 +99,16 @@
       "type": "integer",
       "exclusiveMinimum": 0,
       "description": "NMRA rail profile code in thousandths of an inch (e.g. 55, 60, 70, 75, 80, 83, 100, 124, 143, 250, 332)."
+    },
+    "railMaterial": {
+      "type": "string",
+      "enum": ["NICKEL_SILVER", "BRASS", "STEEL"],
+      "description": "Base metal alloy of the model rails (NICKEL_SILVER, BRASS, or STEEL)."
+    },
+    "railShape": {
+      "type": "string",
+      "enum": ["VIGNOLES", "HOLLOW", "GROOVED"],
+      "description": "Cross-sectional rail construction form (VIGNOLES solid I-profile, HOLLOW stamped sheet-metal profile, or GROOVED streetcar/tramway rail)."
     },
     "railHeightMm": {
       "type": "number",

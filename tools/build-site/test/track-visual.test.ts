@@ -46,18 +46,17 @@ test("Track Cross-Section & 3D Mesh: all 36 track catalogs resolve to valid SVG 
       assert.match(svg, /^<svg /, item.id);
       assert.doesNotMatch(svg, /NaN|undefined|Infinity/, item.id);
 
+      assert.doesNotMatch(svg, /data-part="rail-code"/, item.id);
+
       if (cat.id === "h0-h0m-tillig-elite" && item.multiGauge) {
         assert.equal((svg.match(/data-part="rail"/g) ?? []).length, 3, item.id);
-        assert.match(svg, /Code 83/, item.id);
       }
       if (cat.id === "h0-maerklin-c") {
         assert.match(svg, /data-part="center-stud"/, item.id);
         assert.match(svg, /data-part="ballast"/, item.id);
-        assert.doesNotMatch(svg, /data-part="rail-code"/, item.id);
       }
       if (cat.id === "n-kato-unitrack") {
         assert.match(svg, /data-part="ballast"/, item.id);
-        assert.match(svg, /Code 80/, item.id);
       }
 
       const stateIdx = item.geometry.states?.length ? 0 : undefined;
@@ -211,4 +210,21 @@ test("all TURNTABLE and TRANSFERTABLE items render valid 2D SVG and finite 3D me
   }
   assert.ok(turntables >= 17, `Expected >= 17 turntables, got ${turntables}`);
   assert.ok(transferTables >= 3, `Expected >= 3 transfer tables, got ${transferTables}`);
+});
+
+test("railProfile consistency across all 36 track catalogs and LGB brass color", () => {
+  const cats = trackCatalogs();
+  assert.equal(cats.length, 36);
+  for (const cat of cats) {
+    if (cat.railProfile !== undefined) {
+      assert.doesNotMatch(cat.railProfile, /\d+[.,]\d+\s*mm/i, `${cat.id}: railProfile must not duplicate mm height`);
+      assert.doesNotMatch(cat.railProfile, /Mittelleiter/i, `${cat.id}: railProfile must not duplicate powerSystem`);
+      if (cat.railCode !== undefined) {
+        assert.ok(cat.railProfile.startsWith(`Code ${cat.railCode}`), `${cat.id}: railProfile '${cat.railProfile}' should start with 'Code ${cat.railCode}'`);
+      }
+    }
+  }
+  const lgb = cats.find((c) => c.id === "g-lgb");
+  assert.ok(lgb);
+  assert.equal(resolveTrackProfile(lgb, lgb.items[0]).railColorHex, "#b88928");
 });

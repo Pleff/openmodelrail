@@ -699,6 +699,9 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       ...(doc.railCode !== undefined
         ? [kvRow("railCode", `Code ${esc(doc.railCode)}`, undefined, true, "track")]
         : []),
+      ...(doc.railProfile && doc.railProfile !== (doc.railCode !== undefined ? `Code ${doc.railCode}` : "")
+        ? [kvRow("railProfile", esc(doc.railProfile), undefined, false, "track")]
+        : []),
       ...(doc.maxFlangeHeightMm !== undefined
         ? [kvRow("maxFlangeHeightMm", `${esc(doc.maxFlangeHeightMm)} mm`, undefined, true, "track")]
         : []),
@@ -755,8 +758,6 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
             ${item.hand ? `<span class="pill">${esc(item.hand)}</span>` : ""}
             ${item.geometry.ports.length === 4 && item.geometry.paths.length === 2 ? `<span class="pill">DOUBLE TRACK</span>` : ""}
             ${certaintyBadge(item.certainty)}
-            ${doc.railProfile ? `<span class="pill">${esc(doc.railProfile)}</span>` : ""}
-            ${doc.buildHeightMm !== undefined ? `<span class="pill">${esc(doc.buildHeightMm)} mm</span>` : ""}
           </div>
         </div>
         <div class="detail-actions">
@@ -768,11 +769,12 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       <div class="svg-box vehicle-preview-box">
         <div class="vehicle-preview-bar">
           <div class="pill-row">
+            <span class="pill pill-mono">${esc(t("badgeGauge"))} ${esc(profile.gaugesMm.join(" / "))} mm</span>
+            ${doc.powerSystem ? `<span class="pill">${esc(doc.powerSystem)}</span>` : ""}
+            ${profile.railCode !== undefined ? `<span class="pill pill-mono">Code ${esc(profile.railCode)}</span>` : doc.railProfile ? `<span class="pill">${esc(doc.railProfile)}</span>` : ""}
+            <span class="pill pill-mono">${esc(t("badgeRail"))} ${profile.exact.railHeight ? "" : "~"}${esc(profile.railHeightMm)} mm</span>
+            <span class="pill pill-mono">${esc(t("badgeBuildHeight"))} ${profile.exact.buildHeight ? "" : "~"}${esc(profile.buildHeightMm)} mm</span>
             <span class="pill ${profile.allExact ? "pill-ok" : ""}">${esc(profile.allExact ? t("crossSectionBadgeExact") : t("crossSectionBadgeEst"))}</span>
-            <span class="pill pill-mono">${esc(profile.gaugesMm.join(" / "))} mm</span>
-            ${profile.railCode !== undefined ? `<span class="pill pill-mono">Code ${esc(profile.railCode)}</span>` : ""}
-            <span class="pill pill-mono">${profile.exact.railHeight ? "" : "~"}${esc(profile.railHeightMm)} mm</span>
-            ${profile.hasCenterStuds ? `<span class="pill">3L-AC</span>` : ""}
           </div>
           <div class="view-toggle" role="group" aria-label="2D / Cross-section / 3D">
             <button type="button" class="view-toggle-btn ${trackPreviewMode === "plan" ? "active" : ""}" data-track-preview-mode="plan">${esc(t("view2dPlan"))}</button>

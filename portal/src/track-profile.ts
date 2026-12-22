@@ -519,12 +519,6 @@ export function renderTrackCrossSectionSvg(
 
   const parts: string[] = [];
 
-  if (profile.railCode !== undefined) {
-    parts.push(
-      `<text data-part="rail-code" x="16" y="24" font-size="12" font-family="ui-monospace,Consolas,monospace" font-weight="700" fill="#1e293b">Code ${profile.railCode}</text>`
-    );
-  }
-
   // Optional clearance envelope overlay (NEM 102 / NMRA RP-7.1) behind rails
   if (env) {
     const poly = env.polygon

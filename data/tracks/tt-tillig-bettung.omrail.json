@@ -1,0 +1,2295 @@
+{
+  "$schema": "../../spec/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "tt-tillig-bettung",
+  "name": "TT – Tillig Bettungsgleis",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Tillig",
+  "scale": "TT",
+  "scaleRatio": 120,
+  "gaugeMm": 12,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "trackSpacingMm": 43,
+  "railCode": 83,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 2.07,
+  "buildHeightMm": 8.6,
+  "ballast": {
+    "integrated": true,
+    "heightMm": 6.5,
+    "widthMm": 30,
+    "note": "Angespritzte Kunststoff-Bettung, grau oder braun mit identischer Geometrie. Bettungshöhe ca. 6,5 mm + 2,07 mm Code-83-Profil ≈ 8,6 mm (Fachhandels-/Praxisangabe; Breite 30 mm angenommen)."
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "UniJoiner-Stecksystem / Tillig-Schienenverbinder Code 83; Isolierverbinder 83952",
+  "features": [
+    "Spur TT (1:120, 12 mm) mit angespritzter Kunststoff-Bettung (grau oder braun) und UniJoiner-Stecksystem",
+    "Neusilber-Vollprofil Code 83 (2,07 mm), Grundraster 166 mm, Parallelgleisabstand 43 mm",
+    "Radien R310, R353, R396 und R346; Weichen 15° (129,5 mm), Pass-Stücke, IBW, Kreuzung und DKW (166 mm)"
+  ],
+  "accessories": {
+    "turnoutDrive": {
+      "article": "83960",
+      "name": "Weichenantrieb Bettungsgleis"
+    },
+    "isolator": {
+      "article": "83952",
+      "name": "Isolierverbinder"
+    },
+    "endCap": {
+      "article": "83961",
+      "name": "Bettungsendstück"
+    }
+  },
+  "sources": {
+    "src-tillig": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "TILLIG Modellbahnen TT-Bettungsgleissystem Produktseiten (837xx / 838xx)",
+      "maker": "TILLIG Modellbahnen GmbH",
+      "url": "https://www.tillig.com/TT_Bettungsgleis.html"
+    }
+  },
+  "items": [
+    {
+      "id": "tt-tillig-bettung:83701",
+      "article": "83701",
+      "name": "Gerade BG1 (166 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 166
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 166,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 166,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 166,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BG1",
+        "brownVariant": "83712"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83702",
+      "article": "83702",
+      "name": "Gerade BG2 (83 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 83
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 83,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 83,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 83,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BG2",
+        "brownVariant": "83713"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83705",
+      "article": "83705",
+      "name": "Gerade BG3 (43 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 43
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 43,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 43,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 43,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BG3",
+        "brownVariant": "83714"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83703",
+      "article": "83703",
+      "name": "Gerade BG4 (41,5 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 41.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 41.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 41.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 41.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BG4",
+        "brownVariant": "83715"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83704",
+      "article": "83704",
+      "name": "Gerade BG5 (36,5 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 36.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 36.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 36.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 36.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BG5",
+        "brownVariant": "83716"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83709",
+      "article": "83709",
+      "name": "Bogen BR11 30° (R 310 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 310,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 155,
+            "y": 41.532125,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 162.31562,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 310
+                },
+                "radiusMm": 310,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BR11",
+        "brownVariant": "83719"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83710",
+      "article": "83710",
+      "name": "Bogen BR12 15° (R 310 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 310,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 80.233904,
+            "y": 10.562994,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 81.15781,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 310
+                },
+                "radiusMm": 310,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BR12",
+        "brownVariant": "83720"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83706",
+      "article": "83706",
+      "name": "Bogen BR21 30° (R 353 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 353,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 176.5,
+            "y": 47.293032,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 184.830368,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 353
+                },
+                "radiusMm": 353,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BR21",
+        "brownVariant": "83717"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83707",
+      "article": "83707",
+      "name": "Bogen BR22 15° (R 353 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 353,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 91.363123,
+            "y": 12.028183,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 92.415184,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 353
+                },
+                "radiusMm": 353,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BR22",
+        "brownVariant": "83718"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83770",
+      "article": "83770",
+      "name": "Bogen BR31 30° (R 396 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 396,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 198,
+            "y": 53.05394,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 207.345115,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 396
+                },
+                "radiusMm": 396,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BR31",
+        "brownVariant": "83780"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83771",
+      "article": "83771",
+      "name": "Bogen BR32 15° (R 396 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 396,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 102.492342,
+            "y": 13.493373,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 103.672558,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 396
+                },
+                "radiusMm": 396,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BR32",
+        "brownVariant": "83781"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83772",
+      "article": "83772",
+      "name": "Bogen BR3 15° (R 346 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 346,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 89.55139,
+            "y": 11.789664,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 90.582588,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 346
+                },
+                "radiusMm": 346,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BR3",
+        "brownVariant": "83782"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83721",
+      "article": "83721",
+      "name": "Pass-Stück BG5 rechts (36,5 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 36.5
+      },
+      "bedCut": {
+        "side": "RIGHT"
+      },
+      "mirrorRef": "tt-tillig-bettung:83722",
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 36.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 36.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 36.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BG5KRE"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83722",
+      "article": "83722",
+      "name": "Pass-Stück BG5 links (36,5 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 36.5
+      },
+      "bedCut": {
+        "side": "LEFT"
+      },
+      "mirrorRef": "tt-tillig-bettung:83721",
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 36.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 36.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 36.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BG5KLE"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83723",
+      "article": "83723",
+      "name": "Pass-Stück BR22 rechts 15° (R 353 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 353,
+        "angleDeg": 15
+      },
+      "bedCut": {
+        "side": "RIGHT"
+      },
+      "mirrorRef": "tt-tillig-bettung:83724",
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 91.363123,
+            "y": 12.028183,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 92.415184,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 353
+                },
+                "radiusMm": 353,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BR22KRE"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83724",
+      "article": "83724",
+      "name": "Pass-Stück BR22 links 15° (R 353 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 353,
+        "angleDeg": 15
+      },
+      "bedCut": {
+        "side": "LEFT"
+      },
+      "mirrorRef": "tt-tillig-bettung:83723",
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 91.363123,
+            "y": 12.028183,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 92.415184,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 353
+                },
+                "radiusMm": 353,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BR22KLE"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83725",
+      "article": "83725",
+      "name": "Pass-Stück BR12/22 rechts 15° (R 353 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 353,
+        "angleDeg": 15
+      },
+      "bedCut": {
+        "side": "RIGHT"
+      },
+      "mirrorRef": "tt-tillig-bettung:83726",
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 91.363123,
+            "y": 12.028183,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 92.415184,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 353
+                },
+                "radiusMm": 353,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BR12-22KRE"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83726",
+      "article": "83726",
+      "name": "Pass-Stück BR12/22 links 15° (R 353 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 353,
+        "angleDeg": 15
+      },
+      "bedCut": {
+        "side": "LEFT"
+      },
+      "mirrorRef": "tt-tillig-bettung:83725",
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 91.363123,
+            "y": 12.028183,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 92.415184,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 353
+                },
+                "radiusMm": 353,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "BR12-22KLE"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83740",
+      "article": "83740",
+      "name": "Anschlussgleis BA1 (166 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 166
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 166,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 166,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 166,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "externalRefs": {
+        "code": "BA1",
+        "brownVariant": "83741"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83801",
+      "article": "83801",
+      "name": "Entkupplungsgleis elektromotorisch (83 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 83
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 83,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 83,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 83,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "UNCOUPLER",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "brownVariant": "83802"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83758",
+      "article": "83758",
+      "name": "Schaltgleis (83 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 83
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 83,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 83,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 83,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "CONTACT"
+      },
+      "externalRefs": {
+        "brownVariant": "83759"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83700",
+      "article": "83700",
+      "name": "Prellbock mit Gleisstück (43 mm)",
+      "kind": "BUFFER",
+      "parametric": {
+        "lengthMm": 43
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "a",
+            "lengthMm": 43,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 43,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "brownVariant": "83711"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83816",
+      "article": "83816",
+      "name": "Weiche rechts Handbetrieb 15° (129,5 mm / R 353 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "tt-tillig-bettung:83817",
+      "parametric": {
+        "lengthMm": 129.5,
+        "radiusMm": 353,
+        "angleDeg": 15,
+        "branchExtensionMm": 36.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 129.5,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 126.619416,
+            "y": -21.475078,
+            "headingDeg": 345
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 129.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 129.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 128.915184,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -353
+                },
+                "radiusMm": 353,
+                "startDeg": 90,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 91.363123,
+                  "y": -12.028183
+                },
+                "end": {
+                  "x": 126.619416,
+                  "y": -21.475078
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "brownVariant": "83820"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83817",
+      "article": "83817",
+      "name": "Weiche links Handbetrieb 15° (129,5 mm / R 353 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "tt-tillig-bettung:83816",
+      "parametric": {
+        "lengthMm": 129.5,
+        "radiusMm": 353,
+        "angleDeg": 15,
+        "branchExtensionMm": 36.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 129.5,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 126.619416,
+            "y": 21.475078,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 129.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 129.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 128.915184,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 353
+                },
+                "radiusMm": 353,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 91.363123,
+                  "y": 12.028183
+                },
+                "end": {
+                  "x": 126.619416,
+                  "y": 21.475078
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "brownVariant": "83821"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83818",
+      "article": "83818",
+      "name": "Weiche rechts elektrisch 15° (129,5 mm / R 353 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "tt-tillig-bettung:83819",
+      "parametric": {
+        "lengthMm": 129.5,
+        "radiusMm": 353,
+        "angleDeg": 15,
+        "branchExtensionMm": 36.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 129.5,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 126.619416,
+            "y": -21.475078,
+            "headingDeg": 345
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 129.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 129.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 128.915184,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -353
+                },
+                "radiusMm": 353,
+                "startDeg": 90,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 91.363123,
+                  "y": -12.028183
+                },
+                "end": {
+                  "x": 126.619416,
+                  "y": -21.475078
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83819",
+      "article": "83819",
+      "name": "Weiche links elektrisch 15° (129,5 mm / R 353 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "tt-tillig-bettung:83818",
+      "parametric": {
+        "lengthMm": 129.5,
+        "radiusMm": 353,
+        "angleDeg": 15,
+        "branchExtensionMm": 36.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 129.5,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 126.619416,
+            "y": 21.475078,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 129.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 129.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 128.915184,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 353
+                },
+                "radiusMm": 353,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 91.363123,
+                  "y": 12.028183
+                },
+                "end": {
+                  "x": 126.619416,
+                  "y": 21.475078
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83861",
+      "article": "83861",
+      "name": "Innenbogenweiche IBW rechts R310 / R631",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "tt-tillig-bettung:83862",
+      "parametric": {
+        "radiusMm": 310,
+        "angleDeg": 30,
+        "outerRadiusMm": 631,
+        "outerAngleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 163.314817,
+            "y": -21.500804,
+            "headingDeg": 345
+          },
+          {
+            "id": "c",
+            "x": 155,
+            "y": -41.532125,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 165.195414,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -631
+                },
+                "radiusMm": 631,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 162.31562,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -310
+                },
+                "radiusMm": 310,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "code": "IBW-R",
+        "brownVariant": "83863"
+      },
+      "note": "Abzweiggeometrie (innen R 310 mm / 30°, außen R 631 mm / 15°) auf Tillig-Katalogangaben abgeleitet.",
+      "src": "src-tillig",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83862",
+      "article": "83862",
+      "name": "Innenbogenweiche IBW links R310 / R631",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "tt-tillig-bettung:83861",
+      "parametric": {
+        "radiusMm": 310,
+        "angleDeg": 30,
+        "outerRadiusMm": 631,
+        "outerAngleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 163.314817,
+            "y": 21.500804,
+            "headingDeg": 15
+          },
+          {
+            "id": "c",
+            "x": 155,
+            "y": 41.532125,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 165.195414,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 631
+                },
+                "radiusMm": 631,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 162.31562,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 310
+                },
+                "radiusMm": 310,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "code": "IBW-L",
+        "brownVariant": "83864"
+      },
+      "note": "Abzweiggeometrie (innen R 310 mm / 30°, außen R 631 mm / 15°) auf Tillig-Katalogangaben abgeleitet.",
+      "src": "src-tillig",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83760",
+      "article": "83760",
+      "name": "Kreuzung 15° (166 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 166,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 166,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.828156,
+            "y": -21.481981,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 163.171844,
+            "y": 21.481981,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 166,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 166,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 166,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.828156,
+                  "y": -21.481981
+                },
+                "end": {
+                  "x": 163.171844,
+                  "y": 21.481981
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "brownVariant": "83761"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83792",
+      "article": "83792",
+      "name": "Doppelkreuzungsweiche ohne Antrieb 15° (166 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 166,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 166,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.828156,
+            "y": -21.481981,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 163.171844,
+            "y": 21.481981,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 166,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 166,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 166,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.828156,
+                  "y": -21.481981
+                },
+                "end": {
+                  "x": 163.171844,
+                  "y": 21.481981
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 165.050793,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 630.447591
+                },
+                "radiusMm": 630.447591,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 165.050793,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 166,
+                  "y": -630.447591
+                },
+                "radiusMm": 630.447591,
+                "startDeg": 105,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "externalRefs": {
+        "brownVariant": "83793"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-tillig-bettung:83790",
+      "article": "83790",
+      "name": "Doppelkreuzungsweiche mit Antrieb 15° (166 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 166,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 166,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.828156,
+            "y": -21.481981,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 163.171844,
+            "y": 21.481981,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 166,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 166,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 166,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.828156,
+                  "y": -21.481981
+                },
+                "end": {
+                  "x": 163.171844,
+                  "y": 21.481981
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 165.050793,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 630.447591
+                },
+                "radiusMm": 630.447591,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 165.050793,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 166,
+                  "y": -630.447591
+                },
+                "radiusMm": 630.447591,
+                "startDeg": 105,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "externalRefs": {
+        "brownVariant": "83791"
+      },
+      "src": "src-tillig",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

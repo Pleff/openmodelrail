@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/compatibility.schema.json",
+  "omrail": "0.1.0",
+  "kind": "track-compatibility",
+  "id": "tt-compatibility",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "note": "Verträglichkeit der TT-Gleissysteme (gilt in beide Richtungen). compatibility: DIRECT = Standard-Schienenverbinder, ADAPTER = Übergangsgleis bzw. -verbinder nötig, INCOMPATIBLE = nicht mischbar.",
+  "pairs": [
+    {
+      "systemA": "tt-tillig-bettung",
+      "systemB": "tt-tillig-modellgleis",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterNote": "Bettung am Übergang entfernen oder Modellgleis um ca. 6,5 mm unterfüttern; Standard-Schienenverbinder Code 83",
+      "note": "Beide Spur TT (12 mm, 2L-DC) mit identischem Neusilber-Profil Code 83 (2,07 mm) und 43 mm Gleisabstand; Höhenausgleich zur angespritzten Bettung nötig."
+    }
+  ]
+}

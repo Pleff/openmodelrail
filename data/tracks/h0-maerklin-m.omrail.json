@@ -1,10 +1,10 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.1",
+  "revision": "2026.12.2",
   "kind": "track-system",
   "id": "h0-maerklin-m",
-  "name": "H0 – Märklin M-Gleis (Pilot-Kernbestand)",
+  "name": "H0 – Märklin M-Gleis",
   "lang": "de",
   "license": "CC0-1.0",
   "maker": "Märklin",
@@ -27,7 +27,7 @@
   "features": [
     "Historisches Märklin H0 Dreileiter-Metallgleis mit integrierter Bettung",
     "Normalkreis R1 = 360 mm, Parallelkreis R2 = 437,4 mm (Parallelabstand 77,4 mm)",
-    "Pilot-Kernbestand (10 belegte Artikel); Weichenpaar 5202 ist über die Einzelartikel 5203/5204 abgebildet"
+    "Umfangreicher M-Gleis-Bestand (Normalkreis R1, Parallelkreis R2, Industriekreis R0, Weichen, Bogenweichen, Kreuzungen, DKW, Dreiwegweiche, Funktionsgleise, Brücken, Drehscheibe & Schiebebühne); Weichenpaare 5117/5137/5140/5202/5221 sind über die Einzelartikel abgebildet"
   ],
   "sources": {
     "maerklin-5106": {
@@ -123,6 +123,14 @@
       "title": "Märklin H0 M-Gleis Drehscheibe 7186 & Schiebebühne 7294",
       "maker": "Gebr. Märklin & Cie. GmbH",
       "date": "2026-12-22",
+      "url": "https://www.maerklin.de/"
+    },
+    "maerklin-catalog-m": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "maker": "Märklin",
+      "date": "2026-12-22",
+      "title": "Märklin H0 M-Gleis Produktdatenbank & Gesamtprogramm (bis 2001)",
       "url": "https://www.maerklin.de/"
     }
   },
@@ -1253,6 +1261,2740 @@
       "src": "src-mrkln-m-tt",
       "certainty": "ASSUMED",
       "note": "Brückenlänge 288 mm, Außenmaß 360 × 420 mm, Gleisabstand ca. 77,4 mm (M-Gleis-Raster); exakte Positionen der versetzten Gegengleise angenähert."
+    },
+    {
+      "id": "h0-maerklin-m:5107",
+      "article": "5107",
+      "name": "Gerade 1/2 (90 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 90,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 90,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 90,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "xtrackcad": "5107"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5108",
+      "article": "5108",
+      "name": "Gerade 1/4 (45 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 45,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 45,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 45,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "xtrackcad": "5108"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5109",
+      "article": "5109",
+      "name": "Gerade 3/16 (33,5 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 33.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 33.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 33.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 33.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "xtrackcad": "5109"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5110",
+      "article": "5110",
+      "name": "Gerade 1/8 (22,5 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 22.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 22.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 22.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "xtrackcad": "5110"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5129",
+      "article": "5129",
+      "name": "Ausgleichsgerade (70 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 70
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 70,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 70,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 70,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "xtrackcad": "5129"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5208",
+      "article": "5208",
+      "name": "Ausgleichsgerade (8 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 8
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 8,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "xtrackcad": "5208"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5210",
+      "article": "5210",
+      "name": "Ausgleichsgerade (16 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 16
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 16,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 16,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "xtrackcad": "5210"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5120",
+      "article": "5120",
+      "name": "Gebogenes Gleis Industriekreis R0 45° (286 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 286,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 202.232539,
+            "y": 83.767461,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 224.623875,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 286
+                },
+                "radiusMm": 286,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "xtrackcad": "5120"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5118",
+      "article": "5118",
+      "name": "Weiche links Normalkreis 30° (180 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-maerklin-m:5119",
+      "parametric": {
+        "lengthMm": 180,
+        "branchRadiusMm": 360,
+        "branchAngleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 180,
+            "y": 48.230855,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 188.495559,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 360
+                },
+                "radiusMm": 360,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "legacySet": "5117",
+        "xtrackcad": "5118"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5119",
+      "article": "5119",
+      "name": "Weiche rechts Normalkreis 30° (180 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-maerklin-m:5118",
+      "parametric": {
+        "lengthMm": 180,
+        "branchRadiusMm": 360,
+        "branchAngleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 180,
+            "y": -48.230855,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 188.495559,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -360
+                },
+                "radiusMm": 360,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "legacySet": "5117",
+        "xtrackcad": "5119"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5138",
+      "article": "5138",
+      "name": "Weiche links Normalkreis 22° 30' (180 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-maerklin-m:5139",
+      "parametric": {
+        "lengthMm": 180,
+        "branchRadiusMm": 360,
+        "branchAngleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 137.766036,
+            "y": 27.403368,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 141.371669,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 360
+                },
+                "radiusMm": 360,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "legacySet": "5137",
+        "xtrackcad": "5138"
+      },
+      "note": "Verkürzter Weichenbogen 22° 30'; mit beiliegendem Ausgleichsbogen 5102 (7° 30') auf 30° ergänzbar.",
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5139",
+      "article": "5139",
+      "name": "Weiche rechts Normalkreis 22° 30' (180 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-maerklin-m:5138",
+      "parametric": {
+        "lengthMm": 180,
+        "branchRadiusMm": 360,
+        "branchAngleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 137.766036,
+            "y": -27.403368,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 141.371669,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -360
+                },
+                "radiusMm": 360,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "legacySet": "5137",
+        "xtrackcad": "5139"
+      },
+      "note": "Verkürzter Weichenbogen 22° 30'; mit beiliegendem Ausgleichsbogen 5102 (7° 30') auf 30° ergänzbar.",
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5141",
+      "article": "5141",
+      "name": "Bogenweiche links Normalkreis 30° (R 360 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-maerklin-m:5142",
+      "parametric": {
+        "radiusMm": 360,
+        "angleDeg": 30,
+        "branchRadiusMm": 360,
+        "branchAngleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 48.230855,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 257.4,
+            "y": 48.230855,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 188.495559,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 360
+                },
+                "radiusMm": 360,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 265.895559,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 77.4,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 77.4,
+                  "y": 360
+                },
+                "radiusMm": 360,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "inner",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "outer",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "legacySet": "5140",
+        "xtrackcad": "5141"
+      },
+      "note": "Innenbogen R 360 mm / 30°, Außenstrang 77,4 mm gerade + R 360 mm / 30° für den Normalkreis-Parallelabstand 77,4 mm.",
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5142",
+      "article": "5142",
+      "name": "Bogenweiche rechts Normalkreis 30° (R 360 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-maerklin-m:5141",
+      "parametric": {
+        "radiusMm": 360,
+        "angleDeg": 30,
+        "branchRadiusMm": 360,
+        "branchAngleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": -48.230855,
+            "headingDeg": 330
+          },
+          {
+            "id": "c",
+            "x": 257.4,
+            "y": -48.230855,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 188.495559,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -360
+                },
+                "radiusMm": 360,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 265.895559,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 77.4,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 77.4,
+                  "y": -360
+                },
+                "radiusMm": 360,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "inner",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "outer",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "legacySet": "5140",
+        "xtrackcad": "5142"
+      },
+      "note": "Innenbogen R 360 mm / 30°, Außenstrang 77,4 mm gerade + R 360 mm / 30° für den Normalkreis-Parallelabstand 77,4 mm.",
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5222",
+      "article": "5222",
+      "name": "Handweiche links Parallelkreis 24° 17' (180 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-maerklin-m:5223",
+      "parametric": {
+        "lengthMm": 180,
+        "radiusMm": 437.4,
+        "angleDeg": 24.283333
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 179.880409,
+            "y": 38.699864,
+            "headingDeg": 24.283333
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 185.380668,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 437.4
+                },
+                "radiusMm": 437.4,
+                "startDeg": -90,
+                "sweepDeg": 24.283333
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "NONE"
+      },
+      "externalRefs": {
+        "legacySet": "5221"
+      },
+      "note": "Manuelle Ausführung von 5203; Teil des Handweichenpaars 5221.",
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5223",
+      "article": "5223",
+      "name": "Handweiche rechts Parallelkreis 24° 17' (180 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-maerklin-m:5222",
+      "parametric": {
+        "lengthMm": 180,
+        "radiusMm": 437.4,
+        "angleDeg": 24.283333
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 179.880409,
+            "y": -38.699864,
+            "headingDeg": 335.716667
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 185.380668,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -437.4
+                },
+                "radiusMm": 437.4,
+                "startDeg": 90,
+                "sweepDeg": -24.283333
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "NONE"
+      },
+      "externalRefs": {
+        "legacySet": "5221"
+      },
+      "note": "Manuelle Ausführung von 5204; Teil des Handweichenpaars 5221.",
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5114",
+      "article": "5114",
+      "name": "Kreuzung Normalkreis 30° (193 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 193,
+        "crossingAngleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 193,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 12.928549,
+            "y": -48.25,
+            "headingDeg": 210
+          },
+          {
+            "id": "d",
+            "x": 180.071451,
+            "y": 48.25,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 193,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 193,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 193,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 12.928549,
+                  "y": -48.25
+                },
+                "end": {
+                  "x": 180.071451,
+                  "y": 48.25
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "xtrackcad": "5114"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5215",
+      "article": "5215",
+      "name": "Kreuzung Parallelkreis 24° 17' (180 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 180,
+        "crossingAngleDeg": 24.283333
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 7.962935,
+            "y": -37.01243,
+            "headingDeg": 204.283333
+          },
+          {
+            "id": "d",
+            "x": 172.037065,
+            "y": 37.01243,
+            "headingDeg": 24.283333
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 7.962935,
+                  "y": -37.01243
+                },
+                "end": {
+                  "x": 172.037065,
+                  "y": 37.01243
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "xtrackcad": "5215"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5211",
+      "article": "5211",
+      "name": "Kreuzung Parallelkreis 48° 30' (98 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 98,
+        "crossingAngleDeg": 48.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 98,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 16.531618,
+            "y": -36.69883,
+            "headingDeg": 228.5
+          },
+          {
+            "id": "d",
+            "x": 81.468382,
+            "y": 36.69883,
+            "headingDeg": 48.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 98,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 98,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 98,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.531618,
+                  "y": -36.69883
+                },
+                "end": {
+                  "x": 81.468382,
+                  "y": 36.69883
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "xtrackcad": "5211"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5128",
+      "article": "5128",
+      "name": "Doppelkreuzungsweiche Normalkreis 30° (193 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 193,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 193,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 12.928549,
+            "y": -48.25,
+            "headingDeg": 210
+          },
+          {
+            "id": "d",
+            "x": 180.071451,
+            "y": 48.25,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 193,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 193,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 193,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 12.928549,
+                  "y": -48.25
+                },
+                "end": {
+                  "x": 180.071451,
+                  "y": 48.25
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 188.570383,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 360.142903
+                },
+                "radiusMm": 360.142903,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 188.570383,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 193,
+                  "y": -360.142903
+                },
+                "radiusMm": 360.142903,
+                "startDeg": 120,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "xtrackcad": "5128"
+      },
+      "note": "Länge 193 mm, Kreuzungswinkel 30° (Normalkreis); Bögen innerhalb der DKW als Einzelkreisbögen angenähert.",
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5207",
+      "article": "5207",
+      "name": "Doppelkreuzungsweiche Parallelkreis 24° 17' (180 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 180,
+        "angleDeg": 24.283333
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 7.962935,
+            "y": -37.01243,
+            "headingDeg": 204.283333
+          },
+          {
+            "id": "d",
+            "x": 172.037065,
+            "y": 37.01243,
+            "headingDeg": 24.283333
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 7.962935,
+                  "y": -37.01243
+                },
+                "end": {
+                  "x": 172.037065,
+                  "y": 37.01243
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 177.297496,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 418.328004
+                },
+                "radiusMm": 418.328004,
+                "startDeg": -90,
+                "sweepDeg": 24.283333
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 177.297496,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 180,
+                  "y": -418.328004
+                },
+                "radiusMm": 418.328004,
+                "startDeg": 114.283333,
+                "sweepDeg": -24.283333
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "xtrackcad": "5207"
+      },
+      "note": "Länge 180 mm, Kreuzungswinkel 24° 17' (Parallelkreis); Bögen innerhalb der DKW als Einzelkreisbögen angenähert.",
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5214",
+      "article": "5214",
+      "name": "Dreiwegweiche Parallelkreis 24° 17' (180 mm, R 437,4 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 180,
+        "branchRadiusMm": 437.4,
+        "branchAngleDeg": 24.283333
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 179.880409,
+            "y": 38.699864,
+            "headingDeg": 24.283333
+          },
+          {
+            "id": "d",
+            "x": 179.880409,
+            "y": -38.699864,
+            "headingDeg": 335.716667
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 185.380668,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 437.4
+                },
+                "radiusMm": 437.4,
+                "startDeg": -90,
+                "sweepDeg": 24.283333
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 185.380668,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -437.4
+                },
+                "radiusMm": 437.4,
+                "startDeg": 90,
+                "sweepDeg": -24.283333
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "left",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "right",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "externalRefs": {
+        "xtrackcad": "5214"
+      },
+      "note": "Symmetrische Dreiwegweiche mit zwei elektromagnetischen Antrieben; Abzweige entsprechen Bogen 5206 (R 437,4 mm, 24° 17').",
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5111",
+      "article": "5111",
+      "name": "Anschlussgleis gerade 1/1 (180 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 180
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "externalRefs": {
+        "xtrackcad": "5111"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5131",
+      "article": "5131",
+      "name": "Anschlussgleis gerade 1/1 mit Entstörkondensator (180 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 180
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "externalRefs": {
+        "xtrackcad": "5131"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5103",
+      "article": "5103",
+      "name": "Anschlussgleis gebogen Normalkreis R1 30° (360 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 360,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 48.230855,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 188.495559,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 360
+                },
+                "radiusMm": 360,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "externalRefs": {
+        "xtrackcad": "5103"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5112",
+      "article": "5112",
+      "name": "Entkupplungsgleis gerade 1/2 (90 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 90,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 90,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 90,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "UNCOUPLER",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "xtrackcad": "5112"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5146",
+      "article": "5146",
+      "name": "Schaltgleis gerade 1/2 (90 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 90,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 90,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 90,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "CONTACT"
+      },
+      "externalRefs": {
+        "xtrackcad": "5146"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5147",
+      "article": "5147",
+      "name": "Schaltgleis gebogen Normalkreis R1 15° (360 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 360,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 93.174856,
+            "y": 12.266703,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 94.24778,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 360
+                },
+                "radiusMm": 360,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "CONTACT"
+      },
+      "externalRefs": {
+        "xtrackcad": "5147"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5213",
+      "article": "5213",
+      "name": "Schaltgleis gebogen Parallelkreis R2 15° (437,4 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 437.4,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 113.20745,
+            "y": 14.904044,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 114.511052,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 437.4
+                },
+                "radiusMm": 437.4,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "CONTACT"
+      },
+      "externalRefs": {
+        "xtrackcad": "5213"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5115",
+      "article": "5115",
+      "name": "Kontaktgleis gerade 1/1 (180 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 180
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "CONTACT"
+      },
+      "externalRefs": {
+        "xtrackcad": "5115"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:5116",
+      "article": "5116",
+      "name": "Kontaktgleis gebogen Normalkreis R1 30° (360 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 360,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 48.230855,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 188.495559,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 360
+                },
+                "radiusMm": 360,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "CONTACT"
+      },
+      "externalRefs": {
+        "xtrackcad": "5116"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:7190",
+      "article": "7190",
+      "name": "Prellbock (70 mm)",
+      "kind": "BUFFER",
+      "parametric": {
+        "lengthMm": 70
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "a",
+            "lengthMm": 70,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 70,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "xtrackcad": "7190"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:7191",
+      "article": "7191",
+      "name": "Prellbock beleuchtet (70 mm)",
+      "kind": "BUFFER",
+      "parametric": {
+        "lengthMm": 70
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "a",
+            "lengthMm": 70,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 70,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "xtrackcad": "7191"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:7161",
+      "article": "7161",
+      "name": "Blechträgerbrücke gerade (180 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 180
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "structure": {
+        "kind": "GIRDER_BRIDGE"
+      },
+      "externalRefs": {
+        "xtrackcad": "7161"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:7162",
+      "article": "7162",
+      "name": "Gitterbrücke gerade (180 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 180
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "structure": {
+        "kind": "TRUSS_BRIDGE"
+      },
+      "externalRefs": {
+        "xtrackcad": "7162"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:7163",
+      "article": "7163",
+      "name": "Große Bogenbrücke gerade (360 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 360
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 360,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 360,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 360,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "structure": {
+        "kind": "TRUSS_BRIDGE"
+      },
+      "externalRefs": {
+        "xtrackcad": "7163"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:7167",
+      "article": "7167",
+      "name": "Brücken-Auffahrtgleis gebogen Normalkreis R1 30° (360 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 360,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 48.230855,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 188.495559,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 360
+                },
+                "radiusMm": 360,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "structure": {
+        "kind": "DECK_BRIDGE"
+      },
+      "externalRefs": {
+        "xtrackcad": "7167"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-maerklin-m:7168",
+      "article": "7168",
+      "name": "Brücken-Auffahrtgleis gerade (180 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 180
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "structure": {
+        "kind": "DECK_BRIDGE"
+      },
+      "externalRefs": {
+        "xtrackcad": "7168"
+      },
+      "src": "maerklin-catalog-m",
+      "certainty": "CONFIRMED"
     }
   ]
 }

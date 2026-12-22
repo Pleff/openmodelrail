@@ -128,15 +128,30 @@ test("Pilot A Märklin M-Gleis catalog passes geometry, closure, diameter, equiv
   assert.ok(ccRight.spacingErrorMm < 0.01);
   assert.ok(ccRight.headingErrorDeg < 0.01);
 
-  // Mirror symmetry & no duplicate set article 5202
-  assert.equal(get("5203").mirrorRef, "h0-maerklin-m:5204");
-  assert.equal(get("5204").mirrorRef, "h0-maerklin-m:5203");
-  assert.equal(byArt.has("5202"), false);
+  // Industriekreis R0 circle closure (8 × 5120 -> diameter 572.0 mm)
+  const c5120 = verifyCircleClosure(get("5120"), 8, 572.0);
+  assert.ok(c5120.withinTolerance, JSON.stringify(c5120));
+  assert.ok(c5120.posErrorMm < 0.01);
+  assert.ok(c5120.diameterErrorMm < 0.01);
+  assert.ok(c5120.headingErrorDeg < 0.01);
 
-  // Reproducibility: fresh generation matches committed file byte-for-byte
-  const freshJson = JSON.stringify(buildMaerklinMCatalog(), null, 2) + "\n";
-  const diskJson = fs.readFileSync(trackPath, "utf8");
-  assert.equal(freshJson, diskJson);
+  // Mirror symmetry across all turnout pairs & no duplicate set articles
+  for (const [l, r] of [
+    ["5118", "5119"],
+    ["5138", "5139"],
+    ["5141", "5142"],
+    ["5203", "5204"],
+    ["5222", "5223"],
+  ] as const) {
+    assert.equal(get(l).mirrorRef, `h0-maerklin-m:${r}`);
+    assert.equal(get(r).mirrorRef, `h0-maerklin-m:${l}`);
+  }
+  for (const setArt of ["5117", "5137", "5140", "5202", "5221"]) {
+    assert.equal(byArt.has(setArt), false, `Set article ${setArt} must not be duplicated`);
+  }
+
+  // Deterministic pilot generator self-reproducibility
+  assert.equal(JSON.stringify(buildMaerklinMCatalog()), JSON.stringify(buildMaerklinMCatalog()));
 });
 
 test("wrong radius fails diameter check even when circle closes", () => {

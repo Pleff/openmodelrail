@@ -1,3 +1,4 @@
+import { buildVehicleMesh } from "../../../portal/src/vehicle3d.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -681,6 +682,70 @@ test("DQ-20: BR 52 tender geometry, deflectors and reconstruction survive visual
       if (number === "39532") assert.equal(visual.livery.body, "#373b3e");
       if (id === "rail-plus:150-y") assert.equal(visual.livery.stripe, "#b02621");
       assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, article.id);
+    }
+  }
+});
+
+test("DQ-VISUAL-01: every catalog prototype resolves to finite SVG and mesh geometry", () => {
+  for (const p of catalogs("prototypes").flatMap(c => c.prototypes)) {
+    assert.ok(p.appearance?.bodyStyle && p.livery?.body && p.silhouette?.bodyPath, p.id);
+    const v = resolveVehicleVisual({ prototype: p });
+    assert.ok(v.isPrototypeSpecific, p.id);
+    const svg = renderVehicleElevationSvg(v);
+    assert.doesNotMatch(svg, /NaN|undefined|Infinity|(?:width|height|r)="-/, p.id);
+    const { mesh } = buildVehicleMesh(v);
+    assert.ok(mesh.pos.length > 0 && mesh.pos.length % 9 === 0, p.id);
+    assert.equal(mesh.pos.length, mesh.nrm.length, p.id);
+    assert.equal(mesh.pos.length, mesh.col.length, p.id);
+    assert.equal(mesh.pos.length, mesh.spec.length * 3, p.id);
+    for (const values of [mesh.pos, mesh.nrm, mesh.col, mesh.spec]) {
+      assert.ok(values.every(Number.isFinite), p.id);
+    }
+  }
+});
+
+test("DQ-VISUAL-01: removing a variant feature changes the drawing and the mesh", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const fields = ["tenderCab", "tenderFrame", "chimneyStyle", "feedwaterHeater", "fuel",
+    "frostProtection", "streamlined", "boxpok", "domeCover", "highDeflectors", "waterTankCutout",
+    "pantographStyles", "collectorWidths", "exhaustHoods", "roofFans", "roofAC", "cabLayout", "articulated"];
+  const exercised = new Set<string>();
+  for (const p of prototypes) {
+    for (const field of fields) {
+      const plain = structuredClone(p);
+      const target = field in plain.appearance ? plain.appearance : plain.appearance.steam;
+      if (!target || !(field in target)) continue;
+      delete target[field];
+      const original = resolveVehicleVisual({ prototype: p });
+      const reduced = resolveVehicleVisual({ prototype: plain });
+      const draw = (v: typeof original) => renderVehicleElevationSvg(v)
+        .replace(/omr-ev-\d+/g, "id").replace(/ data-part="[^"]*"/g, "");
+      const message = p.id + " " + field;
+      assert.ok(draw(original) !== draw(reduced), message);
+      const a = buildVehicleMesh(original).mesh.pos, b = buildVehicleMesh(reduced).mesh.pos;
+      assert.ok(a.length !== b.length || a.some((x, i) => x !== b[i]), message);
+      exercised.add(field);
+    }
+  }
+  assert.deepEqual(exercised, new Set(fields));
+});
+
+test("DQ-VISUAL-01: the ÖBB tender cabin has its own windows and rises above the bunker", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const articles = catalogs("vehicles").flatMap(c => c.articles);
+  for (const number of ["715212", "715292", "39533"]) {
+    const article = articles.find(a => a.article === number);
+    const unit = article.units[0];
+    const prototype = prototypes.find(p => p.id === unit.prototypeRef);
+    const v = resolveVehicleVisual({ prototype, unit, article });
+    const cab = number !== "39533";
+    assert.equal(/data-part="tender-cab"[^]*?<\/g>/.test(renderVehicleElevationSvg(v)), cab, number);
+    const xyz = buildVehicleMesh(v).mesh.pos;
+    const length = v.lengthMm / 1000;
+    for (const sign of [-1, 1]) {
+      const raisedSide = xyz.some((x, i) => i % 3 === 0 && x < -length * 0.26 && x > -length * 0.43
+        && xyz[i + 1] * sign > 1.4 && xyz[i + 2] > 4);
+      assert.equal(raisedSide, cab, number);
     }
   }
 });

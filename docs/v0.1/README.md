@@ -16,6 +16,7 @@
 | **[3. Digital Hardware & Signals](digital.md)** | Decoders & CVs (with bitmasks), occupancy feedback modules, signal systems & aspects, command stations | [`digital-hardware.schema.json`](../../spec/v0.1/digital-hardware.schema.json) |
 | **[4. Layout Exchange](layouts.md)** | Modular `profiles`, `customTracks`, placed tracks & connections, digital layer (blocks/signals/routes), trains, scenery | [`layout.schema.json`](../../spec/v0.1/layout.schema.json) |
 | **[5. Prototypes & Silhouettes](prototypes.md)** | Scale-free real-world classes, `axleFormula`, `lengthMm`, `vmaxKmh`, `silhouette` side profiles, `prototypeRef` override rule | [`prototype-catalog.schema.json`](../../spec/v0.1/prototype-catalog.schema.json) |
+| **[Vehicle Appearance Details](vehicle-appearance.md)** | Optional 2D/3D detail fields in `appearance` and `appearance.steam` (tender cabins, chimneys, pantographs, roof fittings) | [`common.schema.json`](../../spec/v0.1/common.schema.json) |
 
 All fenced ```` ```json omrail-example ```` blocks in these chapters are **automatically validated** by `tools/validate` on every commit.
 

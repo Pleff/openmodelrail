@@ -39,6 +39,17 @@ export interface SteamDetails {
   windDeflectors?: "NONE" | "WAGNER" | "WITTE";
   domes?: number;
   tenderStyle?: "NONE" | "BOX" | "TUB";
+  tenderCab?: boolean;
+  tenderFrame?: "BOGIES" | "RIGID";
+  fuel?: "COAL" | "OIL";
+  chimneyStyle?: "STANDARD" | "GIESL";
+  feedwaterHeater?: "NONE" | "MIXING";
+  waterTankCutout?: "NONE" | "SHORT" | "LONG";
+  frostProtection?: boolean;
+  streamlined?: boolean;
+  domeCover?: boolean;
+  highDeflectors?: boolean;
+  boxpok?: boolean;
   locoFraction?: number;
 }
 
@@ -48,6 +59,13 @@ export interface VehicleAppearance {
   heightMm?: number;
   frontSlope?: number;
   splitHeight?: number;
+  cabLayout?: "FRONT" | "BOTH_ENDS";
+  articulated?: boolean;
+  roofAC?: boolean;
+  collectorWidths?: ("NARROW" | "WIDE")[];
+  pantographStyles?: ("DIAMOND" | "SINGLE_ARM")[];
+  exhaustHoods?: "PAIRED" | "OFFSET" | "SEPARATE" | "TURBINE";
+  roofFans?: "TWIN" | "LARGE";
   pantographs?: number[];
   pantographStyle?: "DIAMOND" | "SINGLE_ARM";
   windows?: Span01[];
@@ -55,6 +73,15 @@ export interface VehicleAppearance {
   bogies?: Span01[];
   wheels?: AppearanceWheel[];
   steam?: SteamDetails;
+}
+
+// Roof positions along the vehicle. Paired exhausts overlap in side elevation.
+export function roofFittings(app: VehicleAppearance) {
+  const fans = app.roofFans === "LARGE" ? [0.31] : app.roofFans === "TWIN" ? [0.26, 0.36] : [];
+  const hoods = app.exhaustHoods === "OFFSET" ? [0.51, 0.61]
+    : app.exhaustHoods === "SEPARATE" ? [0.35, 0.59]
+    : app.exhaustHoods === "PAIRED" ? [0.56, 0.56] : [];
+  return { fans, hoods };
 }
 
 export interface ResolvedVehicleVisual {

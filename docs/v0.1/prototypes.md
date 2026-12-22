@@ -84,7 +84,7 @@ Every `silhouette` uses a minimal, livery-tintable SVG coordinate frame:
 
 ### Parametric `appearance` (`appearanceSpec`) — 2D & 3D Ready
 
-Instead of flat monochrome vectors, prototypes can describe their **real-world proportions and styling cues** in a compact parametric model usable for both shaded 2D technical side elevations and procedural 3D models. All longitudinal positions (`pos`, interval bounds) are normalized to `[0..1]` (`0` = front buffer, `1` = rear buffer).
+Instead of flat monochrome vectors, prototypes can describe their **real-world proportions and styling cues** in a compact parametric model usable for both shaded 2D technical side elevations and procedural 3D models. All longitudinal positions (`pos`, interval bounds) are normalized to `[0..1]` (`0` = front buffer, `1` = rear buffer). See [Vehicle Appearance Details](vehicle-appearance.md) for the extended optional steam, roof, and pantograph variant fields.
 
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |

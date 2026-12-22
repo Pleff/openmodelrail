@@ -11,6 +11,7 @@ Dieses Dokument bietet einen kompakten deutschen Einstieg in das offene Austausc
 * **[3. Digital-Hardware & Signale](digital.md)** – Decoder & CVs (mit Bitmasken), Rückmelder, Signalsysteme & Zentralen
 * **[4. Anlagenaustausch](layouts.md)** – Profile (`topology`, `digital`, `rolling-stock`, `scenery`, `construction`), Höhenmodell (`levels`, `heightPoints`, `portHeightsMm`), Gruppen (`groups`), Verbindungen, Blöcke, Signale, Fahrstraßen, Züge & universelle Szenerie (`terrain` mit `contours`/`heightGrid`, `buildings`, `roads`, `areas`)
 * **[5. Vorbilddaten & Silhouetten](prototypes.md)** – Maßstabsunabhängige Vorbild-Baureihen (`axleFormula`, LüP, Vmax, Leistung, Baujahre), abstrakte SVG-Seitenansichten & `prototypeRef`-Verknüpfung (Modell überschreibt Vorbild)
+* **[Fahrzeug-Details (2D/3D-Appearance)](vehicle-appearance.md)** – Optionale Detailfelder in `appearance` und `appearance.steam` (Kabinentender, Schornstein, Stromabnehmer, Dachlüfter usw.)
 
 > Alle ```` ```json omrail-example ````-Blöcke in den englischen Kapiteln werden bei jedem Commit automatisch durch `tools/validate` gegen die JSON Schemas in [`spec/v0.1/`](../../spec/v0.1/) und die Geometrie-Invarianten geprüft.
 

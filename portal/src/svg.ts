@@ -1,4 +1,5 @@
 import {
+  roofFittings,
   resolveVehicleVisual,
   type AppearanceWheel,
   type ResolvedVehicleVisual,
@@ -784,7 +785,7 @@ function drawBogie(xa: number, xb: number, topY: number, railY: number, chassisC
   ].join("");
 }
 
-function drawPantograph(cx: number, roofY: number, style: "DIAMOND" | "SINGLE_ARM", raised: boolean): string {
+function drawPantograph(cx: number, roofY: number, style: "DIAMOND" | "SINGLE_ARM", raised: boolean, width?: "NARROW" | "WIDE"): string {
   const h = raised ? 12.5 : 4.2;
   const topY = roofY - h;
   const col = "#b91c1c";
@@ -809,9 +810,10 @@ function drawPantograph(cx: number, roofY: number, style: "DIAMOND" | "SINGLE_AR
       `<line x1="${fmt(cx + 1)}" y1="${fmt(roofY - 1.6)}" x2="${fmt(kneeX - 1.5)}" y2="${fmt(midY)}" stroke="${col}" stroke-width="0.65" opacity="0.7"/>`
     );
   }
-  // Collector pan
+  // Exaggerate the transverse width difference in side elevation.
+  const half = width === "WIDE" ? 10 : width === "NARROW" ? 7 : 8.5;
   parts.push(
-    `<path d="M ${fmt(cx - 8.5)} ${fmt(topY + 0.8)} L ${fmt(cx - 6.8)} ${fmt(topY)} L ${fmt(cx + 6.8)} ${fmt(topY)} L ${fmt(cx + 8.5)} ${fmt(topY + 0.8)}" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round"/>`
+    `<path d="M ${fmt(cx - half)} ${fmt(topY + 0.8)} L ${fmt(cx - half + 1.7)} ${fmt(topY)} L ${fmt(cx + half - 1.7)} ${fmt(topY)} L ${fmt(cx + half)} ${fmt(topY + 0.8)}" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round"/>`
   );
   return parts.join("");
 }
@@ -958,16 +960,35 @@ export function renderVehicleElevationSvg(
       parts.push(`<rect x="${fmt(locoEndX - 1)}" y="${fmt(frameY + 1.5)}" width="7" height="2.4" fill="#1e2226"/>`);
       // Tender frame
       parts.push(`<rect x="${fmt(tx0)}" y="${fmt(frameY - 1)}" width="${fmt(tx1 - tx0)}" height="6.8" rx="0.6" fill="${liv.chassis}" stroke="#450a0a" stroke-width="0.45"/>`);
-      // Coal heap
-      parts.push(`<path d="M ${fmt(tx0 + 2)} ${fmt(tenderTop + 2)} Q ${fmt((tx0 + tx1) / 2)} ${fmt(tenderTop - 5.5)} ${fmt(tx1 - 10)} ${fmt(tenderTop + 2)} Z" fill="#1e1b18"/>`);
-      // Tender body
+      // Keep the coal bunker clear of the crew cabin and the rear water tank.
+      const tw = tx1 - tx0;
       const isTub = steam.tenderStyle === "TUB";
-      parts.push(`<rect x="${fmt(tx0)}" y="${fmt(tenderTop + (isTub ? 1.5 : 0))}" width="${fmt(tx1 - tx0)}" height="${fmt(tenderH - (isTub ? 1.5 : 0))}" rx="${isTub ? 3.2 : 0.8}" fill="${liv.body}" stroke="#0f172a" stroke-width="0.5"/>`);
-      parts.push(`<rect x="${fmt(tx0)}" y="${fmt(tenderTop + (isTub ? 1.5 : 0))}" width="${fmt(tx1 - tx0)}" height="${fmt(tenderH - (isTub ? 1.5 : 0))}" rx="${isTub ? 3.2 : 0.8}" fill="url(#${bodyShadeGrad})"/>`);
-      parts.push(`<rect x="${fmt(tx0)}" y="${fmt(tenderTop + (isTub ? 1.5 : 0))}" width="${fmt(tx1 - tx0)}" height="2" fill="${shadeHex(liv.body, 1.3)}" opacity="0.35"/>`);
-      // Tender bogies
-      parts.push(drawBogie(tx0 + 6, tx0 + (tx1 - tx0) * 0.43, frameY + 3, railY, liv.chassis));
-      parts.push(drawBogie(tx0 + (tx1 - tx0) * 0.56, tx1 - 6, frameY + 3, railY, liv.chassis));
+      const top = tenderTop + (isTub ? 5 : 0);
+      const bunker = tw * (isTub ? 0.43 : 0.76);
+      const radius = isTub ? 4 : 0.8;
+      parts.push(`<rect x="${tx0}" y="${top}" width="${tw}" height="${frameY - top}" rx="${radius}" fill="${liv.body}" stroke="#0f172a" stroke-width=".5"/>`);
+      parts.push(`<rect x="${tx0}" y="${top}" width="${tw}" height="${frameY - top}" rx="${radius}" fill="url(#${bodyShadeGrad})"/>`);
+      if (liv.stripe) parts.push(`<path d="M${tx0 + 1} ${top + 2} h${tw - 2}" stroke="${liv.stripe}" stroke-width=".7"/>`);
+      if (steam.fuel === "OIL") {
+        parts.push(`<g data-part="oil-tank"><rect x="${tx0 + 2}" y="${top - 5}" width="${bunker}" height="6" rx=".8" fill="${liv.body}" stroke="#525862" stroke-width=".45"/><path d="M${tx0 + 6} ${top - 6}h5" stroke="${liv.roof}" stroke-width="1.5"/></g>`);
+      } else {
+        parts.push(`<path data-part="coal" d="M${tx0 + 1} ${tenderTop + 1} q${bunker / 2} -6 ${bunker} 0 Z" fill="#141518"/>`);
+        parts.push(`<path d="M${tx0} ${top + 4} V${tenderTop} h${bunker} l3 ${top + 4 - tenderTop} Z" fill="${liv.body}" stroke="#444952" stroke-width=".4"/>`);
+      }
+      if (steam.tenderCab) {
+        const left = tx0 + tw * 0.53, w = tw * 0.24;
+        const y = Math.max(8, boilerTopY - 7);
+        parts.push(`<g data-part="tender-cab"><rect x="${left}" y="${y}" width="${w}" height="${frameY - y}" fill="${liv.body}" stroke="#59616b" stroke-width=".55"/>
+          <rect x="${left - 1.6}" y="${y - 1.5}" width="${w + 3.2}" height="2.3" rx=".8" fill="${liv.roof}"/>
+          ${drawWindow(left + w * 0.19, y + 3, w * 0.62, 7, glassGrad, "#101419")}
+          <path d="M${left + 1.5} ${y + 13}h${w - 3} M${left + 2} ${y + 16}v5" stroke="#868e99" stroke-width=".55"/></g>`);
+      }
+      if (steam.tenderFrame === "RIGID") {
+        parts.push(`<rect data-part="rigid-frame" x="${tx0 + 1}" y="${frameY + 2}" width="${tw - 2}" height="5" fill="${liv.chassis}" stroke="#171b22" stroke-width=".6"/>`);
+      } else {
+        parts.push(drawBogie(tx0 + 6, tx0 + tw * 0.43, frameY + 3, railY, liv.chassis));
+        parts.push(drawBogie(tx0 + tw * 0.56, tx1 - 6, frameY + 3, railY, liv.chassis));
+      }
     }
 
     // Main boiler barrel & firebox
@@ -983,10 +1004,20 @@ export function renderVehicleElevationSvg(
     parts.push(`<path d="M ${fmt(smokeStartX)} ${fmt(boilerTopY + 1.5)} Q ${fmt(smokeStartX - 2.6)} ${fmt(boilerCenterY)} ${fmt(smokeStartX)} ${fmt(boilerBotY - 1.5)} Z" fill="#2c3036" stroke="#0f172a" stroke-width="0.4"/>`);
     // Smokestack
     const stackX = smokeStartX + smokeLen * 0.48;
-    parts.push(`<rect x="${fmt(stackX - 2.6)}" y="${fmt(Math.max(4, boilerTopY - 8.5))}" width="5.2" height="9" rx="0.5" fill="#1a1d22"/>`);
-    parts.push(`<rect x="${fmt(stackX - 3.4)}" y="${fmt(Math.max(3, boilerTopY - 9.2))}" width="6.8" height="2" rx="0.6" fill="#2a2e35"/>`);
+    if (steam.chimneyStyle === "GIESL") {
+      parts.push(`<path data-part="giesl" d="M${stackX - 3} ${boilerTopY}l-4 -7 h14 l-4 7Z" fill="#161a1f" stroke="#414750" stroke-width=".6"/>`);
+    } else {
+      parts.push(`<rect x="${stackX - 2.6}" y="${boilerTopY - 8.5}" width="5.2" height="9" rx=".5" fill="#1a1d22"/>`);
+      parts.push(`<rect x="${stackX - 3.4}" y="${boilerTopY - 9.2}" width="6.8" height="2" rx=".6" fill="#2a2e35"/>`);
+    }
+    if (steam.feedwaterHeater === "MIXING") {
+      parts.push(`<rect data-part="mixing-heater" x="${smokeStartX - 1}" y="${boilerTopY - 4.5}" width="${smokeLen * 0.38}" height="5.5" rx="1" fill="#31363c" stroke="#14181d" stroke-width=".6"/>`);
+    }
+    if (steam.domeCover) {
+      parts.push(`<path data-part="dome-cover" d="M${smokeEndX} ${boilerTopY}l4 -6 H${cabX0}v6Z" fill="${liv.body}"/>`);
+    }
     // Domes
-    const domeCount = steam.domes ?? 2;
+    const domeCount = steam.domeCover || steam.streamlined ? 0 : steam.domes ?? 2;
     for (let i = 0; i < domeCount; i++) {
       const frac = (i + 1) / (domeCount + 1);
       const dx = smokeStartX + smokeLen + (cabX0 - (smokeStartX + smokeLen)) * frac;
@@ -996,7 +1027,9 @@ export function renderVehicleElevationSvg(
     parts.push(`<line x1="${fmt(smokeStartX + 1)}" y1="${fmt(boilerCenterY - 1)}" x2="${fmt(cabX0)}" y2="${fmt(boilerCenterY - 1)}" stroke="#cbd5e1" stroke-width="0.55" opacity="0.8"/>`);
     // Side water tanks + coal bunker for tank locos
     if (isTank) {
-      parts.push(`<rect x="${fmt(smokeStartX + smokeLen + 4)}" y="${fmt(boilerCenterY - 1)}" width="${fmt(cabX0 - (smokeStartX + smokeLen) - 4)}" height="${fmt(frameY - (boilerCenterY - 1) - 1)}" rx="0.8" fill="${liv.body}" stroke="#0f172a" stroke-width="0.45"/>`);
+      const start = smokeEndX + 4, tankTop = boilerCenterY - 1;
+      const cut = (cabX0 - start) * (steam.waterTankCutout === "LONG" ? 0.45 : steam.waterTankCutout === "SHORT" ? 0.2 : 0);
+      parts.push(`<path data-part="water-tank" d="M${start} ${tankTop} H${cabX0} V${frameY - 1} H${start + cut} v-4 H${start} Z" fill="${liv.body}" stroke="#48505b" stroke-width=".45"/>`);
       parts.push(`<rect x="${fmt(cabX1)}" y="${fmt(boilerTopY + 3)}" width="${fmt(x1 - cabX1 - 2)}" height="${fmt(frameY - (boilerTopY + 3) - 1)}" rx="0.8" fill="${liv.body}" stroke="#0f172a" stroke-width="0.45"/>`);
       parts.push(`<path d="M ${fmt(cabX1 + 2)} ${fmt(boilerTopY + 3)} Q ${fmt((cabX1 + x1) / 2)} ${fmt(boilerTopY - 2)} ${fmt(x1 - 4)} ${fmt(boilerTopY + 3)} Z" fill="#1e1b18"/>`);
     }
@@ -1017,7 +1050,14 @@ export function renderVehicleElevationSvg(
     if (steam.windDeflectors === "WAGNER") {
       parts.push(`<rect x="${fmt(smokeStartX - 1)}" y="${fmt(boilerTopY + 0.5)}" width="${fmt(smokeLen + 5)}" height="${fmt(frameY - boilerTopY - 3)}" rx="0.8" fill="#181a1f" stroke="#475569" stroke-width="0.45"/>`);
     } else if (steam.windDeflectors === "WITTE") {
-      parts.push(`<rect x="${fmt(smokeStartX - 0.5)}" y="${fmt(boilerTopY + 0.2)}" width="${fmt(smokeLen + 2)}" height="${fmt(boilerDiaPx * 0.58)}" rx="0.6" fill="#181a1f" stroke="#475569" stroke-width="0.45"/>`);
+      parts.push(`<rect x="${fmt(smokeStartX - 0.5)}" y="${fmt(boilerTopY + (steam.highDeflectors ? -2.2 : 0.2))}" width="${fmt(smokeLen + 2)}" height="${fmt(boilerDiaPx * 0.58)}" rx="0.6" fill="#181a1f" stroke="#475569" stroke-width="0.45"/>`);
+    }
+    if (steam.frostProtection) {
+      parts.push(`<path data-part="pump-cover" d="M${smokeEndX - 6} ${boilerCenterY}h7 V${runBoardY}h-7Z M${smokeEndX + 1} ${runBoardY - 3} H${cabX0}v3 H${smokeEndX + 1}Z" fill="${liv.body}" stroke="#626770" stroke-width=".5"/>`);
+    }
+    if (steam.streamlined) {
+      parts.push(`<path data-part="streamlining" d="M${x0} ${frameY + 2} Q${x0} ${cabTopY} ${smokeEndX} ${cabTopY} H${cabX0} V${frameY + 2}Z" fill="${liv.body}" stroke="#101720" stroke-width=".5"/>
+        <path d="M${x0 + 2} ${frameY - 5} H${cabX1}" stroke="${liv.stripe ?? "#a9afb6"}" stroke-width=".9"/>`);
     }
     // Wheels
     const driven: Array<{ cx: number; r: number }> = [];
@@ -1025,6 +1065,11 @@ export function renderVehicleElevationSvg(
       const cx = mapX(wh.pos);
       const r = wheelRad(wh.diameterMm);
       parts.push(drawWheel(cx, r, railY, liv.wheels, Boolean(wh.spokes)));
+      if (steam.boxpok && wh.driven) {
+        for (let k = 0; k < 10; k++) {
+          parts.push(`<ellipse data-part="boxpok" cx="${cx}" cy="${railY - 1.55 * r}" rx="${0.12 * r}" ry="${0.19 * r}" transform="rotate(${36 * k} ${cx} ${railY - r})" fill="#171c23"/>`);
+        }
+      }
       if (wh.driven) driven.push({ cx, r });
     }
     // Steam cylinder & steel coupling/connecting rods
@@ -1046,8 +1091,8 @@ export function renderVehicleElevationSvg(
     const frameY = deckY + 0.5;
     const isShunter = app.bodyStyle === "SHUNTER";
     const isCroc = app.bodyStyle === "CROCODILE";
-    const cabX0 = isShunter ? mapX(0.62) : isCroc ? mapX(0.30) : mapX(0.35);
-    const cabX1 = isShunter ? x1 - 3 : isCroc ? mapX(0.70) : mapX(0.57);
+    const cabX0 = app.cabLayout ? mapX(0.06) : isShunter ? mapX(0.62) : isCroc ? mapX(0.30) : mapX(0.35);
+    const cabX1 = app.cabLayout ? mapX(0.21) : isShunter ? x1 - 3 : isCroc ? mapX(0.70) : mapX(0.57);
     const cabTopY = roofTopY + 1;
     const hoodTopY = isCroc ? cabTopY + 15 : isShunter ? cabTopY + 12 : cabTopY + 11.5;
 
@@ -1073,6 +1118,13 @@ export function renderVehicleElevationSvg(
     parts.push(`<rect x="${fmt(cabX0)}" y="${fmt(cabTopY)}" width="${fmt(cabX1 - cabX0)}" height="${fmt(frameY - cabTopY)}" rx="1" fill="url(#${bodyShadeGrad})"/>`);
     parts.push(`<rect x="${fmt(cabX0 - 1.5)}" y="${fmt(cabTopY - 2)}" width="${fmt(cabX1 - cabX0 + 3)}" height="2.6" rx="1" fill="url(#${roofShadeGrad})" stroke="#0f172a" stroke-width="0.4"/>`);
     // Cab windows
+    if (app.cabLayout === "BOTH_ENDS") {
+      const rear = mapX(0.79), w = cabX1 - cabX0;
+      parts.push(`<rect x="${rear}" y="${cabTopY}" width="${w}" height="${frameY - cabTopY}" fill="${liv.body}"/>
+        <rect x="${rear - 1}" y="${cabTopY - 2}" width="${w + 2}" height="2.6" fill="${liv.roof}"/>`);
+      parts.push(drawWindow(rear + 2.5, cabTopY + 4.5, w * 0.42 - 2, 7.5, glassGrad));
+      parts.push(drawWindow(rear + w * 0.52, cabTopY + 4.5, w * 0.42 - 2, 7.5, glassGrad));
+    }
     const cw = cabX1 - cabX0;
     if (isCroc) {
       parts.push(drawWindow(cabX0 + 3, cabTopY + 4.5, cw * 0.22, 7.5, glassGrad));
@@ -1113,7 +1165,7 @@ export function renderVehicleElevationSvg(
     // Pantographs (Crocodile)
     const pantos = app.pantographs ?? [];
     pantos.forEach((p, idx) => {
-      parts.push(drawPantograph(mapX(p), cabTopY - 2, app.pantographStyle ?? "DIAMOND", idx === pantos.length - 1));
+      parts.push(drawPantograph(mapX(p), cabTopY - 2, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "DIAMOND", idx === pantos.length - 1, app.collectorWidths?.[idx]));
     });
     // Headlamps
     parts.push(`<circle cx="${fmt(x0 + 2)}" cy="${fmt(frameY - 1.5)}" r="1.4" fill="#fef08a"/>`);
@@ -1202,7 +1254,7 @@ export function renderVehicleElevationSvg(
     // Underframe & equipment skirt
     parts.push(`<rect x="${fmt(x0 + 2)}" y="${fmt(bodyBotY - 0.4)}" width="${fmt(bodyW - 4)}" height="4.4" rx="0.6" fill="${liv.chassis}"/>`);
     const midTank = bodyW * 0.28;
-    parts.push(`<rect x="${fmt((x0 + x1) / 2 - midTank / 2)}" y="${fmt(bodyBotY + 1.5)}" width="${fmt(midTank)}" height="5.5" rx="1" fill="${shadeHex(liv.chassis, 0.8)}"/>`);
+    if (!app.articulated) parts.push(`<rect x="${fmt((x0 + x1) / 2 - midTank / 2)}" y="${fmt(bodyBotY + 1.5)}" width="${fmt(midTank)}" height="5.5" rx="1" fill="${shadeHex(liv.chassis, 0.8)}"/>`);
 
     // Clip path for two-tone livery & stripe
     parts.push(`<clipPath id="${bodyClip}"><path d="${bodyD}"/></clipPath>`);
@@ -1277,9 +1329,27 @@ export function renderVehicleElevationSvg(
       parts.push(drawWheel(mapX(wh.pos), wheelRad(wh.diameterMm), railY, liv.wheels, Boolean(wh.spokes)));
     }
     // Pantographs (raise rear pantograph for realism on 2-panto locos)
+    if (app.articulated) {
+      parts.push(`<rect data-part="joint" x="${mapX(0.5) - 2}" y="${roofY}" width="4" height="${bodyBotY - roofY}" fill="#252931" stroke="#525762"/>`);
+    }
+    if (app.roofAC) {
+      parts.push(`<rect data-part="roof-ac" x="${mapX(0.14)}" y="${roofY - 3.5}" width="13" height="4" rx=".8" fill="${liv.roof}" stroke="#262932" stroke-width=".6"/>`);
+    }
+    const { fans, hoods } = roofFittings(app);
+    for (const pos of fans) {
+      const w = app.roofFans === "LARGE" ? 22 : 9;
+      parts.push(`<rect data-part="roof-fan" x="${mapX(pos) - w / 2}" y="${roofY - 2}" width="${w}" height="3" rx=".7" fill="#424952" stroke="#1b2129" stroke-width=".5"/>`);
+      for (let j = 2; j < w; j += 3) parts.push(`<path d="M${mapX(pos) - w / 2 + j} ${roofY - 1.8}v2.6" stroke="#171c23"/>`);
+    }
+    if (app.exhaustHoods === "TURBINE") {
+      parts.push(`<path data-part="turbine" d="M${mapX(0.57)} ${roofY + 1}l4 -8 h19 l3 8Z" fill="${liv.roof}" stroke="#222831" stroke-width=".65"/>`);
+    }
+    for (const pos of new Set(hoods)) {
+      parts.push(`<path data-part="exhaust-hood" d="M${mapX(pos) - 5} ${roofY + 1}l2 -6 h6 l2 6Z" fill="${liv.roof}" stroke="#1a2129" stroke-width=".6"/>`);
+    }
     const pantos = app.pantographs ?? [];
     pantos.forEach((p, idx) => {
-      parts.push(drawPantograph(mapX(p), roofY, app.pantographStyle ?? "SINGLE_ARM", idx === pantos.length - 1));
+      parts.push(drawPantograph(mapX(p), roofY, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "SINGLE_ARM", idx === pantos.length - 1, app.collectorWidths?.[idx]));
     });
     // Headlamps & tail lamps
     if (style !== "COACH") {

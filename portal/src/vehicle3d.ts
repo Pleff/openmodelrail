@@ -1,4 +1,4 @@
-import type { AppearanceWheel, ResolvedVehicleVisual } from "./vehicle-appearance.js";
+import { roofFittings, type AppearanceWheel, type ResolvedVehicleVisual } from "./vehicle-appearance.js";
 
 // Zero-dependency WebGL1 procedural 3D vehicle viewer for OpenModelRail portal.
 // Coordinate system: +X = front, +Y = right, +Z = up, railhead at Z = 0, scaled in meters (1 unit = 1 m).
@@ -289,7 +289,8 @@ function addPantograph3D(
   x: number,
   zRoof: number,
   style: "DIAMOND" | "SINGLE_ARM",
-  raised: boolean
+  raised: boolean,
+  width?: "NARROW" | "WIDE"
 ): void {
   const h = raised ? 1.15 : 0.34;
   // Porcelain insulators
@@ -322,9 +323,9 @@ function addPantograph3D(
     }
     m.rod([kneeX, -0.2, midZ], [kneeX, 0.2, midZ], 0.025, MAT.red, 0.45);
   }
-  // Collector pan
+  const half = width === "WIDE" ? 0.975 : width === "NARROW" ? 0.725 : 0.82;
   for (const dx of [-0.14, 0.14]) {
-    m.rod([x + dx, -0.82, zRoof + 0.16 + h], [x + dx, 0.82, zRoof + 0.16 + h], 0.026, MAT.steel, 0.85);
+    m.rod([x + dx, -half, zRoof + 0.16 + h], [x + dx, half, zRoof + 0.16 + h], 0.026, MAT.steel, 0.85);
   }
 }
 
@@ -342,7 +343,7 @@ function addSideLouvre(m: MeshBuilder, x0: number, x1: number, hw: number, z0: n
   }
 }
 
-function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; length: number } {
+export function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; length: number } {
   const m = new MeshBuilder();
   const app = visual.appearance;
   const liv = visual.livery;
@@ -423,9 +424,29 @@ function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; l
     }
     // Smokestack
     const stackX = (smokeFront + smokeBack) / 2;
-    m.lathe("z", [stackX, 0, 0], [[zBoiler + boilerR - 0.12, 0.24], [zBoiler + boilerR + 0.65, 0.2], [zBoiler + boilerR + 0.78, 0.27]], MAT.black, 16, null, MAT.coal, 0.25);
+    const crown = zBoiler + boilerR;
+    if (steam.chimneyStyle === "GIESL") {
+      m.box(stackX - 0.44, stackX + 0.44, -0.13, 0.13, crown - 0.1, crown + 0.49, MAT.black);
+      m.box(stackX - 0.68, stackX + 0.68, -0.14, 0.14, crown + 0.49, crown + 0.61, MAT.frame);
+    } else {
+      m.lathe("z", [stackX, 0, 0], [[crown - 0.12, 0.24], [crown + 0.65, 0.2], [crown + 0.78, 0.27]], MAT.black, 16, null, MAT.coal, 0.25);
+    }
+    if (steam.feedwaterHeater === "MIXING") {
+      m.box(stackX + 0.32, smokeFront + 0.04, -0.65, 0.65, crown - 0.23, crown + 0.35, MAT.frame);
+    }
+    if (steam.domeCover) m.box(cabFront, smokeBack, -0.44, 0.44, crown - 0.18, crown + 0.5, body);
+    if (steam.frostProtection) {
+      m.pair(smokeBack - 0.1, smokeBack + 0.54, boilerR, hw - 0.1, zBoard, zBoiler + 0.18, body);
+      m.pair(cabFront, smokeBack, hw - 0.36, hw - 0.08, zBoard, zBoard + 0.34, body);
+    }
+    if (steam.streamlined) {
+      const fairing = camberedProfile(zFrame, H - 0.27, 0.25, hw);
+      m.loft([{ x: cabFront, pts: fairing }, { x: smokeBack, pts: fairing },
+        { x: smokeFront + 0.46, pts: fairing.map(([y, z]): P2 => [y * 0.77, z * 0.83]) }], () => body);
+      m.pair(cabBack, smokeBack, hw, hw + 0.02, zBoard, zBoard + 0.08, stripe ?? MAT.trim);
+    }
     // Domes
-    const domes = steam.domes ?? 2;
+    const domes = steam.domeCover || steam.streamlined ? 0 : steam.domes ?? 2;
     for (let i = 0; i < domes; i++) {
       const dx = smokeBack - ((smokeBack - cabFront) * (i + 1)) / (domes + 1);
       m.lathe("z", [dx, 0, 0], [[zBoiler + boilerR - 0.16, 0.38], [zBoiler + boilerR + 0.34, 0.36], [zBoiler + boilerR + 0.48, 0.18]], body, 16, null, body, 0.45);
@@ -438,11 +459,15 @@ function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; l
     if (steam.windDeflectors === "WAGNER") {
       m.pair(smokeBack - 0.45, smokeFront + 0.25, hw - 0.06, hw + 0.01, zFrame + 0.15, zBoiler + boilerR * 0.92, MAT.black, 0.2);
     } else if (steam.windDeflectors === "WITTE") {
-      m.pair(smokeBack - 0.15, smokeFront + 0.15, hw - 0.1, hw - 0.03, zBoiler - 0.2, zBoiler + boilerR * 0.9, MAT.black, 0.2);
+      const lift = steam.highDeflectors ? 0.26 : 0;
+      m.pair(smokeBack - 0.15, smokeFront + 0.15, hw - 0.1, hw - 0.03, zBoiler - 0.2 + lift, zBoiler + boilerR * 0.9 + lift, MAT.black, 0.2);
     }
     // Side water tanks & coal bunker for tank locos
     if (isTank) {
-      m.pair(cabFront, smokeBack - 0.3, hw - 0.55, hw - 0.03, zFrame + 0.1, zBoiler + 0.05, body, 0.35);
+      const end = smokeBack - 0.3;
+      const cut = (end - cabFront) * (steam.waterTankCutout === "LONG" ? 0.45 : steam.waterTankCutout === "SHORT" ? 0.2 : 0);
+      m.pair(cabFront, end - cut, hw - 0.55, hw - 0.03, zFrame + 0.1, zBoiler + 0.05, body, 0.35);
+      if (cut) m.pair(end - cut, end, hw - 0.55, hw - 0.03, zBoard + 0.34, zBoiler + 0.05, body, 0.35);
       m.box(-xBody + 0.2, cabBack, -hw + 0.05, hw - 0.05, zFrame + 0.1, zBoiler + 0.45, body, 0.35);
       m.box(-xBody + 0.3, cabBack - 0.1, -hw + 0.2, hw - 0.2, zBoiler + 0.42, zBoiler + 0.72, MAT.coal, 0.05);
     }
@@ -450,20 +475,59 @@ function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; l
     const cabTopZ = Math.min(H - 0.28, zBoiler + boilerR + 0.55);
     m.loft([{ x: cabBack, pts: camberedProfile(zFrame + 0.05, cabTopZ, 0.28, hw - 0.02) }, { x: cabFront, pts: camberedProfile(zFrame + 0.05, cabTopZ, 0.28, hw - 0.02) }], (i) => (i >= 2 && i < 2 + ROOF_N ? roof : body));
     m.loft([{ x: cabBack - 0.25, pts: camberedProfile(cabTopZ - 0.02, cabTopZ + 0.08, 0.3, hw + 0.05) }, { x: cabFront + 0.15, pts: camberedProfile(cabTopZ - 0.02, cabTopZ + 0.08, 0.3, hw + 0.05) }], () => roof);
-    addSideWindow(m, cabBack + 0.25, cabFront - 0.25, hw - 0.02, zBoiler + 0.15, cabTopZ - 0.25, dim(body, 0.7));
+    const middle = (cabFront + cabBack) / 2;
+    for (const x of [cabBack, middle]) {
+      addSideWindow(m, x + 0.15, x + cabW / 2 - 0.15, hw - 0.02, zBoiler + 0.15, cabTopZ - 0.25, dim(body, 0.7));
+    }
     if (stripe) m.pair(cabBack + 0.04, cabFront - 0.04, hw - 0.01, hw + 0.02, zFrame + 0.55, zFrame + 0.7, stripe, 0.45);
     // Tender
     if (!isTank) {
       const tFront = locoBack - 0.55;
       const tBack = -xBody;
       const tTop = zBoiler + boilerR * 0.78;
-      m.box(tBack, tFront, -hw + 0.2, hw - 0.2, 0.65, zFrame + 0.08, chassis, 0.22);
+      m.box(tBack, tFront, -hw + 0.2, hw - 0.2, 1.01, zFrame + 0.08, chassis, 0.22);
       m.box(tFront, locoBack, -0.35, 0.35, 0.85, 1.05, MAT.black, 0.2);
-      m.box(tBack, tFront, -hw + 0.08, hw - 0.08, zFrame + 0.08, tTop, body, 0.35);
-      m.box(tBack + 0.7, tFront - 0.2, -hw + 0.28, hw - 0.28, tTop, tTop + 0.38, MAT.coal, 0.05);
-      const tMid = (tBack + tFront) / 2;
-      addBogieFrame(m, tMid + 0.35, tFront - 0.35, hw, chassis);
-      addBogieFrame(m, tBack + 0.35, tMid - 0.35, hw, chassis);
+      const span = tFront - tBack;
+      const isTub = steam.tenderStyle === "TUB";
+      const top = isTub ? tTop - 0.48 : tTop;
+      const side = hw - 0.08;
+      if (isTub) {
+        const profile: P2[] = [[-side, top], [side, top]];
+        for (let j = 0; j <= 12; j++) {
+          const a = j * Math.PI / 12;
+          profile.push([side * Math.cos(a), top - 0.56 - (top - zFrame - 0.6) * Math.sin(a)]);
+        }
+        m.loft([{ x: tBack, pts: profile }, { x: tFront, pts: profile }], () => body);
+      } else {
+        m.box(tBack, tFront, -side, side, zFrame + 0.08, top, body, 0.35);
+      }
+      if (stripe) m.pair(tBack, tFront, side, side + 0.02, top - 0.25, top - 0.19, stripe);
+      const bunker = tFront - span * (isTub ? 0.43 : 0.76);
+      if (steam.fuel === "OIL") {
+        m.box(bunker, tFront - 0.15, -side + 0.1, side - 0.1, top, top + 0.47, body);
+        m.lathe("z", [tFront - 0.8, 0, 0], [[top + 0.46, 0.26], [top + 0.56, 0.26]], MAT.frame, 12, null, MAT.black);
+      } else {
+        if (isTub) m.box(bunker, tFront, -side, side, top, tTop, body);
+        m.box(bunker + 0.1, tFront - 0.15, -side + 0.14, side - 0.14, tTop, tTop + 0.25, MAT.coal, 0.05);
+      }
+      if (steam.tenderCab) {
+        const rear = tFront - span * 0.77, front = tFront - span * 0.53;
+        const w = hw - 0.03;
+        m.box(rear, front, -w, w, zFrame + 0.1, cabTopZ, body);
+        m.box(rear - 0.12, front + 0.12, -hw, hw, cabTopZ, cabTopZ + 0.14, roof);
+        addSideWindow(m, rear + 0.22, front - 0.22, w, cabTopZ - 0.97, cabTopZ - 0.17);
+        for (const x of [rear, front]) {
+          m.pair(x - 0.02, x + 0.02, 0.58, w - 0.16, cabTopZ - 0.8, cabTopZ - 0.17, MAT.glass);
+        }
+        m.pair(rear + 0.08, rear + 0.12, w, w + 0.04, zFrame + 0.26, cabTopZ - 1.12, MAT.steel);
+      }
+      if (steam.tenderFrame === "RIGID") {
+        m.pair(tBack + 0.12, tFront - 0.12, 0.92, hw - 0.16, 0.87, 1.24, chassis);
+      } else {
+        const tMid = (tBack + tFront) / 2;
+        addBogieFrame(m, tMid + 0.35, tFront - 0.35, hw, chassis);
+        addBogieFrame(m, tBack + 0.35, tMid - 0.35, hw, chassis);
+      }
     }
     // Wheels + cylinders + coupling/connecting rods
     const driven: Array<{ x: number; r: number }> = [];
@@ -471,6 +535,16 @@ function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; l
       const wx = mapX(wh.pos);
       const wr = (wh.diameterMm / 1000) / 2;
       addAxle(m, wx, wr, wheelCol, Boolean(wh.spokes));
+      if (wh.driven && steam.boxpok) {
+        for (let k = 0; k < 10; k++) {
+          const a = k * Math.PI / 5;
+          for (const sign of [-1, 1]) {
+            const y = sign * (GAUGE_HALF + 0.098);
+            m.lathe("y", [wx + Math.cos(a) * wr * 0.55, 0, wr + Math.sin(a) * wr * 0.55],
+              [[y, wr * 0.14], [y + sign * 0.008, wr * 0.14]], MAT.black, 10, null, MAT.black);
+          }
+        }
+      }
       if (wh.driven) driven.push({ x: wx, r: wr });
     }
     if (driven.length >= 2) {
@@ -493,8 +567,8 @@ function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; l
   } else if (app.bodyStyle === "CENTER_CAB" || app.bodyStyle === "SHUNTER" || app.bodyStyle === "CROCODILE") {
     const isShunter = app.bodyStyle === "SHUNTER";
     const isCroc = app.bodyStyle === "CROCODILE";
-    const cabFront = isShunter ? mapX(0.62) : isCroc ? mapX(0.30) : mapX(0.35);
-    const cabBack = isShunter ? -xBody + 0.25 : isCroc ? mapX(0.70) : mapX(0.57);
+    const cabFront = app.cabLayout ? mapX(0.06) : isShunter ? mapX(0.62) : isCroc ? mapX(0.30) : mapX(0.35);
+    const cabBack = app.cabLayout ? mapX(0.21) : isShunter ? -xBody + 0.25 : isCroc ? mapX(0.70) : mapX(0.57);
     const zFrame = 1.25;
     const hHood = isCroc ? 2.45 : isShunter ? 2.55 : 2.75;
     const hCab = H - 0.32;
@@ -513,6 +587,12 @@ function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; l
     // Raised cab
     m.loft([{ x: cabBack, pts: camberedProfile(zFrame, hCab, 0.32, hw) }, { x: cabFront, pts: camberedProfile(zFrame, hCab, 0.32, hw) }], (i) => (i >= 2 && i < 2 + ROOF_N ? roof : body));
     addSideWindow(m, cabBack + 0.35, cabFront - 0.35, hw, hHood + 0.18, hCab - 0.28, MAT.trim);
+    if (app.cabLayout === "BOTH_ENDS") {
+      const rear = mapX(0.94), front = mapX(0.79);
+      m.loft([{ x: rear, pts: camberedProfile(zFrame, hCab, 0.32, hw) }, { x: front, pts: camberedProfile(zFrame, hCab, 0.32, hw) }], i => i >= 2 && i < 2 + ROOF_N ? roof : body);
+      addSideWindow(m, rear + 0.35, front - 0.35, hw, hHood + 0.18, hCab - 0.28);
+      m.pair(rear - 0.04, rear + 0.04, 0.2, 0.9, hHood + 0.18, hCab - 0.28, MAT.glass);
+    }
     // Front/rear cab windows
     for (const y of [-0.55, 0.55]) {
       m.box(cabFront - 0.04, cabFront + 0.06, y - 0.34, y + 0.34, hHood + 0.18, hCab - 0.28, MAT.glass, 0.92);
@@ -542,7 +622,7 @@ function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; l
       }
     }
     const pantos = app.pantographs ?? [];
-    pantos.forEach((p, idx) => addPantograph3D(m, mapX(p), hCab + 0.32, app.pantographStyle ?? "DIAMOND", idx === pantos.length - 1));
+    pantos.forEach((p, idx) => addPantograph3D(m, mapX(p), hCab + 0.32, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "DIAMOND", idx === pantos.length - 1, app.collectorWidths?.[idx]));
     for (const s of [-1, 1]) {
       for (const y of [-0.82, 0.82]) m.lathe("x", [0, y, zFrame + 0.25], [[s * (xBody - 0.12), 0.14], [s * (xBody + 0.04), 0.14]], MAT.lamp, 10, MAT.black, MAT.lamp, 0.9);
     }
@@ -629,7 +709,7 @@ function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; l
     // Underbody frame & equipment tank
     m.box(-xBody + 0.25, xBody - 0.25, -hw + 0.12, hw - 0.12, 0.72, zBot + 0.04, chassis, 0.22);
     const tankHalf = bodyLen * 0.16;
-    m.box(-tankHalf, tankHalf, -hw + 0.35, hw - 0.35, 0.42, zBot, dim(chassis, 0.8), 0.2);
+    if (!app.articulated) m.box(-tankHalf, tankHalf, -hw + 0.35, hw - 0.35, 0.42, zBot, dim(chassis, 0.8), 0.2);
 
     // Front/rear windshields
     if (style !== "COACH") {
@@ -678,10 +758,35 @@ function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; l
     // Bogies & wheels
     for (const bg of app.bogies ?? []) addBogieFrame(m, mapX(bg[1]), mapX(bg[0]), hw, chassis);
     for (const wh of wheels) addAxle(m, mapX(wh.pos), (wh.diameterMm / 1000) / 2, wheelCol, Boolean(wh.spokes));
+    if (app.articulated) {
+      m.box(-0.2, 0.2, -hw - 0.06, hw + 0.06, zBot, zTop + rise + 0.02, MAT.frame);
+    }
+    if (app.roofAC) {
+      m.box(mapX(0.195), mapX(0.14), -0.75, 0.75, zTop + rise - 0.16, zTop + rise + 0.31, roof);
+    }
+    const { fans, hoods } = roofFittings(app);
+    const roofZ = zTop + rise;
+    for (const p of fans) {
+      const r = app.roofFans === "LARGE" ? 0.98 : 0.64;
+      m.lathe("z", [mapX(p), 0, 0], [[roofZ - 0.2, r], [roofZ + 0.12, r]], MAT.frame, 24, null, MAT.black);
+      for (let j = -3; j <= 3; j++) {
+        const dx = j * r / 4, w = Math.sqrt(r * r - dx * dx);
+        m.box(mapX(p) + dx - 0.025, mapX(p) + dx + 0.025, -w, w, roofZ + 0.12, roofZ + 0.15, MAT.frame);
+      }
+    }
+    if (app.exhaustHoods === "TURBINE") {
+      m.box(mapX(0.71), mapX(0.57), -0.63, 0.63, roofZ - 0.19, roofZ + 0.61, roof);
+      m.box(mapX(0.69), mapX(0.59), -0.54, 0.54, roofZ + 0.61, roofZ + 0.64, MAT.black);
+    }
+    hoods.forEach((p, i) => {
+      const x = mapX(p), y = (i ? 1 : -1) * hw * 0.37;
+      m.box(x - 0.38, x + 0.38, y - 0.22, y + 0.22, roofZ - 0.12, roofZ + 0.42, roof);
+      m.box(x - 0.32, x + 0.32, y - 0.18, y + 0.18, roofZ + 0.42, roofZ + 0.45, MAT.black);
+    });
     // Pantographs (raise rear pantograph on 2-panto locos)
     const pantos = app.pantographs ?? [];
     pantos.forEach((p, idx) => {
-      addPantograph3D(m, mapX(p), zTop + rise, app.pantographStyle ?? "SINGLE_ARM", idx === pantos.length - 1);
+      addPantograph3D(m, mapX(p), zTop + rise, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "SINGLE_ARM", idx === pantos.length - 1, app.collectorWidths?.[idx]);
     });
     addBuffers(m, xBody, hw, chassis, 1.05);
   }

@@ -567,6 +567,55 @@
           "enum": ["NONE", "BOX", "TUB"],
           "description": "Tender configuration: NONE for tank locomotives, BOX for standard rectangular tenders, or TUB for Wannentender."
         },
+        "tenderCab": {
+          "type": "boolean",
+          "description": "Raised crew cabin within the tender."
+        },
+        "tenderFrame": {
+          "type": "string",
+          "enum": ["BOGIES", "RIGID"],
+          "description": "Tender axle suspension. RIGID uses one continuous frame."
+        },
+        "fuel": {
+          "type": "string",
+          "enum": ["COAL", "OIL"],
+          "description": "Tender bunker load."
+        },
+        "chimneyStyle": {
+          "type": "string",
+          "enum": ["STANDARD", "GIESL"],
+          "description": "Round chimney or narrow Giesl ejector."
+        },
+        "feedwaterHeater": {
+          "type": "string",
+          "enum": ["NONE", "MIXING"],
+          "description": "Mixing preheater above the smokebox."
+        },
+        "waterTankCutout": {
+          "type": "string",
+          "enum": ["NONE", "SHORT", "LONG"],
+          "description": "Front lower cutout of the side tanks."
+        },
+        "frostProtection": {
+          "type": "boolean",
+          "description": "Enclosed pump and pipe cover."
+        },
+        "streamlined": {
+          "type": "boolean",
+          "description": "Full aerodynamic casing."
+        },
+        "domeCover": {
+          "type": "boolean",
+          "description": "Continuous fairing over the domes."
+        },
+        "highDeflectors": {
+          "type": "boolean",
+          "description": "Raised mounting of the smoke deflectors."
+        },
+        "boxpok": {
+          "type": "boolean",
+          "description": "Boxpok driving wheel centres."
+        },
         "locoFraction": {
           "type": "number",
           "minimum": 0.45,
@@ -620,6 +669,39 @@
           "minimum": 0,
           "maximum": 1,
           "description": "Normalized vertical split height (0 = bottom, 1 = roof) separating primary body and secondary contrast colors."
+        },
+        "cabLayout": {
+          "type": "string",
+          "enum": ["FRONT", "BOTH_ENDS"],
+          "description": "Raised cab arrangement on a hood locomotive."
+        },
+        "articulated": {
+          "type": "boolean",
+          "description": "Two connected car bodies with a central joint."
+        },
+        "roofAC": {
+          "type": "boolean",
+          "description": "Roof-mounted cab air conditioning unit."
+        },
+        "collectorWidths": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["NARROW", "WIDE"] },
+          "description": "Relative contact strip widths in pantograph order."
+        },
+        "pantographStyles": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["DIAMOND", "SINGLE_ARM"] },
+          "description": "Individual styles in pantograph order, falling back to pantographStyle."
+        },
+        "exhaustHoods": {
+          "type": "string",
+          "enum": ["PAIRED", "OFFSET", "SEPARATE", "TURBINE"],
+          "description": "Diesel exhaust cowls on the roof."
+        },
+        "roofFans": {
+          "type": "string",
+          "enum": ["TWIN", "LARGE"],
+          "description": "Diesel roof fan layout."
         },
         "pantographs": {
           "type": "array",

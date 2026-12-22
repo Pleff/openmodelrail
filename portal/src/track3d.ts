@@ -44,13 +44,13 @@ function brighten(c: RGB, f: number): RGB {
 }
 
 const SLEEPER_COLOR: Record<SleeperMaterial, RGB> = {
-  WOOD: parseHex("#6d5039"),
+  WOOD: parseHex("#5b3c24"),
   CONCRETE: parseHex("#b8c1cb"),
   STEEL: parseHex("#56606b"),
 };
 
-const BALLAST_COLOR = parseHex("#949a9f");
-const BALLAST_SIDE = parseHex("#7f868d");
+const BALLAST_COLOR = parseHex("#7a7269");
+const BALLAST_SIDE = parseHex("#635c55");
 const CLIP_COLOR = parseHex("#2c333b");
 const STUD_COLOR = parseHex("#cfd6de");
 const BUFFER_RED = parseHex("#c81e1e");
@@ -331,18 +331,20 @@ export function buildTrackMesh(
   const slBotZ = Math.max(0, railFootZ - profile.sleeper.heightMm);
 
   // 1. Ballast roadbed prism (deduplicate close parallel secondary paths, e.g. dual-gauge SHARED_RAIL)
+  // Lower the ballast crown slightly below railFootZ so sleepers sit visibly proud without Z-fighting.
   if (profile.ballast.integrated && profile.ballast.heightMm > 0) {
     const bw = profile.ballast.widthMm / 2;
     const tw = profile.ballast.topWidthMm / 2;
-    const bh = profile.ballast.heightMm;
+    const sleeperReveal = Math.max(0.35, Math.min(profile.sleeper.heightMm * 0.55, railFootZ * 0.42));
+    const ballastTopZ = Math.max(0.2, Math.min(profile.ballast.heightMm, railFootZ) - sleeperReveal);
     const ballastSec: Array<[number, number]> = [
       [-bw, 0],
       [bw, 0],
-      [tw, bh],
-      [-tw, bh],
+      [tw, ballastTopZ],
+      [-tw, ballastTopZ],
     ];
     const ballastCols: RGB[] = [BALLAST_SIDE, BALLAST_SIDE, BALLAST_COLOR, BALLAST_SIDE];
-    const ballastSpecs: number[] = [0.05, 0.05, 0.06, 0.05];
+    const ballastSpecs: number[] = [-1, -1, -1, -1];
     const placedBallastMids: Array<{ x: number; y: number }> = [];
     const sorted = [...sampled].sort((a, b2) => b2.gaugeMm - a.gaugeMm);
     for (const sp of sorted) {
@@ -527,9 +529,32 @@ varying vec3 vPos;
 varying vec3 vNrm;
 varying vec3 vCol;
 varying float vSpec;
+
+float hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
 void main() {
   vec3 N = normalize(vNrm);
   if (!gl_FrontFacing) N = -N;
+  vec3 baseCol = vCol;
+  float specAmt = max(vSpec, 0.0);
+  if (vSpec < -0.5) {
+    vec2 cellA = floor(vPos.xy * 1.65 + vPos.z * 0.9);
+    vec2 cellB = floor(vPos.xy * 3.1 - vPos.z * 1.3);
+    float n1 = hash21(cellA);
+    float n2 = hash21(cellB);
+    float grain = n1 * 0.62 + n2 * 0.38;
+    vec3 basalt = vec3(0.302, 0.290, 0.278);   // #4d4a47
+    vec3 granite = vec3(0.490, 0.431, 0.380);  // #7d6e61
+    vec3 quartz = vec3(0.729, 0.702, 0.659);   // #bab3a8
+    vec3 stone = mix(basalt, granite, smoothstep(0.18, 0.68, grain));
+    stone = mix(stone, quartz, smoothstep(0.78, 0.97, n2) * 0.65);
+    baseCol = mix(vCol, stone, 0.78);
+    specAmt = 0.0;
+  }
   vec3 L1 = normalize(vec3(0.58, 0.36, 0.74));
   vec3 L2 = normalize(vec3(-0.65, -0.5, 0.42));
   vec3 V = normalize(uEye - vPos);
@@ -537,8 +562,8 @@ void main() {
   float d1 = max(dot(N, L1), 0.0);
   float d2 = max(dot(N, L2), 0.0);
   float hemi = 0.42 + 0.2 * N.z;
-  float sp = pow(max(dot(N, H), 0.0), 32.0) * vSpec * 0.6;
-  vec3 col = vCol * (hemi + 0.62 * d1 + 0.28 * d2) + vec3(sp);
+  float sp = pow(max(dot(N, H), 0.0), 32.0) * specAmt * 0.6;
+  vec3 col = baseCol * (hemi + 0.62 * d1 + 0.28 * d2) + vec3(sp);
   gl_FragColor = vec4(col, 1.0);
 }
 `;

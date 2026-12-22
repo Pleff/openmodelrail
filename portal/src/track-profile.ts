@@ -556,9 +556,10 @@ export function renderTrackCrossSectionSvg(
   if (profile.ballast.integrated && profile.ballast.heightMm > 0) {
     const bw = profile.ballast.widthMm / 2;
     const tw = profile.ballast.topWidthMm / 2;
-    const bh = profile.ballast.heightMm;
+    const sleeperReveal = Math.max(0.3, Math.min(profile.sleeper.heightMm * 0.45, railFootY * 0.4));
+    const bh = Math.max(0.2, Math.min(profile.ballast.heightMm, railFootY) - sleeperReveal);
     parts.push(
-      `<polygon data-part="ballast" points="${sx(-bw).toFixed(1)},${sy(0).toFixed(1)} ${sx(bw).toFixed(1)},${sy(0).toFixed(1)} ${sx(tw).toFixed(1)},${sy(bh).toFixed(1)} ${sx(-tw).toFixed(1)},${sy(bh).toFixed(1)}" fill="#9aa1a8" stroke="#525b66" stroke-width="1.2"/>`
+      `<polygon data-part="ballast" points="${sx(-bw).toFixed(1)},${sy(0).toFixed(1)} ${sx(bw).toFixed(1)},${sy(0).toFixed(1)} ${sx(tw).toFixed(1)},${sy(bh).toFixed(1)} ${sx(-tw).toFixed(1)},${sy(bh).toFixed(1)}" fill="#8c847a" stroke="#57514a" stroke-width="1.2"/>`
     );
     const dotRows = 3;
     for (let r = 0; r < dotRows; r++) {
@@ -567,7 +568,7 @@ export function renderTrackCrossSectionSvg(
       const halfSpan = (bw + (tw - bw) * f) * 0.88;
       const step = Math.max(14, (halfSpan * 2 * sc) / 14);
       for (let xPx = sx(-halfSpan) + (r % 2) * (step / 2); xPx < sx(halfSpan); xPx += step) {
-        parts.push(`<circle cx="${xPx.toFixed(1)}" cy="${sy(ry).toFixed(1)}" r="1.15" fill="${r % 2 === 0 ? "#64748b" : "#cbd5e1"}" opacity="0.7"/>`);
+        parts.push(`<circle cx="${xPx.toFixed(1)}" cy="${sy(ry).toFixed(1)}" r="1.15" fill="${r % 2 === 0 ? "#57514a" : "#cfc9c0"}" opacity="0.78"/>`);
       }
     }
   }

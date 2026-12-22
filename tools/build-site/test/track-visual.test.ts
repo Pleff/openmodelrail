@@ -115,3 +115,41 @@ test("NMRA RP-15.1 lookup, clearance envelope overlays, and prototype sleeper ma
     }
   }
 });
+
+test("3D ballast sits strictly below sleepers with warm stone colors (n-fleischmann-piccolo:9101, h0-maerklin-c:24188)", () => {
+  const cats = trackCatalogs();
+  for (const [catId, article] of [
+    ["n-fleischmann-piccolo", "9101"],
+    ["h0-maerklin-c", "24188"],
+  ] as const) {
+    const cat = cats.find((c) => c.id === catId);
+    assert.ok(cat, catId);
+    const item = cat.items.find((it: any) => it.article === article);
+    assert.ok(item, `${catId}:${article}`);
+    const profile = resolveTrackProfile(cat, item);
+    const railFootZ = Math.max(0, profile.buildHeightMm - profile.railHeightMm);
+    const { mesh } = buildTrackMesh(item, profile);
+
+    let ballastVerts = 0;
+    let maxBallastZ = -Infinity;
+    let hasUpperSleeperOrRail = false;
+
+    for (let i = 0; i < mesh.spec.length; i++) {
+      const z = mesh.pos[i * 3 + 2];
+      if (mesh.spec[i] < -0.5) {
+        ballastVerts++;
+        if (z > maxBallastZ) maxBallastZ = z;
+        const r = mesh.col[i * 3];
+        const g = mesh.col[i * 3 + 1];
+        const b = mesh.col[i * 3 + 2];
+        assert.ok(r >= g && g >= b, `${catId}:${article} ballast vertex should be warm stone gray/brown`);
+      } else if (z >= railFootZ - 1e-4) {
+        hasUpperSleeperOrRail = true;
+      }
+    }
+
+    assert.ok(ballastVerts > 0, `${catId}:${article} must emit ballast geometry`);
+    assert.ok(maxBallastZ < railFootZ - 0.3, `${catId}:${article} ballast (${maxBallastZ}) must sit below railFootZ (${railFootZ}) - 0.3`);
+    assert.ok(hasUpperSleeperOrRail, `${catId}:${article} must emit sleepers/rails at or above railFootZ`);
+  }
+});

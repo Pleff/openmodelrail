@@ -182,6 +182,8 @@ Für diese Systeme fehlt jede Herstellerquelle mit Maßen (Grund Q für alle Art
 
 ### Egger-Bahn H0e (1963–65 und 1965–67)
 
+> **Inzwischen angelegt:** Alle 14 Artikel sind in [`data/tracks/h0e-egger.omrail.json`](../../data/tracks/h0e-egger.omrail.json) erfasst (1965–67-Nummern `3001–3700` mit `externalRefs.replaces` auf `301–308`; jeweils `ASSUMED`, da historische Sammlermaße und abgeleitete Weichengeometrie).
+
 301-1, 301-2, 301-3, 3001, 3002, 3006 (Geraden) · 302-1, 302-2, 3101, 3102 (Bögen R139) · 303, 3003 (Anschlussgleise) · 304, 3004 (Trenngleise) · 305, 3005 (Prellböcke) · 306L/R, 306HL/HR, 3601L/R, 3602L/R, 3611L/R, 3612L/R (Weichen) · 307, 307H, 3700 (Entkupplungsgleise) · 308, 3008 (Kreuzungen)
 
 ### Bemo H0e

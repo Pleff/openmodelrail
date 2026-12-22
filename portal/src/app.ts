@@ -10,7 +10,13 @@ import {
   type TrackItem,
 } from "./svg.js";
 import { renderToolsTab } from "./tools.js";
-import { renderTrackCrossSectionSvg, resolveTrackProfile, type SleeperMaterial } from "./track-profile.js";
+import {
+  renderTrackCrossSectionSvg,
+  resolveTrackProfile,
+  type ClearanceMode,
+  type SleeperMaterial,
+  type TrackStandard,
+} from "./track-profile.js";
 import { mountTrack3D } from "./track3d.js";
 import {
   resolveVehicleVisual,
@@ -144,6 +150,9 @@ interface TrackCatalogDoc {
   additionalGaugesMm?: number[];
   gaugeDesignation?: string;
   powerSystem?: string;
+  standard?: TrackStandard;
+  maxFlangeHeightMm?: number;
+  flangewayWidthMm?: number;
   buildHeightMm?: number;
   trackSpacingMm?: number;
   railProfile?: string;
@@ -169,6 +178,7 @@ interface TrackCatalogDoc {
   items: Array<
     TrackItem & {
       hand?: string;
+      frogNumber?: number;
       mirrorRef?: string;
       parametric?: Record<string, number>;
       flex?: Record<string, number>;
@@ -399,6 +409,7 @@ function getActiveTab(): string {
 let selectedTrackId: string | null = null;
 let selectedTrackStateIdx: number | undefined = undefined;
 let trackPreviewMode: "plan" | "section" | "3d" = "plan";
+let trackClearanceMode: ClearanceMode = "NONE";
 let selectedVehicleId: string | null = null;
 let selectedPrototypeId: string | null = null;
 let vehiclePreviewMode: "2d" | "3d" = "2d";
@@ -603,6 +614,7 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       kvRow("name", valOrMuted(item.name), "name", false, "track"),
       kvRow("kind", valOrMuted(item.kind), "kind", true, "track"),
       ...(isBranching || item.hand ? [kvRow("hand", valOrMuted(item.hand), "hand", true, "track")] : []),
+      ...(item.frogNumber !== undefined ? [kvRow("frogNumber", `#${esc(item.frogNumber)} (1:${esc(item.frogNumber)})`, undefined, true, "track")] : []),
       ...(showMirror
         ? [
             kvRow(
@@ -676,8 +688,17 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       .join("");
 
     const profileRows = [
+      ...(doc.standard !== undefined
+        ? [kvRow("standard", esc(doc.standard), undefined, true, "track")]
+        : []),
       ...(doc.railCode !== undefined
         ? [kvRow("railCode", `Code ${esc(doc.railCode)}`, undefined, true, "track")]
+        : []),
+      ...(doc.maxFlangeHeightMm !== undefined
+        ? [kvRow("maxFlangeHeightMm", `${esc(doc.maxFlangeHeightMm)} mm`, undefined, true, "track")]
+        : []),
+      ...(doc.flangewayWidthMm !== undefined
+        ? [kvRow("flangewayWidthMm", `${esc(doc.flangewayWidthMm)} mm`, undefined, true, "track")]
         : []),
       kvRow(
         "buildHeightMm",
@@ -755,6 +776,22 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
           </div>
         </div>
         <div id="track-preview-viewport"></div>
+      </div>
+      <div class="state-bar" id="track-clearance-bar" ${trackPreviewMode === "section" ? "" : "hidden"}>
+        <span class="inline-label">${esc(t("clearanceLabel"))}</span>
+        ${(["NONE", "NEM102", "NMRA_CLASSIC", "NMRA_MODERN"] as const)
+          .map((m) => {
+            const labelKey =
+              m === "NONE"
+                ? "clearanceNone"
+                : m === "NEM102"
+                  ? "clearanceNem102"
+                  : m === "NMRA_CLASSIC"
+                    ? "clearanceNmraClassic"
+                    : "clearanceNmraModern";
+            return `<button type="button" class="btn btn-sm btn-clearance ${trackClearanceMode === m ? "active" : ""}" data-clearance-mode="${m}">${esc(t(labelKey))}</button>`;
+          })
+          .join("")}
       </div>
       ${
         states.length > 0
@@ -839,9 +876,11 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
     const renderTrackPreview = () => {
       destroyActive3d();
       const vp = document.getElementById("track-preview-viewport");
+      const cbar = document.getElementById("track-clearance-bar");
+      if (cbar) cbar.hidden = trackPreviewMode !== "section";
       if (!vp) return;
       if (trackPreviewMode === "section") {
-        vp.innerHTML = renderTrackCrossSectionSvg(profile, getLang());
+        vp.innerHTML = renderTrackCrossSectionSvg(profile, getLang(), { clearance: trackClearanceMode });
       } else if (trackPreviewMode === "3d") {
         const handle = mountTrack3D(
           vp,
@@ -869,6 +908,16 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
           x.classList.toggle("active", (x as HTMLButtonElement).dataset.trackPreviewMode === trackPreviewMode)
         );
         renderTrackPreview();
+      });
+    });
+
+    pane.querySelectorAll<HTMLButtonElement>("[data-clearance-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        trackClearanceMode = btn.dataset.clearanceMode as ClearanceMode;
+        pane.querySelectorAll("[data-clearance-mode]").forEach((x) =>
+          x.classList.toggle("active", (x as HTMLButtonElement).dataset.clearanceMode === trackClearanceMode)
+        );
+        if (trackPreviewMode === "section") renderTrackPreview();
       });
     });
 

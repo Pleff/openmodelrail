@@ -84,6 +84,21 @@
       "type": "string",
       "description": "Rail code/height designation (e.g. Code 80, Code 55)."
     },
+    "standard": {
+      "type": "string",
+      "enum": ["NEM", "NMRA", "FINESCALE", "PROPRIETARY"],
+      "description": "Primary wheel-rail trackwork standard family (NEM, NMRA, FINESCALE, or PROPRIETARY)."
+    },
+    "maxFlangeHeightMm": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Maximum wheel flange depth/height safely cleared by rail clips and frogs in millimeters."
+    },
+    "flangewayWidthMm": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Flangeway channel width at frogs and guard rails in millimeters (per NEM 110 or NMRA S-3.2)."
+    },
     "railCode": {
       "type": "integer",
       "exclusiveMinimum": 0,
@@ -167,8 +182,8 @@
         },
         "material": {
           "type": "string",
-          "enum": ["WOOD", "CONCRETE", "STEEL", "PLASTIC"],
-          "description": "Primary material/appearance of the sleepers (WOOD, CONCRETE, STEEL, or PLASTIC)."
+          "enum": ["WOOD", "CONCRETE", "STEEL"],
+          "description": "Prototype sleeper/tie material represented by the track (WOOD, CONCRETE, or STEEL)."
         }
       }
     },
@@ -490,6 +505,11 @@
           "type": "string",
           "enum": ["LEFT", "RIGHT", "SYMMETRIC"],
           "description": "Branch orientation of a turnout or curved turnout viewed from port 'a'."
+        },
+        "frogNumber": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Turnout or crossing frog number ratio 1:n (e.g. 6 for a #6 turnout or 9 for 1:9 per NMRA RP-12)."
         },
         "mirrorRef": {
           "$ref": "common.schema.json#/$defs/globalId",

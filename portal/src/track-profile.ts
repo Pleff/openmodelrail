@@ -1,6 +1,38 @@
 // Pure track cross-section profile resolver for OpenModelRail portal (2D SVG & 3D WebGL).
 
-export type SleeperMaterial = "WOOD" | "CONCRETE" | "STEEL" | "PLASTIC";
+export type SleeperMaterial = "WOOD" | "CONCRETE" | "STEEL";
+export type TrackStandard = "NEM" | "NMRA" | "FINESCALE" | "PROPRIETARY";
+export type ClearanceMode = "NONE" | "NEM102" | "NMRA_CLASSIC" | "NMRA_MODERN";
+
+export interface ClearanceEnvelope {
+  mode: Exclude<ClearanceMode, "NONE">;
+  label: string;
+  widthMm: number;
+  heightMm: number;
+  catenaryHeightMm?: number;
+  polygon: Array<[number, number]>;
+}
+
+// Combined NMRA RP-15.1 / NEM 120 reference rail profile dimensions (mm)
+const RAIL_CODE_SPECS: Record<
+  number,
+  { heightMm: number; footWidthMm: number; headWidthMm: number; webWidthMm: number }
+> = {
+  40: { heightMm: 1.02, footWidthMm: 1.02, headWidthMm: 0.51, webWidthMm: 0.2 },
+  55: { heightMm: 1.4, footWidthMm: 1.4, headWidthMm: 0.71, webWidthMm: 0.28 },
+  60: { heightMm: 1.52, footWidthMm: 1.5, headWidthMm: 0.76, webWidthMm: 0.3 },
+  70: { heightMm: 1.78, footWidthMm: 1.78, headWidthMm: 0.89, webWidthMm: 0.36 },
+  75: { heightMm: 1.91, footWidthMm: 1.85, headWidthMm: 0.94, webWidthMm: 0.38 },
+  80: { heightMm: 2.03, footWidthMm: 1.8, headWidthMm: 0.9, webWidthMm: 0.38 },
+  83: { heightMm: 2.11, footWidthMm: 2.03, headWidthMm: 1.02, webWidthMm: 0.41 },
+  100: { heightMm: 2.54, footWidthMm: 2.29, headWidthMm: 1.14, webWidthMm: 0.46 },
+  124: { heightMm: 3.15, footWidthMm: 2.9, headWidthMm: 1.45, webWidthMm: 0.52 },
+  125: { heightMm: 3.18, footWidthMm: 3.18, headWidthMm: 1.6, webWidthMm: 0.53 },
+  143: { heightMm: 3.63, footWidthMm: 3.25, headWidthMm: 1.63, webWidthMm: 0.62 },
+  148: { heightMm: 3.76, footWidthMm: 3.35, headWidthMm: 1.68, webWidthMm: 0.66 },
+  250: { heightMm: 6.35, footWidthMm: 5.69, headWidthMm: 2.84, webWidthMm: 1.12 },
+  332: { heightMm: 8.43, footWidthMm: 7.4, headWidthMm: 3.2, webWidthMm: 1.35 },
+};
 
 export interface TrackProfileCatalogInput {
   id: string;
@@ -10,6 +42,9 @@ export interface TrackProfileCatalogInput {
   additionalGaugesMm?: number[];
   gaugeDesignation?: string;
   powerSystem?: string;
+  standard?: TrackStandard;
+  maxFlangeHeightMm?: number;
+  flangewayWidthMm?: number;
   railProfile?: string;
   railCode?: number;
   railHeightMm?: number;
@@ -48,6 +83,9 @@ export interface ResolvedTrackProfile {
   gaugeMm: number;
   gaugesMm: number[];
   railConfig: "SINGLE" | "SHARED_RAIL" | "SEPARATE_RAILS";
+  standard?: TrackStandard;
+  maxFlangeHeightMm?: number;
+  flangewayWidthMm?: number;
   railCode?: number;
   railHeightMm: number;
   railHeadWidthMm: number;
@@ -165,22 +203,29 @@ export function resolveTrackProfile(
     typeof catalog.railCode === "number" && Number.isInteger(catalog.railCode) && catalog.railCode > 0
       ? catalog.railCode
       : undefined;
+  const codeSpec = railCode !== undefined ? RAIL_CODE_SPECS[railCode] : undefined;
   const hasExactRailHeight = typeof catalog.railHeightMm === "number" && catalog.railHeightMm > 0;
   const railHeightMm = hasExactRailHeight
     ? catalog.railHeightMm!
     : round2(
-        railCode !== undefined
-          ? railCode * 0.0254
-          : parseRailHeightFromCode(catalog.railProfile) ?? Math.max(1.2, 180 / scaleRatio)
+        codeSpec?.heightMm ??
+          (railCode !== undefined
+            ? railCode * 0.0254
+            : parseRailHeightFromCode(catalog.railProfile) ?? Math.max(1.2, 180 / scaleRatio))
       );
 
   const hasExactFoot = typeof catalog.railFootWidthMm === "number" && catalog.railFootWidthMm > 0;
-  const railFootWidthMm = hasExactFoot ? catalog.railFootWidthMm! : round2(railHeightMm * 0.88);
+  const railFootWidthMm = hasExactFoot
+    ? catalog.railFootWidthMm!
+    : (codeSpec?.footWidthMm ?? round2(railHeightMm * 0.88));
 
   const hasExactHead = typeof catalog.railHeadWidthMm === "number" && catalog.railHeadWidthMm > 0;
-  const railHeadWidthMm = hasExactHead ? catalog.railHeadWidthMm! : round2(railHeightMm * 0.44);
+  const railHeadWidthMm = hasExactHead
+    ? catalog.railHeadWidthMm!
+    : (codeSpec?.headWidthMm ?? round2(railHeightMm * 0.44));
 
-  const railWebWidthMm = round2(railHeadWidthMm * 0.52);
+  const railWebWidthMm =
+    !hasExactHead && codeSpec?.webWidthMm ? codeSpec.webWidthMm : round2(railHeadWidthMm * 0.52);
 
   const ballastIntegrated = Boolean(catalog.ballast?.integrated);
   const hasExactBallastH = ballastIntegrated && typeof catalog.ballast?.heightMm === "number" && catalog.ballast.heightMm > 0;
@@ -300,6 +345,9 @@ export function resolveTrackProfile(
     gaugeMm: maxGauge,
     gaugesMm,
     railConfig,
+    ...(catalog.standard ? { standard: catalog.standard } : {}),
+    ...(catalog.maxFlangeHeightMm !== undefined ? { maxFlangeHeightMm: catalog.maxFlangeHeightMm } : {}),
+    ...(catalog.flangewayWidthMm !== undefined ? { flangewayWidthMm: catalog.flangewayWidthMm } : {}),
     ...(railCode !== undefined ? { railCode } : {}),
     railHeightMm,
     railHeadWidthMm,
@@ -340,23 +388,116 @@ function dimVal(v: number, exact: boolean): string {
   return `${exact ? "" : "~"}${fmtMm(v)} mm`;
 }
 
+export function resolveClearanceEnvelope(
+  profile: ResolvedTrackProfile,
+  mode: ClearanceMode
+): ClearanceEnvelope | null {
+  if (mode === "NONE") return null;
+
+  const makeNemPolygon = (bl1: number, bl2: number, bl3: number, hl1: number, hl2: number, hl3: number, hl4: number): Array<[number, number]> => {
+    const h1 = bl1 / 2;
+    const h2 = bl2 / 2;
+    const h3 = bl3 / 2;
+    return [
+      [-h2, 0],
+      [h2, 0],
+      [h2, hl1],
+      [h1, hl2],
+      [h1, hl3],
+      [h3, hl4],
+      [-h3, hl4],
+      [-h1, hl3],
+      [-h1, hl2],
+      [-h2, hl1],
+    ];
+  };
+
+  if (mode === "NEM102") {
+    const r = profile.scaleRatio;
+    const g = profile.gaugeMm;
+    const id = profile.catalogId.toLowerCase();
+    // Exact NEM 102 full widths (BL1=max width, BL2=lower/platform, BL3=roof crown) & heights above railhead (HL1..HL4, HL5=catenary)
+    if (r >= 200) {
+      return { mode, label: "NEM 102 (Z)", widthMm: 20, heightMm: 23, catenaryHeightMm: 27, polygon: makeNemPolygon(20, 14, 16, 4.5, 5, 18, 23) };
+    }
+    if (r >= 145) {
+      return { mode, label: "NEM 102 (N)", widthMm: 27, heightMm: 31, catenaryHeightMm: 37, polygon: makeNemPolygon(27, 18, 22, 6, 7, 25, 31) };
+    }
+    if (r >= 105) {
+      return { mode, label: "NEM 102 (TT)", widthMm: 36, heightMm: 41, catenaryHeightMm: 48, polygon: makeNemPolygon(36, 24, 28, 8, 9.5, 33, 41) };
+    }
+    if (r >= 70 && r < 105) {
+      if (g <= 9.5 || id.includes("h0e") || id.includes("oo9")) {
+        return { mode, label: "NEM 102 / 104 (H0e)", widthMm: 32, heightMm: 48, polygon: makeNemPolygon(32, 22, 26, 7, 10, 38, 48) };
+      }
+      if (g <= 11.0 || id.includes("h0n3")) {
+        return { mode, label: "NEM 102 (H0n3)", widthMm: 34, heightMm: 50, polygon: makeNemPolygon(34, 24, 28, 8, 11, 39, 50) };
+      }
+      if (g <= 13.0 && !id.includes("h0-h0m")) {
+        return { mode, label: "NEM 102 / 104 (H0m)", widthMm: 36, heightMm: 52, polygon: makeNemPolygon(36, 26, 30, 8, 12, 40, 52) };
+      }
+      return { mode, label: "NEM 102 (H0)", widthMm: 48, heightMm: 59, catenaryHeightMm: 65, polygon: makeNemPolygon(48, 32, 38, 11, 14, 45, 59) };
+    }
+    if (r <= 25) {
+      return { mode, label: "NEM 102 (G / IIm)", widthMm: 142, heightMm: 190, polygon: makeNemPolygon(142, 100, 118, 28, 40, 148, 190) };
+    }
+    const w = round2(4200 / r);
+    const h = round2(5100 / r);
+    return { mode, label: "NEM 102", widthMm: w, heightMm: h, polygon: makeNemPolygon(w, w * 0.68, w * 0.8, h * 0.18, h * 0.24, h * 0.76, h) };
+  }
+
+  const isModern = mode === "NMRA_MODERN";
+  const w = round2((isModern ? 4000 : 3650) / profile.scaleRatio);
+  const h = round2((isModern ? 5920 : 5480) / profile.scaleRatio);
+  const hw = w / 2;
+  const shoulderW = hw * 0.78;
+  const lowerW = hw * 0.86;
+  return {
+    mode,
+    label: isModern ? "NMRA RP-7.1 (Modern)" : "NMRA RP-7.1 (Classic)",
+    widthMm: w,
+    heightMm: h,
+    polygon: [
+      [-lowerW, 0],
+      [lowerW, 0],
+      [hw, h * 0.18],
+      [hw, h * 0.84],
+      [shoulderW, h],
+      [-shoulderW, h],
+      [-hw, h * 0.84],
+      [-hw, h * 0.18],
+    ],
+  };
+}
+
 export function renderTrackCrossSectionSvg(
   profile: ResolvedTrackProfile,
-  lang: "de" | "en" = "de"
+  lang: "de" | "en" = "de",
+  options?: { clearance?: ClearanceMode }
 ): string {
   const W = 680;
-  const H = 300;
+  const env = options?.clearance ? resolveClearanceEnvelope(profile, options.clearance) : null;
+  const H = env ? 360 : 300;
   const padL = 70;
-  const padR = 135;
-  const padT = 56;
+  const padR = 140;
+  const padT = env ? 42 : 56;
   const padB = 64;
+
+  const railFootY = Math.max(0, profile.buildHeightMm - profile.railHeightMm);
+  const railTopY = railFootY + profile.railHeightMm;
 
   const totalWidthMm = Math.max(
     profile.ballast.integrated ? profile.ballast.widthMm : 0,
     profile.sleeper.widthMm,
-    profile.gaugeMm + profile.railFootWidthMm * 3
+    profile.gaugeMm + profile.railFootWidthMm * 3,
+    env ? env.widthMm * 1.08 : 0
   );
-  const totalHeightMm = Math.max(profile.buildHeightMm, profile.railHeightMm + 0.5);
+  const maxEnvY = env ? Math.max(env.heightMm, env.catenaryHeightMm ?? 0) : 0;
+  const totalHeightMm = Math.max(
+    profile.buildHeightMm,
+    profile.railHeightMm + 0.5,
+    env ? railTopY + maxEnvY : 0
+  );
 
   const scaleX = (W - padL - padR) / totalWidthMm;
   const scaleY = (H - padT - padB) / totalHeightMm;
@@ -367,14 +508,10 @@ export function renderTrackCrossSectionSvg(
   const sx = (xMm: number) => cx + xMm * sc;
   const sy = (yMm: number) => groundY - yMm * sc;
 
-  const railFootY = Math.max(0, profile.buildHeightMm - profile.railHeightMm);
-  const railTopY = railFootY + profile.railHeightMm;
-
   const sleeperPalette: Record<string, { fill: string; stroke: string }> = {
     WOOD: { fill: "#7c5c41", stroke: "#4a3525" },
     CONCRETE: { fill: "#cbd5e1", stroke: "#64748b" },
     STEEL: { fill: "#64748b", stroke: "#334155" },
-    PLASTIC: { fill: "#525c68", stroke: "#2b323b" },
   };
   const slPal = sleeperPalette[profile.sleeper.material] ?? sleeperPalette.WOOD;
 
@@ -384,6 +521,27 @@ export function renderTrackCrossSectionSvg(
     parts.push(
       `<text data-part="rail-code" x="16" y="24" font-size="12" font-family="ui-monospace,Consolas,monospace" font-weight="700" fill="#1e293b">Code ${profile.railCode}</text>`
     );
+  }
+
+  // Optional clearance envelope overlay (NEM 102 / NMRA RP-7.1) behind rails
+  if (env) {
+    const poly = env.polygon
+      .map(([px, py]) => `${sx(px).toFixed(1)},${sy(railTopY + py).toFixed(1)}`)
+      .join(" ");
+    parts.push(
+      `<polygon data-part="clearance-envelope" points="${poly}" fill="#0d9488" fill-opacity="0.10" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="6 4"/>`
+    );
+    parts.push(
+      `<text x="${sx(0).toFixed(1)}" y="${(sy(railTopY + env.heightMm) + 14).toFixed(1)}" text-anchor="middle" font-size="10.5" font-family="ui-monospace,Consolas,monospace" font-weight="700" fill="#0f766e">${escapeAttr(`${env.label} · ${fmtMm(env.widthMm)}×${fmtMm(env.heightMm)} mm`)}</text>`
+    );
+    if (env.catenaryHeightMm !== undefined) {
+      const cy = sy(railTopY + env.catenaryHeightMm);
+      const cw = env.widthMm * 0.42;
+      parts.push(
+        `<line data-part="catenary-line" x1="${sx(-cw).toFixed(1)}" y1="${cy.toFixed(1)}" x2="${sx(cw).toFixed(1)}" y2="${cy.toFixed(1)}" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 3"/>`,
+        `<text x="${(sx(cw) + 6).toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" font-size="9.5" font-family="ui-monospace,Consolas,monospace" fill="#0369a1">${escapeAttr(`${lang === "de" ? "Fahrdraht" : "Wire"} ${fmtMm(env.catenaryHeightMm)} mm`)}</text>`
+      );
+    }
   }
 
   // Ground datum line + subtle hatching

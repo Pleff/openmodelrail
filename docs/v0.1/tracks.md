@@ -99,13 +99,16 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `powerSystem` | enum | no | `2L-DC`, `3L-AC`, `2L-AC`, `BATTERY`, `NONE`. |
 | `trackSpacingMm` | number > 0 | no | Standard parallel centerline spacing in mm. |
 | `railProfile` | string | no | Rail profile code (e.g. `Code 80`, `Code 55`). |
+| `standard` | enum | no | Primary wheel-rail trackwork standard family: `NEM`, `NMRA`, `FINESCALE`, or `PROPRIETARY`. |
+| `maxFlangeHeightMm` | number > 0 | no | Maximum wheel flange depth/height safely cleared by rail clips and frogs in mm. |
+| `flangewayWidthMm` | number > 0 | no | Flangeway channel width at frogs and guard rails in mm (per NEM 110 or NMRA S-3.2). |
 | `railCode` | integer > 0 | no | NMRA rail profile code in thousandths of an inch (e.g. `55`, `60`, `70`, `75`, `80`, `83`, `100`, `124`, `143`, `250`, `332`; nominal height ≈ `Code × 0.0254 mm`). |
 | `railHeightMm` | number > 0 | no | Single rail profile height from rail foot to railhead in mm (e.g. `2.07` for Code 83, `2.5` for Code 100, `8.5` for Code 332). |
 | `railHeadWidthMm` | number > 0 | no | Single railhead width in mm (e.g. `0.9` for NEM Profil 20 / Code 83). |
 | `railFootWidthMm` | number > 0 | no | Single rail foot flange width in mm (e.g. `1.8` for NEM Profil 20 / Code 83). |
 | `buildHeightMm` | number >= 0 | no | Total vertical height from underside of sleepers/ballast to top of railhead in mm. |
 | `ballast` | object | no | Integrated roadbed geometry with `integrated`, `heightMm` (roadbed body only, excluding rail height), `widthMm` (base width), `topWidthMm` (upper crown width beneath the sleepers), and `note`. |
-| `sleeper` | object | no | Optional sleeper/tie cross-section and spacing geometry: `widthMm` (perpendicular to track), `heightMm` (thickness), `lengthMm` (along track), `pitchMm` (center-to-center spacing), and `material` (`WOOD`, `CONCRETE`, `STEEL`, `PLASTIC`). |
+| `sleeper` | object | no | Optional prototype sleeper/tie cross-section and spacing geometry: `widthMm` (perpendicular to track), `heightMm` (thickness), `lengthMm` (along track), `pitchMm` (center-to-center spacing), and `material` (`WOOD`, `CONCRETE`, `STEEL`). |
 | `joiner` | string | no | Standard rail joiner/connector type. |
 | `features` | string[] | no | Short factual highlights of the track system. |
 | `accessories` | map | no | Companion articles keyed by role (`isolator`, `feeder`, `turnoutDriveLeft`/`Right`), each with `article`, `name`, and optional `packSize` (pieces per pack). |
@@ -126,6 +129,7 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `powerSystem` | enum | no | Optional item-level electrical system override (`2L-DC`, `3L-AC`, …). |
 | `multiGauge` | object | no | Multi-gauge metadata with `gaugesMm` (`number[]`, min 2) and `railConfig` (`"SHARED_RAIL"` = dual-gauge track with shared rail; `"SEPARATE_RAILS"` = concentric four-rail track or multi-gauge crossing). |
 | `hand` | enum | no | Branch orientation viewed from port `a`: `LEFT`, `RIGHT`, `SYMMETRIC`. |
+| `frogNumber` | number > 0 | no | Turnout or crossing frog number ratio `1:n` (e.g. `6` for a `#6` turnout or `9` for `1:9` per NMRA RP-12). |
 | `mirrorRef` | `globalId` | no | Global ID of the mirror-image counterpart (e.g. `n-minitrix:14955`). |
 | `parametric` | map<number> | no | Nominal unit-suffixed numeric specs (`lengthMm`, `radiusMm`, `angleDeg`, `branchExtensionMm`, etc.). |
 | `geometry` | `trackGeometry` | yes | Canonical `ports`, `paths`, and optional `states`. |

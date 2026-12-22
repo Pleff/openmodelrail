@@ -89,4 +89,29 @@ test("dist API index, search index, and field descriptions expose railCode", () 
   assert.equal(searchRoco?.railCode, 83);
   assert.ok(typeof descs.track.railCode === "string" && descs.track.railCode.length > 0);
   assert.ok(typeof descs.track.railHeightMm === "string" && descs.track.railHeightMm.length > 0);
+  assert.ok(typeof descs.track.standard === "string" && descs.track.standard.length > 0);
+});
+
+test("NMRA RP-15.1 lookup, clearance envelope overlays, and prototype sleeper materials", () => {
+  const cats = trackCatalogs();
+  for (const cat of cats) {
+    assert.notEqual(cat.sleeper?.material, "PLASTIC", `${cat.id} must use prototype sleeper material`);
+  }
+
+  const p83 = resolveTrackProfile({ id: "t-83", scale: "H0", scaleRatio: 87, gaugeMm: 16.5, railCode: 83 });
+  assert.equal(p83.railFootWidthMm, 2.03);
+  assert.equal(p83.railHeadWidthMm, 1.02);
+
+  const p100 = resolveTrackProfile({ id: "t-100", scale: "H0", scaleRatio: 87, gaugeMm: 16.5, railCode: 100 });
+  assert.equal(p100.railFootWidthMm, 2.29);
+  assert.equal(p100.railHeadWidthMm, 1.14);
+
+  for (const mode of ["NEM102", "NMRA_CLASSIC", "NMRA_MODERN"] as const) {
+    const svg = renderTrackCrossSectionSvg(p83, "de", { clearance: mode });
+    assert.match(svg, /data-part="clearance-envelope"/, mode);
+    assert.doesNotMatch(svg, /NaN|undefined|Infinity/, mode);
+    if (mode === "NEM102") {
+      assert.match(svg, /data-part="catenary-line"/);
+    }
+  }
 });

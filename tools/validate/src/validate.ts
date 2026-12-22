@@ -145,6 +145,7 @@ export interface TrackItemDoc {
   article: string;
   kind?: string;
   hand?: string;
+  frogNumber?: number;
   mirrorRef?: string;
   src?: string;
   gaugeMm?: number;
@@ -698,8 +699,18 @@ export function checkTrackCatalog(
   const railHeightMm = typeof doc.railHeightMm === "number" ? doc.railHeightMm : undefined;
   const railHeadWidthMm = typeof doc.railHeadWidthMm === "number" ? doc.railHeadWidthMm : undefined;
   const railFootWidthMm = typeof doc.railFootWidthMm === "number" ? doc.railFootWidthMm : undefined;
+  const maxFlangeHeightMm = typeof doc.maxFlangeHeightMm === "number" ? doc.maxFlangeHeightMm : undefined;
   const ballast = doc.ballast as { widthMm?: number; topWidthMm?: number } | undefined;
   const sleeper = doc.sleeper as { lengthMm?: number; pitchMm?: number } | undefined;
+
+  if (maxFlangeHeightMm !== undefined && railHeightMm !== undefined && maxFlangeHeightMm > railHeightMm) {
+    errors.push({
+      file: fileLabel,
+      severity: "error",
+      code: "E_FLANGE_HEIGHT_EXCEEDS_RAIL",
+      message: `${String(doc.id)}: maxFlangeHeightMm (${maxFlangeHeightMm}) > railHeightMm (${railHeightMm})`,
+    });
+  }
 
   if (railCode !== undefined && railHeightMm !== undefined) {
     const nominalMm = railCode * 0.0254;
@@ -767,6 +778,14 @@ export function checkTrackCatalog(
       errors.push({
         file: fileLabel,
         message: `${item.id}: hand '${item.hand}' is not valid on track kind '${item.kind}'`,
+      });
+    }
+    if (item.frogNumber !== undefined && item.kind && NON_BRANCHING_KINDS.has(item.kind)) {
+      errors.push({
+        file: fileLabel,
+        severity: "error",
+        code: "E_FROG_NUMBER_ON_NON_BRANCHING",
+        message: `${item.id}: frogNumber (${item.frogNumber}) is not valid on track kind '${item.kind}'`,
       });
     }
     checkTrackGeometry(

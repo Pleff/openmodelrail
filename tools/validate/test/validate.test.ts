@@ -2926,14 +2926,17 @@ test("Track cross-section schema fields and consistency invariants", () => {
     scale: "H0",
     scaleRatio: 87,
     gaugeMm: 16.5,
+    standard: "NEM",
+    maxFlangeHeightMm: 1.2,
+    flangewayWidthMm: 1.3,
     railCode: 83,
     railHeightMm: 2.1,
     railHeadWidthMm: 0.9,
     railFootWidthMm: 1.8,
     buildHeightMm: 10.1,
     ballast: { integrated: true, heightMm: 8.0, widthMm: 40.0, topWidthMm: 28.0 },
-    sleeper: { widthMm: 27.0, heightMm: 1.8, lengthMm: 2.4, pitchMm: 6.8, material: "PLASTIC" },
-    items: [{ id: "cs-test:1", article: "1", name: "Straight 100", kind: "STRAIGHT", geometry: geom }],
+    sleeper: { widthMm: 27.0, heightMm: 1.8, lengthMm: 2.4, pitchMm: 6.8, material: "WOOD" },
+    items: [{ id: "cs-test:1", article: "1", name: "Turnout #6", kind: "TURNOUT", frogNumber: 6, geometry: geom }],
   };
   assert.equal(validateDocumentSchema(ajv, validDoc, "cs-valid.omrail.json").length, 0);
   const okErrs: ValidationIssue[] = [];
@@ -2948,11 +2951,12 @@ test("Track cross-section schema fields and consistency invariants", () => {
     buildHeightMm: 1.2,
     railCode: 100,
     railHeightMm: 1.4,
+    maxFlangeHeightMm: 1.8,
     railHeadWidthMm: 2.2,
     railFootWidthMm: 1.8,
     ballast: { integrated: true, heightMm: 8.0, widthMm: 30.0, topWidthMm: 35.0 },
     sleeper: { widthMm: 27.0, heightMm: 1.8, lengthMm: 8.0, pitchMm: 6.5, material: "WOOD" },
-    items: [{ id: "cs-bad:1", article: "1", name: "Straight 100", kind: "STRAIGHT", geometry: geom }],
+    items: [{ id: "cs-bad:1", article: "1", name: "Straight 100", kind: "STRAIGHT", frogNumber: 6, geometry: geom }],
   };
   const badErrs: ValidationIssue[] = [];
   const badWarns: ValidationIssue[] = [];
@@ -2961,5 +2965,7 @@ test("Track cross-section schema fields and consistency invariants", () => {
   assert.ok(badErrs.some((e) => e.code === "E_BALLAST_TOP_WIDER_THAN_BASE"));
   assert.ok(badErrs.some((e) => e.code === "E_RAIL_HEAD_WIDER_THAN_FOOT"));
   assert.ok(badErrs.some((e) => e.code === "E_SLEEPER_LENGTH_EXCEEDS_PITCH"));
+  assert.ok(badErrs.some((e) => e.code === "E_FLANGE_HEIGHT_EXCEEDS_RAIL"));
+  assert.ok(badErrs.some((e) => e.code === "E_FROG_NUMBER_ON_NON_BRANCHING"));
   assert.ok(badWarns.some((w) => w.code === "W_RAIL_CODE_HEIGHT_MISMATCH"));
 });

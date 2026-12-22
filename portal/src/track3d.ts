@@ -47,7 +47,6 @@ const SLEEPER_COLOR: Record<SleeperMaterial, RGB> = {
   WOOD: parseHex("#6d5039"),
   CONCRETE: parseHex("#b8c1cb"),
   STEEL: parseHex("#56606b"),
-  PLASTIC: parseHex("#48505a"),
 };
 
 const BALLAST_COLOR = parseHex("#949a9f");

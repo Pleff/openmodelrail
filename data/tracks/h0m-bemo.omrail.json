@@ -1,0 +1,816 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "h0m-bemo",
+  "name": "H0m – Bemo Standardgleis",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Bemo",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 12,
+  "gaugeDesignation": "H0m",
+  "powerSystem": "2L-DC",
+  "railProfile": "Code 83 (2,0 mm)",
+  "ballast": {
+    "integrated": false
+  },
+  "joiner": "Neusilber-Schienenverbinder (2,0 mm Profilhöhe)",
+  "features": [
+    "H0m-Meterspurgleis (1:87, Spurweite 12 mm) ohne integrierte Bettung",
+    "Profilhöhe 2,0 mm (Code 83 / NEM 20)",
+    "Standardradien R 330 mm, R 376 mm und R 515 mm"
+  ],
+  "sources": {
+    "src-bemo-h0m": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "BEMO Modelleisenbahnen H0m Gleissystem Produktverzeichnis",
+      "maker": "Bemo",
+      "date": "2026-12-21",
+      "url": "https://www.bemo-modellbahn.de/produkte/h0m-gleissystem"
+    }
+  },
+  "items": [
+    {
+      "id": "h0m-bemo:4281000",
+      "article": "4281000",
+      "name": "Gerades Gleis 162,3 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 162.3
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 162.3,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 162.3,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 162.3,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "bemo": "4281 000"
+      },
+      "src": "src-bemo-h0m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0m-bemo:4282000",
+      "article": "4282000",
+      "name": "Gerades Gleis 56,5 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 56.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 56.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 56.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 56.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "bemo": "4282 000"
+      },
+      "src": "src-bemo-h0m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0m-bemo:4283000",
+      "article": "4283000",
+      "name": "Anschlussgleis 162,3 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 162.3
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 162.3,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 162.3,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 162.3,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "bemo": "4283 000"
+      },
+      "src": "src-bemo-h0m",
+      "certainty": "CONFIRMED",
+      "electric": {
+        "function": "FEEDER"
+      }
+    },
+    {
+      "id": "h0m-bemo:4280000",
+      "article": "4280000",
+      "name": "Flexgleis 1000 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 1000
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 1000,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 1000,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1000,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "bemo": "4280 000"
+      },
+      "src": "src-bemo-h0m",
+      "certainty": "CONFIRMED",
+      "flex": {
+        "pieceLengthMm": 1000,
+        "minRadiusMm": 330
+      }
+    },
+    {
+      "id": "h0m-bemo:4230000",
+      "article": "4230000",
+      "name": "Bogen R 330 mm / 30°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 330,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 165,
+            "y": 44.211617,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 172.787596,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 330
+                },
+                "radiusMm": 330,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "bemo": "4230 000"
+      },
+      "src": "src-bemo-h0m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0m-bemo:4240000",
+      "article": "4240000",
+      "name": "Bogen R 376 mm / 30°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 376,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 188,
+            "y": 50.374448,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 196.87314,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 376
+                },
+                "radiusMm": 376,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "bemo": "4240 000"
+      },
+      "src": "src-bemo-h0m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0m-bemo:4275000",
+      "article": "4275000",
+      "name": "Bogen R 515 mm / 12°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 515,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 107.074521,
+            "y": 11.253986,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 107.861348,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 515
+                },
+                "radiusMm": 515,
+                "startDeg": -90,
+                "sweepDeg": 12
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "bemo": "4275 000"
+      },
+      "src": "src-bemo-h0m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0m-bemo:4276000",
+      "article": "4276000",
+      "name": "Bogen R 515 mm / 24°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 515,
+        "angleDeg": 24
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 209.469371,
+            "y": 44.524089,
+            "headingDeg": 24
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 215.722696,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 515
+                },
+                "radiusMm": 515,
+                "startDeg": -90,
+                "sweepDeg": 24
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "bemo": "4276 000"
+      },
+      "src": "src-bemo-h0m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0m-bemo:4210000",
+      "article": "4210000",
+      "name": "Weiche rechts 12° (162,3 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0m-bemo:4211000",
+      "parametric": {
+        "lengthMm": 162.3,
+        "radiusMm": 515,
+        "angleDeg": 12,
+        "branchExtensionMm": 56.459249
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 162.3,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 162.3,
+            "y": -22.992524,
+            "headingDeg": -12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 162.3,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 162.3,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 164.320597,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -515
+                },
+                "radiusMm": 515,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 107.074521,
+                  "y": -11.253986
+                },
+                "end": {
+                  "x": 162.3,
+                  "y": -22.992524
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "bemo": "4210 000"
+      },
+      "src": "src-bemo-h0m",
+      "certainty": "ASSUMED",
+      "note": "Stammgleis 162,3 mm, Abzweig R 515 mm / 12° (Bemo). Gerade Verlängerung von 56,459249 mm im Zweiggleis bis x = 162,3 mm rechnerisch ergänzt (passend zu 4282 000 / 56,5 mm)."
+    },
+    {
+      "id": "h0m-bemo:4211000",
+      "article": "4211000",
+      "name": "Weiche links 12° (162,3 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0m-bemo:4210000",
+      "parametric": {
+        "lengthMm": 162.3,
+        "radiusMm": 515,
+        "angleDeg": 12,
+        "branchExtensionMm": 56.459249
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 162.3,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 162.3,
+            "y": 22.992524,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 162.3,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 162.3,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 164.320597,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 515
+                },
+                "radiusMm": 515,
+                "startDeg": -90,
+                "sweepDeg": 12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 107.074521,
+                  "y": 11.253986
+                },
+                "end": {
+                  "x": 162.3,
+                  "y": 22.992524
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "bemo": "4211 000"
+      },
+      "src": "src-bemo-h0m",
+      "certainty": "ASSUMED",
+      "note": "Stammgleis 162,3 mm, Abzweig R 515 mm / 12° (Bemo). Gerade Verlängerung von 56,459249 mm im Zweiggleis bis x = 162,3 mm rechnerisch ergänzt (passend zu 4282 000 / 56,5 mm)."
+    },
+    {
+      "id": "h0m-bemo:4215000",
+      "article": "4215000",
+      "name": "Doppelkreuzungsweiche 12° (220 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 220,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 220,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.403764,
+            "y": -22.870286,
+            "headingDeg": 192
+          },
+          {
+            "id": "d",
+            "x": 217.596236,
+            "y": 22.870286,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 220,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 220,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 220,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.403764,
+                  "y": -22.870286
+                },
+                "end": {
+                  "x": 217.596236,
+                  "y": 22.870286
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 219.195221,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1046.58009
+                },
+                "radiusMm": 1046.58009,
+                "startDeg": -90,
+                "sweepDeg": 12
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 219.195221,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 220,
+                  "y": -1046.58009
+                },
+                "radiusMm": 1046.58009,
+                "startDeg": 102,
+                "sweepDeg": -12
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 2
+      },
+      "externalRefs": {
+        "bemo": "4215 000"
+      },
+      "src": "src-bemo-h0m",
+      "certainty": "ASSUMED",
+      "note": "Länge 220 mm, Winkel 12° (Bemo). Verbindungsbögen als einfacher Tangentenbogen R = 1046,58009 mm angenähert."
+    }
+  ]
+}

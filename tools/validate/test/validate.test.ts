@@ -2526,11 +2526,11 @@ test("Multi-Gauge Phase 1: connection gauge, compatibility, scale, and powerSyst
   });
   assert.ok(r7.errors.some((e) => e.code === "E_CONNECTION_GAUGE_MISMATCH"));
 
-  // 8. h0-compatibility.omrail.json contains complete 45 pairs across all 10 H0/H0e/H0m/H0n3 catalogs
+  // 8. h0-compatibility.omrail.json contains complete 105 pairs across all 15 H0/H0e/H0m/H0n3 catalogs
   const compatDoc = JSON.parse(
     fs.readFileSync(path.join(REPO_ROOT, "data", "tracks", "h0-compatibility.omrail.json"), "utf8")
   ) as { pairs: Array<{ systemA: string; systemB: string; gaugeMm?: number; compatibility: string; reasons?: string[] }> };
-  assert.equal(compatDoc.pairs.length, 45);
+  assert.equal(compatDoc.pairs.length, 105);
   const findPair = (a: string, b: string) =>
     compatDoc.pairs.find(
       (p) => (p.systemA === a && p.systemB === b) || (p.systemA === b && p.systemB === a)
@@ -2570,6 +2570,27 @@ test("Multi-Gauge Phase 1: connection gauge, compatibility, scale, and powerSyst
   assert.equal(tilligDualDual?.compatibility, "DIRECT");
   const tilligH0eRoco = findPair("h0e-tillig-elite", "h0e-roco");
   assert.equal(tilligH0eRoco?.compatibility, "DIRECT");
+  const tilligStdPiko = findPair("h0-tillig-standard", "h0-piko-a");
+  assert.equal(tilligStdPiko?.compatibility, "DIRECT");
+  const tilligEliteDual = findPair("h0-tillig-elite", "h0-h0m-tillig-elite");
+  assert.equal(tilligEliteDual?.gaugeMm, 16.5);
+  assert.equal(tilligEliteDual?.compatibility, "DIRECT");
+  const tilligStdElite = findPair("h0-tillig-standard", "h0-tillig-elite");
+  assert.equal(tilligStdElite?.compatibility, "ADAPTER");
+  const maerklinKC = findPair("h0-maerklin-k", "h0-maerklin-c");
+  assert.equal(maerklinKC?.compatibility, "ADAPTER");
+  const maerklinKM = findPair("h0-maerklin-k", "h0-maerklin-m");
+  assert.equal(maerklinKM?.compatibility, "ADAPTER");
+  const trixMaerklinC = findPair("h0-trix-c", "h0-maerklin-c");
+  assert.equal(trixMaerklinC?.compatibility, "INCOMPATIBLE");
+  assert.ok(trixMaerklinC?.reasons?.includes("POWER_SYSTEM"));
+  const trixRoco = findPair("h0-trix-c", "h0-roco-line");
+  assert.equal(trixRoco?.compatibility, "ADAPTER");
+  const bemoTillig = findPair("h0m-bemo", "h0m-tillig-elite");
+  assert.equal(bemoTillig?.compatibility, "DIRECT");
+  const bemoDual = findPair("h0m-bemo", "h0-h0m-tillig-elite");
+  assert.equal(bemoDual?.gaugeMm, 12.0);
+  assert.equal(bemoDual?.compatibility, "DIRECT");
 });
 
 test("Multi-Gauge Phase 2: dual-gauge schema, Stage-2 validation rules, and Tillig Elite H0/H0m catalog", () => {

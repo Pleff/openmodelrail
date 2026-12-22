@@ -2988,6 +2988,323 @@
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
       "note": "Hand-Drehscheibe (Bausatz, optional motorisierbar) mit frei steckbaren Abgängen direkt am Grubenrand. Einbau-Ø 155 mm."
+    },
+    {
+      "id": "n-peco-code80:ST-43",
+      "article": "ST-43",
+      "name": "Kurze Ausgleichsgerade 22 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 22
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 22,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 22,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 22,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Kurzes Ausgleichsstück passend zum 22-mm-Vorlauf der Bogenweichen ST-44/ST-45 (0,866 Zoll = 22 mm)."
+    },
+    {
+      "id": "n-peco-code80:ST-47",
+      "article": "ST-47",
+      "name": "Halber Bogen R2 (263,5 mm, 11,25°)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 263.5,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 51.4063,
+            "y": 5.063079,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 51.738104,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 263.5
+                },
+                "radiusMm": 263.5,
+                "startDeg": -90,
+                "sweepDeg": 11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-peco-code80:ST-44",
+      "article": "ST-44",
+      "name": "Bogenweiche rechts R2/R3 (263,5 / 298,5 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "n-peco-code80:ST-45",
+      "parametric": {
+        "radiusMm": 263.5,
+        "angleDeg": 33.75,
+        "outerRadiusMm": 298.5,
+        "outerAngleDeg": 22.5,
+        "outerLeadMm": 22
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 136.231005,
+            "y": -22.72196,
+            "headingDeg": -22.5
+          },
+          {
+            "id": "c",
+            "x": 146.392756,
+            "y": -44.407757,
+            "headingDeg": -33.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 139.220676,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 22,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 22,
+                  "y": -298.5
+                },
+                "radiusMm": 298.5,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 155.214312,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -263.5
+                },
+                "radiusMm": 263.5,
+                "startDeg": 90,
+                "sweepDeg": -33.75
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Innenstrang R2 (263,5 mm, 33,75°), Außenstrang 22 mm Vorlauf + R3 (298,5 mm, 22,5°); Näherungsgeometrie aus Setrack-Parametern abgeleitet."
+    },
+    {
+      "id": "n-peco-code80:ST-45",
+      "article": "ST-45",
+      "name": "Bogenweiche links R2/R3 (263,5 / 298,5 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "n-peco-code80:ST-44",
+      "parametric": {
+        "radiusMm": 263.5,
+        "angleDeg": 33.75,
+        "outerRadiusMm": 298.5,
+        "outerAngleDeg": 22.5,
+        "outerLeadMm": 22
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 136.231005,
+            "y": 22.72196,
+            "headingDeg": 22.5
+          },
+          {
+            "id": "c",
+            "x": 146.392756,
+            "y": 44.407757,
+            "headingDeg": 33.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 139.220676,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 22,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 22,
+                  "y": 298.5
+                },
+                "radiusMm": 298.5,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 155.214312,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 263.5
+                },
+                "radiusMm": 263.5,
+                "startDeg": -90,
+                "sweepDeg": 33.75
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Innenstrang R2 (263,5 mm, 33,75°), Außenstrang 22 mm Vorlauf + R3 (298,5 mm, 22,5°); Näherungsgeometrie aus Setrack-Parametern abgeleitet."
     }
   ]
 }

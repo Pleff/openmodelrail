@@ -531,6 +531,152 @@
       "src": "src-unitram-e",
       "certainty": "CONFIRMED",
       "note": "Zweigleisige Straßenbahn-Gleisplatte, Gleisabstand 25 mm."
+    },
+    {
+      "id": "n-kato-unitram:40-300",
+      "article": "40-300",
+      "name": "Kreuzung 90° zweigleisig TW-X90 (62 mm)",
+      "kind": "OTHER",
+      "parametric": {
+        "lengthMm": 62,
+        "trackSpacingMm": 25,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 12.5,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 62,
+            "y": 12.5,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": -12.5,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 62,
+            "y": -12.5,
+            "headingDeg": 0
+          },
+          {
+            "id": "e",
+            "x": 18.5,
+            "y": -31,
+            "headingDeg": 270
+          },
+          {
+            "id": "f",
+            "x": 18.5,
+            "y": 31,
+            "headingDeg": 90
+          },
+          {
+            "id": "g",
+            "x": 43.5,
+            "y": -31,
+            "headingDeg": 270
+          },
+          {
+            "id": "h",
+            "x": 43.5,
+            "y": 31,
+            "headingDeg": 90
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 62,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 12.5
+                },
+                "end": {
+                  "x": 62,
+                  "y": 12.5
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 62,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -12.5
+                },
+                "end": {
+                  "x": 62,
+                  "y": -12.5
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "e",
+            "to": "f",
+            "lengthMm": 62,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 18.5,
+                  "y": -31
+                },
+                "end": {
+                  "x": 18.5,
+                  "y": 31
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "g",
+            "to": "h",
+            "lengthMm": 62,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 43.5,
+                  "y": -31
+                },
+                "end": {
+                  "x": 43.5,
+                  "y": 31
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "TW-X90"
+      },
+      "src": "src-unitram-tv",
+      "certainty": "CONFIRMED"
     }
   ]
 }

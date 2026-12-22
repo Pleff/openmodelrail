@@ -2971,6 +2971,328 @@
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
       "note": "Elektrische Drehscheibe mit 6 Auffahr- und 4 Blindstutzen im 7,5°-Raster (ausbaubar auf bis zu 48 Abgänge mit Ergänzungsset 9153). Einbauloch Ø 205 mm."
+    },
+    {
+      "id": "n-fleischmann-piccolo:9158",
+      "article": "9158",
+      "name": "Elektrische Dreiwegweiche 15° (111 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 111,
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 111.292189,
+            "y": 14.651895,
+            "headingDeg": 15
+          },
+          {
+            "id": "d",
+            "x": 111.292189,
+            "y": -14.651895,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 430
+                },
+                "radiusMm": 430,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -430
+                },
+                "radiusMm": 430,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "path-0",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "path-1",
+            "name": "a to c",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "path-2",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Geometrie wie Dreiwegweiche 9157 (111 mm, R 430 mm, 15°), werkseitig mit zwei elektrischen Antrieben."
+    },
+    {
+      "id": "n-fleischmann-piccolo:9182",
+      "article": "9182",
+      "name": "Elektrische Bogenweiche links R1/R2 45° (leitendes Herzstück)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "n-fleischmann-piccolo:9183",
+      "parametric": {
+        "radiusMm": 192,
+        "angleDeg": 45,
+        "outerRadiusMm": 225.6,
+        "outerAngleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 159.52329,
+            "y": 66.07671,
+            "headingDeg": 45
+          },
+          {
+            "id": "c",
+            "x": 135.764502,
+            "y": 56.235498,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 177.185826,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 225.6
+                },
+                "radiusMm": 225.6,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 150.796447,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 192
+                },
+                "radiusMm": 192,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "CONDUCTIVE",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Geometrie wie Bogenweiche 9174 (R1/R2, 45°), historische Ausführung mit leitendem Herzstück und elektrischem Antrieb."
+    },
+    {
+      "id": "n-fleischmann-piccolo:9183",
+      "article": "9183",
+      "name": "Elektrische Bogenweiche rechts R1/R2 45° (leitendes Herzstück)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "n-fleischmann-piccolo:9182",
+      "parametric": {
+        "radiusMm": 192,
+        "angleDeg": 45,
+        "outerRadiusMm": 225.6,
+        "outerAngleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 159.52329,
+            "y": -66.07671,
+            "headingDeg": -45
+          },
+          {
+            "id": "c",
+            "x": 135.764502,
+            "y": -56.235498,
+            "headingDeg": -45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 177.185826,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -225.6
+                },
+                "radiusMm": 225.6,
+                "startDeg": 90,
+                "sweepDeg": -45
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 150.796447,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -192
+                },
+                "radiusMm": 192,
+                "startDeg": 90,
+                "sweepDeg": -45
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "CONDUCTIVE",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Geometrie wie Bogenweiche 9175 (R1/R2, 45°), historische Ausführung mit leitendem Herzstück und elektrischem Antrieb."
     }
   ]
 }

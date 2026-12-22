@@ -8267,6 +8267,361 @@
       "src": "src-standard",
       "certainty": "MEASURED",
       "note": "Länge aus der maßstäblichen TOMIX-Gleisnorm abgegriffen (ca. ±1 mm), keine Textangabe des Herstellers. Signal leuchtet bei Gleisspannung (LED)."
+    },
+    {
+      "id": "n-tomix-finetrack:1240",
+      "article": "1240",
+      "name": "Elektrische Y-Weiche N-PY280-15 (R 280 mm, 2 × 15°)",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "parametric": {
+        "radiusMm": 280,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 72.469333,
+            "y": 9.540769,
+            "headingDeg": 15
+          },
+          {
+            "id": "c",
+            "x": 72.469333,
+            "y": -9.540769,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 73.303829,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 280
+                },
+                "radiusMm": 280,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 73.303829,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -280
+                },
+                "radiusMm": 280,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "N-PY280-15"
+      },
+      "src": "src-standard",
+      "certainty": "ASSUMED",
+      "note": "Symmetrische Y-Weiche mit je R 280 mm / 15° aus dem TOMIX-Namensschema; interner Zungenverlauf vereinfacht als reine Kreisbögen ab Ursprung."
+    },
+    {
+      "id": "n-tomix-finetrack:1247",
+      "article": "1247",
+      "name": "Elektrischer doppelter Gleiswechsel N-PX280 (280 mm, Gleisabstand 37 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 280,
+        "trackSpacingMm": 37,
+        "radiusMm": 426.8343,
+        "angleDeg": 15.768539
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 280,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": 37,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 280,
+            "y": 37,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 280,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 280,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 280,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 37
+                },
+                "end": {
+                  "x": 280,
+                  "y": 37
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 283.629593,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 15.376383,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 15.376383,
+                  "y": 426.8343
+                },
+                "radiusMm": 426.8343,
+                "startDeg": -90,
+                "sweepDeg": 15.768539
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 131.369396,
+                  "y": 16.062903
+                },
+                "end": {
+                  "x": 148.630604,
+                  "y": 20.937097
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 264.623617,
+                  "y": -389.8343
+                },
+                "radiusMm": 426.8343,
+                "startDeg": 105.768539,
+                "sweepDeg": -15.768539
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 264.623617,
+                  "y": 37
+                },
+                "end": {
+                  "x": 280,
+                  "y": 37
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 283.629593,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 37
+                },
+                "end": {
+                  "x": 15.376383,
+                  "y": 37
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 15.376383,
+                  "y": -389.8343
+                },
+                "radiusMm": 426.8343,
+                "startDeg": 90,
+                "sweepDeg": -15.768539
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 131.369396,
+                  "y": 20.937097
+                },
+                "end": {
+                  "x": 148.630604,
+                  "y": 16.062903
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 264.623617,
+                  "y": 426.8343
+                },
+                "radiusMm": 426.8343,
+                "startDeg": -105.768539,
+                "sweepDeg": 15.768539
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 264.623617,
+                  "y": 0
+                },
+                "end": {
+                  "x": 280,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "N-PX280"
+      },
+      "src": "src-standard",
+      "certainty": "ASSUMED",
+      "note": "Länge 280 mm und Gleisabstand 37 mm laut TOMIX-Raster; innerer S-Bogenverlauf (R 426,8343 mm, 15,768539°) aus Referenzgeometrie abgeleitet."
     }
   ]
 }

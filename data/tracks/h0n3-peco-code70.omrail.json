@@ -43,6 +43,13 @@
       "maker": "Peco",
       "date": "2026-12-20",
       "url": "https://peco-uk.com/products/slu1552-peco-streamline-hon3-turnout-c70-med-rad-lh-ele"
+    },
+    "src-sl-1500": {
+      "type": "DEALER",
+      "kind": "CATALOG",
+      "title": "Peco Streamline HOn3 Code 70 Flexgleis SL-1500 (914 mm)",
+      "maker": "Peco",
+      "date": "2026-12-22"
     }
   },
   "items": [
@@ -257,6 +264,59 @@
       "src": "src-sl-u1552",
       "certainty": "CONFIRMED",
       "note": "Länge 163 mm, Radius 762 mm, Winkel 11,42° (Herstellerangaben); Unifrog. Geometrie angenähert: Bogen R762 bis 11,42°, danach gerade bis zum Weichenende."
+    },
+    {
+      "id": "h0n3-peco-code70:SL-1500",
+      "article": "SL-1500",
+      "name": "Flexgleis 914 mm (Code 70)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 914
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 914,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 914,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 914,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 914,
+        "minRadiusMm": 300
+      },
+      "src": "src-sl-1500",
+      "certainty": "ASSUMED",
+      "note": "Lieferlänge 914 mm (36 Zoll); Mindestradius 300 mm mangels Herstellerangabe angenommen."
     }
   ]
 }

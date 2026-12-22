@@ -76,6 +76,13 @@
       "maker": "Modelleisenbahn GmbH (Roco)",
       "date": "2026-12-20",
       "url": "https://www.roco.cc/rde/produkte/gleise/h0e-gleis/weichen/32411-schmalspurweiche-rechts.html"
+    },
+    "src-roco-h0e-catalog": {
+      "type": "DEALER",
+      "kind": "CATALOG",
+      "title": "Roco H0e Gleissystem Katalogangaben (32200, 32201, 32401, 32403)",
+      "maker": "Modelleisenbahn GmbH (Roco)",
+      "date": "2026-12-22"
     }
   },
   "items": [
@@ -480,6 +487,330 @@
       "src": "src-32411",
       "certainty": "ASSUMED",
       "note": "Gerader Strang 134,4 mm, Abzweigwinkel 15°, Abzweigradius 493 mm, Metallherzstück, ohne Antrieb (Herstellerangaben; Antrieb 32418/32419 oder Unterflurantrieb 10030). Abzweig als Bogen R493 bis 15° und Gerade bis zum Weichenende angenähert. Der Hersteller nennt als Gegenbogen 32205 mit 13,1° – Verlauf des Abzweigs daher nicht gesichert."
+    },
+    {
+      "id": "h0e-roco:32200",
+      "article": "32200",
+      "name": "Flexgleis 730 mm (Holzschwellen)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 730
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 730,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 730,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 730,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 730,
+        "minRadiusMm": 261.8
+      },
+      "src": "src-roco-h0e-catalog",
+      "certainty": "ASSUMED",
+      "note": "Lieferlänge 730 mm; Mindestradius 261,8 mm vom Standardbogen 32204 abgeleitet."
+    },
+    {
+      "id": "h0e-roco:32201",
+      "article": "32201",
+      "name": "Feldbahn-Flexgleis 730 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 730
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 730,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 730,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 730,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 730,
+        "minRadiusMm": 194.6
+      },
+      "src": "src-roco-h0e-catalog",
+      "certainty": "ASSUMED",
+      "note": "Lieferlänge 730 mm; Mindestradius 194,6 mm von den Feldbahn-Weichen 32401/32403 abgeleitet."
+    },
+    {
+      "id": "h0e-roco:32401",
+      "article": "32401",
+      "name": "Elektrische Feldbahn-Weiche links 24° (104,2 mm, R 194,6 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0e-roco:32403",
+      "parametric": {
+        "lengthMm": 104.2,
+        "radiusMm": 194.6,
+        "angleDeg": 24,
+        "branchExtensionMm": 27.419598
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 104.2,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 104.2,
+            "y": 27.976609,
+            "headingDeg": 24
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 104.2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 104.2,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 108.933455,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 194.6
+                },
+                "radiusMm": 194.6,
+                "startDeg": -90,
+                "sweepDeg": 24
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 79.150951,
+                  "y": 16.824054
+                },
+                "end": {
+                  "x": 104.2,
+                  "y": 27.976609
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-roco-h0e-catalog",
+      "certainty": "ASSUMED",
+      "note": "Stammgleis 104,2 mm, Abzweig R 194,6 mm / 24°, inkl. elektrischem Antrieb. Gerade Verlängerung im Zweiggleis bis x = 104,2 mm rechnerisch ergänzt."
+    },
+    {
+      "id": "h0e-roco:32403",
+      "article": "32403",
+      "name": "Elektrische Feldbahn-Weiche rechts 24° (104,2 mm, R 194,6 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0e-roco:32401",
+      "parametric": {
+        "lengthMm": 104.2,
+        "radiusMm": 194.6,
+        "angleDeg": 24,
+        "branchExtensionMm": 27.419598
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 104.2,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 104.2,
+            "y": -27.976609,
+            "headingDeg": -24
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 104.2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 104.2,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 108.933455,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -194.6
+                },
+                "radiusMm": 194.6,
+                "startDeg": 90,
+                "sweepDeg": -24
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 79.150951,
+                  "y": -16.824054
+                },
+                "end": {
+                  "x": 104.2,
+                  "y": -27.976609
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-roco-h0e-catalog",
+      "certainty": "ASSUMED",
+      "note": "Stammgleis 104,2 mm, Abzweig R 194,6 mm / 24°, inkl. elektrischem Antrieb. Gerade Verlängerung im Zweiggleis bis x = 104,2 mm rechnerisch ergänzt."
     }
   ]
 }

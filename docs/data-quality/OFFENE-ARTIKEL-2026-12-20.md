@@ -15,7 +15,7 @@ Grundlage: maschineller Abgleich aller Excel-Artikelnummern mit den Katalogen in
 | **T** | Teilstück, Set oder Zubehör: kein eigenständiges Gleis, oder schon über einen anderen Artikel abgedeckt. | meist nichts. Prüfen, ob OMRAIL Sets abbilden soll. |
 | **K** | Kein Gleis: Antrieb, Gebäude oder Ähnliches. | nichts, gehört nicht in den Gleiskatalog |
 
-Tomix 1750 (Bogen C605-10-WP) stand zunächst in dieser Liste und ist inzwischen nachgetragen.
+Tomix 1750 (Bogen C605-10-WP) stand zunächst in dieser Liste und ist inzwischen nachgetragen. Ebenso wurden am 2026-12-22 alle **6 offenen Flexgleise (Grund F)** sowie **23 belegte G-/Q-Artikel** (insgesamt +29 Artikel + 1 Alias `20-875` → `20-007`) über 10 bestehende Kataloge nachgetragen.
 
 ---
 
@@ -29,10 +29,10 @@ Tomix 1750 (Bogen C605-10-WP) stand zunächst in dieser Liste und ist inzwischen
 
 ### Fleischmann piccolo (`n-fleischmann-piccolo`)
 
+> **Nachgetragen (2026-12-22):** `9158` (elektrische Dreiwegweiche, Geometrie wie `9157`), `9182`/`9183` (elektrische Bogenweichen R1/R2 45° mit leitendem Herzstück, Geometrie wie `9174`/`9175`, alle `ASSUMED`).
+
 | Artikel | Excel | Grund |
 |---|---|---|
-| 9158 | Dreiwegweiche mit Antrieb | Q: nicht auf fleischmann.de, OMRAIL hat 9157 |
-| 9182, 9183 | Bogenweiche 45° li/re mit Antrieb | Q: nicht auf fleischmann.de, Seitenzuordnung unklar (vgl. 9176/9177) |
 | 9151 | Drehscheiben-Übergangsgleis 2,85 cm | Q: keine Maße beim Hersteller |
 | 9119 | Flexgleis Zahnradbahn 22,2 cm | Q |
 | 9150 | Drehscheibe Hand | D |
@@ -40,23 +40,23 @@ Tomix 1750 (Bogen C605-10-WP) stand zunächst in dieser Liste und ist inzwischen
 
 ### Minitrix (`n-minitrix`)
 
+> **Nachgetragen (2026-12-22):** `14940` (elektrische Dreiwegweiche 15°, 112,6 mm, R4) und `14949` (Hand-Dreiwegweiche), jeweils symmetrisch aus `14954`/`14955` abgeleitet (`ASSUMED`).
+
 | Artikel | Excel | Grund |
 |---|---|---|
 | 14959 | DKW 15° Hand | Q: kein Produkt auf trix.de |
 | 14978 | DKW 30° Hand | Q: kein Produkt auf trix.de |
 | 14964, 14965 | Weiche 15° li/re mit Antrieb | Q: kein Produkt auf trix.de |
-| 14940, 14949 | Dreiwegweiche mit Antrieb / Hand | Q: kein Produkt auf trix.de |
 | 66540 | Schiebebühne | D: trix.de nennt 220 × 300 mm sowie 2 Zufahrts- und 6 Abstellgleise, aber keinen Gleisabstand |
 | 66571 | Drehscheiben-Übergangsgleis 1,9 cm | T: Erweiterungssatz, schon als `66570.turntable.extensionArticle` erfasst |
 
 ### Kato Unitrack (`n-kato-unitrack`)
 
+> **Nachgetragen (2026-12-22):** `20-435` (Doppelgleis-Fachwerkbrücke grün 248 mm, `CONFIRMED`), `20-605` (automatisches 3-Begriffs-Signalgleis 124 mm, `CONFIRMED`), Alias `20-875` → `20-007` (`externalRefs.replaces`).
+
 | Artikel | Excel | Grund |
 |---|---|---|
-| 20-435 | Brücke gerade 24,8 cm grün | Q: nicht auf katousa.com. Laut Händler zweigleisig, im Excel eingleisig |
 | 20-541 | Viaduktbogen R381/414 45° zweigleisig | Q: nicht auf katousa.com |
-| 20-605 | Signalgleis 12,4 cm | Q: nicht auf katousa.com, nur Händlerangabe |
-| 20-875 | Gerade Beton 24,8 cm | Q: nicht auf katousa.com, nur Händlerangabe |
 | 20-112 | Doppelgleisbogen R282/315 45° | Q: nicht auf katousa.com |
 | 20-650A, 20-650SA, 20-650C, 20-651, 20-652A, 20-652B, 20-652-1A, 20-652-1B | Bahnübergänge, Schaltgleis 6,2 cm | Q: Varianten nicht auf katousa.com |
 | 20-283B, 20-283FS, 20-283FSL, 20-283FSR, 20-283S | Teile der Drehscheibe 20-283 | D/T: Teilstücke der Drehscheibe, Geometrie nicht belegt |
@@ -67,12 +67,11 @@ Tomix 1750 (Bogen C605-10-WP) stand zunächst in dieser Liste und ist inzwischen
 
 ### Peco Code 80 / Code 55 (`n-peco-code80`, `n-peco-code55`)
 
+> **Nachgetragen (2026-12-22):** `ST-43` (Ausgleichsgerade 22 mm, `ASSUMED`), `ST-47` (Halber Bogen R2 263,5 mm / 11,25°, `CONFIRMED`), `ST-44`/`ST-45` (Bogenweichen R2/R3, 22 mm Vorlauf + R3 22,5° / R2 33,75°, `ASSUMED`).
+
 | Artikel | Excel | Grund |
 |---|---|---|
 | ST-20A, ST-20B, ST-21 | Bahnübergang 8,7 cm | Q: Geometrie nicht verifiziert (peco-uk.com sperrte damals automatische Abfragen) |
-| ST-43 | Gerade | Q: im Excel widersprüchlich (4,31 / 2,16 cm) |
-| ST-44, ST-45 | Bogenweiche re/li R2/R3 | G: Peco hat nur ein Gleisplan-PDF, die Geometrie der Bogenweiche ist daraus nicht sicher ablesbar |
-| ST-47 | Bogen 11,25° | G: kein Radius angegeben |
 | SL-384, SL-385 | Entgleisungseinrichtung re/li | Q |
 | NB-56F | Untersuchungsgrube 2,85 cm | Q |
 | SL-394F, SL-390F | Kreuzung / DKW 10° | Q: ältere Insulfrog-Nummern, vermutlich durch die E-Varianten ersetzt |
@@ -99,11 +98,11 @@ NB-55 (Drehscheibe) wird beim Abgleich als fehlend gemeldet, weil das Excel sie 
 
 ### Tomix Fine Track / Wide Tram (`n-tomix-finetrack`)
 
+> **Nachgetragen (2026-12-22):** `1240` (Y-Weiche N-PY280-15, `ASSUMED`) und `1247` (doppelter Gleiswechsel N-PX280, 280 mm / 37 mm, `ASSUMED`). `1261`/`1262` bleiben offen, da XTrackCAD sie fälschlich symmetrisch mit R541 modelliert (statt versetzt R541/R280).
+
 | Artikel | Excel | Grund |
 |---|---|---|
-| 1240 | Y-Weiche N-PY280-15 | G: Verlauf nicht angegeben |
-| 1261, 1262 | Dreiwegweiche N-PRL/PLR541/280-15 | G: versetzte Abzweige R541/R280, Versatz unbekannt |
-| 1247 | Gleiswechsel N-PX280-15 | G: Geometrie der Verbindung nicht belegt |
+| 1261, 1262 | Dreiwegweiche N-PRL/PLR541/280-15 | G: versetzte Abzweige R541/R280, Versatz unbekannt (XTrackCAD weicht ab) |
 | 1633, 93552 | Drehscheibe N-AT212-15 | D |
 | 93543, 93543A, 93543B | Drehscheibe T140-15 mit Übergangsgleis und Prellbock | D/T |
 | 1632 | Drehscheiben-Übergangsgleis 2,45 cm | T: Zubehör zu 1633 |
@@ -121,46 +120,40 @@ NB-55 (Drehscheibe) wird beim Abgleich als fehlend gemeldet, weil das Excel sie 
 
 ### Rokuhan Z (`z-rokuhan`)
 
+> **Nachgetragen (2026-12-22):** `R016` (Flexgleis 330 mm, `ASSUMED`), `R013`/`R029` (Prellböcke 42 mm, `CONFIRMED`), `R077` (elektrisches Entkupplungsgleis 55 mm, `CONFIRMED`), `R022`/`R023` (Weichen 55 mm, R127 / 26°, `CONFIRMED`), `R078`/`R082` (doppelter Gleiswechsel Classic/PC 220 mm, `ASSUMED`).
+
 | Artikel | Excel | Grund |
 |---|---|---|
-| R022, R023 | Weiche 55 mm 26° li/re | G: rokuhan.com nennt keinen Winkel und keinen Radius |
-| R013, R029 | Prellbock 4,2 cm | G: keine Länge beim Hersteller |
-| R077 | Entkupplungsgleis elektrisch 5,5 cm | G: keine Länge beim Hersteller |
-| R016 | Flexgleis | F |
 | S037 | Drehscheibe | D |
 | A035 | Drehscheiben-Übergangsgleis 2 cm | D/T: gehört zu S037 |
-| R078, R082 | Gleiswechsel PX220 Holz / Beton | G |
 | R006, R007, R008, A013 | Weiche 110 mm 13°, Teile | Q: nur im Excel, nicht auf rokuhan.com |
 | R020A, R022A, R023A, R026A, R027A, R034A, R035A, R039A, R040A, R055A, R056A, R057A, R058A, R068A, R069A | „A“-Passstücke der Weichen und Kreuzungen | T: Beipack zum Hauptartikel, kein eigener Artikel |
 
 ### Kato Unitram (`n-kato-unitram`)
 
+> **Nachgetragen (2026-12-22):** `40-300` (Kreuzung 90° zweigleisig TW-X90, 62 mm, `CONFIRMED`). `40-101`/`40-102`/`40-210`/`40-211` bleiben offen (XTrackCAD nutzt dort 33 mm statt 25 mm Gleisabstand).
+
 | Artikel | Excel | Grund |
 |---|---|---|
-| 40-101, 40-102 | Doppelgleisbogen TWR180 L/R 45° | G: nicht angegeben, welches Gleis R180 hat |
+| 40-101, 40-102 | Doppelgleisbogen TWR180 L/R 45° | G: nicht angegeben, welches Gleis R180 hat (XTrackCAD nutzt 33 mm statt 25 mm Abstand) |
 | 40-210, 40-211 | Doppelweiche TWT180 L/R | G: wie oben |
-| 40-300 | Kreuzung TW-X90 | Q: alte Nummer, keine Herstellerseite |
 | 40-010, 40-020, 40-021, 40-031 | Geraden TWS186/124, TWA124PC, TWS62 | Q: alte Nummern. Ersetzt durch 40-014/024/033 (erfasst) |
 
 ### Peco OO-9 (`oo9-peco`)
 
+> **Nachgetragen (2026-12-22):** `SL-400` und `SL-404` (Flexgleise 914 mm, `minRadiusMm: 228`, `ASSUMED`).
+
 | Artikel | Excel | Grund |
 |---|---|---|
-| SL-400, SL-404 | Flexgleis Holz / Standard | F |
 | SL-427 | Drehscheibe | D |
 
 ### Peco H0n3 Code 70 (`h0n3-peco-code70`)
 
-| Artikel | Excel | Grund |
-|---|---|---|
-| SL-1500 | Flexgleis 91,4 cm | F |
+> **Nachgetragen (2026-12-22):** `SL-1500` (Flexgleis 914 mm, `minRadiusMm: 300`, `ASSUMED`). Alle offenen Artikel dieses Abschnitts sind damit erledigt.
 
 ### Roco H0e (`h0e-roco`)
 
-| Artikel | Excel | Grund |
-|---|---|---|
-| 32200, 32201 | Flexgleis 73 cm | F |
-| 32401, 32403 | Weiche 24° li/re | G: Abzweigradius nicht belegt |
+> **Nachgetragen (2026-12-22):** `32200` (Flexgleis 730 mm, `minRadiusMm: 261.8`), `32201` (Feldbahn-Flexgleis 730 mm, `minRadiusMm: 194.6`), `32401`/`32403` (elektrische Feldbahn-Weichen 24°, 104,2 mm, R 194,6 mm); alle `ASSUMED`. Alle offenen Artikel dieses Abschnitts sind damit erledigt.
 
 ---
 

@@ -121,6 +121,13 @@
       "maker": "Rokuhan Co., Ltd.",
       "date": "2026-12-20",
       "url": "https://rokuhan.com/2026/07/4559/"
+    },
+    "src-rokuhan-de": {
+      "type": "DEALER",
+      "kind": "CATALOG",
+      "title": "Rokuhan Deutschland / Fachhandel Katalogangaben (R013, R016, R022/R023, R029, R077, R078/R082)",
+      "date": "2026-12-22",
+      "url": "https://www.rokuhan.de/"
     }
   },
   "items": [
@@ -3933,6 +3940,901 @@
       "src": "src-r031",
       "certainty": "CONFIRMED",
       "note": "Stufenlos zwischen 100 und 120 mm einstellbar."
+    },
+    {
+      "id": "z-rokuhan:R016",
+      "article": "R016",
+      "name": "Flexgleis 330 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 330
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 330,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 330,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 330,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 330,
+        "minRadiusMm": 145
+      },
+      "src": "src-straight",
+      "certainty": "ASSUMED",
+      "note": "Länge 330 mm laut Rokuhan bestätigt; Mindestradius 145 mm vom Standardbogen R145 abgeleitet."
+    },
+    {
+      "id": "z-rokuhan:R013",
+      "article": "R013",
+      "name": "Prellbock Gleisende japanisch (42 mm)",
+      "kind": "BUFFER",
+      "parametric": {
+        "lengthMm": 42
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "a",
+            "lengthMm": 42,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 42,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-rokuhan-de",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-rokuhan:R029",
+      "article": "R029",
+      "name": "Prellbock Gleisende europäisch (42 mm)",
+      "kind": "BUFFER",
+      "parametric": {
+        "lengthMm": 42
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "a",
+            "lengthMm": 42,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 42,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-rokuhan-de",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-rokuhan:R077",
+      "article": "R077",
+      "name": "Elektrisches Entkupplungsgleis 55 mm (EU/Arnold)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 55
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 55,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 55,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 55,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "UNCOUPLER",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-rokuhan-de",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-rokuhan:R022",
+      "article": "R022",
+      "name": "Elektrische Weiche links 55 mm (R 127 mm, 26°)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "z-rokuhan:R023",
+      "parametric": {
+        "lengthMm": 55,
+        "radiusMm": 127,
+        "angleDeg": 26
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 55,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 55.673136,
+            "y": 12.853156,
+            "headingDeg": 26
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 55,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 55,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 57.630772,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 127
+                },
+                "radiusMm": 127,
+                "startDeg": -90,
+                "sweepDeg": 26
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-rokuhan-de",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-rokuhan:R023",
+      "article": "R023",
+      "name": "Elektrische Weiche rechts 55 mm (R 127 mm, 26°)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "z-rokuhan:R022",
+      "parametric": {
+        "lengthMm": 55,
+        "radiusMm": 127,
+        "angleDeg": 26
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 55,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 55.673136,
+            "y": -12.853156,
+            "headingDeg": -26
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 55,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 55,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 57.630772,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -127
+                },
+                "radiusMm": 127,
+                "startDeg": 90,
+                "sweepDeg": -26
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-rokuhan-de",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-rokuhan:R078",
+      "article": "R078",
+      "name": "Doppelter Gleiswechsel Classic 220 mm (Gleisabstand 25 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 220,
+        "trackSpacingMm": 25,
+        "radiusMm": 392.5,
+        "angleDeg": 13.58
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 220,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": 25,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 220,
+            "y": 25,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 220,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 220,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 220,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 25
+                },
+                "end": {
+                  "x": 220,
+                  "y": 25
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 222.10072,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 11.51885,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 11.51885,
+                  "y": 392.5
+                },
+                "radiusMm": 392.5,
+                "startDeg": -90,
+                "sweepDeg": 13.58
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 103.678957,
+                  "y": 10.973114
+                },
+                "end": {
+                  "x": 116.321043,
+                  "y": 14.026886
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 208.48115,
+                  "y": -367.5
+                },
+                "radiusMm": 392.5,
+                "startDeg": 103.58,
+                "sweepDeg": -13.58
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 208.48115,
+                  "y": 25
+                },
+                "end": {
+                  "x": 220,
+                  "y": 25
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 222.10072,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 25
+                },
+                "end": {
+                  "x": 11.51885,
+                  "y": 25
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 11.51885,
+                  "y": -367.5
+                },
+                "radiusMm": 392.5,
+                "startDeg": 90,
+                "sweepDeg": -13.58
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 103.678957,
+                  "y": 14.026886
+                },
+                "end": {
+                  "x": 116.321043,
+                  "y": 10.973114
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 208.48115,
+                  "y": 392.5
+                },
+                "radiusMm": 392.5,
+                "startDeg": -103.58,
+                "sweepDeg": 13.58
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 208.48115,
+                  "y": 0
+                },
+                "end": {
+                  "x": 220,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-rokuhan-de",
+      "certainty": "ASSUMED",
+      "note": "Außenlänge 220 mm und Gleisabstand 25 mm belegt; innerer Bogenverlauf (R 392,5 mm, 13,58°) aus Referenzgeometrie abgeleitet."
+    },
+    {
+      "id": "z-rokuhan:R082",
+      "article": "R082",
+      "name": "Doppelter Gleiswechsel PC 220 mm (Betonschwellen, Gleisabstand 25 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 220,
+        "trackSpacingMm": 25,
+        "radiusMm": 392.5,
+        "angleDeg": 13.58
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 220,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": 25,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 220,
+            "y": 25,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 220,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 220,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 220,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 25
+                },
+                "end": {
+                  "x": 220,
+                  "y": 25
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 222.10072,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 11.51885,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 11.51885,
+                  "y": 392.5
+                },
+                "radiusMm": 392.5,
+                "startDeg": -90,
+                "sweepDeg": 13.58
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 103.678957,
+                  "y": 10.973114
+                },
+                "end": {
+                  "x": 116.321043,
+                  "y": 14.026886
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 208.48115,
+                  "y": -367.5
+                },
+                "radiusMm": 392.5,
+                "startDeg": 103.58,
+                "sweepDeg": -13.58
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 208.48115,
+                  "y": 25
+                },
+                "end": {
+                  "x": 220,
+                  "y": 25
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 222.10072,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 25
+                },
+                "end": {
+                  "x": 11.51885,
+                  "y": 25
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 11.51885,
+                  "y": -367.5
+                },
+                "radiusMm": 392.5,
+                "startDeg": 90,
+                "sweepDeg": -13.58
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 103.678957,
+                  "y": 14.026886
+                },
+                "end": {
+                  "x": 116.321043,
+                  "y": 10.973114
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 208.48115,
+                  "y": 392.5
+                },
+                "radiusMm": 392.5,
+                "startDeg": -103.58,
+                "sweepDeg": 13.58
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 208.48115,
+                  "y": 0
+                },
+                "end": {
+                  "x": 220,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-rokuhan-de",
+      "certainty": "ASSUMED",
+      "note": "Außenlänge 220 mm und Gleisabstand 25 mm belegt; Betonschwellen-Ausführung von R078, innerer Bogenverlauf (R 392,5 mm, 13,58°) abgeleitet."
     }
   ]
 }

@@ -170,7 +170,8 @@
         ]
       },
       "externalRefs": {
-        "manufacturerCode": "S248PC"
+        "manufacturerCode": "S248PC",
+        "replaces": "20-875"
       },
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
@@ -10090,6 +10091,148 @@
       "src": "src-manufacturer",
       "certainty": "CONFIRMED",
       "note": "Elektrische Unitrack-Drehscheibe in quadratischer 217×217-mm-Bettungsplatte ohne versenkten Ausschnitt; 10°-Raster, Grundausstattung mit 4 Abgängen."
+    },
+    {
+      "id": "n-kato-unitrack:20-435",
+      "article": "20-435",
+      "name": "Doppelgleis-Fachwerkbrücke grün (248 mm, Betonschwellen)",
+      "kind": "OTHER",
+      "parametric": {
+        "lengthMm": 248,
+        "trackSpacingMm": 33
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 248,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": 33,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 248,
+            "y": 33,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 248,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 248,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 248,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 33
+                },
+                "end": {
+                  "x": 248,
+                  "y": 33
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "structure": {
+        "kind": "TRUSS_BRIDGE",
+        "colorHex": "#2e6b3e"
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Zweigleisige Fachwerkbrücke mit eingebautem Gleis (Gleisabstand 33 mm)."
+    },
+    {
+      "id": "n-kato-unitrack:20-605",
+      "article": "20-605",
+      "name": "Automatisches 3-Begriffs-Signalgleis 124 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 124
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 124,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 124,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 124,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "SENSOR"
+      },
+      "externalRefs": {
+        "xtrackcad": "20-605-1"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
     }
   ]
 }

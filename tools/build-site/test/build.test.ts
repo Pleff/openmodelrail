@@ -92,6 +92,7 @@ test("dist contains core portal, API, llms.txt, and schema files", () => {
     "index.html",
     "styles.css",
     "js/app.js",
+    "js/gauge-filter.js",
     "js/docs.js",
     "js/svg.js",
     "js/vehicle-appearance.js",

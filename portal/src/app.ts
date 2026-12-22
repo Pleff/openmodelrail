@@ -1,4 +1,10 @@
 import { renderDocsTab } from "./docs.js";
+import {
+  collectGaugeOptions,
+  formatGaugeLabel,
+  matchesGaugeFilter,
+  resolveGaugeKeys,
+} from "./gauge-filter.js";
 import { applyStaticTranslations, getLang, setLang, t } from "./i18n.js";
 import { initReportModal, openReportModal, type ReportFieldOption } from "./report.js";
 import {
@@ -62,6 +68,7 @@ interface SearchTrack {
   catalogId: string;
   scale?: string;
   gaugeMm?: number;
+  additionalGaugesMm?: number[];
   gaugeDesignation?: string;
   railCode?: number;
   powerSystem?: string;
@@ -78,6 +85,7 @@ interface SearchTrack {
 interface SearchVehicle {
   catalogId: string;
   scale?: string;
+  gaugeMm?: number;
   powerSystem?: string;
   id: string;
   article: string;
@@ -410,11 +418,15 @@ function getActiveTab(): string {
   return document.querySelector<HTMLButtonElement>(".tab.active")?.dataset.tab ?? "tracks";
 }
 
+const GAUGE_STORAGE_KEY = "omrail-gauge-filter";
+let globalGaugeFilter = "";
 let selectedTrackId: string | null = null;
+let loadedTrackId: string | null = null;
 let selectedTrackStateIdx: number | undefined = undefined;
 let trackPreviewMode: "plan" | "section" | "3d" = "plan";
 let trackClearanceMode: ClearanceMode = "NONE";
 let selectedVehicleId: string | null = null;
+let loadedVehicleId: string | null = null;
 let selectedPrototypeId: string | null = null;
 let vehiclePreviewMode: "2d" | "3d" = "2d";
 let prototypePreviewMode: "2d" | "3d" = "2d";
@@ -476,12 +488,63 @@ function fillSelect(id: string, allLabel: string, options: Array<{ value: string
   if (options.some((o) => o.value === prev)) sel.value = prev;
 }
 
-function renderTrackList(): void {
+function loadSavedGaugeFilter(): string {
+  try {
+    return localStorage.getItem(GAUGE_STORAGE_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function saveGaugeFilter(val: string): void {
+  try {
+    if (val) localStorage.setItem(GAUGE_STORAGE_KEY, val);
+    else localStorage.removeItem(GAUGE_STORAGE_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function syncGlobalGaugeUi(): void {
+  const sel = document.getElementById("global-gauge-filter") as HTMLSelectElement | null;
+  if (sel) sel.value = globalGaugeFilter;
+  const wrap = document.getElementById("global-gauge-wrap");
+  if (wrap) wrap.classList.toggle("active", Boolean(globalGaugeFilter));
+  const resetBtn = document.getElementById("global-gauge-reset") as HTMLButtonElement | null;
+  if (resetBtn) {
+    resetBtn.hidden = !globalGaugeFilter;
+    resetBtn.title = t("resetGaugeFilter");
+    resetBtn.setAttribute("aria-label", t("resetGaugeFilter"));
+  }
+}
+
+function populateGlobalGaugeFilter(): void {
+  const opts = collectGaugeOptions([
+    ...apiIndex.tracks,
+    ...apiIndex.vehicles,
+    ...apiIndex.layouts,
+  ]);
+  fillSelect("global-gauge-filter", t("allGauges"), opts);
+  if (globalGaugeFilter && !opts.some((o) => o.value === globalGaugeFilter)) {
+    globalGaugeFilter = "";
+    saveGaugeFilter("");
+  }
+  syncGlobalGaugeUi();
+}
+
+function emptyGaugeMessage(): string {
+  return globalGaugeFilter
+    ? t("noItemsForGauge", { gauge: formatGaugeLabel(globalGaugeFilter) })
+    : t("noResults");
+}
+
+function renderTrackList(): SearchTrack[] {
   const q = (document.getElementById("track-search") as HTMLInputElement).value.trim().toLowerCase();
   const cat = (document.getElementById("track-catalog-filter") as HTMLSelectElement).value;
   const kind = (document.getElementById("track-kind-filter") as HTMLSelectElement).value;
 
   const matches = searchIndex.tracks.filter((item) => {
+    if (!matchesGaugeFilter(item, globalGaugeFilter)) return false;
     if (cat && item.catalogId !== cat) return false;
     if (kind && item.kind !== kind) return false;
     if (!q) return true;
@@ -499,14 +562,15 @@ function renderTrackList(): void {
   const pane = document.getElementById("track-list")!;
   if (matches.length === 0) {
     pane.innerHTML = `<div class="empty-state">${esc(t("noResults"))}</div>`;
-    return;
+    return matches;
   }
 
   const slice = matches.slice(0, MAX_LIST);
   pane.innerHTML =
     slice
-      .map(
-        (m) => `<button type="button" class="list-item ${m.id === selectedTrackId ? "selected" : ""}" data-id="${esc(m.id)}" data-cat="${esc(m.catalogId)}">
+      .map((m) => {
+        const gaugeBadge = m.gaugeDesignation ?? resolveGaugeKeys(m).join("/");
+        return `<button type="button" class="list-item ${m.id === selectedTrackId ? "selected" : ""}" data-id="${esc(m.id)}" data-cat="${esc(m.catalogId)}">
           <div class="list-item-top">
             <span class="list-article">${esc(m.article)}${m.code ? ` · ${esc(m.code)}` : ""}</span>
             <span class="pill">${esc(m.kind)}</span>
@@ -514,11 +578,11 @@ function renderTrackList(): void {
           <div class="list-name">${esc(m.name)}</div>
           <div class="list-meta">
             <span>${esc(m.catalogId)}</span>
-            ${m.gaugeDesignation || m.scale ? `<span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(m.gaugeDesignation ?? m.scale)}</span>` : ""}
+            ${gaugeBadge ? `<span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(gaugeBadge)}</span>` : ""}
             ${m.certainty ? `<span>${esc(m.certainty)}</span>` : ""}
           </div>
-        </button>`
-      )
+        </button>`;
+      })
       .join("") +
     (matches.length > MAX_LIST
       ? `<div class="list-truncated">${esc(t("truncatedHint", { n: MAX_LIST, total: matches.length }))}</div>`
@@ -533,6 +597,8 @@ function renderTrackList(): void {
       void showTrackDetail(btn.dataset.cat!, btn.dataset.id!);
     });
   });
+
+  return matches;
 }
 
 async function showTrackDetail(catalogId: string, itemId: string): Promise<void> {
@@ -543,6 +609,7 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
     const doc = await fetchJson<TrackCatalogDoc>(entry.url);
     const item = doc.items.find((i) => i.id === itemId);
     if (!item) return;
+    loadedTrackId = item.id;
     destroyActive3d();
     const profile = resolveTrackProfile(doc, item);
 
@@ -955,6 +1022,12 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
         const ref = btn.dataset.jumpTrack!;
         const target = searchIndex.tracks.find((x) => x.id === ref);
         if (!target) return;
+        if (globalGaugeFilter && !matchesGaugeFilter(target, globalGaugeFilter)) {
+          globalGaugeFilter = "";
+          saveGaugeFilter("");
+          syncGlobalGaugeUi();
+          populateFilters();
+        }
         selectedTrackId = target.id;
         selectedTrackStateIdx = undefined;
         renderTrackList();
@@ -966,7 +1039,7 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
   }
 }
 
-function renderVehicleList(): void {
+function renderVehicleList(): SearchVehicle[] {
   const q = (document.getElementById("vehicle-search") as HTMLInputElement).value.trim().toLowerCase();
   const cat = (document.getElementById("vehicle-catalog-filter") as HTMLSelectElement).value;
   const kind = (document.getElementById("vehicle-kind-filter") as HTMLSelectElement).value;
@@ -975,6 +1048,7 @@ function renderVehicleList(): void {
   const digital = (document.getElementById("vehicle-digital-filter") as HTMLSelectElement).value;
 
   const matches = searchIndex.vehicles.filter((v) => {
+    if (!matchesGaugeFilter(v, globalGaugeFilter)) return false;
     if (cat && v.catalogId !== cat) return false;
     if (kind && v.kind !== kind) return false;
     if (category && v.category !== category) return false;
@@ -995,7 +1069,7 @@ function renderVehicleList(): void {
   const pane = document.getElementById("vehicle-list")!;
   if (matches.length === 0) {
     pane.innerHTML = `<div class="empty-state">${esc(t("noResults"))}</div>`;
-    return;
+    return matches;
   }
 
   const slice = matches.slice(0, MAX_LIST);
@@ -1030,6 +1104,8 @@ function renderVehicleList(): void {
       void showVehicleDetail(btn.dataset.cat!, btn.dataset.id!);
     });
   });
+
+  return matches;
 }
 
 function formatSource(src?: SourceEntry): string {
@@ -1091,6 +1167,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     const doc = await fetchJson<VehicleCatalogDoc>(entry.url);
     const v = doc.articles.find((a) => a.id === vehicleId);
     if (!v) return;
+    loadedVehicleId = v.id;
     const units = v.units ?? [];
     const u0 = units[0] ?? {};
     const isUnsplit = units.length === 0;
@@ -1676,17 +1753,36 @@ async function loadDigitalTab(): Promise<void> {
   });
 }
 
-async function loadLayoutsTab(): Promise<void> {
-  if (layoutsLoaded) return;
-  layoutsLoaded = true;
+async function refreshLayoutsTab(): Promise<void> {
   const sel = document.getElementById("layout-select") as HTMLSelectElement;
-  sel.innerHTML = apiIndex.layouts
+  const host = document.getElementById("layout-content")!;
+  const meta = document.getElementById("layout-meta")!;
+  const filtered = apiIndex.layouts.filter((l) => matchesGaugeFilter(l, globalGaugeFilter));
+  if (filtered.length === 0) {
+    sel.innerHTML = `<option value="" disabled selected>—</option>`;
+    meta.textContent = "0";
+    host.innerHTML = `<div class="card"><div class="empty-state">${esc(emptyGaugeMessage())}</div></div>`;
+    return;
+  }
+  const prev = sel.value;
+  sel.innerHTML = filtered
     .map((l) => `<option value="${esc(l.url)}">${esc(l.name)} (${l.trackCount} tracks)</option>`)
     .join("");
-  sel.addEventListener("change", () => void showLayout(sel.value));
-  if (apiIndex.layouts[0]) {
-    await showLayout(apiIndex.layouts[0].url);
+  if (filtered.some((l) => l.url === prev)) {
+    sel.value = prev;
   }
+  await showLayout(sel.value);
+}
+
+async function loadLayoutsTab(): Promise<void> {
+  if (!layoutsLoaded) {
+    layoutsLoaded = true;
+    const sel = document.getElementById("layout-select") as HTMLSelectElement;
+    sel.addEventListener("change", () => {
+      if (sel.value) void showLayout(sel.value);
+    });
+  }
+  await refreshLayoutsTab();
 }
 
 async function showLayout(url: string): Promise<void> {
@@ -2141,6 +2237,13 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
       row.addEventListener("click", () => {
         const vid = row.dataset.jumpVehicle!;
         const vcat = row.dataset.jumpCat!;
+        const target = searchIndex.vehicles.find((x) => x.id === vid);
+        if (target && globalGaugeFilter && !matchesGaugeFilter(target, globalGaugeFilter)) {
+          globalGaugeFilter = "";
+          saveGaugeFilter("");
+          syncGlobalGaugeUi();
+          populateFilters();
+        }
         selectedVehicleId = vid;
         switchToTab("vehicles");
         renderVehicleList();
@@ -2150,6 +2253,55 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
   } catch (e) {
     setStatus(`Fehler beim Laden des Vorbilds: ${(e as Error).message}`);
   }
+}
+
+function applyGlobalGaugeFilter(preferTurnout = false): void {
+  populateFilters();
+  const trackMatches = renderTrackList();
+  const vehicleMatches = renderVehicleList();
+
+  if (!trackMatches.some((x) => x.id === selectedTrackId)) {
+    const nextTrack =
+      (preferTurnout ? trackMatches.find((x) => x.kind === "TURNOUT") : undefined) ?? trackMatches[0];
+    selectedTrackId = nextTrack?.id ?? null;
+    selectedTrackStateIdx = undefined;
+    renderTrackList();
+  }
+  if (!vehicleMatches.some((x) => x.id === selectedVehicleId)) {
+    selectedVehicleId = vehicleMatches[0]?.id ?? null;
+    renderVehicleList();
+  }
+
+  const activeTab = getActiveTab();
+  if (activeTab === "tracks") {
+    const tItem = selectedTrackId ? searchIndex.tracks.find((x) => x.id === selectedTrackId) : undefined;
+    if (tItem) {
+      void showTrackDetail(tItem.catalogId, tItem.id);
+    } else {
+      destroyActive3d();
+      loadedTrackId = null;
+      document.getElementById("track-detail")!.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
+    }
+  } else if (activeTab === "vehicles") {
+    const vItem = selectedVehicleId ? searchIndex.vehicles.find((x) => x.id === selectedVehicleId) : undefined;
+    if (vItem) {
+      void showVehicleDetail(vItem.catalogId, vItem.id);
+    } else {
+      destroyActive3d();
+      loadedVehicleId = null;
+      document.getElementById("vehicle-detail")!.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
+    }
+  }
+  if (activeTab === "layouts" || layoutsLoaded) {
+    void refreshLayoutsTab();
+  }
+}
+
+function setGlobalGaugeFilter(next: string): void {
+  globalGaugeFilter = next;
+  saveGaugeFilter(next);
+  syncGlobalGaugeUi();
+  applyGlobalGaugeFilter();
 }
 
 function switchToTab(target: string): void {
@@ -2165,13 +2317,27 @@ function switchToTab(target: string): void {
     v.classList.toggle("active", match);
   });
   if (target !== "tracks" && target !== "vehicles" && target !== "prototypes") destroyActive3d();
-  if (target === "tracks" && trackPreviewMode === "3d" && selectedTrackId) {
-    const tItem = searchIndex?.tracks.find((x) => x.id === selectedTrackId);
-    if (tItem) void showTrackDetail(tItem.catalogId, tItem.id);
+  if (target === "tracks") {
+    const tItem = selectedTrackId ? searchIndex?.tracks.find((x) => x.id === selectedTrackId) : undefined;
+    if (tItem) {
+      if (loadedTrackId !== tItem.id || trackPreviewMode === "3d") {
+        void showTrackDetail(tItem.catalogId, tItem.id);
+      }
+    } else {
+      loadedTrackId = null;
+      document.getElementById("track-detail")!.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
+    }
   }
-  if (target === "vehicles" && vehiclePreviewMode === "3d" && selectedVehicleId) {
-    const vItem = searchIndex?.vehicles.find((x) => x.id === selectedVehicleId);
-    if (vItem) void showVehicleDetail(vItem.catalogId, vItem.id);
+  if (target === "vehicles") {
+    const vItem = selectedVehicleId ? searchIndex?.vehicles.find((x) => x.id === selectedVehicleId) : undefined;
+    if (vItem) {
+      if (loadedVehicleId !== vItem.id || vehiclePreviewMode === "3d") {
+        void showVehicleDetail(vItem.catalogId, vItem.id);
+      }
+    } else {
+      loadedVehicleId = null;
+      document.getElementById("vehicle-detail")!.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
+    }
   }
   if (target === "prototypes") {
     if (!selectedPrototypeId && searchIndex?.prototypes?.length) {
@@ -2197,41 +2363,45 @@ function wireTabs(): void {
 }
 
 function populateFilters(): void {
+  const trackCatalogs = apiIndex.tracks.filter((c) => matchesGaugeFilter(c, globalGaugeFilter));
+  const scopedTracks = searchIndex.tracks.filter((i) => matchesGaugeFilter(i, globalGaugeFilter));
   fillSelect(
     "track-catalog-filter",
     t("allCatalogs"),
-    apiIndex.tracks.map((c) => ({ value: c.id, label: `${c.name} (${c.itemCount ?? 0})` }))
+    trackCatalogs.map((c) => ({ value: c.id, label: `${c.name} (${c.itemCount ?? 0})` }))
   );
   fillSelect(
     "track-kind-filter",
     t("allKinds"),
-    uniqueSorted(searchIndex.tracks.map((i) => i.kind)).map((v) => ({ value: v, label: v }))
+    uniqueSorted(scopedTracks.map((i) => i.kind)).map((v) => ({ value: v, label: v }))
   );
 
+  const vehicleCatalogs = apiIndex.vehicles.filter((c) => matchesGaugeFilter(c, globalGaugeFilter));
+  const scopedVehicles = searchIndex.vehicles.filter((v) => matchesGaugeFilter(v, globalGaugeFilter));
   fillSelect(
     "vehicle-catalog-filter",
     t("allCatalogs"),
-    apiIndex.vehicles.map((c) => ({ value: c.id, label: `${c.name} (${c.articleCount ?? 0})` }))
+    vehicleCatalogs.map((c) => ({ value: c.id, label: `${c.name} (${c.articleCount ?? 0})` }))
   );
   fillSelect(
     "vehicle-kind-filter",
     t("allKinds"),
-    uniqueSorted(searchIndex.vehicles.map((v) => v.kind)).map((v) => ({ value: v, label: v }))
+    uniqueSorted(scopedVehicles.map((v) => v.kind)).map((v) => ({ value: v, label: v }))
   );
   fillSelect(
     "vehicle-category-filter",
     t("allCategories"),
-    uniqueSorted(searchIndex.vehicles.map((v) => v.category)).map((v) => ({ value: v, label: v }))
+    uniqueSorted(scopedVehicles.map((v) => v.category)).map((v) => ({ value: v, label: v }))
   );
   fillSelect(
     "vehicle-era-filter",
     t("allEras"),
-    uniqueSorted(searchIndex.vehicles.flatMap((v) => v.eras ?? [])).map((v) => ({ value: v, label: v }))
+    uniqueSorted(scopedVehicles.flatMap((v) => v.eras ?? [])).map((v) => ({ value: v, label: v }))
   );
   fillSelect(
     "vehicle-digital-filter",
     t("allDigital"),
-    uniqueSorted(searchIndex.vehicles.map((v) => v.digitalDecoder)).map((v) => ({ value: v, label: v }))
+    uniqueSorted(scopedVehicles.map((v) => v.digitalDecoder)).map((v) => ({ value: v, label: v }))
   );
 
   fillSelect(
@@ -2265,21 +2435,26 @@ async function init(): Promise<void> {
       document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", (b as HTMLButtonElement).dataset.lang === lang));
       applyStaticTranslations();
       if (apiIndex && searchIndex) {
+        populateGlobalGaugeFilter();
         populateFilters();
         renderTrackList();
         renderVehicleList();
         renderPrototypeList();
-        if (selectedTrackId) {
-          const tItem = searchIndex.tracks.find((x) => x.id === selectedTrackId);
+        const activeTab = getActiveTab();
+        if (activeTab === "tracks") {
+          const tItem = selectedTrackId ? searchIndex.tracks.find((x) => x.id === selectedTrackId) : undefined;
           if (tItem) void showTrackDetail(tItem.catalogId, tItem.id);
-        }
-        if (selectedVehicleId) {
-          const vItem = searchIndex.vehicles.find((x) => x.id === selectedVehicleId);
+          else document.getElementById("track-detail")!.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
+        } else if (activeTab === "vehicles") {
+          const vItem = selectedVehicleId ? searchIndex.vehicles.find((x) => x.id === selectedVehicleId) : undefined;
           if (vItem) void showVehicleDetail(vItem.catalogId, vItem.id);
-        }
-        if (selectedPrototypeId) {
+          else document.getElementById("vehicle-detail")!.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
+        } else if (activeTab === "prototypes" && selectedPrototypeId) {
           const pItem = (searchIndex.prototypes ?? []).find((x) => x.id === selectedPrototypeId);
           if (pItem) void showPrototypeDetail(pItem.catalogId, pItem.id);
+        }
+        if (layoutsLoaded) {
+          void refreshLayoutsTab();
         }
         renderDocsTab();
         if (!document.getElementById("view-tools")?.hidden) {
@@ -2316,7 +2491,14 @@ async function init(): Promise<void> {
     } catch {
       // optional metadata
     }
-    populateFilters();
+    globalGaugeFilter = loadSavedGaugeFilter();
+    populateGlobalGaugeFilter();
+    document.getElementById("global-gauge-filter")?.addEventListener("change", (e) => {
+      setGlobalGaugeFilter((e.currentTarget as HTMLSelectElement).value);
+    });
+    document.getElementById("global-gauge-reset")?.addEventListener("click", () => {
+      setGlobalGaugeFilter("");
+    });
     ["track-search", "track-catalog-filter", "track-kind-filter"].forEach((id) =>
       document.getElementById(id)?.addEventListener("input", renderTrackList)
     );
@@ -2326,22 +2508,8 @@ async function init(): Promise<void> {
     ["prototype-search", "prototype-catalog-filter", "prototype-kind-filter", "prototype-traction-filter", "prototype-era-filter"].forEach(
       (id) => document.getElementById(id)?.addEventListener("input", renderPrototypeList)
     );
-    renderTrackList();
-    renderVehicleList();
     renderPrototypeList();
-    // Auto-select a turnout to immediately showcase interactive SVG state switching
-    const firstTurnout = searchIndex.tracks.find((x) => x.kind === "TURNOUT") ?? searchIndex.tracks[0];
-    if (firstTurnout) {
-      selectedTrackId = firstTurnout.id;
-      renderTrackList();
-      void showTrackDetail(firstTurnout.catalogId, firstTurnout.id);
-    }
-    const firstVehicle = searchIndex.vehicles[0];
-    if (firstVehicle) {
-      selectedVehicleId = firstVehicle.id;
-      renderVehicleList();
-      void showVehicleDetail(firstVehicle.catalogId, firstVehicle.id);
-    }
+    applyGlobalGaugeFilter(true);
   } catch (e) {
     setStatus(`Error loading OpenModelRail data: ${(e as Error).message}`);
   }

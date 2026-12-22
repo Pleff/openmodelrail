@@ -4,6 +4,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { renderTrackCrossSectionSvg, resolveTrackProfile } from "../../../portal/src/track-profile.js";
+import {
+  collectGaugeOptions,
+  formatGaugeLabel,
+  matchesGaugeFilter,
+  resolveGaugeKeys,
+} from "../../../portal/src/gauge-filter.js";
 import { renderTrackSvg } from "../../../portal/src/svg.js";
 import { buildTrackMesh } from "../../../portal/src/track3d.js";
 
@@ -239,4 +245,54 @@ test("railMaterial and railShape enums replace legacy railProfile across all 36 
   const descs = JSON.parse(fs.readFileSync(path.join(DIST, "data", "field-descriptions.json"), "utf8"));
   assert.ok(typeof descs.track.railMaterial === "string" && descs.track.railMaterial.length > 0);
   assert.ok(typeof descs.track.railShape === "string" && descs.track.railShape.length > 0);
+});
+
+test("gauge-filter resolves canonical designations including narrow and dual gauges", () => {
+  const cats = trackCatalogs();
+  assert.equal(cats.length, 36);
+  for (const cat of cats) {
+    const keys = resolveGaugeKeys(cat);
+    assert.ok(keys.length >= 1, `${cat.id}: expected at least one gauge key`);
+  }
+
+  const byId = (id: string) => cats.find((c) => c.id === id);
+  assert.deepEqual(resolveGaugeKeys(byId("h0-h0e-tillig-elite")), ["H0", "H0e"]);
+  assert.deepEqual(resolveGaugeKeys(byId("h0-h0m-tillig-elite")), ["H0", "H0m"]);
+  assert.deepEqual(resolveGaugeKeys(byId("h0e-roco")), ["H0e"]);
+  assert.deepEqual(resolveGaugeKeys(byId("h0n3-peco-code70")), ["H0n3"]);
+  assert.deepEqual(resolveGaugeKeys(byId("oo9-peco")), ["OO-9"]);
+  assert.deepEqual(resolveGaugeKeys(byId("g-lgb")), ["G"]);
+
+  assert.equal(matchesGaugeFilter(byId("h0-h0e-tillig-elite"), "H0"), true);
+  assert.equal(matchesGaugeFilter(byId("h0-h0e-tillig-elite"), "H0e"), true);
+  assert.equal(matchesGaugeFilter(byId("h0-h0e-tillig-elite"), "H0m"), false);
+  assert.equal(matchesGaugeFilter(byId("h0-h0m-tillig-elite"), "H0"), true);
+  assert.equal(matchesGaugeFilter(byId("h0-h0m-tillig-elite"), "H0m"), true);
+  assert.equal(matchesGaugeFilter(byId("h0-h0m-tillig-elite"), "H0e"), false);
+  assert.equal(matchesGaugeFilter(byId("h0e-roco"), "N"), false);
+  assert.equal(matchesGaugeFilter(byId("oo9-peco"), "N"), false);
+  assert.equal(matchesGaugeFilter(byId("n-minitrix"), ""), true);
+
+  const apiIndex = JSON.parse(fs.readFileSync(path.join(DIST, "api", "v0.1", "index.json"), "utf8"));
+  const searchIndex = JSON.parse(fs.readFileSync(path.join(DIST, "data", "search-index.json"), "utf8"));
+
+  const dualTrack = searchIndex.tracks.find((t: any) => t.catalogId === "h0-h0e-tillig-elite");
+  assert.ok(dualTrack);
+  assert.deepEqual(dualTrack.additionalGaugesMm, [9]);
+  assert.equal(matchesGaugeFilter(dualTrack, "H0e"), true);
+  assert.equal(matchesGaugeFilter(dualTrack, "H0"), true);
+
+  const h0VehicleCat = apiIndex.vehicles.find((v: any) => v.id === "h0-maerklin");
+  assert.equal(h0VehicleCat?.gaugeMm, 16.5);
+  const h0VehicleItem = searchIndex.vehicles.find((v: any) => v.catalogId === "h0-maerklin");
+  assert.equal(h0VehicleItem?.gaugeMm, 16.5);
+
+  const opts = collectGaugeOptions([...apiIndex.tracks, ...apiIndex.vehicles, ...apiIndex.layouts]);
+  assert.deepEqual(
+    opts.map((o) => o.value),
+    ["H0", "H0m", "H0n3", "H0e", "N", "TT", "Z", "OO-9", "G"]
+  );
+  assert.equal(formatGaugeLabel("H0"), "H0 (16.5 mm)");
+  assert.equal(formatGaugeLabel("H0e"), "H0e (9 mm)");
+  assert.equal(formatGaugeLabel("G"), "G / IIm (45 mm)");
 });

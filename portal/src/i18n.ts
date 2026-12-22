@@ -44,6 +44,13 @@ const DICT: Record<string, { de: string; en: string }> = {
   allTractions: { de: "Alle Antriebsarten", en: "All tractions" },
   allEras: { de: "Alle Epochen", en: "All eras" },
   allDigital: { de: "Alle Decoder-Typen", en: "All decoder types" },
+  globalGaugeLabel: { de: "Spurweite", en: "Gauge" },
+  allGauges: { de: "Alle Spurweiten", en: "All gauges" },
+  resetGaugeFilter: { de: "Spurweiten-Filter zurücksetzen", en: "Reset gauge filter" },
+  noItemsForGauge: {
+    de: "Keine Einträge für Spurweite {gauge} vorhanden.",
+    en: "No entries available for gauge {gauge}.",
+  },
   unsplitSetNote: {
     de: "Unzerlegtes Set: Einzellängen sind noch nicht erfasst – gerne nachmessen und melden!",
     en: "Unsplit set: individual car lengths not yet recorded — feel free to measure and report!",

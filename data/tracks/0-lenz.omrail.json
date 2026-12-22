@@ -1,0 +1,1423 @@
+{
+  "$schema": "../../spec/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "0-lenz",
+  "name": "Spur 0 – Lenz Gleissystem (Code 143)",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Lenz",
+  "scale": "0",
+  "scaleRatio": 45,
+  "gaugeMm": 32,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "trackSpacingMm": 114.3,
+  "railCode": 143,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 3.75,
+  "buildHeightMm": 7.4,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD",
+    "heightMm": 3.65
+  },
+  "joiner": "Lenz / Peco Code-143-Schienenverbinder",
+  "features": [
+    "Spur 0 (1:45, 32 mm Spurweite, 2L-DC), Neusilber-Vollprofil Code 143 (3,75 mm) ohne Bettung",
+    "Standardgerade G1 (444,12 mm), Parallelgleisabstand 114,3 mm, Radien R1 (914,4 mm), R2 (1028,7 mm) und R10 (1649,39 mm)",
+    "Weichen 11,25° und schlanke 9°-Weichen, DKW, Kreuzung 22,5° sowie flaches Drehgleis 45060"
+  ],
+  "accessories": {
+    "turnoutDrive": {
+      "article": "45040",
+      "name": "Elektrischer Weichenantrieb"
+    },
+    "uncoupler": {
+      "article": "45055",
+      "name": "Digitaler Entkuppler (Aufsteck-Bohlenübergang)"
+    },
+    "bufferStop": {
+      "article": "45065",
+      "name": "Prellbock zum Aufstecken"
+    }
+  },
+  "sources": {
+    "src-lenz": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Lenz Elektronik Spur 0 Gleissystem Gleisgeometrie (45xxx)",
+      "maker": "Lenz Elektronik GmbH",
+      "url": "https://www.lenz-elektronik.de/"
+    }
+  },
+  "items": [
+    {
+      "id": "0-lenz:45010",
+      "article": "45010",
+      "name": "Gerade G1 (444,12 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 444.12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 444.12,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 444.12,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 444.12,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "G1"
+      },
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45011",
+      "article": "45011",
+      "name": "Gerade G2 (130,49 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 130.49
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 130.49,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 130.49,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 130.49,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "G2"
+      },
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45012",
+      "article": "45012",
+      "name": "Ausgleichsgerade G10 (11,27 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 11.27
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 11.27,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 11.27,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 11.27,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "G10"
+      },
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45014",
+      "article": "45014",
+      "name": "Flexgleis G4 (914,4 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 914.4
+      },
+      "flex": {
+        "pieceLengthMm": 914.4,
+        "minRadiusMm": 914.4
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 914.4,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 914.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 914.4,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "G4",
+        "longVariant": "45013"
+      },
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45050",
+      "article": "45050",
+      "name": "Anschlussgleis G2 (130,49 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 130.49
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 130.49,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 130.49,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 130.49,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45021",
+      "article": "45021",
+      "name": "Bogen R1 22,5° (914,4 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 914.4,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 349.925731,
+            "y": 69.604555,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 359.08404,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 914.4
+                },
+                "radiusMm": 914.4,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "R1"
+      },
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45022",
+      "article": "45022",
+      "name": "Bogen R2 22,5° (1028,7 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1028.7,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 393.666447,
+            "y": 78.305125,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 403.969545,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1028.7
+                },
+                "radiusMm": 1028.7,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "R2"
+      },
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45023",
+      "article": "45023",
+      "name": "Ergänzungsbogen R2 7,5° (1028,7 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1028.7,
+        "angleDeg": 7.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 134.272294,
+            "y": 8.800671,
+            "headingDeg": 7.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 134.656515,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1028.7
+                },
+                "radiusMm": 1028.7,
+                "startDeg": -90,
+                "sweepDeg": 7.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45025",
+      "article": "45025",
+      "name": "Gegenbogen R10 11,25° (1649,39 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1649.39,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 321.780026,
+            "y": 31.692566,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 323.856969,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1649.39
+                },
+                "radiusMm": 1649.39,
+                "startDeg": -90,
+                "sweepDeg": 11.25
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "code": "R10"
+      },
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45031",
+      "article": "45031",
+      "name": "Einfache Weiche links HWL 11,25° (455,39 mm / R10)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "0-lenz:45032",
+      "parametric": {
+        "lengthMm": 455.39,
+        "radiusMm": 1649.39,
+        "angleDeg": 11.25,
+        "branchExtensionMm": 130.4905
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 455.39,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 455.39,
+            "y": 57.15,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 455.39,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 455.39,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 459.974281,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 5.626812,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 5.626812,
+                  "y": 1649.39
+                },
+                "radiusMm": 1649.39,
+                "startDeg": -90,
+                "sweepDeg": 11.25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 327.406838,
+                  "y": 31.692566
+                },
+                "end": {
+                  "x": 455.39,
+                  "y": 57.15
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "code": "HWL",
+        "variant": "45031-01"
+      },
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45032",
+      "article": "45032",
+      "name": "Einfache Weiche rechts HWR 11,25° (455,39 mm / R10)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "0-lenz:45031",
+      "parametric": {
+        "lengthMm": 455.39,
+        "radiusMm": 1649.39,
+        "angleDeg": 11.25,
+        "branchExtensionMm": 130.4905
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 455.39,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 455.39,
+            "y": -57.15,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 455.39,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 455.39,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 459.974281,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 5.626812,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 5.626812,
+                  "y": -1649.39
+                },
+                "radiusMm": 1649.39,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 327.406838,
+                  "y": -31.692566
+                },
+                "end": {
+                  "x": 455.39,
+                  "y": -57.15
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "code": "HWR",
+        "variant": "45032-01"
+      },
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45037",
+      "article": "45037",
+      "name": "Schlanke Weiche links 9° (585,88 mm / R 2500 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "0-lenz:45038",
+      "parametric": {
+        "lengthMm": 585.88,
+        "radiusMm": 2500,
+        "angleDeg": 9,
+        "branchExtensionMm": 168.574435
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 585.88,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 585.88,
+            "y": 57.15,
+            "headingDeg": 9
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 585.88,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 585.88,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 589.56835,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 28.294834,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 28.294834,
+                  "y": 2500
+                },
+                "radiusMm": 2500,
+                "startDeg": -90,
+                "sweepDeg": 9
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 419.380996,
+                  "y": 30.779149
+                },
+                "end": {
+                  "x": 585.88,
+                  "y": 57.15
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "variant": "45037-01"
+      },
+      "note": "Einlaufgerade (28.294834 mm) und Zweigverlängerung (168.574435 mm) nach Bogen R 2500 mm / 9° für 114,3 mm Parallelgleisabstand abgeleitet.",
+      "src": "src-lenz",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "0-lenz:45038",
+      "article": "45038",
+      "name": "Schlanke Weiche rechts 9° (585,88 mm / R 2500 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "0-lenz:45037",
+      "parametric": {
+        "lengthMm": 585.88,
+        "radiusMm": 2500,
+        "angleDeg": 9,
+        "branchExtensionMm": 168.574435
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 585.88,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 585.88,
+            "y": -57.15,
+            "headingDeg": 351
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 585.88,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 585.88,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 589.56835,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 28.294834,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 28.294834,
+                  "y": -2500
+                },
+                "radiusMm": 2500,
+                "startDeg": 90,
+                "sweepDeg": -9
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 419.380996,
+                  "y": -30.779149
+                },
+                "end": {
+                  "x": 585.88,
+                  "y": -57.15
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "variant": "45038-01"
+      },
+      "note": "Einlaufgerade (28.294834 mm) und Zweigverlängerung (168.574435 mm) nach Bogen R 2500 mm / 9° für 114,3 mm Parallelgleisabstand abgeleitet.",
+      "src": "src-lenz",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "0-lenz:45030",
+      "article": "45030",
+      "name": "Kreuzung 22,5° (277,2 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 277.2,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 277.2,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 10.550297,
+            "y": -53.039924,
+            "headingDeg": 202.5
+          },
+          {
+            "id": "d",
+            "x": 266.649703,
+            "y": 53.039924,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 277.2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 277.2,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 277.2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 10.550297,
+                  "y": -53.039924
+                },
+                "end": {
+                  "x": 266.649703,
+                  "y": 53.039924
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45033",
+      "article": "45033",
+      "name": "Doppelkreuzungsweiche DKW 11,25° (585,88 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 585.88,
+        "radiusMm": 1649.39,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 585.88,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 5.62876,
+            "y": -57.149759,
+            "headingDeg": 191.25
+          },
+          {
+            "id": "d",
+            "x": 580.25124,
+            "y": 57.149759,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 585.88,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 585.88,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 585.88,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 5.62876,
+                  "y": -57.149759
+                },
+                "end": {
+                  "x": 580.25124,
+                  "y": 57.149759
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 583.996496,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 2974.269733
+                },
+                "radiusMm": 2974.269733,
+                "startDeg": -90,
+                "sweepDeg": 11.25
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 583.996496,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 585.88,
+                  "y": -2974.269733
+                },
+                "radiusMm": 2974.269733,
+                "startDeg": 101.25,
+                "sweepDeg": -11.25
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "externalRefs": {
+        "code": "DKW",
+        "variant": "45033-01"
+      },
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45060",
+      "article": "45060",
+      "name": "Drehgleis / Drehbühne (Bühne 500 mm, 11,25°)",
+      "kind": "TURNTABLE",
+      "geometry": {
+        "ports": [
+          {
+            "id": "t0",
+            "x": 293,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "t11_25",
+            "x": 287.370087,
+            "y": 57.161464,
+            "headingDeg": 11.25
+          },
+          {
+            "id": "t22_5",
+            "x": 270.696703,
+            "y": 112.126246,
+            "headingDeg": 22.5
+          },
+          {
+            "id": "t180",
+            "x": -293,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 500,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -250,
+                  "y": 0
+                },
+                "end": {
+                  "x": 250,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 43,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 293,
+                  "y": 0
+                },
+                "end": {
+                  "x": 250,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "t11_25",
+            "to": "t11_25",
+            "lengthMm": 43,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 287.370087,
+                  "y": 57.161464
+                },
+                "end": {
+                  "x": 245.19632,
+                  "y": 48.772581
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "t22_5",
+            "to": "t22_5",
+            "lengthMm": 43,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 270.696703,
+                  "y": 112.126246
+                },
+                "end": {
+                  "x": 230.969883,
+                  "y": 95.670858
+                }
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 43,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -293,
+                  "y": 0
+                },
+                "end": {
+                  "x": -250,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "turntable": {
+        "bridgeLengthMm": 500,
+        "pitDiameterMm": 500,
+        "outerDiameterMm": 586,
+        "pitDepthMm": 0,
+        "stepDeg": 11.25,
+        "minSpacingDeg": 11.25,
+        "maxExits": 32,
+        "defaultExitsDeg": [
+          0,
+          11.25,
+          22.5,
+          180
+        ],
+        "squarePlate": false
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "note": "Schienenbündiges Drehgleis ohne Grube (Bühne 500 mm, Außendurchmesser 586 mm, 11,25°-Teilung, max. 32 Abgänge).",
+      "src": "src-lenz",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

@@ -1,0 +1,2758 @@
+{
+  "$schema": "../../spec/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "h0-peco-code100",
+  "name": "H0/00 – Peco Code 100 (Setrack + Streamline)",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Peco",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "trackSpacingMm": 67,
+  "railCode": 100,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 2.54,
+  "buildHeightMm": 4.5,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD",
+    "heightMm": 2
+  },
+  "joiner": "Peco SL-10 Neusilber-Schienenverbinder (Code 100) / SL-11 Isolierverbinder",
+  "features": [
+    "H0/00 (16,5 mm Spurweite, 2L-DC), Neusilber-Vollprofil Code 100 (2,54 mm) ohne Bettung",
+    "Setrack im 22,5°/45°-Raster mit Radien R1 (371 mm) bis R4 (571,5 mm) und 67 mm Gleisabstand",
+    "Streamline-Flexgleise (Holz/Beton, 914 mm), 12°-Weichen (ca. 50,8 mm Parallelgleisabstand), Y-Weichen, Kreuzungen, EKW/DKW sowie Drehscheibe LK-55"
+  ],
+  "accessories": {
+    "joiner": {
+      "article": "SL-10",
+      "name": "Schienenverbinder Neusilber (Code 100)"
+    },
+    "isolator": {
+      "article": "SL-11",
+      "name": "Isolierverbinder (Code 100)"
+    },
+    "turnoutDrive": {
+      "article": "PL-10",
+      "name": "Unterflur-Weichenantrieb"
+    }
+  },
+  "sources": {
+    "src-peco": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "PECO OO/HO Code 100 Setrack & Streamline Track Geometry",
+      "maker": "Pritchard Patent Product Co. Ltd. (PECO)",
+      "url": "https://peco-uk.com/"
+    }
+  },
+  "items": [
+    {
+      "id": "h0-peco-code100:ST-200",
+      "article": "ST-200",
+      "name": "Setrack Standardgerade (168 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 168
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 168,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 168,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 168,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-201",
+      "article": "ST-201",
+      "name": "Setrack Doppelgerade (335 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 335
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 335,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 335,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 335,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-202",
+      "article": "ST-202",
+      "name": "Setrack Kurze Gerade (79 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 79
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 79,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 79,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 79,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-203",
+      "article": "ST-203",
+      "name": "Setrack Ausgleichsgerade (41 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 41
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 41,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 41,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 41,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-204",
+      "article": "ST-204",
+      "name": "Setrack Langgerade (670 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 670
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 670,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 670,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 670,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-100",
+      "article": "SL-100",
+      "name": "Streamline Flexgleis Holzschwellen (914 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 914
+      },
+      "flex": {
+        "pieceLengthMm": 914,
+        "minRadiusMm": 371
+      },
+      "sleeper": {
+        "material": "WOOD"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 914,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 914,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 914,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-102",
+      "article": "SL-102",
+      "name": "Streamline Flexgleis Betonschwellen (914 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 914
+      },
+      "flex": {
+        "pieceLengthMm": 914,
+        "minRadiusMm": 371
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 914,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 914,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 914,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-220",
+      "article": "ST-220",
+      "name": "Setrack Bogen R1 22,5° (371 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 371,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 141.975553,
+            "y": 28.240693,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 145.691359,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 371
+                },
+                "radiusMm": 371,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-221",
+      "article": "ST-221",
+      "name": "Setrack Bogen R1 45° (371 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 371,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 262.336616,
+            "y": 108.663384,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 291.382719,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 371
+                },
+                "radiusMm": 371,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-225",
+      "article": "ST-225",
+      "name": "Setrack Bogen R2 22,5° (438 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 438,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 167.615343,
+            "y": 33.340765,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 172.002198,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 438
+                },
+                "radiusMm": 438,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-226",
+      "article": "ST-226",
+      "name": "Setrack Bogen R2 45° (438 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 438,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 309.71277,
+            "y": 128.28723,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 344.004396,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 438
+                },
+                "radiusMm": 438,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-227",
+      "article": "ST-227",
+      "name": "Setrack Halbbogen R2 11,25° (438 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 438,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 85.449561,
+            "y": 8.416047,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 86.001099,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 438
+                },
+                "radiusMm": 438,
+                "startDeg": -90,
+                "sweepDeg": 11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-230",
+      "article": "ST-230",
+      "name": "Setrack Bogen R3 22,5° (505 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 505,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 193.255133,
+            "y": 38.440836,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 198.313036,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 505
+                },
+                "radiusMm": 505,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-231",
+      "article": "ST-231",
+      "name": "Setrack Bogen R3 45° (505 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 505,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 357.088924,
+            "y": 147.911076,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 396.626073,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 505
+                },
+                "radiusMm": 505,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-235",
+      "article": "ST-235",
+      "name": "Setrack Bogen R4 22,5° (571,5 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 571.5,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 218.703582,
+            "y": 43.502847,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 224.427525,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 571.5
+                },
+                "radiusMm": 571.5,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-238",
+      "article": "ST-238",
+      "name": "Setrack Spezialbogen zu Y-Weiche ST-247 11,25° (859,6 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 859.6,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 167.699641,
+            "y": 16.516973,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 168.782065,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 859.6
+                },
+                "radiusMm": 859.6,
+                "startDeg": -90,
+                "sweepDeg": 11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-240",
+      "article": "ST-240",
+      "name": "Setrack Weiche rechts R2 22,5° (168 mm / R 438 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-peco-code100:ST-241",
+      "parametric": {
+        "lengthMm": 168,
+        "radiusMm": 438,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 168,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 167.615343,
+            "y": -33.340765,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 168,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 168,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 172.002198,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -438
+                },
+                "radiusMm": 438,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-241",
+      "article": "ST-241",
+      "name": "Setrack Weiche links R2 22,5° (168 mm / R 438 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-peco-code100:ST-240",
+      "parametric": {
+        "lengthMm": 168,
+        "radiusMm": 438,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 168,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 167.615343,
+            "y": 33.340765,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 168,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 168,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 172.002198,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 438
+                },
+                "radiusMm": 438,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-247",
+      "article": "ST-247",
+      "name": "Setrack Y-Weiche 22,5° (170 mm / R 859,6 mm)",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "parametric": {
+        "lengthMm": 170,
+        "radiusMm": 859.6,
+        "angleDeg": 22.5,
+        "branchExtensionMm": 2.345426
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 170,
+            "y": 16.974543,
+            "headingDeg": 11.25
+          },
+          {
+            "id": "c",
+            "x": 170,
+            "y": -16.974543,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 171.127491,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 859.6
+                },
+                "radiusMm": 859.6,
+                "startDeg": -90,
+                "sweepDeg": 11.25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 167.699641,
+                  "y": 16.516973
+                },
+                "end": {
+                  "x": 170,
+                  "y": 16.974543
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 171.127491,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -859.6
+                },
+                "radiusMm": 859.6,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 167.699641,
+                  "y": -16.516973
+                },
+                "end": {
+                  "x": 170,
+                  "y": -16.974543
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-250",
+      "article": "ST-250",
+      "name": "Setrack Kreuzung 22,5° (168 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 168,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 168,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 6.394119,
+            "y": -32.145408,
+            "headingDeg": 202.5
+          },
+          {
+            "id": "d",
+            "x": 161.605881,
+            "y": 32.145408,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 168,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 168,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 168,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 6.394119,
+                  "y": -32.145408
+                },
+                "end": {
+                  "x": 161.605881,
+                  "y": 32.145408
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-91",
+      "article": "SL-91",
+      "name": "Streamline Weiche klein rechts 12° (185 mm / R 610 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-peco-code100:SL-92",
+      "parametric": {
+        "lengthMm": 185,
+        "radiusMm": 610,
+        "angleDeg": 12,
+        "branchExtensionMm": 58.053669
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 185,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 183.611188,
+            "y": -25.4,
+            "headingDeg": 348
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 185,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 185,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 185.81177,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -610
+                },
+                "radiusMm": 610,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 126.826131,
+                  "y": -13.329964
+                },
+                "end": {
+                  "x": 183.611188,
+                  "y": -25.4
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "electrofrog": "SL-E91"
+      },
+      "note": "Zweigverlängerung (58.053669 mm) nach Bogen R 610 mm / 12° für 50,8 mm (2 Zoll) Parallelgleisabstand abgeleitet.",
+      "src": "src-peco",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-92",
+      "article": "SL-92",
+      "name": "Streamline Weiche klein links 12° (185 mm / R 610 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-peco-code100:SL-91",
+      "parametric": {
+        "lengthMm": 185,
+        "radiusMm": 610,
+        "angleDeg": 12,
+        "branchExtensionMm": 58.053669
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 185,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 183.611188,
+            "y": 25.4,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 185,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 185,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 185.81177,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 610
+                },
+                "radiusMm": 610,
+                "startDeg": -90,
+                "sweepDeg": 12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 126.826131,
+                  "y": 13.329964
+                },
+                "end": {
+                  "x": 183.611188,
+                  "y": 25.4
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "electrofrog": "SL-E92"
+      },
+      "note": "Zweigverlängerung (58.053669 mm) nach Bogen R 610 mm / 12° für 50,8 mm (2 Zoll) Parallelgleisabstand abgeleitet.",
+      "src": "src-peco",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-95",
+      "article": "SL-95",
+      "name": "Streamline Weiche mittel rechts 12° (219 mm / R 914 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-peco-code100:SL-96",
+      "parametric": {
+        "lengthMm": 219,
+        "radiusMm": 914,
+        "angleDeg": 12,
+        "branchExtensionMm": 26.101981
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 219,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 215.562875,
+            "y": -25.4,
+            "headingDeg": 348
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 219,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 219,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 217.529693,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -914
+                },
+                "radiusMm": 914,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 190.031285,
+                  "y": -19.973093
+                },
+                "end": {
+                  "x": 215.562875,
+                  "y": -25.4
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "electrofrog": "SL-E95"
+      },
+      "note": "Zweigverlängerung (26.101981 mm) nach Bogen R 914 mm / 12° für 50,8 mm (2 Zoll) Parallelgleisabstand abgeleitet.",
+      "src": "src-peco",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-96",
+      "article": "SL-96",
+      "name": "Streamline Weiche mittel links 12° (219 mm / R 914 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-peco-code100:SL-95",
+      "parametric": {
+        "lengthMm": 219,
+        "radiusMm": 914,
+        "angleDeg": 12,
+        "branchExtensionMm": 26.101981
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 219,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 215.562875,
+            "y": 25.4,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 219,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 219,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 217.529693,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 914
+                },
+                "radiusMm": 914,
+                "startDeg": -90,
+                "sweepDeg": 12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 190.031285,
+                  "y": 19.973093
+                },
+                "end": {
+                  "x": 215.562875,
+                  "y": 25.4
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "electrofrog": "SL-E96"
+      },
+      "note": "Zweigverlängerung (26.101981 mm) nach Bogen R 914 mm / 12° für 50,8 mm (2 Zoll) Parallelgleisabstand abgeleitet.",
+      "src": "src-peco",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-88",
+      "article": "SL-88",
+      "name": "Streamline Weiche groß rechts 12° (258 mm / R 1524 mm nom.)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-peco-code100:SL-89",
+      "parametric": {
+        "lengthMm": 258,
+        "radiusMm": 1524,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 258,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 258,
+            "y": -27.116893,
+            "headingDeg": 348
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 258,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 258,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 259.895889,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1240.911461
+                },
+                "radiusMm": 1240.911461,
+                "startDeg": 90,
+                "sweepDeg": -12
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "electrofrog": "SL-E88"
+      },
+      "note": "Nennradius 1524 mm (60 Zoll); Abzweigbogen über effektiven Radius 1240.911461 mm auf 258 mm Baulänge und 12° angenähert.",
+      "src": "src-peco",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-89",
+      "article": "SL-89",
+      "name": "Streamline Weiche groß links 12° (258 mm / R 1524 mm nom.)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-peco-code100:SL-88",
+      "parametric": {
+        "lengthMm": 258,
+        "radiusMm": 1524,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 258,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 258,
+            "y": 27.116893,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 258,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 258,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 259.895889,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1240.911461
+                },
+                "radiusMm": 1240.911461,
+                "startDeg": -90,
+                "sweepDeg": 12
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "electrofrog": "SL-E89"
+      },
+      "note": "Nennradius 1524 mm (60 Zoll); Abzweigbogen über effektiven Radius 1240.911461 mm auf 258 mm Baulänge und 12° angenähert.",
+      "src": "src-peco",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-97",
+      "article": "SL-97",
+      "name": "Streamline Y-Weiche klein 24° (148 mm / R 610 mm)",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "parametric": {
+        "lengthMm": 148,
+        "radiusMm": 610,
+        "angleDeg": 24,
+        "branchExtensionMm": 21.646905
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 148,
+            "y": 17.830609,
+            "headingDeg": 12
+          },
+          {
+            "id": "c",
+            "x": 148,
+            "y": -17.830609,
+            "headingDeg": 348
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 149.405007,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 610
+                },
+                "radiusMm": 610,
+                "startDeg": -90,
+                "sweepDeg": 12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 126.826131,
+                  "y": 13.329964
+                },
+                "end": {
+                  "x": 148,
+                  "y": 17.830609
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 149.405007,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -610
+                },
+                "radiusMm": 610,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 126.826131,
+                  "y": -13.329964
+                },
+                "end": {
+                  "x": 148,
+                  "y": -17.830609
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "electrofrog": "SL-E97"
+      },
+      "note": "Zweigverlängerung (21.646905 mm) pro Ast auf Baulänge 148 mm abgeleitet.",
+      "src": "src-peco",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-98",
+      "article": "SL-98",
+      "name": "Streamline Y-Weiche groß 12° (220 mm / R 1828 mm)",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "parametric": {
+        "lengthMm": 220,
+        "radiusMm": 1828,
+        "angleDeg": 12,
+        "branchExtensionMm": 29.081279
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 220,
+            "y": 13.053796,
+            "headingDeg": 6
+          },
+          {
+            "id": "c",
+            "x": 220,
+            "y": -13.053796,
+            "headingDeg": 354
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 220.508992,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1828
+                },
+                "radiusMm": 1828,
+                "startDeg": -90,
+                "sweepDeg": 6
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 191.078031,
+                  "y": 10.013975
+                },
+                "end": {
+                  "x": 220,
+                  "y": 13.053796
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 220.508992,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1828
+                },
+                "radiusMm": 1828,
+                "startDeg": 90,
+                "sweepDeg": -6
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 191.078031,
+                  "y": -10.013975
+                },
+                "end": {
+                  "x": 220,
+                  "y": -13.053796
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "electrofrog": "SL-E98"
+      },
+      "note": "Zweigverlängerung (29.081279 mm) pro Ast auf Baulänge 220 mm abgeleitet.",
+      "src": "src-peco",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-93",
+      "article": "SL-93",
+      "name": "Streamline Kreuzung kurz 24° (127 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 127,
+        "angleDeg": 24
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 127,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 5.489863,
+            "y": -25.827777,
+            "headingDeg": 204
+          },
+          {
+            "id": "d",
+            "x": 121.510137,
+            "y": 25.827777,
+            "headingDeg": 24
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 127,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 127,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 127,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 5.489863,
+                  "y": -25.827777
+                },
+                "end": {
+                  "x": 121.510137,
+                  "y": 25.827777
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "electrofrog": "SL-E93"
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-94",
+      "article": "SL-94",
+      "name": "Streamline Kreuzung lang 12° (249 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 249,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 249,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.720624,
+            "y": -25.885006,
+            "headingDeg": 192
+          },
+          {
+            "id": "d",
+            "x": 246.279376,
+            "y": 25.885006,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 249,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 249,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 249,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.720624,
+                  "y": -25.885006
+                },
+                "end": {
+                  "x": 246.279376,
+                  "y": 25.885006
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "electrofrog": "SL-E94"
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-80",
+      "article": "SL-80",
+      "name": "Streamline Einfache Kreuzungsweiche EKW 12° (249 mm)",
+      "kind": "SINGLE_SLIP",
+      "parametric": {
+        "lengthMm": 249,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 249,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.720624,
+            "y": -25.885006,
+            "headingDeg": 192
+          },
+          {
+            "id": "d",
+            "x": 246.279376,
+            "y": 25.885006,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 249,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 249,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 249,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.720624,
+                  "y": -25.885006
+                },
+                "end": {
+                  "x": 246.279376,
+                  "y": 25.885006
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 248.089137,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1184.538375
+                },
+                "radiusMm": 1184.538375,
+                "startDeg": -90,
+                "sweepDeg": 12
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Slip route (a to d)",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "electrofrog": "SL-E80"
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:SL-90",
+      "article": "SL-90",
+      "name": "Streamline Doppelkreuzungsweiche DKW 12° (249 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 249,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 249,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.720624,
+            "y": -25.885006,
+            "headingDeg": 192
+          },
+          {
+            "id": "d",
+            "x": 246.279376,
+            "y": 25.885006,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 249,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 249,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 249,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.720624,
+                  "y": -25.885006
+                },
+                "end": {
+                  "x": 246.279376,
+                  "y": 25.885006
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 248.089137,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1184.538375
+                },
+                "radiusMm": 1184.538375,
+                "startDeg": -90,
+                "sweepDeg": 12
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 248.089137,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 249,
+                  "y": -1184.538375
+                },
+                "radiusMm": 1184.538375,
+                "startDeg": 102,
+                "sweepDeg": -12
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "externalRefs": {
+        "electrofrog": "SL-E90"
+      },
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:LK-55",
+      "article": "LK-55",
+      "name": "Well-Type Drehscheibe (Brücke 305 mm, stufenlos)",
+      "kind": "TURNTABLE",
+      "geometry": {
+        "ports": [
+          {
+            "id": "t0",
+            "x": 163.5,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "t15",
+            "x": 157.928873,
+            "y": 42.316914,
+            "headingDeg": 15
+          },
+          {
+            "id": "t30",
+            "x": 141.595154,
+            "y": 81.75,
+            "headingDeg": 30
+          },
+          {
+            "id": "t180",
+            "x": -163.5,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 305,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -152.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 152.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 9,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 163.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 154.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "t15",
+            "to": "t15",
+            "lengthMm": 9,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 157.928873,
+                  "y": 42.316914
+                },
+                "end": {
+                  "x": 149.23554,
+                  "y": 39.987542
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "t30",
+            "to": "t30",
+            "lengthMm": 9,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 141.595154,
+                  "y": 81.75
+                },
+                "end": {
+                  "x": 133.800925,
+                  "y": 77.25
+                }
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 9,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -163.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": -154.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "turntable": {
+        "bridgeLengthMm": 305,
+        "pitDiameterMm": 309,
+        "outerDiameterMm": 327,
+        "pitDepthMm": 31,
+        "stepDeg": 0,
+        "minSpacingDeg": 15,
+        "maxExits": 24,
+        "defaultExitsDeg": [
+          0,
+          15,
+          30,
+          180
+        ],
+        "squarePlate": false
+      },
+      "electric": {
+        "drive": "NONE"
+      },
+      "note": "Manueller Drehscheiben-Bausatz (Brücke 305 mm, Einbaudurchmesser 309 mm, Außendurchmesser 327 mm, Tiefe 31 mm).",
+      "src": "src-peco",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

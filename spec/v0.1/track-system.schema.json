@@ -156,36 +156,8 @@
       }
     },
     "sleeper": {
-      "type": "object",
-      "description": "Optional sleeper/tie cross-section and spacing geometry of the track system.",
-      "additionalProperties": false,
-      "properties": {
-        "widthMm": {
-          "type": "number",
-          "exclusiveMinimum": 0,
-          "description": "Sleeper/tie width perpendicular to the track centerline (overall tie length) in millimeters."
-        },
-        "heightMm": {
-          "type": "number",
-          "exclusiveMinimum": 0,
-          "description": "Sleeper/tie vertical thickness in millimeters."
-        },
-        "lengthMm": {
-          "type": "number",
-          "exclusiveMinimum": 0,
-          "description": "Sleeper/tie dimension along the track centerline in millimeters."
-        },
-        "pitchMm": {
-          "type": "number",
-          "exclusiveMinimum": 0,
-          "description": "Center-to-center spacing between adjacent sleepers along the track centerline in millimeters."
-        },
-        "material": {
-          "type": "string",
-          "enum": ["WOOD", "CONCRETE", "STEEL"],
-          "description": "Prototype sleeper/tie material represented by the track (WOOD, CONCRETE, or STEEL)."
-        }
-      }
+      "$ref": "#/$defs/sleeperSpec",
+      "description": "Optional sleeper/tie cross-section and spacing geometry of the track system."
     },
     "joiner": {
       "type": "string",
@@ -253,6 +225,38 @@
         "TURNTABLE",
         "OTHER"
       ]
+    },
+    "sleeperSpec": {
+      "type": "object",
+      "description": "Optional sleeper/tie cross-section and spacing geometry.",
+      "additionalProperties": false,
+      "properties": {
+        "widthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Sleeper/tie width perpendicular to the track centerline (overall tie length) in millimeters."
+        },
+        "heightMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Sleeper/tie vertical thickness in millimeters."
+        },
+        "lengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Sleeper/tie dimension along the track centerline in millimeters."
+        },
+        "pitchMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Center-to-center spacing between adjacent sleepers along the track centerline in millimeters."
+        },
+        "material": {
+          "type": "string",
+          "enum": ["WOOD", "CONCRETE", "STEEL"],
+          "description": "Prototype sleeper/tie material represented by the track (WOOD, CONCRETE, or STEEL)."
+        }
+      }
     },
     "flexSpec": {
       "type": "object",
@@ -539,6 +543,10 @@
         "bedCut": {
           "$ref": "#/$defs/bedCutSpec",
           "description": "Optional one-sided ballast chamfer specification."
+        },
+        "sleeper": {
+          "$ref": "#/$defs/sleeperSpec",
+          "description": "Optional item-level sleeper/tie override (e.g. CONCRETE or STEEL sleepers inside a wood-sleeper catalog)."
         },
         "electric": {
           "$ref": "#/$defs/electricSpec",

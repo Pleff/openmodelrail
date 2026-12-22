@@ -75,6 +75,7 @@ export interface TrackProfileItemInput {
     gaugesMm: number[];
     railConfig: "SHARED_RAIL" | "SEPARATE_RAILS";
   };
+  sleeper?: TrackProfileCatalogInput["sleeper"];
 }
 
 export interface ResolvedTrackProfile {
@@ -251,21 +252,22 @@ export function resolveTrackProfile(
     if (ballastTopWidthMm > ballastWidthMm) ballastTopWidthMm = ballastWidthMm;
   }
 
-  const hasExactSleeperW = typeof catalog.sleeper?.widthMm === "number" && catalog.sleeper.widthMm > 0;
-  const hasExactSleeperH = typeof catalog.sleeper?.heightMm === "number" && catalog.sleeper.heightMm > 0;
-  const hasExactSleeperL = typeof catalog.sleeper?.lengthMm === "number" && catalog.sleeper.lengthMm > 0;
-  const hasExactSleeperP = typeof catalog.sleeper?.pitchMm === "number" && catalog.sleeper.pitchMm > 0;
+  const sleeperInput = item?.sleeper ? { ...catalog.sleeper, ...item.sleeper } : catalog.sleeper;
+  const hasExactSleeperW = typeof sleeperInput?.widthMm === "number" && sleeperInput.widthMm > 0;
+  const hasExactSleeperH = typeof sleeperInput?.heightMm === "number" && sleeperInput.heightMm > 0;
+  const hasExactSleeperL = typeof sleeperInput?.lengthMm === "number" && sleeperInput.lengthMm > 0;
+  const hasExactSleeperP = typeof sleeperInput?.pitchMm === "number" && sleeperInput.pitchMm > 0;
 
   const defaultSleeperW = round2(maxGauge * 1.75);
   const sleeperWidthMm = hasExactSleeperW
-    ? catalog.sleeper!.widthMm!
+    ? sleeperInput!.widthMm!
     : ballastIntegrated
       ? Math.min(defaultSleeperW, round2(ballastTopWidthMm * 0.94))
       : defaultSleeperW;
 
   let sleeperHeightMm: number;
   if (hasExactSleeperH) {
-    sleeperHeightMm = catalog.sleeper!.heightMm!;
+    sleeperHeightMm = sleeperInput!.heightMm!;
   } else if (!ballastIntegrated && hasExactBuildH && catalog.buildHeightMm! > railHeightMm) {
     sleeperHeightMm = round2(catalog.buildHeightMm! - railHeightMm);
   } else if (ballastIntegrated) {
@@ -274,9 +276,9 @@ export function resolveTrackProfile(
     sleeperHeightMm = round2(railHeightMm * 0.85);
   }
 
-  const sleeperLengthMm = hasExactSleeperL ? catalog.sleeper!.lengthMm! : round2(Math.max(1.0, maxGauge * 0.16));
-  const sleeperPitchMm = hasExactSleeperP ? catalog.sleeper!.pitchMm! : round2(Math.max(2.4, maxGauge * 0.42));
-  const sleeperMaterial: SleeperMaterial = catalog.sleeper?.material ?? "WOOD";
+  const sleeperLengthMm = hasExactSleeperL ? sleeperInput!.lengthMm! : round2(Math.max(1.0, maxGauge * 0.16));
+  const sleeperPitchMm = hasExactSleeperP ? sleeperInput!.pitchMm! : round2(Math.max(2.4, maxGauge * 0.42));
+  const sleeperMaterial: SleeperMaterial = sleeperInput?.material ?? "WOOD";
 
   const buildHeightMm = hasExactBuildH
     ? catalog.buildHeightMm!

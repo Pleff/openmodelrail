@@ -153,3 +153,27 @@ test("3D ballast sits strictly below sleepers with warm stone colors (n-fleischm
     assert.ok(hasUpperSleeperOrRail, `${catId}:${article} must emit sleepers/rails at or above railFootZ`);
   }
 });
+
+test("item-level sleeper override applies in resolveTrackProfile and new ballasted catalogs resolve cleanly", () => {
+  const cats = trackCatalogs();
+  const pikoA = cats.find((c) => c.id === "h0-piko-a");
+  const tilligElite = cats.find((c) => c.id === "h0-tillig-elite");
+  const tilligH0mBettung = cats.find((c) => c.id === "h0m-tillig-bettung");
+  const pikoABettung = cats.find((c) => c.id === "h0-piko-a-bettung");
+  assert.ok(pikoA && tilligElite && tilligH0mBettung && pikoABettung);
+
+  assert.equal(resolveTrackProfile(pikoA, pikoA.items.find((i: any) => i.article === "55170")).sleeper.material, "CONCRETE");
+  assert.equal(resolveTrackProfile(pikoA, pikoA.items.find((i: any) => i.article === "55200")).sleeper.material, "WOOD");
+  assert.equal(resolveTrackProfile(tilligElite, tilligElite.items.find((i: any) => i.article === "85136")).sleeper.material, "STEEL");
+
+  const h0mProf = resolveTrackProfile(tilligH0mBettung, tilligH0mBettung.items[0]);
+  assert.equal(h0mProf.railCode, 83);
+  assert.equal(h0mProf.railHeightMm, 2.07);
+  assert.equal(h0mProf.buildHeightMm, 8.6);
+  assert.equal(h0mProf.ballast.heightMm, 6.5);
+  assert.equal(h0mProf.sleeper.material, "WOOD");
+
+  const pikoBProf = resolveTrackProfile(pikoABettung, pikoABettung.items[0]);
+  assert.equal(pikoBProf.railCode, 100);
+  assert.equal(pikoBProf.sleeper.material, "WOOD");
+});

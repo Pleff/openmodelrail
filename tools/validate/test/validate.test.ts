@@ -2968,4 +2968,19 @@ test("Track cross-section schema fields and consistency invariants", () => {
   assert.ok(badErrs.some((e) => e.code === "E_FLANGE_HEIGHT_EXCEEDS_RAIL"));
   assert.ok(badErrs.some((e) => e.code === "E_FROG_NUMBER_ON_NON_BRANCHING"));
   assert.ok(badWarns.some((w) => w.code === "W_RAIL_CODE_HEIGHT_MISMATCH"));
+
+  // Item-level sleeper override: valid CONCRETE override passes; length > pitch fails
+  const overrideDoc = {
+    ...validDoc,
+    id: "cs-override",
+    items: [
+      { id: "cs-override:1", article: "1", name: "Concrete straight", kind: "STRAIGHT", sleeper: { material: "CONCRETE" }, geometry: geom },
+      { id: "cs-override:2", article: "2", name: "Bad sleeper spacing", kind: "STRAIGHT", sleeper: { lengthMm: 9, pitchMm: 6 }, geometry: geom },
+    ],
+  };
+  assert.equal(validateDocumentSchema(ajv, overrideDoc, "cs-override.omrail.json").length, 0);
+  const ovErrs: ValidationIssue[] = [];
+  checkTrackCatalog(overrideDoc, "cs-override.omrail.json", ovErrs);
+  assert.ok(ovErrs.some((e) => e.code === "E_SLEEPER_LENGTH_EXCEEDS_PITCH" && e.message.includes("cs-override:2")));
+  assert.ok(!ovErrs.some((e) => e.message.includes("cs-override:1")));
 });

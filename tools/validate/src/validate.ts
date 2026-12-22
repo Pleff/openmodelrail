@@ -146,6 +146,13 @@ export interface TrackItemDoc {
   kind?: string;
   hand?: string;
   frogNumber?: number;
+  sleeper?: {
+    widthMm?: number;
+    heightMm?: number;
+    lengthMm?: number;
+    pitchMm?: number;
+    material?: string;
+  };
   mirrorRef?: string;
   src?: string;
   gaugeMm?: number;
@@ -787,6 +794,18 @@ export function checkTrackCatalog(
         code: "E_FROG_NUMBER_ON_NON_BRANCHING",
         message: `${item.id}: frogNumber (${item.frogNumber}) is not valid on track kind '${item.kind}'`,
       });
+    }
+    if (item.sleeper) {
+      const effLen = item.sleeper.lengthMm ?? sleeper?.lengthMm;
+      const effPitch = item.sleeper.pitchMm ?? sleeper?.pitchMm;
+      if (effLen !== undefined && effPitch !== undefined && effLen > effPitch) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_SLEEPER_LENGTH_EXCEEDS_PITCH",
+          message: `${item.id}: sleeper.lengthMm (${effLen}) > sleeper.pitchMm (${effPitch})`,
+        });
+      }
     }
     checkTrackGeometry(
       item,

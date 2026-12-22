@@ -142,6 +142,7 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `adjustable` | object | no | `{ minLengthMm, maxLengthMm }` for telescoping compensation straights. |
 | `turntable` | object | no | `{ bridgeLengthMm, pitDiameterMm, outerDiameterMm, pitDepthMm, stepDeg, minSpacingDeg, maxExits, includedExits, defaultExitsDeg, squarePlate, extensionArticle?, extensionPack? }`. |
 | `bedCut` | object | no | Ballast chamfer viewed from `a` toward `b`: `side` (`"LEFT"` or `"RIGHT"`) and optional `lengthMm`. |
+| `sleeper` | object | no | Optional item-level sleeper/tie override (`widthMm`, `heightMm`, `lengthMm`, `pitchMm`, `material`: `WOOD` \| `CONCRETE` \| `STEEL`) for mixed-sleeper catalogs. |
 | `electric` | object | no | `{ frogType?, drive?, driveAddresses?, function? }`. |
 | `structure` | object | no | `{ kind: "TRUSS_BRIDGE" \| "GIRDER_BRIDGE" \| "DECK_BRIDGE" \| "VIADUCT" \| "LEVEL_CROSSING", colorHex?, roadWidthMm?, barriers? }`. |
 | `externalRefs` | map | no | Cross-references (`manufacturerCode`, `wintrack`, `winrail`, `xtrackcad`, `replaces`). |

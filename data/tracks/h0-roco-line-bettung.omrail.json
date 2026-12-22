@@ -1,0 +1,2816 @@
+{
+  "$schema": "../../spec/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "h0-roco-line-bettung",
+  "name": "H0 – Roco Line mit Bettung",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Roco",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "trackSpacingMm": 61.6,
+  "railCode": 83,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 2.1,
+  "buildHeightMm": 9.6,
+  "ballast": {
+    "integrated": true,
+    "heightMm": 5.5,
+    "widthMm": 58,
+    "topWidthMm": 40,
+    "note": "Integrierte elastische Schotterbettung (ca. 58 mm Breite, ca. 5,5 mm Bettungshöhe, Gesamtaufbauhöhe ca. 9,6 mm)."
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "features": [
+    "Zweileiter-Gleichstrom (2L-DC), Neusilber-Vollprofil Code 83 (2,1 mm) mit integrierter Bettung",
+    "Identische Geometrie wie Roco Line ohne Bettung: G1 = 230,0 mm, Parallelgleisabstand 61,6 mm",
+    "Weichensysteme in 15° (Standard) und 10° (schlank)"
+  ],
+  "sources": {
+    "src-manufacturer": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Roco Line mit Bettung Gleisgeometrie (Spur H0, Code 83, 425xx)",
+      "maker": "Roco / Modelleisenbahn GmbH",
+      "url": "https://www.roco.cc/"
+    }
+  },
+  "items": [
+    {
+      "id": "h0-roco-line-bettung:42510",
+      "article": "42510",
+      "name": "Gerade G1 (230 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 230
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 230,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 230,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 230,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "G1"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42512",
+      "article": "42512",
+      "name": "Gerade G½ (115 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 115
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 115,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 115,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "G1/2"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42513",
+      "article": "42513",
+      "name": "Gerade G¼ (57,5 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 57.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 57.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 57.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 57.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "G1/4"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42506",
+      "article": "42506",
+      "name": "Gerade G4 (920 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 920
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 920,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 920,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 920,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "G4"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42511",
+      "article": "42511",
+      "name": "Diagonalgerade DG1 (119 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 119
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 119,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 119,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 119,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "DG1"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42519",
+      "article": "42519",
+      "name": "Entkupplungsgleis G½ (115 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 115
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 115,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 115,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "UNCOUPLER",
+        "drive": "PREPARED"
+      },
+      "externalRefs": {
+        "manufacturerCode": "G1/2"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42517",
+      "article": "42517",
+      "name": "Digital-Anschlussgleis G½ (115 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 115
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 115,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 115,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "externalRefs": {
+        "manufacturerCode": "G1/2"
+      },
+      "note": "Ohne Entstörkondensator für den Digitalbetrieb.",
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42521",
+      "article": "42521",
+      "name": "Analog-Anschlussgleis G½ mit Entstörkondensator (115 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 115
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 115,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 115,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "externalRefs": {
+        "manufacturerCode": "G1/2",
+        "replaces": "42520"
+      },
+      "note": "Mit EMV-Entstörglied für analogen Gleichstrombetrieb.",
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42522",
+      "article": "42522",
+      "name": "Bogen R2 30° (358 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 358,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 179,
+            "y": 47.962905,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 187.448362,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 358
+                },
+                "radiusMm": 358,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R2"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42523",
+      "article": "42523",
+      "name": "Bogen R3 30° (419,6 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 419.6,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 209.8,
+            "y": 56.215741,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 219.702046,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 419.6
+                },
+                "radiusMm": 419.6,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R3"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42524",
+      "article": "42524",
+      "name": "Bogen R4 30° (481,2 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 481.2,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 240.6,
+            "y": 64.468576,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 251.955731,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 481.2
+                },
+                "radiusMm": 481.2,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R4"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42525",
+      "article": "42525",
+      "name": "Bogen R5 30° (542,8 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 542.8,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 271.4,
+            "y": 72.721411,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 284.209415,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 542.8
+                },
+                "radiusMm": 542.8,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R5"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42526",
+      "article": "42526",
+      "name": "Bogen R6 30° (604,4 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 604.4,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 302.2,
+            "y": 80.974246,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 316.4631,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 604.4
+                },
+                "radiusMm": 604.4,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R6"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42508",
+      "article": "42508",
+      "name": "Bogen R2¼ 7,5° (358 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 358,
+        "angleDeg": 7.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 46.728377,
+            "y": 3.06274,
+            "headingDeg": 7.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 46.86209,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 358
+                },
+                "radiusMm": 358,
+                "startDeg": -90,
+                "sweepDeg": 7.5
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R2/4"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42509",
+      "article": "42509",
+      "name": "Bogen R3¼ 7,5° (419,6 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 419.6,
+        "angleDeg": 7.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 54.76879,
+            "y": 3.589736,
+            "headingDeg": 7.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 54.925512,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 419.6
+                },
+                "radiusMm": 419.6,
+                "startDeg": -90,
+                "sweepDeg": 7.5
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R3/4"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42527",
+      "article": "42527",
+      "name": "Bogen R9 15° (826,4 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 826.4,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 213.888059,
+            "y": 28.158897,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 216.351014,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 826.4
+                },
+                "radiusMm": 826.4,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R9"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42528",
+      "article": "42528",
+      "name": "Bogen R10 15° (888 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 888,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 229.831312,
+            "y": 30.257866,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 232.477856,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 888
+                },
+                "radiusMm": 888,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R10"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42530",
+      "article": "42530",
+      "name": "Bogen R20 5° (1962 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1962,
+        "angleDeg": 5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 170.999567,
+            "y": 7.466002,
+            "headingDeg": 5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 171.2168,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1962
+                },
+                "radiusMm": 1962,
+                "startDeg": -90,
+                "sweepDeg": 5
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R20"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42534",
+      "article": "42534",
+      "name": "Weiche links Wl15 15° (230 mm / R873,5)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-roco-line-bettung:42535",
+      "parametric": {
+        "lengthMm": 230,
+        "radiusMm": 873.5,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 230,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 226.078436,
+            "y": 29.763791,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 230,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 230,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 228.681765,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 873.5
+                },
+                "radiusMm": 873.5,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "Wl15",
+        "replaces": [
+          "42532",
+          "42538"
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42535",
+      "article": "42535",
+      "name": "Weiche rechts Wr15 15° (230 mm / R873,5)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-roco-line-bettung:42534",
+      "parametric": {
+        "lengthMm": 230,
+        "radiusMm": 873.5,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 230,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 226.078436,
+            "y": -29.763791,
+            "headingDeg": 345
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 230,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 230,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 228.681765,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -873.5
+                },
+                "radiusMm": 873.5,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "Wr15",
+        "replaces": [
+          "42533",
+          "42539"
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42580",
+      "article": "42580",
+      "name": "Weiche links Wl10 10° (345 mm / R1946)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-roco-line-bettung:42581",
+      "parametric": {
+        "lengthMm": 345,
+        "radiusMm": 1946,
+        "angleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 345,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 337.919354,
+            "y": 29.564113,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 345,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 345,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 339.641072,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1946
+                },
+                "radiusMm": 1946,
+                "startDeg": -90,
+                "sweepDeg": 10
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "Wl10"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42581",
+      "article": "42581",
+      "name": "Weiche rechts Wr10 10° (345 mm / R1946)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-roco-line-bettung:42580",
+      "parametric": {
+        "lengthMm": 345,
+        "radiusMm": 1946,
+        "angleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 345,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 337.919354,
+            "y": -29.564113,
+            "headingDeg": 350
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 345,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 345,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 339.641072,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1946
+                },
+                "radiusMm": 1946,
+                "startDeg": 90,
+                "sweepDeg": -10
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "Wr10"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42560",
+      "article": "42560",
+      "name": "Bogenweiche links BWl2/3 30° (R2/R3)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-roco-line-bettung:42561",
+      "parametric": {
+        "radiusMm": 358,
+        "outerRadiusMm": 419.6,
+        "angleDeg": 30,
+        "outerLeadMm": 61.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 240.6,
+            "y": 47.962905,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 179,
+            "y": 47.962905,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 249.048362,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 61.6,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 61.6,
+                  "y": 358
+                },
+                "radiusMm": 358,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 187.448362,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 358
+                },
+                "radiusMm": 358,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "BWl2/3",
+        "replaces": [
+          "42556",
+          "42558"
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42561",
+      "article": "42561",
+      "name": "Bogenweiche rechts BWr2/3 30° (R2/R3)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-roco-line-bettung:42560",
+      "parametric": {
+        "radiusMm": 358,
+        "outerRadiusMm": 419.6,
+        "angleDeg": 30,
+        "outerLeadMm": 61.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 240.6,
+            "y": -47.962905,
+            "headingDeg": 330
+          },
+          {
+            "id": "c",
+            "x": 179,
+            "y": -47.962905,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 249.048362,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 61.6,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 61.6,
+                  "y": -358
+                },
+                "radiusMm": 358,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 187.448362,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -358
+                },
+                "radiusMm": 358,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "BWr2/3",
+        "replaces": [
+          "42557",
+          "42559"
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42572",
+      "article": "42572",
+      "name": "Bogenweiche links BWl3/4 30° (R3/R4)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-roco-line-bettung:42573",
+      "parametric": {
+        "radiusMm": 419.6,
+        "outerRadiusMm": 481.2,
+        "angleDeg": 30,
+        "outerLeadMm": 61.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 271.4,
+            "y": 56.215741,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 209.8,
+            "y": 56.215741,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 281.302046,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 61.6,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 61.6,
+                  "y": 419.6
+                },
+                "radiusMm": 419.6,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 219.702046,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 419.6
+                },
+                "radiusMm": 419.6,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "BWl3/4"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42573",
+      "article": "42573",
+      "name": "Bogenweiche rechts BWr3/4 30° (R3/R4)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-roco-line-bettung:42572",
+      "parametric": {
+        "radiusMm": 419.6,
+        "outerRadiusMm": 481.2,
+        "angleDeg": 30,
+        "outerLeadMm": 61.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 271.4,
+            "y": -56.215741,
+            "headingDeg": 330
+          },
+          {
+            "id": "c",
+            "x": 209.8,
+            "y": -56.215741,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 281.302046,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 61.6,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 61.6,
+                  "y": -419.6
+                },
+                "radiusMm": 419.6,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 219.702046,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -419.6
+                },
+                "radiusMm": 419.6,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "BWr3/4"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42570",
+      "article": "42570",
+      "name": "Bogenweiche links BWl5/6 30° (R5/R6)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-roco-line-bettung:42571",
+      "parametric": {
+        "radiusMm": 542.8,
+        "outerRadiusMm": 604.4,
+        "angleDeg": 30,
+        "outerLeadMm": 61.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 333,
+            "y": 72.721411,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 271.4,
+            "y": 72.721411,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 345.809415,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 61.6,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 61.6,
+                  "y": 542.8
+                },
+                "radiusMm": 542.8,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 284.209415,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 542.8
+                },
+                "radiusMm": 542.8,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "BWl5/6"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42571",
+      "article": "42571",
+      "name": "Bogenweiche rechts BWr5/6 30° (R5/R6)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-roco-line-bettung:42570",
+      "parametric": {
+        "radiusMm": 542.8,
+        "outerRadiusMm": 604.4,
+        "angleDeg": 30,
+        "outerLeadMm": 61.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 333,
+            "y": -72.721411,
+            "headingDeg": 330
+          },
+          {
+            "id": "c",
+            "x": 271.4,
+            "y": -72.721411,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 345.809415,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 61.6,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 61.6,
+                  "y": -542.8
+                },
+                "radiusMm": 542.8,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 284.209415,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -542.8
+                },
+                "radiusMm": 542.8,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "BWr5/6"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42596",
+      "article": "42596",
+      "name": "Kreuzung K15 15° (230 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 230,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 230,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 3.91853,
+            "y": -29.76419,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 226.08147,
+            "y": 29.76419,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 230,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 230,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 230,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 3.91853,
+                  "y": -29.76419
+                },
+                "end": {
+                  "x": 226.08147,
+                  "y": 29.76419
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "K15",
+        "replaces": "42597"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42598",
+      "article": "42598",
+      "name": "Kreuzung K30 / DGV-Mittelstück 30° (115 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 115,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 115,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 7.703539,
+            "y": -28.75,
+            "headingDeg": 210
+          },
+          {
+            "id": "d",
+            "x": 107.296461,
+            "y": 28.75,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 115,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 7.703539,
+                  "y": -28.75
+                },
+                "end": {
+                  "x": 107.296461,
+                  "y": 28.75
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "K30"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42546",
+      "article": "42546",
+      "name": "Einfache Kreuzungsweiche EKW15 15° (230 mm)",
+      "kind": "SINGLE_SLIP",
+      "parametric": {
+        "lengthMm": 230,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 230,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 3.91853,
+            "y": -29.76419,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 226.08147,
+            "y": 29.76419,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 230,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 230,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 230,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 3.91853,
+                  "y": -29.76419
+                },
+                "end": {
+                  "x": 226.08147,
+                  "y": 29.76419
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 228.684834,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 873.511723
+                },
+                "radiusMm": 873.511723,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Slip route (a to d)",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "EKW15",
+        "replaces": "42547"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42595",
+      "article": "42595",
+      "name": "Doppelkreuzungsweiche DKW15 Baeseler 15° (230 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 230,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 230,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 3.91853,
+            "y": -29.76419,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 226.08147,
+            "y": 29.76419,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 230,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 230,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 230,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 3.91853,
+                  "y": -29.76419
+                },
+                "end": {
+                  "x": 226.08147,
+                  "y": 29.76419
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 228.684834,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 873.511723
+                },
+                "radiusMm": 873.511723,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 228.684834,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 230,
+                  "y": -873.511723
+                },
+                "radiusMm": 873.511723,
+                "startDeg": 105,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "externalRefs": {
+        "manufacturerCode": "DKW15"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42591",
+      "article": "42591",
+      "name": "Einfache Kreuzungsweiche EKW10 10° (345 mm)",
+      "kind": "SINGLE_SLIP",
+      "parametric": {
+        "lengthMm": 345,
+        "angleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 345,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.620663,
+            "y": -29.954311,
+            "headingDeg": 190
+          },
+          {
+            "id": "d",
+            "x": 342.379337,
+            "y": 29.954311,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 345,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 345,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 345,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.620663,
+                  "y": -29.954311
+                },
+                "end": {
+                  "x": 342.379337,
+                  "y": 29.954311
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 344.12378,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1971.684022
+                },
+                "radiusMm": 1971.684022,
+                "startDeg": -90,
+                "sweepDeg": 10
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Slip route (a to d)",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "EKW10"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42548",
+      "article": "42548",
+      "name": "Doppelkreuzungsweiche DKW10 10° (345 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 345,
+        "angleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 345,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.620663,
+            "y": -29.954311,
+            "headingDeg": 190
+          },
+          {
+            "id": "d",
+            "x": 342.379337,
+            "y": 29.954311,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 345,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 345,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 345,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.620663,
+                  "y": -29.954311
+                },
+                "end": {
+                  "x": 342.379337,
+                  "y": 29.954311
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 344.12378,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1971.684022
+                },
+                "radiusMm": 1971.684022,
+                "startDeg": -90,
+                "sweepDeg": 10
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 344.12378,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 345,
+                  "y": -1971.684022
+                },
+                "radiusMm": 1971.684022,
+                "startDeg": 100,
+                "sweepDeg": -10
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "externalRefs": {
+        "manufacturerCode": "DKW10",
+        "replaces": "42549"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

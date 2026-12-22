@@ -18,9 +18,9 @@ function trackCatalogs() {
     .filter((c) => c.kind === "track-system");
 }
 
-test("Track Cross-Section & 3D Mesh: all 29 track catalogs resolve to valid SVG and finite 3D meshes", () => {
+test("Track Cross-Section & 3D Mesh: all 31 track catalogs resolve to valid SVG and finite 3D meshes", () => {
   const cats = trackCatalogs();
-  assert.equal(cats.length, 29);
+  assert.equal(cats.length, 31);
 
   for (const cat of cats) {
     const samples: any[] = [];

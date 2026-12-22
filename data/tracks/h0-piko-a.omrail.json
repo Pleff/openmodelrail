@@ -30,6 +30,21 @@
     "Symmetrisches Raster G239 (239,07 mm) + G231 (230,93 mm) = 470 mm",
     "Parallelgleisabstand 61,88 mm (entspricht G62)"
   ],
+  "accessories": {
+    "isolator": {
+      "article": "55291",
+      "name": "Isolier-Schienenverbinder (24 Stück je Packung)",
+      "packSize": 24
+    },
+    "turnoutDrive": {
+      "article": "55271",
+      "name": "Weichenantrieb links/rechts"
+    },
+    "feeder": {
+      "article": "55270",
+      "name": "Anschluss-Clip Analog"
+    }
+  },
   "sources": {
     "src-manufacturer": {
       "type": "MANUFACTURER",
@@ -603,7 +618,8 @@
         "manufacturerCode": "R4"
       },
       "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
+      "certainty": "ASSUMED",
+      "note": "Hersteller nennt gerundet 546 mm; Winkel 30° wie R1 bis R3 angenommen."
     },
     {
       "id": "h0-piko-a:55219",
@@ -1431,7 +1447,8 @@
         "manufacturerCode": "W3"
       },
       "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
+      "certainty": "ASSUMED",
+      "note": "Piko: Abzweigungen jeweils 15°. Länge und Radius wie Weiche (G239/R9) angenommen."
     },
     {
       "id": "h0-piko-a:55226",
@@ -1528,7 +1545,8 @@
         "manufacturerCode": "WY"
       },
       "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
+      "certainty": "ASSUMED",
+      "note": "Piko nennt keine Maße. Angenommen: beide Abzweige R9 über 15° – bitte am Gleis nachmessen."
     },
     {
       "id": "h0-piko-a:55224",
@@ -1698,7 +1716,8 @@
         "manufacturerCode": "DKW"
       },
       "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
+      "certainty": "ASSUMED",
+      "note": "Piko nennt keine Maße. Angenommen: Geometrie wie Kreuzung K15, beide Gleise G239 – bitte nachmessen."
     },
     {
       "id": "h0-piko-a:55240",
@@ -1781,7 +1800,8 @@
         "manufacturerCode": "K15"
       },
       "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
+      "certainty": "ASSUMED",
+      "note": "Winkel laut Piko; Länge G239 aus dem Gleisabstand errechnet (61,88 / sin 15°)."
     },
     {
       "id": "h0-piko-a:55241",
@@ -1864,7 +1884,463 @@
         "manufacturerCode": "K30"
       },
       "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Winkel laut Piko; Länge 119,54 mm (halbes G239) angenommen: passt zu vier Weichen mit G107 dazwischen – bitte nachmessen."
+    },
+    {
+      "id": "h0-piko-a:55251",
+      "article": "55251",
+      "name": "Bogen R1 7,5° (360 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 360,
+        "angleDeg": 7.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 46.989429,
+            "y": 3.07985,
+            "headingDeg": 7.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 47.12389,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 360
+                },
+                "radiusMm": 360,
+                "startDeg": -90,
+                "sweepDeg": 7.5
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R1 7,5°"
+      },
+      "src": "src-manufacturer",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-piko-a:55252",
+      "article": "55252",
+      "name": "Bogen R2 7,5° (421,88 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 421.88,
+        "angleDeg": 7.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 55.06639,
+            "y": 3.609242,
+            "headingDeg": 7.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 55.223963,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 421.88
+                },
+                "radiusMm": 421.88,
+                "startDeg": -90,
+                "sweepDeg": 7.5
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R2 7,5°"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-piko-a:55170",
+      "article": "55170",
+      "name": "Weiche links 15° mit Betonschwellen",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-piko-a:55171",
+      "parametric": {
+        "lengthMm": 239.07,
+        "radiusMm": 907.97,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 239.07,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 234.999928,
+            "y": 30.938328,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 239.07,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 239.07,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 237.70599,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 907.97
+                },
+                "radiusMm": 907.97,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Maße wie Weiche 55220/55221 (Piko: Betonschwellengleise entsprechen den Maßen des A-Gleises)."
+    },
+    {
+      "id": "h0-piko-a:55171",
+      "article": "55171",
+      "name": "Weiche rechts 15° mit Betonschwellen",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-piko-a:55170",
+      "parametric": {
+        "lengthMm": 239.07,
+        "radiusMm": 907.97,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 239.07,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 234.999928,
+            "y": -30.938328,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 239.07,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 239.07,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 237.70599,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -907.97
+                },
+                "radiusMm": 907.97,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Maße wie Weiche 55220/55221 (Piko: Betonschwellengleise entsprechen den Maßen des A-Gleises)."
+    },
+    {
+      "id": "h0-piko-a:55207",
+      "article": "55207",
+      "name": "Übergangsgleis GUE62-H (61,88 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 61.88
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 61.88,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 61.88,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 61.88,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "GUE62-H"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Übergang auf altes Piko-Hohlprofilgleis."
+    },
+    {
+      "id": "h0-piko-a:55208",
+      "article": "55208",
+      "name": "Übergangsgleis GUE62-U (61,88 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 61.88
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 61.88,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 61.88,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 61.88,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "GUE62-U"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Übergang auf Gleise mit 2,5 mm Profilhöhe."
+    },
+    {
+      "id": "h0-piko-a:55150",
+      "article": "55150",
+      "name": "Flexgleis mit Betonschwellen (940 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 940
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 940,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 940,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 940,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 940,
+        "minRadiusMm": 360
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Kleinster Radius auf R1 (360 mm) angesetzt."
     }
   ]
 }

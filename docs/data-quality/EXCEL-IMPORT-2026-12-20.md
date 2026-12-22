@@ -195,4 +195,6 @@ Rokuhan, als `ASSUMED` aufgenommen:
 
 ## 8. Hinweis zum Export aus railplanner
 
+> Überholt: Der Exporter schreibt nur noch Fahrzeugkataloge. Gleiskataloge werden hier in `data/tracks` gepflegt.
+
 `n-minitrix` und `n-kato-unitrack` werden von `tools/export-railplanner/ExportFromRailplanner.java` aus railplanner erzeugt. Ein erneuter Export würde die hier eingetragenen Artikel 14981, 14983, 20-530 und 20-454 überschreiben, solange sie nicht auch im railplanner-Katalog stehen. `z-maerklin` gehört nicht zum Export.

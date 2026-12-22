@@ -1,0 +1,2095 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "h0-piko-a-bettung",
+  "name": "H0 – Piko A-Gleis mit Bettung",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "PIKO",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "trackSpacingMm": 61.88,
+  "railProfile": "Code 100",
+  "railCode": 100,
+  "railHeightMm": 2.5,
+  "buildHeightMm": 9,
+  "ballast": {
+    "integrated": true,
+    "widthMm": 43,
+    "note": "Breite vom Böschungs-Endstück 55446 übernommen (4,3 cm laut Hersteller). Die Aufbauhöhe 9 mm ist angenommen; der Hersteller nennt sie nicht."
+  },
+  "joiner": "Schienenverbinder 55290, Isolierverbinder 55291",
+  "features": [
+    "Zweileitergleis H0 mit angesetzter Bettung",
+    "Radien R1 360 mm bis R4 545,63 mm und R9 907,97 mm, Parallelgleisabstand 61,88 mm",
+    "Weichen 15° (239,07 mm), Bogenweichen, Dreiweg-, Y- und Doppelkreuzungsweiche"
+  ],
+  "accessories": {
+    "isolator": {
+      "article": "55291",
+      "name": "Isolier-Schienenverbinder (24 Stück je Packung)",
+      "packSize": 24
+    },
+    "turnoutDrive": {
+      "article": "55271",
+      "name": "Weichenantrieb links/rechts"
+    },
+    "feeder": {
+      "article": "55270",
+      "name": "Anschluss-Clip Analog"
+    }
+  },
+  "sources": {
+    "src-manufacturer": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "PIKO A-Gleis mit Bettung, Produktseiten (Spur H0, Code 100)",
+      "maker": "PIKO Spielwaren GmbH",
+      "url": "https://www.piko-shop.de/"
+    }
+  },
+  "items": [
+    {
+      "id": "h0-piko-a-bettung:55400",
+      "article": "55400",
+      "name": "Gerade G239 (239,07 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 239.07
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 239.07,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 239.07,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 239.07,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "G239"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-piko-a-bettung:55401",
+      "article": "55401",
+      "name": "Gerade G231 (230,93 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 230.93
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 230.93,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 230.93,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 230.93,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "G231"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-piko-a-bettung:55402",
+      "article": "55402",
+      "name": "Gerade G119 (119,54 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 119.54
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 119.54,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 119.54,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 119.54,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "G119"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Hersteller nennt gerundet 119 mm; 119,54 mm ergibt sich aus dem Gleisraster."
+    },
+    {
+      "id": "h0-piko-a-bettung:55403",
+      "article": "55403",
+      "name": "Gerade G115 (115,46 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 115.46
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 115.46,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115.46,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 115.46,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "G115"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Hersteller nennt gerundet 115 mm; 115,46 mm ergibt sich aus dem Gleisraster."
+    },
+    {
+      "id": "h0-piko-a-bettung:55404",
+      "article": "55404",
+      "name": "Gerade G107 (107,32 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 107.32
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 107.32,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 107.32,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 107.32,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "G107"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Hersteller nennt gerundet 107 mm; 107,32 mm ergibt sich aus dem Gleisraster."
+    },
+    {
+      "id": "h0-piko-a-bettung:55405",
+      "article": "55405",
+      "name": "Gerade G62 (61,88 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 61.88
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 61.88,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 61.88,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 61.88,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "G62"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Piko nennt 62 mm; genauer Wert 61,88 mm wie bei den Übergangsgleisen GUE62 (= Gleisabstand)."
+    },
+    {
+      "id": "h0-piko-a-bettung:55411",
+      "article": "55411",
+      "name": "Bogen R1 30° (360 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 360,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 48.230855,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 188.495559,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 360
+                },
+                "radiusMm": 360,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R1"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-piko-a-bettung:55412",
+      "article": "55412",
+      "name": "Bogen R2 30° (421,88 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 421.88,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 210.94,
+            "y": 56.521203,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 220.895851,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 421.88
+                },
+                "radiusMm": 421.88,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R2"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-piko-a-bettung:55413",
+      "article": "55413",
+      "name": "Bogen R3 30° (483,75 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 483.75,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 241.875,
+            "y": 64.810211,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 253.290908,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 483.75
+                },
+                "radiusMm": 483.75,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R3"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-piko-a-bettung:55414",
+      "article": "55414",
+      "name": "Bogen R4 30° (545,63 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 545.63,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 272.815,
+            "y": 73.100559,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 285.6912,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 545.63
+                },
+                "radiusMm": 545.63,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R4"
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Hersteller nennt gerundet 546 mm; Winkel 30° wie R1 bis R3 angenommen."
+    },
+    {
+      "id": "h0-piko-a-bettung:55419",
+      "article": "55419",
+      "name": "Bogen R9 15° (907,97 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 907.97,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 234.999928,
+            "y": 30.938328,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 237.70599,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 907.97
+                },
+                "radiusMm": 907.97,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R9"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Weichen-Gegenbogen: Weiche + R9 ergibt ein Parallelgleis im Gleisabstand."
+    },
+    {
+      "id": "h0-piko-a-bettung:55417",
+      "article": "55417",
+      "name": "Bogen R1 7,5° (360 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 360,
+        "angleDeg": 7.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 46.989429,
+            "y": 3.07985,
+            "headingDeg": 7.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 47.12389,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 360
+                },
+                "radiusMm": 360,
+                "startDeg": -90,
+                "sweepDeg": 7.5
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R1 7,5°"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-piko-a-bettung:55418",
+      "article": "55418",
+      "name": "Bogen R2 7,5° (421,88 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 421.88,
+        "angleDeg": 7.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 55.06639,
+            "y": 3.609242,
+            "headingDeg": 7.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 55.223963,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 421.88
+                },
+                "radiusMm": 421.88,
+                "startDeg": -90,
+                "sweepDeg": 7.5
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "R2 7,5°"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-piko-a-bettung:55420",
+      "article": "55420",
+      "name": "Weiche links 15° (239,07 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-piko-a-bettung:55421",
+      "parametric": {
+        "lengthMm": 239.07,
+        "radiusMm": 907.97,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 239.07,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 234.999928,
+            "y": 30.938328,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 239.07,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 239.07,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 237.70599,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 907.97
+                },
+                "radiusMm": 907.97,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Piko: Winkel 15°, gerades Gleis = G239, Abzweig = R9. Handbetrieb, elektrisch mit Antrieb 55271."
+    },
+    {
+      "id": "h0-piko-a-bettung:55421",
+      "article": "55421",
+      "name": "Weiche rechts 15° (239,07 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-piko-a-bettung:55420",
+      "parametric": {
+        "lengthMm": 239.07,
+        "radiusMm": 907.97,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 239.07,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 234.999928,
+            "y": -30.938328,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 239.07,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 239.07,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 237.70599,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -907.97
+                },
+                "radiusMm": 907.97,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Piko: Winkel 15°, gerades Gleis = G239, Abzweig = R9. Handbetrieb, elektrisch mit Antrieb 55271."
+    },
+    {
+      "id": "h0-piko-a-bettung:55422",
+      "article": "55422",
+      "name": "Bogenweiche links R2/R3 30°",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-piko-a-bettung:55423",
+      "parametric": {
+        "radiusMm": 421.88,
+        "outerRadiusMm": 483.75,
+        "angleDeg": 30,
+        "outerLeadMm": 61.88
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 272.82,
+            "y": 56.521203,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 210.94,
+            "y": 56.521203,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 282.775851,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 61.88,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 61.88,
+                  "y": 421.88
+                },
+                "radiusMm": 421.88,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 220.895851,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 421.88
+                },
+                "radiusMm": 421.88,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Piko: Bogenweiche 30° von R2 nach R3, Stamm- und Abzweiggleis Radius R2. Form angenommen: Außenbogen = 61,88 mm Gerade + R2 30°."
+    },
+    {
+      "id": "h0-piko-a-bettung:55423",
+      "article": "55423",
+      "name": "Bogenweiche rechts R2/R3 30°",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-piko-a-bettung:55422",
+      "parametric": {
+        "radiusMm": 421.88,
+        "outerRadiusMm": 483.75,
+        "angleDeg": 30,
+        "outerLeadMm": 61.88
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 272.82,
+            "y": -56.521203,
+            "headingDeg": -30
+          },
+          {
+            "id": "c",
+            "x": 210.94,
+            "y": -56.521203,
+            "headingDeg": -30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 282.775851,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 61.88,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 61.88,
+                  "y": -421.88
+                },
+                "radiusMm": 421.88,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 220.895851,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -421.88
+                },
+                "radiusMm": 421.88,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Piko: Bogenweiche 30° von R2 nach R3, Stamm- und Abzweiggleis Radius R2. Form angenommen: Außenbogen = 61,88 mm Gerade + R2 30°."
+    },
+    {
+      "id": "h0-piko-a-bettung:55427",
+      "article": "55427",
+      "name": "Bogenweiche links R3/R4 30°",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-piko-a-bettung:55428",
+      "parametric": {
+        "radiusMm": 483.75,
+        "outerRadiusMm": 545.63,
+        "angleDeg": 30,
+        "outerLeadMm": 61.88
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 303.755,
+            "y": 64.810211,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 241.875,
+            "y": 64.810211,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 315.170908,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 61.88,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 61.88,
+                  "y": 483.75
+                },
+                "radiusMm": 483.75,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 253.290908,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 483.75
+                },
+                "radiusMm": 483.75,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Piko: Stamm- und Abzweiggleis Radius R3. Winkel 30° und Form angenommen: Außenbogen = 61,88 mm Gerade + R3 30°."
+    },
+    {
+      "id": "h0-piko-a-bettung:55428",
+      "article": "55428",
+      "name": "Bogenweiche rechts R3/R4 30°",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-piko-a-bettung:55427",
+      "parametric": {
+        "radiusMm": 483.75,
+        "outerRadiusMm": 545.63,
+        "angleDeg": 30,
+        "outerLeadMm": 61.88
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 303.755,
+            "y": -64.810211,
+            "headingDeg": -30
+          },
+          {
+            "id": "c",
+            "x": 241.875,
+            "y": -64.810211,
+            "headingDeg": -30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 315.170908,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 61.88,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 61.88,
+                  "y": -483.75
+                },
+                "radiusMm": 483.75,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 253.290908,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -483.75
+                },
+                "radiusMm": 483.75,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Piko: Stamm- und Abzweiggleis Radius R3. Winkel 30° und Form angenommen: Außenbogen = 61,88 mm Gerade + R3 30°."
+    },
+    {
+      "id": "h0-piko-a-bettung:55425",
+      "article": "55425",
+      "name": "Dreiwegweiche 2 × 15° (239,07 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 239.07,
+        "radiusMm": 907.97,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 239.07,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 234.999928,
+            "y": 30.938328,
+            "headingDeg": 15
+          },
+          {
+            "id": "d",
+            "x": 234.999928,
+            "y": -30.938328,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 239.07,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 239.07,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 237.70599,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 907.97
+                },
+                "radiusMm": 907.97,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 237.70599,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -907.97
+                },
+                "radiusMm": 907.97,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "path-0",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "path-1",
+            "name": "a to c",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "path-2",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 2
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Piko: Abzweigungen jeweils 15°. Länge und Radius wie Weiche (G239/R9) angenommen."
+    },
+    {
+      "id": "h0-piko-a-bettung:55426",
+      "article": "55426",
+      "name": "Y-Weiche 30° (R9)",
+      "kind": "TURNOUT",
+      "parametric": {
+        "radiusMm": 907.97,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 234.999928,
+            "y": 30.938328,
+            "headingDeg": 15
+          },
+          {
+            "id": "c",
+            "x": 234.999928,
+            "y": -30.938328,
+            "headingDeg": 345
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 237.70599,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 907.97
+                },
+                "radiusMm": 907.97,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 237.70599,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -907.97
+                },
+                "radiusMm": 907.97,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Piko nennt keine Maße. Angenommen: beide Abzweige R9 über 15° – bitte am Gleis nachmessen.",
+      "hand": "SYMMETRIC"
+    },
+    {
+      "id": "h0-piko-a-bettung:55424",
+      "article": "55424",
+      "name": "Doppelkreuzungsweiche 15° (239,07 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 239.07,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 239.07,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 4.073056,
+            "y": -30.937935,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 234.996944,
+            "y": 30.937935,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 239.07,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 239.07,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 239.07,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 4.073056,
+                  "y": -30.937935
+                },
+                "end": {
+                  "x": 234.996944,
+                  "y": 30.937935
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 237.702971,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 907.958468
+                },
+                "radiusMm": 907.958468,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 237.702971,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 239.07,
+                  "y": -907.958468
+                },
+                "radiusMm": 907.958468,
+                "startDeg": 105,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 2
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Piko nennt keine Maße. Angenommen: Geometrie wie Kreuzung K15, beide Gleise G239 – bitte nachmessen."
+    },
+    {
+      "id": "h0-piko-a-bettung:55440",
+      "article": "55440",
+      "name": "Kreuzung K15 15° (239,07 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 239.07,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 239.07,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 4.073056,
+            "y": -30.937935,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 234.996944,
+            "y": 30.937935,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 239.07,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 239.07,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 239.07,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 4.073056,
+                  "y": -30.937935
+                },
+                "end": {
+                  "x": 234.996944,
+                  "y": 30.937935
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "K15"
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Winkel laut Piko; Länge G239 aus dem Gleisabstand errechnet (61,88 / sin 15°)."
+    },
+    {
+      "id": "h0-piko-a-bettung:55441",
+      "article": "55441",
+      "name": "Kreuzung K30 30° (119,54 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 119.54,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 119.54,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 8.007662,
+            "y": -29.885,
+            "headingDeg": 210
+          },
+          {
+            "id": "d",
+            "x": 111.532338,
+            "y": 29.885,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 119.54,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 119.54,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 119.54,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 8.007662,
+                  "y": -29.885
+                },
+                "end": {
+                  "x": 111.532338,
+                  "y": 29.885
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "K30"
+      },
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED",
+      "note": "Winkel laut Piko; Länge 119,54 mm (halbes G239) angenommen: passt zu vier Weichen mit G107 dazwischen – bitte nachmessen."
+    },
+    {
+      "id": "h0-piko-a-bettung:55406",
+      "article": "55406",
+      "name": "Gerade G231 für Anschluss-Clip",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 230.93
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 230.93,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 230.93,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 230.93,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Aussparung für den Sockel 55447 mit Anschluss-Clip (nicht enthalten)."
+    },
+    {
+      "id": "h0-piko-a-bettung:55434",
+      "article": "55434",
+      "name": "Übergangsgleis zu Piko A-Gleis ohne Bettung 231 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 230.93
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 230.93,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 230.93,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 230.93,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-piko-a-bettung:55432",
+      "article": "55432",
+      "name": "Übergangsgleis zu Fleischmann Profi-Gleis 231 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 230.93
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 230.93,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 230.93,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 230.93,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-piko-a-bettung:55433",
+      "article": "55433",
+      "name": "Übergangsgleis zu Roco GeoLine 231 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 230.93
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 230.93,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 230.93,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 230.93,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

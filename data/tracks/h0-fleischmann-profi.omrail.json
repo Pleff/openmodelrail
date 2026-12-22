@@ -1,0 +1,3829 @@
+{
+  "$schema": "../../spec/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "h0-fleischmann-profi",
+  "name": "H0 – Fleischmann Profi-Gleis",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Fleischmann",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "trackSpacingMm": 63.5,
+  "railCode": 100,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 2.5,
+  "buildHeightMm": 5.7,
+  "ballast": {
+    "integrated": true,
+    "heightMm": 2,
+    "widthMm": 33,
+    "topWidthMm": 27,
+    "note": "Integrierte flache Polystyrol-Schotterbettung (33 mm Breite, Gesamtaufbauhöhe 5,7 mm, Schienenprofil Code 100 / 2,5 mm)."
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "features": [
+    "Zweileiter-Gleichstrom (2L-DC), Neusilber-Vollprofil Code 100 (2,5 mm) mit flacher Polystyrol-Schotterbettung",
+    "Standardgerade 200 mm, Parallelgleisabstand 63,5 mm, Bogenraster 36° / 18°",
+    "Normalweichen 18° (R 647 mm), Bogenweichen R1/R2 36°, Schnellfahrweichen 9,5° sowie Drehscheiben 6152 & 6154"
+  ],
+  "sources": {
+    "src-manufacturer": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Fleischmann H0 Profi-Gleis Gleisgeometrie (Code 100, 61xx)",
+      "maker": "Fleischmann / Modelleisenbahn GmbH",
+      "url": "https://www.fleischmann.de/"
+    }
+  },
+  "items": [
+    {
+      "id": "h0-fleischmann-profi:6101",
+      "article": "6101",
+      "name": "Gerade 1/1 (200 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 200
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6102",
+      "article": "6102",
+      "name": "Diagonalgerade (105 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 105
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6103",
+      "article": "6103",
+      "name": "Gerade 1/2 (100 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 100
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 100,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 100,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 100,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6107",
+      "article": "6107",
+      "name": "Ausgleichsgerade (10 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 10,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 10,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 10,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6106",
+      "article": "6106",
+      "name": "Flexgleis (800 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 800
+      },
+      "flex": {
+        "pieceLengthMm": 800,
+        "minRadiusMm": 356.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 800,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 800,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 800,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6110",
+      "article": "6110",
+      "name": "Längenausgleichsgleis (80–120 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 100
+      },
+      "adjustable": {
+        "minLengthMm": 80,
+        "maxLengthMm": 120
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 100,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 100,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 100,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6112",
+      "article": "6112",
+      "name": "Entkupplungsgleis elektrisch (100 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 100
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 100,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 100,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 100,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "UNCOUPLER",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6113",
+      "article": "6113",
+      "name": "Entkupplungsgleis elektrisch mit Signal (100 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 100
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 100,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 100,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 100,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "UNCOUPLER",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6114",
+      "article": "6114",
+      "name": "Entkupplungsgleis Handbetrieb (100 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 100
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 100,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 100,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 100,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "UNCOUPLER",
+        "drive": "NONE"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6116",
+      "article": "6116",
+      "name": "Prellbockgleis (100 mm)",
+      "kind": "BUFFER",
+      "parametric": {
+        "lengthMm": 100
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "a",
+            "lengthMm": 100,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 100,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6120",
+      "article": "6120",
+      "name": "Bogen R1 36° (356,5 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 356.5,
+        "angleDeg": 36
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 209.545442,
+            "y": 68.085442,
+            "headingDeg": 36
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 223.995556,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 356.5
+                },
+                "radiusMm": 356.5,
+                "startDeg": -90,
+                "sweepDeg": 36
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6122",
+      "article": "6122",
+      "name": "Bogen R1 18° (356,5 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 356.5,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.164558,
+            "y": 17.448352,
+            "headingDeg": 18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111.997778,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 356.5
+                },
+                "radiusMm": 356.5,
+                "startDeg": -90,
+                "sweepDeg": 18
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6125",
+      "article": "6125",
+      "name": "Bogen R2 36° (420 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 420,
+        "angleDeg": 36
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 246.869806,
+            "y": 80.212862,
+            "headingDeg": 36
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 263.893783,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 420
+                },
+                "radiusMm": 420,
+                "startDeg": -90,
+                "sweepDeg": 36
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6127",
+      "article": "6127",
+      "name": "Bogen R2 18° (420 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 420,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 129.787138,
+            "y": 20.556263,
+            "headingDeg": 18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 131.946891,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 420
+                },
+                "radiusMm": 420,
+                "startDeg": -90,
+                "sweepDeg": 18
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6131",
+      "article": "6131",
+      "name": "Bogen R3 18° (483,5 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 483.5,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 149.409717,
+            "y": 23.664174,
+            "headingDeg": 18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 151.896005,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 483.5
+                },
+                "radiusMm": 483.5,
+                "startDeg": -90,
+                "sweepDeg": 18
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6133",
+      "article": "6133",
+      "name": "Bogen R4 18° (547 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 547,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 169.032296,
+            "y": 26.772086,
+            "headingDeg": 18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 171.845118,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 547
+                },
+                "radiusMm": 547,
+                "startDeg": -90,
+                "sweepDeg": 18
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6138",
+      "article": "6138",
+      "name": "Gegenbogen 18° (647 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 647,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 199.933995,
+            "y": 31.666434,
+            "headingDeg": 18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 203.261045,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 647
+                },
+                "radiusMm": 647,
+                "startDeg": -90,
+                "sweepDeg": 18
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6139",
+      "article": "6139",
+      "name": "Drehscheiben-Anschlussbogen 7,5° (788 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 788,
+        "angleDeg": 7.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 102.854639,
+            "y": 6.741449,
+            "headingDeg": 7.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 103.148959,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 788
+                },
+                "radiusMm": 788,
+                "startDeg": -90,
+                "sweepDeg": 7.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6170",
+      "article": "6170",
+      "name": "Weiche links Handbetrieb 18° (200 mm / R 647 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-fleischmann-profi:6171",
+      "parametric": {
+        "lengthMm": 200,
+        "radiusMm": 647,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 199.933995,
+            "y": 31.666434,
+            "headingDeg": 18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 203.261045,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 647
+                },
+                "radiusMm": 647,
+                "startDeg": -90,
+                "sweepDeg": 18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "replaces": "6140"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6171",
+      "article": "6171",
+      "name": "Weiche rechts Handbetrieb 18° (200 mm / R 647 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-fleischmann-profi:6170",
+      "parametric": {
+        "lengthMm": 200,
+        "radiusMm": 647,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 199.933995,
+            "y": -31.666434,
+            "headingDeg": 342
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 203.261045,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -647
+                },
+                "radiusMm": 647,
+                "startDeg": 90,
+                "sweepDeg": -18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "replaces": "6141"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6172",
+      "article": "6172",
+      "name": "Weiche links elektrisch 18° (200 mm / R 647 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-fleischmann-profi:6173",
+      "parametric": {
+        "lengthMm": 200,
+        "radiusMm": 647,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 199.933995,
+            "y": 31.666434,
+            "headingDeg": 18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 203.261045,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 647
+                },
+                "radiusMm": 647,
+                "startDeg": -90,
+                "sweepDeg": 18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6173",
+      "article": "6173",
+      "name": "Weiche rechts elektrisch 18° (200 mm / R 647 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-fleischmann-profi:6172",
+      "parametric": {
+        "lengthMm": 200,
+        "radiusMm": 647,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 199.933995,
+            "y": -31.666434,
+            "headingDeg": 342
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 203.261045,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -647
+                },
+                "radiusMm": 647,
+                "startDeg": 90,
+                "sweepDeg": -18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6174",
+      "article": "6174",
+      "name": "Bogenweiche links Handbetrieb R1/R2 36°",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-fleischmann-profi:6175",
+      "parametric": {
+        "radiusMm": 356.5,
+        "outerRadiusMm": 420,
+        "angleDeg": 36,
+        "outerLeadMm": 63.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 273.045442,
+            "y": 68.085442,
+            "headingDeg": 36
+          },
+          {
+            "id": "c",
+            "x": 209.545442,
+            "y": 68.085442,
+            "headingDeg": 36
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 287.495556,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 63.5,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 63.5,
+                  "y": 356.5
+                },
+                "radiusMm": 356.5,
+                "startDeg": -90,
+                "sweepDeg": 36
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 223.995556,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 356.5
+                },
+                "radiusMm": 356.5,
+                "startDeg": -90,
+                "sweepDeg": 36
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "replaces": "6142"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6175",
+      "article": "6175",
+      "name": "Bogenweiche rechts Handbetrieb R1/R2 36°",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-fleischmann-profi:6174",
+      "parametric": {
+        "radiusMm": 356.5,
+        "outerRadiusMm": 420,
+        "angleDeg": 36,
+        "outerLeadMm": 63.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 273.045442,
+            "y": -68.085442,
+            "headingDeg": 324
+          },
+          {
+            "id": "c",
+            "x": 209.545442,
+            "y": -68.085442,
+            "headingDeg": 324
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 287.495556,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 63.5,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 63.5,
+                  "y": -356.5
+                },
+                "radiusMm": 356.5,
+                "startDeg": 90,
+                "sweepDeg": -36
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 223.995556,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -356.5
+                },
+                "radiusMm": 356.5,
+                "startDeg": 90,
+                "sweepDeg": -36
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "replaces": "6143"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6176",
+      "article": "6176",
+      "name": "Bogenweiche links elektrisch R1/R2 36°",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-fleischmann-profi:6177",
+      "parametric": {
+        "radiusMm": 356.5,
+        "outerRadiusMm": 420,
+        "angleDeg": 36,
+        "outerLeadMm": 63.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 273.045442,
+            "y": 68.085442,
+            "headingDeg": 36
+          },
+          {
+            "id": "c",
+            "x": 209.545442,
+            "y": 68.085442,
+            "headingDeg": 36
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 287.495556,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 63.5,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 63.5,
+                  "y": 356.5
+                },
+                "radiusMm": 356.5,
+                "startDeg": -90,
+                "sweepDeg": 36
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 223.995556,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 356.5
+                },
+                "radiusMm": 356.5,
+                "startDeg": -90,
+                "sweepDeg": 36
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6177",
+      "article": "6177",
+      "name": "Bogenweiche rechts elektrisch R1/R2 36°",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-fleischmann-profi:6176",
+      "parametric": {
+        "radiusMm": 356.5,
+        "outerRadiusMm": 420,
+        "angleDeg": 36,
+        "outerLeadMm": 63.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 273.045442,
+            "y": -68.085442,
+            "headingDeg": 324
+          },
+          {
+            "id": "c",
+            "x": 209.545442,
+            "y": -68.085442,
+            "headingDeg": 324
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 287.495556,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 63.5,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 63.5,
+                  "y": -356.5
+                },
+                "radiusMm": 356.5,
+                "startDeg": 90,
+                "sweepDeg": -36
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 223.995556,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -356.5
+                },
+                "radiusMm": 356.5,
+                "startDeg": 90,
+                "sweepDeg": -36
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6178",
+      "article": "6178",
+      "name": "Schnellfahrweiche links Handbetrieb 9,5° (300 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-fleischmann-profi:6179",
+      "parametric": {
+        "lengthMm": 300,
+        "radiusMm": 1333.092512,
+        "angleDeg": 9.5,
+        "branchExtensionMm": 81.08835
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 300,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 300,
+            "y": 31.666,
+            "headingDeg": 9.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 300,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 300,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 302.123459,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1333.092512
+                },
+                "radiusMm": 1333.092512,
+                "startDeg": -90,
+                "sweepDeg": 9.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 220.023728,
+                  "y": 18.282562
+                },
+                "end": {
+                  "x": 300,
+                  "y": 31.666
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Abzweigverlauf innerhalb der Weiche (Bogen + Gerade) auf Endpunkt (300 / 31,666 mm, 9,5°) angenähert.",
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6179",
+      "article": "6179",
+      "name": "Schnellfahrweiche rechts Handbetrieb 9,5° (300 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-fleischmann-profi:6178",
+      "parametric": {
+        "lengthMm": 300,
+        "radiusMm": 1333.092512,
+        "angleDeg": 9.5,
+        "branchExtensionMm": 81.08835
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 300,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 300,
+            "y": -31.666,
+            "headingDeg": 350.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 300,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 300,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 302.123459,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1333.092512
+                },
+                "radiusMm": 1333.092512,
+                "startDeg": 90,
+                "sweepDeg": -9.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 220.023728,
+                  "y": -18.282562
+                },
+                "end": {
+                  "x": 300,
+                  "y": -31.666
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Abzweigverlauf innerhalb der Weiche (Bogen + Gerade) auf Endpunkt (300 / -31,666 mm, 9,5°) angenähert.",
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6180",
+      "article": "6180",
+      "name": "Schnellfahrweiche links elektrisch 9,5° (300 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-fleischmann-profi:6181",
+      "parametric": {
+        "lengthMm": 300,
+        "radiusMm": 1333.092512,
+        "angleDeg": 9.5,
+        "branchExtensionMm": 81.08835
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 300,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 300,
+            "y": 31.666,
+            "headingDeg": 9.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 300,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 300,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 302.123459,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1333.092512
+                },
+                "radiusMm": 1333.092512,
+                "startDeg": -90,
+                "sweepDeg": 9.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 220.023728,
+                  "y": 18.282562
+                },
+                "end": {
+                  "x": 300,
+                  "y": 31.666
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "note": "Abzweigverlauf innerhalb der Weiche (Bogen + Gerade) auf Endpunkt (300 / 31,666 mm, 9,5°) angenähert.",
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6181",
+      "article": "6181",
+      "name": "Schnellfahrweiche rechts elektrisch 9,5° (300 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-fleischmann-profi:6180",
+      "parametric": {
+        "lengthMm": 300,
+        "radiusMm": 1333.092512,
+        "angleDeg": 9.5,
+        "branchExtensionMm": 81.08835
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 300,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 300,
+            "y": -31.666,
+            "headingDeg": 350.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 300,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 300,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 302.123459,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1333.092512
+                },
+                "radiusMm": 1333.092512,
+                "startDeg": 90,
+                "sweepDeg": -9.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 220.023728,
+                  "y": -18.282562
+                },
+                "end": {
+                  "x": 300,
+                  "y": -31.666
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "note": "Abzweigverlauf innerhalb der Weiche (Bogen + Gerade) auf Endpunkt (300 / -31,666 mm, 9,5°) angenähert.",
+      "src": "src-manufacturer",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6157",
+      "article": "6157",
+      "name": "Dreiwegweiche Handbetrieb 18° (200 mm / R 647 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 200,
+        "branchRadiusMm": 647,
+        "branchAngleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 199.933995,
+            "y": 31.666434,
+            "headingDeg": 18
+          },
+          {
+            "id": "d",
+            "x": 199.933995,
+            "y": -31.666434,
+            "headingDeg": 342
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 203.261045,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 647
+                },
+                "radiusMm": 647,
+                "startDeg": -90,
+                "sweepDeg": 18
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 203.261045,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -647
+                },
+                "radiusMm": 647,
+                "startDeg": 90,
+                "sweepDeg": -18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "left",
+            "name": "Left",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6158",
+      "article": "6158",
+      "name": "Dreiwegweiche elektrisch 18° (200 mm / R 647 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 200,
+        "branchRadiusMm": 647,
+        "branchAngleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 199.933995,
+            "y": 31.666434,
+            "headingDeg": 18
+          },
+          {
+            "id": "d",
+            "x": 199.933995,
+            "y": -31.666434,
+            "headingDeg": 342
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 203.261045,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 647
+                },
+                "radiusMm": 647,
+                "startDeg": -90,
+                "sweepDeg": 18
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 203.261045,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -647
+                },
+                "radiusMm": 647,
+                "startDeg": 90,
+                "sweepDeg": -18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "left",
+            "name": "Left",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6160",
+      "article": "6160",
+      "name": "Kreuzung 36° (105 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 105,
+        "angleDeg": 36
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 10.026608,
+            "y": -30.858726,
+            "headingDeg": 216
+          },
+          {
+            "id": "d",
+            "x": 94.973392,
+            "y": 30.858726,
+            "headingDeg": 36
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 105,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 10.026608,
+                  "y": -30.858726
+                },
+                "end": {
+                  "x": 94.973392,
+                  "y": 30.858726
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6162",
+      "article": "6162",
+      "name": "Kreuzung links 18° (200 mm)",
+      "kind": "CROSSING",
+      "mirrorRef": "h0-fleischmann-profi:6163",
+      "parametric": {
+        "lengthMm": 200,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 4.894348,
+            "y": -30.901699,
+            "headingDeg": 198
+          },
+          {
+            "id": "d",
+            "x": 195.105652,
+            "y": 30.901699,
+            "headingDeg": 18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 4.894348,
+                  "y": -30.901699
+                },
+                "end": {
+                  "x": 195.105652,
+                  "y": 30.901699
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6163",
+      "article": "6163",
+      "name": "Kreuzung rechts 18° (200 mm)",
+      "kind": "CROSSING",
+      "mirrorRef": "h0-fleischmann-profi:6162",
+      "parametric": {
+        "lengthMm": 200,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 4.894348,
+            "y": 30.901699,
+            "headingDeg": 162
+          },
+          {
+            "id": "d",
+            "x": 195.105652,
+            "y": -30.901699,
+            "headingDeg": 342
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 4.894348,
+                  "y": 30.901699
+                },
+                "end": {
+                  "x": 195.105652,
+                  "y": -30.901699
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6164",
+      "article": "6164",
+      "name": "Doppelkreuzungsweiche links Handbetrieb 18° (200 mm)",
+      "kind": "DOUBLE_SLIP",
+      "mirrorRef": "h0-fleischmann-profi:6165",
+      "parametric": {
+        "lengthMm": 200,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 4.894348,
+            "y": -30.901699,
+            "headingDeg": 198
+          },
+          {
+            "id": "d",
+            "x": 195.105652,
+            "y": 30.901699,
+            "headingDeg": 18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 4.894348,
+                  "y": -30.901699
+                },
+                "end": {
+                  "x": 195.105652,
+                  "y": 30.901699
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 198.352354,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 631.375151
+                },
+                "radiusMm": 631.375151,
+                "startDeg": -90,
+                "sweepDeg": 18
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 198.352354,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 200,
+                  "y": -631.375151
+                },
+                "radiusMm": 631.375151,
+                "startDeg": 108,
+                "sweepDeg": -18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6165",
+      "article": "6165",
+      "name": "Doppelkreuzungsweiche rechts Handbetrieb 18° (200 mm)",
+      "kind": "DOUBLE_SLIP",
+      "mirrorRef": "h0-fleischmann-profi:6164",
+      "parametric": {
+        "lengthMm": 200,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 4.894348,
+            "y": 30.901699,
+            "headingDeg": 162
+          },
+          {
+            "id": "d",
+            "x": 195.105652,
+            "y": -30.901699,
+            "headingDeg": 342
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 4.894348,
+                  "y": 30.901699
+                },
+                "end": {
+                  "x": 195.105652,
+                  "y": -30.901699
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 198.352354,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -631.375151
+                },
+                "radiusMm": 631.375151,
+                "startDeg": 90,
+                "sweepDeg": -18
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 198.352354,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 200,
+                  "y": 631.375151
+                },
+                "radiusMm": 631.375151,
+                "startDeg": -108,
+                "sweepDeg": 18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6166",
+      "article": "6166",
+      "name": "Doppelkreuzungsweiche links elektrisch 18° (200 mm)",
+      "kind": "DOUBLE_SLIP",
+      "mirrorRef": "h0-fleischmann-profi:6167",
+      "parametric": {
+        "lengthMm": 200,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 4.894348,
+            "y": -30.901699,
+            "headingDeg": 198
+          },
+          {
+            "id": "d",
+            "x": 195.105652,
+            "y": 30.901699,
+            "headingDeg": 18
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 4.894348,
+                  "y": -30.901699
+                },
+                "end": {
+                  "x": 195.105652,
+                  "y": 30.901699
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 198.352354,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 631.375151
+                },
+                "radiusMm": 631.375151,
+                "startDeg": -90,
+                "sweepDeg": 18
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 198.352354,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 200,
+                  "y": -631.375151
+                },
+                "radiusMm": 631.375151,
+                "startDeg": 108,
+                "sweepDeg": -18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6167",
+      "article": "6167",
+      "name": "Doppelkreuzungsweiche rechts elektrisch 18° (200 mm)",
+      "kind": "DOUBLE_SLIP",
+      "mirrorRef": "h0-fleischmann-profi:6166",
+      "parametric": {
+        "lengthMm": 200,
+        "angleDeg": 18
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 4.894348,
+            "y": 30.901699,
+            "headingDeg": 162
+          },
+          {
+            "id": "d",
+            "x": 195.105652,
+            "y": -30.901699,
+            "headingDeg": 342
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 4.894348,
+                  "y": 30.901699
+                },
+                "end": {
+                  "x": 195.105652,
+                  "y": -30.901699
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 198.352354,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -631.375151
+                },
+                "radiusMm": 631.375151,
+                "startDeg": 90,
+                "sweepDeg": -18
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 198.352354,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 200,
+                  "y": 631.375151
+                },
+                "radiusMm": 631.375151,
+                "startDeg": -108,
+                "sweepDeg": 18
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6152",
+      "article": "6152",
+      "name": "Elektrische Drehscheibe 23 m (Brücke 310 mm, 7,5°)",
+      "kind": "TURNTABLE",
+      "geometry": {
+        "ports": [
+          {
+            "id": "t0",
+            "x": 179,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "t7_5",
+            "x": 177.46863,
+            "y": 23.364188,
+            "headingDeg": 7.5
+          },
+          {
+            "id": "t15",
+            "x": 172.900723,
+            "y": 46.328609,
+            "headingDeg": 15
+          },
+          {
+            "id": "t22_5",
+            "x": 165.374436,
+            "y": 68.500334,
+            "headingDeg": 22.5
+          },
+          {
+            "id": "t180",
+            "x": -179,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "t187_5",
+            "x": -177.46863,
+            "y": -23.364188,
+            "headingDeg": 187.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 310,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -155,
+                  "y": 0
+                },
+                "end": {
+                  "x": 155,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 9,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 179,
+                  "y": 0
+                },
+                "end": {
+                  "x": 170,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "t7_5",
+            "to": "t7_5",
+            "lengthMm": 9,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 177.46863,
+                  "y": 23.364188
+                },
+                "end": {
+                  "x": 168.545626,
+                  "y": 22.189453
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "t15",
+            "to": "t15",
+            "lengthMm": 9,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 172.900723,
+                  "y": 46.328609
+                },
+                "end": {
+                  "x": 164.20739,
+                  "y": 43.999238
+                }
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "t22_5",
+            "to": "t22_5",
+            "lengthMm": 9,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 165.374436,
+                  "y": 68.500334
+                },
+                "end": {
+                  "x": 157.059521,
+                  "y": 65.056184
+                }
+              }
+            ]
+          },
+          {
+            "id": "p5",
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 9,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -179,
+                  "y": 0
+                },
+                "end": {
+                  "x": -170,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p6",
+            "from": "t187_5",
+            "to": "t187_5",
+            "lengthMm": 9,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -177.46863,
+                  "y": -23.364188
+                },
+                "end": {
+                  "x": -168.545626,
+                  "y": -22.189453
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "turntable": {
+        "bridgeLengthMm": 310,
+        "pitDiameterMm": 340,
+        "outerDiameterMm": 358,
+        "pitDepthMm": 25,
+        "stepDeg": 7.5,
+        "minSpacingDeg": 7.5,
+        "maxExits": 48,
+        "includedExits": 6,
+        "defaultExitsDeg": [
+          0,
+          7.5,
+          15,
+          22.5,
+          180,
+          187.5
+        ],
+        "squarePlate": false
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "note": "Brückenlänge 310 mm (Vorbild ca. 23 m), Einbaudurchmesser 340 mm, Grubentiefe ca. 25 mm, 7,5°-Teilung (max. 48 Abgänge, 6 Gleisanschlüsse im Lieferumfang).",
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6154",
+      "article": "6154",
+      "name": "Elektrische Drehscheibe 16 m (Brücke 183 mm, 15°)",
+      "kind": "TURNTABLE",
+      "geometry": {
+        "ports": [
+          {
+            "id": "t0",
+            "x": 116,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "t15",
+            "x": 112.047396,
+            "y": 30.023009,
+            "headingDeg": 15
+          },
+          {
+            "id": "t30",
+            "x": 100.458947,
+            "y": 58,
+            "headingDeg": 30
+          },
+          {
+            "id": "t180",
+            "x": -116,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "t195",
+            "x": -112.047396,
+            "y": -30.023009,
+            "headingDeg": 195
+          },
+          {
+            "id": "t210",
+            "x": -100.458947,
+            "y": -58,
+            "headingDeg": 210
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 183,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -91.5,
+                  "y": 0
+                },
+                "end": {
+                  "x": 91.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "t0",
+            "to": "t0",
+            "lengthMm": 11,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 116,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "t15",
+            "to": "t15",
+            "lengthMm": 11,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 112.047396,
+                  "y": 30.023009
+                },
+                "end": {
+                  "x": 101.422212,
+                  "y": 27.176
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "t30",
+            "to": "t30",
+            "lengthMm": 11,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 100.458947,
+                  "y": 58
+                },
+                "end": {
+                  "x": 90.932667,
+                  "y": 52.5
+                }
+              }
+            ]
+          },
+          {
+            "id": "p4",
+            "from": "t180",
+            "to": "t180",
+            "lengthMm": 11,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -116,
+                  "y": 0
+                },
+                "end": {
+                  "x": -105,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p5",
+            "from": "t195",
+            "to": "t195",
+            "lengthMm": 11,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -112.047396,
+                  "y": -30.023009
+                },
+                "end": {
+                  "x": -101.422212,
+                  "y": -27.176
+                }
+              }
+            ]
+          },
+          {
+            "id": "p6",
+            "from": "t210",
+            "to": "t210",
+            "lengthMm": 11,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": -100.458947,
+                  "y": -58
+                },
+                "end": {
+                  "x": -90.932667,
+                  "y": -52.5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "turntable": {
+        "bridgeLengthMm": 183,
+        "pitDiameterMm": 210,
+        "outerDiameterMm": 232,
+        "pitDepthMm": 25,
+        "stepDeg": 15,
+        "minSpacingDeg": 15,
+        "maxExits": 24,
+        "includedExits": 6,
+        "defaultExitsDeg": [
+          0,
+          15,
+          30,
+          180,
+          195,
+          210
+        ],
+        "squarePlate": false,
+        "extensionArticle": "6155"
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "note": "Brückenlänge 183 mm (Vorbild ca. 16 m), Einbaudurchmesser 210 mm, Grubentiefe ca. 25 mm, 15°-Teilung (max. 24 Abgänge, 6 Gleisanschlüsse im Lieferumfang).",
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-fleischmann-profi:6155",
+      "article": "6155",
+      "name": "Drehscheiben-Anschlussgleis 37 mm (für 6154)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 37
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 37,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 37,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 37,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

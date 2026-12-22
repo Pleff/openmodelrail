@@ -1,0 +1,1688 @@
+{
+  "$schema": "../../spec/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "h0-weinert-mein-gleis",
+  "name": "H0 – Weinert „mein Gleis“ (Code 75)",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Weinert",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "2L-DC",
+  "standard": "FINESCALE",
+  "trackSpacingMm": 51.2,
+  "railCode": 75,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 1.9,
+  "railHeadWidthMm": 0.78,
+  "buildHeightMm": 3.9,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD",
+    "heightMm": 2
+  },
+  "joiner": "Weinert 74005 Messingguss-Schienenverbinder (Code 75); kompatibel zu Peco SL-110",
+  "features": [
+    "H0 (1:87, 16,5 mm, 2L-DC), Neusilber-Vollprofil Code 75 (1,9 mm Höhe, 0,78 mm Kopfbreite) ohne Bettung",
+    "Oberbau K nach DRG-Schwellenplan von 1934; Parallelgleisabstand 51,2 mm (4,5 m im Vorbild)",
+    "Flexgleise mit Holz-, Beton- und Stahlschwellen sowie schlanke Weichen 49-190-1:6,6 (8,6°), 49-190-1:9 (6,3°), Y-Weichen, Kreuzungen und DKW für NEM/RP25/Fine25"
+  ],
+  "accessories": {
+    "joiner": {
+      "article": "74005",
+      "name": "Schienenverbinder Messingguss (16 Stk.)"
+    },
+    "sleeperWoodGap": {
+      "article": "74001",
+      "name": "Aussparungsschwellen Holz"
+    },
+    "sleeperConcreteGap": {
+      "article": "74021",
+      "name": "Aussparungsschwellen Beton"
+    }
+  },
+  "sources": {
+    "src-weinert": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Weinert Modellbau „mein Gleis“ H0 Code 75 Gleisgeometrie",
+      "maker": "Weinert Modellbau",
+      "url": "https://www.mein-gleis.de/"
+    }
+  },
+  "items": [
+    {
+      "id": "h0-weinert-mein-gleis:74000",
+      "article": "74000",
+      "name": "Flexgleis Holzschwellen Oberbau K (920 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 920
+      },
+      "flex": {
+        "pieceLengthMm": 920,
+        "minRadiusMm": 500
+      },
+      "sleeper": {
+        "material": "WOOD"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 920,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 920,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 920,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-weinert",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74002",
+      "article": "74002",
+      "name": "Flexgleis Stahlschwellen (914 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 914
+      },
+      "flex": {
+        "pieceLengthMm": 914,
+        "minRadiusMm": 500
+      },
+      "sleeper": {
+        "material": "STEEL"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 914,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 914,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 914,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-weinert",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74003",
+      "article": "74003",
+      "name": "Flexgleis Betonschwellen (914 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 914
+      },
+      "flex": {
+        "pieceLengthMm": 914,
+        "minRadiusMm": 500
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 914,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 914,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 914,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-weinert",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74004",
+      "article": "74004",
+      "name": "Flexgleis Holzschwellen mit Innendetaillierung RP25/Fine25 (914 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 914
+      },
+      "flex": {
+        "pieceLengthMm": 914,
+        "minRadiusMm": 500
+      },
+      "sleeper": {
+        "material": "WOOD"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 914,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 914,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 914,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-weinert",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74401",
+      "article": "74401",
+      "name": "Kurze Weiche links 49-145-1:6,6 (264 mm / R 1450 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "frogNumber": 6.6,
+      "mirrorRef": "h0-weinert-mein-gleis:74402",
+      "parametric": {
+        "lengthMm": 264,
+        "radiusMm": 1450,
+        "angleDeg": 8.6,
+        "branchExtensionMm": 47.710187
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 264,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 264,
+            "y": 23.437606,
+            "headingDeg": 8.6
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 264,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 264,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 265.352745,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1450
+                },
+                "radiusMm": 1450,
+                "startDeg": -90,
+                "sweepDeg": 8.6
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 216.826248,
+                  "y": 16.303247
+                },
+                "end": {
+                  "x": 264,
+                  "y": 23.437606
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung (47.710187 mm) nach Bogen R 1450 mm / 8,6° auf Baulänge 264 mm abgeleitet.",
+      "src": "src-weinert",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74402",
+      "article": "74402",
+      "name": "Kurze Weiche rechts 49-145-1:6,6 (264 mm / R 1450 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "frogNumber": 6.6,
+      "mirrorRef": "h0-weinert-mein-gleis:74401",
+      "parametric": {
+        "lengthMm": 264,
+        "radiusMm": 1450,
+        "angleDeg": 8.6,
+        "branchExtensionMm": 47.710187
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 264,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 264,
+            "y": -23.437606,
+            "headingDeg": 351.4
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 264,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 264,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 265.352745,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1450
+                },
+                "radiusMm": 1450,
+                "startDeg": 90,
+                "sweepDeg": -8.6
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 216.826248,
+                  "y": -16.303247
+                },
+                "end": {
+                  "x": 264,
+                  "y": -23.437606
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung (47.710187 mm) nach Bogen R 1450 mm / 8,6° auf Baulänge 264 mm abgeleitet.",
+      "src": "src-weinert",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74661",
+      "article": "74661",
+      "name": "Weiche links 49-190-1:6,6 (355 mm / R 2180 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "frogNumber": 6.6,
+      "mirrorRef": "h0-weinert-mein-gleis:74662",
+      "parametric": {
+        "lengthMm": 355,
+        "radiusMm": 2180,
+        "angleDeg": 8.6,
+        "branchExtensionMm": 29.342871
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 355,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 355,
+            "y": 28.898885,
+            "headingDeg": 8.6
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 355,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 355,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 356.5572,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 2180
+                },
+                "radiusMm": 2180,
+                "startDeg": -90,
+                "sweepDeg": 8.6
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 325.987049,
+                  "y": 24.511089
+                },
+                "end": {
+                  "x": 355,
+                  "y": 28.898885
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung (29.342871 mm) nach Bogen R 2180 mm / 8,6° auf Baulänge 355 mm abgeleitet.",
+      "src": "src-weinert",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74662",
+      "article": "74662",
+      "name": "Weiche rechts 49-190-1:6,6 (355 mm / R 2180 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "frogNumber": 6.6,
+      "mirrorRef": "h0-weinert-mein-gleis:74661",
+      "parametric": {
+        "lengthMm": 355,
+        "radiusMm": 2180,
+        "angleDeg": 8.6,
+        "branchExtensionMm": 29.342871
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 355,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 355,
+            "y": -28.898885,
+            "headingDeg": 351.4
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 355,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 355,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 356.5572,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -2180
+                },
+                "radiusMm": 2180,
+                "startDeg": 90,
+                "sweepDeg": -8.6
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 325.987049,
+                  "y": -24.511089
+                },
+                "end": {
+                  "x": 355,
+                  "y": -28.898885
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung (29.342871 mm) nach Bogen R 2180 mm / 8,6° auf Baulänge 355 mm abgeleitet.",
+      "src": "src-weinert",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74901",
+      "article": "74901",
+      "name": "Weiche links 49-190-1:9 (375 mm / R 2180 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "frogNumber": 9,
+      "mirrorRef": "h0-weinert-mein-gleis:74902",
+      "parametric": {
+        "lengthMm": 375,
+        "radiusMm": 2180,
+        "angleDeg": 6.3,
+        "branchExtensionMm": 136.60416
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 375,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 375,
+            "y": 28.15528,
+            "headingDeg": 6.3
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 375,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 375,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 376.30768,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 2180
+                },
+                "radiusMm": 2180,
+                "startDeg": -90,
+                "sweepDeg": 6.3
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 239.220798,
+                  "y": 13.165117
+                },
+                "end": {
+                  "x": 375,
+                  "y": 28.15528
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung (136.60416 mm) nach Bogen R 2180 mm / 6,3° auf Baulänge 375 mm abgeleitet.",
+      "src": "src-weinert",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74902",
+      "article": "74902",
+      "name": "Weiche rechts 49-190-1:9 (375 mm / R 2180 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "frogNumber": 9,
+      "mirrorRef": "h0-weinert-mein-gleis:74901",
+      "parametric": {
+        "lengthMm": 375,
+        "radiusMm": 2180,
+        "angleDeg": 6.3,
+        "branchExtensionMm": 136.60416
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 375,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 375,
+            "y": -28.15528,
+            "headingDeg": 353.7
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 375,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 375,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 376.30768,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -2180
+                },
+                "radiusMm": 2180,
+                "startDeg": 90,
+                "sweepDeg": -6.3
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 239.220798,
+                  "y": -13.165117
+                },
+                "end": {
+                  "x": 375,
+                  "y": -28.15528
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung (136.60416 mm) nach Bogen R 2180 mm / 6,3° auf Baulänge 375 mm abgeleitet.",
+      "src": "src-weinert",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74663",
+      "article": "74663",
+      "name": "Y-Weiche 49-190-1:6,6 (355 mm / 8,6°)",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "frogNumber": 6.6,
+      "parametric": {
+        "lengthMm": 355,
+        "radiusMm": 4360,
+        "angleDeg": 8.6,
+        "branchExtensionMm": 28.172052
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 355,
+            "y": 14.385123,
+            "headingDeg": 4.3
+          },
+          {
+            "id": "c",
+            "x": 355,
+            "y": -14.385123,
+            "headingDeg": 355.7
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 355.38638,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 4360
+                },
+                "radiusMm": 4360,
+                "startDeg": -90,
+                "sweepDeg": 4.3
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 326.907249,
+                  "y": 12.272818
+                },
+                "end": {
+                  "x": 355,
+                  "y": 14.385123
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 355.38638,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -4360
+                },
+                "radiusMm": 4360,
+                "startDeg": 90,
+                "sweepDeg": -4.3
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 326.907249,
+                  "y": -12.272818
+                },
+                "end": {
+                  "x": 355,
+                  "y": -14.385123
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung (28.172052 mm) pro Ast auf Baulänge 355 mm abgeleitet.",
+      "src": "src-weinert",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74903",
+      "article": "74903",
+      "name": "Y-Weiche 49-190-1:9 (375 mm / 6,3°)",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "frogNumber": 9,
+      "parametric": {
+        "lengthMm": 375,
+        "radiusMm": 4360,
+        "angleDeg": 6.3,
+        "branchExtensionMm": 135.622127
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 375,
+            "y": 14.039995,
+            "headingDeg": 3.15
+          },
+          {
+            "id": "c",
+            "x": 375,
+            "y": -14.039995,
+            "headingDeg": 356.85
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 375.325647,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 4360
+                },
+                "radiusMm": 4360,
+                "startDeg": -90,
+                "sweepDeg": 3.15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 239.582784,
+                  "y": 6.587535
+                },
+                "end": {
+                  "x": 375,
+                  "y": 14.039995
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 375.325647,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -4360
+                },
+                "radiusMm": 4360,
+                "startDeg": 90,
+                "sweepDeg": -3.15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 239.582784,
+                  "y": -6.587535
+                },
+                "end": {
+                  "x": 375,
+                  "y": -14.039995
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung (135.622127 mm) pro Ast auf Baulänge 375 mm abgeleitet.",
+      "src": "src-weinert",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74643",
+      "article": "74643",
+      "name": "Kreuzung 1:6,6 / 8,6° (341 mm)",
+      "kind": "CROSSING",
+      "frogNumber": 6.6,
+      "parametric": {
+        "lengthMm": 341,
+        "angleDeg": 8.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 341,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.917037,
+            "y": -25.495776,
+            "headingDeg": 188.6
+          },
+          {
+            "id": "d",
+            "x": 339.082963,
+            "y": 25.495776,
+            "headingDeg": 8.6
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 341,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 341,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 341,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.917037,
+                  "y": -25.495776
+                },
+                "end": {
+                  "x": 339.082963,
+                  "y": 25.495776
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-weinert",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74943",
+      "article": "74943",
+      "name": "Kreuzung 1:9 / 6,3° (470 mm)",
+      "kind": "CROSSING",
+      "frogNumber": 9,
+      "parametric": {
+        "lengthMm": 470,
+        "angleDeg": 6.3
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 470,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.419175,
+            "y": -25.787563,
+            "headingDeg": 186.3
+          },
+          {
+            "id": "d",
+            "x": 468.580825,
+            "y": 25.787563,
+            "headingDeg": 6.3
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 470,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 470,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 470,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.419175,
+                  "y": -25.787563
+                },
+                "end": {
+                  "x": 468.580825,
+                  "y": 25.787563
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-weinert",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74641",
+      "article": "74641",
+      "name": "Doppelkreuzungsweiche DKW 49-145-1:6,6 / 8,6° (341 mm)",
+      "kind": "DOUBLE_SLIP",
+      "frogNumber": 6.6,
+      "parametric": {
+        "lengthMm": 341,
+        "angleDeg": 8.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 341,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.917037,
+            "y": -25.495776,
+            "headingDeg": 188.6
+          },
+          {
+            "id": "d",
+            "x": 339.082963,
+            "y": 25.495776,
+            "headingDeg": 8.6
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 341,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 341,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 341,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.917037,
+                  "y": -25.495776
+                },
+                "end": {
+                  "x": 339.082963,
+                  "y": 25.495776
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 340.359546,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 2267.577384
+                },
+                "radiusMm": 2267.577384,
+                "startDeg": -90,
+                "sweepDeg": 8.6
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 340.359546,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 341,
+                  "y": -2267.577384
+                },
+                "radiusMm": 2267.577384,
+                "startDeg": 98.6,
+                "sweepDeg": -8.6
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "externalRefs": {
+        "fine25": "74642"
+      },
+      "src": "src-weinert",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74942",
+      "article": "74942",
+      "name": "Doppelkreuzungsweiche DKW 49-190-1:9 / 6,3° (470 mm)",
+      "kind": "DOUBLE_SLIP",
+      "frogNumber": 9,
+      "parametric": {
+        "lengthMm": 470,
+        "angleDeg": 6.3
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 470,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.419175,
+            "y": -25.787563,
+            "headingDeg": 186.3
+          },
+          {
+            "id": "d",
+            "x": 468.580825,
+            "y": 25.787563,
+            "headingDeg": 6.3
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 470,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 470,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 470,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.419175,
+                  "y": -25.787563
+                },
+                "end": {
+                  "x": 468.580825,
+                  "y": 25.787563
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 469.526369,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 4270.139575
+                },
+                "radiusMm": 4270.139575,
+                "startDeg": -90,
+                "sweepDeg": 6.3
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 469.526369,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 470,
+                  "y": -4270.139575
+                },
+                "radiusMm": 4270.139575,
+                "startDeg": 96.3,
+                "sweepDeg": -6.3
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-weinert",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

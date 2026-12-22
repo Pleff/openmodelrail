@@ -1,0 +1,2368 @@
+{
+  "$schema": "../../spec/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "1-maerklin",
+  "name": "Spur 1 – Märklin Gleissystem",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Märklin",
+  "scale": "1",
+  "scaleRatio": 32,
+  "gaugeMm": 45,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "trackSpacingMm": 156,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 5,
+  "buildHeightMm": 10,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD",
+    "heightMm": 5
+  },
+  "features": [
+    "Spur 1 (1:32, 45 mm Spurweite), Zweileiter-Gleissystem ohne Mittelleiter, 5,0 mm Neusilber-Vollprofil ohne Bettung",
+    "Standardgerade 300 mm, Parallelgleisabstand 156 mm, klassische 59xx- und moderne 590xx-Serie (ehem. Hübner)",
+    "Radien R600 bis R2461 mm, Weichen 30° / 22,5° / 15° / 10°, DKW 59093 und asymmetrische Dreiwegweiche 59091"
+  ],
+  "accessories": {
+    "turnoutDrive": {
+      "article": "59079",
+      "name": "Weichenantrieb Spur 1"
+    },
+    "turnoutDecoder": {
+      "article": "59080",
+      "name": "Weichendecoder Spur 1 (MM/DCC)"
+    },
+    "uncouplerModule": {
+      "article": "5994",
+      "name": "Entkupplungsmodul (für Gerade 5903/59058)"
+    }
+  },
+  "sources": {
+    "src-maerklin-1": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Märklin Spur 1 Gleissystem Gleisgeometrie (59xx / 590xx)",
+      "maker": "Gebr. Märklin & Cie. GmbH",
+      "url": "https://www.maerklin.de/"
+    }
+  },
+  "items": [
+    {
+      "id": "1-maerklin:59051",
+      "article": "59051",
+      "name": "Gerade (59,5 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 59.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 59.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 59.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 59.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "5916"
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59052",
+      "article": "59052",
+      "name": "Gerade (79 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 79
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 79,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 79,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 79,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:5904",
+      "article": "5904",
+      "name": "Gerade (80,4 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 80.4
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 80.4,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 80.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 80.4,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:5905",
+      "article": "5905",
+      "name": "Unterbrechergleis (80,4 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 80.4
+      },
+      "electric": {
+        "function": "ISOLATOR"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 80.4,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 80.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 80.4,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59053",
+      "article": "59053",
+      "name": "Gerade (100 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 100
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 100,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 100,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 100,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59054",
+      "article": "59054",
+      "name": "Gerade (116 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 116
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 116,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 116,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 116,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59055",
+      "article": "59055",
+      "name": "Gerade (150 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 150
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 150,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 150,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 150,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "5917"
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59056",
+      "article": "59056",
+      "name": "Gerade (152,2 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 152.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 152.2,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 152.2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 152.2,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59057",
+      "article": "59057",
+      "name": "Gerade (200 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 200
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 200,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59058",
+      "article": "59058",
+      "name": "Standardgerade (300 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 300
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 300,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 300,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 300,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "5903"
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59059",
+      "article": "59059",
+      "name": "Gerade (600 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 600
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 600,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 600,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 600,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59061",
+      "article": "59061",
+      "name": "Gerade (900 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 900
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 900,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 900,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 900,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "59033"
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:5922",
+      "article": "5922",
+      "name": "Bogen 30° (R 600 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 600,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 300,
+            "y": 80.384758,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 314.159265,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 600
+                },
+                "radiusMm": 600,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59230",
+      "article": "59230",
+      "name": "Bogen 30° (R 760,8 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 760.8,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 380.4,
+            "y": 101.927873,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 398.353948,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 760.8
+                },
+                "radiusMm": 760.8,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:5935",
+      "article": "5935",
+      "name": "Bogen R1 22,5° (1020 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1020,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 390.337101,
+            "y": 77.642877,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 400.553063,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1020
+                },
+                "radiusMm": 1020,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59072",
+      "article": "59072",
+      "name": "Bogen R2 22,5° (1176 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1176,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 450.035716,
+            "y": 89.51767,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 461.81412,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1176
+                },
+                "radiusMm": 1176,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "5936"
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59075",
+      "article": "59075",
+      "name": "Bogen R3 15° (1394 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1394,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 360.793749,
+            "y": 47.499398,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 364.948347,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1394
+                },
+                "radiusMm": 1394,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59073",
+      "article": "59073",
+      "name": "Bogen R3 22,5° (1394 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1394,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 533.460705,
+            "y": 106.111932,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 547.42252,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1394
+                },
+                "radiusMm": 1394,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59074",
+      "article": "59074",
+      "name": "Bogen R4 15° (1550 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1550,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 401.16952,
+            "y": 52.814969,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 405.789051,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1550
+                },
+                "radiusMm": 1550,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59076",
+      "article": "59076",
+      "name": "Bogen R4 22,5° (1550 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1550,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 593.15932,
+            "y": 117.986725,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 608.683577,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1550
+                },
+                "radiusMm": 1550,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59077",
+      "article": "59077",
+      "name": "Bogen R5 22,5° (1715 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1715,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 656.302087,
+            "y": 130.546602,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 673.478925,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1715
+                },
+                "radiusMm": 1715,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59078",
+      "article": "59078",
+      "name": "Gegenbogen 10° (R 2321 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 2321,
+        "angleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 403.03742,
+            "y": 35.261205,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 405.090919,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 2321
+                },
+                "radiusMm": 2321,
+                "startDeg": -90,
+                "sweepDeg": 10
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59071",
+      "article": "59071",
+      "name": "Bogen 10° (R 2461 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 2461,
+        "angleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 427.348165,
+            "y": 37.38812,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 429.525529,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 2461
+                },
+                "radiusMm": 2461,
+                "startDeg": -90,
+                "sweepDeg": 10
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:5965",
+      "article": "5965",
+      "name": "Weiche links 30° (300 mm / R 600 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "1-maerklin:5966",
+      "parametric": {
+        "lengthMm": 300,
+        "radiusMm": 600,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 300,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 300,
+            "y": 80.384758,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 300,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 300,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 314.159265,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 600
+                },
+                "radiusMm": 600,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:5966",
+      "article": "5966",
+      "name": "Weiche rechts 30° (300 mm / R 600 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "1-maerklin:5965",
+      "parametric": {
+        "lengthMm": 300,
+        "radiusMm": 600,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 300,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 300,
+            "y": -80.384758,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 300,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 300,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 314.159265,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -600
+                },
+                "radiusMm": 600,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:5976",
+      "article": "5976",
+      "name": "Weiche links 22,5° (390,5 mm / R 1020 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "1-maerklin:5977",
+      "parametric": {
+        "lengthMm": 390.5,
+        "radiusMm": 1020,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 390.5,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 390.337101,
+            "y": 77.642877,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 390.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 390.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 400.553063,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1020
+                },
+                "radiusMm": 1020,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:5977",
+      "article": "5977",
+      "name": "Weiche rechts 22,5° (390,5 mm / R 1020 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "1-maerklin:5976",
+      "parametric": {
+        "lengthMm": 390.5,
+        "radiusMm": 1020,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 390.5,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 390.337101,
+            "y": -77.642877,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 390.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 390.5,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 400.553063,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1020
+                },
+                "radiusMm": 1020,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59088",
+      "article": "59088",
+      "name": "Einfachweiche links 15° (490 mm / R 1394 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "1-maerklin:59087",
+      "parametric": {
+        "lengthMm": 490,
+        "radiusMm": 1394,
+        "angleDeg": 15,
+        "branchExtensionMm": 109.580815
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 490,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 480.013,
+            "y": 75.861,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 490,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 490,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 487.901473,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 13.372312,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 13.372312,
+                  "y": 1394
+                },
+                "radiusMm": 1394,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 374.166061,
+                  "y": 47.499398
+                },
+                "end": {
+                  "x": 480.013,
+                  "y": 75.861
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Einlaufgerade (13.372312 mm) und Zweigverlängerung (109.580815 mm) nach Bogen R 1394 mm / 15° abgeleitet.",
+      "src": "src-maerklin-1",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "1-maerklin:59087",
+      "article": "59087",
+      "name": "Einfachweiche rechts 15° (490 mm / R 1394 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "1-maerklin:59088",
+      "parametric": {
+        "lengthMm": 490,
+        "radiusMm": 1394,
+        "angleDeg": 15,
+        "branchExtensionMm": 109.580815
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 490,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 480.013,
+            "y": -75.861,
+            "headingDeg": 345
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 490,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 490,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 487.901473,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 13.372312,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 13.372312,
+                  "y": -1394
+                },
+                "radiusMm": 1394,
+                "startDeg": 90,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 374.166061,
+                  "y": -47.499398
+                },
+                "end": {
+                  "x": 480.013,
+                  "y": -75.861
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Einlaufgerade (13.372312 mm) und Zweigverlängerung (109.580815 mm) nach Bogen R 1394 mm / 15° abgeleitet.",
+      "src": "src-maerklin-1",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "1-maerklin:59084",
+      "article": "59084",
+      "name": "Schlanke Weiche links 10° (600 mm / R 2321 mm nom.)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "1-maerklin:59083",
+      "parametric": {
+        "lengthMm": 600,
+        "radiusMm": 2321,
+        "angleDeg": 10,
+        "branchExtensionMm": 267.095198
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 600,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 600,
+            "y": 75.861,
+            "headingDeg": 10
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 600,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 600,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 605.77462,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1940.490151
+                },
+                "radiusMm": 1940.490151,
+                "startDeg": -90,
+                "sweepDeg": 10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 336.962578,
+                  "y": 29.480406
+                },
+                "end": {
+                  "x": 600,
+                  "y": 75.861
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Nennradius 2321 mm; Zweigbogen über effektiven Radius 1940.490151 mm und Gerade (267.095198 mm) auf Endpunkt (600 / 75,861 mm, 10°) angenähert.",
+      "src": "src-maerklin-1",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "1-maerklin:59083",
+      "article": "59083",
+      "name": "Schlanke Weiche rechts 10° (600 mm / R 2321 mm nom.)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "1-maerklin:59084",
+      "parametric": {
+        "lengthMm": 600,
+        "radiusMm": 2321,
+        "angleDeg": 10,
+        "branchExtensionMm": 267.095198
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 600,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 600,
+            "y": -75.861,
+            "headingDeg": 350
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 600,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 600,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 605.77462,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1940.490151
+                },
+                "radiusMm": 1940.490151,
+                "startDeg": 90,
+                "sweepDeg": -10
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 336.962578,
+                  "y": -29.480406
+                },
+                "end": {
+                  "x": 600,
+                  "y": -75.861
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Nennradius 2321 mm; Zweigbogen über effektiven Radius 1940.490151 mm und Gerade (267.095198 mm) auf Endpunkt (600 / -75,861 mm, 10°) angenähert.",
+      "src": "src-maerklin-1",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "1-maerklin:59093",
+      "article": "59093",
+      "name": "Doppelkreuzungsweiche DKW 15° (586,2 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 586.209,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 586.209,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 9.987294,
+            "y": -75.861027,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 576.221706,
+            "y": 75.861027,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 586.209,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 586.209,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 586.209,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 9.987294,
+                  "y": -75.861027
+                },
+                "end": {
+                  "x": 576.221706,
+                  "y": 75.861027
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 582.856991,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 2226.349711
+                },
+                "radiusMm": 2226.349711,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 582.856991,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 586.209,
+                  "y": -2226.349711
+                },
+                "radiusMm": 2226.349711,
+                "startDeg": 105,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-maerklin-1",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "1-maerklin:59091",
+      "article": "59091",
+      "name": "Dreiwegweiche asymmetrisch 15° (633 mm / R 1394 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 633,
+        "branchRadiusMm": 1394,
+        "branchAngleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 633,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 480.013,
+            "y": 75.861,
+            "headingDeg": 15
+          },
+          {
+            "id": "d",
+            "x": 623.013,
+            "y": -75.861,
+            "headingDeg": 345
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 633,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 633,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 487.901473,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 13.372312,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 13.372312,
+                  "y": 1394
+                },
+                "radiusMm": 1394,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 374.166061,
+                  "y": 47.499398
+                },
+                "end": {
+                  "x": 480.013,
+                  "y": 75.861
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 630.901473,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 156.372312,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 156.372312,
+                  "y": -1394
+                },
+                "radiusMm": 1394,
+                "startDeg": 90,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 517.166061,
+                  "y": -47.499398
+                },
+                "end": {
+                  "x": 623.013,
+                  "y": -75.861
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "left",
+            "name": "Left",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "note": "Rechter Abzweig mit 143 mm Längsversatz gegenüber dem linken Abzweig abgeleitet.",
+      "src": "src-maerklin-1",
+      "certainty": "ASSUMED"
+    }
+  ]
+}

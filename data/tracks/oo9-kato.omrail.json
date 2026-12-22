@@ -1,0 +1,513 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "oo9-kato",
+  "name": "OO-9 / H0e – Kato Unitrack (52-xxx)",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Kato",
+  "scale": "OO",
+  "scaleRatio": 76.2,
+  "gaugeMm": 9,
+  "gaugeDesignation": "OO-9",
+  "powerSystem": "2L-DC",
+  "standard": "NMRA",
+  "trackSpacingMm": 33,
+  "railProfile": "Code 80",
+  "railCode": 80,
+  "railHeightMm": 2,
+  "buildHeightMm": 7.2,
+  "ballast": {
+    "integrated": true,
+    "heightMm": 5,
+    "widthMm": 25,
+    "note": "Identische Unitrack-Bettungsgeometrie wie Kato N Unitrack (25 mm breit, 5 mm hoch, Gesamthöhe ca. 7,2–7,3 mm) mit größerem Schmalspur-Schwellenabstand."
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Unijoiner (direkt kompatibel mit Kato N Unitrack; Übergang zu anderen 9-mm-Systemen über Kato 20-045)",
+  "features": [
+    "Schmalspurgleis 9 mm mit grauem Kunststoff-Schotterbett (Unitrack) für OO-9 (1:76,2) und H0e (1:87)",
+    "Größerer, vorbildgerechter Schmalspur-Schwellenabstand bei identischem Unijoiner-Stecksystem wie Kato N Unitrack",
+    "Geraden 62/124 mm, Bögen R183 45° und R481 15° sowie elektrische #4-Weichen (126 mm, R481 15°)"
+  ],
+  "accessories": {
+    "feeder": {
+      "article": "24-818",
+      "name": "Terminal-Unijoiner (Einspeisung)"
+    }
+  },
+  "sources": {
+    "src-kato-oo9": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Kato USA / Kato Japan Unitrack Narrow Gauge OO-9 / HOe (52-xxx)",
+      "maker": "Kato",
+      "date": "2026-12-22",
+      "url": "https://katousa.com/"
+    }
+  },
+  "items": [
+    {
+      "id": "oo9-kato:52-120",
+      "article": "52-120",
+      "name": "Gerade NS124 (124 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 124
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 124,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 124,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 124,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "NS124"
+      },
+      "src": "src-kato-oo9",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "oo9-kato:52-140",
+      "article": "52-140",
+      "name": "Gerade NS62 (62 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 62
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 62,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 62,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 62,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "NS62"
+      },
+      "src": "src-kato-oo9",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "oo9-kato:52-141",
+      "article": "52-141",
+      "name": "Anschlussgleis NS62F (62 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 62
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 62,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 62,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 62,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "externalRefs": {
+        "manufacturerCode": "NS62F"
+      },
+      "src": "src-kato-oo9",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "oo9-kato:52-220",
+      "article": "52-220",
+      "name": "Bogen NR183-45° (183 mm, 45°)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 183,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 129.400541,
+            "y": 53.599459,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 143.727864,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 183
+                },
+                "radiusMm": 183,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "NR183-45"
+      },
+      "src": "src-kato-oo9",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "oo9-kato:52-250",
+      "article": "52-250",
+      "name": "Bogen NR481-15° (481 mm, 15°)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 481,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 124.491961,
+            "y": 16.389678,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 125.925506,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 481
+                },
+                "radiusMm": 481,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "manufacturerCode": "NR481-15"
+      },
+      "src": "src-kato-oo9",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "oo9-kato:52-300",
+      "article": "52-300",
+      "name": "#4-Weiche links NEP481-15L (126 mm, R481 15°)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "frogNumber": 4,
+      "mirrorRef": "oo9-kato:52-301",
+      "parametric": {
+        "lengthMm": 126,
+        "radiusMm": 481,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 126,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 124.491961,
+            "y": 16.389678,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 126,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 126,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 125.925506,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 481
+                },
+                "radiusMm": 481,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "NEP481-15L"
+      },
+      "src": "src-kato-oo9",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "oo9-kato:52-301",
+      "article": "52-301",
+      "name": "#4-Weiche rechts NEP481-15R (126 mm, R481 15°)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "frogNumber": 4,
+      "mirrorRef": "oo9-kato:52-300",
+      "parametric": {
+        "lengthMm": 126,
+        "radiusMm": 481,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 126,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 124.491961,
+            "y": -16.389678,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 126,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 126,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 125.925506,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -481
+                },
+                "radiusMm": 481,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "manufacturerCode": "NEP481-15R"
+      },
+      "src": "src-kato-oo9",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

@@ -196,6 +196,8 @@ D-1001R, D-1002L, D-1011R, D-1012L (Weichen) · 401, 402, 403, 404 (Weichen #4/#
 
 ### Kato OO-9 (52-xxx)
 
+> **Inzwischen angelegt:** Alle 4 hier genannten Artikel plus `52-250`, `52-300` und `52-301` sind in [`data/tracks/oo9-kato.omrail.json`](../../data/tracks/oo9-kato.omrail.json) (7 Artikel, `CONFIRMED`) erfasst.
+
 52-120, 52-140, 52-141 (Geraden) · 52-220 (Bogen R183)
 
 ---

@@ -99,8 +99,13 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `powerSystem` | enum | no | `2L-DC`, `3L-AC`, `2L-AC`, `BATTERY`, `NONE`. |
 | `trackSpacingMm` | number > 0 | no | Standard parallel centerline spacing in mm. |
 | `railProfile` | string | no | Rail profile code (e.g. `Code 80`, `Code 55`). |
+| `railCode` | integer > 0 | no | NMRA rail profile code in thousandths of an inch (e.g. `55`, `60`, `70`, `75`, `80`, `83`, `100`, `124`, `143`, `250`, `332`; nominal height ≈ `Code × 0.0254 mm`). |
+| `railHeightMm` | number > 0 | no | Single rail profile height from rail foot to railhead in mm (e.g. `2.07` for Code 83, `2.5` for Code 100, `8.5` for Code 332). |
+| `railHeadWidthMm` | number > 0 | no | Single railhead width in mm (e.g. `0.9` for NEM Profil 20 / Code 83). |
+| `railFootWidthMm` | number > 0 | no | Single rail foot flange width in mm (e.g. `1.8` for NEM Profil 20 / Code 83). |
 | `buildHeightMm` | number >= 0 | no | Total vertical height from underside of sleepers/ballast to top of railhead in mm. |
-| `ballast` | object | no | `{ integrated: bool, heightMm?, widthMm?, note? }` — integrated roadbed geometry (`heightMm` = roadbed body only, excluding rail height). |
+| `ballast` | object | no | Integrated roadbed geometry with `integrated`, `heightMm` (roadbed body only, excluding rail height), `widthMm` (base width), `topWidthMm` (upper crown width beneath the sleepers), and `note`. |
+| `sleeper` | object | no | Optional sleeper/tie cross-section and spacing geometry: `widthMm` (perpendicular to track), `heightMm` (thickness), `lengthMm` (along track), `pitchMm` (center-to-center spacing), and `material` (`WOOD`, `CONCRETE`, `STEEL`, `PLASTIC`). |
 | `joiner` | string | no | Standard rail joiner/connector type. |
 | `features` | string[] | no | Short factual highlights of the track system. |
 | `accessories` | map | no | Companion articles keyed by role (`isolator`, `feeder`, `turnoutDriveLeft`/`Right`), each with `article`, `name`, and optional `packSize` (pieces per pack). |

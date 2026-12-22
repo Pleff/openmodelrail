@@ -684,13 +684,67 @@ const NON_BRANCHING_KINDS = new Set(["STRAIGHT", "CURVE", "BUFFER", "TURNTABLE"]
 export function checkTrackCatalog(
   doc: Record<string, unknown>,
   fileLabel: string,
-  errors: ValidationIssue[]
+  errors: ValidationIssue[],
+  warnings?: ValidationIssue[]
 ): Set<string> {
   const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
   const items = doc.items as TrackItemDoc[];
   const ids = new Set<string>();
   const itemsById = new Map<string, TrackItemDoc>();
   const articles = new Set<string>();
+
+  const buildHeightMm = typeof doc.buildHeightMm === "number" ? doc.buildHeightMm : undefined;
+  const railCode = typeof doc.railCode === "number" ? doc.railCode : undefined;
+  const railHeightMm = typeof doc.railHeightMm === "number" ? doc.railHeightMm : undefined;
+  const railHeadWidthMm = typeof doc.railHeadWidthMm === "number" ? doc.railHeadWidthMm : undefined;
+  const railFootWidthMm = typeof doc.railFootWidthMm === "number" ? doc.railFootWidthMm : undefined;
+  const ballast = doc.ballast as { widthMm?: number; topWidthMm?: number } | undefined;
+  const sleeper = doc.sleeper as { lengthMm?: number; pitchMm?: number } | undefined;
+
+  if (railCode !== undefined && railHeightMm !== undefined) {
+    const nominalMm = railCode * 0.0254;
+    if (Math.abs(railHeightMm - nominalMm) > 0.3) {
+      warnings?.push({
+        file: fileLabel,
+        severity: "warning",
+        code: "W_RAIL_CODE_HEIGHT_MISMATCH",
+        message: `${String(doc.id)}: railHeightMm (${railHeightMm}) differs from Code ${railCode} nominal height (${nominalMm.toFixed(2)} mm) by more than 0.3 mm`,
+      });
+    }
+  }
+
+  if (buildHeightMm !== undefined && railHeightMm !== undefined && buildHeightMm < railHeightMm) {
+    errors.push({
+      file: fileLabel,
+      severity: "error",
+      code: "E_BUILD_HEIGHT_BELOW_RAIL",
+      message: `${String(doc.id)}: buildHeightMm (${buildHeightMm}) < railHeightMm (${railHeightMm})`,
+    });
+  }
+  if (ballast?.topWidthMm !== undefined && ballast.widthMm !== undefined && ballast.topWidthMm > ballast.widthMm) {
+    errors.push({
+      file: fileLabel,
+      severity: "error",
+      code: "E_BALLAST_TOP_WIDER_THAN_BASE",
+      message: `${String(doc.id)}: ballast.topWidthMm (${ballast.topWidthMm}) > ballast.widthMm (${ballast.widthMm})`,
+    });
+  }
+  if (railHeadWidthMm !== undefined && railFootWidthMm !== undefined && railHeadWidthMm > railFootWidthMm) {
+    errors.push({
+      file: fileLabel,
+      severity: "error",
+      code: "E_RAIL_HEAD_WIDER_THAN_FOOT",
+      message: `${String(doc.id)}: railHeadWidthMm (${railHeadWidthMm}) > railFootWidthMm (${railFootWidthMm})`,
+    });
+  }
+  if (sleeper?.lengthMm !== undefined && sleeper.pitchMm !== undefined && sleeper.lengthMm > sleeper.pitchMm) {
+    errors.push({
+      file: fileLabel,
+      severity: "error",
+      code: "E_SLEEPER_LENGTH_EXCEEDS_PITCH",
+      message: `${String(doc.id)}: sleeper.lengthMm (${sleeper.lengthMm}) > sleeper.pitchMm (${sleeper.pitchMm})`,
+    });
+  }
 
   for (const item of items) {
     const expectedId = `${String(doc.id)}:${item.article}`;
@@ -2093,7 +2147,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
         // Layout catalogRefs pin tracks only. Vehicle catalogs can share the same ID.
         catalogChecksums.set(cid, crypto.createHash("sha256").update(rawBuf).digest("hex"));
         if (typeof doc.revision === "string") catalogRevisions.set(cid, doc.revision);
-        const ids = checkTrackCatalog(doc, rel, summary.errors);
+        const ids = checkTrackCatalog(doc, rel, summary.errors, summary.warnings);
         for (const id of ids) allTrackItemIds.add(id);
         for (const it of items) allTrackItems.set(it.id, it);
         break;

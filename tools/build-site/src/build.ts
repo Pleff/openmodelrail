@@ -111,6 +111,16 @@ function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "
   if (typeof trackRootProps?.id?.description === "string") {
     track.catalog = trackRootProps.id.description;
   }
+  for (const key of ["railCode", "buildHeightMm", "railHeightMm", "railHeadWidthMm", "railFootWidthMm", "ballast", "sleeper"]) {
+    const prop = trackRootProps?.[key];
+    if (!prop) continue;
+    if (typeof prop.description === "string" && !track[key]) {
+      track[key] = prop.description;
+    }
+    if (prop.properties) {
+      walk(prop, trackSchema, track, key, 1);
+    }
+  }
 
   const vehicle: Record<string, string> = {};
   walk(getDef(vehicleSchema, "vehicleArticle"), vehicleSchema, vehicle, "", 0);
@@ -182,6 +192,7 @@ function build(): void {
           gaugeMm: doc.gaugeMm,
           ...(Array.isArray(doc.additionalGaugesMm) ? { additionalGaugesMm: doc.additionalGaugesMm } : {}),
           ...(typeof doc.gaugeDesignation === "string" ? { gaugeDesignation: doc.gaugeDesignation } : {}),
+          ...(typeof doc.railCode === "number" ? { railCode: doc.railCode } : {}),
           itemCount: items.length,
           bytes: buf.length,
           url,
@@ -200,6 +211,7 @@ function build(): void {
             scale: doc.scale,
             gaugeMm: doc.gaugeMm,
             ...(typeof doc.gaugeDesignation === "string" ? { gaugeDesignation: doc.gaugeDesignation } : {}),
+            ...(typeof doc.railCode === "number" ? { railCode: doc.railCode } : {}),
             powerSystem: doc.powerSystem,
             id: it.id,
             article: it.article,

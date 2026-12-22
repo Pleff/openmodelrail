@@ -1,0 +1,92 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+import { renderTrackCrossSectionSvg, resolveTrackProfile } from "../../../portal/src/track-profile.js";
+import { buildTrackMesh } from "../../../portal/src/track3d.js";
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const DIST = path.join(REPO_ROOT, "dist");
+
+function trackCatalogs() {
+  const dir = path.join(REPO_ROOT, "data", "tracks");
+  return fs
+    .readdirSync(dir)
+    .filter((file) => file.endsWith(".omrail.json"))
+    .map((file) => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")))
+    .filter((c) => c.kind === "track-system");
+}
+
+test("Track Cross-Section & 3D Mesh: all 29 track catalogs resolve to valid SVG and finite 3D meshes", () => {
+  const cats = trackCatalogs();
+  assert.equal(cats.length, 29);
+
+  for (const cat of cats) {
+    const samples: any[] = [];
+    for (const kind of ["STRAIGHT", "CURVE", "TURNOUT", "BUFFER"]) {
+      const found = cat.items.find((it: any) => it.kind === kind);
+      if (found && !samples.includes(found)) samples.push(found);
+    }
+    const mg = cat.items.find((it: any) => it.multiGauge);
+    if (mg && !samples.includes(mg)) samples.push(mg);
+    if (samples.length === 0) samples.push(cat.items[0]);
+
+    for (const item of samples) {
+      const profile = resolveTrackProfile(cat, item);
+      assert.ok(profile.railHeightMm > 0 && Number.isFinite(profile.railHeightMm), item.id);
+      assert.ok(profile.railHeadWidthMm > 0 && profile.railFootWidthMm >= profile.railHeadWidthMm, item.id);
+      assert.ok(profile.buildHeightMm >= profile.railHeightMm, item.id);
+      if (cat.railCode !== undefined) {
+        assert.equal(profile.railCode, cat.railCode, item.id);
+      }
+
+      const svg = renderTrackCrossSectionSvg(profile, "de");
+      assert.match(svg, /^<svg /, item.id);
+      assert.doesNotMatch(svg, /NaN|undefined|Infinity/, item.id);
+
+      if (cat.id === "h0-h0m-tillig-elite" && item.multiGauge) {
+        assert.equal((svg.match(/data-part="rail"/g) ?? []).length, 3, item.id);
+        assert.match(svg, /Code 83/, item.id);
+      }
+      if (cat.id === "h0-maerklin-c") {
+        assert.match(svg, /data-part="center-stud"/, item.id);
+        assert.match(svg, /data-part="ballast"/, item.id);
+        assert.doesNotMatch(svg, /data-part="rail-code"/, item.id);
+      }
+      if (cat.id === "n-kato-unitrack") {
+        assert.match(svg, /data-part="ballast"/, item.id);
+        assert.match(svg, /Code 80/, item.id);
+      }
+
+      const stateIdx = item.geometry.states?.length ? 0 : undefined;
+      const { mesh, span } = buildTrackMesh(item, profile, stateIdx);
+      assert.ok(span > 0 && Number.isFinite(span), item.id);
+      assert.ok(mesh.pos.length > 0 && mesh.pos.length % 9 === 0, item.id);
+      assert.equal(mesh.pos.length, mesh.nrm.length, item.id);
+      assert.equal(mesh.pos.length, mesh.col.length, item.id);
+      assert.equal(mesh.pos.length, mesh.spec.length * 3, item.id);
+      for (const arr of [mesh.pos, mesh.nrm, mesh.col, mesh.spec]) {
+        assert.ok(arr.every(Number.isFinite), item.id);
+      }
+    }
+  }
+});
+
+test("dist API index, search index, and field descriptions expose railCode", () => {
+  const apiIndex = JSON.parse(fs.readFileSync(path.join(DIST, "api", "v0.1", "index.json"), "utf8"));
+  const searchIndex = JSON.parse(fs.readFileSync(path.join(DIST, "data", "search-index.json"), "utf8"));
+  const descs = JSON.parse(fs.readFileSync(path.join(DIST, "data", "field-descriptions.json"), "utf8"));
+
+  const roco = apiIndex.tracks.find((t: any) => t.id === "h0-roco-line");
+  const lgb = apiIndex.tracks.find((t: any) => t.id === "g-lgb");
+  const maerklinC = apiIndex.tracks.find((t: any) => t.id === "h0-maerklin-c");
+  assert.equal(roco?.railCode, 83);
+  assert.equal(lgb?.railCode, 332);
+  assert.equal(maerklinC?.railCode, undefined);
+
+  const searchRoco = searchIndex.tracks.find((t: any) => t.catalogId === "h0-roco-line");
+  assert.equal(searchRoco?.railCode, 83);
+  assert.ok(typeof descs.track.railCode === "string" && descs.track.railCode.length > 0);
+  assert.ok(typeof descs.track.railHeightMm === "string" && descs.track.railHeightMm.length > 0);
+});

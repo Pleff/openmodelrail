@@ -12,11 +12,13 @@
   "scaleRatio": 87,
   "gaugeMm": 16.5,
   "additionalGaugesMm": [
-    9.0
+    9
   ],
   "gaugeDesignation": "H0/H0e",
   "powerSystem": "2L-DC",
   "railProfile": "Code 83 (2,07 mm)",
+  "railCode": 83,
+  "railHeightMm": 2.07,
   "ballast": {
     "integrated": false
   },
@@ -105,15 +107,54 @@
       "article": "85126",
       "name": "Dreischienen-Flexgleis H0–H0e (680 mm)",
       "kind": "STRAIGHT",
-      "multiGauge": { "gaugesMm": [16.5, 9.0], "railConfig": "SHARED_RAIL" },
-      "parametric": { "lengthMm": 680 },
-      "flex": { "pieceLengthMm": 680, "minRadiusMm": 366 },
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          9
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 680
+      },
+      "flex": {
+        "pieceLengthMm": 680,
+        "minRadiusMm": 366
+      },
       "geometry": {
         "ports": [
-          { "id": "a", "jointId": "a", "x": 0, "y": 0, "headingDeg": 180, "gaugeMm": 16.5 },
-          { "id": "a_n", "jointId": "a", "x": 0, "y": 3.75, "headingDeg": 180, "gaugeMm": 9.0 },
-          { "id": "b", "jointId": "b", "x": 680, "y": 0, "headingDeg": 0, "gaugeMm": 16.5 },
-          { "id": "b_n", "jointId": "b", "x": 680, "y": 3.75, "headingDeg": 0, "gaugeMm": 9.0 }
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": 3.75,
+            "headingDeg": 180,
+            "gaugeMm": 9
+          },
+          {
+            "id": "b",
+            "jointId": "b",
+            "x": 680,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "b_n",
+            "jointId": "b",
+            "x": 680,
+            "y": 3.75,
+            "headingDeg": 0,
+            "gaugeMm": 9
+          }
         ],
         "paths": [
           {
@@ -122,15 +163,39 @@
             "to": "b",
             "gaugeMm": 16.5,
             "lengthMm": 680,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 680, "y": 0 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 680,
+                  "y": 0
+                }
+              }
+            ]
           },
           {
             "id": "p1",
             "from": "a_n",
             "to": "b_n",
-            "gaugeMm": 9.0,
+            "gaugeMm": 9,
             "lengthMm": 680,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": 3.75 }, "end": { "x": 680, "y": 3.75 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 3.75
+                },
+                "end": {
+                  "x": 680,
+                  "y": 3.75
+                }
+              }
+            ]
           }
         ]
       },
@@ -145,14 +210,50 @@
       "kind": "OTHER",
       "hand": "LEFT",
       "mirrorRef": "h0-h0e-tillig-elite:85186",
-      "multiGauge": { "gaugesMm": [16.5, 9.0], "railConfig": "SHARED_RAIL" },
-      "parametric": { "lengthMm": 228 },
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          9
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228
+      },
       "geometry": {
         "ports": [
-          { "id": "a", "jointId": "a", "x": 0, "y": 0, "headingDeg": 180, "gaugeMm": 16.5 },
-          { "id": "a_n", "jointId": "a", "x": 0, "y": 3.75, "headingDeg": 180, "gaugeMm": 9.0 },
-          { "id": "b", "jointId": "b", "x": 228, "y": 0, "headingDeg": 0, "gaugeMm": 16.5 },
-          { "id": "b_n", "jointId": "b", "x": 228, "y": -3.75, "headingDeg": 0, "gaugeMm": 9.0 }
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": 3.75,
+            "headingDeg": 180,
+            "gaugeMm": 9
+          },
+          {
+            "id": "b",
+            "jointId": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "b_n",
+            "jointId": "b",
+            "x": 228,
+            "y": -3.75,
+            "headingDeg": 0,
+            "gaugeMm": 9
+          }
         ],
         "paths": [
           {
@@ -161,21 +262,45 @@
             "to": "b",
             "gaugeMm": 16.5,
             "lengthMm": 228,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 228, "y": 0 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
           },
           {
             "id": "p1",
             "from": "a_n",
             "to": "b_n",
-            "gaugeMm": 9.0,
+            "gaugeMm": 9,
             "lengthMm": 228.147928,
             "segments": [
               {
                 "type": "bezier",
-                "p0": { "x": 0, "y": 3.75 },
-                "p1": { "x": 76, "y": 3.75 },
-                "p2": { "x": 152, "y": -3.75 },
-                "p3": { "x": 228, "y": -3.75 }
+                "p0": {
+                  "x": 0,
+                  "y": 3.75
+                },
+                "p1": {
+                  "x": 76,
+                  "y": 3.75
+                },
+                "p2": {
+                  "x": 152,
+                  "y": -3.75
+                },
+                "p3": {
+                  "x": 228,
+                  "y": -3.75
+                }
               }
             ]
           }
@@ -192,14 +317,50 @@
       "kind": "OTHER",
       "hand": "RIGHT",
       "mirrorRef": "h0-h0e-tillig-elite:85185",
-      "multiGauge": { "gaugesMm": [16.5, 9.0], "railConfig": "SHARED_RAIL" },
-      "parametric": { "lengthMm": 228 },
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          9
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228
+      },
       "geometry": {
         "ports": [
-          { "id": "a", "jointId": "a", "x": 0, "y": 0, "headingDeg": 180, "gaugeMm": 16.5 },
-          { "id": "a_n", "jointId": "a", "x": 0, "y": -3.75, "headingDeg": 180, "gaugeMm": 9.0 },
-          { "id": "b", "jointId": "b", "x": 228, "y": 0, "headingDeg": 0, "gaugeMm": 16.5 },
-          { "id": "b_n", "jointId": "b", "x": 228, "y": 3.75, "headingDeg": 0, "gaugeMm": 9.0 }
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": -3.75,
+            "headingDeg": 180,
+            "gaugeMm": 9
+          },
+          {
+            "id": "b",
+            "jointId": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "b_n",
+            "jointId": "b",
+            "x": 228,
+            "y": 3.75,
+            "headingDeg": 0,
+            "gaugeMm": 9
+          }
         ],
         "paths": [
           {
@@ -208,21 +369,45 @@
             "to": "b",
             "gaugeMm": 16.5,
             "lengthMm": 228,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 228, "y": 0 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
           },
           {
             "id": "p1",
             "from": "a_n",
             "to": "b_n",
-            "gaugeMm": 9.0,
+            "gaugeMm": 9,
             "lengthMm": 228.147928,
             "segments": [
               {
                 "type": "bezier",
-                "p0": { "x": 0, "y": -3.75 },
-                "p1": { "x": 76, "y": -3.75 },
-                "p2": { "x": 152, "y": 3.75 },
-                "p3": { "x": 228, "y": 3.75 }
+                "p0": {
+                  "x": 0,
+                  "y": -3.75
+                },
+                "p1": {
+                  "x": 76,
+                  "y": -3.75
+                },
+                "p2": {
+                  "x": 152,
+                  "y": 3.75
+                },
+                "p3": {
+                  "x": 228,
+                  "y": 3.75
+                }
               }
             ]
           }
@@ -239,14 +424,50 @@
       "kind": "OTHER",
       "hand": "LEFT",
       "mirrorRef": "h0-h0e-tillig-elite:85181",
-      "multiGauge": { "gaugesMm": [16.5, 9.0], "railConfig": "SHARED_RAIL" },
-      "parametric": { "lengthMm": 228, "radiusMm": 273, "angleDeg": 15 },
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          9
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228,
+        "radiusMm": 273,
+        "angleDeg": 15
+      },
       "geometry": {
         "ports": [
-          { "id": "a", "jointId": "a", "x": 0, "y": 0, "headingDeg": 180, "gaugeMm": 16.5 },
-          { "id": "a_n", "jointId": "a", "x": 0, "y": 3.75, "headingDeg": 180, "gaugeMm": 9.0 },
-          { "id": "b", "x": 228, "y": 0, "headingDeg": 0, "gaugeMm": 16.5 },
-          { "id": "c", "x": 228, "y": 55.212019, "headingDeg": 15, "gaugeMm": 9.0 }
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": 3.75,
+            "headingDeg": 180,
+            "gaugeMm": 9
+          },
+          {
+            "id": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "c",
+            "x": 228,
+            "y": 55.212019,
+            "headingDeg": 15,
+            "gaugeMm": 9
+          }
         ],
         "paths": [
           {
@@ -255,17 +476,48 @@
             "to": "b",
             "gaugeMm": 16.5,
             "lengthMm": 228,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 228, "y": 0 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
           },
           {
             "id": "p1",
             "from": "a_n",
             "to": "c",
-            "gaugeMm": 9.0,
+            "gaugeMm": 9,
             "lengthMm": 234.364072,
             "segments": [
-              { "type": "arc", "center": { "x": 0, "y": 276.75 }, "radiusMm": 273, "startDeg": -90, "sweepDeg": 15 },
-              { "type": "line", "start": { "x": 70.657599, "y": 13.052249 }, "end": { "x": 228, "y": 55.212019 } }
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 276.75
+                },
+                "radiusMm": 273,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 70.657599,
+                  "y": 13.052249
+                },
+                "end": {
+                  "x": 228,
+                  "y": 55.212019
+                }
+              }
             ]
           }
         ]
@@ -281,14 +533,50 @@
       "kind": "OTHER",
       "hand": "RIGHT",
       "mirrorRef": "h0-h0e-tillig-elite:85182",
-      "multiGauge": { "gaugesMm": [16.5, 9.0], "railConfig": "SHARED_RAIL" },
-      "parametric": { "lengthMm": 228, "radiusMm": 273, "angleDeg": 15 },
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          9
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228,
+        "radiusMm": 273,
+        "angleDeg": 15
+      },
       "geometry": {
         "ports": [
-          { "id": "a", "jointId": "a", "x": 0, "y": 0, "headingDeg": 180, "gaugeMm": 16.5 },
-          { "id": "a_n", "jointId": "a", "x": 0, "y": -3.75, "headingDeg": 180, "gaugeMm": 9.0 },
-          { "id": "b", "x": 228, "y": 0, "headingDeg": 0, "gaugeMm": 16.5 },
-          { "id": "c", "x": 228, "y": -55.212019, "headingDeg": -15, "gaugeMm": 9.0 }
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": -3.75,
+            "headingDeg": 180,
+            "gaugeMm": 9
+          },
+          {
+            "id": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "c",
+            "x": 228,
+            "y": -55.212019,
+            "headingDeg": -15,
+            "gaugeMm": 9
+          }
         ],
         "paths": [
           {
@@ -297,17 +585,48 @@
             "to": "b",
             "gaugeMm": 16.5,
             "lengthMm": 228,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 228, "y": 0 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
           },
           {
             "id": "p1",
             "from": "a_n",
             "to": "c",
-            "gaugeMm": 9.0,
+            "gaugeMm": 9,
             "lengthMm": 234.364072,
             "segments": [
-              { "type": "arc", "center": { "x": 0, "y": -276.75 }, "radiusMm": 273, "startDeg": 90, "sweepDeg": -15 },
-              { "type": "line", "start": { "x": 70.657599, "y": -13.052249 }, "end": { "x": 228, "y": -55.212019 } }
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -276.75
+                },
+                "radiusMm": 273,
+                "startDeg": 90,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 70.657599,
+                  "y": -13.052249
+                },
+                "end": {
+                  "x": 228,
+                  "y": -55.212019
+                }
+              }
             ]
           }
         ]
@@ -323,15 +642,59 @@
       "kind": "TURNOUT",
       "hand": "LEFT",
       "mirrorRef": "h0-h0e-tillig-elite:85191",
-      "multiGauge": { "gaugesMm": [16.5, 9.0], "railConfig": "SHARED_RAIL" },
-      "parametric": { "lengthMm": 228, "radiusMm": 273, "angleDeg": 15 },
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          9
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228,
+        "radiusMm": 273,
+        "angleDeg": 15
+      },
       "geometry": {
         "ports": [
-          { "id": "a", "jointId": "a", "x": 0, "y": 0, "headingDeg": 180, "gaugeMm": 16.5 },
-          { "id": "a_n", "jointId": "a", "x": 0, "y": 3.75, "headingDeg": 180, "gaugeMm": 9.0 },
-          { "id": "b", "jointId": "b", "x": 228, "y": 0, "headingDeg": 0, "gaugeMm": 16.5 },
-          { "id": "b_n", "jointId": "b", "x": 228, "y": 3.75, "headingDeg": 0, "gaugeMm": 9.0 },
-          { "id": "c", "x": 228, "y": 55.212019, "headingDeg": 15, "gaugeMm": 9.0 }
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": 3.75,
+            "headingDeg": 180,
+            "gaugeMm": 9
+          },
+          {
+            "id": "b",
+            "jointId": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "b_n",
+            "jointId": "b",
+            "x": 228,
+            "y": 3.75,
+            "headingDeg": 0,
+            "gaugeMm": 9
+          },
+          {
+            "id": "c",
+            "x": 228,
+            "y": 55.212019,
+            "headingDeg": 15,
+            "gaugeMm": 9
+          }
         ],
         "paths": [
           {
@@ -340,34 +703,93 @@
             "to": "b",
             "gaugeMm": 16.5,
             "lengthMm": 228,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 228, "y": 0 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
           },
           {
             "id": "p1",
             "from": "a_n",
             "to": "b_n",
-            "gaugeMm": 9.0,
+            "gaugeMm": 9,
             "lengthMm": 228,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": 3.75 }, "end": { "x": 228, "y": 3.75 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 3.75
+                },
+                "end": {
+                  "x": 228,
+                  "y": 3.75
+                }
+              }
+            ]
           },
           {
             "id": "p2",
             "from": "a_n",
             "to": "c",
-            "gaugeMm": 9.0,
+            "gaugeMm": 9,
             "lengthMm": 234.364072,
             "segments": [
-              { "type": "arc", "center": { "x": 0, "y": 276.75 }, "radiusMm": 273, "startDeg": -90, "sweepDeg": 15 },
-              { "type": "line", "start": { "x": 70.657599, "y": 13.052249 }, "end": { "x": 228, "y": 55.212019 } }
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 276.75
+                },
+                "radiusMm": 273,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 70.657599,
+                  "y": 13.052249
+                },
+                "end": {
+                  "x": 228,
+                  "y": 55.212019
+                }
+              }
             ]
           }
         ],
         "states": [
-          { "id": "straight", "name": "Gerade (H0 / H0e)", "activePaths": ["p0", "p1"] },
-          { "id": "diverging", "name": "Abzweig (H0e)", "activePaths": ["p2"] }
+          {
+            "id": "straight",
+            "name": "Gerade (H0 / H0e)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Abzweig (H0e)",
+            "activePaths": [
+              "p2"
+            ]
+          }
         ]
       },
-      "electric": { "drive": "PREPARED", "driveAddresses": 1 },
+      "electric": {
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
       "src": "src-85192",
       "certainty": "ASSUMED",
       "note": "Länge 228 mm, Radius 273 mm und Winkel 15° lt. Hersteller; tangentiale Restgerade bis x = 228 mm rechnerisch ergänzt."
@@ -379,15 +801,59 @@
       "kind": "TURNOUT",
       "hand": "RIGHT",
       "mirrorRef": "h0-h0e-tillig-elite:85192",
-      "multiGauge": { "gaugesMm": [16.5, 9.0], "railConfig": "SHARED_RAIL" },
-      "parametric": { "lengthMm": 228, "radiusMm": 273, "angleDeg": 15 },
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          9
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228,
+        "radiusMm": 273,
+        "angleDeg": 15
+      },
       "geometry": {
         "ports": [
-          { "id": "a", "jointId": "a", "x": 0, "y": 0, "headingDeg": 180, "gaugeMm": 16.5 },
-          { "id": "a_n", "jointId": "a", "x": 0, "y": -3.75, "headingDeg": 180, "gaugeMm": 9.0 },
-          { "id": "b", "jointId": "b", "x": 228, "y": 0, "headingDeg": 0, "gaugeMm": 16.5 },
-          { "id": "b_n", "jointId": "b", "x": 228, "y": -3.75, "headingDeg": 0, "gaugeMm": 9.0 },
-          { "id": "c", "x": 228, "y": -55.212019, "headingDeg": -15, "gaugeMm": 9.0 }
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": -3.75,
+            "headingDeg": 180,
+            "gaugeMm": 9
+          },
+          {
+            "id": "b",
+            "jointId": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "b_n",
+            "jointId": "b",
+            "x": 228,
+            "y": -3.75,
+            "headingDeg": 0,
+            "gaugeMm": 9
+          },
+          {
+            "id": "c",
+            "x": 228,
+            "y": -55.212019,
+            "headingDeg": -15,
+            "gaugeMm": 9
+          }
         ],
         "paths": [
           {
@@ -396,34 +862,93 @@
             "to": "b",
             "gaugeMm": 16.5,
             "lengthMm": 228,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 228, "y": 0 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
           },
           {
             "id": "p1",
             "from": "a_n",
             "to": "b_n",
-            "gaugeMm": 9.0,
+            "gaugeMm": 9,
             "lengthMm": 228,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": -3.75 }, "end": { "x": 228, "y": -3.75 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -3.75
+                },
+                "end": {
+                  "x": 228,
+                  "y": -3.75
+                }
+              }
+            ]
           },
           {
             "id": "p2",
             "from": "a_n",
             "to": "c",
-            "gaugeMm": 9.0,
+            "gaugeMm": 9,
             "lengthMm": 234.364072,
             "segments": [
-              { "type": "arc", "center": { "x": 0, "y": -276.75 }, "radiusMm": 273, "startDeg": 90, "sweepDeg": -15 },
-              { "type": "line", "start": { "x": 70.657599, "y": -13.052249 }, "end": { "x": 228, "y": -55.212019 } }
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -276.75
+                },
+                "radiusMm": 273,
+                "startDeg": 90,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 70.657599,
+                  "y": -13.052249
+                },
+                "end": {
+                  "x": 228,
+                  "y": -55.212019
+                }
+              }
             ]
           }
         ],
         "states": [
-          { "id": "straight", "name": "Gerade (H0 / H0e)", "activePaths": ["p0", "p1"] },
-          { "id": "diverging", "name": "Abzweig (H0e)", "activePaths": ["p2"] }
+          {
+            "id": "straight",
+            "name": "Gerade (H0 / H0e)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Abzweig (H0e)",
+            "activePaths": [
+              "p2"
+            ]
+          }
         ]
       },
-      "electric": { "drive": "PREPARED", "driveAddresses": 1 },
+      "electric": {
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
       "src": "src-85191",
       "certainty": "ASSUMED",
       "note": "Länge 228 mm, Radius 273 mm und Winkel 15° lt. Hersteller; tangentiale Restgerade bis x = 228 mm rechnerisch ergänzt."
@@ -435,15 +960,59 @@
       "kind": "TURNOUT",
       "hand": "LEFT",
       "mirrorRef": "h0-h0e-tillig-elite:85195",
-      "multiGauge": { "gaugesMm": [16.5, 9.0], "railConfig": "SHARED_RAIL" },
-      "parametric": { "lengthMm": 228, "radiusMm": 866, "angleDeg": 15 },
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          9
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228,
+        "radiusMm": 866,
+        "angleDeg": 15
+      },
       "geometry": {
         "ports": [
-          { "id": "a", "jointId": "a", "x": 0, "y": 0, "headingDeg": 180, "gaugeMm": 16.5 },
-          { "id": "a_n", "jointId": "a", "x": 0, "y": 3.75, "headingDeg": 180, "gaugeMm": 9.0 },
-          { "id": "b", "jointId": "b", "x": 228, "y": 0, "headingDeg": 0, "gaugeMm": 16.5 },
-          { "id": "b_n", "jointId": "b", "x": 228, "y": 3.75, "headingDeg": 0, "gaugeMm": 9.0 },
-          { "id": "c", "x": 228, "y": 30.543244, "headingDeg": 15, "gaugeMm": 16.5 }
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": 3.75,
+            "headingDeg": 180,
+            "gaugeMm": 9
+          },
+          {
+            "id": "b",
+            "jointId": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "b_n",
+            "jointId": "b",
+            "x": 228,
+            "y": 3.75,
+            "headingDeg": 0,
+            "gaugeMm": 9
+          },
+          {
+            "id": "c",
+            "x": 228,
+            "y": 30.543244,
+            "headingDeg": 15,
+            "gaugeMm": 16.5
+          }
         ],
         "paths": [
           {
@@ -452,15 +1021,39 @@
             "to": "b",
             "gaugeMm": 16.5,
             "lengthMm": 228,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 228, "y": 0 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
           },
           {
             "id": "p1",
             "from": "a_n",
             "to": "b_n",
-            "gaugeMm": 9.0,
+            "gaugeMm": 9,
             "lengthMm": 228,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": 3.75 }, "end": { "x": 228, "y": 3.75 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 3.75
+                },
+                "end": {
+                  "x": 228,
+                  "y": 3.75
+                }
+              }
+            ]
           },
           {
             "id": "p2",
@@ -469,17 +1062,52 @@
             "gaugeMm": 16.5,
             "lengthMm": 230.717238,
             "segments": [
-              { "type": "arc", "center": { "x": 0, "y": 866 }, "radiusMm": 866, "startDeg": -90, "sweepDeg": 15 },
-              { "type": "line", "start": { "x": 224.137293, "y": 29.508234 }, "end": { "x": 228, "y": 30.543244 } }
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 866
+                },
+                "radiusMm": 866,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 224.137293,
+                  "y": 29.508234
+                },
+                "end": {
+                  "x": 228,
+                  "y": 30.543244
+                }
+              }
             ]
           }
         ],
         "states": [
-          { "id": "straight", "name": "Gerade (H0 / H0e)", "activePaths": ["p0", "p1"] },
-          { "id": "diverging", "name": "Abzweig (H0)", "activePaths": ["p2"] }
+          {
+            "id": "straight",
+            "name": "Gerade (H0 / H0e)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Abzweig (H0)",
+            "activePaths": [
+              "p2"
+            ]
+          }
         ]
       },
-      "electric": { "drive": "PREPARED", "driveAddresses": 1 },
+      "electric": {
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
       "src": "src-85196",
       "certainty": "ASSUMED",
       "note": "Länge 228 mm, Radius 866 mm und Winkel 15° lt. Hersteller; tangentiale Restgerade bis x = 228 mm rechnerisch ergänzt."
@@ -491,15 +1119,59 @@
       "kind": "TURNOUT",
       "hand": "RIGHT",
       "mirrorRef": "h0-h0e-tillig-elite:85196",
-      "multiGauge": { "gaugesMm": [16.5, 9.0], "railConfig": "SHARED_RAIL" },
-      "parametric": { "lengthMm": 228, "radiusMm": 866, "angleDeg": 15 },
+      "multiGauge": {
+        "gaugesMm": [
+          16.5,
+          9
+        ],
+        "railConfig": "SHARED_RAIL"
+      },
+      "parametric": {
+        "lengthMm": 228,
+        "radiusMm": 866,
+        "angleDeg": 15
+      },
       "geometry": {
         "ports": [
-          { "id": "a", "jointId": "a", "x": 0, "y": 0, "headingDeg": 180, "gaugeMm": 16.5 },
-          { "id": "a_n", "jointId": "a", "x": 0, "y": -3.75, "headingDeg": 180, "gaugeMm": 9.0 },
-          { "id": "b", "jointId": "b", "x": 228, "y": 0, "headingDeg": 0, "gaugeMm": 16.5 },
-          { "id": "b_n", "jointId": "b", "x": 228, "y": -3.75, "headingDeg": 0, "gaugeMm": 9.0 },
-          { "id": "c", "x": 228, "y": -30.543244, "headingDeg": -15, "gaugeMm": 16.5 }
+          {
+            "id": "a",
+            "jointId": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "a_n",
+            "jointId": "a",
+            "x": 0,
+            "y": -3.75,
+            "headingDeg": 180,
+            "gaugeMm": 9
+          },
+          {
+            "id": "b",
+            "jointId": "b",
+            "x": 228,
+            "y": 0,
+            "headingDeg": 0,
+            "gaugeMm": 16.5
+          },
+          {
+            "id": "b_n",
+            "jointId": "b",
+            "x": 228,
+            "y": -3.75,
+            "headingDeg": 0,
+            "gaugeMm": 9
+          },
+          {
+            "id": "c",
+            "x": 228,
+            "y": -30.543244,
+            "headingDeg": -15,
+            "gaugeMm": 16.5
+          }
         ],
         "paths": [
           {
@@ -508,15 +1180,39 @@
             "to": "b",
             "gaugeMm": 16.5,
             "lengthMm": 228,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 228, "y": 0 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228,
+                  "y": 0
+                }
+              }
+            ]
           },
           {
             "id": "p1",
             "from": "a_n",
             "to": "b_n",
-            "gaugeMm": 9.0,
+            "gaugeMm": 9,
             "lengthMm": 228,
-            "segments": [{ "type": "line", "start": { "x": 0, "y": -3.75 }, "end": { "x": 228, "y": -3.75 } }]
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -3.75
+                },
+                "end": {
+                  "x": 228,
+                  "y": -3.75
+                }
+              }
+            ]
           },
           {
             "id": "p2",
@@ -525,17 +1221,52 @@
             "gaugeMm": 16.5,
             "lengthMm": 230.717238,
             "segments": [
-              { "type": "arc", "center": { "x": 0, "y": -866 }, "radiusMm": 866, "startDeg": 90, "sweepDeg": -15 },
-              { "type": "line", "start": { "x": 224.137293, "y": -29.508234 }, "end": { "x": 228, "y": -30.543244 } }
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -866
+                },
+                "radiusMm": 866,
+                "startDeg": 90,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 224.137293,
+                  "y": -29.508234
+                },
+                "end": {
+                  "x": 228,
+                  "y": -30.543244
+                }
+              }
             ]
           }
         ],
         "states": [
-          { "id": "straight", "name": "Gerade (H0 / H0e)", "activePaths": ["p0", "p1"] },
-          { "id": "diverging", "name": "Abzweig (H0)", "activePaths": ["p2"] }
+          {
+            "id": "straight",
+            "name": "Gerade (H0 / H0e)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Abzweig (H0)",
+            "activePaths": [
+              "p2"
+            ]
+          }
         ]
       },
-      "electric": { "drive": "PREPARED", "driveAddresses": 1 },
+      "electric": {
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
       "src": "src-85195",
       "certainty": "ASSUMED",
       "note": "Länge 228 mm, Radius 866 mm und Winkel 15° lt. Hersteller; tangentiale Restgerade bis x = 228 mm rechnerisch ergänzt."

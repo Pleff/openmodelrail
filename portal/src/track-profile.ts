@@ -1,0 +1,559 @@
+// Pure track cross-section profile resolver for OpenModelRail portal (2D SVG & 3D WebGL).
+
+export type SleeperMaterial = "WOOD" | "CONCRETE" | "STEEL" | "PLASTIC";
+
+export interface TrackProfileCatalogInput {
+  id: string;
+  scale?: string;
+  scaleRatio?: number;
+  gaugeMm: number;
+  additionalGaugesMm?: number[];
+  gaugeDesignation?: string;
+  powerSystem?: string;
+  railProfile?: string;
+  railCode?: number;
+  railHeightMm?: number;
+  railHeadWidthMm?: number;
+  railFootWidthMm?: number;
+  buildHeightMm?: number;
+  ballast?: {
+    integrated: boolean;
+    heightMm?: number;
+    widthMm?: number;
+    topWidthMm?: number;
+    note?: string;
+  };
+  sleeper?: {
+    widthMm?: number;
+    heightMm?: number;
+    lengthMm?: number;
+    pitchMm?: number;
+    material?: SleeperMaterial;
+  };
+}
+
+export interface TrackProfileItemInput {
+  kind?: string;
+  gaugeMm?: number;
+  powerSystem?: string;
+  multiGauge?: {
+    gaugesMm: number[];
+    railConfig: "SHARED_RAIL" | "SEPARATE_RAILS";
+  };
+}
+
+export interface ResolvedTrackProfile {
+  catalogId: string;
+  scaleRatio: number;
+  gaugeMm: number;
+  gaugesMm: number[];
+  railConfig: "SINGLE" | "SHARED_RAIL" | "SEPARATE_RAILS";
+  railCode?: number;
+  railHeightMm: number;
+  railHeadWidthMm: number;
+  railFootWidthMm: number;
+  railWebWidthMm: number;
+  buildHeightMm: number;
+  ballast: {
+    integrated: boolean;
+    heightMm: number;
+    widthMm: number;
+    topWidthMm: number;
+  };
+  sleeper: {
+    widthMm: number;
+    heightMm: number;
+    lengthMm: number;
+    pitchMm: number;
+    material: SleeperMaterial;
+  };
+  railPositionsMm: number[];
+  hasCenterStuds: boolean;
+  railColorHex: string;
+  railTopColorHex: string;
+  exact: {
+    buildHeight: boolean;
+    railHeight: boolean;
+    railHeadWidth: boolean;
+    railFootWidth: boolean;
+    ballastHeight: boolean;
+    ballastWidth: boolean;
+    ballastTopWidth: boolean;
+    sleeperWidth: boolean;
+    sleeperHeight: boolean;
+    sleeperLength: boolean;
+    sleeperPitch: boolean;
+  };
+  allExact: boolean;
+}
+
+const round2 = (n: number): number => Math.round(n * 100) / 100;
+
+function parseRailHeightFromCode(railProfile?: string): number | undefined {
+  if (!railProfile) return undefined;
+  const codeMap: Array<[RegExp, number]> = [
+    [/Code\s*332/i, 8.5],
+    [/Code\s*250/i, 6.35],
+    [/Code\s*148/i, 3.8],
+    [/Code\s*125/i, 3.2],
+    [/Code\s*100/i, 2.5],
+    [/Code\s*83/i, 2.1],
+    [/Code\s*80/i, 2.0],
+    [/Code\s*70/i, 1.8],
+    [/Code\s*60/i, 1.5],
+    [/Code\s*55/i, 1.4],
+    [/Code\s*40/i, 1.0],
+  ];
+  for (const [re, h] of codeMap) {
+    if (re.test(railProfile)) return h;
+  }
+  const mmMatch = /(\d+(?:[.,]\d+)?)\s*mm/i.exec(railProfile);
+  if (mmMatch) {
+    const parsed = Number(mmMatch[1].replace(",", "."));
+    if (Number.isFinite(parsed) && parsed > 0 && parsed < 20) return parsed;
+  }
+  return undefined;
+}
+
+function defaultScaleRatio(scale?: string): number {
+  switch (scale) {
+    case "Z":
+      return 220;
+    case "N":
+      return 160;
+    case "TT":
+      return 120;
+    case "H0":
+    case "HO":
+      return 87;
+    case "OO":
+      return 76;
+    case "S":
+      return 64;
+    case "0":
+    case "O":
+      return 45;
+    case "1":
+      return 32;
+    case "G":
+    case "IIm":
+      return 22.5;
+    default:
+      return 87;
+  }
+}
+
+export function resolveTrackProfile(
+  catalog: TrackProfileCatalogInput,
+  item?: TrackProfileItemInput
+): ResolvedTrackProfile {
+  const scaleRatio = catalog.scaleRatio && catalog.scaleRatio > 0 ? catalog.scaleRatio : defaultScaleRatio(catalog.scale);
+
+  const rawGauges =
+    item?.multiGauge?.gaugesMm && item.multiGauge.gaugesMm.length >= 2
+      ? [...item.multiGauge.gaugesMm]
+      : [item?.gaugeMm ?? catalog.gaugeMm, ...(item?.gaugeMm !== undefined ? [] : catalog.additionalGaugesMm ?? [])];
+  const gaugesMm = [...new Set(rawGauges.filter((g) => Number.isFinite(g) && g > 0))].sort((a, b) => b - a);
+  const maxGauge = gaugesMm[0] ?? catalog.gaugeMm;
+
+  const railConfig: "SINGLE" | "SHARED_RAIL" | "SEPARATE_RAILS" =
+    gaugesMm.length > 1
+      ? (item?.multiGauge?.railConfig ?? "SHARED_RAIL")
+      : "SINGLE";
+
+  const railCode =
+    typeof catalog.railCode === "number" && Number.isInteger(catalog.railCode) && catalog.railCode > 0
+      ? catalog.railCode
+      : undefined;
+  const hasExactRailHeight = typeof catalog.railHeightMm === "number" && catalog.railHeightMm > 0;
+  const railHeightMm = hasExactRailHeight
+    ? catalog.railHeightMm!
+    : round2(
+        railCode !== undefined
+          ? railCode * 0.0254
+          : parseRailHeightFromCode(catalog.railProfile) ?? Math.max(1.2, 180 / scaleRatio)
+      );
+
+  const hasExactFoot = typeof catalog.railFootWidthMm === "number" && catalog.railFootWidthMm > 0;
+  const railFootWidthMm = hasExactFoot ? catalog.railFootWidthMm! : round2(railHeightMm * 0.88);
+
+  const hasExactHead = typeof catalog.railHeadWidthMm === "number" && catalog.railHeadWidthMm > 0;
+  const railHeadWidthMm = hasExactHead ? catalog.railHeadWidthMm! : round2(railHeightMm * 0.44);
+
+  const railWebWidthMm = round2(railHeadWidthMm * 0.52);
+
+  const ballastIntegrated = Boolean(catalog.ballast?.integrated);
+  const hasExactBallastH = ballastIntegrated && typeof catalog.ballast?.heightMm === "number" && catalog.ballast.heightMm > 0;
+  const hasExactBallastW = ballastIntegrated && typeof catalog.ballast?.widthMm === "number" && catalog.ballast.widthMm > 0;
+  const hasExactBallastTopW =
+    ballastIntegrated && typeof catalog.ballast?.topWidthMm === "number" && catalog.ballast.topWidthMm > 0;
+
+  const hasExactBuildH = typeof catalog.buildHeightMm === "number" && catalog.buildHeightMm > 0;
+
+  let ballastHeightMm = 0;
+  let ballastWidthMm = 0;
+  let ballastTopWidthMm = 0;
+  if (ballastIntegrated) {
+    if (hasExactBallastH) {
+      ballastHeightMm = catalog.ballast!.heightMm!;
+    } else if (hasExactBuildH && catalog.buildHeightMm! > railHeightMm) {
+      ballastHeightMm = round2(catalog.buildHeightMm! - railHeightMm);
+    } else {
+      ballastHeightMm = round2(maxGauge * 0.48);
+    }
+    ballastWidthMm = hasExactBallastW ? catalog.ballast!.widthMm! : round2(maxGauge * 2.4);
+    ballastTopWidthMm = hasExactBallastTopW ? catalog.ballast!.topWidthMm! : round2(ballastWidthMm * 0.72);
+    if (ballastTopWidthMm > ballastWidthMm) ballastTopWidthMm = ballastWidthMm;
+  }
+
+  const hasExactSleeperW = typeof catalog.sleeper?.widthMm === "number" && catalog.sleeper.widthMm > 0;
+  const hasExactSleeperH = typeof catalog.sleeper?.heightMm === "number" && catalog.sleeper.heightMm > 0;
+  const hasExactSleeperL = typeof catalog.sleeper?.lengthMm === "number" && catalog.sleeper.lengthMm > 0;
+  const hasExactSleeperP = typeof catalog.sleeper?.pitchMm === "number" && catalog.sleeper.pitchMm > 0;
+
+  const defaultSleeperW = round2(maxGauge * 1.75);
+  const sleeperWidthMm = hasExactSleeperW
+    ? catalog.sleeper!.widthMm!
+    : ballastIntegrated
+      ? Math.min(defaultSleeperW, round2(ballastTopWidthMm * 0.94))
+      : defaultSleeperW;
+
+  let sleeperHeightMm: number;
+  if (hasExactSleeperH) {
+    sleeperHeightMm = catalog.sleeper!.heightMm!;
+  } else if (!ballastIntegrated && hasExactBuildH && catalog.buildHeightMm! > railHeightMm) {
+    sleeperHeightMm = round2(catalog.buildHeightMm! - railHeightMm);
+  } else if (ballastIntegrated) {
+    sleeperHeightMm = round2(railHeightMm * 0.55);
+  } else {
+    sleeperHeightMm = round2(railHeightMm * 0.85);
+  }
+
+  const sleeperLengthMm = hasExactSleeperL ? catalog.sleeper!.lengthMm! : round2(Math.max(1.0, maxGauge * 0.16));
+  const sleeperPitchMm = hasExactSleeperP ? catalog.sleeper!.pitchMm! : round2(Math.max(2.4, maxGauge * 0.42));
+  const sleeperMaterial: SleeperMaterial = catalog.sleeper?.material ?? "WOOD";
+
+  const buildHeightMm = hasExactBuildH
+    ? catalog.buildHeightMm!
+    : round2((ballastIntegrated ? ballastHeightMm : sleeperHeightMm) + railHeightMm);
+
+  const railPositionsMm: number[] = [];
+  const halfHead = railHeadWidthMm / 2;
+  if (gaugesMm.length >= 2) {
+    const gWide = gaugesMm[0];
+    const gNarrow = gaugesMm[1];
+    if (railConfig === "SHARED_RAIL") {
+      // Shared left rail inner edge at -gWide/2; wide right rail inner edge at +gWide/2; narrow right rail inner edge at -gWide/2 + gNarrow.
+      railPositionsMm.push(
+        round2(-gWide / 2 - halfHead),
+        round2(-gWide / 2 + gNarrow + halfHead),
+        round2(gWide / 2 + halfHead)
+      );
+    } else {
+      // Concentric four-rail arrangement
+      railPositionsMm.push(
+        round2(-gWide / 2 - halfHead),
+        round2(-gNarrow / 2 - halfHead),
+        round2(gNarrow / 2 + halfHead),
+        round2(gWide / 2 + halfHead)
+      );
+    }
+  } else {
+    railPositionsMm.push(round2(-maxGauge / 2 - halfHead), round2(maxGauge / 2 + halfHead));
+  }
+
+  const powerSystem = item?.powerSystem ?? catalog.powerSystem;
+  const hasCenterStuds = powerSystem === "3L-AC";
+
+  const idLow = catalog.id.toLowerCase();
+  const profLow = (catalog.railProfile ?? "").toLowerCase();
+  const isBrass = idLow === "g-lgb" || profLow.includes("messing") || profLow.includes("brass");
+  const isBurnished = idLow.includes("tillig-elite");
+  const railColorHex = isBrass ? "#b88928" : isBurnished ? "#6b5d52" : "#8b96a3";
+  const railTopColorHex = isBrass ? "#e6c36a" : isBurnished ? "#b8afa6" : "#d4dde7";
+
+  const exact = {
+    buildHeight: hasExactBuildH,
+    railHeight: hasExactRailHeight,
+    railHeadWidth: hasExactHead,
+    railFootWidth: hasExactFoot,
+    ballastHeight: hasExactBallastH,
+    ballastWidth: hasExactBallastW,
+    ballastTopWidth: hasExactBallastTopW,
+    sleeperWidth: hasExactSleeperW,
+    sleeperHeight: hasExactSleeperH,
+    sleeperLength: hasExactSleeperL,
+    sleeperPitch: hasExactSleeperP,
+  };
+
+  const allExact =
+    exact.buildHeight &&
+    exact.railHeight &&
+    exact.railHeadWidth &&
+    exact.railFootWidth &&
+    exact.sleeperWidth &&
+    (!ballastIntegrated || (exact.ballastHeight && exact.ballastWidth && exact.ballastTopWidth));
+
+  return {
+    catalogId: catalog.id,
+    scaleRatio,
+    gaugeMm: maxGauge,
+    gaugesMm,
+    railConfig,
+    ...(railCode !== undefined ? { railCode } : {}),
+    railHeightMm,
+    railHeadWidthMm,
+    railFootWidthMm,
+    railWebWidthMm,
+    buildHeightMm,
+    ballast: {
+      integrated: ballastIntegrated,
+      heightMm: ballastHeightMm,
+      widthMm: ballastWidthMm,
+      topWidthMm: ballastTopWidthMm,
+    },
+    sleeper: {
+      widthMm: sleeperWidthMm,
+      heightMm: sleeperHeightMm,
+      lengthMm: sleeperLengthMm,
+      pitchMm: sleeperPitchMm,
+      material: sleeperMaterial,
+    },
+    railPositionsMm,
+    hasCenterStuds,
+    railColorHex,
+    railTopColorHex,
+    exact,
+    allExact,
+  };
+}
+
+function escapeAttr(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function fmtMm(v: number): string {
+  return Number.isInteger(v) ? String(v) : v.toFixed(v < 1 ? 2 : 1).replace(/\.0$/, "");
+}
+
+function dimVal(v: number, exact: boolean): string {
+  return `${exact ? "" : "~"}${fmtMm(v)} mm`;
+}
+
+export function renderTrackCrossSectionSvg(
+  profile: ResolvedTrackProfile,
+  lang: "de" | "en" = "de"
+): string {
+  const W = 680;
+  const H = 300;
+  const padL = 70;
+  const padR = 135;
+  const padT = 56;
+  const padB = 64;
+
+  const totalWidthMm = Math.max(
+    profile.ballast.integrated ? profile.ballast.widthMm : 0,
+    profile.sleeper.widthMm,
+    profile.gaugeMm + profile.railFootWidthMm * 3
+  );
+  const totalHeightMm = Math.max(profile.buildHeightMm, profile.railHeightMm + 0.5);
+
+  const scaleX = (W - padL - padR) / totalWidthMm;
+  const scaleY = (H - padT - padB) / totalHeightMm;
+  const sc = Math.min(scaleX, scaleY);
+
+  const cx = padL + (W - padL - padR) / 2;
+  const groundY = H - padB;
+  const sx = (xMm: number) => cx + xMm * sc;
+  const sy = (yMm: number) => groundY - yMm * sc;
+
+  const railFootY = Math.max(0, profile.buildHeightMm - profile.railHeightMm);
+  const railTopY = railFootY + profile.railHeightMm;
+
+  const sleeperPalette: Record<string, { fill: string; stroke: string }> = {
+    WOOD: { fill: "#7c5c41", stroke: "#4a3525" },
+    CONCRETE: { fill: "#cbd5e1", stroke: "#64748b" },
+    STEEL: { fill: "#64748b", stroke: "#334155" },
+    PLASTIC: { fill: "#525c68", stroke: "#2b323b" },
+  };
+  const slPal = sleeperPalette[profile.sleeper.material] ?? sleeperPalette.WOOD;
+
+  const parts: string[] = [];
+
+  if (profile.railCode !== undefined) {
+    parts.push(
+      `<text data-part="rail-code" x="16" y="24" font-size="12" font-family="ui-monospace,Consolas,monospace" font-weight="700" fill="#1e293b">Code ${profile.railCode}</text>`
+    );
+  }
+
+  // Ground datum line + subtle hatching
+  const hatchX0 = Math.max(24, sx(-totalWidthMm * 0.56));
+  const hatchX1 = Math.min(W - padR + 18, sx(totalWidthMm * 0.56));
+  parts.push(`<line x1="${hatchX0.toFixed(1)}" y1="${groundY.toFixed(1)}" x2="${hatchX1.toFixed(1)}" y2="${groundY.toFixed(1)}" stroke="#64748b" stroke-width="1.4"/>`);
+  for (let hx = hatchX0 + 8; hx < hatchX1; hx += 12) {
+    parts.push(`<line x1="${hx.toFixed(1)}" y1="${groundY.toFixed(1)}" x2="${(hx - 6).toFixed(1)}" y2="${(groundY + 7).toFixed(1)}" stroke="#cbd5e1" stroke-width="1"/>`);
+  }
+
+  // Ballast roadbed trapezoid
+  if (profile.ballast.integrated && profile.ballast.heightMm > 0) {
+    const bw = profile.ballast.widthMm / 2;
+    const tw = profile.ballast.topWidthMm / 2;
+    const bh = profile.ballast.heightMm;
+    parts.push(
+      `<polygon data-part="ballast" points="${sx(-bw).toFixed(1)},${sy(0).toFixed(1)} ${sx(bw).toFixed(1)},${sy(0).toFixed(1)} ${sx(tw).toFixed(1)},${sy(bh).toFixed(1)} ${sx(-tw).toFixed(1)},${sy(bh).toFixed(1)}" fill="#9aa1a8" stroke="#525b66" stroke-width="1.2"/>`
+    );
+    const dotRows = 3;
+    for (let r = 0; r < dotRows; r++) {
+      const f = (r + 0.5) / dotRows;
+      const ry = bh * f;
+      const halfSpan = (bw + (tw - bw) * f) * 0.88;
+      const step = Math.max(14, (halfSpan * 2 * sc) / 14);
+      for (let xPx = sx(-halfSpan) + (r % 2) * (step / 2); xPx < sx(halfSpan); xPx += step) {
+        parts.push(`<circle cx="${xPx.toFixed(1)}" cy="${sy(ry).toFixed(1)}" r="1.15" fill="${r % 2 === 0 ? "#64748b" : "#cbd5e1"}" opacity="0.7"/>`);
+      }
+    }
+  }
+
+  // Sleeper cross-section
+  const slHalfW = profile.sleeper.widthMm / 2;
+  const slBotY = Math.max(0, railFootY - profile.sleeper.heightMm);
+  const slTopY = railFootY;
+  const slSvgY = sy(slTopY);
+  const slSvgH = Math.max(2, (slTopY - slBotY) * sc);
+  parts.push(
+    `<rect data-part="sleeper" x="${sx(-slHalfW).toFixed(1)}" y="${slSvgY.toFixed(1)}" width="${(profile.sleeper.widthMm * sc).toFixed(1)}" height="${slSvgH.toFixed(1)}" rx="1.5" fill="${slPal.fill}" stroke="${slPal.stroke}" stroke-width="1.2"/>`
+  );
+
+  // Center contact stud (3L-AC Puko)
+  if (profile.hasCenterStuds) {
+    const studH = Math.max(profile.railHeightMm * 0.96, 1.0);
+    const studW = Math.max(0.45, profile.railHeadWidthMm * 0.6);
+    parts.push(
+      `<rect data-part="center-stud" x="${sx(-studW / 2).toFixed(1)}" y="${sy(railFootY + studH).toFixed(1)}" width="${Math.max(2.5, studW * sc).toFixed(1)}" height="${(studH * sc).toFixed(1)}" rx="1" fill="#d4dde7" stroke="#475569" stroke-width="0.9"/>`
+    );
+  }
+
+  // Vignoles I-profile rails + rail clips
+  const h = profile.railHeightMm;
+  const hf = profile.railFootWidthMm / 2;
+  const hw = profile.railWebWidthMm / 2;
+  const hh = profile.railHeadWidthMm / 2;
+
+  for (const rx of profile.railPositionsMm) {
+    const clipW = Math.max(hf * 0.28, 0.2);
+    const clipH = Math.max(h * 0.14, 0.2);
+    parts.push(
+      `<rect x="${sx(rx - hf - clipW).toFixed(1)}" y="${sy(railFootY + clipH).toFixed(1)}" width="${(clipW * 1.15 * sc).toFixed(1)}" height="${(clipH * sc).toFixed(1)}" fill="#334155"/>`
+    );
+    parts.push(
+      `<rect x="${sx(rx + hf - clipW * 0.15).toFixed(1)}" y="${sy(railFootY + clipH).toFixed(1)}" width="${(clipW * 1.15 * sc).toFixed(1)}" height="${(clipH * sc).toFixed(1)}" fill="#334155"/>`
+    );
+
+    const pts: Array<[number, number]> = [
+      [rx - hf, railFootY],
+      [rx + hf, railFootY],
+      [rx + hf, railFootY + 0.09 * h],
+      [rx + hw, railFootY + 0.22 * h],
+      [rx + hw, railFootY + 0.68 * h],
+      [rx + hh, railFootY + 0.75 * h],
+      [rx + hh, railFootY + 0.94 * h],
+      [rx + hh * 0.72, railTopY],
+      [rx - hh * 0.72, railTopY],
+      [rx - hh, railFootY + 0.94 * h],
+      [rx - hh, railFootY + 0.75 * h],
+      [rx - hw, railFootY + 0.68 * h],
+      [rx - hw, railFootY + 0.22 * h],
+      [rx - hf, railFootY + 0.09 * h],
+    ];
+    const poly = pts.map(([px, py]) => `${sx(px).toFixed(1)},${sy(py).toFixed(1)}`).join(" ");
+    parts.push(
+      `<polygon data-part="rail" points="${poly}" fill="${escapeAttr(profile.railColorHex)}" stroke="#1e293b" stroke-width="1.05" stroke-linejoin="round"/>`
+    );
+    parts.push(
+      `<line x1="${sx(rx - hh * 0.7).toFixed(1)}" y1="${(sy(railTopY) + 0.9).toFixed(1)}" x2="${sx(rx + hh * 0.7).toFixed(1)}" y2="${(sy(railTopY) + 0.9).toFixed(1)}" stroke="${escapeAttr(profile.railTopColorHex)}" stroke-width="1.6" stroke-linecap="round"/>`
+    );
+  }
+
+  // Helper for CAD dimension lines
+  const dimLineH = (x0: number, x1: number, y: number, label: string, above = true) => {
+    const ext = above ? -10 : 10;
+    const textY = above ? y - 5 : y + 13;
+    const mx = (x0 + x1) / 2;
+    return [
+      `<line x1="${x0.toFixed(1)}" y1="${(y - ext * 0.5).toFixed(1)}" x2="${x0.toFixed(1)}" y2="${(y + ext * 0.4).toFixed(1)}" stroke="#475569" stroke-width="0.9"/>`,
+      `<line x1="${x1.toFixed(1)}" y1="${(y - ext * 0.5).toFixed(1)}" x2="${x1.toFixed(1)}" y2="${(y + ext * 0.4).toFixed(1)}" stroke="#475569" stroke-width="0.9"/>`,
+      `<line x1="${x0.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1d4ed8" stroke-width="1.1" marker-start="url(#omr-dim-arr)" marker-end="url(#omr-dim-arr)"/>`,
+      `<text x="${mx.toFixed(1)}" y="${textY.toFixed(1)}" text-anchor="middle" font-size="11" font-family="ui-monospace,Consolas,monospace" font-weight="600" fill="#1e293b">${escapeAttr(label)}</text>`,
+    ].join("");
+  };
+
+  const dimLineV = (x: number, y0: number, y1: number, label: string) => {
+    const my = (y0 + y1) / 2;
+    return [
+      `<line x1="${(x - 6).toFixed(1)}" y1="${y0.toFixed(1)}" x2="${(x + 5).toFixed(1)}" y2="${y0.toFixed(1)}" stroke="#475569" stroke-width="0.9"/>`,
+      `<line x1="${(x - 6).toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(x + 5).toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#475569" stroke-width="0.9"/>`,
+      `<line x1="${x.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#1d4ed8" stroke-width="1.1" marker-start="url(#omr-dim-arr)" marker-end="url(#omr-dim-arr)"/>`,
+      `<text x="${(x + 7).toFixed(1)}" y="${(my + 3.5).toFixed(1)}" text-anchor="start" font-size="10.5" font-family="ui-monospace,Consolas,monospace" font-weight="600" fill="#1e293b">${escapeAttr(label)}</text>`,
+    ].join("");
+  };
+
+  // Top gauge dimension (inner rail edges)
+  const topY = sy(railTopY) - 20;
+  const innerLeft = -profile.gaugeMm / 2;
+  const innerRight = profile.gaugeMm / 2;
+  parts.push(dimLineH(sx(innerLeft), sx(innerRight), topY, `${fmtMm(profile.gaugeMm)} mm`, true));
+  if (profile.gaugesMm.length >= 2) {
+    const gNarrow = profile.gaugesMm[1];
+    const nLeft = profile.railConfig === "SHARED_RAIL" ? innerLeft : -gNarrow / 2;
+    const nRight = nLeft + gNarrow;
+    parts.push(dimLineH(sx(nLeft), sx(nRight), topY + 14, `${fmtMm(gNarrow)} mm`, false));
+  }
+
+  // Railhead width callout on rightmost rail
+  const rightRailX = profile.railPositionsMm[profile.railPositionsMm.length - 1];
+  const rHeadLabel = `${lang === "de" ? "Kopf" : "Head"} ${dimVal(profile.railHeadWidthMm, profile.exact.railHeadWidth)}`;
+  parts.push(
+    `<line x1="${sx(rightRailX + hh).toFixed(1)}" y1="${sy(railTopY - h * 0.1).toFixed(1)}" x2="${(sx(rightRailX + hh) + 18).toFixed(1)}" y2="${(sy(railTopY) - 14).toFixed(1)}" stroke="#64748b" stroke-width="0.9"/>`,
+    `<text x="${(sx(rightRailX + hh) + 21).toFixed(1)}" y="${(sy(railTopY) - 11).toFixed(1)}" font-size="10" font-family="ui-monospace,Consolas,monospace" fill="#475569">${escapeAttr(rHeadLabel)}</text>`
+  );
+
+  // Right vertical dimensions: railHeightMm, ballast/sleeper height, buildHeightMm
+  const rightBaseX = Math.max(
+    sx(profile.ballast.integrated ? profile.ballast.widthMm / 2 : profile.sleeper.widthMm / 2),
+    sx(rightRailX + hf)
+  );
+  const dimX1 = Math.min(W - 120, rightBaseX + 18);
+  const dimX2 = Math.min(W - 72, dimX1 + 52);
+
+  parts.push(dimLineV(dimX1, sy(railTopY), sy(railFootY), dimVal(profile.railHeightMm, profile.exact.railHeight)));
+  if (profile.ballast.integrated && profile.ballast.heightMm > 0) {
+    parts.push(dimLineV(dimX1, sy(profile.ballast.heightMm), sy(0), dimVal(profile.ballast.heightMm, profile.exact.ballastHeight)));
+  } else if (railFootY > 0.2) {
+    parts.push(dimLineV(dimX1, sy(railFootY), sy(0), dimVal(profile.sleeper.heightMm, profile.exact.sleeperHeight)));
+  }
+  parts.push(dimLineV(dimX2, sy(railTopY), sy(0), dimVal(profile.buildHeightMm, profile.exact.buildHeight)));
+
+  // Bottom horizontal dimensions: sleeper width & ballast base width
+  const botY1 = groundY + 18;
+  parts.push(dimLineH(sx(-slHalfW), sx(slHalfW), botY1, `${lang === "de" ? "Schwelle" : "Sleeper"} ${dimVal(profile.sleeper.widthMm, profile.exact.sleeperWidth)}`, false));
+  if (profile.ballast.integrated && profile.ballast.widthMm > 0) {
+    const bw = profile.ballast.widthMm / 2;
+    parts.push(dimLineH(sx(-bw), sx(bw), botY1 + 21, `${lang === "de" ? "Bettung" : "Ballast"} ${dimVal(profile.ballast.widthMm, profile.exact.ballastWidth)}`, false));
+  }
+
+  // Footer legend
+  const legend = profile.allExact
+    ? (lang === "de" ? "Alle Maße aus Katalog / Herstellerangabe" : "All dimensions from catalog / manufacturer data")
+    : (lang === "de" ? "Werte mit ~ sind NEM-120- / Maßstabs-Richtwerte" : "Values marked ~ are NEM 120 / scale defaults");
+  parts.push(`<text x="16" y="${H - 8}" font-size="10.5" fill="#64748b">${escapeAttr(legend)}</text>`);
+
+  const aria = `${profile.catalogId} cross-section (${profile.gaugesMm.join("/")} mm)`;
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttr(aria)}">
+    <defs>
+      <marker id="omr-dim-arr" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 0 1 L 6 3 L 0 5 z" fill="#1d4ed8"/>
+      </marker>
+    </defs>
+    ${parts.join("\n    ")}
+  </svg>`;
+}

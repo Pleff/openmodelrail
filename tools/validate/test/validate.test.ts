@@ -2899,3 +2899,67 @@ test("Multi-Gauge Phase 2: dual-gauge schema, Stage-2 validation rules, and Till
   });
   assert.ok(rSplitBad.errors.some((e) => e.code === "E_CONNECTION_GAUGE_MISMATCH"));
 });
+
+test("Track cross-section schema fields and consistency invariants", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const geom = {
+    ports: [
+      { id: "a", x: 0, y: 0, headingDeg: 180 },
+      { id: "b", x: 100, y: 0, headingDeg: 0 },
+    ],
+    paths: [
+      {
+        id: "p0",
+        from: "a",
+        to: "b",
+        lengthMm: 100,
+        segments: [{ type: "line" as const, start: { x: 0, y: 0 }, end: { x: 100, y: 0 } }],
+      },
+    ],
+  };
+  const validDoc = {
+    omrail: "0.1.0",
+    kind: "track-system",
+    id: "cs-test",
+    name: "Cross-Section Test",
+    lang: "de",
+    scale: "H0",
+    scaleRatio: 87,
+    gaugeMm: 16.5,
+    railCode: 83,
+    railHeightMm: 2.1,
+    railHeadWidthMm: 0.9,
+    railFootWidthMm: 1.8,
+    buildHeightMm: 10.1,
+    ballast: { integrated: true, heightMm: 8.0, widthMm: 40.0, topWidthMm: 28.0 },
+    sleeper: { widthMm: 27.0, heightMm: 1.8, lengthMm: 2.4, pitchMm: 6.8, material: "PLASTIC" },
+    items: [{ id: "cs-test:1", article: "1", name: "Straight 100", kind: "STRAIGHT", geometry: geom }],
+  };
+  assert.equal(validateDocumentSchema(ajv, validDoc, "cs-valid.omrail.json").length, 0);
+  const okErrs: ValidationIssue[] = [];
+  const okWarns: ValidationIssue[] = [];
+  checkTrackCatalog(validDoc, "cs-valid.omrail.json", okErrs, okWarns);
+  assert.equal(okErrs.length, 0, JSON.stringify(okErrs));
+  assert.equal(okWarns.length, 0, JSON.stringify(okWarns));
+
+  const badDoc = {
+    ...validDoc,
+    id: "cs-bad",
+    buildHeightMm: 1.2,
+    railCode: 100,
+    railHeightMm: 1.4,
+    railHeadWidthMm: 2.2,
+    railFootWidthMm: 1.8,
+    ballast: { integrated: true, heightMm: 8.0, widthMm: 30.0, topWidthMm: 35.0 },
+    sleeper: { widthMm: 27.0, heightMm: 1.8, lengthMm: 8.0, pitchMm: 6.5, material: "WOOD" },
+    items: [{ id: "cs-bad:1", article: "1", name: "Straight 100", kind: "STRAIGHT", geometry: geom }],
+  };
+  const badErrs: ValidationIssue[] = [];
+  const badWarns: ValidationIssue[] = [];
+  checkTrackCatalog(badDoc, "cs-bad.omrail.json", badErrs, badWarns);
+  assert.ok(badErrs.some((e) => e.code === "E_BUILD_HEIGHT_BELOW_RAIL"));
+  assert.ok(badErrs.some((e) => e.code === "E_BALLAST_TOP_WIDER_THAN_BASE"));
+  assert.ok(badErrs.some((e) => e.code === "E_RAIL_HEAD_WIDER_THAN_FOOT"));
+  assert.ok(badErrs.some((e) => e.code === "E_SLEEPER_LENGTH_EXCEEDS_PITCH"));
+  assert.ok(badWarns.some((w) => w.code === "W_RAIL_CODE_HEIGHT_MISMATCH"));
+});

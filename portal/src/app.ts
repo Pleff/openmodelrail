@@ -10,6 +10,8 @@ import {
   type TrackItem,
 } from "./svg.js";
 import { renderToolsTab } from "./tools.js";
+import { renderTrackCrossSectionSvg, resolveTrackProfile, type SleeperMaterial } from "./track-profile.js";
+import { mountTrack3D } from "./track3d.js";
 import {
   resolveVehicleVisual,
   type VehicleAppearance,
@@ -53,6 +55,7 @@ interface SearchTrack {
   scale?: string;
   gaugeMm?: number;
   gaugeDesignation?: string;
+  railCode?: number;
   powerSystem?: string;
   id: string;
   article: string;
@@ -136,12 +139,32 @@ interface TrackCatalogDoc {
   name: string;
   maker?: string;
   scale: string;
+  scaleRatio?: number;
   gaugeMm: number;
   additionalGaugesMm?: number[];
   gaugeDesignation?: string;
+  powerSystem?: string;
   buildHeightMm?: number;
   trackSpacingMm?: number;
   railProfile?: string;
+  railCode?: number;
+  railHeightMm?: number;
+  railHeadWidthMm?: number;
+  railFootWidthMm?: number;
+  ballast?: {
+    integrated: boolean;
+    heightMm?: number;
+    widthMm?: number;
+    topWidthMm?: number;
+    note?: string;
+  };
+  sleeper?: {
+    widthMm?: number;
+    heightMm?: number;
+    lengthMm?: number;
+    pitchMm?: number;
+    material?: SleeperMaterial;
+  };
   sources?: Record<string, SourceEntry>;
   items: Array<
     TrackItem & {
@@ -375,6 +398,7 @@ function getActiveTab(): string {
 
 let selectedTrackId: string | null = null;
 let selectedTrackStateIdx: number | undefined = undefined;
+let trackPreviewMode: "plan" | "section" | "3d" = "plan";
 let selectedVehicleId: string | null = null;
 let selectedPrototypeId: string | null = null;
 let vehiclePreviewMode: "2d" | "3d" = "2d";
@@ -451,6 +475,7 @@ function renderTrackList(): void {
       item.name.toLowerCase().includes(q) ||
       item.id.toLowerCase().includes(q) ||
       (item.code?.toLowerCase().includes(q) ?? false) ||
+      (item.railCode !== undefined && `code ${item.railCode}`.includes(q)) ||
       (item.aliases?.some((a) => a.toLowerCase().includes(q)) ?? false)
     );
   });
@@ -503,6 +528,8 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
     const doc = await fetchJson<TrackCatalogDoc>(entry.url);
     const item = doc.items.find((i) => i.id === itemId);
     if (!item) return;
+    destroyActive3d();
+    const profile = resolveTrackProfile(doc, item);
 
     const compatDocs = await Promise.all(
       apiIndex.compatibility.map((entry) => fetchJson<CompatDoc>(entry.url))
@@ -648,6 +675,50 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       )
       .join("");
 
+    const profileRows = [
+      ...(doc.railCode !== undefined
+        ? [kvRow("railCode", `Code ${esc(doc.railCode)}`, undefined, true, "track")]
+        : []),
+      kvRow(
+        "buildHeightMm",
+        `${doc.buildHeightMm !== undefined ? `${esc(doc.buildHeightMm)} mm` : `<span class="kv-muted">~${esc(profile.buildHeightMm)} mm</span>`}`,
+        undefined,
+        true,
+        "track"
+      ),
+      kvRow(
+        "railHeightMm",
+        `${doc.railHeightMm !== undefined ? `${esc(doc.railHeightMm)} mm` : `<span class="kv-muted">~${esc(profile.railHeightMm)} mm</span>`}`,
+        undefined,
+        true,
+        "track"
+      ),
+      kvRow(
+        "railHeadWidthMm",
+        `${doc.railHeadWidthMm !== undefined ? `${esc(doc.railHeadWidthMm)} mm` : `<span class="kv-muted">~${esc(profile.railHeadWidthMm)} mm</span>`}`,
+        undefined,
+        true,
+        "track"
+      ),
+      kvRow(
+        "railFootWidthMm",
+        `${doc.railFootWidthMm !== undefined ? `${esc(doc.railFootWidthMm)} mm` : `<span class="kv-muted">~${esc(profile.railFootWidthMm)} mm</span>`}`,
+        undefined,
+        true,
+        "track"
+      ),
+      ...(doc.ballast?.integrated
+        ? [
+            kvRow("ballast.heightMm", doc.ballast.heightMm !== undefined ? `${esc(doc.ballast.heightMm)} mm` : `<span class="kv-muted">~${esc(profile.ballast.heightMm)} mm</span>`, undefined, true, "track"),
+            kvRow("ballast.widthMm", doc.ballast.widthMm !== undefined ? `${esc(doc.ballast.widthMm)} mm` : `<span class="kv-muted">~${esc(profile.ballast.widthMm)} mm</span>`, undefined, true, "track"),
+            kvRow("ballast.topWidthMm", doc.ballast.topWidthMm !== undefined ? `${esc(doc.ballast.topWidthMm)} mm` : `<span class="kv-muted">~${esc(profile.ballast.topWidthMm)} mm</span>`, undefined, true, "track"),
+          ]
+        : []),
+      kvRow("sleeper.widthMm", doc.sleeper?.widthMm !== undefined ? `${esc(doc.sleeper.widthMm)} mm` : `<span class="kv-muted">~${esc(profile.sleeper.widthMm)} mm</span>`, undefined, true, "track"),
+      kvRow("sleeper.heightMm", doc.sleeper?.heightMm !== undefined ? `${esc(doc.sleeper.heightMm)} mm` : `<span class="kv-muted">~${esc(profile.sleeper.heightMm)} mm</span>`, undefined, true, "track"),
+      kvRow("sleeper.material", esc(profile.sleeper.material), undefined, true, "track"),
+    ].join("");
+
     pane.innerHTML = `
       <div class="detail-header">
         <div>
@@ -668,7 +739,23 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
         </div>
       </div>
 
-      <div class="svg-box" id="track-svg-wrap">${renderTrackSvg(item, selectedTrackStateIdx, doc.gaugeMm)}</div>
+      <div class="svg-box vehicle-preview-box">
+        <div class="vehicle-preview-bar">
+          <div class="pill-row">
+            <span class="pill ${profile.allExact ? "pill-ok" : ""}">${esc(profile.allExact ? t("crossSectionBadgeExact") : t("crossSectionBadgeEst"))}</span>
+            <span class="pill pill-mono">${esc(profile.gaugesMm.join(" / "))} mm</span>
+            ${profile.railCode !== undefined ? `<span class="pill pill-mono">Code ${esc(profile.railCode)}</span>` : ""}
+            <span class="pill pill-mono">${profile.exact.railHeight ? "" : "~"}${esc(profile.railHeightMm)} mm</span>
+            ${profile.hasCenterStuds ? `<span class="pill">3L-AC</span>` : ""}
+          </div>
+          <div class="view-toggle" role="group" aria-label="2D / Cross-section / 3D">
+            <button type="button" class="view-toggle-btn ${trackPreviewMode === "plan" ? "active" : ""}" data-track-preview-mode="plan">${esc(t("view2dPlan"))}</button>
+            <button type="button" class="view-toggle-btn ${trackPreviewMode === "section" ? "active" : ""}" data-track-preview-mode="section">${esc(t("viewCrossSection"))}</button>
+            <button type="button" class="view-toggle-btn ${trackPreviewMode === "3d" ? "active" : ""}" data-track-preview-mode="3d">${esc(t("view3dModel"))}</button>
+          </div>
+        </div>
+        <div id="track-preview-viewport"></div>
+      </div>
       ${
         states.length > 0
           ? `<div class="state-bar"><span class="inline-label">${esc(t("geometryState"))}</span>` +
@@ -685,6 +772,11 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       <div class="section-block">
         <h3>${esc(t("parametric"))}</h3>
         <table class="kv-table"><tbody>${baseRows}</tbody></table>
+      </div>
+
+      <div class="section-block">
+        <h3>${esc(t("profileCrossSection"))}</h3>
+        <table class="kv-table"><tbody>${profileRows}</tbody></table>
       </div>
 
       ${
@@ -744,12 +836,48 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       ${rawJsonBlock(item)}
     `;
 
+    const renderTrackPreview = () => {
+      destroyActive3d();
+      const vp = document.getElementById("track-preview-viewport");
+      if (!vp) return;
+      if (trackPreviewMode === "section") {
+        vp.innerHTML = renderTrackCrossSectionSvg(profile, getLang());
+      } else if (trackPreviewMode === "3d") {
+        const handle = mountTrack3D(
+          vp,
+          item,
+          profile,
+          {
+            autoRotate: t("autoRotate3d"),
+            resetView: t("resetView3d"),
+            dragHint: t("dragHint3d"),
+            webglFallback: t("webglFallback"),
+          },
+          selectedTrackStateIdx
+        );
+        activeVehicle3dDestroy = handle.destroy;
+      } else {
+        vp.innerHTML = renderTrackSvg(item, selectedTrackStateIdx, doc.gaugeMm);
+      }
+    };
+    renderTrackPreview();
+
+    pane.querySelectorAll<HTMLButtonElement>("[data-track-preview-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        trackPreviewMode = btn.dataset.trackPreviewMode as "plan" | "section" | "3d";
+        pane.querySelectorAll("[data-track-preview-mode]").forEach((x) =>
+          x.classList.toggle("active", (x as HTMLButtonElement).dataset.trackPreviewMode === trackPreviewMode)
+        );
+        renderTrackPreview();
+      });
+    });
+
     pane.querySelectorAll<HTMLButtonElement>(".btn-state").forEach((b) => {
       b.addEventListener("click", () => {
         selectedTrackStateIdx = Number(b.dataset.stateIdx);
         pane.querySelectorAll(".btn-state").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
-        document.getElementById("track-svg-wrap")!.innerHTML = renderTrackSvg(item, selectedTrackStateIdx, doc.gaugeMm);
+        if (trackPreviewMode !== "section") renderTrackPreview();
       });
     });
 
@@ -1974,7 +2102,11 @@ function switchToTab(target: string): void {
     v.hidden = !match;
     v.classList.toggle("active", match);
   });
-  if (target !== "vehicles" && target !== "prototypes") destroyActive3d();
+  if (target !== "tracks" && target !== "vehicles" && target !== "prototypes") destroyActive3d();
+  if (target === "tracks" && trackPreviewMode === "3d" && selectedTrackId) {
+    const tItem = searchIndex?.tracks.find((x) => x.id === selectedTrackId);
+    if (tItem) void showTrackDetail(tItem.catalogId, tItem.id);
+  }
   if (target === "vehicles" && vehiclePreviewMode === "3d" && selectedVehicleId) {
     const vItem = searchIndex?.vehicles.find((x) => x.id === selectedVehicleId);
     if (vItem) void showVehicleDetail(vItem.catalogId, vItem.id);

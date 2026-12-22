@@ -84,6 +84,26 @@
       "type": "string",
       "description": "Rail code/height designation (e.g. Code 80, Code 55)."
     },
+    "railCode": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "description": "NMRA rail profile code in thousandths of an inch (e.g. 55, 60, 70, 75, 80, 83, 100, 124, 143, 250, 332)."
+    },
+    "railHeightMm": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Height of a single rail profile from rail foot to railhead in millimeters (e.g. 2.07 for Code 83, 2.5 for Code 100, 8.5 for Code 332)."
+    },
+    "railHeadWidthMm": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Width of a single railhead in millimeters (e.g. 0.9 for NEM Profil 20 / Code 83)."
+    },
+    "railFootWidthMm": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Width of a single rail foot flange in millimeters (e.g. 1.8 for NEM Profil 20 / Code 83)."
+    },
     "buildHeightMm": {
       "type": "number",
       "minimum": 0,
@@ -109,9 +129,46 @@
           "minimum": 0,
           "description": "Base width of the integrated ballast body in millimeters."
         },
+        "topWidthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Upper crown width of the integrated ballast body beneath the sleepers in millimeters."
+        },
         "note": {
           "type": "string",
           "description": "Additional factual note about roadbed shape or tolerances."
+        }
+      }
+    },
+    "sleeper": {
+      "type": "object",
+      "description": "Optional sleeper/tie cross-section and spacing geometry of the track system.",
+      "additionalProperties": false,
+      "properties": {
+        "widthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Sleeper/tie width perpendicular to the track centerline (overall tie length) in millimeters."
+        },
+        "heightMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Sleeper/tie vertical thickness in millimeters."
+        },
+        "lengthMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Sleeper/tie dimension along the track centerline in millimeters."
+        },
+        "pitchMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Center-to-center spacing between adjacent sleepers along the track centerline in millimeters."
+        },
+        "material": {
+          "type": "string",
+          "enum": ["WOOD", "CONCRETE", "STEEL", "PLASTIC"],
+          "description": "Primary material/appearance of the sleepers (WOOD, CONCRETE, STEEL, or PLASTIC)."
         }
       }
     },

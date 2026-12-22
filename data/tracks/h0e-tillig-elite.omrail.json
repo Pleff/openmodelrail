@@ -14,6 +14,8 @@
   "gaugeDesignation": "H0e",
   "powerSystem": "2L-DC",
   "railProfile": "Code 83 (2,07 mm)",
+  "railCode": 83,
+  "railHeightMm": 2.07,
   "ballast": {
     "integrated": false
   },
@@ -62,8 +64,18 @@
       },
       "geometry": {
         "ports": [
-          { "id": "a", "x": 0, "y": 0, "headingDeg": 180 },
-          { "id": "b", "x": 680, "y": 0, "headingDeg": 0 }
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 680,
+            "y": 0,
+            "headingDeg": 0
+          }
         ],
         "paths": [
           {
@@ -72,7 +84,17 @@
             "to": "b",
             "lengthMm": 680,
             "segments": [
-              { "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 680, "y": 0 } }
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 680,
+                  "y": 0
+                }
+              }
             ]
           }
         ]
@@ -94,9 +116,24 @@
       },
       "geometry": {
         "ports": [
-          { "id": "a", "x": 0, "y": 0, "headingDeg": 180 },
-          { "id": "b", "x": 128, "y": 0, "headingDeg": 0 },
-          { "id": "c", "x": 128, "y": 20.541671, "headingDeg": 18 }
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 128,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 128,
+            "y": 20.541671,
+            "headingDeg": 18
+          }
         ],
         "paths": [
           {
@@ -105,7 +142,17 @@
             "to": "b",
             "lengthMm": 128,
             "segments": [
-              { "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 128, "y": 0 } }
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 128,
+                  "y": 0
+                }
+              }
             ]
           },
           {
@@ -116,22 +163,43 @@
             "segments": [
               {
                 "type": "arc",
-                "center": { "x": 0, "y": 409 },
+                "center": {
+                  "x": 0,
+                  "y": 409
+                },
                 "radiusMm": 409,
                 "startDeg": -90,
                 "sweepDeg": 18
               },
               {
                 "type": "line",
-                "start": { "x": 126.387951, "y": 20.017885 },
-                "end": { "x": 128, "y": 20.541671 }
+                "start": {
+                  "x": 126.387951,
+                  "y": 20.017885
+                },
+                "end": {
+                  "x": 128,
+                  "y": 20.541671
+                }
               }
             ]
           }
         ],
         "states": [
-          { "id": "straight", "name": "Gerade", "activePaths": ["p0"] },
-          { "id": "diverging", "name": "Abzweig", "activePaths": ["p1"] }
+          {
+            "id": "straight",
+            "name": "Gerade",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Abzweig",
+            "activePaths": [
+              "p1"
+            ]
+          }
         ]
       },
       "electric": {
@@ -156,9 +224,24 @@
       },
       "geometry": {
         "ports": [
-          { "id": "a", "x": 0, "y": 0, "headingDeg": 180 },
-          { "id": "b", "x": 128, "y": 0, "headingDeg": 0 },
-          { "id": "c", "x": 128, "y": -20.541671, "headingDeg": -18 }
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 128,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 128,
+            "y": -20.541671,
+            "headingDeg": -18
+          }
         ],
         "paths": [
           {
@@ -167,7 +250,17 @@
             "to": "b",
             "lengthMm": 128,
             "segments": [
-              { "type": "line", "start": { "x": 0, "y": 0 }, "end": { "x": 128, "y": 0 } }
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 128,
+                  "y": 0
+                }
+              }
             ]
           },
           {
@@ -178,22 +271,43 @@
             "segments": [
               {
                 "type": "arc",
-                "center": { "x": 0, "y": -409 },
+                "center": {
+                  "x": 0,
+                  "y": -409
+                },
                 "radiusMm": 409,
                 "startDeg": 90,
                 "sweepDeg": -18
               },
               {
                 "type": "line",
-                "start": { "x": 126.387951, "y": -20.017885 },
-                "end": { "x": 128, "y": -20.541671 }
+                "start": {
+                  "x": 126.387951,
+                  "y": -20.017885
+                },
+                "end": {
+                  "x": 128,
+                  "y": -20.541671
+                }
               }
             ]
           }
         ],
         "states": [
-          { "id": "straight", "name": "Gerade", "activePaths": ["p0"] },
-          { "id": "diverging", "name": "Abzweig", "activePaths": ["p1"] }
+          {
+            "id": "straight",
+            "name": "Gerade",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Abzweig",
+            "activePaths": [
+              "p1"
+            ]
+          }
         ]
       },
       "electric": {

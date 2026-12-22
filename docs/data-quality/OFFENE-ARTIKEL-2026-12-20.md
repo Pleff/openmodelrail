@@ -186,6 +186,8 @@ Für diese Systeme fehlt jede Herstellerquelle mit Maßen (Grund Q für alle Art
 
 ### Bemo H0e
 
+> **Inzwischen angelegt:** Alle 5 Artikel sind in [`data/tracks/h0e-bemo.omrail.json`](../../data/tracks/h0e-bemo.omrail.json) erfasst (`4002000`, `4006000`, `4007000`, `4010000`, `4011000`; jeweils `ASSUMED`, da Flex-Mindestradius und Zweiggleis-Verlängerung nicht veröffentlicht sind).
+
 4002 (Flexgleis, zusätzlich F) · 4006, 4007, 4010, 4011 (Weichen)
 
 ### Shinohara Code 70 (H0e und H0n3)

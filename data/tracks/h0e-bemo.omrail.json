@@ -1,0 +1,552 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "h0e-bemo",
+  "name": "H0e – Bemo Gleissystem",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Bemo",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 9,
+  "gaugeDesignation": "H0e",
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "railProfile": "Code 83 (2,0 mm)",
+  "railCode": 83,
+  "railHeightMm": 2,
+  "buildHeightMm": 3.2,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Neusilber-Schienenverbinder (2,0 mm Profilhöhe)",
+  "features": [
+    "H0e-Schmalspurgleis (1:87, Spurweite 9 mm) ohne integrierte Bettung",
+    "Profilhöhe 2,0 mm (Code 83 / NEM 20)",
+    "Flexgleis 500 mm sowie 12°-Weichen (Länge 147 mm, Radius 515/517 mm) manuell und elektrisch"
+  ],
+  "sources": {
+    "src-bemo-h0e": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "BEMO Modelleisenbahnen H0e Gleissystem Produktverzeichnis",
+      "maker": "Bemo",
+      "date": "2026-12-22",
+      "url": "https://www.bemo-modellbahn.de/produkte/h0e-gleissystem"
+    }
+  },
+  "items": [
+    {
+      "id": "h0e-bemo:4002000",
+      "article": "4002000",
+      "name": "Flexgleis 500 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 500
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 500,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 500,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 500,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 500,
+        "minRadiusMm": 250
+      },
+      "externalRefs": {
+        "bemo": "4002 000",
+        "manufacturerCode": "4002"
+      },
+      "src": "src-bemo-h0e",
+      "certainty": "ASSUMED",
+      "note": "Lieferlänge 500 mm laut Bemo; Mindestradius 250 mm mangels Herstellerangabe angenommen."
+    },
+    {
+      "id": "h0e-bemo:4006000",
+      "article": "4006000",
+      "name": "Elektrische Weiche rechts 12° (147 mm, R 517 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0e-bemo:4007000",
+      "parametric": {
+        "lengthMm": 147,
+        "radiusMm": 517,
+        "angleDeg": 12,
+        "branchExtensionMm": 40.392325
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 147,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 147,
+            "y": -19.695727,
+            "headingDeg": -12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 147,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 147,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 148.672552,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -517
+                },
+                "radiusMm": 517,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 107.490344,
+                  "y": -11.29769
+                },
+                "end": {
+                  "x": 147,
+                  "y": -19.695727
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "bemo": "4006 000",
+        "manufacturerCode": "4006"
+      },
+      "src": "src-bemo-h0e",
+      "certainty": "ASSUMED",
+      "note": "Stammgleis 147 mm, Abzweig R 517 mm / 12° inkl. Unterflur-Weichenantrieb (Bemo). Gerade Verlängerung im Zweiggleis bis x = 147 mm rechnerisch ergänzt."
+    },
+    {
+      "id": "h0e-bemo:4007000",
+      "article": "4007000",
+      "name": "Elektrische Weiche links 12° (147 mm, R 517 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0e-bemo:4006000",
+      "parametric": {
+        "lengthMm": 147,
+        "radiusMm": 517,
+        "angleDeg": 12,
+        "branchExtensionMm": 40.392325
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 147,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 147,
+            "y": 19.695727,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 147,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 147,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 148.672552,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 517
+                },
+                "radiusMm": 517,
+                "startDeg": -90,
+                "sweepDeg": 12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 107.490344,
+                  "y": 11.29769
+                },
+                "end": {
+                  "x": 147,
+                  "y": 19.695727
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "bemo": "4007 000",
+        "manufacturerCode": "4007"
+      },
+      "src": "src-bemo-h0e",
+      "certainty": "ASSUMED",
+      "note": "Stammgleis 147 mm, Abzweig R 517 mm / 12° inkl. Unterflur-Weichenantrieb (Bemo). Gerade Verlängerung im Zweiggleis bis x = 147 mm rechnerisch ergänzt."
+    },
+    {
+      "id": "h0e-bemo:4010000",
+      "article": "4010000",
+      "name": "Weiche rechts 12° (147 mm, R 515 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0e-bemo:4011000",
+      "parametric": {
+        "lengthMm": 147,
+        "radiusMm": 515,
+        "angleDeg": 12,
+        "branchExtensionMm": 40.817438
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 147,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 147,
+            "y": -19.740408,
+            "headingDeg": -12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 147,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 147,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 148.678786,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -515
+                },
+                "radiusMm": 515,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 107.074521,
+                  "y": -11.253986
+                },
+                "end": {
+                  "x": 147,
+                  "y": -19.740408
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED"
+      },
+      "externalRefs": {
+        "bemo": "4010 000",
+        "manufacturerCode": "4010"
+      },
+      "src": "src-bemo-h0e",
+      "certainty": "ASSUMED",
+      "note": "Stammgleis 147 mm, Abzweig R 515 mm / 12°, manuell (Bemo). Gerade Verlängerung im Zweiggleis bis x = 147 mm rechnerisch ergänzt."
+    },
+    {
+      "id": "h0e-bemo:4011000",
+      "article": "4011000",
+      "name": "Weiche links 12° (147 mm, R 515 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0e-bemo:4010000",
+      "parametric": {
+        "lengthMm": 147,
+        "radiusMm": 515,
+        "angleDeg": 12,
+        "branchExtensionMm": 40.817438
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 147,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 147,
+            "y": 19.740408,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 147,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 147,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 148.678786,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 515
+                },
+                "radiusMm": 515,
+                "startDeg": -90,
+                "sweepDeg": 12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 107.074521,
+                  "y": 11.253986
+                },
+                "end": {
+                  "x": 147,
+                  "y": 19.740408
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED"
+      },
+      "externalRefs": {
+        "bemo": "4011 000",
+        "manufacturerCode": "4011"
+      },
+      "src": "src-bemo-h0e",
+      "certainty": "ASSUMED",
+      "note": "Stammgleis 147 mm, Abzweig R 515 mm / 12°, manuell (Bemo). Gerade Verlängerung im Zweiggleis bis x = 147 mm rechnerisch ergänzt."
+    }
+  ]
+}

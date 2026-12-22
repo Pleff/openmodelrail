@@ -22,7 +22,7 @@
   3. `prototype-catalog.schema.json`, `vehicle-catalog.schema.json` & `digital-hardware.schema.json` – Vorbild-Baureihen inkl. abstrakter SVG-Seitenansichten, Rollendes Material (mit optionaler `prototypeRef`-Verknüpfung; Modell überschreibt Vorbild) sowie Decoder/CVs, Rückmelder, Signalsysteme und Zentralen.
   4. `layout.schema.json` – Anlagenaustausch (Gleise inkl. `guid`, `levelId`, `portHeightsMm`, `structure`, `segments`, Ebenen `levels`, Höhenpunkte `heightPoints`, Gruppen `groups`, Verbindungen, Digital-Ebene mit Blöcken/Meldern/Weichen/Signalen/Fahrstraßen, Züge und universelle Szenerie: `terrain` mit `contours`/`heightGrid`, `buildings`, `roads`, `areas`).
 - **Startdaten (`data/`):**
-  - **32 Gleissysteme (993 Artikel)** über **Z, N, TT, H0, H0e, H0m, H0n3, OO-9 und G** (inkl. Dreischienengleisen H0/H0e & H0/H0m, `2L-DC` / `3L-AC`) + N-/H0-Kompatibilitätsmatrizen (28 + 136 Paare).
+  - **33 Gleissysteme (998 Artikel)** über **Z, N, TT, H0, H0e, H0m, H0n3, OO-9 und G** (inkl. Dreischienengleisen H0/H0e & H0/H0m, `2L-DC` / `3L-AC`) + N-/H0-Kompatibilitätsmatrizen (28 + 153 Paare).
   - **3 Vorbild-Kataloge (`de-rail`, `ch-at-rail`, `rail-plus`: 181 Baureihen)** mit Achsfolge, LüP, Vmax & SVG-Seitenansichten.
   - **3 Fahrzeugkataloge (2.885 Artikel**: 2× Spur N + 1× Märklin H0) mit Quellenregister und Feld-Provenienz.
   - Erste Digital-Referenzen (DB-H/V-Signalsystem, NMRA-DCC-Basis-CVs, Belegtmelder-Vorlagen).

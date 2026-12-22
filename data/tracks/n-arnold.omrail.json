@@ -1,0 +1,2764 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "n-arnold",
+  "name": "N – Arnold (Rapido / HN80xx)",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Arnold (Hornby)",
+  "scale": "N",
+  "scaleRatio": 160,
+  "gaugeMm": 9,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "trackSpacingMm": 30,
+  "railProfile": "Code 80 (Edelstahl 1,92 mm)",
+  "railCode": 80,
+  "railHeightMm": 1.92,
+  "buildHeightMm": 2.95,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Arnold-Schienenverbinder HN8029 (10 Stück); Isolierverbinder HN8030 (10 Stück)",
+  "features": [
+    "Klassisches Spur-N-Gleissystem (1:160, 9 mm) mit brüniertem Edelstahl-Profil Code 80 (1,92 mm) ohne Bettung",
+    "Geometrie identisch zwischen klassischem Arnold rapido (10xx–18xx) und Hornby-Arnold (HN80xx): Raster 222 / 111 / 57,5 mm, Parallelgleisabstand 30 mm",
+    "Radien R1 192 mm, R2 222 mm, R3 400 mm, R4 430 mm; Standardweichen 15° (111 mm, R4 430 mm) und Bogenweichen R1/R2 30°"
+  ],
+  "accessories": {
+    "turnoutDriveLeft": {
+      "article": "HN8019",
+      "name": "Elektrischer Weichenantrieb links"
+    },
+    "turnoutDriveRight": {
+      "article": "HN8020",
+      "name": "Elektrischer Weichenantrieb rechts"
+    },
+    "isolator": {
+      "article": "HN8030",
+      "name": "Isolier-Schienenverbinder (10 Stück je Packung)",
+      "packSize": 10
+    },
+    "feeder": {
+      "article": "HN8033",
+      "name": "Anschluss-Clip (Power-Clip)"
+    }
+  },
+  "sources": {
+    "src-manufacturer": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Arnold rapido / Hornby-Arnold Spur-N-Gleissystem (Katalog- und Produktangaben)",
+      "maker": "Arnold / Hornby International"
+    },
+    "src-derived": {
+      "type": "DERIVED",
+      "title": "Geometrisch abgeleitet aus den offiziellen Arnold-Rastermaßen (111 mm, R1–R4, 30 mm Gleisabstand)"
+    }
+  },
+  "items": [
+    {
+      "id": "n-arnold:HN8000",
+      "article": "HN8000",
+      "name": "Gerade 222 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 222
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 222,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 222,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 222,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1010"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8001",
+      "article": "HN8001",
+      "name": "Gerade 111 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 111
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1020"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8002",
+      "article": "HN8002",
+      "name": "Gerade 57,5 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 57.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 57.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 57.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 57.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1030"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8003",
+      "article": "HN8003",
+      "name": "Flexgleis 666 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 666
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 666,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 666,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 666,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 666,
+        "minRadiusMm": 192
+      },
+      "externalRefs": {
+        "replaces": "1110"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8024",
+      "article": "HN8024",
+      "name": "Ausgleichsgleis variabel 99–123 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 111
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "adjustable": {
+        "minLengthMm": 99,
+        "maxLengthMm": 123
+      },
+      "externalRefs": {
+        "replaces": "1121"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Teleskop-Ausgleichsgleis 99–123 mm; kanonische Länge 111 mm (Mittelmaß)."
+    },
+    {
+      "id": "n-arnold:HN8025",
+      "article": "HN8025",
+      "name": "Unterbrechergleis zweiseitig 111 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 111
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "ISOLATOR"
+      },
+      "externalRefs": {
+        "replaces": "1200"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8026",
+      "article": "HN8026",
+      "name": "Unterbrechergleis 57,5 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 57.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 57.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 57.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 57.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "ISOLATOR"
+      },
+      "externalRefs": {
+        "replaces": "1210"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8027",
+      "article": "HN8027",
+      "name": "Trenngleis einseitig 111 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 111
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "ISOLATOR"
+      },
+      "externalRefs": {
+        "replaces": "1220"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8031",
+      "article": "HN8031",
+      "name": "Entkupplungsgleis elektrisch 111 mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 111
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "UNCOUPLER",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "replaces": "1260"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8004",
+      "article": "HN8004",
+      "name": "Bogen R1 90° (192 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 192,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 192,
+            "y": 192,
+            "headingDeg": 90
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 301.592895,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 192
+                },
+                "radiusMm": 192,
+                "startDeg": -90,
+                "sweepDeg": 90
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1310"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8005",
+      "article": "HN8005",
+      "name": "Bogen R1 45° (192 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 192,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 135.764502,
+            "y": 56.235498,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 150.796447,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 192
+                },
+                "radiusMm": 192,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1320"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8006",
+      "article": "HN8006",
+      "name": "Bogen R1 15° (192 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 192,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 49.693257,
+            "y": 6.542241,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 50.265482,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 192
+                },
+                "radiusMm": 192,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1340"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8007",
+      "article": "HN8007",
+      "name": "Bogen R2 45° (222 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 222,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 156.977705,
+            "y": 65.022295,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 174.358392,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 222
+                },
+                "radiusMm": 222,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1420"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8008",
+      "article": "HN8008",
+      "name": "Bogen R2 15° (222 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 222,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 57.457828,
+            "y": 7.564467,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 58.119464,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 222
+                },
+                "radiusMm": 222,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1440"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8009",
+      "article": "HN8009",
+      "name": "Bogen R3 30° (400 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 400,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 53.589838,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 209.43951,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 400
+                },
+                "radiusMm": 400,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1530"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8010",
+      "article": "HN8010",
+      "name": "Bogen R3 15° (400 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 400,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 103.527618,
+            "y": 13.629669,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 104.719755,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 400
+                },
+                "radiusMm": 400,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1540"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8011",
+      "article": "HN8011",
+      "name": "Bogen R4 30° (430 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 430,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 215,
+            "y": 57.609076,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 225.147474,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 430
+                },
+                "radiusMm": 430,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1630"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8012",
+      "article": "HN8012",
+      "name": "Bogen R4 15° (430 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111.292189,
+            "y": 14.651895,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 430
+                },
+                "radiusMm": 430,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1640"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8013",
+      "article": "HN8013",
+      "name": "Weiche links 15° (111 mm, R4 430 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "n-arnold:HN8014",
+      "parametric": {
+        "lengthMm": 111,
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 111.292189,
+            "y": 14.651895,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 430
+                },
+                "radiusMm": 430,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED"
+      },
+      "externalRefs": {
+        "replaces": "1741"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Handweiche, elektrischer Antrieb HN8019 nachrüstbar."
+    },
+    {
+      "id": "n-arnold:HN8014",
+      "article": "HN8014",
+      "name": "Weiche rechts 15° (111 mm, R4 430 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "n-arnold:HN8013",
+      "parametric": {
+        "lengthMm": 111,
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 111.292189,
+            "y": -14.651895,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -430
+                },
+                "radiusMm": 430,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED"
+      },
+      "externalRefs": {
+        "replaces": "1742"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Handweiche, elektrischer Antrieb HN8020 nachrüstbar."
+    },
+    {
+      "id": "n-arnold:1746",
+      "article": "1746",
+      "name": "Elektroweiche links 15° (111 mm, R4 430 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "n-arnold:1747",
+      "parametric": {
+        "lengthMm": 111,
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 111.292189,
+            "y": 14.651895,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 430
+                },
+                "radiusMm": 430,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Klassisches Arnold-rapido-Programm mit eingebautem Magnetantrieb."
+    },
+    {
+      "id": "n-arnold:1747",
+      "article": "1747",
+      "name": "Elektroweiche rechts 15° (111 mm, R4 430 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "n-arnold:1746",
+      "parametric": {
+        "lengthMm": 111,
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 111.292189,
+            "y": -14.651895,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -430
+                },
+                "radiusMm": 430,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Klassisches Arnold-rapido-Programm mit eingebautem Magnetantrieb."
+    },
+    {
+      "id": "n-arnold:HN8015",
+      "article": "HN8015",
+      "name": "Bogenweiche links R1/R2 30°",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "n-arnold:HN8016",
+      "parametric": {
+        "radiusMm": 192,
+        "outerRadiusMm": 222,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 29.74236,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 96,
+            "y": 25.723122,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 116.238928,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 222
+                },
+                "radiusMm": 222,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 100.530965,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 192
+                },
+                "radiusMm": 192,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED"
+      },
+      "externalRefs": {
+        "replaces": "1761"
+      },
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Radien R1 (192 mm) / R2 (222 mm) und Winkel 30° laut Arnold-Katalog; beide Stränge vereinfacht als konzentrische Bögen ab Ursprung modelliert – bitte am Gleis prüfen."
+    },
+    {
+      "id": "n-arnold:HN8016",
+      "article": "HN8016",
+      "name": "Bogenweiche rechts R1/R2 30°",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "n-arnold:HN8015",
+      "parametric": {
+        "radiusMm": 192,
+        "outerRadiusMm": 222,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": -29.74236,
+            "headingDeg": -30
+          },
+          {
+            "id": "c",
+            "x": 96,
+            "y": -25.723122,
+            "headingDeg": -30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 116.238928,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -222
+                },
+                "radiusMm": 222,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 100.530965,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -192
+                },
+                "radiusMm": 192,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED"
+      },
+      "externalRefs": {
+        "replaces": "1762"
+      },
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Radien R1 (192 mm) / R2 (222 mm) und Winkel 30° laut Arnold-Katalog; beide Stränge vereinfacht als konzentrische Bögen ab Ursprung modelliert – bitte am Gleis prüfen."
+    },
+    {
+      "id": "n-arnold:1766",
+      "article": "1766",
+      "name": "Elektro-Bogenweiche links R1/R2 30°",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "n-arnold:1767",
+      "parametric": {
+        "radiusMm": 192,
+        "outerRadiusMm": 222,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 29.74236,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 96,
+            "y": 25.723122,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 116.238928,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 222
+                },
+                "radiusMm": 222,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 100.530965,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 192
+                },
+                "radiusMm": 192,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Radien R1 (192 mm) / R2 (222 mm) und Winkel 30° laut Arnold-Katalog; beide Stränge vereinfacht als konzentrische Bögen ab Ursprung modelliert – bitte am Gleis prüfen."
+    },
+    {
+      "id": "n-arnold:1767",
+      "article": "1767",
+      "name": "Elektro-Bogenweiche rechts R1/R2 30°",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "n-arnold:1766",
+      "parametric": {
+        "radiusMm": 192,
+        "outerRadiusMm": 222,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": -29.74236,
+            "headingDeg": -30
+          },
+          {
+            "id": "c",
+            "x": 96,
+            "y": -25.723122,
+            "headingDeg": -30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 116.238928,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -222
+                },
+                "radiusMm": 222,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 100.530965,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -192
+                },
+                "radiusMm": 192,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Radien R1 (192 mm) / R2 (222 mm) und Winkel 30° laut Arnold-Katalog; beide Stränge vereinfacht als konzentrische Bögen ab Ursprung modelliert – bitte am Gleis prüfen."
+    },
+    {
+      "id": "n-arnold:HN8017",
+      "article": "HN8017",
+      "name": "Doppelkreuzungsweiche 15° (111 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 111,
+        "angleDeg": 15,
+        "slipRadiusMm": 300
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.891117,
+            "y": -14.364457,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 109.108883,
+            "y": 14.364457,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.891117,
+                  "y": -14.364457
+                },
+                "end": {
+                  "x": 109.108883,
+                  "y": 14.364457
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 110.548318,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.004251,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.004251,
+                  "y": 300
+                },
+                "radiusMm": 300,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 93.649964,
+                  "y": 10.222252
+                },
+                "end": {
+                  "x": 109.108883,
+                  "y": 14.364457
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 110.548318,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.891117,
+                  "y": -14.364457
+                },
+                "end": {
+                  "x": 17.350036,
+                  "y": -10.222252
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 94.995749,
+                  "y": -300
+                },
+                "radiusMm": 300,
+                "startDeg": 105,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 94.995749,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED"
+      },
+      "externalRefs": {
+        "replaces": "1720"
+      },
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Länge 111 mm, Kreuzungswinkel 15° laut Arnold-Katalog; innere Bogenführung mit R 300 mm angenähert."
+    },
+    {
+      "id": "n-arnold:1721",
+      "article": "1721",
+      "name": "Elektro-Doppelkreuzungsweiche 15° (111 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 111,
+        "angleDeg": 15,
+        "slipRadiusMm": 300
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.891117,
+            "y": -14.364457,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 109.108883,
+            "y": 14.364457,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.891117,
+                  "y": -14.364457
+                },
+                "end": {
+                  "x": 109.108883,
+                  "y": 14.364457
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 110.548318,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.004251,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.004251,
+                  "y": 300
+                },
+                "radiusMm": 300,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 93.649964,
+                  "y": 10.222252
+                },
+                "end": {
+                  "x": 109.108883,
+                  "y": 14.364457
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 110.548318,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.891117,
+                  "y": -14.364457
+                },
+                "end": {
+                  "x": 17.350036,
+                  "y": -10.222252
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 94.995749,
+                  "y": -300
+                },
+                "radiusMm": 300,
+                "startDeg": 105,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 94.995749,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Länge 111 mm, Kreuzungswinkel 15° laut Arnold-Katalog; innere Bogenführung mit R 300 mm angenähert."
+    },
+    {
+      "id": "n-arnold:HN8018",
+      "article": "HN8018",
+      "name": "Dreiwegweiche 15° (111 mm, R4 430 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 111,
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 111.292189,
+            "y": 14.651895,
+            "headingDeg": 15
+          },
+          {
+            "id": "d",
+            "x": 111.292189,
+            "y": -14.651895,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 430
+                },
+                "radiusMm": 430,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -430
+                },
+                "radiusMm": 430,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "left",
+            "name": "Left",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED"
+      },
+      "externalRefs": {
+        "replaces": "1748"
+      },
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Länge 111 mm, R4 (430 mm) / 15° laut Arnold-Katalog; Abzweige symmetrisch als reine Kreisbögen ab Ursprung modelliert."
+    },
+    {
+      "id": "n-arnold:1749",
+      "article": "1749",
+      "name": "Elektro-Dreiwegweiche 15° (111 mm, R4 430 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 111,
+        "radiusMm": 430,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 111.292189,
+            "y": 14.651895,
+            "headingDeg": 15
+          },
+          {
+            "id": "d",
+            "x": 111.292189,
+            "y": -14.651895,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 430
+                },
+                "radiusMm": 430,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 112.573737,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -430
+                },
+                "radiusMm": 430,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "left",
+            "name": "Left",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Länge 111 mm, R4 (430 mm) / 15° laut Arnold-Katalog; Abzweige symmetrisch als reine Kreisbögen ab Ursprung modelliert."
+    },
+    {
+      "id": "n-arnold:HN8021",
+      "article": "HN8021",
+      "name": "Kreuzung 30° (115 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 115,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 115,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 7.703539,
+            "y": -28.75,
+            "headingDeg": 210
+          },
+          {
+            "id": "d",
+            "x": 107.296461,
+            "y": 28.75,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 115,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 7.703539,
+                  "y": -28.75
+                },
+                "end": {
+                  "x": 107.296461,
+                  "y": 28.75
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1855"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-arnold:HN8022",
+      "article": "HN8022",
+      "name": "Kreuzung 15° rechts (115 mm)",
+      "kind": "CROSSING",
+      "hand": "RIGHT",
+      "mirrorRef": "n-arnold:HN8023",
+      "parametric": {
+        "lengthMm": 115,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 115,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.959265,
+            "y": -14.882095,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 113.040735,
+            "y": 14.882095,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 115,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.959265,
+                  "y": -14.882095
+                },
+                "end": {
+                  "x": 113.040735,
+                  "y": 14.882095
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1854"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Ältere Arnold-Nummer 1854 wird teils mit 111 mm Länge genannt."
+    },
+    {
+      "id": "n-arnold:HN8023",
+      "article": "HN8023",
+      "name": "Kreuzung 15° links (115 mm)",
+      "kind": "CROSSING",
+      "hand": "LEFT",
+      "mirrorRef": "n-arnold:HN8022",
+      "parametric": {
+        "lengthMm": 115,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 115,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.959265,
+            "y": 14.882095,
+            "headingDeg": 165
+          },
+          {
+            "id": "d",
+            "x": 113.040735,
+            "y": -14.882095,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 115,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.959265,
+                  "y": 14.882095
+                },
+                "end": {
+                  "x": 113.040735,
+                  "y": -14.882095
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "replaces": "1853"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Ältere Arnold-Nummer 1853 wird teils mit 111 mm Länge genannt."
+    },
+    {
+      "id": "n-arnold:1810",
+      "article": "1810",
+      "name": "Prellbock mit Gleisstück 55 mm",
+      "kind": "BUFFER",
+      "parametric": {
+        "lengthMm": 55
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "a",
+            "lengthMm": 55,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 55,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

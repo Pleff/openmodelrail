@@ -170,9 +170,13 @@ Für diese Systeme fehlt jede Herstellerquelle mit Maßen (Grund Q für alle Art
 
 ### Arnold N (Gleissystem bis 1995, „HN“)
 
+> **Inzwischen angelegt:** Als gemeinsamer Katalog [`data/tracks/n-arnold.omrail.json`](../../data/tracks/n-arnold.omrail.json) (34 Artikel: `HN80xx` mit `externalRefs.replaces` auf die klassischen `10xx–18xx`-Nummern sowie elektrische Alt-Varianten `1721`, `1746`, `1747`, `1749`, `1766`, `1767` und Prellbock `1810`). Offen bleiben nur die Drehscheiben `6381`/`6388`, `6381A`, Kontaktgleise und einzelne Spezial-Ausgleichssets.
+
 8000, 8001, 8002 (Geraden 222/111/57,5 mm) · 8003 (Flexgleis) · 8004–8012 (Bögen R1–R4) · 8013, 8014 (Weichen) · 8015, 8016 (Bogenweichen 30°) · 8017 (DKW) · 8018 (Dreiwegweiche) · 8021, 8022, 8023 (Kreuzungen) · 8024 (Ausgleichsgleis) · 8025, 8026 (Trenngleise) · 8027, 8028 (Kontaktgleise) · 8031 (Entkupplungsgleis)
 
 ### Arnold N (ab 1995)
+
+> **Inzwischen angelegt:** Siehe [`data/tracks/n-arnold.omrail.json`](../../data/tracks/n-arnold.omrail.json) (34 Artikel). Offen bleiben nur `6381`, `6388` (Drehscheiben, Grund D), `6381A`, Kontaktgleise (`1230` als `HN8028` / `1220` als `HN8027` teils zugeordnet) und das Ausgleichssortiment `1800`.
 
 1010, 1020, 1030 (Geraden) · 1110 (Flexgleis) · 1200, 1210 (Trenngleise) · 1220, 1230 (Kontaktgleise) · 1260 (Entkupplungsgleis) · 1310, 1320, 1340, 1420, 1440, 1540, 1630, 1640 (Bögen R1–R4) · 1720L/R, 1721L/R (DKW) · 1741, 1742, 1746, 1747 (Weichen) · 1748, 1749 (Dreiwegweichen) · 1766 (Bogenweiche) · 1800A/B/C (Ausgleichsstücke) · 6381, 6388 (Drehscheibe, zusätzlich D) · 6381A (Übergangsgleis)
 

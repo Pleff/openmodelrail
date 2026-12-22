@@ -72,6 +72,7 @@ function canonicalScale(scale: string): string {
 const KIND_TO_SCHEMA: Record<string, string> = {
   "track-system": `${SCHEMA_BASE}track-system.schema.json`,
   "track-compatibility": `${SCHEMA_BASE}compatibility.schema.json`,
+  "track-backlog": `${SCHEMA_BASE}track-backlog.schema.json`,
   "prototype-catalog": `${SCHEMA_BASE}prototype-catalog.schema.json`,
   "vehicle-catalog": `${SCHEMA_BASE}vehicle-catalog.schema.json`,
   "digital-catalog": `${SCHEMA_BASE}digital-hardware.schema.json`,
@@ -90,6 +91,8 @@ export interface ValidationSummary {
   trackCatalogs: number;
   trackItems: number;
   compatibilityFiles: number;
+  trackBacklogFiles: number;
+  trackBacklogItems: number;
   prototypeCatalogs: number;
   prototypeItems: number;
   vehicleCatalogs: number;
@@ -182,6 +185,7 @@ export interface TrackItemDoc {
     extensionArticle?: string;
   };
   mirrorRef?: string;
+  externalRefs?: Record<string, string | string[]>;
   src?: string;
   gaugeMm?: number;
   powerSystem?: string;
@@ -2210,6 +2214,90 @@ export function checkLayout(
   }
 }
 
+export function checkTrackBacklog(
+  doc: Record<string, unknown>,
+  fileLabel: string,
+  trackCatalogMeta: Map<string, TrackCatalogMeta>,
+  catalogArticleLookup: Map<string, Set<string>>,
+  allTrackItemIds: Set<string>,
+  errors: ValidationIssue[]
+): void {
+  const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
+  const items = (doc.items as Array<{
+    catalogId: string;
+    article: string;
+    name: string;
+    scale: string;
+    gaugeMm: number;
+    status: "OPEN" | "BLOCKED" | "OUT_OF_SCOPE";
+    relatedRefs?: string[];
+    src?: string;
+  }>) ?? [];
+
+  const seen = new Set<string>();
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    const key = `${it.catalogId}:${it.article}`;
+    if (seen.has(key)) {
+      errors.push({
+        file: fileLabel,
+        severity: "error",
+        code: "E_DUPLICATE_BACKLOG_ITEM",
+        message: `items[${i}]: duplicate backlog entry '${key}'`,
+      });
+    }
+    seen.add(key);
+
+    if (it.src && !(it.src in sources)) {
+      errors.push({
+        file: fileLabel,
+        severity: "error",
+        code: "E_UNKNOWN_SRC",
+        message: `items[${i}] ('${key}'): unknown src '${it.src}'`,
+      });
+    }
+
+    for (const ref of it.relatedRefs ?? []) {
+      if (!allTrackItemIds.has(ref)) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_UNKNOWN_RELATED_REF",
+          message: `items[${i}] ('${key}'): unknown relatedRef '${ref}'`,
+        });
+      }
+    }
+
+    const meta = trackCatalogMeta.get(it.catalogId);
+    if (meta) {
+      if (canonicalScale(it.scale) !== canonicalScale(meta.scale)) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_BACKLOG_SCALE_MISMATCH",
+          message: `items[${i}] ('${key}'): scale '${it.scale}' does not match catalog '${it.catalogId}' scale '${meta.scale}'`,
+        });
+      }
+      if (Math.abs(it.gaugeMm - meta.gaugeMm) > GAUGE_TOLERANCE_MM) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_BACKLOG_GAUGE_MISMATCH",
+          message: `items[${i}] ('${key}'): gaugeMm ${it.gaugeMm} does not match catalog '${it.catalogId}' gaugeMm ${meta.gaugeMm}`,
+        });
+      }
+      if (it.status !== "OUT_OF_SCOPE" && catalogArticleLookup.get(it.catalogId)?.has(it.article)) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_BACKLOG_ALREADY_IN_CATALOG",
+          message: `items[${i}] ('${key}'): article already exists in track catalog '${it.catalogId}' and should be removed from the backlog`,
+        });
+      }
+    }
+  }
+}
+
 export function validateRepository(repoRoot: string): ValidationSummary {
   const specDir = path.join(repoRoot, "spec", "v0.1");
   const dataDir = path.join(repoRoot, "data");
@@ -2221,6 +2309,8 @@ export function validateRepository(repoRoot: string): ValidationSummary {
     trackCatalogs: 0,
     trackItems: 0,
     compatibilityFiles: 0,
+    trackBacklogFiles: 0,
+    trackBacklogItems: 0,
     prototypeCatalogs: 0,
     prototypeItems: 0,
     vehicleCatalogs: 0,
@@ -2234,6 +2324,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
 
   const trackCatalogIds = new Set<string>();
   const trackCatalogMeta = new Map<string, TrackCatalogMeta>();
+  const catalogArticleLookup = new Map<string, Set<string>>();
   const compatibilityPairs = new Map<string, CompatibilityPairInfo>();
   const catalogRevisions = new Map<string, string>();
   const catalogChecksums = new Map<string, string>();
@@ -2243,6 +2334,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   const allVehicleIds = new Set<string>();
   const allVehicleArticles = new Map<string, { gaugeMm?: number; catalogGaugeMm?: number; units?: Array<{ id?: string; gaugeMm?: number }> }>();
   const compatDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
+  const backlogDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const vehicleDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const layoutDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
 
@@ -2286,12 +2378,29 @@ export function validateRepository(repoRoot: string): ValidationSummary {
         if (typeof doc.revision === "string") catalogRevisions.set(cid, doc.revision);
         const ids = checkTrackCatalog(doc, rel, summary.errors, summary.warnings);
         for (const id of ids) allTrackItemIds.add(id);
-        for (const it of items) allTrackItems.set(it.id, it);
+        const articleSet = catalogArticleLookup.get(cid) ?? new Set<string>();
+        for (const it of items) {
+          allTrackItems.set(it.id, it);
+          articleSet.add(String(it.article));
+          if (it.externalRefs) {
+            for (const val of Object.values(it.externalRefs)) {
+              if (Array.isArray(val)) val.forEach((x) => articleSet.add(String(x)));
+              else if (typeof val === "string") articleSet.add(val);
+            }
+          }
+        }
+        catalogArticleLookup.set(cid, articleSet);
         break;
       }
       case "track-compatibility": {
         summary.compatibilityFiles++;
         compatDocs.push({ file: rel, doc });
+        break;
+      }
+      case "track-backlog": {
+        summary.trackBacklogFiles++;
+        summary.trackBacklogItems += (doc.items as unknown[]).length;
+        backlogDocs.push({ file: rel, doc });
         break;
       }
       case "prototype-catalog": {
@@ -2367,6 +2476,10 @@ export function validateRepository(repoRoot: string): ValidationSummary {
     }
   }
 
+  for (const { file, doc } of backlogDocs) {
+    checkTrackBacklog(doc, file, trackCatalogMeta, catalogArticleLookup, allTrackItemIds, summary.errors);
+  }
+
   for (const { file, doc } of vehicleDocs) {
     const vids = checkVehicleCatalog(doc, file, summary.errors, allPrototypeIds);
     for (const vid of vids) allVehicleIds.add(vid);
@@ -2406,6 +2519,7 @@ if (isMain) {
   console.log(`Files validated      : ${summary.files}`);
   console.log(`Track catalogs       : ${summary.trackCatalogs} (${summary.trackItems} items)`);
   console.log(`Compatibility files  : ${summary.compatibilityFiles}`);
+  console.log(`Track backlog files  : ${summary.trackBacklogFiles} (${summary.trackBacklogItems} items)`);
   console.log(`Prototype catalogs   : ${summary.prototypeCatalogs} (${summary.prototypeItems} prototypes)`);
   console.log(`Vehicle catalogs     : ${summary.vehicleCatalogs} (${summary.vehicleArticles} articles)`);
   console.log(`Digital catalogs     : ${summary.digitalCatalogs} (${summary.digitalItems} items)`);

@@ -37,6 +37,7 @@
       <button type="button" class="tab" role="tab" data-tab="prototypes" aria-selected="false" data-i18n="tabPrototypes">Vorbilder</button>
       <button type="button" class="tab" role="tab" data-tab="digital" aria-selected="false" data-i18n="tabDigital">Digital &amp; Signale</button>
       <button type="button" class="tab" role="tab" data-tab="layouts" aria-selected="false" data-i18n="tabLayouts">Anlagen</button>
+      <button type="button" class="tab" role="tab" data-tab="backlog" aria-selected="false" data-i18n="tabBacklog">Offene Artikel</button>
       <button type="button" class="tab" role="tab" data-tab="tools" aria-selected="false" data-i18n="tabTools">Prüfen &amp; Konvertieren</button>
       <button type="button" class="tab" role="tab" data-tab="docs" aria-selected="false" data-i18n="tabDocs">Format &amp; Doku</button>
       <button type="button" class="tab" role="tab" data-tab="api" aria-selected="false" data-i18n="tabApi">API &amp; KI</button>
@@ -106,6 +107,22 @@
         <span class="count-pill" id="layout-meta"></span>
       </div>
       <div id="layout-content"></div>
+    </section>
+
+    <!-- Track Backlog (Open Items) View -->
+    <section id="view-backlog" class="view" role="tabpanel" hidden>
+      <div class="filter-bar">
+        <input type="search" id="backlog-search" data-i18n-placeholder="searchBacklog" placeholder="Artikel, Name, Katalog oder fehlende Info suchen…" />
+        <select id="backlog-catalog-filter" aria-label="Catalog"></select>
+        <select id="backlog-reason-filter" aria-label="Reason"></select>
+        <select id="backlog-priority-filter" aria-label="Priority"></select>
+        <select id="backlog-status-filter" aria-label="Status"></select>
+        <span class="count-pill" id="backlog-count">0</span>
+      </div>
+      <div class="master-detail">
+        <div class="list-pane" id="backlog-list" role="listbox" aria-label="Open track articles"></div>
+        <div class="detail-pane" id="backlog-detail"></div>
+      </div>
     </section>
 
     <!-- Tools / Validator & Converter View -->

@@ -23,6 +23,9 @@ export interface ReportContext {
   catalog?: string;
   article?: string;
   itemName?: string;
+  scale?: string;
+  maker?: string;
+  initialComment?: string;
   fields?: ReportFieldOption[];
   initialField?: string;
 }
@@ -215,10 +218,17 @@ export function openReportModal(ctx: ReportContext): void {
   el<HTMLSelectElement>("rep-domain").value = ctx.domain;
   el<HTMLInputElement>("rep-catalog").value = ctx.catalog ?? "";
   el<HTMLInputElement>("rep-article").value = ctx.article ?? "";
+  el<HTMLInputElement>("rep-name").value = isMissing ? (ctx.itemName ?? "") : "";
+  el<HTMLInputElement>("rep-maker").value = isMissing ? (ctx.maker ?? "") : "";
+  if (isMissing && ctx.scale) {
+    const scaleSel = el<HTMLSelectElement>("rep-scale");
+    const hasOpt = Array.from(scaleSel.options).some((o) => o.value === ctx.scale);
+    scaleSel.value = hasOpt ? ctx.scale : "OTHER";
+  }
   el<HTMLTextAreaElement>("rep-proposed").value = "";
   el<HTMLInputElement>("rep-source-title").value = "";
   el<HTMLInputElement>("rep-source-url").value = "";
-  el<HTMLTextAreaElement>("rep-comment").value = "";
+  el<HTMLTextAreaElement>("rep-comment").value = ctx.initialComment ?? "";
   el<HTMLInputElement>("rep-field-custom").value = "";
   el<HTMLParagraphElement>("rep-feedback").hidden = true;
 

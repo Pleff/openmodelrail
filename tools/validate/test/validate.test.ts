@@ -7,6 +7,7 @@ import {
   checkDigitalCatalog,
   checkLayout,
   checkPrototypeCatalog,
+  checkTrackBacklog,
   checkTrackCatalog,
   checkTrackGeometry,
   checkVehicleCatalog,
@@ -27,6 +28,7 @@ test("all v0.1 JSON schemas compile cleanly", () => {
     "common",
     "track-system",
     "compatibility",
+    "track-backlog",
     "prototype-catalog",
     "vehicle-catalog",
     "digital-hardware",
@@ -47,10 +49,14 @@ test("all repository data files pass schema, semantic, and geometry validation",
     .map(file => JSON.parse(fs.readFileSync(path.join(trackDir, file), "utf8")));
   const systems = trackDocs.filter(doc => doc.kind === "track-system");
   const compatibility = trackDocs.filter(doc => doc.kind === "track-compatibility");
-  assert.ok(systems.length >= 11 && compatibility.length >= 2);
+  const backlogs = trackDocs.filter(doc => doc.kind === "track-backlog");
+  assert.ok(systems.length >= 11 && compatibility.length >= 2 && backlogs.length >= 1);
   assert.equal(summary.trackCatalogs, systems.length);
   assert.equal(summary.trackItems, systems.reduce((total, doc) => total + doc.items.length, 0));
   assert.equal(summary.compatibilityFiles, compatibility.length);
+  assert.equal(summary.trackBacklogFiles, backlogs.length);
+  assert.equal(summary.trackBacklogItems, backlogs.reduce((total, doc) => total + doc.items.length, 0));
+  assert.ok(summary.trackBacklogItems > 0);
   const catalogCount = (folder: string) => fs.readdirSync(path.join(REPO_ROOT, "data", folder))
     .filter(file => file.endsWith(".omrail.json")).length;
   assert.ok(summary.prototypeCatalogs >= 3 && summary.vehicleCatalogs >= 3);
@@ -3107,4 +3113,85 @@ test("TRANSFERTABLE schema & semantics and relaxed turntableSpec optional fields
   assert.ok(badErrs.some((e) => e.code === "E_TRANSFERTABLE_NO_EXITS"));
   assert.ok(badErrs.some((e) => e.code === "E_TURNTABLE_DIMENSIONS" && e.message.includes("bridgeLengthMm")));
   assert.ok(badErrs.some((e) => e.code === "E_TURNTABLE_DIMENSIONS" && e.message.includes("pitDiameterMm")));
+});
+
+test("track-backlog schema and semantic cross-checks", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const validBacklog = {
+    omrail: "0.1.0",
+    kind: "track-backlog",
+    id: "test-backlog",
+    name: "Test Backlog",
+    lang: "de",
+    items: [
+      {
+        catalogId: "n-test",
+        article: "100",
+        name: "Open item",
+        scale: "N",
+        gaugeMm: 9,
+        expectedKind: "TURNOUT",
+        status: "OPEN",
+        reason: "MISSING_GEOMETRY",
+        priority: "HIGH",
+        neededInfo: "Need exact angle and length.",
+        knownSpecs: { branchRadiusMm: 280 },
+        relatedRefs: ["n-test:1"],
+      },
+      {
+        catalogId: "h0-h0n3-planned",
+        maker: "Shinohara",
+        article: "D-1001R",
+        name: "Planned dual-gauge turnout",
+        scale: "H0",
+        gaugeMm: 16.5,
+        additionalGaugesMm: [10.5],
+        gaugeDesignation: "H0/H0n3",
+        status: "OPEN",
+        reason: "MISSING_SYSTEM",
+        priority: "HIGH",
+        neededInfo: "Create catalog and add geometry.",
+      },
+      {
+        catalogId: "n-test",
+        article: "999",
+        name: "Excluded motor",
+        scale: "N",
+        gaugeMm: 9,
+        status: "OUT_OF_SCOPE",
+        reason: "SET_OR_PART",
+        priority: "LOW",
+        neededInfo: "Accessory, not a track.",
+      },
+    ],
+  };
+  assert.equal(validateDocumentSchema(ajv, validBacklog, "backlog-ok.omrail.json").length, 0);
+
+  const meta = new Map<string, TrackCatalogMeta>([
+    ["n-test", { id: "n-test", scale: "N", scaleRatio: 160, gaugeMm: 9 }],
+  ]);
+  const lookup = new Map<string, Set<string>>([
+    ["n-test", new Set(["1", "OLD-1", "999"])],
+  ]);
+  const allIds = new Set<string>(["n-test:1"]);
+
+  const okErrs: ValidationIssue[] = [];
+  checkTrackBacklog(validBacklog, "backlog-ok.omrail.json", meta, lookup, allIds, okErrs);
+  assert.equal(okErrs.length, 0, JSON.stringify(okErrs));
+
+  const badBacklog = {
+    ...validBacklog,
+    items: [
+      { ...validBacklog.items[0], article: "1", relatedRefs: ["n-test:missing"] },
+      { ...validBacklog.items[0], article: "1", scale: "H0", gaugeMm: 16.5 },
+      { ...validBacklog.items[0], article: "OLD-1" },
+    ],
+  };
+  const badErrs: ValidationIssue[] = [];
+  checkTrackBacklog(badBacklog, "backlog-bad.omrail.json", meta, lookup, allIds, badErrs);
+  assert.ok(badErrs.some((e) => e.code === "E_DUPLICATE_BACKLOG_ITEM"));
+  assert.ok(badErrs.some((e) => e.code === "E_UNKNOWN_RELATED_REF"));
+  assert.ok(badErrs.some((e) => e.code === "E_BACKLOG_SCALE_MISMATCH"));
+  assert.ok(badErrs.some((e) => e.code === "E_BACKLOG_GAUGE_MISMATCH"));
+  assert.ok(badErrs.filter((e) => e.code === "E_BACKLOG_ALREADY_IN_CATALOG").length >= 2);
 });

@@ -340,3 +340,40 @@ Describes how two track systems connect (order-independent symmetric pairs):
   ]
 }
 ```
+
+---
+
+## Track Backlog (`track-backlog`)
+
+Schema: [`track-backlog.schema.json`](../../spec/v0.1/track-backlog.schema.json)
+
+Tracks known **missing, incomplete, blocked, or out-of-scope** track articles outside productive `track-system` catalogs, so catalogs remain 100% geometrically complete while contributors can work through open items systematically. Items that are already modeled with `"certainty": "ASSUMED"` belong in the catalog itself, not in `track-backlog`.
+
+`tools/validate` automatically cross-checks every backlog file against all `track-system` catalogs (rejecting duplicate `(catalogId, article)` keys, scale/gauge mismatches, dangling `relatedRefs`, and stale non-`OUT_OF_SCOPE` entries whose article is already present in a catalog).
+
+```json omrail-example
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-backlog.schema.json",
+  "omrail": "0.1.0",
+  "kind": "track-backlog",
+  "id": "example-backlog",
+  "name": "Example Track Backlog",
+  "lang": "en",
+  "license": "CC0-1.0",
+  "items": [
+    {
+      "catalogId": "n-tomix-finetrack",
+      "article": "1261",
+      "name": "Three-way turnout N-PRL541/280-15",
+      "scale": "N",
+      "gaugeMm": 9,
+      "expectedKind": "THREE_WAY",
+      "status": "OPEN",
+      "reason": "MISSING_GEOMETRY",
+      "priority": "HIGH",
+      "neededInfo": "Exact longitudinal offset between R541 and R280 diverging branches.",
+      "knownSpecs": { "branchRadiusMm": 541, "branchAngleDeg": 15 }
+    }
+  ]
+}
+```

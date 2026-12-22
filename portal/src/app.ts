@@ -58,6 +58,7 @@ interface ApiIndex {
   schemas: Record<string, string>;
   tracks: ApiIndexEntry[];
   compatibility: ApiIndexEntry[];
+  trackBacklog?: ApiIndexEntry[];
   prototypes?: ApiIndexEntry[];
   vehicles: ApiIndexEntry[];
   digital: ApiIndexEntry[];
@@ -122,8 +123,31 @@ interface SearchPrototype {
   certainty?: string;
 }
 
+interface SearchBacklogItem {
+  backlogId: string;
+  id: string;
+  catalogId: string;
+  maker?: string;
+  article: string;
+  name: string;
+  scale: string;
+  gaugeMm: number;
+  additionalGaugesMm?: number[];
+  gaugeDesignation?: string;
+  expectedKind?: string;
+  status: "OPEN" | "BLOCKED" | "OUT_OF_SCOPE";
+  reason: "MISSING_SOURCE" | "MISSING_GEOMETRY" | "MISSING_SYSTEM" | "SET_OR_PART" | "NEEDS_MEASUREMENT";
+  priority: "HIGH" | "MEDIUM" | "LOW";
+  neededInfo: string;
+  knownSpecs?: Record<string, string | number | boolean>;
+  relatedRefs?: string[];
+  origin?: string;
+  note?: string;
+}
+
 interface SearchIndex {
   tracks: SearchTrack[];
+  trackBacklog?: SearchBacklogItem[];
   prototypes: SearchPrototype[];
   vehicles: SearchVehicle[];
 }
@@ -318,7 +342,7 @@ interface VehicleCatalogDoc {
 const MAX_LIST = 250;
 let apiIndex: ApiIndex;
 let searchIndex: SearchIndex;
-type FieldDomain = "track" | "vehicle" | "prototype";
+type FieldDomain = "track" | "vehicle" | "prototype" | "backlog";
 
 const PARAMETRIC_FALLBACK_DESCS: Record<string, string> = {
   lengthMm: "Nominal track length along the centerline in millimeters.",
@@ -337,6 +361,7 @@ let fieldDescriptions: Record<FieldDomain, Record<string, string>> = {
   track: {},
   vehicle: {},
   prototype: {},
+  backlog: {},
 };
 
 function lookupFieldDesc(domain: FieldDomain | undefined, key: string): string | undefined {
@@ -428,6 +453,9 @@ let trackClearanceMode: ClearanceMode = "NONE";
 let selectedVehicleId: string | null = null;
 let loadedVehicleId: string | null = null;
 let selectedPrototypeId: string | null = null;
+let selectedBacklogId: string | null = null;
+let loadedBacklogId: string | null = null;
+let backlogStatusInitialized = false;
 let vehiclePreviewMode: "2d" | "3d" = "2d";
 let prototypePreviewMode: "2d" | "3d" = "2d";
 let activeVehicle3dDestroy: (() => void) | null = null;
@@ -523,6 +551,7 @@ function populateGlobalGaugeFilter(): void {
     ...apiIndex.tracks,
     ...apiIndex.vehicles,
     ...apiIndex.layouts,
+    ...(searchIndex.trackBacklog ?? []),
   ]);
   fillSelect("global-gauge-filter", t("allGauges"), opts);
   if (globalGaugeFilter && !opts.some((o) => o.value === globalGaugeFilter)) {
@@ -1977,6 +2006,7 @@ print(len(index["tracks"]), "track catalogs,", len(index["vehicles"]), "vehicle 
           <tr><th>Track catalogs</th><td class="mono">${apiIndex.tracks.length} (${apiIndex.tracks.reduce((a, b) => a + (b.itemCount ?? 0), 0)} items)</td></tr>
           <tr><th>Vehicle catalogs</th><td class="mono">${apiIndex.vehicles.length} (${apiIndex.vehicles.reduce((a, b) => a + (b.articleCount ?? 0), 0)} articles)</td></tr>
           <tr><th>Digital catalogs</th><td class="mono">${apiIndex.digital.length} (${apiIndex.digital.reduce((a, b) => a + (b.itemCount ?? 0), 0)} items)</td></tr>
+          <tr><th>Track backlog</th><td class="mono">${(apiIndex.trackBacklog ?? []).length} (${(searchIndex.trackBacklog ?? []).filter((b) => b.status === "OPEN").length} open / ${(searchIndex.trackBacklog ?? []).length} total)</td></tr>
           <tr><th>Layouts</th><td class="mono">${apiIndex.layouts.length}</td></tr>
         </tbody>
       </table>
@@ -2255,10 +2285,225 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
   }
 }
 
+const PRIORITY_RANK: Record<SearchBacklogItem["priority"], number> = {
+  HIGH: 0,
+  MEDIUM: 1,
+  LOW: 2,
+};
+
+function priorityPillClass(priority: SearchBacklogItem["priority"]): string {
+  if (priority === "HIGH") return "pill-err";
+  if (priority === "MEDIUM") return "pill-warn";
+  return "";
+}
+
+function statusPillClass(status: SearchBacklogItem["status"]): string {
+  if (status === "OPEN") return "pill-accent";
+  if (status === "BLOCKED") return "pill-warn";
+  return "";
+}
+
+function renderBacklogList(): SearchBacklogItem[] {
+  const q = (document.getElementById("backlog-search") as HTMLInputElement).value.trim().toLowerCase();
+  const cat = (document.getElementById("backlog-catalog-filter") as HTMLSelectElement).value;
+  const reason = (document.getElementById("backlog-reason-filter") as HTMLSelectElement).value;
+  const priority = (document.getElementById("backlog-priority-filter") as HTMLSelectElement).value;
+  const status = (document.getElementById("backlog-status-filter") as HTMLSelectElement).value;
+
+  const matches = (searchIndex.trackBacklog ?? [])
+    .filter((item) => {
+      if (!matchesGaugeFilter(item, globalGaugeFilter)) return false;
+      if (cat && item.catalogId !== cat) return false;
+      if (reason && item.reason !== reason) return false;
+      if (priority && item.priority !== priority) return false;
+      if (status && item.status !== status) return false;
+      if (!q) return true;
+      return (
+        item.article.toLowerCase().includes(q) ||
+        item.name.toLowerCase().includes(q) ||
+        item.catalogId.toLowerCase().includes(q) ||
+        item.neededInfo.toLowerCase().includes(q) ||
+        (item.maker?.toLowerCase().includes(q) ?? false)
+      );
+    })
+    .sort((a, b) => {
+      const pr = PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority];
+      if (pr !== 0) return pr;
+      const cr = a.catalogId.localeCompare(b.catalogId);
+      if (cr !== 0) return cr;
+      return a.article.localeCompare(b.article);
+    });
+
+  document.getElementById("backlog-count")!.textContent = String(matches.length);
+  const pane = document.getElementById("backlog-list")!;
+  if (matches.length === 0) {
+    pane.innerHTML = `<div class="empty-state">${esc(t("noResults"))}</div>`;
+    return matches;
+  }
+
+  const slice = matches.slice(0, MAX_LIST);
+  pane.innerHTML =
+    slice
+      .map((item) => {
+        const gaugeBadge = item.gaugeDesignation ?? resolveGaugeKeys(item).join("/");
+        return `<button type="button" class="list-item ${item.id === selectedBacklogId ? "selected" : ""}" data-id="${esc(item.id)}">
+          <div class="list-item-top">
+            <span class="list-article">${esc(item.article)}</span>
+            <span class="pill ${priorityPillClass(item.priority)}">${esc(t(`priority_${item.priority}`))}</span>
+          </div>
+          <div class="list-name">${esc(item.name)}</div>
+          <div class="list-meta">
+            <span>${esc(item.catalogId)}</span>
+            ${gaugeBadge ? `<span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(gaugeBadge)}</span>` : ""}
+            <span>${esc(t(`reason_${item.reason}`))}</span>
+            ${item.status !== "OPEN" ? `<span class="pill ${statusPillClass(item.status)}" style="padding:0 6px;font-size:10.5px">${esc(t(`status_${item.status}`))}</span>` : ""}
+          </div>
+        </button>`;
+      })
+      .join("") +
+    (matches.length > MAX_LIST
+      ? `<div class="list-truncated">${esc(t("truncatedHint", { n: MAX_LIST, total: matches.length }))}</div>`
+      : "");
+
+  pane.querySelectorAll<HTMLButtonElement>(".list-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedBacklogId = btn.dataset.id!;
+      pane.querySelectorAll(".list-item").forEach((el) => el.classList.remove("selected"));
+      btn.classList.add("selected");
+      showBacklogDetail(selectedBacklogId);
+    });
+  });
+
+  return matches;
+}
+
+function showBacklogDetail(itemId: string): void {
+  const pane = document.getElementById("backlog-detail")!;
+  const item = (searchIndex.trackBacklog ?? []).find((x) => x.id === itemId);
+  if (!item) {
+    loadedBacklogId = null;
+    pane.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
+    return;
+  }
+  loadedBacklogId = item.id;
+
+  const existingCat = apiIndex.tracks.find((c) => c.id === item.catalogId);
+  const gaugeText = [item.gaugeMm, ...(item.additionalGaugesMm ?? [])].join(" / ");
+  const scaleText = item.gaugeDesignation ?? item.scale;
+
+  const relatedHtml = item.relatedRefs?.length
+    ? item.relatedRefs
+        .map(
+          (ref) =>
+            `<button type="button" class="btn-link mono" data-jump-track="${esc(ref)}" style="margin-right:8px">${esc(ref)}</button>`
+        )
+        .join("")
+    : "";
+
+  const knownRows = item.knownSpecs
+    ? Object.entries(item.knownSpecs)
+        .map(([k, v]) => `<tr><th class="mono">${esc(k)}</th><td class="mono">${esc(v)}</td></tr>`)
+        .join("")
+    : "";
+
+  pane.innerHTML = `
+    <div class="detail-header">
+      <div>
+        <span class="pill pill-mono pill-accent">${esc(item.id)}</span>
+        <h2>${esc(item.name)}</h2>
+        <div class="pill-row">
+          <span class="pill ${statusPillClass(item.status)}">${esc(t(`status_${item.status}`))}</span>
+          <span class="pill ${priorityPillClass(item.priority)}">${esc(t(`priority_${item.priority}`))}</span>
+          <span class="pill">${esc(t(`reason_${item.reason}`))}</span>
+          ${item.expectedKind ? `<span class="pill pill-mono">${esc(item.expectedKind)}</span>` : ""}
+          ${!existingCat ? `<span class="pill pill-warn">${esc(t("backlogNewSystemBadge"))}</span>` : ""}
+        </div>
+      </div>
+      <div class="detail-actions">
+        <button type="button" class="btn btn-sm" id="btn-copy-backlog-json">${esc(t("copyJson"))}</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-contribute-backlog">${esc(t("backlogContribute"))}</button>
+      </div>
+    </div>
+
+    <div class="backlog-callout">
+      <div class="backlog-callout-title">${esc(t("backlogNeededInfo"))}</div>
+      <p>${esc(item.neededInfo)}</p>
+    </div>
+
+    <div class="section-block">
+      <h3>${esc(t("backlogMeta"))}</h3>
+      <table class="kv-table">
+        <tbody>
+          ${kvRow("catalogId", `${esc(item.catalogId)}${existingCat ? ` (${esc(existingCat.name)})` : ""}`, undefined, true, "backlog")}
+          ${kvRow("article", esc(item.article), undefined, true, "backlog")}
+          ${item.maker || existingCat?.maker ? kvRow("maker", esc(item.maker ?? existingCat?.maker ?? ""), undefined, false, "backlog") : ""}
+          ${kvRow("scale / gauge", `${esc(scaleText)}, ${esc(gaugeText)} mm`, undefined, true, "backlog")}
+          ${item.expectedKind ? kvRow("expectedKind", esc(item.expectedKind), undefined, true, "backlog") : ""}
+          ${kvRow("reason", `${esc(t(`reason_${item.reason}`))} <span class="mono" style="color:var(--muted);font-size:11.5px">(${esc(item.reason)})</span>`, undefined, false, "backlog")}
+          ${kvRow("priority", esc(t(`priority_${item.priority}`)), undefined, false, "backlog")}
+          ${kvRow("status", esc(t(`status_${item.status}`)), undefined, false, "backlog")}
+          ${relatedHtml ? kvRow("relatedRefs", relatedHtml, undefined, true, "backlog") : ""}
+          ${item.origin ? kvRow("origin", esc(item.origin), undefined, true, "backlog") : ""}
+          ${item.note ? kvRow("note", esc(item.note), undefined, false, "backlog") : ""}
+        </tbody>
+      </table>
+    </div>
+
+    ${
+      knownRows
+        ? `<div class="section-block">
+            <h3>${esc(t("backlogKnownSpecs"))}</h3>
+            <table class="kv-table"><tbody>${knownRows}</tbody></table>
+          </div>`
+        : ""
+    }
+
+    ${rawJsonBlock(item)}
+  `;
+
+  document.getElementById("btn-copy-backlog-json")?.addEventListener("click", async (e) => {
+    await navigator.clipboard.writeText(JSON.stringify(item, null, 2));
+    (e.currentTarget as HTMLButtonElement).textContent = t("copied");
+  });
+
+  document.getElementById("btn-contribute-backlog")?.addEventListener("click", () => {
+    openReportModal({
+      mode: "missing",
+      domain: "track",
+      catalog: item.catalogId,
+      article: item.article,
+      itemName: item.name,
+      scale: item.scale,
+      maker: item.maker ?? existingCat?.maker,
+      initialComment: `Backlog (${item.reason}): ${item.neededInfo}`,
+    });
+  });
+
+  pane.querySelectorAll<HTMLButtonElement>("[data-jump-track]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const ref = btn.dataset.jumpTrack!;
+      const target = searchIndex.tracks.find((x) => x.id === ref);
+      if (!target) return;
+      if (globalGaugeFilter && !matchesGaugeFilter(target, globalGaugeFilter)) {
+        globalGaugeFilter = "";
+        saveGaugeFilter("");
+        syncGlobalGaugeUi();
+        populateFilters();
+      }
+      selectedTrackId = target.id;
+      selectedTrackStateIdx = undefined;
+      switchToTab("tracks");
+      renderTrackList();
+      void showTrackDetail(target.catalogId, target.id);
+    });
+  });
+}
+
 function applyGlobalGaugeFilter(preferTurnout = false): void {
   populateFilters();
   const trackMatches = renderTrackList();
   const vehicleMatches = renderVehicleList();
+  const backlogMatches = renderBacklogList();
 
   if (!trackMatches.some((x) => x.id === selectedTrackId)) {
     const nextTrack =
@@ -2270,6 +2515,10 @@ function applyGlobalGaugeFilter(preferTurnout = false): void {
   if (!vehicleMatches.some((x) => x.id === selectedVehicleId)) {
     selectedVehicleId = vehicleMatches[0]?.id ?? null;
     renderVehicleList();
+  }
+  if (!backlogMatches.some((x) => x.id === selectedBacklogId)) {
+    selectedBacklogId = backlogMatches[0]?.id ?? null;
+    renderBacklogList();
   }
 
   const activeTab = getActiveTab();
@@ -2290,6 +2539,12 @@ function applyGlobalGaugeFilter(preferTurnout = false): void {
       destroyActive3d();
       loadedVehicleId = null;
       document.getElementById("vehicle-detail")!.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
+    }
+  } else if (activeTab === "backlog") {
+    if (selectedBacklogId) showBacklogDetail(selectedBacklogId);
+    else {
+      loadedBacklogId = null;
+      document.getElementById("backlog-detail")!.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
     }
   }
   if (activeTab === "layouts" || layoutsLoaded) {
@@ -2351,6 +2606,19 @@ function switchToTab(target: string): void {
   }
   if (target === "digital") void loadDigitalTab();
   if (target === "layouts") void loadLayoutsTab();
+  if (target === "backlog") {
+    const matches = renderBacklogList();
+    if (!matches.some((x) => x.id === selectedBacklogId)) {
+      selectedBacklogId = matches[0]?.id ?? null;
+      renderBacklogList();
+    }
+    if (selectedBacklogId) {
+      if (loadedBacklogId !== selectedBacklogId) showBacklogDetail(selectedBacklogId);
+    } else {
+      loadedBacklogId = null;
+      document.getElementById("backlog-detail")!.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
+    }
+  }
   if (target === "tools" && apiIndex) renderToolsTab({ fetchJson, getTrackCatalogUrls: () => apiIndex.tracks.map((c) => ({ id: c.id, url: c.url })) });
   if (target === "docs") renderDocsTab();
   if (target === "api") renderApiTab();
@@ -2424,6 +2692,44 @@ function populateFilters(): void {
     t("allEras"),
     uniqueSorted((searchIndex.prototypes ?? []).flatMap((p) => p.eras ?? [])).map((v) => ({ value: v, label: v }))
   );
+
+  const scopedBacklog = (searchIndex.trackBacklog ?? []).filter((b) => matchesGaugeFilter(b, globalGaugeFilter));
+  const backlogCatCounts = new Map<string, number>();
+  for (const b of scopedBacklog) {
+    backlogCatCounts.set(b.catalogId, (backlogCatCounts.get(b.catalogId) ?? 0) + 1);
+  }
+  fillSelect(
+    "backlog-catalog-filter",
+    t("allCatalogs"),
+    [...backlogCatCounts.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([cid, cnt]) => {
+        const meta = apiIndex.tracks.find((c) => c.id === cid);
+        return { value: cid, label: `${meta ? meta.name : cid} (${cnt})` };
+      })
+  );
+  fillSelect(
+    "backlog-reason-filter",
+    t("allReasons"),
+    (["MISSING_GEOMETRY", "MISSING_SYSTEM", "MISSING_SOURCE", "NEEDS_MEASUREMENT", "SET_OR_PART"] as const)
+      .filter((r) => scopedBacklog.some((b) => b.reason === r))
+      .map((r) => ({ value: r, label: t(`reason_${r}`) }))
+  );
+  fillSelect(
+    "backlog-priority-filter",
+    t("allPriorities"),
+    (["HIGH", "MEDIUM", "LOW"] as const).map((p) => ({ value: p, label: t(`priority_${p}`) }))
+  );
+  fillSelect(
+    "backlog-status-filter",
+    t("allStatuses"),
+    (["OPEN", "BLOCKED", "OUT_OF_SCOPE"] as const).map((s) => ({ value: s, label: t(`status_${s}`) }))
+  );
+  if (!backlogStatusInitialized) {
+    const statusSel = document.getElementById("backlog-status-filter") as HTMLSelectElement | null;
+    if (statusSel) statusSel.value = "OPEN";
+    backlogStatusInitialized = true;
+  }
 }
 
 async function init(): Promise<void> {
@@ -2440,6 +2746,7 @@ async function init(): Promise<void> {
         renderTrackList();
         renderVehicleList();
         renderPrototypeList();
+        renderBacklogList();
         const activeTab = getActiveTab();
         if (activeTab === "tracks") {
           const tItem = selectedTrackId ? searchIndex.tracks.find((x) => x.id === selectedTrackId) : undefined;
@@ -2452,6 +2759,9 @@ async function init(): Promise<void> {
         } else if (activeTab === "prototypes" && selectedPrototypeId) {
           const pItem = (searchIndex.prototypes ?? []).find((x) => x.id === selectedPrototypeId);
           if (pItem) void showPrototypeDetail(pItem.catalogId, pItem.id);
+        } else if (activeTab === "backlog") {
+          if (selectedBacklogId) showBacklogDetail(selectedBacklogId);
+          else document.getElementById("backlog-detail")!.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
         }
         if (layoutsLoaded) {
           void refreshLayoutsTab();
@@ -2507,6 +2817,23 @@ async function init(): Promise<void> {
     );
     ["prototype-search", "prototype-catalog-filter", "prototype-kind-filter", "prototype-traction-filter", "prototype-era-filter"].forEach(
       (id) => document.getElementById(id)?.addEventListener("input", renderPrototypeList)
+    );
+    ["backlog-search", "backlog-catalog-filter", "backlog-reason-filter", "backlog-priority-filter", "backlog-status-filter"].forEach(
+      (id) =>
+        document.getElementById(id)?.addEventListener("input", () => {
+          const matches = renderBacklogList();
+          if (getActiveTab() === "backlog") {
+            if (!matches.some((x) => x.id === selectedBacklogId)) {
+              selectedBacklogId = matches[0]?.id ?? null;
+              renderBacklogList();
+            }
+            if (selectedBacklogId) showBacklogDetail(selectedBacklogId);
+            else {
+              loadedBacklogId = null;
+              document.getElementById("backlog-detail")!.innerHTML = `<div class="empty-state">${esc(t("noResults"))}</div>`;
+            }
+          }
+        })
     );
     renderPrototypeList();
     applyGlobalGaugeFilter(true);

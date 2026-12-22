@@ -116,6 +116,7 @@ test("dist contains core portal, API, llms.txt, and schema files", () => {
     "schema/v0.1/common.schema.json",
     "schema/v0.1/track-system.schema.json",
     "schema/v0.1/compatibility.schema.json",
+    "schema/v0.1/track-backlog.schema.json",
     "schema/v0.1/prototype-catalog.schema.json",
     "schema/v0.1/vehicle-catalog.schema.json",
     "schema/v0.1/digital-hardware.schema.json",
@@ -164,7 +165,10 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   assert.equal(search.layouts.length, 2);
 
   const descs = JSON.parse(fs.readFileSync(path.join(DIST, "data/field-descriptions.json"), "utf8"));
+  assert.ok(Array.isArray(index.trackBacklog) && index.trackBacklog.length >= 1);
+  assert.ok(Array.isArray(search.trackBacklog) && search.trackBacklog.length > 0);
   assert.ok(typeof descs.track.mirrorRef === "string" && descs.track.mirrorRef.length > 0);
+  assert.ok(typeof descs.backlog.neededInfo === "string" && descs.backlog.neededInfo.length > 0);
   assert.ok(typeof descs.track.src === "string" && descs.track.src.length > 0);
   assert.ok(typeof descs.vehicle["digital.decoder"] === "string" && descs.vehicle["digital.decoder"].length > 0);
   assert.ok(typeof descs.vehicle["lighting.headlights"] === "string" && descs.vehicle["lighting.headlights"].length > 0);

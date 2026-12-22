@@ -35,11 +35,12 @@ function collectFiles(dir: string, suffix: string): string[] {
 
 type JsonSchema = Record<string, unknown>;
 
-function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "prototype", Record<string, string>> {
+function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "prototype" | "backlog", Record<string, string>> {
   const load = (name: string): JsonSchema =>
     JSON.parse(fs.readFileSync(path.join(specDir, name), "utf8")) as JsonSchema;
   const common = load("common.schema.json");
   const trackSchema = load("track-system.schema.json");
+  const backlogSchema = load("track-backlog.schema.json");
   const vehicleSchema = load("vehicle-catalog.schema.json");
   const protoSchema = load("prototype-catalog.schema.json");
 
@@ -129,7 +130,10 @@ function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "
   const prototype: Record<string, string> = {};
   walk(getDef(protoSchema, "prototypeItem"), protoSchema, prototype, "", 0);
 
-  return { track, vehicle, prototype };
+  const backlog: Record<string, string> = {};
+  walk(getDef(backlogSchema, "backlogTrackItem"), backlogSchema, backlog, "", 0);
+
+  return { track, vehicle, prototype, backlog };
 }
 
 function build(): void {
@@ -162,12 +166,14 @@ function build(): void {
   // 2. Copy data files into static API and assemble index + search index
   const tracks: Array<Record<string, unknown>> = [];
   const compatibility: Array<Record<string, unknown>> = [];
+  const trackBacklog: Array<Record<string, unknown>> = [];
   const prototypes: Array<Record<string, unknown>> = [];
   const vehicles: Array<Record<string, unknown>> = [];
   const digital: Array<Record<string, unknown>> = [];
   const layouts: Array<Record<string, unknown>> = [];
 
   const searchTracks: Array<Record<string, unknown>> = [];
+  const searchTrackBacklog: Array<Record<string, unknown>> = [];
   const searchPrototypes: Array<Record<string, unknown>> = [];
   const searchVehicles: Array<Record<string, unknown>> = [];
   const searchDigital: Array<Record<string, unknown>> = [];
@@ -236,6 +242,43 @@ function build(): void {
           url,
           sha256: hash,
         });
+        break;
+      }
+      case "track-backlog": {
+        const items = doc.items as Array<Record<string, unknown>>;
+        const openCount = items.filter((it) => it.status === "OPEN").length;
+        trackBacklog.push({
+          id: doc.id,
+          name: doc.name,
+          itemCount: items.length,
+          openCount,
+          bytes: buf.length,
+          url,
+          sha256: hash,
+        });
+        for (const it of items) {
+          searchTrackBacklog.push({
+            backlogId: doc.id,
+            id: `${it.catalogId}:${it.article}`,
+            catalogId: it.catalogId,
+            ...(typeof it.maker === "string" ? { maker: it.maker } : {}),
+            article: it.article,
+            name: it.name,
+            scale: it.scale,
+            gaugeMm: it.gaugeMm,
+            ...(Array.isArray(it.additionalGaugesMm) ? { additionalGaugesMm: it.additionalGaugesMm } : {}),
+            ...(typeof it.gaugeDesignation === "string" ? { gaugeDesignation: it.gaugeDesignation } : {}),
+            ...(typeof it.expectedKind === "string" ? { expectedKind: it.expectedKind } : {}),
+            status: it.status,
+            reason: it.reason,
+            priority: it.priority,
+            neededInfo: it.neededInfo,
+            ...(it.knownSpecs ? { knownSpecs: it.knownSpecs } : {}),
+            ...(Array.isArray(it.relatedRefs) ? { relatedRefs: it.relatedRefs } : {}),
+            ...(typeof it.origin === "string" ? { origin: it.origin } : {}),
+            ...(typeof it.note === "string" ? { note: it.note } : {}),
+          });
+        }
         break;
       }
       case "prototype-catalog": {
@@ -389,6 +432,7 @@ function build(): void {
     schemas,
     tracks,
     compatibility,
+    trackBacklog,
     prototypes,
     vehicles,
     digital,
@@ -399,6 +443,7 @@ function build(): void {
 
   const searchIndexObj = {
     tracks: searchTracks,
+    trackBacklog: searchTrackBacklog,
     prototypes: searchPrototypes,
     vehicles: searchVehicles,
     digital: searchDigital,
@@ -441,6 +486,9 @@ function build(): void {
     "## Track Systems",
     ...tracks.map((tr) => `- [${tr.name}](${tr.url}): ${tr.itemCount} items (${tr.scale}, ${tr.gaugeMm} mm)`),
     ...compatibility.map((c) => `- [Track Compatibility Matrix](${c.url}): ${c.pairCount} system pairs`),
+    "",
+    "## Track Backlog (Missing Articles)",
+    ...trackBacklog.map((b) => `- [${b.name}](${b.url}): ${b.itemCount} items (${b.openCount} open)`),
     "",
     "## Prototype Rolling Stock",
     ...prototypes.map((p) => `- [${p.name}](${p.url}): ${p.itemCount} prototypes`),

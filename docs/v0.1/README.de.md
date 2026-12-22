@@ -6,7 +6,7 @@
 Dieses Dokument bietet einen kompakten deutschen Einstieg in das offene Austauschformat **OpenModelRail (`omrail`) v0.1**. Die vollständigen Kapitel mit validierten JSON-Beispielen sind auf Englisch verfasst (damit internationale Entwickler und KI-Tools sie direkt nutzen können):
 
 * **[Englische Gesamtübersicht](README.md)** – Aufbau, IDs, Koordinatensystem, Mehrsprachigkeit, Quellen & Erweiterungen
-* **[1. Gleissysteme & Kompatibilität](tracks.md)** – Parametrische Maße, kanonische `ports`/`paths`/`states`, Bogenmathematik, Elektrik & Übergänge
+* **[1. Gleissysteme & Kompatibilität](tracks.md)** – Parametrische Maße, kanonische `ports`/`paths`/`states`, Bogenmathematik, Elektrik, Übergänge & offener Gleis-Backlog (`track-backlog`)
 * **[2. Rollendes Material](vehicles.md)** – Explizite `units[]`, feste Verbände (`fixedConsist`), Digitalfunktionen (`F0..F68` mit semantischer `role`), `physics` & Feld-Provenienz (`prov`)
 * **[3. Digital-Hardware & Signale](digital.md)** – Decoder & CVs (mit Bitmasken), Rückmelder, Signalsysteme & Zentralen
 * **[4. Anlagenaustausch](layouts.md)** – Profile (`topology`, `digital`, `rolling-stock`, `scenery`, `construction`), Höhenmodell (`levels`, `heightPoints`, `portHeightsMm`), Gruppen (`groups`), Verbindungen, Blöcke, Signale, Fahrstraßen, Züge & universelle Szenerie (`terrain` mit `contours`/`heightGrid`, `buildings`, `roads`, `areas`)

@@ -45,6 +45,11 @@ B(t) = (1-t)^3 * p0 + 3*(1-t)^2*t * p1 + 3*(1-t)*t^2 * p2 + t^3 * p3   (t in [0,
 * In SVG (Y-down), map directly to `M p0.x -p0.y C p1.x -p1.y, p2.x -p2.y, p3.x -p3.y`.
 * Arc length is verified numerically (64 uniform samples along `t ∈ [0, 1]`).
 
+### Curved & Staggered Turnouts
+Canonical geometry uses exact multi-segment paths (`line` + `arc`) whenever branches do not start at the same curve origin:
+* **Parallel-grid curved turnouts** (e.g. Piko A `55222`, Roco Line `42464`, Märklin Z `8568`, Rokuhan `R026`): the inner branch is an `arc` of radius `R_inner` from `(0, 0)`, while the outer branch prepends a straight lead `line` of length `outerLeadMm` (typically `trackSpacingMm = R_outer - R_inner`, e.g. `61.88 mm` or `25 mm`) followed by the same `R_inner` arc so both exits remain aligned on the parallel grid.
+* **Staggered three-way turnouts** (e.g. LGB `12360`): one curved branch starts at `(0, 0)` while the opposite branch prepends a straight lead `line` of `branchOffsetMm` (e.g. `75 mm`) before its `arc`, matching the physical offset of the two turnout frogs.
+
 ### Snapping Two Tracks Together
 To snap **port `a`** of track `T2` onto **port `b`** of an already placed track `T1`:
 1. Transform `T1.b` into world coordinates → `(wx, wy, wHeadingDeg)`.

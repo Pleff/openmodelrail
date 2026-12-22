@@ -1458,7 +1458,8 @@
       "parametric": {
         "radiusMm": 195,
         "outerRadiusMm": 220,
-        "angleDeg": 30
+        "angleDeg": 30,
+        "outerLeadMm": 25
       },
       "geometry": {
         "ports": [
@@ -1470,8 +1471,8 @@
           },
           {
             "id": "b",
-            "x": 110,
-            "y": 29.474411,
+            "x": 122.5,
+            "y": 26.125046,
             "headingDeg": 30
           },
           {
@@ -1486,15 +1487,26 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 115.191731,
+            "lengthMm": 127.101761,
             "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 25,
+                  "y": 0
+                }
+              },
               {
                 "type": "arc",
                 "center": {
-                  "x": 0,
-                  "y": 220
+                  "x": 25,
+                  "y": 195
                 },
-                "radiusMm": 220,
+                "radiusMm": 195,
                 "startDeg": -90,
                 "sweepDeg": 30
               }
@@ -1542,7 +1554,8 @@
         "driveAddresses": 1
       },
       "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "note": "Parallelraster-Bogenweiche 30°: Innenbogen R 195 mm, Außenast mit geradem Vorlaufstück 25 mm (25 mm Gerade am Stammgleis) + Bogen R 195 mm."
     },
     {
       "id": "z-maerklin:8569",
@@ -1554,7 +1567,8 @@
       "parametric": {
         "radiusMm": 195,
         "outerRadiusMm": 220,
-        "angleDeg": 30
+        "angleDeg": 30,
+        "outerLeadMm": 25
       },
       "geometry": {
         "ports": [
@@ -1566,8 +1580,8 @@
           },
           {
             "id": "b",
-            "x": 110,
-            "y": -29.474411,
+            "x": 122.5,
+            "y": -26.125046,
             "headingDeg": 330
           },
           {
@@ -1582,15 +1596,26 @@
             "id": "p0",
             "from": "a",
             "to": "b",
-            "lengthMm": 115.191731,
+            "lengthMm": 127.101761,
             "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 25,
+                  "y": 0
+                }
+              },
               {
                 "type": "arc",
                 "center": {
-                  "x": 0,
-                  "y": -220
+                  "x": 25,
+                  "y": -195
                 },
-                "radiusMm": 220,
+                "radiusMm": 195,
                 "startDeg": 90,
                 "sweepDeg": -30
               }
@@ -1638,7 +1663,8 @@
         "driveAddresses": 1
       },
       "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "note": "Parallelraster-Bogenweiche 30°: Innenbogen R 195 mm, Außenast mit geradem Vorlaufstück 25 mm (25 mm Gerade am Stammgleis) + Bogen R 195 mm."
     },
     {
       "id": "z-maerklin:8559",

@@ -1597,7 +1597,8 @@
       "parametric": {
         "lengthMm": 375,
         "radiusMm": 600,
-        "angleDeg": 30
+        "angleDeg": 30,
+        "branchOffsetMm": 75
       },
       "geometry": {
         "ports": [
@@ -1615,7 +1616,7 @@
           },
           {
             "id": "c",
-            "x": 300,
+            "x": 375,
             "y": 80.384758,
             "headingDeg": 30
           },
@@ -1650,12 +1651,23 @@
             "id": "p1",
             "from": "a",
             "to": "c",
-            "lengthMm": 314.159265,
+            "lengthMm": 389.159265,
             "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 75,
+                  "y": 0
+                }
+              },
               {
                 "type": "arc",
                 "center": {
-                  "x": 0,
+                  "x": 75,
                   "y": 600
                 },
                 "radiusMm": 600,
@@ -1713,7 +1725,7 @@
       },
       "src": "src-lgb",
       "certainty": "ASSUMED",
-      "note": "Stammgleis 375 mm, Abzweige beidseitig R1 600 mm / 30° (LGB) als reine Kreisbögen ab Ursprung modelliert."
+      "note": "Versetzte Dreiwegweiche: Stammgleis 375 mm, Abzweige R1 600 mm / 30° um 75 mm versetzt (rechter Zweig ab Ursprung, linker Zweig nach 75 mm Vorlauf bis x = 375 mm)."
     },
     {
       "id": "g-lgb:12260",

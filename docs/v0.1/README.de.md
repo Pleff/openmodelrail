@@ -26,4 +26,4 @@ Dieses Dokument bietet einen kompakten deutschen Einstieg in das offene Austausc
 
 Tipp: Im **[interaktiven OpenModelRail-Portal](https://pleff.github.io/openmodelrail/)** findest du unter **„Format & Doku“** eine grafische Darstellung des Koordinatensystems sowie alle Beispiele direkt zum Kopieren.
 
-> Alle ~377 Felder der 6 JSON-Schemas tragen zudem englische Inline-`description`s direkt in [`spec/v0.1/`](../../spec/v0.1/) und vollständige Feld-für-Feld-Referenztabellen in den jeweiligen Kapiteln – automatisch abgesichert durch einen Vollständigkeitstest in `tools/validate`.
+> Alle **> 600 Felder der 7 JSON-Schemas** (inkl. `prototype-catalog.schema.json`, Querschnitts-, NMRA-/NEM- und Mehrschienen-Feldern) tragen zudem englische Inline-`description`s direkt in [`spec/v0.1/`](../../spec/v0.1/) und vollständige Feld-für-Feld-Referenztabellen in den jeweiligen Kapiteln – automatisch abgesichert durch einen Vollständigkeitstest in `tools/validate`.

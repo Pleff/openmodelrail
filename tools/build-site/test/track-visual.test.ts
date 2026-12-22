@@ -25,9 +25,9 @@ function trackCatalogs() {
     .filter((c) => c.kind === "track-system");
 }
 
-test("Track Cross-Section & 3D Mesh: all 49 track catalogs resolve to valid SVG and finite 3D meshes", () => {
+test("Track Cross-Section & 3D Mesh: all 50 track catalogs resolve to valid SVG and finite 3D meshes", () => {
   const cats = trackCatalogs();
-  assert.equal(cats.length, 49);
+  assert.equal(cats.length, 50);
 
   for (const cat of cats) {
     const samples: any[] = [];
@@ -218,9 +218,9 @@ test("all TURNTABLE and TRANSFERTABLE items render valid 2D SVG and finite 3D me
   assert.ok(transferTables >= 3, `Expected >= 3 transfer tables, got ${transferTables}`);
 });
 
-test("railMaterial and railShape enums replace legacy railProfile across all 49 track catalogs", () => {
+test("railMaterial and railShape enums replace legacy railProfile across all 50 track catalogs", () => {
   const cats = trackCatalogs();
-  assert.equal(cats.length, 49);
+  assert.equal(cats.length, 50);
   const validMaterials = new Set(["NICKEL_SILVER", "BRASS", "STEEL"]);
   const validShapes = new Set(["VIGNOLES", "HOLLOW", "GROOVED"]);
   for (const cat of cats) {
@@ -249,7 +249,7 @@ test("railMaterial and railShape enums replace legacy railProfile across all 49 
 
 test("gauge-filter resolves canonical designations including narrow and dual gauges", () => {
   const cats = trackCatalogs();
-  assert.equal(cats.length, 49);
+  assert.equal(cats.length, 50);
   for (const cat of cats) {
     const keys = resolveGaugeKeys(cat);
     assert.ok(keys.length >= 1, `${cat.id}: expected at least one gauge key`);

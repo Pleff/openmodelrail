@@ -1,0 +1,1604 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "h0-micro-engineering-code83",
+  "name": "H0 – Micro Engineering Code 83",
+  "maker": "Micro Engineering",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "2L-DC",
+  "standard": "NMRA",
+  "railCode": 83,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 2.11,
+  "buildHeightMm": 4.1,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Micro Engineering 26-083 Schienenverbinder Code 83",
+  "features": [
+    "Hochdetailliertes US-Gleissystem nach NMRA Code 83 (2,11 mm) ohne Bettung",
+    "Feine Kleineisen und #5/#6-Weichen"
+  ],
+  "sources": {
+    "src-xtp-me-ho83": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei HO-MicroEngineering",
+      "date": "2026-12-22",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "HO-MicroEngineering.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "h0-micro-engineering-code83:14-706",
+      "article": "14-706",
+      "name": "#6 Code 83 RH",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 275.7678,
+        "radiusMm": 838.3016,
+        "angleDeg": 9.5272
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 275.7678,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 271.4244,
+            "y": -31.0642,
+            "headingDeg": 350.4728
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 275.7678,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.4846,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.4846,
+                  "y": 0
+                },
+                "end": {
+                  "x": 275.7678,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 273.691137,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.4846,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.4846,
+                  "y": -838.3016
+                },
+                "radiusMm": 838.3016,
+                "startDeg": 90,
+                "sweepDeg": -9.527
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 155.233879,
+                  "y": -11.562094
+                },
+                "end": {
+                  "x": 271.4244,
+                  "y": -31.0642
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-ho83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-micro-engineering-code83:14-705"
+    },
+    {
+      "id": "h0-micro-engineering-code83:14-705",
+      "article": "14-705",
+      "name": "#6 Code 83 LH",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 275.7678,
+        "radiusMm": 838.3016,
+        "angleDeg": 9.5272
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 275.7678,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 271.4244,
+            "y": 31.0642,
+            "headingDeg": 9.5272
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 275.7678,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.4846,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.4846,
+                  "y": 0
+                },
+                "end": {
+                  "x": 275.7678,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 273.691137,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.4846,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.4846,
+                  "y": 838.3016
+                },
+                "radiusMm": 838.3016,
+                "startDeg": -90,
+                "sweepDeg": 9.527
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 155.233879,
+                  "y": 11.562094
+                },
+                "end": {
+                  "x": 271.4244,
+                  "y": 31.0642
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-ho83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-micro-engineering-code83:14-706"
+    },
+    {
+      "id": "h0-micro-engineering-code83:14-710",
+      "article": "14-710",
+      "name": "#5A Code 83 LH Std Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 264.235133,
+        "radiusMm": 927.863118,
+        "angleDeg": 11.421
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 264.235133,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 261.148449,
+            "y": 30.67939,
+            "headingDeg": 11.421
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 264.235133,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 264.235133,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 263.601548,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.501059,
+                  "y": 927.863118
+                },
+                "radiusMm": 927.863118,
+                "startDeg": -90.000076,
+                "sweepDeg": 11.421152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 200.234579,
+                  "y": 18.373173
+                },
+                "end": {
+                  "x": 261.148449,
+                  "y": 30.67939
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-ho83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-micro-engineering-code83:14-711"
+    },
+    {
+      "id": "h0-micro-engineering-code83:14-711",
+      "article": "14-711",
+      "name": "#5A Code 83 RH Std Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 264.235133,
+        "radiusMm": 927.863118,
+        "angleDeg": 11.421
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 264.235133,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 261.148449,
+            "y": -30.67939,
+            "headingDeg": 348.579
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 264.235133,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 264.235133,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 263.603891,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.496157,
+                  "y": -927.863118
+                },
+                "radiusMm": 927.863118,
+                "startDeg": 89.999924,
+                "sweepDeg": -11.421152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 200.23209,
+                  "y": -18.373661
+                },
+                "end": {
+                  "x": 261.148449,
+                  "y": -30.67939
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-ho83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-micro-engineering-code83:14-710"
+    },
+    {
+      "id": "h0-micro-engineering-code83:14-712",
+      "article": "14-712",
+      "name": "#5B Code 83 LH Curved Diverging Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 235.181445,
+        "radiusMm": 662.33261,
+        "angleDeg": 16.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 235.181445,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 228.637236,
+            "y": 30.902351,
+            "headingDeg": 16.2
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 235.181445,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 28.007818,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 28.007818,
+                  "y": 0
+                },
+                "end": {
+                  "x": 235.181445,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 231.777713,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 28.007818,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 28.008707,
+                  "y": 662.33261
+                },
+                "radiusMm": 662.33261,
+                "startDeg": -90.000076,
+                "sweepDeg": 16.200152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 212.794458,
+                  "y": 26.299032
+                },
+                "end": {
+                  "x": 228.637236,
+                  "y": 30.902351
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-ho83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-micro-engineering-code83:14-713"
+    },
+    {
+      "id": "h0-micro-engineering-code83:14-713",
+      "article": "14-713",
+      "name": "#5B Code 83 RH Curved Diverging Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 235.181445,
+        "radiusMm": 662.33261,
+        "angleDeg": 16.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 235.181445,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 228.637236,
+            "y": -30.902351,
+            "headingDeg": 343.8
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 235.181445,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 28.007818,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 28.007818,
+                  "y": 0
+                },
+                "end": {
+                  "x": 235.181445,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 231.779323,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 28.007818,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 28.005202,
+                  "y": -662.33261
+                },
+                "radiusMm": 662.33261,
+                "startDeg": 89.999924,
+                "sweepDeg": -16.200152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 212.79264,
+                  "y": -26.299522
+                },
+                "end": {
+                  "x": 228.637236,
+                  "y": -30.902351
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-ho83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-micro-engineering-code83:14-712"
+    },
+    {
+      "id": "h0-micro-engineering-code83:14-714",
+      "article": "14-714",
+      "name": "#5C Code 83 LH Lead Trk Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 185.0136,
+        "radiusMm": 662.355648,
+        "angleDeg": 16.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 185.0136,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 228.559995,
+            "y": 30.903266,
+            "headingDeg": 16.2
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 185.0136,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 27.92415,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 27.92415,
+                  "y": 0
+                },
+                "end": {
+                  "x": 185.0136,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 231.700558,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 27.92415,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 27.925039,
+                  "y": 662.355648
+                },
+                "radiusMm": 662.355648,
+                "startDeg": -90.000076,
+                "sweepDeg": 16.200152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 212.717218,
+                  "y": 26.299947
+                },
+                "end": {
+                  "x": 228.559995,
+                  "y": 30.903266
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-ho83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-micro-engineering-code83:14-715"
+    },
+    {
+      "id": "h0-micro-engineering-code83:14-715",
+      "article": "14-715",
+      "name": "#5C Code 83 RH Lead Trk Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 185.0136,
+        "radiusMm": 662.355648,
+        "angleDeg": 16.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 185.0136,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 228.559995,
+            "y": -30.903266,
+            "headingDeg": 343.8
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 185.0136,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 27.92415,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 27.92415,
+                  "y": 0
+                },
+                "end": {
+                  "x": 185.0136,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 231.702167,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 27.92415,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 27.921534,
+                  "y": -662.355648
+                },
+                "radiusMm": 662.355648,
+                "startDeg": 89.999924,
+                "sweepDeg": -16.200152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 212.7154,
+                  "y": -26.300437
+                },
+                "end": {
+                  "x": 228.559995,
+                  "y": -30.903266
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-ho83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-micro-engineering-code83:14-714"
+    },
+    {
+      "id": "h0-micro-engineering-code83:14-716",
+      "article": "14-716",
+      "name": "#5D Code 83 LH Intermediate Trk Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 190.2206,
+        "radiusMm": 662.35547,
+        "angleDeg": 16.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 190.2206,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 234.267883,
+            "y": 30.903266,
+            "headingDeg": 16.2
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 190.2206,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 33.632089,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 33.632089,
+                  "y": 0
+                },
+                "end": {
+                  "x": 190.2206,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 237.408448,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 33.632089,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 33.632978,
+                  "y": 662.35547
+                },
+                "radiusMm": 662.35547,
+                "startDeg": -90.000076,
+                "sweepDeg": 16.200152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 218.425107,
+                  "y": 26.29994
+                },
+                "end": {
+                  "x": 234.267883,
+                  "y": 30.903266
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-ho83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-micro-engineering-code83:14-717"
+    },
+    {
+      "id": "h0-micro-engineering-code83:14-717",
+      "article": "14-717",
+      "name": "#5D Code 83 RH Intermediate Trk Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 190.2206,
+        "radiusMm": 662.35547,
+        "angleDeg": 16.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 190.2206,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 234.267883,
+            "y": -30.903266,
+            "headingDeg": 343.8
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 190.2206,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 33.632089,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 33.632089,
+                  "y": 0
+                },
+                "end": {
+                  "x": 190.2206,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 237.410057,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 33.632089,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 33.629473,
+                  "y": -662.35547
+                },
+                "radiusMm": 662.35547,
+                "startDeg": 89.999924,
+                "sweepDeg": -16.200152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 218.423289,
+                  "y": -26.30043
+                },
+                "end": {
+                  "x": 234.267883,
+                  "y": -30.903266
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-ho83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-micro-engineering-code83:14-716"
+    },
+    {
+      "id": "h0-micro-engineering-code83:14-718",
+      "article": "14-718",
+      "name": "#5E Code 83 LH Last Trk Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 240.6396,
+        "radiusMm": 662.355444,
+        "angleDeg": 16.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 240.6396,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 234.415279,
+            "y": 30.903266,
+            "headingDeg": 16.2
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 240.6396,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 33.779485,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 33.779485,
+                  "y": 0
+                },
+                "end": {
+                  "x": 240.6396,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 237.555844,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 33.779485,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 33.780374,
+                  "y": 662.355444
+                },
+                "radiusMm": 662.355444,
+                "startDeg": -90.000076,
+                "sweepDeg": 16.200152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 218.572496,
+                  "y": 26.299939
+                },
+                "end": {
+                  "x": 234.415279,
+                  "y": 30.903266
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-ho83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-micro-engineering-code83:14-719"
+    },
+    {
+      "id": "h0-micro-engineering-code83:14-719",
+      "article": "14-719",
+      "name": "#5E Code 83 RH Last Trk Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 240.6396,
+        "radiusMm": 662.355444,
+        "angleDeg": 16.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 240.6396,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 234.415279,
+            "y": -30.903266,
+            "headingDeg": 343.8
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 240.6396,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 33.779485,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 33.779485,
+                  "y": 0
+                },
+                "end": {
+                  "x": 240.6396,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 237.557453,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 33.779485,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 33.776869,
+                  "y": -662.355444
+                },
+                "radiusMm": 662.355444,
+                "startDeg": 89.999924,
+                "sweepDeg": -16.200152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 218.570678,
+                  "y": -26.300429
+                },
+                "end": {
+                  "x": 234.415279,
+                  "y": -30.903266
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-ho83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-micro-engineering-code83:14-718"
+    }
+  ]
+}

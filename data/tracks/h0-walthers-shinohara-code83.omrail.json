@@ -1,0 +1,4025 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "h0-walthers-shinohara-code83",
+  "name": "H0 – Walthers / Shinohara Code 83",
+  "maker": "Walthers / Shinohara",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "2L-DC",
+  "standard": "NMRA",
+  "railCode": 83,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 2.11,
+  "buildHeightMm": 4.1,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Walthers Code 83 Neusilber-Schienenverbinder",
+  "features": [
+    "US-Standardprogramm Walthers / Shinohara DCC-Friendly Code 83 (2,11 mm) ohne Bettung",
+    "Umfangreiches NMRA-Weichenprogramm (#4 bis #10, Y-Weichen, Bogenweichen, DKW, Kreuzungen)"
+  ],
+  "sources": {
+    "src-xtp-walthers83": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei HO-Walthers DCC Code 83",
+      "date": "2026-12-22",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "HO-Walthers_DCC_Code_83.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "h0-walthers-shinohara-code83:948-83013",
+      "article": "948-83013",
+      "name": "#4 Left Hand Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 222.300013,
+        "radiusMm": 515.001764,
+        "angleDeg": 14.036137
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 222.300013,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 222.300013,
+            "y": 35.59998,
+            "headingDeg": 14.036137
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 222.300013,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 222.300013,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 226.047777,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 515.001764
+                },
+                "radiusMm": 515.001764,
+                "startDeg": -90,
+                "sweepDeg": 14.036137
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 141.405178,
+                  "y": 15.376423
+                },
+                "end": {
+                  "x": 222.300013,
+                  "y": 35.59998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:948-83014"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83014",
+      "article": "948-83014",
+      "name": "#4 Right Hand Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 222.300013,
+        "radiusMm": 515.001764,
+        "angleDeg": 14.036137
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 222.300013,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 222.300013,
+            "y": -35.59998,
+            "headingDeg": 345.963863
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 222.300013,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 222.300013,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 226.047777,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -515.001764
+                },
+                "radiusMm": 515.001764,
+                "startDeg": 90,
+                "sweepDeg": -14.036137
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 141.405178,
+                  "y": -15.376423
+                },
+                "end": {
+                  "x": 222.300013,
+                  "y": -35.59998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:948-83013"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83015",
+      "article": "948-83015",
+      "name": "#5 Left Hand Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 254.799998,
+        "radiusMm": 610.42997,
+        "angleDeg": 11.32334
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254.799998,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 254.799998,
+            "y": 35.59998,
+            "headingDeg": 11.32334
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254.799998,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254.799998,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 257.935102,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 610.42997
+                },
+                "radiusMm": 610.42997,
+                "startDeg": -90,
+                "sweepDeg": 11.32334
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 136.355074,
+                  "y": 11.882171
+                },
+                "end": {
+                  "x": 254.799998,
+                  "y": 35.59998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:948-83016"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83016",
+      "article": "948-83016",
+      "name": "#5 Right Hand Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 254.799998,
+        "radiusMm": 610.42997,
+        "angleDeg": 11.32334
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254.799998,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 254.799998,
+            "y": -35.59998,
+            "headingDeg": 348.67666
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254.799998,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254.799998,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 257.935102,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -610.42997
+                },
+                "radiusMm": 610.42997,
+                "startDeg": 90,
+                "sweepDeg": -11.32334
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 136.355074,
+                  "y": -11.882171
+                },
+                "end": {
+                  "x": 254.799998,
+                  "y": -35.59998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:948-83015"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83017",
+      "article": "948-83017",
+      "name": "#6 Left Hand Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 287.304582,
+        "radiusMm": 691.196433,
+        "angleDeg": 9.46234
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 287.304582,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 287.304582,
+            "y": 35.59998,
+            "headingDeg": 9.46234
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 287.304582,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 287.304582,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 289.990773,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 691.196433
+                },
+                "radiusMm": 691.196433,
+                "startDeg": -90,
+                "sweepDeg": 9.46234
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 130.132049,
+                  "y": 9.404502
+                },
+                "end": {
+                  "x": 287.304582,
+                  "y": 35.59998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:948-83018"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83018",
+      "article": "948-83018",
+      "name": "#6 Right Hand Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 287.304582,
+        "radiusMm": 691.196433,
+        "angleDeg": 9.46234
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 287.304582,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 287.304582,
+            "y": -35.59998,
+            "headingDeg": 350.53766
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 287.304582,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 287.304582,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 289.990773,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -691.196433
+                },
+                "radiusMm": 691.196433,
+                "startDeg": 90,
+                "sweepDeg": -9.46234
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 130.132049,
+                  "y": -9.404502
+                },
+                "end": {
+                  "x": 287.304582,
+                  "y": -35.59998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:948-83017"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83019",
+      "article": "948-83019",
+      "name": "#8 Left Hand Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 352.100007,
+        "radiusMm": 815.967278,
+        "angleDeg": 7.125015
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 352.100007,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 352.100007,
+            "y": 35.59998,
+            "headingDeg": 7.125015
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 352.100007,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 352.100007,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 354.185426,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 815.967278
+                },
+                "radiusMm": 815.967278,
+                "startDeg": -90,
+                "sweepDeg": 7.125015
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 117.708096,
+                  "y": 6.301003
+                },
+                "end": {
+                  "x": 352.100007,
+                  "y": 35.59998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:948-83020"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83020",
+      "article": "948-83020",
+      "name": "#8 Right Hand Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 352.100007,
+        "radiusMm": 815.967278,
+        "angleDeg": 7.125015
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 352.100007,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 352.100007,
+            "y": -35.59998,
+            "headingDeg": 352.874985
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 352.100007,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 352.100007,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 354.185426,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -815.967278
+                },
+                "radiusMm": 815.967278,
+                "startDeg": 90,
+                "sweepDeg": -7.125015
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 117.708096,
+                  "y": -6.301003
+                },
+                "end": {
+                  "x": 352.100007,
+                  "y": -35.59998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:948-83019"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83021",
+      "article": "948-83021",
+      "name": "#10 Left Hand Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 425.721755,
+        "radiusMm": 964.271986,
+        "angleDeg": 5.61794
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 425.721755,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 425.721755,
+            "y": 35.59998,
+            "headingDeg": 5.61794
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 425.721755,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 425.721755,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 427.392644,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 964.271986
+                },
+                "radiusMm": 964.271986,
+                "startDeg": -90,
+                "sweepDeg": 5.61794
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 110.896781,
+                  "y": 4.631588
+                },
+                "end": {
+                  "x": 425.721755,
+                  "y": 35.59998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:948-83022"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83022",
+      "article": "948-83022",
+      "name": "#10 Right Hand Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 425.721755,
+        "radiusMm": 964.271986,
+        "angleDeg": 5.61794
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 425.721755,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 425.721755,
+            "y": -35.59998,
+            "headingDeg": 354.38206
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 425.721755,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 425.721755,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 427.392644,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -964.271986
+                },
+                "radiusMm": 964.271986,
+                "startDeg": 90,
+                "sweepDeg": -5.61794
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 110.896781,
+                  "y": -4.631588
+                },
+                "end": {
+                  "x": 425.721755,
+                  "y": -35.59998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:948-83021"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83051",
+      "article": "948-83051",
+      "name": "#6 Double Crossover",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 476.639992,
+        "angleDeg": 0
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 476.639992,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": 50.8,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 476.639992,
+            "y": 50.8,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 476.639992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 30.128362,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 30.128362,
+                  "y": 0
+                },
+                "end": {
+                  "x": 446.511629,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 446.511629,
+                  "y": 0
+                },
+                "end": {
+                  "x": 476.639992,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 476.639992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 50.8
+                },
+                "end": {
+                  "x": 30.128362,
+                  "y": 50.8
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 30.128362,
+                  "y": 50.8
+                },
+                "end": {
+                  "x": 446.511629,
+                  "y": 50.8
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 446.511629,
+                  "y": 50.8
+                },
+                "end": {
+                  "x": 476.639992,
+                  "y": 50.8
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 480.737668,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 30.128362,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 30.128362,
+                  "y": 860.56437
+                },
+                "radiusMm": 860.56437,
+                "startDeg": -90,
+                "sweepDeg": 12.899117
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 222.236538,
+                  "y": 21.716644
+                },
+                "end": {
+                  "x": 254.403454,
+                  "y": 29.083356
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 446.511629,
+                  "y": -809.76437
+                },
+                "radiusMm": 860.56437,
+                "startDeg": -257.100883,
+                "sweepDeg": -12.899117
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 446.511629,
+                  "y": 50.8
+                },
+                "end": {
+                  "x": 476.639992,
+                  "y": 50.8
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "b",
+            "to": "c",
+            "lengthMm": 480.737668,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 476.639992,
+                  "y": 0
+                },
+                "end": {
+                  "x": 446.511629,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 446.511629,
+                  "y": 860.56437
+                },
+                "radiusMm": 860.56437,
+                "startDeg": -90,
+                "sweepDeg": -12.899117
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 254.403454,
+                  "y": 21.716644
+                },
+                "end": {
+                  "x": 222.236538,
+                  "y": 29.083356
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 30.128362,
+                  "y": -809.76437
+                },
+                "radiusMm": 860.56437,
+                "startDeg": 77.100883,
+                "sweepDeg": 12.899117
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 30.128362,
+                  "y": 50.8
+                },
+                "end": {
+                  "x": 0,
+                  "y": 50.8
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "b-c",
+            "name": "b to c",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83073",
+      "article": "948-83073",
+      "name": "#5 Left Hand Crossover",
+      "kind": "SINGLE_SLIP",
+      "parametric": {
+        "lengthMm": 254.799998,
+        "angleDeg": 0
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254.799998,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 151.200002,
+            "y": 51,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 406.000001,
+            "y": 51,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254.799998,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.575938,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 29.575938,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254.799998,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 254.799999,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 151.200002,
+                  "y": 51
+                },
+                "end": {
+                  "x": 376.424063,
+                  "y": 51
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 376.424063,
+                  "y": 51
+                },
+                "end": {
+                  "x": 406.000001,
+                  "y": 51
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 410.940993,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.575938,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 29.575938,
+                  "y": 597.135483
+                },
+                "radiusMm": 597.135483,
+                "startDeg": -90,
+                "sweepDeg": 15.294092
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 187.084513,
+                  "y": 21.147786
+                },
+                "end": {
+                  "x": 218.915488,
+                  "y": 29.852214
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 376.424063,
+                  "y": -546.135484
+                },
+                "radiusMm": 597.135483,
+                "startDeg": -254.705908,
+                "sweepDeg": -15.294092
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 376.424063,
+                  "y": 51
+                },
+                "end": {
+                  "x": 406.000001,
+                  "y": 51
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "slip",
+            "name": "Slip route",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "p0",
+            "name": "Route 1",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "p1",
+            "name": "Route 2",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83074",
+      "article": "948-83074",
+      "name": "#5 Right Hand Crossover",
+      "kind": "SINGLE_SLIP",
+      "parametric": {
+        "lengthMm": 254.799998,
+        "angleDeg": 0
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254.799998,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 151.200002,
+            "y": -51,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 406.000001,
+            "y": -51,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254.799998,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.575938,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 29.575938,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254.799998,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 254.799999,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 151.200002,
+                  "y": -51
+                },
+                "end": {
+                  "x": 376.424063,
+                  "y": -51
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 376.424063,
+                  "y": -51
+                },
+                "end": {
+                  "x": 406.000001,
+                  "y": -51
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 410.940993,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.575938,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 29.575938,
+                  "y": -597.135483
+                },
+                "radiusMm": 597.135483,
+                "startDeg": 90,
+                "sweepDeg": -15.294092
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 187.084513,
+                  "y": -21.147786
+                },
+                "end": {
+                  "x": 218.915488,
+                  "y": -29.852214
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 376.424063,
+                  "y": 546.135484
+                },
+                "radiusMm": 597.135483,
+                "startDeg": -105.294092,
+                "sweepDeg": 15.294092
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 376.424063,
+                  "y": -51
+                },
+                "end": {
+                  "x": 406.000001,
+                  "y": -51
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "slip",
+            "name": "Slip route",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "p0",
+            "name": "Route 1",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "p1",
+            "name": "Route 2",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83075",
+      "article": "948-83075",
+      "name": "#6 Left Hand Crossover",
+      "kind": "SINGLE_SLIP",
+      "parametric": {
+        "lengthMm": 287.304582,
+        "angleDeg": 0
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 287.304582,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 188.12543,
+            "y": 51,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 475.430012,
+            "y": 51,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 287.304582,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 30.120717,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 30.120717,
+                  "y": 0
+                },
+                "end": {
+                  "x": 287.304582,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 287.304582,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 188.12543,
+                  "y": 51
+                },
+                "end": {
+                  "x": 445.309295,
+                  "y": 51
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 445.309295,
+                  "y": 51
+                },
+                "end": {
+                  "x": 475.430012,
+                  "y": 51
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 479.539981,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 30.120717,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 30.120717,
+                  "y": 855.675327
+                },
+                "radiusMm": 855.675327,
+                "startDeg": -90,
+                "sweepDeg": 12.93321
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 221.633745,
+                  "y": 21.707094
+                },
+                "end": {
+                  "x": 253.796267,
+                  "y": 29.092906
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 445.309295,
+                  "y": -804.875327
+                },
+                "radiusMm": 855.675327,
+                "startDeg": -257.06679,
+                "sweepDeg": -12.93321
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 445.309295,
+                  "y": 50.8
+                },
+                "end": {
+                  "x": 475.430012,
+                  "y": 51
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "slip",
+            "name": "Slip route",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "p0",
+            "name": "Route 1",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "p1",
+            "name": "Route 2",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83076",
+      "article": "948-83076",
+      "name": "#6 Right Hand Crossover",
+      "kind": "SINGLE_SLIP",
+      "parametric": {
+        "lengthMm": 287.304582,
+        "angleDeg": 0
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 287.304582,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 188.12543,
+            "y": -51,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 475.430012,
+            "y": -51,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 287.304582,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 30.120717,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 30.120717,
+                  "y": 0
+                },
+                "end": {
+                  "x": 287.304582,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 287.304582,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 188.12543,
+                  "y": -51
+                },
+                "end": {
+                  "x": 445.309295,
+                  "y": -51
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 445.309295,
+                  "y": -51
+                },
+                "end": {
+                  "x": 475.430012,
+                  "y": -51
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 479.539981,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 30.120717,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 30.120717,
+                  "y": -855.675327
+                },
+                "radiusMm": 855.675327,
+                "startDeg": 90,
+                "sweepDeg": -12.93321
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 221.633745,
+                  "y": -21.707094
+                },
+                "end": {
+                  "x": 253.796267,
+                  "y": -29.092906
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 445.309295,
+                  "y": 804.875327
+                },
+                "radiusMm": 855.675327,
+                "startDeg": -102.93321,
+                "sweepDeg": 12.93321
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 445.309295,
+                  "y": -50.8
+                },
+                "end": {
+                  "x": 475.430012,
+                  "y": -51
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "slip",
+            "name": "Slip route",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "p0",
+            "name": "Route 1",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "p1",
+            "name": "Route 2",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:849-83061",
+      "article": "849-83061",
+      "name": "20-24 Left Hand Curve Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "radiusMm": 423.384396,
+        "angleDeg": 40.35654,
+        "outerRadiusMm": 558.644831,
+        "outerAngleDeg": 35.897141
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 357.418259,
+            "y": 115.774114,
+            "headingDeg": 35.896607
+          },
+          {
+            "id": "c",
+            "x": 339.675368,
+            "y": 142.404998,
+            "headingDeg": 40.35654
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 383.003687,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.505047,
+                  "y": 558.644831
+                },
+                "radiusMm": 558.644831,
+                "startDeg": -90.000534,
+                "sweepDeg": 35.897141
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 344.052119,
+                  "y": 106.099864
+                },
+                "end": {
+                  "x": 357.418259,
+                  "y": 115.774114
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 379.035907,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 423.384396
+                },
+                "radiusMm": 423.384396,
+                "startDeg": -90,
+                "sweepDeg": 40.35654
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 290.659058,
+                  "y": 100.75291
+                },
+                "end": {
+                  "x": 339.675368,
+                  "y": 142.404998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:849-83062"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:849-83062",
+      "article": "849-83062",
+      "name": "20-24 Right Hand Curve Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "radiusMm": 423.384396,
+        "angleDeg": 40.35654,
+        "outerRadiusMm": 558.644831,
+        "outerAngleDeg": 35.897141
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 357.418259,
+            "y": -115.774114,
+            "headingDeg": 324.103393
+          },
+          {
+            "id": "c",
+            "x": 339.675368,
+            "y": -142.404998,
+            "headingDeg": 319.64346
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 383.003687,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.505047,
+                  "y": -558.644831
+                },
+                "radiusMm": 558.644831,
+                "startDeg": -269.999466,
+                "sweepDeg": -35.897141
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 344.052119,
+                  "y": -106.099864
+                },
+                "end": {
+                  "x": 357.418259,
+                  "y": -115.774114
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 379.035907,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -423.384396
+                },
+                "radiusMm": 423.384396,
+                "startDeg": 90,
+                "sweepDeg": -40.35654
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 290.659058,
+                  "y": -100.75291
+                },
+                "end": {
+                  "x": 339.675368,
+                  "y": -142.404998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:849-83061"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:849-83063",
+      "article": "849-83063",
+      "name": "24-28 Left Hand Curve Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "radiusMm": 496.660195,
+        "angleDeg": 38.931215,
+        "outerRadiusMm": 652.952542,
+        "outerAngleDeg": 31.632207
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 372.999178,
+            "y": 105.661485,
+            "headingDeg": 31.632207
+          },
+          {
+            "id": "c",
+            "x": 357.50058,
+            "y": 133.65795,
+            "headingDeg": 38.931215
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 393.486154,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 652.952542
+                },
+                "radiusMm": 652.952542,
+                "startDeg": -90,
+                "sweepDeg": 31.632207
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 358.950336,
+                  "y": 97.00768
+                },
+                "end": {
+                  "x": 372.999178,
+                  "y": 105.661485
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 391.128375,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 496.660195
+                },
+                "radiusMm": 496.660195,
+                "startDeg": -90,
+                "sweepDeg": 38.931215
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 328.594618,
+                  "y": 110.30778
+                },
+                "end": {
+                  "x": 357.50058,
+                  "y": 133.65795
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:849-83064"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:849-83064",
+      "article": "849-83064",
+      "name": "24-28 Right Hand Curve Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "radiusMm": 496.660195,
+        "angleDeg": 38.931215,
+        "outerRadiusMm": 652.952542,
+        "outerAngleDeg": 31.632207
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 372.999178,
+            "y": -105.661485,
+            "headingDeg": 328.367793
+          },
+          {
+            "id": "c",
+            "x": 357.50058,
+            "y": -133.65795,
+            "headingDeg": 321.068785
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 393.486154,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -652.952542
+                },
+                "radiusMm": 652.952542,
+                "startDeg": 90,
+                "sweepDeg": -31.632207
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 358.950336,
+                  "y": -97.00768
+                },
+                "end": {
+                  "x": 372.999178,
+                  "y": -105.661485
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 391.128375,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -496.660195
+                },
+                "radiusMm": 496.660195,
+                "startDeg": 90,
+                "sweepDeg": -38.931215
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 328.594618,
+                  "y": -110.30778
+                },
+                "end": {
+                  "x": 357.50058,
+                  "y": -133.65795
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:849-83063"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:849-83067",
+      "article": "849-83067",
+      "name": "24-36 Left Hand Curve Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "radiusMm": 430.927078,
+        "angleDeg": 29,
+        "outerRadiusMm": 798.051185,
+        "outerAngleDeg": 16.416566
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 257.882034,
+            "y": 37.12812,
+            "headingDeg": 16.4
+          },
+          {
+            "id": "c",
+            "x": 249.980475,
+            "y": 67.64528,
+            "headingDeg": 29
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 261.659794,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.730447,
+                  "y": 798.05116
+                },
+                "radiusMm": 798.051185,
+                "startDeg": -90.016558,
+                "sweepDeg": 16.416566
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 242.053516,
+                  "y": 32.469531
+                },
+                "end": {
+                  "x": 257.882034,
+                  "y": 37.12812
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 262.695891,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 430.927078
+                },
+                "radiusMm": 430.927078,
+                "startDeg": -90,
+                "sweepDeg": 29
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 225.417431,
+                  "y": 54.029762
+                },
+                "end": {
+                  "x": 249.980475,
+                  "y": 67.64528
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:849-83068"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:849-83068",
+      "article": "849-83068",
+      "name": "24-36 Right Hand Curve Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "radiusMm": 430.927078,
+        "angleDeg": 29,
+        "outerRadiusMm": 798.051185,
+        "outerAngleDeg": 16.416566
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 257.882034,
+            "y": -37.12812,
+            "headingDeg": 343.6
+          },
+          {
+            "id": "c",
+            "x": 249.980475,
+            "y": -67.64528,
+            "headingDeg": 331
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 261.659794,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.730447,
+                  "y": -798.05116
+                },
+                "radiusMm": 798.051185,
+                "startDeg": -269.983443,
+                "sweepDeg": -16.416566
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 242.053516,
+                  "y": -32.469531
+                },
+                "end": {
+                  "x": 257.882034,
+                  "y": -37.12812
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 262.695891,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -430.927078
+                },
+                "radiusMm": 430.927078,
+                "startDeg": 90,
+                "sweepDeg": -29
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 225.417431,
+                  "y": -54.029762
+                },
+                "end": {
+                  "x": 249.980475,
+                  "y": -67.64528
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-walthers-shinohara-code83:849-83067"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83033",
+      "article": "948-83033",
+      "name": "#3 Wye Turnout",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "parametric": {
+        "lengthMm": 199.515374,
+        "radiusMm": 632.962387,
+        "angleDeg": 18.924644
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 199.515374,
+            "y": 21.771661,
+            "headingDeg": 9.462322
+          },
+          {
+            "id": "c",
+            "x": 199.515374,
+            "y": -21.771661,
+            "headingDeg": 350.537678
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 201.079026,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 632.962387
+                },
+                "radiusMm": 632.962387,
+                "startDeg": -90,
+                "sweepDeg": 9.462322
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 120.558204,
+                  "y": 8.612124
+                },
+                "end": {
+                  "x": 199.515374,
+                  "y": 21.771661
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 201.079026,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -632.962387
+                },
+                "radiusMm": 632.962387,
+                "startDeg": 90,
+                "sweepDeg": -9.462322
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 120.558204,
+                  "y": -8.612124
+                },
+                "end": {
+                  "x": 199.515374,
+                  "y": -21.771661
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83034",
+      "article": "948-83034",
+      "name": "#4 Wye Turnout",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "parametric": {
+        "lengthMm": 247.492291,
+        "radiusMm": 1221.459787,
+        "angleDeg": 14.250032
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 247.492291,
+            "y": 19.368389,
+            "headingDeg": 7.125016
+          },
+          {
+            "id": "c",
+            "x": 247.492291,
+            "y": -19.368389,
+            "headingDeg": 352.874984
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 248.502078,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 1221.459787
+                },
+                "radiusMm": 1221.459787,
+                "startDeg": -90,
+                "sweepDeg": 7.125016
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 168.003271,
+                  "y": 9.432265
+                },
+                "end": {
+                  "x": 247.492291,
+                  "y": 19.368389
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 248.502078,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -1221.459787
+                },
+                "radiusMm": 1221.459787,
+                "startDeg": 90,
+                "sweepDeg": -7.125016
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 168.003271,
+                  "y": -9.432265
+                },
+                "end": {
+                  "x": 247.492291,
+                  "y": -19.368389
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83091",
+      "article": "948-83091",
+      "name": "Expandable Track(225-238mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 225.000007
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 225.000007,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 225.000007,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 225.000007,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83004",
+      "article": "948-83004",
+      "name": "Bridge Track (Expandable 30'-257')",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 900.000003
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 900.000003,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 900.000003,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 900.000003,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83005",
+      "article": "948-83005",
+      "name": "Bridge Track End Piece",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 63.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 63.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 63.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 63.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83030",
+      "article": "948-83030",
+      "name": "30 Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 148.000009,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 148.000009,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 138.085881,
+            "y": 37.000002,
+            "headingDeg": 30
+          },
+          {
+            "id": "d",
+            "x": 9.914128,
+            "y": -37.000002,
+            "headingDeg": 210
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 148.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 148.000009,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 147.999996,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 138.085881,
+                  "y": 37.000002
+                },
+                "end": {
+                  "x": 9.914128,
+                  "y": -37.000002
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83045",
+      "article": "948-83045",
+      "name": "45 Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 110.000009,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 93.890871,
+            "y": 38.89088,
+            "headingDeg": 45
+          },
+          {
+            "id": "d",
+            "x": 16.109137,
+            "y": -38.89088,
+            "headingDeg": 225
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 110.000002,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 93.890871,
+                  "y": 38.89088
+                },
+                "end": {
+                  "x": 16.109137,
+                  "y": -38.89088
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83060",
+      "article": "948-83060",
+      "name": "60 Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 104.999993,
+        "angleDeg": 60
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 104.999993,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 78.750008,
+            "y": 45.46633,
+            "headingDeg": 60
+          },
+          {
+            "id": "d",
+            "x": 26.250011,
+            "y": -45.46633,
+            "headingDeg": 240
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 104.999993,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 104.999993,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 104.999992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 78.750008,
+                  "y": 45.46633
+                },
+                "end": {
+                  "x": 26.250011,
+                  "y": -45.46633
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-walthers-shinohara-code83:948-83090",
+      "article": "948-83090",
+      "name": "90 Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 79.999992,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 79.999992,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 39.999996,
+            "y": 39.999996,
+            "headingDeg": 90
+          },
+          {
+            "id": "d",
+            "x": 39.999996,
+            "y": -39.999996,
+            "headingDeg": 270
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 79.999992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 79.999992,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 79.999992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 39.999996,
+                  "y": 39.999996
+                },
+                "end": {
+                  "x": 39.999996,
+                  "y": -39.999996
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-walthers83",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

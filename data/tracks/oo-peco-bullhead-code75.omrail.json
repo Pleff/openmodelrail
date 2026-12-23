@@ -1,0 +1,1957 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "oo-peco-bullhead-code75",
+  "name": "00 – Peco Bullhead Code 75 (Streamline)",
+  "maker": "Peco",
+  "scale": "OO",
+  "scaleRatio": 76.2,
+  "gaugeMm": 16.5,
+  "gaugeDesignation": "OO",
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "railCode": 75,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 1.91,
+  "buildHeightMm": 3.9,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Peco SL-114 Schienenverbinder Bullhead Code 75",
+  "features": [
+    "Britisches 00-Gleissystem (1:76,2, 16,5 mm) mit vorbildgetreuem Bullhead-Profil (Code 75, 1,91 mm)",
+    "Unifrog-Weichen und Flexgleis ohne integrierte Bettung"
+  ],
+  "sources": {
+    "src-xtp-oo-bh75": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei OO-Peco Code 75 Bullhead",
+      "date": "2026-12-22",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "OO-Peco-Code75Bullhead.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "oo-peco-bullhead-code75:SL-U1198",
+      "article": "SL-U1198",
+      "name": "Large Radius Wye Turnout",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "parametric": {
+        "lengthMm": 220.050944,
+        "radiusMm": 1524,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 220.050944,
+            "y": 12.241225,
+            "headingDeg": 6
+          },
+          {
+            "id": "c",
+            "x": 220.050944,
+            "y": -12.241225,
+            "headingDeg": 354
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 220.547619,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 23.921593,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 23.921593,
+                  "y": 1524
+                },
+                "radiusMm": 1524,
+                "startDeg": -90,
+                "sweepDeg": 6
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 183.222971,
+                  "y": 8.348631
+                },
+                "end": {
+                  "x": 220.050944,
+                  "y": 12.241225
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 220.547619,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 23.921593,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 23.921593,
+                  "y": -1524
+                },
+                "radiusMm": 1524,
+                "startDeg": 90,
+                "sweepDeg": -6
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 183.222971,
+                  "y": -8.348631
+                },
+                "end": {
+                  "x": 220.050944,
+                  "y": -12.241225
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-oo-bh75",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "oo-peco-bullhead-code75:SL-U1199",
+      "article": "SL-U1199",
+      "name": "3-Way Asymetrical Wye Turnout(preliminary)",
+      "kind": "SINGLE_SLIP",
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 258.99999,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 216.154,
+            "y": 26.00706,
+            "headingDeg": 12
+          },
+          {
+            "id": "d",
+            "x": 256.767635,
+            "y": -24.601272,
+            "headingDeg": 348
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 258.99999,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 39.205078,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 39.205078,
+                  "y": 0
+                },
+                "end": {
+                  "x": 258.99999,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 218.321914,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 735.465712
+                },
+                "radiusMm": 735.465712,
+                "startDeg": -90,
+                "sweepDeg": 12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 169.411752,
+                  "y": 16.071698
+                },
+                "end": {
+                  "x": 216.154,
+                  "y": 26.00706
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 258.612181,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 39.205078,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 39.201217,
+                  "y": -968.793389
+                },
+                "radiusMm": 968.793389,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 240.624689,
+                  "y": -21.17046
+                },
+                "end": {
+                  "x": 256.767635,
+                  "y": -24.601272
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "s0",
+            "name": "Route 1",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "s1",
+            "name": "Route 2",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "Route 3",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-oo-bh75",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "oo-peco-bullhead-code75:SL-U1188",
+      "article": "SL-U1188",
+      "name": "Large Radius Turnout Righthand",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 258.99999,
+        "radiusMm": 968.793389,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 258.99999,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 256.767635,
+            "y": -24.601272,
+            "headingDeg": 348
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 258.99999,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 39.205078,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 39.205078,
+                  "y": 0
+                },
+                "end": {
+                  "x": 258.99999,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 258.612181,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 39.205078,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 39.201217,
+                  "y": -968.793389
+                },
+                "radiusMm": 968.793389,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 240.624689,
+                  "y": -21.17046
+                },
+                "end": {
+                  "x": 256.767635,
+                  "y": -24.601272
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-oo-bh75",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "oo-peco-bullhead-code75:SL-U1189"
+    },
+    {
+      "id": "oo-peco-bullhead-code75:SL-U1189",
+      "article": "SL-U1189",
+      "name": "Large Radius Turnout Lefthand",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 258.99999,
+        "radiusMm": 968.793389,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 258.99999,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 256.767635,
+            "y": 24.601272,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 258.99999,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 39.205078,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 39.205078,
+                  "y": 0
+                },
+                "end": {
+                  "x": 258.99999,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 258.607137,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 39.205078,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 39.206373,
+                  "y": 968.793389
+                },
+                "radiusMm": 968.793389,
+                "startDeg": -90,
+                "sweepDeg": 12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 240.629845,
+                  "y": 21.17046
+                },
+                "end": {
+                  "x": 256.767635,
+                  "y": 24.601272
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-oo-bh75",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "oo-peco-bullhead-code75:SL-U1188"
+    },
+    {
+      "id": "oo-peco-bullhead-code75:SL-U1195",
+      "article": "SL-U1195",
+      "name": "Medium Radius Turnout Righthand",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 218.948,
+        "radiusMm": 735.465712,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 218.948,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 216.154,
+            "y": -26.00706,
+            "headingDeg": 348
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 218.948,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 218.948,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 218.321914,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -735.465712
+                },
+                "radiusMm": 735.465712,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 169.411752,
+                  "y": -16.071698
+                },
+                "end": {
+                  "x": 216.154,
+                  "y": -26.00706
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-oo-bh75",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "oo-peco-bullhead-code75:SL-U1196"
+    },
+    {
+      "id": "oo-peco-bullhead-code75:SL-U1196",
+      "article": "SL-U1196",
+      "name": "Medium Radius Turnout Lefthand",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 218.948,
+        "radiusMm": 735.465712,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 218.948,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 216.154,
+            "y": 26.00706,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 218.948,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 218.948,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 218.321914,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 735.465712
+                },
+                "radiusMm": 735.465712,
+                "startDeg": -90,
+                "sweepDeg": 12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 169.411752,
+                  "y": 16.071698
+                },
+                "end": {
+                  "x": 216.154,
+                  "y": 26.00706
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-oo-bh75",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "oo-peco-bullhead-code75:SL-U1195"
+    },
+    {
+      "id": "oo-peco-bullhead-code75:SL-U1191",
+      "article": "SL-U1191",
+      "name": "Small Radius Turnout Righthand(preliminary)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 182.99999,
+        "radiusMm": 391.483342,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 182.99999,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 179.999996,
+            "y": -26.00706,
+            "headingDeg": 348
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 182.99999,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 182.99999,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 182.432407,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -391.483342
+                },
+                "radiusMm": 391.483342,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 97.89381,
+                  "y": -8.554847
+                },
+                "end": {
+                  "x": 179.999996,
+                  "y": -26.00706
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-oo-bh75",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "oo-peco-bullhead-code75:SL-U1192"
+    },
+    {
+      "id": "oo-peco-bullhead-code75:SL-U1192",
+      "article": "SL-U1192",
+      "name": "Small Radius Turnout Lefthand(preliminary)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 182.99999,
+        "radiusMm": 391.483342,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 182.99999,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 179.999996,
+            "y": 26.00706,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 182.99999,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 182.99999,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 182.432407,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 391.483342
+                },
+                "radiusMm": 391.483342,
+                "startDeg": -90,
+                "sweepDeg": 12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 97.89381,
+                  "y": 8.554847
+                },
+                "end": {
+                  "x": 179.999996,
+                  "y": 26.00706
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-oo-bh75",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "oo-peco-bullhead-code75:SL-U1191"
+    },
+    {
+      "id": "oo-peco-bullhead-code75:SL-U1180",
+      "article": "SL-U1180",
+      "name": "Single Slip",
+      "kind": "SINGLE_SLIP",
+      "parametric": {
+        "lengthMm": 249.00001,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 249.00001,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.720594,
+            "y": 25.88481,
+            "headingDeg": 168
+          },
+          {
+            "id": "d",
+            "x": 246.279416,
+            "y": -25.88481,
+            "headingDeg": 348
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 249.00001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 32.953173,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 32.953173,
+                  "y": 0
+                },
+                "end": {
+                  "x": 249.00001,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 248.999987,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.720594,
+                  "y": 25.88481
+                },
+                "end": {
+                  "x": 214.052836,
+                  "y": -19.034557
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 214.052836,
+                  "y": -19.034557
+                },
+                "end": {
+                  "x": 246.279416,
+                  "y": -25.88481
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 248.333638,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 32.953173,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 32.949718,
+                  "y": -871.031075
+                },
+                "radiusMm": 871.031075,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 214.047262,
+                  "y": -19.034119
+                },
+                "end": {
+                  "x": 246.279416,
+                  "y": -25.88481
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "slip",
+            "name": "Slip route",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "p0",
+            "name": "Route 1",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "p1",
+            "name": "Route 2",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-oo-bh75",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "oo-peco-bullhead-code75:SL-U1190",
+      "article": "SL-U1190",
+      "name": "Double Slip",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 249.00001,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 249.00001,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.720594,
+            "y": 25.88481,
+            "headingDeg": 168
+          },
+          {
+            "id": "d",
+            "x": 246.279416,
+            "y": -25.88481,
+            "headingDeg": 348
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 249.00001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 32.953173,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 32.953173,
+                  "y": 0
+                },
+                "end": {
+                  "x": 216.046812,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 216.046812,
+                  "y": 0
+                },
+                "end": {
+                  "x": 249.00001,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 248.999987,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.720594,
+                  "y": 25.88481
+                },
+                "end": {
+                  "x": 34.947174,
+                  "y": 19.034557
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 34.947174,
+                  "y": 19.034557
+                },
+                "end": {
+                  "x": 214.052836,
+                  "y": -19.034557
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 214.052836,
+                  "y": -19.034557
+                },
+                "end": {
+                  "x": 246.279416,
+                  "y": -25.88481
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 248.333638,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 32.953173,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 32.949718,
+                  "y": -871.031075
+                },
+                "radiusMm": 871.031075,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 214.047262,
+                  "y": -19.034119
+                },
+                "end": {
+                  "x": 246.279416,
+                  "y": -25.88481
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "b",
+            "to": "c",
+            "lengthMm": 248.331429,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 249.00001,
+                  "y": 0
+                },
+                "end": {
+                  "x": 216.046812,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 216.047955,
+                  "y": 871.030821
+                },
+                "radiusMm": 871.031075,
+                "startDeg": -90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 34.950411,
+                  "y": 19.033865
+                },
+                "end": {
+                  "x": 2.720594,
+                  "y": 25.88481
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "b-c",
+            "name": "b to c",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-xtp-oo-bh75",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "oo-peco-bullhead-code75:SL-U1194",
+      "article": "SL-U1194",
+      "name": "Long Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 249.00001,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 249.00001,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.720594,
+            "y": 25.88481,
+            "headingDeg": 168
+          },
+          {
+            "id": "d",
+            "x": 246.279416,
+            "y": -25.88481,
+            "headingDeg": 348
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 249.00001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 249.00001,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 248.999987,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.720594,
+                  "y": 25.88481
+                },
+                "end": {
+                  "x": 246.279416,
+                  "y": -25.88481
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-oo-bh75",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "oo-peco-bullhead-code75:SL-U1186",
+      "article": "SL-U1186",
+      "name": "Curve Turnout Lefthand(preliminary)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "radiusMm": 572.657097,
+        "angleDeg": 21.3,
+        "outerRadiusMm": 1297.848255,
+        "outerAngleDeg": 9.4
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 246.30888,
+            "y": 20.380147,
+            "headingDeg": 9.4
+          },
+          {
+            "id": "c",
+            "x": 240.0173,
+            "y": 45.160336,
+            "headingDeg": 21.3
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 247.505544,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 1297.848255
+                },
+                "radiusMm": 1297.848255,
+                "startDeg": -90,
+                "sweepDeg": 9.4
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 228.472162,
+                  "y": 17.427296
+                },
+                "end": {
+                  "x": 246.30888,
+                  "y": 20.380147
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 246.023455,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 572.657097
+                },
+                "radiusMm": 572.657097,
+                "startDeg": -90,
+                "sweepDeg": 21.3
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 224.518245,
+                  "y": 39.117499
+                },
+                "end": {
+                  "x": 240.0173,
+                  "y": 45.160336
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-oo-bh75",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "oo-peco-bullhead-code75:SL-U1187"
+    },
+    {
+      "id": "oo-peco-bullhead-code75:SL-U1187",
+      "article": "SL-U1187",
+      "name": "Curve Turnout Righthand(preliminary)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "radiusMm": 572.657097,
+        "angleDeg": 21.3,
+        "outerRadiusMm": 1297.848255,
+        "outerAngleDeg": 9.4
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 246.30888,
+            "y": -20.380147,
+            "headingDeg": 350.6
+          },
+          {
+            "id": "c",
+            "x": 240.0173,
+            "y": -45.160336,
+            "headingDeg": 338.7
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 247.505544,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -1297.848255
+                },
+                "radiusMm": 1297.848255,
+                "startDeg": -270,
+                "sweepDeg": -9.4
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 228.472162,
+                  "y": -17.427296
+                },
+                "end": {
+                  "x": 246.30888,
+                  "y": -20.380147
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 246.023455,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -572.657097
+                },
+                "radiusMm": 572.657097,
+                "startDeg": 90,
+                "sweepDeg": -21.3
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 224.518245,
+                  "y": -39.117499
+                },
+                "end": {
+                  "x": 240.0173,
+                  "y": -45.160336
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-oo-bh75",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "oo-peco-bullhead-code75:SL-U1186"
+    }
+  ]
+}

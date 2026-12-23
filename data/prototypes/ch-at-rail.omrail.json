@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.5",
+  "revision": "2026.12.23.6",
   "kind": "prototype-catalog",
   "id": "ch-at-rail",
   "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
@@ -312,6 +312,36 @@
       "title": "Wikipedia – ÖBB 2062, Version 270815940",
       "date": "2026-12-23",
       "url": "https://de.wikipedia.org/w/index.php?oldid=270815940"
+    },
+    "wp-sb-109": {
+      "type": "OTHER",
+      "title": "Wikipedia – SB 109, Version 271467737",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271467737"
+    },
+    "wp-oebb-4705-4706-4734-4736": {
+      "type": "OTHER",
+      "title": "Wikipedia – ÖBB 4705/4706/4734/4736, Version 272090994",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=272090994"
+    },
+    "wp-sbb-re-4-4-iii": {
+      "type": "OTHER",
+      "title": "Wikipedia – SBB Re 4/4 III, Version 260699230",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=260699230"
+    },
+    "wp-sbb-rabde-500": {
+      "type": "OTHER",
+      "title": "Wikipedia – SBB RABDe 500, Version 267550203",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=267550203"
+    },
+    "wp-bboe-vt-42": {
+      "type": "OTHER",
+      "title": "Wikipedia – BBÖ VT 42, Version 257615546",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=257615546"
     }
   },
   "prototypes": [
@@ -465,7 +495,8 @@
       ],
       "railways": [
         "SBB",
-        "SBB Cargo"
+        "SBB Cargo",
+        "NRFAB"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -584,7 +615,8 @@
         ]
       },
       "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "note": "Die Re 620 052 läuft seit 2025 als 4620 052 bei Nordic Re-Finance in Schweden (Roco Neuheiten 2026, S. 123)."
     },
     {
       "id": "ch-at-rail:ae-6-6",
@@ -6835,7 +6867,8 @@
         "VI"
       ],
       "railways": [
-        "ÖBB"
+        "ÖBB",
+        "REGIOBAHN"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -7128,7 +7161,7 @@
         ]
       },
       "src": "wp-kkstb-85",
-      "note": "Sammelreihe für Lokomotiven übernommener Privatbahnen. Raddurchmesser 840 bis 950 mm, Dienstmasse 17,0 bis 17,5 t. Belegt sind 5.966 mm Länge für 85.02 bis 07 und 6.323 mm für 85.10. Welche Lokomotive Roco mit dem Namen „Frieda“ und 79 mm Länge nachbildet, ist nicht belegt."
+      "note": "Sammelreihe für Lokomotiven übernommener Privatbahnen. Raddurchmesser 840 bis 950 mm, Dienstmasse 17,0 bis 17,5 t. Belegt sind 5.966 mm Länge für 85.02 bis 07 und 6.323 mm für 85.10. Roco nennt sein Modell „Frieda“ mit 79 mm Länge 85.13 (Neuheiten 2026, S. 7). Für 85.05\" und 85.11 bis 14 nennt die Quelle 840 mm Raddurchmesser, aber keine Länge."
     },
     {
       "id": "ch-at-rail:de-4-4-stahlkasten",
@@ -7454,6 +7487,1011 @@
       },
       "src": "wp-oebb-2062",
       "note": "60 km/h im Streckengang, 40 km/h im Rangiergang."
+    },
+    {
+      "id": "ch-at-rail:sb-109",
+      "code": "sb-109",
+      "class": "Südbahn 109",
+      "aliases": [
+        "SB 109",
+        "BBÖ 209",
+        "JDŽ 03",
+        "FS 653",
+        "ÖBB 38"
+      ],
+      "name": "Südbahn 109 – Schnellzuglokomotive, später BBÖ 209 und ÖBB 38",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C h2",
+      "lengthMm": 17526,
+      "vmaxKmh": 90,
+      "weightTonnes": 66.9,
+      "builtFrom": 1910,
+      "builtTo": 1930,
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railways": [
+        "Südbahn",
+        "BBÖ",
+        "JDŽ",
+        "FS",
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3000,
+        "heightMm": 4250,
+        "steam": {
+          "boilerDiameterMm": 1600,
+          "boilerCenterHeightMm": 2800,
+          "windDeflectors": "NONE",
+          "domes": 2,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.61
+        },
+        "wheels": [
+          {
+            "pos": 0.07,
+            "diameterMm": 1034,
+            "spokes": true
+          },
+          {
+            "pos": 0.161,
+            "diameterMm": 1034,
+            "spokes": true
+          },
+          {
+            "pos": 0.296,
+            "diameterMm": 1740,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.423,
+            "diameterMm": 1740,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1740,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.67,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.72,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.88,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.93,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "Südbahn 109 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 L 22 25 L 92 25 L 92 15 L 118 15 L 118 44 Z M 124 44 L 124 24 L 180 24 L 180 44 Z",
+        "detailPaths": [
+          "M 30 25 L 30 15 L 36 15 L 36 25",
+          "M 52 25 A 5.5 5.5 0 0 1 63 25",
+          "M 96 20 L 112 20 L 112 28 L 96 28 Z",
+          "M 18 44 L 182 44",
+          "M 12 42 L 18 42 M 180 42 L 186 42"
+        ],
+        "wheels": [
+          {
+            "cx": 19.8,
+            "r": 4.4
+          },
+          {
+            "cx": 36.3,
+            "r": 4.4
+          },
+          {
+            "cx": 60.9,
+            "r": 5.6
+          },
+          {
+            "cx": 83.8,
+            "r": 5.6
+          },
+          {
+            "cx": 106.8,
+            "r": 5.6
+          },
+          {
+            "cx": 128.5,
+            "r": 4.3
+          },
+          {
+            "cx": 137.6,
+            "r": 4.3
+          },
+          {
+            "cx": 166.6,
+            "r": 4.3
+          },
+          {
+            "cx": 175.6,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-sb-109",
+      "note": "Länge mit Tender. Die ungarische MÁV 302 mit eckig verkleideten Einströmrohren steht getrennt."
+    },
+    {
+      "id": "ch-at-rail:rh-4706",
+      "code": "rh-4706",
+      "class": "ÖBB 4706",
+      "aliases": [
+        "4706"
+      ],
+      "name": "ÖBB 4706 – Doppelstock-Triebzug „Railjet“ (Stadler KISS)",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'+2'2'+2'2'+2'2'+2'2'+Bo'Bo'",
+      "lengthMm": 159860,
+      "vmaxKmh": 200,
+      "weightTonnes": 323,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "widthMm": 2850,
+        "heightMm": 4100,
+        "frontSlope": 0.19,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.68
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.15,
+            0.89
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.161,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.196,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.222,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.257,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.283,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.318,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.35,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.385,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.416,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.451,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.483,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.517,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.549,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.584,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.61,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.645,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.671,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.706,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.737,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.772,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.804,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.839,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 920
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.191
+          ],
+          [
+            0.166,
+            0.252
+          ],
+          [
+            0.227,
+            0.313
+          ],
+          [
+            0.288,
+            0.38
+          ],
+          [
+            0.355,
+            0.446
+          ],
+          [
+            0.421,
+            0.513
+          ],
+          [
+            0.487,
+            0.579
+          ],
+          [
+            0.554,
+            0.64
+          ],
+          [
+            0.615,
+            0.701
+          ],
+          [
+            0.676,
+            0.767
+          ],
+          [
+            0.742,
+            0.834
+          ],
+          [
+            0.809,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#a01c2c",
+        "roof": "#8a9096",
+        "chassis": "#343940",
+        "label": "ÖBB 4706 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 8 44 Q 24 23 58 20 L 186 20 L 186 44 Z",
+        "detailPaths": [
+          "M 28 29 L 54 25 L 62 31 L 28 31 Z",
+          "M 70 27 L 178 27 L 178 32 L 70 32 Z",
+          "M 18 35 L 186 35"
+        ],
+        "wheels": [
+          {
+            "cx": 39.9,
+            "r": 3.0
+          },
+          {
+            "cx": 45.7,
+            "r": 3.0
+          },
+          {
+            "cx": 52.3,
+            "r": 3.0
+          },
+          {
+            "cx": 57.1,
+            "r": 3.0
+          },
+          {
+            "cx": 63.7,
+            "r": 3.0
+          },
+          {
+            "cx": 68.5,
+            "r": 3.0
+          },
+          {
+            "cx": 75.1,
+            "r": 3.0
+          },
+          {
+            "cx": 80.9,
+            "r": 3.0
+          },
+          {
+            "cx": 87.5,
+            "r": 3.0
+          },
+          {
+            "cx": 93.3,
+            "r": 3.0
+          },
+          {
+            "cx": 99.9,
+            "r": 3.0
+          },
+          {
+            "cx": 105.7,
+            "r": 3.0
+          },
+          {
+            "cx": 112.3,
+            "r": 3.0
+          },
+          {
+            "cx": 118.1,
+            "r": 3.0
+          },
+          {
+            "cx": 124.7,
+            "r": 3.0
+          },
+          {
+            "cx": 129.5,
+            "r": 3.0
+          },
+          {
+            "cx": 136.1,
+            "r": 3.0
+          },
+          {
+            "cx": 140.9,
+            "r": 3.0
+          },
+          {
+            "cx": 147.5,
+            "r": 3.0
+          },
+          {
+            "cx": 153.3,
+            "r": 3.0
+          },
+          {
+            "cx": 159.9,
+            "r": 3.0
+          },
+          {
+            "cx": 165.7,
+            "r": 3.0
+          },
+          {
+            "cx": 172.3,
+            "r": 3.0
+          },
+          {
+            "cx": 178.1,
+            "r": 3.0
+          }
+        ]
+      },
+      "src": "wp-oebb-4705-4706-4734-4736",
+      "note": "Alle Werte gelten für den sechsteiligen Zug. Leermasse 323 t."
+    },
+    {
+      "id": "ch-at-rail:re-4-4-iii",
+      "code": "re-4-4-iii",
+      "class": "Re 4/4 III / Re 430",
+      "aliases": [
+        "Re 430",
+        "Re 436"
+      ],
+      "name": "SBB Re 4/4 III – Gotthardausführung der Re 4/4 II, auch SOB und Re 436",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 15410,
+      "vmaxKmh": 125,
+      "powerKw": 4700,
+      "weightTonnes": 80,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SBB",
+        "SOB",
+        "Crossrail"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 2950,
+        "heightMm": 4500,
+        "frontSlope": 0.04,
+        "pantographs": [
+          0.29,
+          0.71
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.08,
+            0.15
+          ],
+          [
+            0.85,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.27,
+            0.42
+          ],
+          [
+            0.58,
+            0.73
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.37
+          ],
+          [
+            0.63,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.34,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.66,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 1260
+          }
+        ]
+      },
+      "livery": {
+        "body": "#8a2327",
+        "roof": "#6e7378",
+        "chassis": "#30343a",
+        "label": "Re 4/4 III / Re 430 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 24 44 L 26 20 Q 28 18 34 18 L 166 18 Q 172 18 174 20 L 176 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 66 9 L 54 18",
+          "M 154 18 L 142 9 L 134 9 L 146 18",
+          "M 32 24 L 46 24 L 46 31 L 32 31 Z",
+          "M 154 24 L 168 24 L 168 31 L 154 31 Z",
+          "M 60 27 L 140 27",
+          "M 18 42 L 24 42 M 176 42 L 182 42"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5.2
+          },
+          {
+            "cx": 68,
+            "r": 5.2
+          },
+          {
+            "cx": 132,
+            "r": 5.2
+          },
+          {
+            "cx": 152,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "wp-sbb-re-4-4-iii",
+      "note": "Andere Getriebeübersetzung als die Re 4/4 II, deshalb höhere Zugkraft und 125 km/h, bei der Re 436 120 km/h. Die SOB 41 von 1967 ist 14.900 mm lang."
+    },
+    {
+      "id": "ch-at-rail:rabde-500",
+      "code": "rabde-500",
+      "class": "SBB RABDe 500",
+      "aliases": [
+        "ICN"
+      ],
+      "name": "SBB RABDe 500 – InterCity-Neigezug (ICN)",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "(1A)'(A1)'+(1A)'(A1)'+2'2'+2'2'+2'2'+(1A)'(A1)'+(1A)'(A1)'",
+      "lengthMm": 188800,
+      "vmaxKmh": 200,
+      "powerKw": 5200,
+      "weightTonnes": 355,
+      "builtFrom": 1999,
+      "builtTo": 2005,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "widthMm": 2850,
+        "heightMm": 4100,
+        "frontSlope": 0.19,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.68
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.15,
+            0.89
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.161,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.196,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.222,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.257,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.283,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.318,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.35,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.385,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.416,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.451,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.483,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.517,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.549,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.584,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.61,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.645,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.671,
+            "diameterMm": 920,
+            "driven": true
+          },
+          {
+            "pos": 0.706,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.737,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.772,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.804,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.839,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 920
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.191
+          ],
+          [
+            0.166,
+            0.252
+          ],
+          [
+            0.227,
+            0.313
+          ],
+          [
+            0.288,
+            0.38
+          ],
+          [
+            0.355,
+            0.446
+          ],
+          [
+            0.421,
+            0.513
+          ],
+          [
+            0.487,
+            0.579
+          ],
+          [
+            0.554,
+            0.64
+          ],
+          [
+            0.615,
+            0.701
+          ],
+          [
+            0.676,
+            0.767
+          ],
+          [
+            0.742,
+            0.834
+          ],
+          [
+            0.809,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#e4e6e8",
+        "roof": "#8a9096",
+        "chassis": "#343940",
+        "label": "SBB RABDe 500 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 8 44 Q 24 23 58 20 L 186 20 L 186 44 Z",
+        "detailPaths": [
+          "M 28 29 L 54 25 L 62 31 L 28 31 Z",
+          "M 70 27 L 178 27 L 178 32 L 70 32 Z",
+          "M 18 35 L 186 35"
+        ],
+        "wheels": [
+          {
+            "cx": 39.9,
+            "r": 3.0
+          },
+          {
+            "cx": 45.7,
+            "r": 3.0
+          },
+          {
+            "cx": 52.3,
+            "r": 3.0
+          },
+          {
+            "cx": 57.1,
+            "r": 3.0
+          },
+          {
+            "cx": 63.7,
+            "r": 3.0
+          },
+          {
+            "cx": 68.5,
+            "r": 3.0
+          },
+          {
+            "cx": 75.1,
+            "r": 3.0
+          },
+          {
+            "cx": 80.9,
+            "r": 3.0
+          },
+          {
+            "cx": 87.5,
+            "r": 3.0
+          },
+          {
+            "cx": 93.3,
+            "r": 3.0
+          },
+          {
+            "cx": 99.9,
+            "r": 3.0
+          },
+          {
+            "cx": 105.7,
+            "r": 3.0
+          },
+          {
+            "cx": 112.3,
+            "r": 3.0
+          },
+          {
+            "cx": 118.1,
+            "r": 3.0
+          },
+          {
+            "cx": 124.7,
+            "r": 3.0
+          },
+          {
+            "cx": 129.5,
+            "r": 3.0
+          },
+          {
+            "cx": 136.1,
+            "r": 3.0
+          },
+          {
+            "cx": 140.9,
+            "r": 3.0
+          },
+          {
+            "cx": 147.5,
+            "r": 3.0
+          },
+          {
+            "cx": 153.3,
+            "r": 3.0
+          },
+          {
+            "cx": 159.9,
+            "r": 3.0
+          },
+          {
+            "cx": 165.7,
+            "r": 3.0
+          },
+          {
+            "cx": 172.3,
+            "r": 3.0
+          },
+          {
+            "cx": 178.1,
+            "r": 3.0
+          }
+        ]
+      },
+      "src": "wp-sbb-rabde-500",
+      "note": "Alle Werte gelten für den siebenteiligen Zug. 200 km/h im Betrieb, Stundenleistung 5.200 kW, Leermasse 355 t."
+    },
+    {
+      "id": "ch-at-rail:rh-5042",
+      "code": "rh-5042",
+      "class": "ÖBB 5042 / BBÖ VT 42",
+      "aliases": [
+        "BBÖ VT 42",
+        "5042"
+      ],
+      "name": "BBÖ VT 42 – dieselelektrischer Triebwagen, spätere ÖBB 5042",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "(1A)(A1)",
+      "lengthMm": 22440,
+      "vmaxKmh": 110,
+      "weightTonnes": 59.12,
+      "builtFrom": 1935,
+      "builtTo": 1936,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "BBÖ",
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "widthMm": 2880,
+        "heightMm": 3910,
+        "frontSlope": 0.05,
+        "windows": [
+          [
+            0.06,
+            0.94
+          ]
+        ],
+        "bogies": [
+          [
+            0.12,
+            0.3
+          ],
+          [
+            0.7,
+            0.88
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.145,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.275,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.725,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.855,
+            "diameterMm": 950
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2d4a7a",
+        "roof": "#888d92",
+        "chassis": "#2c3036",
+        "label": "ÖBB 5042 / BBÖ VT 42 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 45 L 20 23 Q 22 20 30 20 L 170 20 Q 178 20 180 23 L 182 45 Z",
+        "detailPaths": [
+          "M 28 26 L 44 26 L 44 33 L 28 33 Z",
+          "M 52 26 L 148 26 L 148 33 L 52 33 Z",
+          "M 156 26 L 172 26 L 172 33 L 156 33 Z",
+          "M 12 43 L 18 43 M 182 43 L 188 43"
+        ],
+        "wheels": [
+          {
+            "cx": 42,
+            "r": 4.6
+          },
+          {
+            "cx": 60,
+            "r": 4.6
+          },
+          {
+            "cx": 140,
+            "r": 4.6
+          },
+          {
+            "cx": 158,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-bboe-vt-42",
+      "note": "Zwei Dieselmotoren mit je 154 kW Dauerleistung."
     }
   ]
 }

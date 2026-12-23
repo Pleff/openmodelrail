@@ -231,6 +231,9 @@ function inferLiveryFromMetadata(text: string, railway: string, isSteam: boolean
   return null;
 }
 
+// Passenger-carrying cars without own appearance are drawn as coaches.
+const COACH_CATEGORIES = new Set(["PASSENGER", "CONTROL_TRAILER", "DINING", "SLEEPING"]);
+
 function synthesizeGenericAppearance(
   kind: string,
   category: string,
@@ -335,7 +338,7 @@ function synthesizeGenericAppearance(
     };
   }
 
-  if (category === "PASSENGER" || category === "BAGGAGE") {
+  if (COACH_CATEGORIES.has(category) || category === "BAGGAGE") {
     const isLong = lengthMm >= 17000;
     return {
       bodyStyle: "COACH",
@@ -383,7 +386,7 @@ function defaultLengthFor(category: string, kind: string, traction: string): num
   if (traction === "DIESEL" || category === "DIESEL") return 16400;
   if (kind === "LOCO") return 18000;
   if (category === "RAILCAR" || kind === "RAILCAR") return 20000;
-  if (category === "PASSENGER" || category === "CONTROL_TRAILER") return 26400;
+  if (COACH_CATEGORIES.has(category)) return 26400;
   if (category === "BAGGAGE") return 21000;
   return 11500;
 }
@@ -432,7 +435,7 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
     ? "STEAM"
     : isElectric
       ? "ELECTRIC"
-      : category === "PASSENGER" || category === "CONTROL_TRAILER"
+      : COACH_CATEGORIES.has(category)
         ? "PASSENGER"
         : category === "BAGGAGE"
           ? "BAGGAGE"

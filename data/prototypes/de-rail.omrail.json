@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.6",
+  "revision": "2026.12.23.7",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -782,6 +782,18 @@
       "title": "Wikipedia – DB-Baureihe 628, Version 273053458",
       "date": "2026-12-23",
       "url": "https://de.wikipedia.org/w/index.php?oldid=273053458"
+    },
+    "wp-dr-baureihe-39": {
+      "type": "OTHER",
+      "title": "Wikipedia – DR-Baureihe 39, Version 271411401",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271411401"
+    },
+    "wp-dr-baureihe-22": {
+      "type": "OTHER",
+      "title": "Wikipedia – DR-Baureihe 22, Version 267123211",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=267123211"
     }
   },
   "prototypes": [
@@ -1310,7 +1322,8 @@
         "DB",
         "DR",
         "PKP",
-        "SNCF"
+        "SNCF",
+        "CFL"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -1441,7 +1454,7 @@
       },
       "src": "dq20-basis",
       "certainty": "CONFIRMED",
-      "note": "Grunddaten der deutschen Kriegsserie; bei der PKP als Ty2 geführt. Leistungs- und Masseangaben beziehen sich auf die Lok ohne Tender. Auch SNCF 150 Y mit Scheibenrädern im Vorlauf (150 Y 16)."
+      "note": "Grunddaten der deutschen Kriegsserie; bei der PKP als Ty2 geführt. Leistungs- und Masseangaben beziehen sich auf die Lok ohne Tender. Auch SNCF 150 Y mit Scheibenrädern im Vorlauf (150 Y 16). Auch CFL 5601 ff. als KDL 1 (Roco Neuheiten 2026, S. 41)."
     },
     {
       "id": "de-rail:br-52-speichen",
@@ -3686,7 +3699,13 @@
         "GYSEV",
         "PKP Cargo",
         "PKP Intercity",
-        "PKP Cargo International"
+        "PKP Cargo International",
+        "ADESSO RAIL",
+        "LTE",
+        "Alpha Trains",
+        "RheinCargo",
+        "TX Logistik",
+        "RTC"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -7748,7 +7767,8 @@
         "SBB",
         "MRCE",
         "RTC",
-        "ČD Cargo"
+        "ČD Cargo",
+        "Beacon Rail"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -8398,7 +8418,8 @@
       "railways": [
         "DR",
         "DB AG",
-        "PMT"
+        "PMT",
+        "EBS"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -10703,7 +10724,8 @@
       ],
       "railways": [
         "SBB Cargo",
-        "Snälltåget"
+        "Snälltåget",
+        "CargoServ"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -10803,7 +10825,7 @@
         ]
       },
       "src": "vectron-br-193-ac",
-      "note": "Wechselstromausführung mit zwei Stromabnehmern, unabhängig vom Betreiber. Nummerngruppen 193 051–085 (SBB Cargo, für die Schweiz, Deutschland und Österreich, 160 km/h, ab 2024) und 193 287–288 (ELL)."
+      "note": "Wechselstromausführung mit zwei Stromabnehmern, unabhängig vom Betreiber. Nummerngruppen 193 051–085 (SBB Cargo, für die Schweiz, Deutschland und Österreich, 160 km/h, ab 2024) und 193 287–288 (ELL). Auch CargoServ 7193 601 (ELL, Übernahme im Dezember 2025 nach Roco Messeneuheiten 2026, S. 4)."
     },
     {
       "id": "de-rail:br-193-xload",
@@ -18742,6 +18764,7 @@
       ],
       "railways": [
         "DRG",
+        "DRB",
         "DB",
         "DR"
       ],
@@ -20426,7 +20449,9 @@
       "railways": [
         "DB AG",
         "Green Cargo",
-        "NRFAB"
+        "NRFAB",
+        "EBS",
+        "Trust Rail"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -24846,6 +24871,7 @@
       "lengthMm": 20820,
       "vmaxKmh": 140,
       "eras": [
+        "IV",
         "V",
         "VI"
       ],
@@ -25986,6 +26012,713 @@
       },
       "src": "wp-dr-baureihe-50",
       "note": "Altbaukessel mit drei Domen, gekuppelt mit dem Neubautender der BR 23.10 und 50.40 (Roco Herbstneuheiten 2025, S. 36). Länge mit diesem Tender nicht belegt."
+    },
+    {
+      "id": "de-rail:br-17-10",
+      "code": "br-17-10",
+      "class": "BR 17.10–11 / S 10.1 (1911)",
+      "aliases": [
+        "S 10.1",
+        "BR 17.10",
+        "ÖBB 617"
+      ],
+      "name": "Preußische S 10.1 Bauart 1911, spätere BR 17.10–11",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C h4v",
+      "lengthMm": 21110,
+      "vmaxKmh": 120,
+      "powerKw": 1044,
+      "weightTonnes": 83.1,
+      "builtFrom": 1911,
+      "builtTo": 1914,
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railways": [
+        "K.P.E.V.",
+        "DRG",
+        "DR",
+        "DB",
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3000,
+        "heightMm": 4250,
+        "steam": {
+          "boilerDiameterMm": 1600,
+          "boilerCenterHeightMm": 2800,
+          "windDeflectors": "NONE",
+          "domes": 2,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.61
+        },
+        "wheels": [
+          {
+            "pos": 0.07,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.151,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.285,
+            "diameterMm": 1980,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.417,
+            "diameterMm": 1980,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1980,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.67,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.72,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.88,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.93,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "BR 17.10–11 / S 10.1 (1911) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 L 22 25 L 92 25 L 92 15 L 118 15 L 118 44 Z M 124 44 L 124 24 L 180 24 L 180 44 Z",
+        "detailPaths": [
+          "M 30 25 L 30 15 L 36 15 L 36 25",
+          "M 52 25 A 5.5 5.5 0 0 1 63 25",
+          "M 96 20 L 112 20 L 112 28 L 96 28 Z",
+          "M 18 44 L 182 44",
+          "M 12 42 L 18 42 M 180 42 L 186 42"
+        ],
+        "wheels": [
+          {
+            "cx": 19.8,
+            "r": 4.3
+          },
+          {
+            "cx": 34.5,
+            "r": 4.3
+          },
+          {
+            "cx": 58.7,
+            "r": 5.6
+          },
+          {
+            "cx": 82.8,
+            "r": 5.6
+          },
+          {
+            "cx": 106.8,
+            "r": 5.6
+          },
+          {
+            "cx": 128.5,
+            "r": 4.3
+          },
+          {
+            "cx": 137.6,
+            "r": 4.3
+          },
+          {
+            "cx": 166.6,
+            "r": 4.3
+          },
+          {
+            "cx": 175.6,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-preussische-s-10",
+      "note": "Tiefliegendes Umlaufblech mit Radkästen (Roco Neuheiten 2026, S. 22). Indizierte Leistung 1.044 kW. Die Bauart 1914 (BR 17.11–12) weicht ab."
+    },
+    {
+      "id": "de-rail:br-39",
+      "code": "br-39",
+      "class": "BR 39 / P 10",
+      "aliases": [
+        "P 10",
+        "BR 39"
+      ],
+      "name": "Preußische P 10, spätere BR 39",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D1' h3",
+      "lengthMm": 22890,
+      "vmaxKmh": 110,
+      "weightTonnes": 110.4,
+      "builtFrom": 1922,
+      "builtTo": 1927,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DRG",
+        "DB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3060,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1850,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "WITTE",
+          "domes": 3,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.62
+        },
+        "wheels": [
+          {
+            "pos": 0.07,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.17,
+            "diameterMm": 1750,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.266,
+            "diameterMm": 1750,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.361,
+            "diameterMm": 1750,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.456,
+            "diameterMm": 1750,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.56,
+            "diameterMm": 1100,
+            "spokes": true
+          },
+          {
+            "pos": 0.68,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.73,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.88,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.93,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "BR 39 / P 10 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 23 L 94 23 L 94 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 25 23 L 25 14 L 31 14 L 31 23",
+          "M 18 23 L 18 38 L 34 38",
+          "M 50 23 A 5 5 0 0 1 60 23",
+          "M 70 23 A 5 5 0 0 1 80 23",
+          "M 98 19 L 116 19 L 116 28 L 98 28 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 17.6,
+            "r": 4.3
+          },
+          {
+            "cx": 36.4,
+            "r": 5.8
+          },
+          {
+            "cx": 54.2,
+            "r": 5.8
+          },
+          {
+            "cx": 72.1,
+            "r": 5.8
+          },
+          {
+            "cx": 89.9,
+            "r": 5.8
+          },
+          {
+            "cx": 109.4,
+            "r": 4.7
+          },
+          {
+            "cx": 131.9,
+            "r": 4.3
+          },
+          {
+            "cx": 141.3,
+            "r": 4.3
+          },
+          {
+            "cx": 169.4,
+            "r": 4.3
+          },
+          {
+            "cx": 178.7,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-39",
+      "note": "Länge laut Quelle ohne Angabe des Tenders. Gekuppelt mit pr 2’2’ T 31,5 oder 2’2’ T 34, bei der DB durchgehend mit T 34 und Witte-Windleitblechen. Die Rekolokomotiven der DR stehen als BR 22 getrennt."
+    },
+    {
+      "id": "de-rail:br-22",
+      "code": "br-22",
+      "class": "BR 22 / BR 39.10",
+      "aliases": [
+        "BR 39.10",
+        "DR 22"
+      ],
+      "name": "DR BR 22 – Rekolokomotive aus der P 10, ab 1970 BR 39.10",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D1' h3",
+      "lengthMm": 23700,
+      "vmaxKmh": 110,
+      "weightTonnes": 107.5,
+      "builtFrom": 1958,
+      "builtTo": 1962,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3060,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1850,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "WITTE",
+          "domes": 3,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.62
+        },
+        "wheels": [
+          {
+            "pos": 0.07,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.17,
+            "diameterMm": 1750,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.266,
+            "diameterMm": 1750,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.361,
+            "diameterMm": 1750,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.456,
+            "diameterMm": 1750,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.56,
+            "diameterMm": 1100,
+            "spokes": true
+          },
+          {
+            "pos": 0.68,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.73,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.88,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.93,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "BR 22 / BR 39.10 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 23 L 94 23 L 94 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 25 23 L 25 14 L 31 14 L 31 23",
+          "M 18 23 L 18 38 L 34 38",
+          "M 50 23 A 5 5 0 0 1 60 23",
+          "M 70 23 A 5 5 0 0 1 80 23",
+          "M 98 19 L 116 19 L 116 28 L 98 28 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 17.6,
+            "r": 4.3
+          },
+          {
+            "cx": 36.4,
+            "r": 5.8
+          },
+          {
+            "cx": 54.2,
+            "r": 5.8
+          },
+          {
+            "cx": 72.1,
+            "r": 5.8
+          },
+          {
+            "cx": 89.9,
+            "r": 5.8
+          },
+          {
+            "cx": 109.4,
+            "r": 4.7
+          },
+          {
+            "cx": 131.9,
+            "r": 4.3
+          },
+          {
+            "cx": 141.3,
+            "r": 4.3
+          },
+          {
+            "cx": 169.4,
+            "r": 4.3
+          },
+          {
+            "cx": 178.7,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-22",
+      "note": "Länge mit Tender 2’2’ T 34."
+    },
+    {
+      "id": "de-rail:br-86-windleitbleche",
+      "code": "br-86-windleitbleche",
+      "class": "BR 86 (mit Windleitblechen)",
+      "name": "BR 86 der DR mit großen Windleitblechen, Bw Heringsdorf",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D1' h2t",
+      "lengthMm": 13920,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "widthMm": 3050,
+        "heightMm": 4165,
+        "steam": {
+          "boilerDiameterMm": 1500,
+          "boilerCenterHeightMm": 2780,
+          "windDeflectors": "WAGNER",
+          "domes": 4,
+          "tenderStyle": "NONE",
+          "locoFraction": 1,
+          "waterTankCutout": "LONG"
+        },
+        "wheels": [
+          {
+            "pos": 0.130029,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.31681,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.438937,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.561063,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.68319,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.869971,
+            "diameterMm": 850,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "BR 86 (mit Windleitblechen) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M32 44 L36 24 H44 V14 H50 V24 H58 V20 H60 v-2 a4 4 0 0 1 8 0 v2 H74 v-2 a4 4 0 0 1 8 0 v2 H88 v-2 a4 4 0 0 1 8 0 v2 H102 v-2 a4 4 0 0 1 8 0 v2 H116 V14 H146 V22 H164 V44 Z",
+        "detailPaths": [
+          "M121 19 h8 v9 h-8 Z M132 19 h8 v9 h-8 Z",
+          "M32 44 H166 M26 42 H32 M164 42 H172",
+          "M56 35 V26 H116 V40 H87 v-3 q0 -2 -2 -2 H56",
+          "M34 24 H47 V38 H33 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 44.98,
+            "r": 4.46
+          },
+          {
+            "cx": 72.25,
+            "r": 7.34
+          },
+          {
+            "cx": 90.08,
+            "r": 7.34
+          },
+          {
+            "cx": 107.92,
+            "r": 7.34
+          },
+          {
+            "cx": 125.75,
+            "r": 7.34
+          },
+          {
+            "cx": 153.02,
+            "r": 4.46
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-86",
+      "note": "Einige auf Usedom eingesetzte Lokomotiven erhielten Windleitbleche gegen den Seitenwind. Langer Ausschnitt der Wasserkästen (Roco Neuheiten 2026, S. 34). Länge vom Grundtyp übernommen."
+    },
+    {
+      "id": "de-rail:br-145",
+      "code": "br-145",
+      "class": "BR 145",
+      "aliases": [
+        "145-CL",
+        "SBB Re 481"
+      ],
+      "name": "Adtranz/Bombardier 145 – Güterzuglokomotive",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18900,
+      "vmaxKmh": 140,
+      "powerKw": 4200,
+      "weightTonnes": 80,
+      "builtFrom": 1997,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB AG",
+        "RBH"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 2978,
+        "heightMm": 4280,
+        "frontSlope": 0.07,
+        "pantographs": [
+          0.28,
+          0.72
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.08,
+            0.14
+          ],
+          [
+            0.86,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c4161c",
+        "roof": "#7a8086",
+        "chassis": "#363b42",
+        "label": "BR 145 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 L 22 20 L 178 20 L 182 44 Z",
+        "detailPaths": [
+          "M 42 20 L 54 10 L 62 10 L 50 20",
+          "M 76 20 L 88 10 L 96 10 L 84 20",
+          "M 158 20 L 146 10 L 138 10 L 150 20",
+          "M 26 24 L 44 24 L 44 31 L 26 31 Z",
+          "M 156 24 L 174 24 L 174 31 L 156 31 Z",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "wp-bombardier-traxx",
+      "note": "Auch die baugleichen Leasinglokomotiven 145-CL. Die Baureihe 146.0 mit 160 km/h ist nicht enthalten."
     }
   ]
 }

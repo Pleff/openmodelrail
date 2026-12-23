@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.5",
+  "revision": "2026.12.23.6",
   "kind": "prototype-catalog",
   "id": "rail-plus",
   "name": "Baureihen aus den Fahrzeugkatalogen – Ergänzungen",
@@ -661,6 +661,36 @@
       "title": "Wikipedia – NS 200, Version 70606607",
       "date": "2026-12-23",
       "url": "https://nl.wikipedia.org/w/index.php?oldid=70606607"
+    },
+    "wp-stadler-flirt": {
+      "type": "OTHER",
+      "title": "Wikipedia – Stadler Flirt, Version 273205661",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=273205661"
+    },
+    "wp-sj-da": {
+      "type": "OTHER",
+      "title": "Wikipedia – SJ Da, Version 270990381",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=270990381"
+    },
+    "wp-csd-baureihe-e-469-1": {
+      "type": "OTHER",
+      "title": "Wikipedia – ČSD-Baureihe E 469.1, Version 265132036",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=265132036"
+    },
+    "wp-csd-baureihe-s-499-2": {
+      "type": "OTHER",
+      "title": "Wikipedia – ČSD-Baureihe S 499.2, Version 258735315",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=258735315"
+    },
+    "wp-fr-y-8000": {
+      "type": "OTHER",
+      "title": "Wikipedia – Y 8000, Version 240363571",
+      "date": "2026-12-23",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=240363571"
     }
   },
   "prototypes": [
@@ -1320,7 +1350,8 @@
         "ECR",
         "NS",
         "BLS",
-        "SNCB"
+        "SNCB",
+        "LTE"
       ],
       "aliases": [
         "Re 486",
@@ -2307,7 +2338,8 @@
       "note": "180 km/h technisch, im Betrieb 140 km/h.",
       "railways": [
         "NS",
-        "Rail Force One"
+        "Rail Force One",
+        "DB AG"
       ]
     },
     {
@@ -3021,7 +3053,14 @@
             "r": 5
           }
         ]
-      }
+      },
+      "aliases": [
+        "ER20"
+      ],
+      "railways": [
+        "ÖBB",
+        "WLE"
+      ]
     },
     {
       "id": "rail-plus:skoda-80e",
@@ -11154,23 +11193,24 @@
     {
       "id": "rail-plus:cdc-393",
       "code": "cdc-393",
-      "class": "ČD Cargo 393",
+      "class": "Vectron AC mit Rangiermodul",
       "aliases": [
+        "ČD Cargo 393",
+        "Rem 476",
         "393 001",
         "393 002"
       ],
-      "name": "Siemens Vectron AC mit Rangiermodul – ČD Cargo 393",
+      "name": "Siemens Vectron AC mit Diesel-Hilfsantrieb – ČD Cargo 393, railCare Rem 476",
       "kind": "LOCO",
       "traction": "ELECTRIC",
       "axleFormula": "Bo'Bo'",
       "lengthMm": 18980,
-      "builtFrom": 2023,
-      "builtTo": 2023,
       "eras": [
         "VI"
       ],
       "railways": [
-        "ČD Cargo"
+        "ČD Cargo",
+        "railCare"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -11268,7 +11308,7 @@
         ]
       },
       "src": "wp-siemens-vectron",
-      "note": "Zwei Lokomotiven für 15 und 25 kV Wechselspannung mit Diesel-Hilfsantrieb (Diesel Power Module). Lieferung März 2023 nach Roco Neuheiten 2025, S. 66."
+      "note": "Wechselstromausführung mit Diesel-Hilfsantrieb (Diesel Power Module), unabhängig vom Betreiber. ČD Cargo 393 001 und 002 für 15 und 25 kV, Lieferung März 2023 nach Roco Neuheiten 2025, S. 66. railCare Rem 476 451 bis 457 nach der Stückliste der Quelle."
     },
     {
       "id": "rail-plus:vectron-dc",
@@ -12012,7 +12052,8 @@
       ],
       "railways": [
         "SJ",
-        "Green Cargo"
+        "Green Cargo",
+        "NRFAB"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -13519,10 +13560,13 @@
       "axleFormula": "(2A)'(A2)'",
       "vmaxKmh": 100,
       "eras": [
-        "III"
+        "III",
+        "IV",
+        "VI"
       ],
       "railways": [
-        "ÖBB"
+        "ÖBB",
+        "DB AG"
       ],
       "appearance": {
         "bodyStyle": "SHUNTER",
@@ -13639,7 +13683,8 @@
         "VI"
       ],
       "railways": [
-        "NS"
+        "NS",
+        "VolkerRail"
       ],
       "appearance": {
         "bodyStyle": "SHUNTER",
@@ -13695,6 +13740,1122 @@
       },
       "src": "wp-nl-ns-200",
       "note": "Gebaut 1934 bis 1940 und 1949 bis 1951. Roco zeigt die 309 mit Ladekran, der in der schematischen Darstellung nicht ausgebildet ist."
+    },
+    {
+      "id": "rail-plus:flirt-3-5",
+      "code": "flirt-3-5",
+      "class": "Stadler FLIRT 3, fünfteilig",
+      "aliases": [
+        "BR 1429",
+        "BR 2429"
+      ],
+      "name": "Stadler FLIRT 3 – fünfteiliger Elektrotriebzug",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'2'2'2'2'Bo'",
+      "lengthMm": 90800,
+      "vmaxKmh": 160,
+      "powerKw": 2000,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "Arverio"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0325,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.0575,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.1875,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.2125,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.3875,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.4125,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.5875,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.6125,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.7875,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.8125,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.9425,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.9675,
+            "diameterMm": 770
+          }
+        ],
+        "bogies": [
+          [
+            0.025,
+            0.065
+          ],
+          [
+            0.18,
+            0.22
+          ],
+          [
+            0.38,
+            0.42
+          ],
+          [
+            0.58,
+            0.62
+          ],
+          [
+            0.78,
+            0.82
+          ],
+          [
+            0.935,
+            0.975
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.07,
+            0.175
+          ],
+          [
+            0.225,
+            0.375
+          ],
+          [
+            0.425,
+            0.575
+          ],
+          [
+            0.625,
+            0.775
+          ],
+          [
+            0.825,
+            0.93
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.27
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#e8b923",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "Stadler FLIRT 3, fünfteilig · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M20.9 26 H40.2 V33 H20.9 Z",
+          "M49.4 26 H77.0 V33 H49.4 Z",
+          "M86.2 26 H113.8 V33 H86.2 Z",
+          "M123.0 26 H150.6 V33 H123.0 Z",
+          "M159.8 26 H179.1 V33 H159.8 Z",
+          "M44.8 20 V44 M81.6 20 V44 M118.4 20 V44 M155.2 20 V44",
+          "M53.7 20 L61.7 15 L54.7 9"
+        ],
+        "wheels": [
+          {
+            "cx": 14.0,
+            "r": 1.8
+          },
+          {
+            "cx": 18.6,
+            "r": 1.8
+          },
+          {
+            "cx": 42.5,
+            "r": 1.8
+          },
+          {
+            "cx": 47.1,
+            "r": 1.8
+          },
+          {
+            "cx": 79.3,
+            "r": 1.8
+          },
+          {
+            "cx": 83.9,
+            "r": 1.8
+          },
+          {
+            "cx": 116.1,
+            "r": 1.8
+          },
+          {
+            "cx": 120.7,
+            "r": 1.8
+          },
+          {
+            "cx": 152.9,
+            "r": 1.8
+          },
+          {
+            "cx": 157.5,
+            "r": 1.8
+          },
+          {
+            "cx": 181.4,
+            "r": 1.8
+          },
+          {
+            "cx": 186.0,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-stadler-flirt",
+      "note": "Alle Werte gelten für den fünfteiligen Zug. Dauerleistung am Rad 2.000 kW."
+    },
+    {
+      "id": "rail-plus:flirt-3-6",
+      "code": "flirt-3-6",
+      "class": "Stadler FLIRT 3, sechsteilig",
+      "aliases": [
+        "BR 1430"
+      ],
+      "name": "Stadler FLIRT 3 – sechsteiliger Elektrotriebzug",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'2'2'2'2'2'Bo'",
+      "lengthMm": 106900,
+      "vmaxKmh": 160,
+      "powerKw": 2000,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "BRB",
+        "Arverio"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0325,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.0575,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.1542,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.1792,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.3208,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.3458,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.4875,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.5125,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.6542,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.6792,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.8208,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.8458,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.9425,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.9675,
+            "diameterMm": 770
+          }
+        ],
+        "bogies": [
+          [
+            0.025,
+            0.065
+          ],
+          [
+            0.147,
+            0.187
+          ],
+          [
+            0.313,
+            0.353
+          ],
+          [
+            0.48,
+            0.52
+          ],
+          [
+            0.647,
+            0.687
+          ],
+          [
+            0.813,
+            0.853
+          ],
+          [
+            0.935,
+            0.975
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.07,
+            0.142
+          ],
+          [
+            0.192,
+            0.308
+          ],
+          [
+            0.358,
+            0.475
+          ],
+          [
+            0.525,
+            0.642
+          ],
+          [
+            0.692,
+            0.808
+          ],
+          [
+            0.858,
+            0.93
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.225
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#2f5d8a",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "Stadler FLIRT 3, sechsteilig · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M20.9 26 H34.1 V33 H20.9 Z",
+          "M43.3 26 H64.7 V33 H43.3 Z",
+          "M73.9 26 H95.4 V33 H73.9 Z",
+          "M104.6 26 H126.1 V33 H104.6 Z",
+          "M135.3 26 H156.7 V33 H135.3 Z",
+          "M165.9 26 H179.1 V33 H165.9 Z",
+          "M38.7 20 V44 M69.3 20 V44 M100.0 20 V44 M130.7 20 V44 M161.3 20 V44",
+          "M45.4 20 L53.4 15 L46.4 9"
+        ],
+        "wheels": [
+          {
+            "cx": 14.0,
+            "r": 1.8
+          },
+          {
+            "cx": 18.6,
+            "r": 1.8
+          },
+          {
+            "cx": 36.4,
+            "r": 1.8
+          },
+          {
+            "cx": 41.0,
+            "r": 1.8
+          },
+          {
+            "cx": 67.0,
+            "r": 1.8
+          },
+          {
+            "cx": 71.6,
+            "r": 1.8
+          },
+          {
+            "cx": 97.7,
+            "r": 1.8
+          },
+          {
+            "cx": 102.3,
+            "r": 1.8
+          },
+          {
+            "cx": 128.4,
+            "r": 1.8
+          },
+          {
+            "cx": 133.0,
+            "r": 1.8
+          },
+          {
+            "cx": 159.0,
+            "r": 1.8
+          },
+          {
+            "cx": 163.6,
+            "r": 1.8
+          },
+          {
+            "cx": 181.4,
+            "r": 1.8
+          },
+          {
+            "cx": 186.0,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-stadler-flirt",
+      "note": "Alle Werte gelten für den sechsteiligen Zug. Dauerleistung am Rad 2.000 kW."
+    },
+    {
+      "id": "rail-plus:sj-da",
+      "code": "sj-da",
+      "class": "SJ Da",
+      "aliases": [
+        "Da"
+      ],
+      "name": "SJ Da – Universallokomotive mit Stangenantrieb",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "1'C1'",
+      "lengthMm": 13000,
+      "vmaxKmh": 100,
+      "powerKw": 1840,
+      "weightTonnes": 75,
+      "builtFrom": 1952,
+      "builtTo": 1957,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "SJ"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.325,
+            "diameterMm": 1500,
+            "driven": true
+          },
+          {
+            "pos": 0.5,
+            "diameterMm": 1500,
+            "driven": true
+          },
+          {
+            "pos": 0.675,
+            "diameterMm": 1500,
+            "driven": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1000
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "DIAMOND"
+      },
+      "livery": {
+        "body": "#7a3a30",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "SJ Da · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 4.3
+          },
+          {
+            "cx": 68.6,
+            "r": 6.5
+          },
+          {
+            "cx": 100.0,
+            "r": 6.5
+          },
+          {
+            "cx": 131.4,
+            "r": 6.5
+          },
+          {
+            "cx": 166.6,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-sj-da",
+      "note": "Aus der Da wurden die Erzlokomotiven Dm und Dm3 entwickelt. Mindestens ein Raddurchmesser der Darstellung ist ein nicht belegter Zeichenwert."
+    },
+    {
+      "id": "rail-plus:csd-e469-1",
+      "code": "csd-e469-1",
+      "class": "ČSD E 469.1 / 121",
+      "aliases": [
+        "E 469.1",
+        "121"
+      ],
+      "name": "ČSD E 469.1 – Güterzuglokomotive für 3 kV, spätere Reihe 121",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 16140,
+      "vmaxKmh": 90,
+      "powerKw": 2032,
+      "weightTonnes": 88,
+      "builtFrom": 1960,
+      "builtTo": 1961,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "ČSD",
+        "ČD"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.297,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.703,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1250
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "DIAMOND",
+        "bogies": [
+          [
+            0.1,
+            0.327
+          ],
+          [
+            0.673,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "ČSD E 469.1 / 121 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 5.4
+          },
+          {
+            "cx": 63.5,
+            "r": 5.4
+          },
+          {
+            "cx": 136.5,
+            "r": 5.4
+          },
+          {
+            "cx": 166.6,
+            "r": 5.4
+          }
+        ]
+      },
+      "src": "wp-csd-baureihe-e-469-1",
+      "note": "Für den Güterzugdienst ausgelegte Ausführung der E 499.1."
+    },
+    {
+      "id": "rail-plus:pkp-eu05",
+      "code": "pkp-eu05",
+      "class": "PKP EU05",
+      "aliases": [
+        "EU05"
+      ],
+      "name": "PKP EU05 – Schnellzuglokomotive von Škoda",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 16140,
+      "vmaxKmh": 125,
+      "powerKw": 2032,
+      "weightTonnes": 82.5,
+      "builtFrom": 1961,
+      "builtTo": 1961,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "PKP"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.297,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.703,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1250
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "DIAMOND",
+        "bogies": [
+          [
+            0.1,
+            0.327
+          ],
+          [
+            0.673,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "PKP EU05 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 5.4
+          },
+          {
+            "cx": 63.5,
+            "r": 5.4
+          },
+          {
+            "cx": 136.5,
+            "r": 5.4
+          },
+          {
+            "cx": 166.6,
+            "r": 5.4
+          }
+        ]
+      },
+      "src": "wp-pkp-baureihe-eu05",
+      "note": "Gegenüber der ČSD E 499.1 andere Scheinwerferanordnung und Bremsen. Ab 1973 bis 1977 Umbau zur EP05."
+    },
+    {
+      "id": "rail-plus:csd-s499-2",
+      "code": "csd-s499-2",
+      "class": "ČSD S 499.2 / 263",
+      "aliases": [
+        "S 499.2",
+        "263"
+      ],
+      "name": "ČSD S 499.2 – Universallokomotive für 25 kV, spätere Reihe 263",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 16800,
+      "vmaxKmh": 120,
+      "powerKw": 3060,
+      "weightTonnes": 84.2,
+      "builtFrom": 1984,
+      "builtTo": 1988,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "ČSD",
+        "ČD",
+        "ŽSSK"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.15,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.3,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.7,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.85,
+            "diameterMm": 1050
+          }
+        ],
+        "bogies": [
+          [
+            0.12,
+            0.33
+          ],
+          [
+            0.67,
+            0.88
+          ]
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#8a2327",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "ČSD S 499.2 / 263 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -10 h12",
+          "M144 20 l-10 -10 h12"
+        ],
+        "wheels": [
+          {
+            "cx": 37,
+            "r": 5
+          },
+          {
+            "cx": 64,
+            "r": 5
+          },
+          {
+            "cx": 136,
+            "r": 5
+          },
+          {
+            "cx": 163,
+            "r": 5
+          }
+        ]
+      },
+      "src": "wp-csd-baureihe-s-499-2",
+      "note": "Zwei Prototypen von 1984, Serie von 1988."
+    },
+    {
+      "id": "rail-plus:csd-t478-1",
+      "code": "csd-t478-1",
+      "class": "ČSD T 478.1 / 751",
+      "aliases": [
+        "T 478.1",
+        "T 478.2",
+        "751",
+        "752"
+      ],
+      "name": "ČSD T 478.1 und T 478.2 – dieselelektrische Universallokomotive „Bardotka“",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 16500,
+      "vmaxKmh": 100,
+      "powerKw": 1103,
+      "weightTonnes": 75,
+      "builtFrom": 1964,
+      "builtTo": 1971,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "ČSD",
+        "ČD"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3136,
+        "heightMm": 4275,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.293,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.707,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1000
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.323
+          ],
+          [
+            0.677,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#8a2327",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "label": "ČSD T 478.1 / 751 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42",
+          "M 54 20 V 19 H 65 V 20 M 69 20 V 19 H 80 V 20",
+          "M 104 20 L 106 15 H 113 L 115 20"
+        ],
+        "wheels": [
+          {
+            "cx": 37.2,
+            "r": 4.3
+          },
+          {
+            "cx": 64.9,
+            "r": 4.3
+          },
+          {
+            "cx": 135.1,
+            "r": 4.3
+          },
+          {
+            "cx": 162.8,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-csd-baureihe-t-478-1",
+      "note": "Die Güterzugvariante T 478.2 (752) hat ein Ballastgewicht anstelle des Dampfheizkessels. Die Umbauten mit elektrischer Zugheizung stehen als ČD 749 getrennt."
+    },
+    {
+      "id": "rail-plus:sncf-y-8000",
+      "code": "sncf-y-8000",
+      "class": "SNCF Y 8000",
+      "aliases": [
+        "Y 8001 à 8375"
+      ],
+      "name": "SNCF Y 8000 – zweiachsige Rangierlokomotive",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B",
+      "lengthMm": 10140,
+      "vmaxKmh": 60,
+      "powerKw": 205,
+      "weightTonnes": 35,
+      "builtFrom": 1977,
+      "builtTo": 1990,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SNCF"
+      ],
+      "appearance": {
+        "bodyStyle": "SHUNTER",
+        "widthMm": 2720,
+        "heightMm": 3420,
+        "windows": [
+          [
+            0.67,
+            0.88
+          ]
+        ],
+        "louvres": [
+          [
+            0.14,
+            0.56
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 950
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#d8a030",
+        "roof": "#2a2d32",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "SNCF Y 8000 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 58 44 L 58 30 L 106 30 L 106 18 L 142 18 L 142 44 Z",
+        "detailPaths": [
+          "M 114 23 L 134 23 L 134 31 L 114 31 Z",
+          "M 52 42 L 58 42 M 142 42 L 148 42"
+        ],
+        "wheels": [
+          {
+            "cx": 63.0,
+            "r": 4.1
+          },
+          {
+            "cx": 137.0,
+            "r": 4.1
+          }
+        ]
+      },
+      "src": "wp-fr-y-8000",
+      "note": "Hydraulische Kraftübertragung, Motoren später teilweise ersetzt."
     }
   ],
   "note": "Die Darstellungen sind schematisch. Radmaße, Positionen, Proportionen und Grundfarben in appearance, silhouette und livery sind teilweise aus verwandten Bauarten abgeleitet. Technische Maße nur anhand der jeweiligen Vorbildquelle verwenden."

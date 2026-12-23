@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-30 · 23.12.2026
+
+Roco Neuheiten 2026 vom 15.01.2026, gegengeprüft mit der Preisliste vom 02.02.2026, und Messeneuheiten vom 14.04.2026. Technische Daten der [18 neuen Vorbilder](DQ-30.md#neue-vorbilder) aus Wikipedia mit fester Version.
+
 ## DQ-29 · 23.12.2026
 
 Roco Überraschungsneuheiten vom 03.02.2025, Messeneuheiten vom 10.04.2025 und Herbstneuheiten vom 24.09.2025, die letzten gegengeprüft mit der Preisliste vom 18.09.2025. Technische Daten der [acht neuen Vorbilder](DQ-29.md#neue-vorbilder) aus Wikipedia mit fester Version.

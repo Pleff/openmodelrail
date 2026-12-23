@@ -1,8 +1,14 @@
 # Offene Befunde
 
+## DQ-30
+
+[DQ-30 abgeschlossen](DQ-30.md). Offen bleiben die [Restliste](DQ-30.md#restliste) mit 15 Artikeln, zweite Quellen für die 18 neuen Vorbilder und [einzelne Angaben](DQ-30.md#offene-angaben) wie Betriebsnummern und nicht gedruckte Wagenbauarten.
+
+Mehrere Bahnen stehen im Bestand in zwei Schreibweisen: Raillogix, RegioJet, VolkerRail, Siemens, Rail Force One, TX Logistik, RailAdventure, Cisalpino und Hupac auch in Großbuchstaben, dazu MAV und MÁV. Eine Filterung nach Bahn trennt sie. Eine einheitliche Schreibweise festlegen.
+
 ## DQ-29
 
-[DQ-29 abgeschlossen](DQ-29.md). Offen bleiben [7120037](DQ-29.md#restliste), nur auf der Produktseite belegt, zweite Quellen für die acht neuen Vorbilder und [einzelne Angaben](DQ-29.md#offene-angaben) wie drei unlesbare Betriebsnummern und nicht gedruckte Wagenbauarten.
+[DQ-29 abgeschlossen](DQ-29.md). 7120037 und zwei der drei Betriebsnummern sind mit [DQ-30](DQ-30.md#änderungen-am-bestand) geklärt. Offen bleiben zweite Quellen für die acht neuen Vorbilder und [einzelne Angaben](DQ-29.md#offene-angaben) wie die Betriebsnummer der 71x0037 und nicht gedruckte Wagenbauarten.
 
 ## DQ-28
 

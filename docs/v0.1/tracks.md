@@ -102,7 +102,7 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `gaugeMm` | number > 0 | yes | Inner rail-to-rail gauge in mm (e.g. `9.0` for N). |
 | `additionalGaugesMm` | number[] | no | Optional additional track gauges carried by this multi-gauge catalog in mm (e.g. `[12.0]` for H0/H0m). |
 | `gaugeDesignation` | string | no | Optional NEM 010 / NMRA gauge designation (e.g. `H0e`, `H0m`, `H0/H0m`, `OO-9`). |
-| `powerSystem` | enum | no | `2L-DC`, `3L-AC`, `2L-AC`, `BATTERY`, `NONE`. |
+| `powerSystem` | enum | no | `2L-DC`, `3L-AC`, `3L-DC`, `2L-AC`, `BATTERY`, `NONE`. |
 | `trackSpacingMm` | number > 0 | no | Standard parallel centerline spacing in mm. |
 | `standard` | enum | no | Primary wheel-rail trackwork standard family: `NEM`, `NMRA`, `FINESCALE`, or `PROPRIETARY`. |
 | `maxFlangeHeightMm` | number > 0 | no | Maximum wheel flange depth/height safely cleared by rail clips and frogs in mm. |

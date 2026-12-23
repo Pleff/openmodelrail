@@ -287,7 +287,7 @@ export function resolveTrackProfile(
   }
 
   const powerSystem = item?.powerSystem ?? catalog.powerSystem;
-  const hasCenterStuds = powerSystem === "3L-AC";
+  const hasCenterStuds = powerSystem === "3L-AC" || powerSystem === "3L-DC";
 
   const railMaterial: RailMaterial = catalog.railMaterial ?? "NICKEL_SILVER";
   const railShape: RailShape = catalog.railShape ?? "VIGNOLES";

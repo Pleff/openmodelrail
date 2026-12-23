@@ -1,0 +1,776 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "h0m-bemo-code70",
+  "name": "H0m – Bemo Code 70 (1,8 mm)",
+  "maker": "Bemo",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 12,
+  "gaugeDesignation": "H0m",
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "railCode": 70,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 1.8,
+  "buildHeightMm": 3.5,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Schienenverbinder Code 70 (1,8 mm brüniert)",
+  "features": [
+    "Vorbildnahes H0m-Gleissystem (1:87, 12 mm Meterspur) mit brüniertem Code-70-Profil (1,8 mm)",
+    "Ergänzt das Bemo-Standardgleis (Code 83) für Schweizer Schmalspur- und RhB-Anlagen"
+  ],
+  "sources": {
+    "src-bemo-h0m-c70": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Bemo H0m Code 70 Gleisprogramm (4294xxx)",
+      "maker": "Bemo",
+      "date": "2026-12-22",
+      "url": "https://www.bemo-modellbahn.de"
+    }
+  },
+  "items": [
+    {
+      "id": "h0m-bemo-code70:4294027",
+      "article": "4294027",
+      "name": "Flexgleis Code 70 (1000 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 1000
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 1000,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 1000,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1000,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 1000,
+        "minRadiusMm": 330
+      },
+      "sleeper": {
+        "material": "WOOD"
+      },
+      "src": "src-bemo-h0m-c70",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0m-bemo-code70:4294037",
+      "article": "4294037",
+      "name": "Gerades Gleis (166 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 166
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 166,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 166,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 166,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-bemo-h0m-c70",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0m-bemo-code70:4294207",
+      "article": "4294207",
+      "name": "Gebogenes Gleis R380 30°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 380,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 190,
+            "y": 50.910347,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 198.967535,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 380
+                },
+                "radiusMm": 380,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-bemo-h0m-c70",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0m-bemo-code70:4294507",
+      "article": "4294507",
+      "name": "Gebogenes Gleis R520 30°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 520,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 260,
+            "y": 69.66679,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 272.271363,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 520
+                },
+                "radiusMm": 520,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-bemo-h0m-c70",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0m-bemo-code70:4294557",
+      "article": "4294557",
+      "name": "Gebogenes Gleis R520 12°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 520,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 108.114079,
+            "y": 11.363248,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 108.908545,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 520
+                },
+                "radiusMm": 520,
+                "startDeg": -90,
+                "sweepDeg": 12
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-bemo-h0m-c70",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0m-bemo-code70:4294567",
+      "article": "4294567",
+      "name": "Gebogenes Gleis R520 15°",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 520,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 134.585903,
+            "y": 17.71857,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 136.135682,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 520
+                },
+                "radiusMm": 520,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-bemo-h0m-c70",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0m-bemo-code70:4294607",
+      "article": "4294607",
+      "name": "Schlanke Weiche rechts 9,5° (268 mm / R 750 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0m-bemo-code70:4294617",
+      "parametric": {
+        "lengthMm": 268,
+        "radiusMm": 750,
+        "angleDeg": 9.5,
+        "branchExtensionMm": 146.21961
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 268,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 268,
+            "y": -34.418995,
+            "headingDeg": 350.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 268,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 268,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 270.574319,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -750
+                },
+                "radiusMm": 750,
+                "startDeg": 90,
+                "sweepDeg": -9.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 123.785704,
+                  "y": -10.285799
+                },
+                "end": {
+                  "x": 268,
+                  "y": -34.418995
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-bemo-h0m-c70",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0m-bemo-code70:4294617",
+      "article": "4294617",
+      "name": "Schlanke Weiche links 9,5° (268 mm / R 750 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0m-bemo-code70:4294607",
+      "parametric": {
+        "lengthMm": 268,
+        "radiusMm": 750,
+        "angleDeg": 9.5,
+        "branchExtensionMm": 146.21961
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 268,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 268,
+            "y": 34.418995,
+            "headingDeg": 9.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 268,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 268,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 270.574319,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 750
+                },
+                "radiusMm": 750,
+                "startDeg": -90,
+                "sweepDeg": 9.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 123.785704,
+                  "y": 10.285799
+                },
+                "end": {
+                  "x": 268,
+                  "y": 34.418995
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-bemo-h0m-c70",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0m-bemo-code70:4294627",
+      "article": "4294627",
+      "name": "Standardweiche rechts 12° (166 mm / R 520 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0m-bemo-code70:4294637",
+      "parametric": {
+        "lengthMm": 166,
+        "radiusMm": 520,
+        "angleDeg": 12,
+        "branchExtensionMm": 59.179127
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 166,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 166,
+            "y": -23.66728,
+            "headingDeg": 348
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 166,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 166,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 168.087672,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -520
+                },
+                "radiusMm": 520,
+                "startDeg": 90,
+                "sweepDeg": -12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 108.114079,
+                  "y": -11.363248
+                },
+                "end": {
+                  "x": 166,
+                  "y": -23.66728
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-bemo-h0m-c70",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0m-bemo-code70:4294637",
+      "article": "4294637",
+      "name": "Standardweiche links 12° (166 mm / R 520 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0m-bemo-code70:4294627",
+      "parametric": {
+        "lengthMm": 166,
+        "radiusMm": 520,
+        "angleDeg": 12,
+        "branchExtensionMm": 59.179127
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 166,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 166,
+            "y": 23.66728,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 166,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 166,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 168.087672,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 520
+                },
+                "radiusMm": 520,
+                "startDeg": -90,
+                "sweepDeg": 12
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 108.114079,
+                  "y": 11.363248
+                },
+                "end": {
+                  "x": 166,
+                  "y": 23.66728
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-bemo-h0m-c70",
+      "certainty": "ASSUMED"
+    }
+  ]
+}

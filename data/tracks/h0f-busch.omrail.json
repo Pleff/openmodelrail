@@ -1,0 +1,673 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "h0f-busch",
+  "name": "H0f – Busch Feldbahn (6,5 mm)",
+  "maker": "Busch",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 6.5,
+  "gaugeDesignation": "H0f",
+  "powerSystem": "2L-DC",
+  "standard": "PROPRIETARY",
+  "railCode": 55,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 1.4,
+  "buildHeightMm": 3,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Busch Feldbahn-Steckverbinder (mit integriertem Metallstreifen für Magnetfahrzeuge)",
+  "features": [
+    "H0f-Feldbahnsystem (1:87, 6,5 mm Spurweite) mit Metallstreifen im Gleis für Haftmagnet-Feldbahnloks",
+    "Extrem enge Radien R 115 mm und R 175 mm für Gruben- und Werkbahnen"
+  ],
+  "sources": {
+    "src-xtp-busch-h0f": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei busch-HOf",
+      "date": "2026-12-22",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "busch-HOf.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "h0f-busch:12301",
+      "article": "12301",
+      "name": "Straight 33,3",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 33.30001
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 33.30001,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 33.30001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 33.30001,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-busch-h0f",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0f-busch:12303",
+      "article": "12303",
+      "name": "Straight 66,6",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 66.599994
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 66.599994,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 66.599994,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 66.599994,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-busch-h0f",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0f-busch:12305",
+      "article": "12305",
+      "name": "Straight 133,2",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 133.199988
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 133.199988,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 133.199988,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 133.199988,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-busch-h0f",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0f-busch:12322",
+      "article": "12322",
+      "name": "Curved 22,5° R115",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 114.999999,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 44.008599,
+            "y": 8.753856,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 45.160394,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 114.999999
+                },
+                "radiusMm": 114.999999,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-busch-h0f",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0f-busch:12323",
+      "article": "12323",
+      "name": "Curved 45° R115",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 114.999999,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 81.317287,
+            "y": 33.682711,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 90.320788,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 114.999999
+                },
+                "radiusMm": 114.999999,
+                "startDeg": -90,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-busch-h0f",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0f-busch:12332",
+      "article": "12332",
+      "name": "Curved 22,5° R175",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 175.000006,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 66.969615,
+            "y": 13.321081,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 68.722342,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 175.000006
+                },
+                "radiusMm": 175.000006,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-busch-h0f",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0f-busch:12340",
+      "article": "12340",
+      "name": "Cross 33,3",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 33.30001,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 33.30001,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 16.650005,
+            "y": 16.650005,
+            "headingDeg": 90
+          },
+          {
+            "id": "d",
+            "x": 16.650005,
+            "y": -16.650005,
+            "headingDeg": 270
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 33.30001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 33.30001,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 33.30001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.650005,
+                  "y": 16.650005
+                },
+                "end": {
+                  "x": 16.650005,
+                  "y": -16.650005
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-busch-h0f",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0f-busch:12341",
+      "article": "12341",
+      "name": "left Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 66.599994,
+        "radiusMm": 139.49426,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 66.599994,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 66.599994,
+            "y": 13.399999,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 66.599994,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 6.5024,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 6.5024,
+                  "y": 0
+                },
+                "end": {
+                  "x": 66.599994,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 68.550423,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 6.5024,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 6.5024,
+                  "y": 139.49426
+                },
+                "radiusMm": 139.49426,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 59.884539,
+                  "y": 10.618368
+                },
+                "end": {
+                  "x": 66.599994,
+                  "y": 13.399999
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-busch-h0f",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0f-busch:12342"
+    },
+    {
+      "id": "h0f-busch:12342",
+      "article": "12342",
+      "name": "right Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 66.599994,
+        "radiusMm": 139.49426,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 66.599994,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 66.599994,
+            "y": -13.399999,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 66.599994,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 6.5024,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 6.5024,
+                  "y": 0
+                },
+                "end": {
+                  "x": 66.599994,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 68.550423,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 6.5024,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 6.5024,
+                  "y": -139.49426
+                },
+                "radiusMm": 139.49426,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 59.884539,
+                  "y": -10.618368
+                },
+                "end": {
+                  "x": 66.599994,
+                  "y": -13.399999
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-busch-h0f",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0f-busch:12341"
+    }
+  ]
+}

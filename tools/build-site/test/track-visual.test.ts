@@ -25,9 +25,9 @@ function trackCatalogs() {
     .filter((c) => c.kind === "track-system");
 }
 
-test("Track Cross-Section & 3D Mesh: all 58 track catalogs resolve to valid SVG and finite 3D meshes", () => {
+test("Track Cross-Section & 3D Mesh: all 66 track catalogs resolve to valid SVG and finite 3D meshes", () => {
   const cats = trackCatalogs();
-  assert.equal(cats.length, 58);
+  assert.equal(cats.length, 66);
 
   for (const cat of cats) {
     const samples: any[] = [];
@@ -218,9 +218,9 @@ test("all TURNTABLE and TRANSFERTABLE items render valid 2D SVG and finite 3D me
   assert.ok(transferTables >= 3, `Expected >= 3 transfer tables, got ${transferTables}`);
 });
 
-test("railMaterial and railShape enums replace legacy railProfile across all 58 track catalogs", () => {
+test("railMaterial and railShape enums replace legacy railProfile across all 66 track catalogs", () => {
   const cats = trackCatalogs();
-  assert.equal(cats.length, 58);
+  assert.equal(cats.length, 66);
   const validMaterials = new Set(["NICKEL_SILVER", "BRASS", "STEEL"]);
   const validShapes = new Set(["VIGNOLES", "HOLLOW", "GROOVED"]);
   for (const cat of cats) {
@@ -249,7 +249,7 @@ test("railMaterial and railShape enums replace legacy railProfile across all 58 
 
 test("gauge-filter resolves canonical designations including narrow and dual gauges", () => {
   const cats = trackCatalogs();
-  assert.equal(cats.length, 58);
+  assert.equal(cats.length, 66);
   for (const cat of cats) {
     const keys = resolveGaugeKeys(cat);
     assert.ok(keys.length >= 1, `${cat.id}: expected at least one gauge key`);
@@ -290,7 +290,7 @@ test("gauge-filter resolves canonical designations including narrow and dual gau
   const opts = collectGaugeOptions([...apiIndex.tracks, ...apiIndex.vehicles, ...apiIndex.layouts]);
   assert.deepEqual(
     opts.map((o) => o.value),
-    ["H0", "H0m", "H0n3", "H0e", "N", "TT", "Z", "OO-9", "G", "1", "0"]
+    ["H0", "H0m", "H0n3", "H0e", "H0f", "N", "TT", "Z", "OO-9", "G", "1", "0", "0m", "0e"]
   );
   assert.equal(formatGaugeLabel("H0"), "H0 (16.5 mm)");
   assert.equal(formatGaugeLabel("H0e"), "H0e (9 mm)");

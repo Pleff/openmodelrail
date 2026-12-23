@@ -1,0 +1,375 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "0m-bemo",
+  "name": "0m – Bemo Spur 0m (Code 125 Finescale)",
+  "maker": "Bemo",
+  "scale": "0",
+  "scaleRatio": 45,
+  "gaugeMm": 22.5,
+  "gaugeDesignation": "0m",
+  "powerSystem": "2L-DC",
+  "standard": "FINESCALE",
+  "railCode": 125,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 3.18,
+  "buildHeightMm": 6.2,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Bemo 9109000 Metallschienenverbinder (Spur 0m)",
+  "features": [
+    "Bemo Spur 0m (1:45, Meterspur; real 22,2 mm Finescale, NEM-010-Nennwert 22,5 mm)",
+    "Code-125-Neusilberprofil (3,18 mm) ohne integrierte Bettung"
+  ],
+  "sources": {
+    "src-bemo-0m": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Bemo Spur 0m Gleissystem (9121–9131)",
+      "maker": "Bemo",
+      "date": "2026-12-22",
+      "url": "https://www.bemo-modellbahn.de"
+    }
+  },
+  "items": [
+    {
+      "id": "0m-bemo:9121000",
+      "article": "9121000",
+      "name": "Flexgleis Holzschwellen (1000 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 1000
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 1000,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 1000,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1000,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 1000,
+        "minRadiusMm": 1000
+      },
+      "sleeper": {
+        "material": "WOOD"
+      },
+      "src": "src-bemo-0m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0m-bemo:9131000",
+      "article": "9131000",
+      "name": "Flexgleis Betonschwellen (1000 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 1000
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 1000,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 1000,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1000,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 1000,
+        "minRadiusMm": 1000
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "src": "src-bemo-0m",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0m-bemo:9122000",
+      "article": "9122000",
+      "name": "Rechtsweiche 1:5,5 10,3° (371,7 mm / R 1200 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "0m-bemo:9123000",
+      "parametric": {
+        "lengthMm": 371.7,
+        "radiusMm": 1200,
+        "angleDeg": 10.3,
+        "branchExtensionMm": 159.71108
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 371.7,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 371.7,
+            "y": -47.894649,
+            "headingDeg": 349.7
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 371.7,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 371.7,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 375.433776,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1200
+                },
+                "radiusMm": 1200,
+                "startDeg": 90,
+                "sweepDeg": -10.3
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 214.562658,
+                  "y": -19.337954
+                },
+                "end": {
+                  "x": 371.7,
+                  "y": -47.894649
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-bemo-0m",
+      "certainty": "ASSUMED",
+      "note": "Finescale-Weiche (Spurweite real 22,2 mm, NEM-010-Nennwert 22,5 mm)."
+    },
+    {
+      "id": "0m-bemo:9123000",
+      "article": "9123000",
+      "name": "Linksweiche 1:5,5 10,3° (371,7 mm / R 1200 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "0m-bemo:9122000",
+      "parametric": {
+        "lengthMm": 371.7,
+        "radiusMm": 1200,
+        "angleDeg": 10.3,
+        "branchExtensionMm": 159.71108
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 371.7,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 371.7,
+            "y": 47.894649,
+            "headingDeg": 10.3
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 371.7,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 371.7,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 375.433776,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1200
+                },
+                "radiusMm": 1200,
+                "startDeg": -90,
+                "sweepDeg": 10.3
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 214.562658,
+                  "y": 19.337954
+                },
+                "end": {
+                  "x": 371.7,
+                  "y": 47.894649
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-bemo-0m",
+      "certainty": "ASSUMED",
+      "note": "Finescale-Weiche (Spurweite real 22,2 mm, NEM-010-Nennwert 22,5 mm)."
+    }
+  ]
+}

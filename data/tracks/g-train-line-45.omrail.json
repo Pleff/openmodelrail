@@ -1,0 +1,751 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "g-train-line-45",
+  "name": "Spur G – Train Line 45 (Code 332 Messing)",
+  "maker": "Train Line 45",
+  "scale": "G",
+  "scaleRatio": 22.5,
+  "gaugeMm": 45,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "railCode": 332,
+  "railMaterial": "BRASS",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 8.43,
+  "buildHeightMm": 12.3,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Massivmessing-Schienenverbinder Code 332 (kompatibel mit LGB / PIKO G)",
+  "features": [
+    "Wetterfestes Gartenbahn-Gleissystem (45 mm, Code 332 Messing, optional vernickelt)",
+    "300-mm-Geradenraster; Bögen und Weichen in R2 (900 mm) und R3 (1200 mm) mit 22,5°"
+  ],
+  "sources": {
+    "src-train-line-45": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Train Line 45 Gleissystem Artikelübersicht",
+      "maker": "Train Line 45",
+      "date": "2026-12-22",
+      "url": "https://www.train-line45.de"
+    }
+  },
+  "items": [
+    {
+      "id": "g-train-line-45:1010300",
+      "article": "1010300",
+      "name": "Gerades Gleis Messing (300 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 300
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 300,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 300,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 300,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "nickelVariant": "1030300"
+      },
+      "src": "src-train-line-45",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "g-train-line-45:1010600",
+      "article": "1010600",
+      "name": "Gerades Gleis Messing (600 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 600
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 600,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 600,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 600,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "nickelVariant": "1030600"
+      },
+      "src": "src-train-line-45",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "g-train-line-45:1011200",
+      "article": "1011200",
+      "name": "Gerades Gleis Messing (1200 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 1200
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 1200,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 1200,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1200,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "nickelVariant": "1031200"
+      },
+      "src": "src-train-line-45",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "g-train-line-45:1020916",
+      "article": "1020916",
+      "name": "Bogen R2 22,5° Messing (900 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 900,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 344.415089,
+            "y": 68.508421,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 353.429174,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 900
+                },
+                "radiusMm": 900,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "nickelVariant": "1040916"
+      },
+      "src": "src-train-line-45",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "g-train-line-45:1021216",
+      "article": "1021216",
+      "name": "Bogen R3 22,5° Messing (1200 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1200,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 459.220119,
+            "y": 91.344561,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 471.238898,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1200
+                },
+                "radiusMm": 1200,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "nickelVariant": "1041216"
+      },
+      "src": "src-train-line-45",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "g-train-line-45:1020955",
+      "article": "1020955",
+      "name": "Weiche R2 links 22,5° Messing (375 mm / R 900 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "g-train-line-45:1020965",
+      "parametric": {
+        "lengthMm": 375,
+        "radiusMm": 900,
+        "angleDeg": 22.5,
+        "branchExtensionMm": 33.104869
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 375,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 375,
+            "y": 81.177106,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 375,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 375,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 386.534043,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 900
+                },
+                "radiusMm": 900,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 344.415089,
+                  "y": 68.508421
+                },
+                "end": {
+                  "x": 375,
+                  "y": 81.177106
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-train-line-45",
+      "certainty": "ASSUMED",
+      "note": "Zweigbogen R 900 mm / 22,5°; Stammgleislänge 375 mm angenähert.",
+      "externalRefs": {
+        "nickelVariant": "1040955"
+      }
+    },
+    {
+      "id": "g-train-line-45:1020965",
+      "article": "1020965",
+      "name": "Weiche R2 rechts 22,5° Messing (375 mm / R 900 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "g-train-line-45:1020955",
+      "parametric": {
+        "lengthMm": 375,
+        "radiusMm": 900,
+        "angleDeg": 22.5,
+        "branchExtensionMm": 33.104869
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 375,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 375,
+            "y": -81.177106,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 375,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 375,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 386.534043,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -900
+                },
+                "radiusMm": 900,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 344.415089,
+                  "y": -68.508421
+                },
+                "end": {
+                  "x": 375,
+                  "y": -81.177106
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-train-line-45",
+      "certainty": "ASSUMED",
+      "note": "Zweigbogen R 900 mm / 22,5°; Stammgleislänge 375 mm angenähert.",
+      "externalRefs": {
+        "nickelVariant": "1040965"
+      }
+    },
+    {
+      "id": "g-train-line-45:1021255",
+      "article": "1021255",
+      "name": "Weiche R3 links 22,5° Messing (480 mm / R 1200 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "g-train-line-45:1021265",
+      "parametric": {
+        "lengthMm": 480,
+        "radiusMm": 1200,
+        "angleDeg": 22.5,
+        "branchExtensionMm": 22.491981
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 480,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 480,
+            "y": 99.95187,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 480,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 480,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 493.730879,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1200
+                },
+                "radiusMm": 1200,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 459.220119,
+                  "y": 91.344561
+                },
+                "end": {
+                  "x": 480,
+                  "y": 99.95187
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-train-line-45",
+      "certainty": "ASSUMED",
+      "note": "Zweigbogen R 1200 mm / 22,5°; Stammgleislänge 480 mm angenähert.",
+      "externalRefs": {
+        "nickelVariant": "1041255"
+      }
+    },
+    {
+      "id": "g-train-line-45:1021265",
+      "article": "1021265",
+      "name": "Weiche R3 rechts 22,5° Messing (480 mm / R 1200 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "g-train-line-45:1021255",
+      "parametric": {
+        "lengthMm": 480,
+        "radiusMm": 1200,
+        "angleDeg": 22.5,
+        "branchExtensionMm": 22.491981
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 480,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 480,
+            "y": -99.95187,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 480,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 480,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 493.730879,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1200
+                },
+                "radiusMm": 1200,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 459.220119,
+                  "y": -91.344561
+                },
+                "end": {
+                  "x": 480,
+                  "y": -99.95187
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-train-line-45",
+      "certainty": "ASSUMED",
+      "note": "Zweigbogen R 1200 mm / 22,5°; Stammgleislänge 480 mm angenähert.",
+      "externalRefs": {
+        "nickelVariant": "1041265"
+      }
+    }
+  ]
+}

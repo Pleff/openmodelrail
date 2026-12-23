@@ -26,6 +26,8 @@ ICON=re.compile(r'^(NEM ?\d*|LED|DCC|DC|AC|Next ?1[48]|PluX ?\d\d|MTC ?21|R\d\+?
 def isgrey(c):
     r,g,b=c>>16,c>>8&255,c&255
     return max(r,g,b)-min(r,g,b)<14 and 0x70<=r<=0xb8
+def isdark(c):
+    return max(c>>16,c>>8&255,c&255)<0x40
 def lines(p):
     out=[]
     for b in p.get_text('dict')['blocks']:
@@ -57,9 +59,11 @@ def row(a,L,S):
         if a['x']+20<x<a['x']+190 and abs(y-m)<5: R[k]=True
     return R
 def read(path):
-    f=os.path.basename(path); d=fitz.open(path); res=[]; roco='ROCO' in f and 'FLM' not in f
+    f=os.path.basename(path); d=fitz.open(path); res=[]
     for pn,p in enumerate(d):
-        L=lines(p); S=symbols(p) if roco else []
+        L=lines(p)
+        # Gemeinsame Prospekte: Roco-Seiten tragen oben das graue Kürzel H0, Fleischmann-Seiten N
+        roco='ROCO' in f and ('FLM' not in f or any(l['t']=='H0' and isgrey(l['c']) for l in L)); S=symbols(p) if roco else []
         T=[l for l in L if 11.4<=l['s']<=13.6 and re.search('Md|Med|Bd|LtC',l['f']) and (not isgrey(l['c']) or l['f'].endswith('Medium')) and l['c']!=0xffffff and l['c'] not in (0xc8161d,0xc40d0e) and re.search('[a-z]{3}',l['t'])]
         T.sort(key=lambda l:(l['y'],l['x'])); heads=[]
         for l in T:
@@ -91,7 +95,7 @@ def read(path):
             types=[l['t'] for l in B if l['s']<=8.2 and not isgrey(l['c']) and l['c']!=0xffffff and l['y']>h['y']+15 and not re.search('Photo|Foto|CAD|Render|www|DESIGN|Seite',l['t']) and len(l['t'])<28]
             txt=[l['t'] for l in sorted(B,key=lambda l:(l['y'],l['x'])) if 8.4<=l['s']<=10.6 and not isgrey(l['c']) and l['c']!=0xffffff]
             q=[l['t'] for l in B if re.match(r'Q\s?\d',l['t'])]
-            if arts: res.append(dict(file=f,page=pn+1,title=h['t'],arts=arts,rail=' '.join(l['t'] for l in rl),eras=eras,lens=lens,icons=icons,types=types,q=q[:1],txt=' '.join(txt)[:900],**({'rows':rows,'bullets':[l['t'] for l in sorted(B,key=lambda l:(round(l['x']/40),l['y'])) if 'Bd' in l['f'] and l['c']==0 and 8.4<=l['s']<=10.6]} if roco else {})))
+            if arts: res.append(dict(file=f,page=pn+1,title=h['t'],arts=arts,rail=' '.join(l['t'] for l in rl),eras=eras,lens=lens,icons=icons,types=types,q=q[:1],txt=' '.join(txt)[:900],**({'rows':rows,'bullets':[l['t'] for l in sorted(B,key=lambda l:(round(l['x']/40),l['y'])) if 'Bd' in l['f'] and isdark(l['c']) and 8.4<=l['s']<=10.6]} if roco else {})))
     return res
 def catalogs(folder,rx):
     return sorted(os.path.join(folder,f) for f in os.listdir(folder) if f.endswith('.pdf') and re.search(rx,f) and not re.search('UVP|Preis|Zubeh|Z21|Flyer',f))

@@ -401,9 +401,15 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
   const scaleRatio = input.scaleRatio ?? 160;
 
   const freightSubtype = inferFreightSubtype(category, name);
+  // Drawing fallback only: tank engines without a documented length are sized by their axle count.
+  const protoTankAxles = proto?.appearance?.bodyStyle === "STEAM_TANK" ? proto.appearance.wheels?.length : undefined;
   const lengthMm =
     proto?.lengthMm ??
-    (unit?.lengthMm ? Math.round(unit.lengthMm * scaleRatio) : defaultLengthFor(category, kind, traction));
+    (unit?.lengthMm
+      ? Math.round(unit.lengthMm * scaleRatio)
+      : protoTankAxles
+        ? 3500 + 1800 * protoTankAxles
+        : defaultLengthFor(category, kind, traction));
 
   const explicitAppearance = unit?.appearance ?? article?.appearance;
   const isPrototypeSpecific = Boolean(explicitAppearance || proto?.appearance);

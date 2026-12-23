@@ -8,52 +8,52 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 
 | Gruppe | Artikel | Einheiten | Mehrteilig | Ohne Einheiten | Teilweise | Verknüpft | Ohne Ref. | Nur ungültig | Ohne Quelle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gesamt | 3543 | 4827 | 672 | 167 | 82 | 1649 | 1894 | 0 | 0 |
+| Gesamt | 3696 | 5020 | 703 | 168 | 101 | 1752 | 1944 | 0 | 0 |
 | h0-maerklin | 723 | 1146 | 172 | 0 | 0 | 280 | 443 | 0 | 0 |
-| h0-roco-ac | 86 | 115 | 11 | 0 | 8 | 79 | 7 | 0 | 0 |
-| h0-roco | 366 | 557 | 107 | 2 | 41 | 200 | 166 | 0 | 0 |
+| h0-roco-ac | 116 | 147 | 13 | 0 | 10 | 106 | 10 | 0 | 0 |
+| h0-roco | 489 | 718 | 136 | 3 | 58 | 276 | 213 | 0 | 0 |
 | n-fleischmann | 1561 | 2141 | 319 | 0 | 16 | 749 | 812 | 0 | 0 |
 | n-minitrix | 807 | 868 | 63 | 165 | 17 | 341 | 466 | 0 | 0 |
-| Lokomotiven | 1511 | 1521 | 10 | 0 | 5 | 1499 | 12 | 0 | 0 |
-| Triebwagen | 51 | 53 | 2 | 0 | 2 | 49 | 2 | 0 | 0 |
-| Triebzüge | 73 | 217 | 50 | 0 | 12 | 64 | 9 | 0 | 0 |
-| Personenwagen | 745 | 1021 | 183 | 98 | 30 | 0 | 745 | 0 | 0 |
-| Güterwagen | 966 | 1557 | 317 | 68 | 8 | 0 | 966 | 0 | 0 |
+| Lokomotiven | 1604 | 1614 | 10 | 0 | 5 | 1592 | 12 | 0 | 0 |
+| Triebwagen | 58 | 64 | 6 | 0 | 6 | 56 | 2 | 0 | 0 |
+| Triebzüge | 76 | 223 | 53 | 0 | 15 | 67 | 9 | 0 | 0 |
+| Personenwagen | 778 | 1069 | 194 | 99 | 35 | 0 | 778 | 0 | 0 |
+| Güterwagen | 983 | 1592 | 330 | 68 | 15 | 0 | 983 | 0 | 0 |
 | Sonderfahrzeuge | 17 | 21 | 3 | 1 | 0 | 5 | 12 | 0 | 0 |
 | Unbestimmt | 143 | 283 | 70 | 0 | 0 | 0 | 143 | 0 | 0 |
 | Gemischt | 37 | 154 | 37 | 0 | 25 | 32 | 5 | 0 | 0 |
 
-Gültige Verweise: 1661. Ungültige Verweise: 0. Dublettengruppen: 0.
+Gültige Verweise: 1764. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Fahrzeugfelder
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| lengthMm | 4827 | 4524 | 303 |
-| runningNumber | 4827 | 1214 | 3613 |
-| minRadiusMm | 4827 | 1228 | 3599 |
-| eras | 4994 | 4970 | 24 |
-| railways | 4994 | 4844 | 150 |
-| traction | 1831 | 1817 | 14 |
-| powered | 1831 | 962 | 869 |
-| decoder | 1720 | 1696 | 24 |
-| functions | 1090 | 215 | 875 |
-| setLengthMm | 167 | 167 | 0 |
+| lengthMm | 5020 | 4673 | 347 |
+| runningNumber | 5020 | 1311 | 3709 |
+| minRadiusMm | 5020 | 1338 | 3682 |
+| eras | 5188 | 5164 | 24 |
+| railways | 5188 | 5038 | 150 |
+| traction | 1941 | 1927 | 14 |
+| powered | 1934 | 1062 | 872 |
+| decoder | 1832 | 1808 | 24 |
+| functions | 1165 | 215 | 950 |
+| setLengthMm | 168 | 168 | 0 |
 
 ### Fehlend / anwendbar nach Artikelgruppe
 
 | Feld | Lokomotiven | Triebwagen | Triebzüge | Personenwagen | Güterwagen | Sonderfahrzeuge | Unbestimmt | Gemischt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| lengthMm | 10/1521 | 4/53 | 54/217 | 99/1021 | 23/1557 | 0/21 | 0/283 | 113/154 |
-| runningNumber | 360/1521 | 29/53 | 206/217 | 1019/1021 | 1557/1557 | 19/21 | 283/283 | 140/154 |
-| minRadiusMm | 550/1521 | 27/53 | 177/217 | 872/1021 | 1557/1557 | 13/21 | 261/283 | 142/154 |
-| eras | 3/1521 | 0/53 | 0/217 | 0/1119 | 5/1625 | 0/22 | 16/283 | 0/154 |
-| railways | 46/1521 | 3/53 | 1/217 | 30/1119 | 57/1625 | 0/22 | 13/283 | 0/154 |
-| traction | 0/1521 | 0/53 | 14/217 | – | – | 0/6 | – | 0/34 |
-| powered | 615/1521 | 46/51 | 207/217 | – | – | 1/8 | – | 0/34 |
-| decoder | 9/1521 | 2/51 | 9/74 | 1/29 | – | 0/9 | 0/1 | 3/35 |
-| functions | 765/964 | 34/37 | 31/35 | 25/25 | – | 8/8 | 1/1 | 11/20 |
-| setLengthMm | – | – | – | 0/98 | 0/68 | 0/1 | – | – |
+| lengthMm | 10/1614 | 12/64 | 60/223 | 112/1069 | 40/1592 | 0/21 | 0/283 | 113/154 |
+| runningNumber | 366/1614 | 33/64 | 209/223 | 1067/1069 | 1592/1592 | 19/21 | 283/283 | 140/154 |
+| minRadiusMm | 550/1614 | 31/64 | 180/223 | 913/1069 | 1592/1592 | 13/21 | 261/283 | 142/154 |
+| eras | 3/1614 | 0/64 | 0/223 | 0/1168 | 5/1660 | 0/22 | 16/283 | 0/154 |
+| railways | 46/1614 | 3/64 | 1/223 | 30/1168 | 57/1660 | 0/22 | 13/283 | 0/154 |
+| traction | 0/1614 | 0/64 | 14/223 | – | – | 0/6 | – | 0/34 |
+| powered | 615/1614 | 46/58 | 210/220 | – | – | 1/8 | – | 0/34 |
+| decoder | 9/1614 | 2/60 | 9/77 | 1/36 | – | 0/9 | 0/1 | 3/35 |
+| functions | 825/1024 | 40/43 | 33/37 | 32/32 | – | 8/8 | 1/1 | 11/20 |
+| setLengthMm | – | – | – | 0/99 | 0/68 | 0/1 | – | – |
 
 ## Digitalfunktionen
 
@@ -84,25 +84,25 @@ Gültige Verweise: 1661. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Vorbilder
 
-346 Baureihen, davon 0 ohne Modell. Potenzielle Dublettengruppen: 0.
+354 Baureihen, davon 0 ohne Modell. Potenzielle Dublettengruppen: 0.
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| aliases | 346 | 283 | 63 |
-| axleFormula | 346 | 346 | 0 |
-| lengthMm | 346 | 307 | 39 |
-| weightTonnes | 346 | 223 | 123 |
-| vmaxKmh | 346 | 309 | 37 |
-| builtFrom | 346 | 249 | 97 |
-| builtTo | 346 | 229 | 117 |
-| eras | 346 | 316 | 30 |
-| railways | 346 | 318 | 28 |
-| silhouette | 346 | 346 | 0 |
-| widthMm | 346 | 283 | 63 |
-| heightMm | 346 | 284 | 62 |
-| powerKw | 345 | 216 | 129 |
-| traction | 345 | 345 | 0 |
-| src | 346 | 346 | 0 |
+| aliases | 354 | 290 | 64 |
+| axleFormula | 354 | 354 | 0 |
+| lengthMm | 354 | 313 | 41 |
+| weightTonnes | 354 | 228 | 126 |
+| vmaxKmh | 354 | 316 | 38 |
+| builtFrom | 354 | 256 | 98 |
+| builtTo | 354 | 236 | 118 |
+| eras | 354 | 324 | 30 |
+| railways | 354 | 326 | 28 |
+| silhouette | 354 | 354 | 0 |
+| widthMm | 354 | 289 | 65 |
+| heightMm | 354 | 290 | 64 |
+| powerKw | 353 | 220 | 133 |
+| traction | 353 | 353 | 0 |
+| src | 354 | 354 | 0 |
 
 ## Prüfhinweise
 
@@ -120,14 +120,17 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | ch-at-rail:ae-8-14-11852 | 1 |
 | ch-at-rail:am-842 | 1 |
 | ch-at-rail:be-4-6 | 2 |
+| ch-at-rail:bls-re-4-4 | 3 |
 | ch-at-rail:c-5-6 | 1 |
 | ch-at-rail:ce-6-8-i | 1 |
 | ch-at-rail:ce-6-8-ii | 2 |
 | ch-at-rail:ce-6-8-iii | 1 |
+| ch-at-rail:de-4-4-stahlkasten | 3 |
 | ch-at-rail:eb-3-5 | 1 |
 | ch-at-rail:ee-3-3 | 1 |
 | ch-at-rail:kkstb-310 | 3 |
 | ch-at-rail:kkstb-629 | 5 |
+| ch-at-rail:kkstb-85 | 2 |
 | ch-at-rail:rabe-501 | 3 |
 | ch-at-rail:rabe-502 | 3 |
 | ch-at-rail:rae-4-8 | 1 |
@@ -145,7 +148,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | ch-at-rail:rh-1016 | 1 |
 | ch-at-rail:rh-1020-hg | 11 |
 | ch-at-rail:rh-1041 | 3 |
-| ch-at-rail:rh-1042-5 | 3 |
+| ch-at-rail:rh-1042-5 | 6 |
 | ch-at-rail:rh-1043 | 1 |
 | ch-at-rail:rh-1044 | 16 |
 | ch-at-rail:rh-1099 | 2 |
@@ -154,6 +157,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | ch-at-rail:rh-1245 | 3 |
 | ch-at-rail:rh-152 | 2 |
 | ch-at-rail:rh-2048 | 4 |
+| ch-at-rail:rh-2062 | 1 |
 | ch-at-rail:rh-2067 | 3 |
 | ch-at-rail:rh-2095 | 4 |
 | ch-at-rail:rh-2143 | 3 |
@@ -182,7 +186,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-101-met | 2 |
 | de-rail:br-103 | 10 |
 | de-rail:br-103-222 | 1 |
-| de-rail:br-103-lang | 14 |
+| de-rail:br-103-lang | 17 |
 | de-rail:br-108-dr | 3 |
 | de-rail:br-110 | 7 |
 | de-rail:br-110-3 | 17 |
@@ -190,16 +194,16 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-111 | 8 |
 | de-rail:br-111-dr | 2 |
 | de-rail:br-112-0 | 3 |
-| de-rail:br-112-1 | 4 |
+| de-rail:br-112-1 | 7 |
 | de-rail:br-112-dr | 6 |
 | de-rail:br-114-db | 2 |
 | de-rail:br-120 | 14 |
 | de-rail:br-120-0 | 2 |
 | de-rail:br-120-2 | 1 |
 | de-rail:br-120-dr | 14 |
-| de-rail:br-132 | 8 |
+| de-rail:br-132 | 10 |
 | de-rail:br-140 | 9 |
-| de-rail:br-141 | 10 |
+| de-rail:br-141 | 13 |
 | de-rail:br-143 | 15 |
 | de-rail:br-146-5 | 1 |
 | de-rail:br-147 | 4 |
@@ -214,12 +218,12 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-181-2 | 1 |
 | de-rail:br-183 | 1 |
 | de-rail:br-185-1 | 14 |
-| de-rail:br-185-2 | 15 |
-| de-rail:br-189 | 9 |
+| de-rail:br-185-2 | 18 |
+| de-rail:br-189 | 15 |
 | de-rail:br-19-0 | 1 |
-| de-rail:br-193 | 85 |
+| de-rail:br-193 | 91 |
 | de-rail:br-193-ac | 7 |
-| de-rail:br-193-xload | 13 |
+| de-rail:br-193-xload | 19 |
 | de-rail:br-203-1 | 2 |
 | de-rail:br-203-sri | 7 |
 | de-rail:br-212 | 16 |
@@ -233,7 +237,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-218-2 | 12 |
 | de-rail:br-218-2-frueh | 6 |
 | de-rail:br-218-3 | 4 |
-| de-rail:br-218-4 | 18 |
+| de-rail:br-218-4 | 20 |
 | de-rail:br-218-4-frueh | 1 |
 | de-rail:br-218-4-mtu4000 | 2 |
 | de-rail:br-221 | 9 |
@@ -245,7 +249,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-246 | 2 |
 | de-rail:br-250-dr | 8 |
 | de-rail:br-35-1 | 3 |
-| de-rail:br-38 | 25 |
+| de-rail:br-38 | 28 |
 | de-rail:br-408 | 6 |
 | de-rail:br-41 | 4 |
 | de-rail:br-41-db-neubaukessel | 2 |
@@ -261,8 +265,9 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-462 | 2 |
 | de-rail:br-50 | 13 |
 | de-rail:br-50-kabinentender | 3 |
+| de-rail:br-50-neubautender | 3 |
 | de-rail:br-515 | 10 |
-| de-rail:br-52 | 8 |
+| de-rail:br-52 | 11 |
 | de-rail:br-52-80 | 1 |
 | de-rail:br-52-frostschutz | 1 |
 | de-rail:br-52-gr | 4 |
@@ -273,6 +278,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-59 | 1 |
 | de-rail:br-601 | 8 |
 | de-rail:br-602 | 2 |
+| de-rail:br-628-4 | 3 |
 | de-rail:br-64 | 13 |
 | de-rail:br-65 | 7 |
 | de-rail:br-701 | 2 |
@@ -295,7 +301,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-95-0 | 3 |
 | de-rail:cths-232-002 | 1 |
 | de-rail:d-220-fer | 1 |
-| de-rail:d-311 | 10 |
+| de-rail:d-311 | 13 |
 | de-rail:d-ii | 2 |
 | de-rail:dhg-500-c | 1 |
 | de-rail:e-10-12 | 8 |
@@ -327,7 +333,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:koef-2 | 6 |
 | de-rail:koef-3 | 3 |
 | de-rail:lint-41 | 6 |
-| de-rail:ptl-2-2 | 1 |
+| de-rail:ptl-2-2 | 3 |
 | de-rail:r-3-3 | 2 |
 | de-rail:r-4-4 | 5 |
 | de-rail:s-2-6 | 1 |
@@ -353,12 +359,13 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:vt-92-5 | 1 |
 | de-rail:vt-95 | 6 |
 | de-rail:vt-98 | 5 |
+| de-rail:wr-360-c14 | 5 |
 | rail-plus:150-x | 4 |
 | rail-plus:a1aa1a-68500 | 3 |
 | rail-plus:bb-15000 | 5 |
 | rail-plus:bb-22200 | 12 |
 | rail-plus:bb-25150 | 2 |
-| rail-plus:bb-26000 | 17 |
+| rail-plus:bb-26000 | 20 |
 | rail-plus:bb-67000 | 1 |
 | rail-plus:bb-67400 | 4 |
 | rail-plus:bb-7200 | 7 |
@@ -368,7 +375,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | rail-plus:br-103-0-misch | 1 |
 | rail-plus:br-139 | 5 |
 | rail-plus:br-146-2 | 3 |
-| rail-plus:br-186 | 18 |
+| rail-plus:br-186 | 24 |
 | rail-plus:br-187 | 5 |
 | rail-plus:br-210 | 5 |
 | rail-plus:br-248 | 6 |
@@ -384,16 +391,16 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | rail-plus:cd-742-modernisiert | 2 |
 | rail-plus:cd-749 | 2 |
 | rail-plus:cd-750 | 6 |
-| rail-plus:cd-754 | 1 |
+| rail-plus:cd-754 | 3 |
 | rail-plus:cdc-393 | 3 |
 | rail-plus:cfl-4000 | 4 |
 | rail-plus:class-66 | 7 |
 | rail-plus:class-77 | 3 |
 | rail-plus:csd-477-0 | 1 |
 | rail-plus:csd-498-1 | 1 |
-| rail-plus:csd-m152-0 | 2 |
+| rail-plus:csd-m152-0 | 6 |
 | rail-plus:csd-t466-2 | 2 |
-| rail-plus:csd-t478-3 | 3 |
+| rail-plus:csd-t478-3 | 6 |
 | rail-plus:csd-t669-0 | 2 |
 | rail-plus:csd-t679-1 | 5 |
 | rail-plus:d-753-it | 2 |
@@ -405,7 +412,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | rail-plus:edk-750 | 2 |
 | rail-plus:emd-f7 | 1 |
 | rail-plus:es44ac | 10 |
-| rail-plus:es64u2 | 29 |
+| rail-plus:es64u2 | 34 |
 | rail-plus:es64u2-3p | 6 |
 | rail-plus:es64u4 | 8 |
 | rail-plus:est-241-a | 1 |
@@ -422,26 +429,27 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | rail-plus:mak-g-1206 | 1 |
 | rail-plus:mav-302 | 2 |
 | rail-plus:mav-m28 | 1 |
-| rail-plus:mav-m62 | 10 |
+| rail-plus:mav-m62 | 12 |
 | rail-plus:nmbs-201 | 1 |
 | rail-plus:nmbs-205 | 1 |
 | rail-plus:nohab-nmbs-202 | 2 |
 | rail-plus:ns-1100 | 4 |
 | rail-plus:ns-1200 | 5 |
 | rail-plus:ns-1600 | 24 |
-| rail-plus:ns-1700 | 13 |
+| rail-plus:ns-1700 | 16 |
+| rail-plus:ns-200 | 2 |
 | rail-plus:ns-2400 | 5 |
 | rail-plus:ns-plan-v | 3 |
 | rail-plus:nsb-di-3a | 1 |
 | rail-plus:nsb-di-7 | 1 |
 | rail-plus:pkp-ep05 | 2 |
-| rail-plus:pt-2-3 | 8 |
+| rail-plus:pt-2-3 | 10 |
 | rail-plus:ram-tee | 2 |
 | rail-plus:re-465 | 13 |
 | rail-plus:renfe-252 | 1 |
 | rail-plus:renfe-340 | 4 |
 | rail-plus:rh-1189 | 4 |
-| rail-plus:rh-2016 | 12 |
+| rail-plus:rh-2016 | 15 |
 | rail-plus:robel-54-22 | 2 |
 | rail-plus:shay-d | 1 |
 | rail-plus:sj-f | 2 |

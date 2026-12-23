@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-29
+
+[DQ-29 abgeschlossen](DQ-29.md). Offen bleiben [7120037](DQ-29.md#restliste), nur auf der Produktseite belegt, zweite Quellen für die acht neuen Vorbilder und [einzelne Angaben](DQ-29.md#offene-angaben) wie drei unlesbare Betriebsnummern und nicht gedruckte Wagenbauarten.
+
 ## DQ-28
 
 [DQ-28 abgeschlossen](DQ-28.md). Offen bleiben 21 [Triebfahrzeuge ohne Vorbild](DQ-28.md#weiter-ohne-vorbild) aus dem ganzen Bestand, zwei Startpackungen, zweite Quellen für die 52 neuen Vorbilder, [einzelne Angaben](DQ-28.md#offene-angaben) wie der Decoderort im ICE 3neo und die Farben der meisten Sonderlackierungen.

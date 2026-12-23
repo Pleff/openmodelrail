@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-29 · 23.12.2026
+
+Roco Überraschungsneuheiten vom 03.02.2025, Messeneuheiten vom 10.04.2025 und Herbstneuheiten vom 24.09.2025, die letzten gegengeprüft mit der Preisliste vom 18.09.2025. Technische Daten der [acht neuen Vorbilder](DQ-29.md#neue-vorbilder) aus Wikipedia mit fester Version.
+
 ## DQ-28 · 23.12.2026
 
 Prospekt „Roco Neuheiten 2025“ vom 14.01.2025, gegengeprüft mit der Preisliste vom 20.01.2025. Der Radius stammt aus der Zeichenerklärung auf Seite 195. [Quellen der Vorbildzuordnung](DQ-28.md#vorbilder). Technische Daten der 52 neuen Vorbilder aus Wikipedia mit fester Version, beim EDK 750 aus der Roco-Anleitung 73036. Produktseiten von Märklin und Trix für ältere Artikel.

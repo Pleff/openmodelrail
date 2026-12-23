@@ -103,6 +103,8 @@ Ein neues Vorbild nur bei belegtem technischem oder sichtbarem Unterschied anleg
 
 Stromsystem, Decoder und Sound stehen im Prospekt in der Zeile der Artikelnummer. Wechselstrom gehört in `h0-roco-ac`, alles andere in `h0-roco`. Bei Vectron-Loks die Stromabnehmer zählen: vier bedeuten Mehrsystem, zwei eine Lok für ein Stromsystem. Welches, muss der Prospekt oder die Nummerngruppe belegen. [Regeln](DQ-28.md#regeln)
 
+Eine Beleuchtung nur erfassen, wenn der Prospekt sie als Licht nennt. „Nachbildung des Maschinenraums“ ist keine Maschinenraumbeleuchtung. Fehlt eine Nummer im Verzeichnis und in der Preisliste, kommt sie in die [Restliste](DQ-29.md#restliste).
+
 ## Fehlende Vorbilder
 
 Fehlt beim Erfassen eines Triebfahrzeugs das Vorbild, wird es im selben Schritt angelegt. Voraussetzung sind eine Quelle für Bauart und Achsfolge und der Vergleich mit dem Bestand nach der Regel „ein Vorbild je Bauart“. Einzelne unbelegte Werte bleiben leer und stehen in der Notiz. Ohne Quelle für die Bauart kommt der Artikel mit Grund in die [Liste](DQ-28.md#weiter-ohne-vorbild) und in den Test.

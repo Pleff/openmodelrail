@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.4",
+  "revision": "2026.12.23.5",
   "kind": "prototype-catalog",
   "id": "ch-at-rail",
   "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
@@ -288,6 +288,30 @@
       "title": "Wikipedia – ÖBB 2095, Version 272930927",
       "date": "2026-12-23",
       "url": "https://de.wikipedia.org/w/index.php?oldid=272930927"
+    },
+    "wp-kkstb-85": {
+      "type": "OTHER",
+      "title": "Wikipedia – KkStB 85, Version 259962228",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=259962228"
+    },
+    "wp-sbb-fe-4-4": {
+      "type": "OTHER",
+      "title": "Wikipedia – SBB Fe 4/4, Version 269951406",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=269951406"
+    },
+    "wp-bls-re-4-4": {
+      "type": "OTHER",
+      "title": "Wikipedia – BLS Re 4/4, Version 271951676",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271951676"
+    },
+    "wp-oebb-2062": {
+      "type": "OTHER",
+      "title": "Wikipedia – ÖBB 2062, Version 270815940",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=270815940"
     }
   },
   "prototypes": [
@@ -7025,6 +7049,411 @@
         ]
       },
       "src": "wp-oebb-2095"
+    },
+    {
+      "id": "ch-at-rail:kkstb-85",
+      "code": "kkstb-85",
+      "class": "kkStB 85",
+      "aliases": [
+        "BBÖ 85"
+      ],
+      "name": "kkStB 85 – zweiachsige Lokalbahn-Tenderlokomotive",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "B n2t",
+      "builtFrom": 1871,
+      "builtTo": 1882,
+      "eras": [
+        "I",
+        "II"
+      ],
+      "railways": [
+        "kkStB",
+        "BBÖ",
+        "ČSD",
+        "PKP"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "widthMm": 2950,
+        "heightMm": 4100,
+        "steam": {
+          "boilerDiameterMm": 1350,
+          "boilerCenterHeightMm": 2450,
+          "windDeflectors": "NONE",
+          "domes": 2,
+          "tenderStyle": "NONE",
+          "locoFraction": 1
+        },
+        "wheels": [
+          {
+            "pos": 0.24,
+            "diameterMm": 840,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.76,
+            "diameterMm": 840,
+            "spokes": true,
+            "driven": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "kkStB 85 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 54 44 L 58 26 L 106 26 L 106 16 L 138 16 L 138 44 Z",
+        "detailPaths": [
+          "M 66 26 L 66 15 L 72 15 L 72 26",
+          "M 84 26 A 4.5 4.5 0 0 1 93 26",
+          "M 112 21 L 130 21 L 130 29 L 112 29 Z",
+          "M 48 42 L 54 42 M 138 42 L 144 42"
+        ],
+        "wheels": [
+          {
+            "cx": 72.0,
+            "r": 3.6
+          },
+          {
+            "cx": 124.0,
+            "r": 3.6
+          }
+        ]
+      },
+      "src": "wp-kkstb-85",
+      "note": "Sammelreihe für Lokomotiven übernommener Privatbahnen. Raddurchmesser 840 bis 950 mm, Dienstmasse 17,0 bis 17,5 t. Belegt sind 5.966 mm Länge für 85.02 bis 07 und 6.323 mm für 85.10. Welche Lokomotive Roco mit dem Namen „Frieda“ und 79 mm Länge nachbildet, ist nicht belegt."
+    },
+    {
+      "id": "ch-at-rail:de-4-4-stahlkasten",
+      "code": "de-4-4-stahlkasten",
+      "class": "SBB De 4/4 (Stahlkasten)",
+      "aliases": [
+        "De 4/4 1661 bis 1671"
+      ],
+      "name": "SBB De 4/4 1661–1671 – Gepäcktriebwagen, für Steilstrecken umgebaut",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 15180,
+      "vmaxKmh": 75,
+      "weightTonnes": 57,
+      "builtFrom": 1966,
+      "builtTo": 1971,
+      "eras": [
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.314,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.686,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1040
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.2
+        ],
+        "pantographStyle": "DIAMOND",
+        "bogies": [
+          [
+            0.1,
+            0.344
+          ],
+          [
+            0.656,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#2f4238",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "SBB De 4/4 (Stahlkasten) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 4.5
+          },
+          {
+            "cx": 66.5,
+            "r": 4.5
+          },
+          {
+            "cx": 133.5,
+            "r": 4.5
+          },
+          {
+            "cx": 166.6,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "wp-sbb-fe-4-4",
+      "note": "Umbau der Fe 4/4 von 1927/28 mit neuem Stahlkasten, Führerstand für sitzende Bedienung und Rekuperationsbremse. Jahre des Umbaus. Den ersten Umbau 1669 datiert Roco auf 1965/66 (Herbstneuheiten 2025, S. 13)."
+    },
+    {
+      "id": "ch-at-rail:bls-re-4-4",
+      "code": "bls-re-4-4",
+      "class": "BLS Re 4/4 / Re 425",
+      "aliases": [
+        "Re 425",
+        "BLS Ae 4/4 II"
+      ],
+      "name": "BLS Re 4/4 161–195, anfangs Ae 4/4 II, seit 1995 Re 425",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 15100,
+      "vmaxKmh": 140,
+      "powerKw": 4980,
+      "weightTonnes": 80,
+      "builtFrom": 1964,
+      "builtTo": 1983,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "BLS"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 2950,
+        "heightMm": 4460,
+        "frontSlope": 0.04,
+        "pantographs": [
+          0.29
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.08,
+            0.15
+          ],
+          [
+            0.85,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.27,
+            0.42
+          ],
+          [
+            0.58,
+            0.73
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.37
+          ],
+          [
+            0.63,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.34,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.66,
+            "diameterMm": 1260
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 1260
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5a382b",
+        "roof": "#6e7378",
+        "chassis": "#30343a",
+        "label": "BLS Re 4/4 / Re 425 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 27 44 L 29 20 Q 31 18 37 18 H 163 Q 169 18 171 20 L 173 44 Z",
+        "detailPaths": [
+          "M 52 18 L 39 12 L 52 6 L 65 12 Z M 44 6 H 60",
+          "M 32 24 L 46 24 L 46 31 L 32 31 Z",
+          "M 154 24 L 168 24 L 168 31 L 154 31 Z",
+          "M 60 27 L 140 27",
+          "M 21 42 H 27 M 173 42 H 179"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5.2
+          },
+          {
+            "cx": 68,
+            "r": 5.2
+          },
+          {
+            "cx": 132,
+            "r": 5.2
+          },
+          {
+            "cx": 152,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "wp-bls-re-4-4",
+      "note": "Länge der 161 bis 173 mit kurzem Stoßbalken. Ab 174 für die automatische Kupplung vorbereitet und 15.470 mm lang. 190 bis 195 mit Einholmstromabnehmer."
+    },
+    {
+      "id": "ch-at-rail:rh-2062",
+      "code": "rh-2062",
+      "class": "ÖBB 2062",
+      "aliases": [
+        "2062",
+        "Jenbach DH 400 B32"
+      ],
+      "name": "ÖBB 2062 – zweiachsige Rangierlokomotive (Jenbach DH 400 B32)",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B",
+      "lengthMm": 7900,
+      "vmaxKmh": 60,
+      "powerKw": 294,
+      "weightTonnes": 32.7,
+      "builtFrom": 1958,
+      "builtTo": 1966,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "SHUNTER",
+        "widthMm": 2720,
+        "heightMm": 3420,
+        "windows": [
+          [
+            0.67,
+            0.88
+          ]
+        ],
+        "louvres": [
+          [
+            0.14,
+            0.56
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 950
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#c8401f",
+        "roof": "#2a2d32",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "ÖBB 2062 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 58 44 L 58 30 L 106 30 L 106 18 L 142 18 L 142 44 Z",
+        "detailPaths": [
+          "M 114 23 L 134 23 L 134 31 L 114 31 Z",
+          "M 52 42 L 58 42 M 142 42 L 148 42"
+        ],
+        "wheels": [
+          {
+            "cx": 63.0,
+            "r": 4.1
+          },
+          {
+            "cx": 137.0,
+            "r": 4.1
+          }
+        ]
+      },
+      "src": "wp-oebb-2062",
+      "note": "60 km/h im Streckengang, 40 km/h im Rangiergang."
     }
   ]
 }

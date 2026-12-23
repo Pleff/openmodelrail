@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-29 · 23.12.2026
+
+[Übrige Roco-Prospekte 2025](DQ-29.md). 153 Artikel aus Überraschungs-, Messe- und Herbstneuheiten ergänzt, acht fehlende Vorbilder angelegt, alle 103 neuen Triebfahrzeuge verknüpft. Ein Artikel zurückgestellt. 3.696 Artikel, 1.752 mit Verweis, 354 Vorbilder.
+
 ## DQ-28 · 23.12.2026
 
 [Probelauf Roco H0](DQ-28.md). 452 Artikel aus den Neuheiten 2025 in zwei neuen Katalogen für Gleich- und Wechselstrom. 52 fehlende Vorbilder angelegt, 279 der 281 Triebfahrzeuge verknüpft. Dazu 36 ältere Artikel nachgezogen, die Re 10/10 aufgeteilt, zwei ROBEL-Wagen auf Dieselantrieb berichtigt und die Höchstgeschwindigkeit der Lok 1931 korrigiert. 3.543 Artikel, 1.649 mit Verweis, 346 Vorbilder.

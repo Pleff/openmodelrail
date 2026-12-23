@@ -1,0 +1,448 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "g-peco-g45",
+  "name": "Spur G – Peco G-45 (Code 250)",
+  "maker": "Peco",
+  "scale": "G",
+  "scaleRatio": 22.5,
+  "gaugeMm": 45,
+  "powerSystem": "2L-DC",
+  "standard": "NMRA",
+  "railCode": 250,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 6.35,
+  "buildHeightMm": 10.5,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Peco SL-910 Schienenverbinder Code 250",
+  "features": [
+    "Gartenbahn-Gleissystem (45 mm, 2L-DC) mit feinem Code-250-Neusilberprofil (6,35 mm)",
+    "Übergang zu Code-332-Systemen (LGB/PIKO/Train Line 45) über Adapterverbinder"
+  ],
+  "sources": {
+    "src-xtp-peco-g45": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei G-Peco G45 Track",
+      "date": "2026-12-22",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "G-Peco_G45_Track.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "g-peco-g45:SL900",
+      "article": "SL900",
+      "name": "Flex Straight 914mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 914.000001
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 914.000001,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 914.000001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 914.000001,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-peco-g45",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "g-peco-g45:SL901",
+      "article": "SL901",
+      "name": "Straight 300mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 300.00001
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 300.00001,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 300.00001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 300.00001,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-peco-g45",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "g-peco-g45:SL905",
+      "article": "SL905",
+      "name": "Curved 600mm 30d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 599.999994,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 300.00001,
+            "y": -80.384752,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 314.159262,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -599.999994
+                },
+                "radiusMm": 599.999994,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-peco-g45",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "g-peco-g45:SL996",
+      "article": "SL996",
+      "name": "Turnout Lefthand 600mm 12d",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 599.999994,
+        "radiusMm": 1792.161237,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 599.999994,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 591.810907,
+            "y": 76.2,
+            "headingDeg": 12
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 599.999994,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 44.958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 44.958,
+                  "y": 0
+                },
+                "end": {
+                  "x": 599.999994,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 598.44187,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 44.958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 44.960388,
+                  "y": 1792.161237
+                },
+                "radiusMm": 1792.161237,
+                "startDeg": -90.000076,
+                "sweepDeg": 12.000152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 417.573986,
+                  "y": 39.163517
+                },
+                "end": {
+                  "x": 591.810907,
+                  "y": 76.2
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-peco-g45",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "g-peco-g45:SL995"
+    },
+    {
+      "id": "g-peco-g45:SL995",
+      "article": "SL995",
+      "name": "Turnout Righthand 600mm 12d",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 599.999994,
+        "radiusMm": 1792.161237,
+        "angleDeg": 12
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 599.999994,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 591.810907,
+            "y": -76.2,
+            "headingDeg": 348
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 599.999994,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 44.958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 44.958,
+                  "y": 0
+                },
+                "end": {
+                  "x": 599.999994,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 598.446432,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 44.958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 44.950863,
+                  "y": -1792.161237
+                },
+                "radiusMm": 1792.161237,
+                "startDeg": 89.999924,
+                "sweepDeg": -12.000152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 417.569112,
+                  "y": -39.164506
+                },
+                "end": {
+                  "x": 591.810907,
+                  "y": -76.2
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-peco-g45",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "g-peco-g45:SL996"
+    }
+  ]
+}

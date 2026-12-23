@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/compatibility.schema.json",
+  "omrail": "0.1.0",
+  "kind": "track-compatibility",
+  "id": "0-compatibility",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "note": "Verträglichkeit der Spur 0-Gleissysteme (gilt in beide Richtungen). compatibility: DIRECT = Standard-Schienenverbinder, ADAPTER = Übergangsgleis bzw. -verbinder nötig, INCOMPATIBLE = nicht mischbar.",
+  "pairs": [
+    {
+      "systemA": "0-lenz",
+      "systemB": "0-peco-code124",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "JOINER"
+      ],
+      "note": "Gleiche Spurweite (32 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, JOINER)."
+    },
+    {
+      "systemA": "0-lenz",
+      "systemB": "0-peco-code143",
+      "compatibility": "DIRECT",
+      "note": "Gleiche Spurweite (32 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
+    },
+    {
+      "systemA": "0-peco-code124",
+      "systemB": "0-peco-code143",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "JOINER"
+      ],
+      "note": "Gleiche Spurweite (32 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, JOINER)."
+    }
+  ]
+}

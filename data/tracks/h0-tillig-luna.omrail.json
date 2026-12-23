@@ -1,0 +1,2628 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "h0-tillig-luna",
+  "name": "H0 – Tillig Luna Straßenbahngleis",
+  "maker": "Tillig",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "railCode": 83,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "GROOVED",
+  "railHeightMm": 2.07,
+  "buildHeightMm": 6.5,
+  "ballast": {
+    "integrated": true,
+    "heightMm": 4.4,
+    "note": "Integrierte Straßenfahrbahn-/Pflasterplatte mit eingegossener Rillenschiene."
+  },
+  "sleeper": {
+    "material": "CONCRETE"
+  },
+  "joiner": "Neusilber-Schienenverbinder Code 83 (2,07 mm)",
+  "features": [
+    "H0-Straßenbahngleis mit Rillenschiene (GROOVED, Code 83 / 2,07 mm) und integrierter Straßenbettung",
+    "Enge Straßenbahnradien (R 204 mm und R 250 mm) für Stadt- und Überlandstrecken"
+  ],
+  "sources": {
+    "src-xtp-luna": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei HO-Tillig Luna Tramway",
+      "date": "2026-12-22",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "HO-Tillig_Luna_Tramway.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "h0-tillig-luna:87653",
+      "article": "87653",
+      "name": "Curve Crossing BK 250mm 25d",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 109.083082,
+        "angleDeg": 80
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 7.729096,
+            "y": -28.845378,
+            "headingDeg": 210
+          },
+          {
+            "id": "c",
+            "x": 105.654565,
+            "y": -23.423068,
+            "headingDeg": 335
+          },
+          {
+            "id": "d",
+            "x": 87.517099,
+            "y": 44.266877,
+            "headingDeg": 55
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "b",
+            "to": "d",
+            "lengthMm": 109.083082,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": -117.270916,
+                  "y": 187.660971
+                },
+                "radiusMm": 250.000008,
+                "startDeg": -60,
+                "sweepDeg": 25
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 109.083082,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": -0.000011,
+                  "y": -250.000004
+                },
+                "radiusMm": 250.000008,
+                "startDeg": 90,
+                "sweepDeg": -25
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87654"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87663",
+      "article": "87663",
+      "name": "Curve Crossing BKL 250mm 20d",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 105.599992,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.599992,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": -23.476941,
+            "headingDeg": 205
+          },
+          {
+            "id": "d",
+            "x": 71.176693,
+            "y": 26.323315,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105.599992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.599992,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 87.266465,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": -105.599992,
+                  "y": 203.1
+                },
+                "radiusMm": 250.000008,
+                "startDeg": -65,
+                "sweepDeg": 20
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87664"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87668",
+      "article": "87668",
+      "name": "Curve Crossing BKR 250mm 20d",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 105.599992,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.599992,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": 23.476941,
+            "headingDeg": 155
+          },
+          {
+            "id": "d",
+            "x": 71.176693,
+            "y": -26.323315,
+            "headingDeg": 315
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105.599992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.599992,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 87.266465,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": -105.599992,
+                  "y": -203.1
+                },
+                "radiusMm": 250.000008,
+                "startDeg": 65,
+                "sweepDeg": -20
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87669"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87723",
+      "article": "87723",
+      "name": "Curve Crossing KG (SYM) 76mm 90d",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 76,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 76,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 38,
+            "y": 38,
+            "headingDeg": 90
+          },
+          {
+            "id": "d",
+            "x": 38,
+            "y": -38,
+            "headingDeg": 270
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 76,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 76,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 76,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 38,
+                  "y": 38
+                },
+                "end": {
+                  "x": 38,
+                  "y": -38
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87724"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87728",
+      "article": "87728",
+      "name": "Curve Crossing KA (ASYM) 62mm 90d",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 62.000003,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 62.000003,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 38,
+            "y": 24.000003,
+            "headingDeg": 90
+          },
+          {
+            "id": "d",
+            "x": 38,
+            "y": -38,
+            "headingDeg": 270
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 62.000003,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 62.000003,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 62.000003,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 38,
+                  "y": 24.000003
+                },
+                "end": {
+                  "x": 38,
+                  "y": -38
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87729"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87583",
+      "article": "87583",
+      "name": "WL-250R",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 105.599992,
+        "radiusMm": 250.000008,
+        "angleDeg": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.599992,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 105.654577,
+            "y": 23.423042,
+            "headingDeg": 25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105.599992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.599992,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 109.083082,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 250.000008
+                },
+                "radiusMm": 250.000008,
+                "startDeg": -90,
+                "sweepDeg": 25
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "altVariant": "87584"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-tillig-luna:87588"
+    },
+    {
+      "id": "h0-tillig-luna:87588",
+      "article": "87588",
+      "name": "WR-250R",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 105.599992,
+        "radiusMm": 250.000008,
+        "angleDeg": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.599992,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 105.654577,
+            "y": -23.423042,
+            "headingDeg": 335
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105.599992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.599992,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 109.083082,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -250.000008
+                },
+                "radiusMm": 250.000008,
+                "startDeg": 90,
+                "sweepDeg": -25
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "altVariant": "87589"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-tillig-luna:87583"
+    },
+    {
+      "id": "h0-tillig-luna:87643",
+      "article": "87643",
+      "name": "YWL 250R 15d / 204R 25d",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "radiusMm": 203.999998,
+        "angleDeg": 25,
+        "outerRadiusMm": 250.000008,
+        "outerAngleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 86.214128,
+            "y": 19.113221,
+            "headingDeg": 25
+          },
+          {
+            "id": "c",
+            "x": 64.704773,
+            "y": -8.51855,
+            "headingDeg": 345
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 89.011791,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 203.999998
+                },
+                "radiusMm": 203.999998,
+                "startDeg": -90,
+                "sweepDeg": 25
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 65.449849,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -250.000008
+                },
+                "radiusMm": 250.000008,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p0"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "altVariant": "87644"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87648",
+      "article": "87648",
+      "name": "YWR 250R 15d / 204R 25d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 250.000008,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 64.704773,
+            "y": 8.51855,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 65.449849,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 250.000008
+                },
+                "radiusMm": 250.000008,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87649"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87593",
+      "article": "87593",
+      "name": "PWL-204R",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 105.599992
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.599992,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105.599992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.599992,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87594"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87598",
+      "article": "87598",
+      "name": "PWR-204R",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 105.599992
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.599992,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105.599992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.599992,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87599"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87756",
+      "article": "87756",
+      "name": "K1 250mm 90d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 250.000008,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 250.000008,
+            "y": -250.000008,
+            "headingDeg": 270
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 392.699094,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -250.000008
+                },
+                "radiusMm": 250.000008,
+                "startDeg": 90,
+                "sweepDeg": -90
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87757"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87790",
+      "article": "87790",
+      "name": "B1 250mm 25d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 250.000008,
+        "angleDeg": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.654577,
+            "y": -23.423042,
+            "headingDeg": 335
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 109.083082,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -250.000008
+                },
+                "radiusMm": 250.000008,
+                "startDeg": 90,
+                "sweepDeg": -25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87791",
+      "article": "87791",
+      "name": "B2 250mm 15d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 250.000008,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 64.704773,
+            "y": -8.51855,
+            "headingDeg": 345
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 65.449849,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -250.000008
+                },
+                "radiusMm": 250.000008,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87792",
+      "article": "87792",
+      "name": "B3 250mm 5d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 250.000008,
+        "angleDeg": 5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 21.809685,
+            "y": -0.951332,
+            "headingDeg": 355
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 21.816616,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -250.000008
+                },
+                "radiusMm": 250.000008,
+                "startDeg": 90,
+                "sweepDeg": -5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87796",
+      "article": "87796",
+      "name": "B1e 250mm 25d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 250.000008,
+        "angleDeg": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.654577,
+            "y": -23.423042,
+            "headingDeg": 335
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 109.083082,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -250.000008
+                },
+                "radiusMm": 250.000008,
+                "startDeg": 90,
+                "sweepDeg": -25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87761",
+      "article": "87761",
+      "name": "PK1 204mm 90d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 203.999998,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 203.999998,
+            "y": -203.999998,
+            "headingDeg": 270
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 320.442448,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -203.999998
+                },
+                "radiusMm": 203.999998,
+                "startDeg": 90,
+                "sweepDeg": -90
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87762"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87793",
+      "article": "87793",
+      "name": "PB1 204mm 25d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 203.999998,
+        "angleDeg": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 86.214128,
+            "y": -19.113221,
+            "headingDeg": 335
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 89.011791,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -203.999998
+                },
+                "radiusMm": 203.999998,
+                "startDeg": 90,
+                "sweepDeg": -25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87794",
+      "article": "87794",
+      "name": "PB2 204mm 15d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 203.999998,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 52.799082,
+            "y": -6.951142,
+            "headingDeg": 345
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 53.407075,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -203.999998
+                },
+                "radiusMm": 203.999998,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87795",
+      "article": "87795",
+      "name": "PB3 204mm 5d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 203.999998,
+        "angleDeg": 5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 17.779771,
+            "y": -0.776275,
+            "headingDeg": 355
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 17.802358,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -203.999998
+                },
+                "radiusMm": 203.999998,
+                "startDeg": 90,
+                "sweepDeg": -5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87797",
+      "article": "87797",
+      "name": "PB1e 204mm 25d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 203.999998,
+        "angleDeg": 25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 86.214128,
+            "y": -19.113221,
+            "headingDeg": 335
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 89.011791,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -203.999998
+                },
+                "radiusMm": 203.999998,
+                "startDeg": 90,
+                "sweepDeg": -25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87501",
+      "article": "87501",
+      "name": "A3 316.8mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 316.800001
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 316.800001,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 316.800001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 316.800001,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87502"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87506",
+      "article": "87506",
+      "name": "A2 211.2mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 211.200009
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 211.200009,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 211.200009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 211.200009,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87507"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87511",
+      "article": "87511",
+      "name": "A1 105.6mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 105.599992
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.599992,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105.599992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.599992,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87512"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87780",
+      "article": "87780",
+      "name": "G1 105.6mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 105.599992
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.599992,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105.599992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.599992,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87786",
+      "article": "87786",
+      "name": "G2 95.3mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 95.300013
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 95.300013,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 95.300013,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 95.300013,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87781",
+      "article": "87781",
+      "name": "G3 66.2mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 66.199995
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 66.199995,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 66.199995,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 66.199995,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87782",
+      "article": "87782",
+      "name": "G4 46.9mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 46.900008
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 46.900008,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 46.900008,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 46.900008,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87783",
+      "article": "87783",
+      "name": "G5 30.5mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 30.49999
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 30.49999,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 30.49999,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 30.49999,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87784",
+      "article": "87784",
+      "name": "G6 10.9mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 10.900004
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 10.900004,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 10.900004,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 10.900004,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87785",
+      "article": "87785",
+      "name": "G1e 105.6mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 105.599992
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.599992,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105.599992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.599992,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87611",
+      "article": "87611",
+      "name": "Junction (Left) ALI",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 422.599993,
+        "radiusMm": 250.000008,
+        "angleDeg": 0
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 422.599993,
+            "y": 46.849995,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 422.599993,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 422.599993,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.650005,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 105.650005,
+                  "y": 0
+                },
+                "end": {
+                  "x": 422.599993,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 429.457029,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.650005,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 105.650005,
+                  "y": 250.000008
+                },
+                "radiusMm": 250.000008,
+                "startDeg": -90,
+                "sweepDeg": 25
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 316.959132,
+                  "y": -203.149987
+                },
+                "radiusMm": 250.000008,
+                "startDeg": -245,
+                "sweepDeg": -25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 316.959132,
+                  "y": 46.849995
+                },
+                "end": {
+                  "x": 422.599993,
+                  "y": 46.849995
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "altVariant": "87612"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-tillig-luna:87616"
+    },
+    {
+      "id": "h0-tillig-luna:87616",
+      "article": "87616",
+      "name": "Junction (Right) ARE",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 422.599993,
+        "radiusMm": 250.000008,
+        "angleDeg": 0
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 422.599993,
+            "y": -46.849995,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 422.599993,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 422.599993,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.650005,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 105.650005,
+                  "y": 0
+                },
+                "end": {
+                  "x": 422.599993,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 429.457029,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.650005,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 105.650005,
+                  "y": -250.000008
+                },
+                "radiusMm": 250.000008,
+                "startDeg": 90,
+                "sweepDeg": -25
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 316.959132,
+                  "y": 203.149987
+                },
+                "radiusMm": 250.000008,
+                "startDeg": -115,
+                "sweepDeg": 25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 316.959132,
+                  "y": -46.849995
+                },
+                "end": {
+                  "x": 422.599993,
+                  "y": -46.849995
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "altVariant": "87617"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-tillig-luna:87611"
+    },
+    {
+      "id": "h0-tillig-luna:87631",
+      "article": "87631",
+      "name": "Depot 3-Stands",
+      "kind": "SINGLE_SLIP",
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 528.249998,
+            "y": 46.849995,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 528.249998,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "d",
+            "x": 528.249998,
+            "y": -46.849995,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 528.249998,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.650005,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 105.650005,
+                  "y": 0
+                },
+                "end": {
+                  "x": 211.300009,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 211.300009,
+                  "y": 0
+                },
+                "end": {
+                  "x": 528.249998,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 535.107034,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.650005,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 105.650005,
+                  "y": 250.000008
+                },
+                "radiusMm": 250.000008,
+                "startDeg": -90,
+                "sweepDeg": 25
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 316.959132,
+                  "y": -203.149987
+                },
+                "radiusMm": 250.000008,
+                "startDeg": -245,
+                "sweepDeg": -25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 316.959132,
+                  "y": 46.849995
+                },
+                "end": {
+                  "x": 528.249998,
+                  "y": 46.849995
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 535.107033,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.650005,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 105.650005,
+                  "y": 0
+                },
+                "end": {
+                  "x": 211.300009,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 211.300009,
+                  "y": -250.000008
+                },
+                "radiusMm": 250.000008,
+                "startDeg": 90,
+                "sweepDeg": -25
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 422.609137,
+                  "y": 203.149987
+                },
+                "radiusMm": 250.000008,
+                "startDeg": -115,
+                "sweepDeg": 25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 422.609137,
+                  "y": -46.849995
+                },
+                "end": {
+                  "x": 528.249998,
+                  "y": -46.849995
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "s0",
+            "name": "Route 1",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "s1",
+            "name": "Route 2",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "Route 3",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "altVariant": "87632"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87656",
+      "article": "87656",
+      "name": "Double-Track Curve Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 248.068871,
+        "angleDeg": 80
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 0,
+            "y": -46.849995,
+            "headingDeg": 180
+          },
+          {
+            "id": "c",
+            "x": 236.778673,
+            "y": -94.576925,
+            "headingDeg": 320
+          },
+          {
+            "id": "e",
+            "x": 236.778673,
+            "y": 47.72693,
+            "headingDeg": 40
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "e",
+            "lengthMm": 248.068871,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.650005,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 105.650005,
+                  "y": 203.999998
+                },
+                "radiusMm": 203.999998,
+                "startDeg": -90,
+                "sweepDeg": 40
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "b",
+            "to": "c",
+            "lengthMm": 248.068871,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -46.849995
+                },
+                "end": {
+                  "x": 105.650005,
+                  "y": -46.849995
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 105.650005,
+                  "y": -250.849994
+                },
+                "radiusMm": 203.999998,
+                "startDeg": 90,
+                "sweepDeg": -40
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87657"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87516",
+      "article": "87516",
+      "name": "Double Track Straight Z3 316.8mm",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 316.800001,
+        "angleDeg": 0
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 316.800001,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": -46.899982,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 316.800001,
+            "y": -46.899982,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 316.800001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 316.800001,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 316.800001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -46.899982
+                },
+                "end": {
+                  "x": 316.800001,
+                  "y": -46.899982
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87517"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-tillig-luna:87766",
+      "article": "87766",
+      "name": "Double-Track Curve DK1 250/204mm 45d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 203.999998,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "c",
+            "x": 0,
+            "y": -46.899982,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 144.249775,
+            "y": -106.200219,
+            "headingDeg": 315
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 160.221224,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -250.899981
+                },
+                "radiusMm": 203.999998,
+                "startDeg": 90,
+                "sweepDeg": -45
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "87767"
+      },
+      "src": "src-xtp-luna",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

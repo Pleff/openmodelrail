@@ -1,0 +1,1121 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "h0-roco-code100",
+  "name": "H0 – Roco 2,5 mm Standardgleis (Code 100, historisch)",
+  "maker": "Roco",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "railCode": 100,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 2.5,
+  "buildHeightMm": 4.5,
+  "trackSpacingMm": 57,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Roco Schienenverbinder 2,5 mm (Code 100)",
+  "features": [
+    "Historisches Roco H0 Standardgleis (2,5 mm / Code 100) ohne integrierte Bettung",
+    "Vorgängersystem von Roco Line; Radien R2 (358 mm) bis R5 (529 mm) im 57-mm-Raster"
+  ],
+  "sources": {
+    "src-enigon-roco100": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "Enigon / Raily Gleisbibliothek Roco 2,5 mm H0",
+      "date": "2026-12-22",
+      "url": "https://enigon.com"
+    },
+    "src-xtp-roco100": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei rocho100.xtp",
+      "date": "2026-12-22",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "rocho100.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "h0-roco-code100:42200",
+      "article": "42200",
+      "name": "Flexgleis extra flexibel (970 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 970
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 970,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 970,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 970,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 970,
+        "minRadiusMm": 358
+      },
+      "sleeper": {
+        "material": "WOOD"
+      },
+      "src": "src-enigon-roco100",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-code100:42201",
+      "article": "42201",
+      "name": "Gerades Gleis (914,4 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 914.4
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 914.4,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 914.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 914.4,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-enigon-roco100",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-code100:42202",
+      "article": "42202",
+      "name": "Gerades Gleis Standard (228,6 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 228.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 228.6,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 228.6,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228.6,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-enigon-roco100",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-code100:42203",
+      "article": "42203",
+      "name": "Ausgleichsgleis (204 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 204
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 204,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 204,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 204,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-enigon-roco100",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-code100:42204",
+      "article": "42204",
+      "name": "Ausgleichsgleis (85 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 85
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 85,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 85,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 85,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-enigon-roco100",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-code100:42205",
+      "article": "42205",
+      "name": "Ausgleichsgleis (62 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 62
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 62,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 62,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 62,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-enigon-roco100",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-code100:42222",
+      "article": "42222",
+      "name": "Gebogenes Gleis R2 30° (358 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 358,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 179,
+            "y": 47.962905,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 187.448362,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 358
+                },
+                "radiusMm": 358,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-enigon-roco100",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-code100:42223",
+      "article": "42223",
+      "name": "Gebogenes Gleis R3 30° (415 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 415,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 207.5,
+            "y": 55.599457,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 217.293492,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 415
+                },
+                "radiusMm": 415,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-enigon-roco100",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-code100:42224",
+      "article": "42224",
+      "name": "Gebogenes Gleis R4 30° (472 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 472,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 236,
+            "y": 63.236009,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 247.138622,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 472
+                },
+                "radiusMm": 472,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-enigon-roco100",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-code100:42225",
+      "article": "42225",
+      "name": "Gebogenes Gleis R5 30° (529 mm)",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 529,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 264.5,
+            "y": 70.872561,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 276.983752,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 529
+                },
+                "radiusMm": 529,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-enigon-roco100",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-code100:42379",
+      "article": "42379",
+      "name": "#6 L Curved",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "radiusMm": 370.888158,
+        "angleDeg": 32.000152,
+        "outerRadiusMm": 424.334153,
+        "outerAngleDeg": 30.000152
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 288.925,
+            "y": 65.0875,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 235.74375,
+            "y": 65.0875,
+            "headingDeg": 32
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 301.146176,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 25.232081,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 25.232081,
+                  "y": 0
+                },
+                "end": {
+                  "x": 62.490883,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 62.491442,
+                  "y": 424.334153
+                },
+                "radiusMm": 424.334153,
+                "startDeg": -90.000076,
+                "sweepDeg": 30.000152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 274.659006,
+                  "y": 56.850278
+                },
+                "end": {
+                  "x": 288.925,
+                  "y": 65.0875
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 248.849549,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 25.232081,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 25.232563,
+                  "y": 370.888158
+                },
+                "radiusMm": 370.888158,
+                "startDeg": -90.000076,
+                "sweepDeg": 32.000152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 221.77376,
+                  "y": 56.357422
+                },
+                "end": {
+                  "x": 235.74375,
+                  "y": 65.0875
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-roco100",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-roco-code100:490-189",
+      "article": "490-189",
+      "name": "#6 Double SlipSwitch",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 228.6,
+        "angleDeg": 12.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 228.6,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.709316,
+            "y": 24.738889,
+            "headingDeg": 167.5
+          },
+          {
+            "id": "d",
+            "x": 225.890684,
+            "y": -24.738889,
+            "headingDeg": 347.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 228.6,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 32.952639,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 32.952639,
+                  "y": 0
+                },
+                "end": {
+                  "x": 195.647361,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 195.647361,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228.6,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 228.60003,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.709316,
+                  "y": 24.738889
+                },
+                "end": {
+                  "x": 34.875241,
+                  "y": 17.60761
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 34.875241,
+                  "y": 17.60761
+                },
+                "end": {
+                  "x": 193.724759,
+                  "y": -17.60761
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 193.724759,
+                  "y": -17.60761
+                },
+                "end": {
+                  "x": 225.890684,
+                  "y": -24.738889
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 227.956141,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 32.952639,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 32.949667,
+                  "y": -742.795314
+                },
+                "radiusMm": 742.795314,
+                "startDeg": 89.999924,
+                "sweepDeg": -12.500152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 193.722884,
+                  "y": -17.607855
+                },
+                "end": {
+                  "x": 225.890684,
+                  "y": -24.738889
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "b",
+            "to": "c",
+            "lengthMm": 227.954226,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 228.6,
+                  "y": 0
+                },
+                "end": {
+                  "x": 195.647361,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 195.648326,
+                  "y": 742.795111
+                },
+                "radiusMm": 742.795314,
+                "startDeg": -90.000076,
+                "sweepDeg": -12.500152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 34.875109,
+                  "y": 17.607652
+                },
+                "end": {
+                  "x": 2.709316,
+                  "y": 24.738889
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "b-c",
+            "name": "b to c",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-xtp-roco100",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-roco-code100:490-198",
+      "article": "490-198",
+      "name": "#4 3-Way Turnout",
+      "kind": "SINGLE_SLIP",
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 204.7875,
+            "y": 25.4,
+            "headingDeg": 11
+          },
+          {
+            "id": "c",
+            "x": 204.7875,
+            "y": -25.4,
+            "headingDeg": 349
+          },
+          {
+            "id": "d",
+            "x": 228.6,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 206.878965,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.475227,
+                  "y": 598.642897
+                },
+                "radiusMm": 598.642897,
+                "startDeg": -90.000076,
+                "sweepDeg": 11.000152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 130.702456,
+                  "y": 10.998908
+                },
+                "end": {
+                  "x": 204.7875,
+                  "y": 25.4
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 228.6,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.47444,
+                  "y": 0
+                },
+                "end": {
+                  "x": 228.6,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 206.880493,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.472052,
+                  "y": -598.642897
+                },
+                "radiusMm": 598.642897,
+                "startDeg": 89.999924,
+                "sweepDeg": -11.000152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 130.70084,
+                  "y": -10.999211
+                },
+                "end": {
+                  "x": 204.7875,
+                  "y": -25.4
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "s0",
+            "name": "Route 1",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "s1",
+            "name": "Route 2",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "s2",
+            "name": "Route 3",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-roco100",
+      "certainty": "ASSUMED"
+    }
+  ]
+}

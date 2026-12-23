@@ -1,0 +1,403 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "0-peco-code143",
+  "name": "Spur 0 – Peco Code 143 (Streamline Flat Bottom)",
+  "maker": "Peco",
+  "scale": "0",
+  "scaleRatio": 43.5,
+  "gaugeMm": 32,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "railCode": 143,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 3.63,
+  "buildHeightMm": 6.8,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Peco SL-710FB Schienenverbinder Code 143 Flat Bottom",
+  "features": [
+    "Spur-0-Gleissystem (32 mm, 2L-DC) mit schwerem Code-143-Vignolprofil (3,63 mm)",
+    "Flexgleise in Holz- und Betonschwellenausführung sowie mittelgroße Weichen"
+  ],
+  "sources": {
+    "src-xtp-peco-o143": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei O-Peco Code 143 Flat Bottom",
+      "date": "2026-12-22",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "O-Peco-Code_143_FlatBottom.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "0-peco-code143:SL-700FB",
+      "article": "SL-700FB",
+      "name": "Wood-tie Straight 914mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 914.000001
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 914.000001,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 914.000001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 914.000001,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-peco-o143",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-peco-code143:SL-702FB",
+      "article": "SL-702FB",
+      "name": "Concrete-tie Straight 914mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 914.000001
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 914.000001,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 914.000001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 914.000001,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-peco-o143",
+      "certainty": "CONFIRMED",
+      "sleeper": {
+        "material": "CONCRETE"
+      }
+    },
+    {
+      "id": "0-peco-code143:SLE-792FB",
+      "article": "SLE-792FB",
+      "name": "LH Medium Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 416.000006,
+        "radiusMm": 1404.209561,
+        "angleDeg": 8
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 416.000006,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 412.717005,
+            "y": 39.74145,
+            "headingDeg": 8
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 416.000006,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 31.75,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 31.75,
+                  "y": 0
+                },
+                "end": {
+                  "x": 416.000006,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 415.176831,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 31.75,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 31.75,
+                  "y": 1404.209561
+                },
+                "radiusMm": 1404.209561,
+                "startDeg": -90,
+                "sweepDeg": 8
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 227.17821,
+                  "y": 13.665683
+                },
+                "end": {
+                  "x": 412.717005,
+                  "y": 39.74145
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-peco-o143",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "0-peco-code143:SLE-791FB"
+    },
+    {
+      "id": "0-peco-code143:SLE-791FB",
+      "article": "SLE-791FB",
+      "name": "RH Medium Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 416.000006,
+        "radiusMm": 1404.209561,
+        "angleDeg": 8
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 416.000006,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 412.717005,
+            "y": -39.74145,
+            "headingDeg": 352
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 416.000006,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 31.75,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 31.75,
+                  "y": 0
+                },
+                "end": {
+                  "x": 416.000006,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 415.176831,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 31.75,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 31.75,
+                  "y": -1404.209561
+                },
+                "radiusMm": 1404.209561,
+                "startDeg": 90,
+                "sweepDeg": -8
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 227.17821,
+                  "y": -13.665683
+                },
+                "end": {
+                  "x": 412.717005,
+                  "y": -39.74145
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-peco-o143",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "0-peco-code143:SLE-792FB"
+    }
+  ]
+}

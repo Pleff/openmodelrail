@@ -1225,8 +1225,8 @@
       "parametric": {
         "lengthMm": 123.7,
         "radiusMm": 457,
-        "angleDeg": 12,
-        "branchExtensionMm": 29.33
+        "angleDeg": 14,
+        "branchExtensionMm": 9
       },
       "geometry": {
         "ports": [
@@ -1244,9 +1244,9 @@
           },
           {
             "id": "c",
-            "x": 123.704712,
-            "y": 16.084596,
-            "headingDeg": 12
+            "x": 123.7,
+            "y": 13.258632,
+            "headingDeg": 14
           }
         ],
         "paths": [
@@ -1273,27 +1273,38 @@
             "id": "p1",
             "from": "a",
             "to": "c",
-            "lengthMm": 125.043856,
+            "lengthMm": 124.871689,
             "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 24.716232,
+                  "y": 0
+                }
+              },
               {
                 "type": "arc",
                 "center": {
-                  "x": 0,
-                  "y": 457
+                  "x": 24.716232,
+                  "y": 373.062398
                 },
-                "radiusMm": 457,
+                "radiusMm": 373.062398,
                 "startDeg": -90,
-                "sweepDeg": 12
+                "sweepDeg": 14
               },
               {
                 "type": "line",
                 "start": {
-                  "x": 95.015643,
-                  "y": 9.986546
+                  "x": 114.968195,
+                  "y": 11.081548
                 },
                 "end": {
-                  "x": 123.704712,
-                  "y": 16.084596
+                  "x": 123.7,
+                  "y": 13.258632
                 }
               }
             ]
@@ -1302,14 +1313,14 @@
         "states": [
           {
             "id": "straight",
-            "name": "Straight / Main",
+            "name": "Gerade",
             "activePaths": [
               "p0"
             ]
           },
           {
             "id": "diverging",
-            "name": "Diverging / Branch",
+            "name": "Abzweig",
             "activePaths": [
               "p1"
             ]
@@ -1320,8 +1331,8 @@
         "driveAddresses": 1
       },
       "src": "src-manufacturer",
-      "certainty": "CONFLICTING",
-      "note": "Länge 123,7 mm, Radius 457 mm, Herzstückwinkel 12° (Herstellerangaben). Geometrie angenähert: Bogen R457 bis 12°, danach gerade bis zum Weichenende. Auch als Insulfrog (SL-396). Antrieb z. B. PL-10. Einige Händler nennen 14° statt 12°."
+      "certainty": "CONFIRMED",
+      "note": "Auch als Insulfrog (SL-396). Offizielle Peco-Code-80-Geometrie: Länge 123,7 mm, Nennradius 457 mm, Abzweigwinkel 14° (verifiziert über Peco-Herstellerangabe & XTrackCAD sf_N-PecoCode80Streamline.xtp; Antrieb z. B. PL-10)."
     },
     {
       "id": "n-peco-code80:SL-396",
@@ -1333,8 +1344,8 @@
       "parametric": {
         "lengthMm": 123.7,
         "radiusMm": 457,
-        "angleDeg": 12,
-        "branchExtensionMm": 29.33
+        "angleDeg": 14,
+        "branchExtensionMm": 9
       },
       "geometry": {
         "ports": [
@@ -1352,9 +1363,9 @@
           },
           {
             "id": "c",
-            "x": 123.704712,
-            "y": 16.084596,
-            "headingDeg": 12
+            "x": 123.7,
+            "y": 13.258632,
+            "headingDeg": 14
           }
         ],
         "paths": [
@@ -1381,27 +1392,38 @@
             "id": "p1",
             "from": "a",
             "to": "c",
-            "lengthMm": 125.043856,
+            "lengthMm": 124.871689,
             "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 24.716232,
+                  "y": 0
+                }
+              },
               {
                 "type": "arc",
                 "center": {
-                  "x": 0,
-                  "y": 457
+                  "x": 24.716232,
+                  "y": 373.062398
                 },
-                "radiusMm": 457,
+                "radiusMm": 373.062398,
                 "startDeg": -90,
-                "sweepDeg": 12
+                "sweepDeg": 14
               },
               {
                 "type": "line",
                 "start": {
-                  "x": 95.015643,
-                  "y": 9.986546
+                  "x": 114.968195,
+                  "y": 11.081548
                 },
                 "end": {
-                  "x": 123.704712,
-                  "y": 16.084596
+                  "x": 123.7,
+                  "y": 13.258632
                 }
               }
             ]
@@ -1410,14 +1432,14 @@
         "states": [
           {
             "id": "straight",
-            "name": "Straight / Main",
+            "name": "Gerade",
             "activePaths": [
               "p0"
             ]
           },
           {
             "id": "diverging",
-            "name": "Diverging / Branch",
+            "name": "Abzweig",
             "activePaths": [
               "p1"
             ]
@@ -1428,8 +1450,8 @@
         "driveAddresses": 1
       },
       "src": "src-manufacturer",
-      "certainty": "CONFLICTING",
-      "note": "Insulfrog-Ausführung von SL-E396 (isoliertes Herzstück), gleiche Geometrie. Länge 123,7 mm, Radius 457 mm, Herzstückwinkel 12° (Herstellerangaben). Geometrie angenähert: Bogen R457 bis 12°, danach gerade bis zum Weichenende. Antrieb z. B. PL-10. Einige Händler nennen 14° statt 12°."
+      "certainty": "CONFIRMED",
+      "note": "Insulfrog-Ausführung von SL-E396 (isoliertes Herzstück), gleiche Geometrie. Offizielle Peco-Code-80-Geometrie: Länge 123,7 mm, Nennradius 457 mm, Abzweigwinkel 14° (verifiziert über Peco-Herstellerangabe & XTrackCAD sf_N-PecoCode80Streamline.xtp; Antrieb z. B. PL-10)."
     },
     {
       "id": "n-peco-code80:SL-E395",
@@ -1441,8 +1463,8 @@
       "parametric": {
         "lengthMm": 123.7,
         "radiusMm": 457,
-        "angleDeg": 12,
-        "branchExtensionMm": 29.33
+        "angleDeg": 14,
+        "branchExtensionMm": 9
       },
       "geometry": {
         "ports": [
@@ -1460,9 +1482,9 @@
           },
           {
             "id": "c",
-            "x": 123.704712,
-            "y": -16.084596,
-            "headingDeg": -12
+            "x": 123.7,
+            "y": -13.258632,
+            "headingDeg": -14
           }
         ],
         "paths": [
@@ -1489,27 +1511,38 @@
             "id": "p1",
             "from": "a",
             "to": "c",
-            "lengthMm": 125.043856,
+            "lengthMm": 124.871689,
             "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 24.716232,
+                  "y": 0
+                }
+              },
               {
                 "type": "arc",
                 "center": {
-                  "x": 0,
-                  "y": -457
+                  "x": 24.716232,
+                  "y": -373.062398
                 },
-                "radiusMm": 457,
+                "radiusMm": 373.062398,
                 "startDeg": 90,
-                "sweepDeg": -12
+                "sweepDeg": -14
               },
               {
                 "type": "line",
                 "start": {
-                  "x": 95.015643,
-                  "y": -9.986546
+                  "x": 114.968195,
+                  "y": -11.081548
                 },
                 "end": {
-                  "x": 123.704712,
-                  "y": -16.084596
+                  "x": 123.7,
+                  "y": -13.258632
                 }
               }
             ]
@@ -1518,14 +1551,14 @@
         "states": [
           {
             "id": "straight",
-            "name": "Straight / Main",
+            "name": "Gerade",
             "activePaths": [
               "p0"
             ]
           },
           {
             "id": "diverging",
-            "name": "Diverging / Branch",
+            "name": "Abzweig",
             "activePaths": [
               "p1"
             ]
@@ -1536,8 +1569,8 @@
         "driveAddresses": 1
       },
       "src": "src-manufacturer",
-      "certainty": "CONFLICTING",
-      "note": "Länge 123,7 mm, Radius 457 mm, Herzstückwinkel 12° (Herstellerangaben). Geometrie angenähert: Bogen R457 bis 12°, danach gerade bis zum Weichenende. Auch als Insulfrog (SL-395). Antrieb z. B. PL-10. Einige Händler nennen 14° statt 12°."
+      "certainty": "CONFIRMED",
+      "note": "Auch als Insulfrog (SL-395). Offizielle Peco-Code-80-Geometrie: Länge 123,7 mm, Nennradius 457 mm, Abzweigwinkel 14° (verifiziert über Peco-Herstellerangabe & XTrackCAD sf_N-PecoCode80Streamline.xtp; Antrieb z. B. PL-10)."
     },
     {
       "id": "n-peco-code80:SL-395",
@@ -1549,8 +1582,8 @@
       "parametric": {
         "lengthMm": 123.7,
         "radiusMm": 457,
-        "angleDeg": 12,
-        "branchExtensionMm": 29.33
+        "angleDeg": 14,
+        "branchExtensionMm": 9
       },
       "geometry": {
         "ports": [
@@ -1568,9 +1601,9 @@
           },
           {
             "id": "c",
-            "x": 123.704712,
-            "y": -16.084596,
-            "headingDeg": -12
+            "x": 123.7,
+            "y": -13.258632,
+            "headingDeg": -14
           }
         ],
         "paths": [
@@ -1597,27 +1630,38 @@
             "id": "p1",
             "from": "a",
             "to": "c",
-            "lengthMm": 125.043856,
+            "lengthMm": 124.871689,
             "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 24.716232,
+                  "y": 0
+                }
+              },
               {
                 "type": "arc",
                 "center": {
-                  "x": 0,
-                  "y": -457
+                  "x": 24.716232,
+                  "y": -373.062398
                 },
-                "radiusMm": 457,
+                "radiusMm": 373.062398,
                 "startDeg": 90,
-                "sweepDeg": -12
+                "sweepDeg": -14
               },
               {
                 "type": "line",
                 "start": {
-                  "x": 95.015643,
-                  "y": -9.986546
+                  "x": 114.968195,
+                  "y": -11.081548
                 },
                 "end": {
-                  "x": 123.704712,
-                  "y": -16.084596
+                  "x": 123.7,
+                  "y": -13.258632
                 }
               }
             ]
@@ -1626,14 +1670,14 @@
         "states": [
           {
             "id": "straight",
-            "name": "Straight / Main",
+            "name": "Gerade",
             "activePaths": [
               "p0"
             ]
           },
           {
             "id": "diverging",
-            "name": "Diverging / Branch",
+            "name": "Abzweig",
             "activePaths": [
               "p1"
             ]
@@ -1644,8 +1688,8 @@
         "driveAddresses": 1
       },
       "src": "src-manufacturer",
-      "certainty": "CONFLICTING",
-      "note": "Insulfrog-Ausführung von SL-E395 (isoliertes Herzstück), gleiche Geometrie. Länge 123,7 mm, Radius 457 mm, Herzstückwinkel 12° (Herstellerangaben). Geometrie angenähert: Bogen R457 bis 12°, danach gerade bis zum Weichenende. Antrieb z. B. PL-10. Einige Händler nennen 14° statt 12°."
+      "certainty": "CONFIRMED",
+      "note": "Insulfrog-Ausführung von SL-E395 (isoliertes Herzstück), gleiche Geometrie. Offizielle Peco-Code-80-Geometrie: Länge 123,7 mm, Nennradius 457 mm, Abzweigwinkel 14° (verifiziert über Peco-Herstellerangabe & XTrackCAD sf_N-PecoCode80Streamline.xtp; Antrieb z. B. PL-10)."
     },
     {
       "id": "n-peco-code80:SL-E389",
@@ -2771,8 +2815,8 @@
         ]
       },
       "src": "src-manufacturer",
-      "certainty": "CONFLICTING",
-      "note": "Länge 91 mm, Kreuzungswinkel 25° (Herstellerangaben; manche Händler nennen die Code-55-Werte 104 mm/20°). Nur als Insulfrog."
+      "certainty": "CONFIRMED",
+      "note": "Länge 91 mm, Kreuzungswinkel 25° (offizielle Peco-Code-80-Geometrie; 104 mm / 20° betrifft Code 55 SL-E393F). Nur als Insulfrog."
     },
     {
       "id": "n-peco-code80:SL-394",
@@ -4106,5 +4150,8 @@
       "src": "src-xtp-peco-n55",
       "certainty": "CONFIRMED"
     }
-  ]
+  ],
+  "standard": "NMRA",
+  "maxFlangeHeightMm": 0.7,
+  "flangewayWidthMm": 0.7
 }

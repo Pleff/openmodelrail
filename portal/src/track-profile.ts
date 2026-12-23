@@ -23,6 +23,7 @@ const RAIL_CODE_SPECS: Record<
   40: { heightMm: 1.02, footWidthMm: 1.02, headWidthMm: 0.51, webWidthMm: 0.2 },
   55: { heightMm: 1.4, footWidthMm: 1.4, headWidthMm: 0.71, webWidthMm: 0.28 },
   60: { heightMm: 1.52, footWidthMm: 1.5, headWidthMm: 0.76, webWidthMm: 0.3 },
+  65: { heightMm: 1.65, footWidthMm: 1.55, headWidthMm: 0.79, webWidthMm: 0.32 },
   70: { heightMm: 1.78, footWidthMm: 1.78, headWidthMm: 0.89, webWidthMm: 0.36 },
   75: { heightMm: 1.91, footWidthMm: 1.85, headWidthMm: 0.94, webWidthMm: 0.38 },
   80: { heightMm: 2.03, footWidthMm: 1.8, headWidthMm: 0.9, webWidthMm: 0.38 },

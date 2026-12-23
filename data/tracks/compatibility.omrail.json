@@ -8,10 +8,77 @@
   "note": "Kuratiertes Sparse-Override- und Adapter-Register. Basis-Kompatibilitäten (DIRECT / ADAPTER / INCOMPATIBLE) werden deterministisch aus den Katalogeigenschaften (gaugeMm, additionalGaugesMm, powerSystem, railShape, railHeightMm mit 0,15 mm Toleranz, ballast.integrated) abgeleitet. Diese Datei enthält nur Einträge mit konkreten Adapterartikeln/Übergangshinweisen sowie physische Ausnahmen.",
   "pairs": [
     {
+      "systemA": "0-atlas-3rail",
+      "systemB": "0-lionel-fastrack",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterNote": "Lionel FasTrack Übergangsgleis (z. B. 6-12040 / O-Gauge Transition) mit Höhenausgleich der Bettung."
+    },
+    {
+      "systemA": "h0-atlas-code100",
+      "systemB": "h0-atlas-code83",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "JOINER"
+      ],
+      "adapterNote": "Atlas Übergangsverbinder #551 (Code 100 ↔ Code 83)."
+    },
+    {
+      "systemA": "h0-atlas-code100",
+      "systemB": "h0-atlas-truetrack",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterNote": "True-Track Bettungskörper am Ende abnehmen und mit Code-100-Verbindern anschließen (Höhe unterfüttern)."
+    },
+    {
+      "systemA": "h0-atlas-code100",
+      "systemB": "h0-bachmann-ez",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterNote": "Standard-Code-100-Schienenverbinder und Unterfüttern des bettungslosen Gleises."
+    },
+    {
       "systemA": "h0-atlas-code100",
       "systemB": "h0-fleischmann-modell",
       "compatibility": "DIRECT",
       "note": "Gleiche Spurweite (16.5 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
+    },
+    {
+      "systemA": "h0-atlas-code100",
+      "systemB": "h0-walthers-powerloc",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "h0-walthers-powerloc:931-1370"
+      ],
+      "adapterNote": "Walthers Power-Loc Track Adapter 931-1370 (Code 100 mit Bettung ↔ Standard-Code-100-Gleise)."
+    },
+    {
+      "systemA": "h0-bachmann-ez",
+      "systemB": "h0-walthers-powerloc",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "h0-walthers-powerloc:931-1370"
+      ],
+      "adapterNote": "Walthers Power-Loc Track Adapter 931-1370 (Code 100 mit Bettung ↔ Bachmann E-Z Track)."
     },
     {
       "systemA": "h0-fleischmann-modell",
@@ -24,6 +91,32 @@
       "systemB": "h0-lima",
       "compatibility": "DIRECT",
       "note": "Gleiche Spurweite (16.5 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
+    },
+    {
+      "systemA": "h0-fleischmann-modell",
+      "systemB": "h0-piko-a",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "h0-piko-a:55208"
+      ],
+      "adapterNote": "Piko Übergangsgleis GUE62-U 55208 (61,88 mm) oder Übergangsschienenverbinder (2,5 mm ↔ 2,7 mm)."
+    },
+    {
+      "systemA": "h0-fleischmann-profi",
+      "systemB": "h0-piko-a-bettung",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "h0-piko-a-bettung:55432"
+      ],
+      "adapterNote": "Piko Übergangsgleis 55432 (231 mm, A-Gleis mit Bettung ↔ Fleischmann Profi-Gleis)."
     },
     {
       "systemA": "h0-h0e-tillig-elite",
@@ -193,6 +286,33 @@
       "note": "Beide Peco 2L-DC ohne Bettung; 1,9 mm Code 75 vs. 2,54 mm Code 100."
     },
     {
+      "systemA": "h0-peco-code100",
+      "systemB": "h0-walthers-powerloc",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "h0-walthers-powerloc:931-1370"
+      ],
+      "adapterNote": "Walthers Power-Loc Track Adapter 931-1370 (Code 100 mit Bettung ↔ Standard-Code-100-Gleise)."
+    },
+    {
+      "systemA": "h0-piko-a-bettung",
+      "systemB": "h0-roco-geoline",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "h0-piko-a-bettung:55433"
+      ],
+      "adapterNote": "Piko Übergangsgleis 55433 (231 mm, A-Gleis mit Bettung ↔ Roco geoLINE)."
+    },
+    {
       "systemA": "h0-piko-a-bettung",
       "systemB": "h0-roco-line",
       "compatibility": "ADAPTER",
@@ -248,6 +368,19 @@
       ],
       "adapterNote": "Übergangsgleis 55434",
       "note": "Gleis mit und ohne Bettung: A-Gleis ohne Bettung am Übergang unterfüttern."
+    },
+    {
+      "systemA": "h0-piko-a",
+      "systemB": "h0-piko-standard",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "h0-piko-a:55207"
+      ],
+      "adapterNote": "Piko Übergangsgleis GUE62-H 55207 (61,88 mm, Piko A-Gleis ↔ DDR-Hohlprofilgleis)."
     },
     {
       "systemA": "h0-piko-a",
@@ -430,6 +563,15 @@
     },
     {
       "systemA": "n-arnold",
+      "systemB": "n-minitrix",
+      "compatibility": "DIRECT",
+      "adapterRefs": [
+        "n-minitrix:14999"
+      ],
+      "adapterNote": "Direkt mit Standardverbindern kuppelbar; optional Minitrix Übergangsgleis 14999 (59 mm) auf Arnold-Gleis."
+    },
+    {
+      "systemA": "n-arnold",
       "systemB": "n-minitrix-beton",
       "compatibility": "ADAPTER",
       "reasons": [
@@ -445,6 +587,90 @@
       "systemB": "n-peco-code55",
       "compatibility": "DIRECT",
       "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Peco Code 55 hat Code-80-Schienenfuß, Höhenunterschied am Übergang ausgleichen."
+    },
+    {
+      "systemA": "n-arnold",
+      "systemB": "n-tomix-finetrack",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "n-tomix-finetrack:1529",
+        "n-tomix-finetrack:1530"
+      ],
+      "adapterNote": "Tomix Übergangsgleis S35-J (1529) bzw. S35-J-PC (1530); Gleis ohne Bettung unterfüttern."
+    },
+    {
+      "systemA": "n-atlas-code55",
+      "systemB": "n-atlas-truetrack",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "n-atlas-truetrack:2593"
+      ],
+      "adapterNote": "Atlas True-Track Übergangsgleis 2593 (Code 65 mit Bettung ↔ Code 55)."
+    },
+    {
+      "systemA": "n-atlas-code80",
+      "systemB": "n-atlas-truetrack",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "n-atlas-truetrack:2590"
+      ],
+      "adapterNote": "Atlas True-Track Übergangsgleis 2590 (Code 65 mit Bettung ↔ Code 80)."
+    },
+    {
+      "systemA": "n-atlas-truetrack",
+      "systemB": "n-minitrix",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "n-atlas-truetrack:2590"
+      ],
+      "adapterNote": "Atlas True-Track Übergangsgleis 2590 (Code 65 mit Bettung ↔ Code 80)."
+    },
+    {
+      "systemA": "n-atlas-truetrack",
+      "systemB": "n-peco-code55",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "n-atlas-truetrack:2593"
+      ],
+      "adapterNote": "Atlas True-Track Übergangsgleis 2593 (Code 65 mit Bettung ↔ Code 55)."
+    },
+    {
+      "systemA": "n-atlas-truetrack",
+      "systemB": "n-peco-code80",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "n-atlas-truetrack:2590"
+      ],
+      "adapterNote": "Atlas True-Track Übergangsgleis 2590 (Code 65 mit Bettung ↔ Code 80)."
     },
     {
       "systemA": "n-fleischmann-piccolo",
@@ -560,6 +786,33 @@
       "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Code 55 liegt etwas tiefer."
     },
     {
+      "systemA": "n-fleischmann",
+      "systemB": "n-tomix-finetrack",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "n-tomix-finetrack:1529",
+        "n-tomix-finetrack:1530"
+      ],
+      "adapterNote": "Tomix Übergangsgleis S35-J (1529) bzw. S35-J-PC (1530); Gleis ohne Bettung unterfüttern."
+    },
+    {
+      "systemA": "n-kato-unitrack",
+      "systemB": "n-kato-unitram",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "n-kato-unitram:40-021"
+      ],
+      "adapterNote": "Kato Unitram Übergangsplatte TWA124PC 40-021 (124 mm, Übergang zwischen 25 mm Unitram- und 33 mm Unitrack-Gleisabstand)."
+    },
+    {
       "systemA": "n-kato-unitrack",
       "systemB": "n-minitrix",
       "compatibility": "ADAPTER",
@@ -613,6 +866,20 @@
       "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern."
     },
     {
+      "systemA": "n-kato-unitrack",
+      "systemB": "n-tomix-finetrack",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "n-tomix-finetrack:1529",
+        "n-tomix-finetrack:1530"
+      ],
+      "adapterNote": "Tomix Übergangsgleis S35-J (1529) bzw. S35-J-PC (1530) oder Kato 20-045; Bettungshöhe am Übergang ausgleichen."
+    },
+    {
       "systemA": "n-minitrix-beton",
       "systemB": "n-peco-code55",
       "compatibility": "ADAPTER",
@@ -658,10 +925,48 @@
       "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Code 55 liegt etwas tiefer."
     },
     {
+      "systemA": "n-minitrix",
+      "systemB": "n-tomix-finetrack",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "n-tomix-finetrack:1529",
+        "n-tomix-finetrack:1530"
+      ],
+      "adapterNote": "Tomix Übergangsgleis S35-J (1529) bzw. S35-J-PC (1530); Gleis ohne Bettung unterfüttern."
+    },
+    {
       "systemA": "n-peco-code55",
       "systemB": "n-peco-code80",
       "compatibility": "DIRECT",
       "note": "Gleiche Schienenoberkante und Verbinder SL-310 – Peco verbindet Code 80 und Code 55 ohne Ausgleich."
+    },
+    {
+      "systemA": "n-peco-code80",
+      "systemB": "n-tomix-finetrack",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "adapterRefs": [
+        "n-tomix-finetrack:1529",
+        "n-tomix-finetrack:1530"
+      ],
+      "adapterNote": "Tomix Übergangsgleis S35-J (1529) bzw. S35-J-PC (1530) mit Standardverbindern; Gleis ohne Bettung unterfüttern."
+    },
+    {
+      "systemA": "oo-hornby-setrack",
+      "systemB": "oo-peco-bullhead-code75",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "JOINER"
+      ],
+      "adapterNote": "Peco Übergangsgleis SL-113 (Code 100 ↔ Code 75) oder Übergangsverbinder SL-113/SL-114."
     },
     {
       "systemA": "tt-bttb",
@@ -696,6 +1001,16 @@
       ],
       "adapterNote": "Tillig Übergangsgleis 83132 (57 mm, Standardgleis-Hohlprofil ↔ Modellgleis Code 83)",
       "note": "Beide Spur TT (12 mm, 2L-DC) ohne Bettung; BTTB-Hohlprofil (ca. 2,5 mm, Steckstifte, 44 mm Gleisabstand) vs. Tillig Modellgleis Code 83 (2,07 mm, 43 mm Gleisabstand)."
+    },
+    {
+      "systemA": "tt-hornby-tt120",
+      "systemB": "tt-peco-tt120",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "JOINER"
+      ],
+      "adapterNote": "Übergangsschienenverbinder Code 80 (2,03 mm) ↔ Code 55 (1,40 mm) mit Höhenausgleich."
     },
     {
       "systemA": "tt-roco",

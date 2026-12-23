@@ -1,0 +1,109 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+import {
+  buildTrackMesh,
+  buildVehicleMesh,
+  renderSignalSvg,
+  renderTrackCrossSectionSvg,
+  renderTrackSvg,
+  renderVehicleElevationSvg,
+  resolveTrackCompatibility,
+  resolveTrackProfile,
+  resolveVehicleVisual,
+} from "../dist/index.js";
+
+const PKG_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const REPO_ROOT = path.resolve(PKG_DIR, "..", "..");
+const DIST_DIR = path.join(PKG_DIR, "dist");
+
+function readJson(relPath) {
+  return JSON.parse(fs.readFileSync(path.join(REPO_ROOT, relPath), "utf8"));
+}
+
+test("dist contains index and all 7 module JS + .d.ts files", () => {
+  const modules = [
+    "index",
+    "svg",
+    "signal-svg",
+    "track-profile",
+    "vehicle-appearance",
+    "track3d",
+    "vehicle3d",
+    "track-compatibility",
+  ];
+  for (const mod of modules) {
+    assert.ok(fs.existsSync(path.join(DIST_DIR, `${mod}.js`)), `missing ${mod}.js`);
+    assert.ok(fs.existsSync(path.join(DIST_DIR, `${mod}.d.ts`)), `missing ${mod}.d.ts`);
+  }
+});
+
+test("renders 2D track SVG, cross-section SVG, and 3D track mesh from real catalog data", () => {
+  const catalog = readJson("data/tracks/h0-maerklin-c.omrail.json");
+  const straight = catalog.items.find((it) => it.article === "24188");
+  assert.ok(straight, "expected h0-maerklin-c:24188");
+
+  const svg = renderTrackSvg(straight, undefined, catalog.gaugeMm);
+  assert.ok(svg.includes("<svg") && svg.includes("<path"));
+  assert.doesNotMatch(svg, /NaN|undefined|Infinity/);
+
+  const profile = resolveTrackProfile(catalog, straight);
+  const crossSvg = renderTrackCrossSectionSvg(profile, "de", { clearance: "NEM102" });
+  assert.ok(crossSvg.includes("<svg"));
+  assert.doesNotMatch(crossSvg, /NaN|undefined|Infinity/);
+
+  const meshData = buildTrackMesh(straight, profile);
+  assert.ok(Array.isArray(meshData.mesh.pos) && meshData.mesh.pos.length > 0);
+  assert.ok(meshData.mesh.pos.every((n) => Number.isFinite(n)));
+});
+
+test("renders 2-wing semaphore signal SVG with folded lower wing at Hp0", () => {
+  const hp0 = { code: "Hp0", name: "Halt", meaning: "STOP", lights: ["red"] };
+  const hp2 = { code: "Hp2", name: "Langsamfahrt", meaning: "PROCEED_SLOW", lights: ["green", "yellow"] };
+  const svgHp0 = renderSignalSvg({
+    signalSystemRef: "de-hv:system",
+    construction: "SEMAPHORE",
+    mastType: "LATTICE",
+    aspect: hp0,
+    allAspects: [hp0, hp2],
+  });
+  assert.ok(svgHp0.includes("translate(60,74) rotate(90)"));
+  const svgHp2 = renderSignalSvg({
+    signalSystemRef: "de-hv:system",
+    construction: "SEMAPHORE",
+    mastType: "LATTICE",
+    aspect: hp2,
+    allAspects: [hp0, hp2],
+  });
+  assert.ok(svgHp2.includes("translate(60,74) rotate(-42)"));
+});
+
+test("renders vehicle elevation SVG and 3D mesh from real catalog data", () => {
+  const prototypes = readJson("data/prototypes/de-rail.omrail.json").prototypes;
+  const vehicles = readJson("data/vehicles/h0-maerklin.omrail.json").articles;
+  const article = vehicles.find((a) => a.article === "39322");
+  assert.ok(article, "expected h0-maerklin:39322");
+  const unit = article.units[0];
+  const prototype = prototypes.find((p) => p.id === unit.prototypeRef);
+  assert.ok(prototype, "expected linked prototype for 39322");
+
+  const visual = resolveVehicleVisual({ prototype, unit, article });
+  const svg = renderVehicleElevationSvg(visual);
+  assert.ok(svg.includes("<svg"));
+  assert.doesNotMatch(svg, /NaN|undefined|Infinity/);
+
+  const { mesh } = buildVehicleMesh(visual);
+  assert.ok(Array.isArray(mesh.pos) && mesh.pos.length > 0);
+  assert.ok(mesh.pos.every((n) => Number.isFinite(n)));
+});
+
+test("resolves track compatibility between h0-maerklin-c and h0-trix-c", () => {
+  const maerklinC = readJson("data/tracks/h0-maerklin-c.omrail.json");
+  const trixC = readJson("data/tracks/h0-trix-c.omrail.json");
+  const compat = resolveTrackCompatibility(maerklinC, trixC, new Map());
+  assert.equal(compat.compatibility, "INCOMPATIBLE");
+  assert.ok(compat.reasons.includes("POWER_SYSTEM"));
+});

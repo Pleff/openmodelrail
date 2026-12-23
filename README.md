@@ -57,6 +57,8 @@ openmodelrail/
 │   └── layouts/                  # Reference layouts in the exchange format
 ├── examples/
 │   └── typescript-consumer/      # Minimal zero-dependency TypeScript client & demo
+├── packages/
+│   └── render/                   # Standalone @openmodelrail/render package (2D SVGs, 3D meshes, compatibility)
 ├── portal/                       # Interactive DE/EN catalog, SVG preview, validator/converter & reporting portal (MIT)
 ├── tools/
 │   ├── validate/                 # Node.js + TypeScript schema & geometry validator (MIT)

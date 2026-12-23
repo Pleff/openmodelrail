@@ -1,0 +1,56 @@
+{
+  "name": "@openmodelrail/render",
+  "version": "0.1.0",
+  "description": "Zero-dependency 2D SVG renderers, 3D mesh builders/WebGL viewers, and track compatibility engine for OpenModelRail (omrail) v0.1.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./svg": {
+      "types": "./dist/svg.d.ts",
+      "import": "./dist/svg.js"
+    },
+    "./signals": {
+      "types": "./dist/signal-svg.d.ts",
+      "import": "./dist/signal-svg.js"
+    },
+    "./track-profile": {
+      "types": "./dist/track-profile.d.ts",
+      "import": "./dist/track-profile.js"
+    },
+    "./vehicle-appearance": {
+      "types": "./dist/vehicle-appearance.d.ts",
+      "import": "./dist/vehicle-appearance.js"
+    },
+    "./track3d": {
+      "types": "./dist/track3d.d.ts",
+      "import": "./dist/track3d.js"
+    },
+    "./vehicle3d": {
+      "types": "./dist/vehicle3d.d.ts",
+      "import": "./dist/vehicle3d.js"
+    },
+    "./compatibility": {
+      "types": "./dist/track-compatibility.d.ts",
+      "import": "./dist/track-compatibility.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/render.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

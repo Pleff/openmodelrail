@@ -27,6 +27,7 @@
   - **5 Fahrzeugkataloge (5.089 Artikel)** mit schlanker Provenienz (`sources`/`src`, `certainty`, `productUrl`, `manualUrl`) und digitalen Funktionsrollen (`F0..F68`).
   - **22 Digital- & Signalkataloge (198 Einträge):** 20 Zentralen, 12 Booster, 20 Rückmelder, 33 Lok-/Sound-/Funktionsdecoder (inkl. CV-Tabellen mit Bitmasken), 16 Zubehör-/Signaldecoder, 22 Weichenantriebe (direkt mit Gleissystemen verknüpft), 6 Kehrschleifenmodule, 9 Signalsysteme (`DE H/V`, `Ks`, `Hl`, `AT ÖBB`, `CH SBB L/N`, `NL NS`, `FR SNCF`, `GB BR`) & 60 Signalartikel.
   - **2 Referenz-Anlagen** im `omrail`-Format.
+- **Render-Paket (`packages/render/`):** Eigenständiges, abhängigkeitsfreies Paket **`@openmodelrail/render`** (MIT, volle TypeScript-Typen) für alle 2D-SVGs (Gleise, Querschnitt/Lichtraum, Signale, Fahrzeuge), 3D-Meshes/WebGL-Viewer und die Gleis-Kompatibilitäts-Engine.
 - **Entwickler-Beispiel (`examples/typescript-consumer/`):** Minimaler, abhängigkeitsfreier TypeScript-Client (`OpenModelRailClient`) + ausführbare Demo für Gleise/Weichenantriebe, Signale, Decoder-CVs und Fahrzeuge/Vorbilder.
 - **Interaktives Web-Portal (`portal/` + `tools/build-site/`):**
   - Katalog-Browser auf **Deutsch & Englisch** mit **2D-SVG-Gleisvorschau** (inkl. umschaltbarer Weichen-/DKW-Schaltzustände), **technischem Querschnitts-SVG** (inkl. NEM 102 / NMRA RP-7.1 Lichtraumprofil), **WebGL-3D-Gleisvorschau**, **Anlagen-Karte**, Fahrzeug-/Funktions-/Provenienz-Ansicht, Signalbildern & CV-Tabellen.

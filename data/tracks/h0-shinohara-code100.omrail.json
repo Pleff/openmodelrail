@@ -1,0 +1,2043 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "id": "h0-shinohara-code100",
+  "name": "H0 – Shinohara Code 100 (historisch, bis 2018)",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Shinohara",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "2L-DC",
+  "standard": "NMRA",
+  "railCode": 100,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 2.54,
+  "buildHeightMm": 4.5,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD",
+    "heightMm": 2
+  },
+  "joiner": "Neusilber-Schienenverbinder Code 100 (2,54 mm Profilhöhe)",
+  "features": [
+    "Historisches japanisches NMRA-H0-Gleissystem (1:87, Spurweite 16,5 mm, 2L-DC, Produktion bis 2018)",
+    "Neusilber-Vollprofil Code 100 (2,54 mm Profilhöhe) ohne integrierte Bettung",
+    "1000-mm-Flexgleise (Holz-, Nebenbahn- und Betonschwellen) sowie umfangreiches NMRA-Weichenprogramm (#4, #6, #8, Y-Weiche, Bogenweichen, Kreuzungen 30°–90° und DKW #4/#6)"
+  ],
+  "sources": {
+    "src-enigon-raily": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "Enigon / Raily Gleisbibliothek H0 Shinohara Code 100",
+      "date": "2026-12-22",
+      "url": "https://enigon.com/g/track/en/shinohara-h0-code-100.html"
+    },
+    "src-bergshobbies": {
+      "type": "DEALER",
+      "kind": "CATALOG",
+      "title": "Berg's Hobbies – Shinohara HO Code 100 Track & Pointwork",
+      "date": "2026-12-22",
+      "url": "https://www.bergshobbies.com.au"
+    }
+  },
+  "items": [
+    {
+      "id": "h0-shinohara-code100:115",
+      "article": "115",
+      "name": "Flexgleis Holzschwellen (1000 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 1000
+      },
+      "flex": {
+        "pieceLengthMm": 1000,
+        "minRadiusMm": 450
+      },
+      "sleeper": {
+        "material": "WOOD"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 1000,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 1000,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1000,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-bergshobbies",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-shinohara-code100:119",
+      "article": "119",
+      "name": "Flexgleis Nebenbahn Holzschwellen (1000 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 1000
+      },
+      "flex": {
+        "pieceLengthMm": 1000,
+        "minRadiusMm": 450
+      },
+      "sleeper": {
+        "material": "WOOD"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 1000,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 1000,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1000,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "note": "Ausführung mit erweitertem Schwellenabstand (Branchline).",
+      "src": "src-bergshobbies",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-shinohara-code100:120",
+      "article": "120",
+      "name": "Flexgleis Betonschwellen (1000 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 1000
+      },
+      "flex": {
+        "pieceLengthMm": 1000,
+        "minRadiusMm": 450
+      },
+      "sleeper": {
+        "material": "CONCRETE"
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 1000,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 1000,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1000,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-bergshobbies",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-shinohara-code100:101",
+      "article": "101",
+      "name": "Weiche #4 links 14,25° (250 mm / R 500 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-shinohara-code100:102",
+      "parametric": {
+        "lengthMm": 250,
+        "radiusMm": 500,
+        "angleDeg": 14.25,
+        "branchExtensionMm": 130.952647
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 250,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 250,
+            "y": 47.618971,
+            "headingDeg": 14.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 250,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 250,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 255.307357,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 500
+                },
+                "radiusMm": 500,
+                "startDeg": -90,
+                "sweepDeg": 14.25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 123.076647,
+                  "y": 15.384545
+                },
+                "end": {
+                  "x": 250,
+                  "y": 47.618971
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung nach Bogen R 500 mm / 14,25° auf Baulänge 250 mm aus Enigon/Raily-Kennwerten abgeleitet.",
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-shinohara-code100:102",
+      "article": "102",
+      "name": "Weiche #4 rechts 14,25° (250 mm / R 500 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-shinohara-code100:101",
+      "parametric": {
+        "lengthMm": 250,
+        "radiusMm": 500,
+        "angleDeg": 14.25,
+        "branchExtensionMm": 130.952647
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 250,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 250,
+            "y": -47.618971,
+            "headingDeg": 345.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 250,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 250,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 255.307357,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -500
+                },
+                "radiusMm": 500,
+                "startDeg": 90,
+                "sweepDeg": -14.25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 123.076647,
+                  "y": -15.384545
+                },
+                "end": {
+                  "x": 250,
+                  "y": -47.618971
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung nach Bogen R 500 mm / 14,25° auf Baulänge 250 mm aus Enigon/Raily-Kennwerten abgeleitet.",
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-shinohara-code100:103",
+      "article": "103",
+      "name": "Weiche #6 links 9,5° (295 mm / R 1200 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-shinohara-code100:104",
+      "parametric": {
+        "lengthMm": 295,
+        "radiusMm": 1200,
+        "angleDeg": 9.5,
+        "branchExtensionMm": 98.290873
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 295,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 295,
+            "y": 32.679951,
+            "headingDeg": 9.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 295,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 295,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 297.258408,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1200
+                },
+                "radiusMm": 1200,
+                "startDeg": -90,
+                "sweepDeg": 9.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 198.057127,
+                  "y": 16.457278
+                },
+                "end": {
+                  "x": 295,
+                  "y": 32.679951
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung nach Bogen R 1200 mm / 9,5° auf Baulänge 295 mm aus Enigon/Raily-Kennwerten abgeleitet.",
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-shinohara-code100:104",
+      "article": "104",
+      "name": "Weiche #6 rechts 9,5° (295 mm / R 1200 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-shinohara-code100:103",
+      "parametric": {
+        "lengthMm": 295,
+        "radiusMm": 1200,
+        "angleDeg": 9.5,
+        "branchExtensionMm": 98.290873
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 295,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 295,
+            "y": -32.679951,
+            "headingDeg": 350.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 295,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 295,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 297.258408,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1200
+                },
+                "radiusMm": 1200,
+                "startDeg": 90,
+                "sweepDeg": -9.5
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 198.057127,
+                  "y": -16.457278
+                },
+                "end": {
+                  "x": 295,
+                  "y": -32.679951
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung nach Bogen R 1200 mm / 9,5° auf Baulänge 295 mm aus Enigon/Raily-Kennwerten abgeleitet.",
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-shinohara-code100:105",
+      "article": "105",
+      "name": "Weiche #8 links 7,15° (377 mm / R 1800 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-shinohara-code100:106",
+      "parametric": {
+        "lengthMm": 377,
+        "radiusMm": 1800,
+        "angleDeg": 7.15,
+        "branchExtensionMm": 154.15745
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 377,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 377,
+            "y": 33.184922,
+            "headingDeg": 7.15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 377,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 377,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 378.781325,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1800
+                },
+                "radiusMm": 1800,
+                "startDeg": -90,
+                "sweepDeg": 7.15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 224.041325,
+                  "y": 13.997345
+                },
+                "end": {
+                  "x": 377,
+                  "y": 33.184922
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung nach Bogen R 1800 mm / 7,15° auf Baulänge 377 mm aus Enigon/Raily-Kennwerten abgeleitet.",
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-shinohara-code100:106",
+      "article": "106",
+      "name": "Weiche #8 rechts 7,15° (377 mm / R 1800 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-shinohara-code100:105",
+      "parametric": {
+        "lengthMm": 377,
+        "radiusMm": 1800,
+        "angleDeg": 7.15,
+        "branchExtensionMm": 154.15745
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 377,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 377,
+            "y": -33.184922,
+            "headingDeg": 352.85
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 377,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 377,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 378.781325,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1800
+                },
+                "radiusMm": 1800,
+                "startDeg": 90,
+                "sweepDeg": -7.15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 224.041325,
+                  "y": -13.997345
+                },
+                "end": {
+                  "x": 377,
+                  "y": -33.184922
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Zweigverlängerung nach Bogen R 1800 mm / 7,15° auf Baulänge 377 mm aus Enigon/Raily-Kennwerten abgeleitet.",
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-shinohara-code100:107",
+      "article": "107",
+      "name": "Y-Weiche #4 symmetrisch 14,2° (200 mm / R 1000 mm)",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "parametric": {
+        "lengthMm": 200,
+        "radiusMm": 1000,
+        "angleDeg": 14.2,
+        "branchExtensionMm": 76.988879
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 200,
+            "y": 17.184001,
+            "headingDeg": 7.1
+          },
+          {
+            "id": "c",
+            "x": 200,
+            "y": -17.184001,
+            "headingDeg": 352.9
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 200.907256,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1000
+                },
+                "radiusMm": 1000,
+                "startDeg": -90,
+                "sweepDeg": 7.1
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 123.601477,
+                  "y": 7.668062
+                },
+                "end": {
+                  "x": 200,
+                  "y": 17.184001
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 200.907256,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1000
+                },
+                "radiusMm": 1000,
+                "startDeg": 90,
+                "sweepDeg": -7.1
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 123.601477,
+                  "y": -7.668062
+                },
+                "end": {
+                  "x": 200,
+                  "y": -17.184001
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Nennradius 1000 mm und Gesamtwinkel 14,2° aus Enigon/Raily; gerade Herzstückverlängerung pro Ast auf 200 mm Baulänge abgeleitet.",
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-shinohara-code100:126",
+      "article": "126",
+      "name": "Innenbogenweiche #6 links R500 / R650",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-shinohara-code100:127",
+      "parametric": {
+        "radiusMm": 500,
+        "angleDeg": 37.5,
+        "outerRadiusMm": 650,
+        "outerAngleDeg": 28
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 305.156516,
+            "y": 76.084065,
+            "headingDeg": 28
+          },
+          {
+            "id": "c",
+            "x": 304.380715,
+            "y": 103.32333,
+            "headingDeg": 37.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 317.649924,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 650
+                },
+                "radiusMm": 650,
+                "startDeg": -90,
+                "sweepDeg": 28
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 327.249235,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 500
+                },
+                "radiusMm": 500,
+                "startDeg": -90,
+                "sweepDeg": 37.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Bogenwinkel (außen 28° / innen 37,5°, Differenz 9,5° #6) aus den Enigon/Raily-Radien (650/500 mm) und der Nennlänge (322 mm) abgeleitet.",
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-shinohara-code100:127",
+      "article": "127",
+      "name": "Innenbogenweiche #6 rechts R500 / R650",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-shinohara-code100:126",
+      "parametric": {
+        "radiusMm": 500,
+        "angleDeg": 37.5,
+        "outerRadiusMm": 650,
+        "outerAngleDeg": 28
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 305.156516,
+            "y": -76.084065,
+            "headingDeg": 332
+          },
+          {
+            "id": "c",
+            "x": 304.380715,
+            "y": -103.32333,
+            "headingDeg": 322.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 317.649924,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -650
+                },
+                "radiusMm": 650,
+                "startDeg": 90,
+                "sweepDeg": -28
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 327.249235,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -500
+                },
+                "radiusMm": 500,
+                "startDeg": 90,
+                "sweepDeg": -37.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Bogenwinkel (außen 28° / innen 37,5°, Differenz 9,5° #6) aus den Enigon/Raily-Radien (650/500 mm) und der Nennlänge (322 mm) abgeleitet.",
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-shinohara-code100:128",
+      "article": "128",
+      "name": "Innenbogenweiche #8 links R750 / R900",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-shinohara-code100:129",
+      "parametric": {
+        "radiusMm": 750,
+        "angleDeg": 32.65,
+        "outerRadiusMm": 900,
+        "outerAngleDeg": 25.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 387.459987,
+            "y": 87.673244,
+            "headingDeg": 25.5
+          },
+          {
+            "id": "c",
+            "x": 404.629319,
+            "y": 118.513567,
+            "headingDeg": 32.65
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 400.553063,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 900
+                },
+                "radiusMm": 900,
+                "startDeg": -90,
+                "sweepDeg": 25.5
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 427.387501,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 750
+                },
+                "radiusMm": 750,
+                "startDeg": -90,
+                "sweepDeg": 32.65
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Bogenwinkel (außen 25,5° / innen 32,65°, Differenz 7,15° #8) aus den Enigon/Raily-Radien (900/750 mm) und der Nennlänge (415 mm) abgeleitet.",
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-shinohara-code100:129",
+      "article": "129",
+      "name": "Innenbogenweiche #8 rechts R750 / R900",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-shinohara-code100:128",
+      "parametric": {
+        "radiusMm": 750,
+        "angleDeg": 32.65,
+        "outerRadiusMm": 900,
+        "outerAngleDeg": 25.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 387.459987,
+            "y": -87.673244,
+            "headingDeg": 334.5
+          },
+          {
+            "id": "c",
+            "x": 404.629319,
+            "y": -118.513567,
+            "headingDeg": 327.35
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 400.553063,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -900
+                },
+                "radiusMm": 900,
+                "startDeg": 90,
+                "sweepDeg": -25.5
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 427.387501,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -750
+                },
+                "radiusMm": 750,
+                "startDeg": 90,
+                "sweepDeg": -32.65
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Bogenwinkel (außen 25,5° / innen 32,65°, Differenz 7,15° #8) aus den Enigon/Raily-Radien (900/750 mm) und der Nennlänge (415 mm) abgeleitet.",
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-shinohara-code100:130",
+      "article": "130",
+      "name": "Kreuzung 30° (138 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 138,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 138,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 9.244247,
+            "y": -34.5,
+            "headingDeg": 210
+          },
+          {
+            "id": "d",
+            "x": 128.755753,
+            "y": 34.5,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 138,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 138,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 138,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 9.244247,
+                  "y": -34.5
+                },
+                "end": {
+                  "x": 128.755753,
+                  "y": 34.5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-enigon-raily",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-shinohara-code100:131",
+      "article": "131",
+      "name": "Kreuzung 45° (115 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 115,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 115,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 16.84136,
+            "y": -40.65864,
+            "headingDeg": 225
+          },
+          {
+            "id": "d",
+            "x": 98.15864,
+            "y": 40.65864,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 115,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 115,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.84136,
+                  "y": -40.65864
+                },
+                "end": {
+                  "x": 98.15864,
+                  "y": 40.65864
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-enigon-raily",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-shinohara-code100:132",
+      "article": "132",
+      "name": "Kreuzung 60° (113 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 113,
+        "angleDeg": 60
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 113,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 28.25,
+            "y": -48.930435,
+            "headingDeg": 240
+          },
+          {
+            "id": "d",
+            "x": 84.75,
+            "y": 48.930435,
+            "headingDeg": 60
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 113,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 113,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 113,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 28.25,
+                  "y": -48.930435
+                },
+                "end": {
+                  "x": 84.75,
+                  "y": 48.930435
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-enigon-raily",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-shinohara-code100:133",
+      "article": "133",
+      "name": "Kreuzung 90° (78 mm)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 78,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 78,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 39,
+            "y": -39,
+            "headingDeg": 270
+          },
+          {
+            "id": "d",
+            "x": 39,
+            "y": 39,
+            "headingDeg": 90
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 78,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 78,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 78,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 39,
+                  "y": -39
+                },
+                "end": {
+                  "x": 39,
+                  "y": 39
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-enigon-raily",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-shinohara-code100:113",
+      "article": "113",
+      "name": "Doppelkreuzungsweiche (DKW) #4 14,25° (250 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 250,
+        "angleDeg": 14.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 250,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 3.846136,
+            "y": -30.769162,
+            "headingDeg": 194.25
+          },
+          {
+            "id": "d",
+            "x": 246.153864,
+            "y": 30.769162,
+            "headingDeg": 14.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 250,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 250,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 250,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 3.846136,
+                  "y": -30.769162
+                },
+                "end": {
+                  "x": 246.153864,
+                  "y": 30.769162
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 248.709995,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1000.002318
+                },
+                "radiusMm": 1000.002318,
+                "startDeg": -90,
+                "sweepDeg": 14.25
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 248.709995,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 250,
+                  "y": -1000.002318
+                },
+                "radiusMm": 1000.002318,
+                "startDeg": 104.25,
+                "sweepDeg": -14.25
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-enigon-raily",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-shinohara-code100:114",
+      "article": "114",
+      "name": "Doppelkreuzungsweiche (DKW) #6 9,5° (310 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 310,
+        "angleDeg": 9.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 310,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.125732,
+            "y": -25.582379,
+            "headingDeg": 189.5
+          },
+          {
+            "id": "d",
+            "x": 307.874268,
+            "y": 25.582379,
+            "headingDeg": 9.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 310,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 310,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 310,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.125732,
+                  "y": -25.582379
+                },
+                "end": {
+                  "x": 307.874268,
+                  "y": 25.582379
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 309.289472,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1865.36646
+                },
+                "radiusMm": 1865.36646,
+                "startDeg": -90,
+                "sweepDeg": 9.5
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 309.289472,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 310,
+                  "y": -1865.36646
+                },
+                "radiusMm": 1865.36646,
+                "startDeg": 99.5,
+                "sweepDeg": -9.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-enigon-raily",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

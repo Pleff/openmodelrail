@@ -17,16 +17,17 @@
 ## Was steckt in v0.1?
 
 - **4-Schichten-Schema (`spec/v0.1/`):**
-  1. `common.schema.json` – Globale IDs, Einheiten (`mm`, `deg`, `km/h`), Quellenregister (`sources`), Feld-Provenienz (`prov`), Sicherheitsstufen (`certainty`), Mehrsprachigkeit (`lang`/`i18n`), Erweiterungen (`extensions`) und kanonische 2D-Geometrie (`ports`/`paths`/`states`).
-  2. `track-system.schema.json` & `compatibility.schema.json` – Gleiskataloge mit *parametrischen* Angaben **und** exakt berechneter Anschluss-/Pfadgeometrie (Geraden, Kreisbögen, kubische Bézier-Kurven), Elektrik (Herzstück, Antriebe), Zubehör, Fremdformat-Aliasen und Verträglichkeitsmatrix.
-  3. `prototype-catalog.schema.json`, `vehicle-catalog.schema.json` & `digital-hardware.schema.json` – Vorbild-Baureihen inkl. abstrakter SVG-Seitenansichten, Rollendes Material (mit optionaler `prototypeRef`-Verknüpfung; Modell überschreibt Vorbild) sowie Decoder/CVs, Rückmelder, Signalsysteme und Zentralen.
+  1. `common.schema.json` – Globale IDs, Einheiten (`mm`, `deg`, `km/h`), schlankes Quellenmodell (`sources`, `src`, `certainty`, `productUrl`, `manualUrl`), Mehrsprachigkeit (`lang`/`i18n`), Erweiterungen (`extensions`) und kanonische 2D-Geometrie (`ports`/`paths`/`states`).
+  2. `track-system.schema.json`, `compatibility.schema.json` & `track-backlog.schema.json` – Gleiskataloge mit *parametrischen* Angaben **und** exakt berechneter Anschluss-/Pfadgeometrie (Geraden, Kreisbögen, kubische Bézier-Kurven), Elektrik (Herzstück, Antriebe), Zubehör, Fremdformat-Aliasen, Verträglichkeitsregeln und Backlog fehlender Gleisartikel.
+  3. `prototype-catalog.schema.json`, `vehicle-catalog.schema.json` & `digital-hardware.schema.json` – Vorbild-Baureihen inkl. abstrakter SVG-Seitenansichten, Rollendes Material (mit optionaler `prototypeRef`-Verknüpfung; Modell überschreibt Vorbild) sowie Zentralen, Booster, Rückmelder, Decoder/CVs, Weichenantriebe (verknüpft mit Gleissystemen), Kehrschleifenmodule, Signalsysteme & Signalartikel.
   4. `layout.schema.json` – Anlagenaustausch (Gleise inkl. `guid`, `levelId`, `portHeightsMm`, `structure`, `segments`, Ebenen `levels`, Höhenpunkte `heightPoints`, Gruppen `groups`, Verbindungen, Digital-Ebene mit Blöcken/Meldern/Weichen/Signalen/Fahrstraßen, Züge und universelle Szenerie: `terrain` mit `contours`/`heightGrid`, `buildings`, `roads`, `areas`).
 - **Startdaten (`data/`):**
-  - **36 Gleissysteme (1.069 Artikel)** über **Z, N, TT, H0, H0e, H0m, H0n3, OO-9 und G** (inkl. Dreischienengleisen H0/H0e & H0/H0m, `2L-DC` / `3L-AC`) + N-/H0-Kompatibilitätsmatrizen (28 + 190 Paare).
-  - **3 Vorbild-Kataloge (`de-rail`, `ch-at-rail`, `rail-plus`: 181 Baureihen)** mit Achsfolge, LüP, Vmax & SVG-Seitenansichten.
-  - **3 Fahrzeugkataloge (2.885 Artikel**: 2× Spur N + 1× Märklin H0) mit Quellenregister und Feld-Provenienz.
-  - Erste Digital-Referenzen (DB-H/V-Signalsystem, NMRA-DCC-Basis-CVs, Belegtmelder-Vorlagen).
-  - 2 Referenz-Anlagen im `omrail`-Format.
+  - **102 Gleissysteme (2.547 Artikel)** über **Z, N, TT, H0, H0e, H0m, H0f, H0n3, OO, OO-9, S, 0, 0e, 0m, 1 und G** (inkl. Dreischienengleisen, `2L-DC` / `3L-AC`), Kompatibilitäts-Regelwerk (89 Overrides) & Backlog (77 Einträge, 0 offen).
+  - **3 Vorbild-Kataloge (`de-rail`, `ch-at-rail`, `rail-plus`: 401 Baureihen)** mit Achsfolge, LüP, Vmax & SVG-Seitenansichten.
+  - **5 Fahrzeugkataloge (5.089 Artikel)** mit schlanker Provenienz (`sources`/`src`, `certainty`, `productUrl`, `manualUrl`) und digitalen Funktionsrollen (`F0..F68`).
+  - **23 Digital- & Signalkataloge (201 Einträge):** 20 Zentralen, 12 Booster, 23 Rückmelder, 33 Lok-/Sound-/Funktionsdecoder (inkl. CV-Tabellen mit Bitmasken), 16 Zubehör-/Signaldecoder, 22 Weichenantriebe (direkt mit Gleissystemen verknüpft), 6 Kehrschleifenmodule, 9 Signalsysteme (`DE H/V`, `Ks`, `Hl`, `AT ÖBB`, `CH SBB L/N`, `NL NS`, `FR SNCF`, `GB BR`) & 60 Signalartikel.
+  - **2 Referenz-Anlagen** im `omrail`-Format.
+- **Entwickler-Beispiel (`examples/typescript-consumer/`):** Minimaler, abhängigkeitsfreier TypeScript-Client (`OpenModelRailClient`) + ausführbare Demo für Gleise/Weichenantriebe, Signale, Decoder-CVs und Fahrzeuge/Vorbilder.
 - **Interaktives Web-Portal (`portal/` + `tools/build-site/`):**
   - Katalog-Browser auf **Deutsch & Englisch** mit **2D-SVG-Gleisvorschau** (inkl. umschaltbarer Weichen-/DKW-Schaltzustände), **technischem Querschnitts-SVG** (inkl. NEM 102 / NMRA RP-7.1 Lichtraumprofil), **WebGL-3D-Gleisvorschau**, **Anlagen-Karte**, Fahrzeug-/Funktions-/Provenienz-Ansicht, Signalbildern & CV-Tabellen.
   - **Browser-Tab „Prüfen & Konvertieren“:** Drag & Drop für `*.omrail.json` und **AnyRail-OMRIF-Dateien (`*.omrif`)** direkt im Browser mit Live-2D-SVG-Vorschau, Prüfbericht und Konvertierungs-Download.
@@ -39,7 +40,7 @@
 
 - **`data/` steht unter CC0 1.0** (frei nutzbar, auch für andere Open-Source-, kommerzielle oder KI-Projekte). Daher enthalten die Datensätze **keine Handelspreise/UVP** und keine kopierten Hersteller-Werbetexte.
 - **`spec/`, `portal/` und `tools/` stehen unter der MIT-Lizenz.**
-- Jede Angabe sollte nachvollziehbar über `sources` / `src` (bzw. `prov` pro Feld) belegt sein. Selbst nachgemessene Werte erhalten `type: "COMMUNITY_MEASURED"` und `certainty: "MEASURED"`.
+- Jede Angabe sollte nachvollziehbar über gemeinsame Quellen (`sources` / `src`), `certainty` und optionale direkte Links (`productUrl` / `manualUrl`) belegt sein. Selbst nachgemessene Werte erhalten `type: "COMMUNITY_MEASURED"` und `certainty: "MEASURED"`.
 
 ## Lokal prüfen & Portal bauen
 

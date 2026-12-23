@@ -7,6 +7,7 @@ import test from "node:test";
 import { resolveVehicleVisual } from "../../../portal/src/vehicle-appearance.js";
 import { renderTrackSvg, renderVehicleElevationSvg } from "../../../portal/src/svg.js";
 import { renderSignalSvg } from "../../../portal/src/signal-svg.js";
+import { OpenModelRailClient } from "../../../examples/typescript-consumer/omrail-client.js";
 import {
   buildCompatibilityOverrideMap,
   listCompatibleSystemsForCatalog,
@@ -1002,4 +1003,33 @@ test("turnout drives link to valid track systems/decoders, reverse loops exist, 
     }).includes('data-br-head="true"'),
     "GB BR head renders"
   );
+});
+
+test("TypeScript consumer client and enriched llms.txt work end-to-end against dist/", async () => {
+  const llms = fs.readFileSync(path.join(DIST, "llms.txt"), "utf8");
+  assert.ok(llms.includes("## Summary Counts"), "llms.txt includes Summary Counts");
+  assert.ok(llms.includes("turnout drives"), "llms.txt mentions turnout drives");
+  assert.ok(llms.includes("reverse loop modules"), "llms.txt mentions reverse loop modules");
+
+  const client = OpenModelRailClient.fromLocalDist(DIST);
+  const drives = await client.findCompatibleDrives("n-minitrix", "LEFT");
+  assert.ok(drives.systemSpecific.some((d) => d.id === "minitrix:14934"), "includes left Minitrix drive");
+  assert.ok(!drives.systemSpecific.some((d) => d.id === "minitrix:14935"), "excludes right Minitrix drive");
+  assert.ok(drives.universal.some((d) => d.id === "mtb:MP1"), "includes universal MTB MP1 drive");
+
+  const sig = await client.getSignalWithAspects("viessmann-h0:4503");
+  assert.equal(sig?.hardware.recommendedDecoderRef, "esu:51830");
+  assert.deepEqual(
+    sig?.aspects.map((a) => a.code),
+    ["Hp0", "Hp1", "Hp2"]
+  );
+
+  const dec = await client.getDecoder("esu:59610");
+  assert.equal(dec?.nmraManufacturerId, 151);
+  const cv29 = dec?.cvs?.find((c) => c.cv === 29);
+  assert.equal(cv29?.bitmask?.length, 5);
+
+  const veh = await client.resolveVehicleWithPrototype("h0-maerklin", "39322");
+  assert.equal(veh?.prototype?.id, "de-rail:v-320");
+  assert.ok(veh?.effective.axleFormula);
 });

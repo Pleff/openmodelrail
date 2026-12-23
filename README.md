@@ -17,8 +17,8 @@ OpenModelRail provides:
 
 1. **JSON + JSON Schema (Draft 2020-12)** — validate and generate types in any language (TypeScript, Python, Java, Rust, C#).
 2. **Dual track geometry** — every track item carries both *parametric* dimensions (for maintenance & BOMs) and *canonical `geometry.ports` / `geometry.paths` / `geometry.states`* (exact lines, circular arcs, and cubic Bézier curves), so consumers never have to re-implement vendor-specific turnout math.
-3. **Field-level provenance** — every catalog ships a `sources` register, per-field `prov` references, and explicit `certainty` levels (`CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`).
-4. **Scale & power-system agnostic** — seeded with **36 track catalogs (1,069 items across `Z`, `N`, `TT`, `H0`, `H0e`, `H0m`, `H0n3`, `OO-9`, and `G`, incl. dual-gauge 3-rail systems plus N/H0 compatibility matrices)**, ready for `0`, `1`, and `BATTERY`.
+3. **Slim unified provenance** — every catalog ships a shared `sources` register (catalogs, standards, databases), explicit `certainty` levels (`CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`), and optional direct `productUrl` / `manualUrl` links on individual items.
+4. **Scale & power-system agnostic** — seeded with **102 track catalogs (2,547 items across `Z`, `N`, `TT`, `H0`, `H0e`, `H0m`, `H0f`, `H0n3`, `OO`, `OO-9`, `S`, `0`, `0e`, `0m`, `1`, and `G`, plus sparse compatibility overrides & rule engine and track backlog)**, **3 prototype catalogs (401 prototypes)**, **5 vehicle catalogs (5,089 articles)**, **23 digital & signal catalogs (201 items)**, and **2 reference layouts**.
 5. **Extensible without breaking** — every major object accepts an `extensions` namespace, and layouts declare explicit `profiles`.
 6. **AI & Web Ready** — built with a static REST-like manifest (`api/v0.1/index.json` with SHA-256 checksums), `llms.txt` discovery file, and an interactive DE/EN catalog & reporting portal (including 2D layout preview, technical cross-section SVG with NEM 102 / NMRA RP-7.1 clearance envelopes, and WebGL 3D track preview).
 
@@ -32,9 +32,9 @@ OpenModelRail provides:
 
 | Layer | Schema | Purpose |
 | --- | --- | --- |
-| **0. Common** | [`spec/v0.1/common.schema.json`](spec/v0.1/common.schema.json) | Global IDs (`maker:article`), SI units (`mm`, `deg`, `km/h`), `sources`/`prov`/`certainty`, `lang`/`i18n`, `extensions`, canonical 2D geometry (`port`, `path`, `segment`, `trackState`) |
-| **1. Infrastructure** | [`spec/v0.1/track-system.schema.json`](spec/v0.1/track-system.schema.json)<br>[`spec/v0.1/compatibility.schema.json`](spec/v0.1/compatibility.schema.json) | Track systems, accessories, electrical frog/drive properties, structures, external tool aliases, and inter-system compatibility matrix |
-| **2. Rolling Stock & Digital** | [`spec/v0.1/prototype-catalog.schema.json`](spec/v0.1/prototype-catalog.schema.json)<br>[`spec/v0.1/vehicle-catalog.schema.json`](spec/v0.1/vehicle-catalog.schema.json)<br>[`spec/v0.1/digital-hardware.schema.json`](spec/v0.1/digital-hardware.schema.json) | Real-world prototype classes & SVG silhouettes, models with `prototypeRef` overrides, semantic digital function roles (`F0..F68`), decoders & CVs, feedback modules, signal systems, command stations |
+| **0. Common** | [`spec/v0.1/common.schema.json`](spec/v0.1/common.schema.json) | Global IDs (`maker:article`), SI units (`mm`, `deg`, `km/h`), `sources`/`src`/`certainty`/`productUrl`/`manualUrl`, `lang`/`i18n`, `extensions`, canonical 2D geometry (`port`, `path`, `segment`, `trackState`) |
+| **1. Infrastructure** | [`spec/v0.1/track-system.schema.json`](spec/v0.1/track-system.schema.json)<br>[`spec/v0.1/compatibility.schema.json`](spec/v0.1/compatibility.schema.json)<br>[`spec/v0.1/track-backlog.schema.json`](spec/v0.1/track-backlog.schema.json) | Track systems, accessories, electrical frog/drive properties, structures, external tool aliases, sparse inter-system compatibility overrides, and missing-track backlog |
+| **2. Rolling Stock & Digital** | [`spec/v0.1/prototype-catalog.schema.json`](spec/v0.1/prototype-catalog.schema.json)<br>[`spec/v0.1/vehicle-catalog.schema.json`](spec/v0.1/vehicle-catalog.schema.json)<br>[`spec/v0.1/digital-hardware.schema.json`](spec/v0.1/digital-hardware.schema.json) | Real-world prototype classes & SVG silhouettes, models with `prototypeRef` overrides, semantic digital function roles (`F0..F68`), command stations, boosters, feedback modules, decoders & CVs, turnout drives (linked to track systems), reverse loop modules, 9 signal systems & 60 signal hardware articles |
 | **3. Layout Exchange** | [`spec/v0.1/layout.schema.json`](spec/v0.1/layout.schema.json) | Track topology, custom tracks, connections, levels/groups/heightPoints, digital layer (isolations, feeders, blocks, turnouts, signals, routes), trains, and universal scenery (`terrain`, `buildings`, `roads`, `areas`) |
 
 ## File & Naming Conventions
@@ -53,12 +53,15 @@ openmodelrail/
 │   ├── tracks/                   # Track catalogs + compatibility matrices
 │   ├── prototypes/               # Real-world prototype catalogs & SVG silhouettes
 │   ├── vehicles/                 # Rolling stock catalogs (with provenance & function roles)
-│   ├── digital/                  # Signal systems, baseline decoder CVs, feedback templates
+│   ├── digital/                  # Command stations, boosters, feedback, decoders/CVs, drives, reverse loops, signals
 │   └── layouts/                  # Reference layouts in the exchange format
+├── examples/
+│   └── typescript-consumer/      # Minimal zero-dependency TypeScript client & demo
 ├── portal/                       # Interactive DE/EN catalog, SVG preview, validator/converter & reporting portal (MIT)
 ├── tools/
 │   ├── validate/                 # Node.js + TypeScript schema & geometry validator (MIT)
 │   ├── build-site/               # Builds dist/: portal + api/v0.1/index.json + llms.txt (MIT)
+│   ├── data-quality/             # Vehicle & prototype quality analyzer (MIT)
 │   └── omrif-convert/            # Bidirectional OMRIF v1.0 ↔ OpenModelRail converter (MIT)
 └── .github/
     ├── ISSUE_TEMPLATE/           # Forms for data corrections, missing items & schema proposals
@@ -99,7 +102,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - **No Git required:** Use **"Fehler melden"** in the web portal or open a structured GitHub Issue.
 - **Pure facts & measurements only in `data/`:** No retail prices or copyrighted catalog prose.
-- **Cite your source:** Add an entry to `sources` and link it via `src` / `prov`. Use `COMMUNITY_MEASURED` with `certainty: "MEASURED"` for self-measured items.
+- **Cite your source:** Add shared entries to `sources` and link them via `src`; put item-specific links directly in `productUrl` / `manualUrl`. Use `COMMUNITY_MEASURED` with `certainty: "MEASURED"` for self-measured items.
 
 ## Licensing
 

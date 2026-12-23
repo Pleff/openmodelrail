@@ -9,7 +9,7 @@ Thank you for contributing to **OpenModelRail**! Whether you are a model railroa
 1. **Web Portal:** Open the [OpenModelRail Portal](https://pleff.github.io/openmodelrail/), find the track, vehicle, or digital entry, and click **"Fehler melden"** (Report error). The portal opens a pre-filled GitHub Issue form with catalog, article, field path, and current value already populated — or lets you export a structured JSON report.
 2. **GitHub Issue Forms:** Open an issue directly using our templates:
    - **Data Correction / Fehler melden** — wrong or missing value
-   - **Missing Article / Fehlender Artikel** — new track piece, vehicle, decoder, feedback module, or signal system
+   - **Missing Article / Fehlender Artikel** — new track piece, vehicle, decoder, feedback module, booster, turnout drive, reverse loop module, signal system, or signal hardware
    - **Schema / Format Proposal** — new fields or interoperability needs
 
 ---
@@ -19,7 +19,7 @@ Thank you for contributing to **OpenModelRail**! Whether you are a model railroa
 1. Fork or branch from `main`.
 2. Edit files in `data/` or `spec/v0.1/`.
    - Keep `data/` formatted cleanly (`*.omrail.json`).
-   - Add a source entry in `sources` and link it via `src` (or `prov` for field-level overrides).
+   - Add a shared source entry in `sources` and link it via `src` (plus optional direct `productUrl` / `manualUrl` links on individual items).
    - For self-measured items, use `"type": "COMMUNITY_MEASURED"` and `"certainty": "MEASURED"`.
 3. Validate locally before opening a PR:
 

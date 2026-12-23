@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { resolveVehicleVisual } from "../../../portal/src/vehicle-appearance.js";
 import { renderTrackSvg, renderVehicleElevationSvg } from "../../../portal/src/svg.js";
+import { renderSignalSvg } from "../../../portal/src/signal-svg.js";
 import {
   buildCompatibilityOverrideMap,
   listCompatibleSystemsForCatalog,
@@ -100,6 +101,7 @@ test("dist contains core portal, API, llms.txt, and schema files", () => {
     "js/app.js",
     "js/gauge-filter.js",
     "js/track-compatibility.js",
+    "js/signal-svg.js",
     "js/docs.js",
     "js/svg.js",
     "js/vehicle-appearance.js",
@@ -191,6 +193,41 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   assert.ok(search.vehicles.length >= 2885);
   assert.ok(search.digital.length >= 25);
   assert.equal(search.layouts.length, 2);
+
+  // Verify interactive signal SVG renderer across construction styles & flashing lamps
+  const lightSvg = renderSignalSvg({
+    construction: "LIGHT",
+    mastType: "FLAT",
+    signalTypeCode: "COMBINED",
+    aspect: { code: "Ks1+Zs3v", name: "Fahrt mit Voranzeiger", meaning: "EXPECT_SLOW", lights: ["flashing-green"] },
+  });
+  assert.match(lightSvg, /<svg[^>]*>/);
+  assert.match(lightSvg, /lamp-dot-flash/);
+  assert.doesNotMatch(lightSvg, /NaN|undefined|Infinity/);
+
+  const semSvg = renderSignalSvg({
+    construction: "SEMAPHORE",
+    mastType: "LATTICE",
+    signalTypeCode: "MAIN",
+    aspect: { code: "Hp2", name: "Langsamfahrt", meaning: "PROCEED_SLOW", speedLimitKmh: 40, lights: ["green", "yellow"] },
+  });
+  assert.match(semSvg, /rotate\(-42\)/);
+  assert.doesNotMatch(semSvg, /NaN|undefined|Infinity/);
+
+  const dwarfSvg = renderSignalSvg({
+    construction: "DWARF",
+    mastType: "DWARF",
+    signalTypeCode: "SHUNT",
+    aspect: { code: "Sh1", name: "Fahrverbot aufgehoben", meaning: "SHUNT_PROCEED", lights: ["white", "white"] },
+  });
+  assert.match(dwarfSvg, /Sh1/);
+  assert.doesNotMatch(dwarfSvg, /NaN|undefined|Infinity/);
+
+  const sigHw = (search.digital as Array<{ type: string; signalSystemRef?: string; scale?: string }>).filter(
+    (d) => d.type === "signal-hardware"
+  );
+  assert.ok(sigHw.length >= 24);
+  assert.ok(sigHw.every((s) => s.signalSystemRef && s.scale));
 
   const descs = JSON.parse(fs.readFileSync(path.join(DIST, "data/field-descriptions.json"), "utf8"));
   assert.ok(Array.isArray(index.trackBacklog) && index.trackBacklog.length >= 1);

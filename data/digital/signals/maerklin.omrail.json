@@ -1,0 +1,117 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "maerklin-signals",
+  "name": "Märklin Digitale Signale (H0)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "Märklin Digital Signals (H0)"
+    }
+  },
+  "license": "CC0-1.0",
+  "maker": "Märklin",
+  "domain": "SIGNAL_HARDWARE",
+  "sources": {
+    "maerklin-76xxx": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin H0 Digitalsignale 76491 / 76493 / 76494 / 76496 & Formsignal 70391",
+      "maker": "Märklin",
+      "url": "https://www.maerklin.de/de/produkte/details/article/76491"
+    }
+  },
+  "items": [
+    {
+      "type": "signal-hardware",
+      "id": "maerklin-h0:76491",
+      "article": "76491",
+      "name": "Licht-Blocksignal Digital (H0)",
+      "maker": "Märklin",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp1"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "DIGITAL_DECODER",
+      "protocols": ["mfx", "DCC", "MM"],
+      "dccAddresses": 1,
+      "src": "maerklin-76xxx",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "maerklin-h0:76493",
+      "article": "76493",
+      "name": "Licht-Einfahrsignal Digital (H0)",
+      "maker": "Märklin",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp1", "Hp2"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "DIGITAL_DECODER",
+      "protocols": ["mfx", "DCC", "MM"],
+      "dccAddresses": 2,
+      "src": "maerklin-76xxx",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "maerklin-h0:76494",
+      "article": "76494",
+      "name": "Licht-Ausfahrsignal Digital (H0)",
+      "maker": "Märklin",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp1", "Hp2"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "DIGITAL_DECODER",
+      "protocols": ["mfx", "DCC", "MM"],
+      "dccAddresses": 2,
+      "src": "maerklin-76xxx",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "maerklin-h0:76496",
+      "article": "76496",
+      "name": "Licht-Ausfahrsignal mit Vorsignal Digital (H0)",
+      "maker": "Märklin",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp1", "Hp2"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "DIGITAL_DECODER",
+      "protocols": ["mfx", "DCC", "MM"],
+      "dccAddresses": 3,
+      "src": "maerklin-76xxx",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "maerklin-h0:70391",
+      "article": "70391",
+      "name": "Form-Hauptsignal 1-flügelig Digital (H0)",
+      "maker": "Märklin",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp1"],
+      "construction": "SEMAPHORE",
+      "mastType": "LATTICE",
+      "controlMethod": "DIGITAL_DECODER",
+      "protocols": ["mfx", "DCC", "MM"],
+      "dccAddresses": 1,
+      "src": "maerklin-76xxx",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

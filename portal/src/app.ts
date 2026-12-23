@@ -7,6 +7,7 @@ import {
 } from "./gauge-filter.js";
 import { applyStaticTranslations, getLang, setLang, t } from "./i18n.js";
 import { initReportModal, openReportModal, type ReportFieldOption } from "./report.js";
+import { renderSignalSvg, type SignalAspectInput } from "./signal-svg.js";
 import {
   renderLayoutSvg,
   renderTrackSvg,
@@ -470,6 +471,56 @@ let vehiclePreviewMode: "2d" | "3d" = "2d";
 let prototypePreviewMode: "2d" | "3d" = "2d";
 let activeVehicle3dDestroy: (() => void) | null = null;
 let digitalLoaded = false;
+let digitalCategory = "COMMAND_STATION";
+let digitalDocsCache: Array<{
+  id: string;
+  name: string;
+  domain: string;
+  items: Array<Record<string, unknown>>;
+}> = [];
+let signalsLoaded = false;
+let signalSubMode: "prototypes" | "articles" = "prototypes";
+let selectedSignalProtoKey: string | null = null;
+let selectedSignalArticleId: string | null = null;
+let selectedSignalAspectIdx = 0;
+
+interface SignalSystemTypeRow {
+  key: string; // `${systemId}|${typeCode}`
+  catalogId: string;
+  systemId: string;
+  systemName: string;
+  country: string;
+  era?: string;
+  typeCode: string;
+  typeName: string;
+  aspects: SignalAspectInput[];
+  rawDoc: Record<string, unknown>;
+}
+
+interface SignalHardwareRow {
+  id: string;
+  catalogId: string;
+  article: string;
+  name: string;
+  maker?: string;
+  scale: string;
+  signalSystemRef: string;
+  signalTypeCode: string;
+  supportedAspects: string[];
+  construction?: string;
+  mastType?: string;
+  controlMethod: string;
+  recommendedDecoderRef?: string;
+  protocols?: string[];
+  dccAddresses?: number;
+  heightMm?: number;
+  certainty?: string;
+  rawItem: Record<string, unknown>;
+}
+
+let signalProtoRows: SignalSystemTypeRow[] = [];
+let signalArticleRows: SignalHardwareRow[] = [];
+let signalFiltersPopulated = false;
 let layoutsLoaded = false;
 
 function destroyActive3d(): void {
@@ -1696,30 +1747,35 @@ function renderLampDots(lights?: string[]): string {
   return `<span class="lamp-dots" aria-hidden="true">${dots}</span>`;
 }
 
-const DIGITAL_DOMAIN_ORDER: Record<string, number> = {
-  COMMAND_STATION: 0,
-  BOOSTER: 1,
-  SIGNAL_SYSTEM: 2,
-  SIGNAL_HARDWARE: 3,
-  FEEDBACK: 4,
-  DECODER: 5,
-  ACCESSORY_DECODER: 6,
+const SCALE_NOMINAL_GAUGE_MM: Record<string, number> = {
+  Z: 6.5,
+  N: 9,
+  TT: 12,
+  H0: 16.5,
+  HO: 16.5,
+  OO: 16.5,
+  S: 22.5,
+  "0": 32,
+  O: 32,
+  "1": 45,
+  G: 45,
 };
 
-async function loadDigitalTab(): Promise<void> {
-  if (digitalLoaded) return;
-  digitalLoaded = true;
-  const host = document.getElementById("digital-content")!;
-  const cards: string[] = [];
+function matchesSignalGauge(scale: string): boolean {
+  if (!globalGaugeFilter) return true;
+  const g = SCALE_NOMINAL_GAUGE_MM[scale];
+  if (g === undefined) return false;
+  return matchesGaugeFilter({ scale, gaugeMm: g }, globalGaugeFilter);
+}
 
-  const sortedEntries = [...apiIndex.digital].sort((a, b) => {
-    const oa = DIGITAL_DOMAIN_ORDER[a.domain ?? ""] ?? 99;
-    const ob = DIGITAL_DOMAIN_ORDER[b.domain ?? ""] ?? 99;
-    if (oa !== ob) return oa - ob;
-    return a.id.localeCompare(b.id);
-  });
+async function ensureSignalsLoaded(): Promise<void> {
+  if (signalsLoaded || !apiIndex) return;
+  signalsLoaded = true;
+  const protos: SignalSystemTypeRow[] = [];
+  const articles: SignalHardwareRow[] = [];
 
-  for (const entry of sortedEntries) {
+  for (const entry of apiIndex.digital) {
+    if (entry.domain !== "SIGNAL_SYSTEM" && entry.domain !== "SIGNAL_HARDWARE") continue;
     const doc = await fetchJson<{
       id: string;
       name: string;
@@ -1729,50 +1785,550 @@ async function loadDigitalTab(): Promise<void> {
 
     if (doc.domain === "SIGNAL_SYSTEM") {
       const sys = doc.items[0];
-      const types = (sys.signalTypes as Array<{ code: string; name: string; aspects: Array<{ code: string; name: string; meaning: string; speedLimitKmh?: number; lights?: string[] }> }>) ?? [];
-      const country = typeof sys.country === "string" ? `<span class="pill pill-mono">${esc(sys.country)}</span>` : "";
-      const era = typeof sys.era === "string" ? `<span class="pill pill-mono">Ep. ${esc(sys.era)}</span>` : "";
-      cards.push(`
-        <div class="card">
-          <div class="detail-header" style="margin-bottom:10px">
-            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span> ${country} ${era}<h2>${esc(doc.name)}</h2></div>
-            <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
+      const sysId = String(sys.id);
+      const sysName = String(doc.name ?? sys.name ?? sysId);
+      const country = String(sys.country ?? "");
+      const era = typeof sys.era === "string" ? sys.era : undefined;
+      const types = (sys.signalTypes as Array<{ code: string; name: string; aspects: SignalAspectInput[] }>) ?? [];
+      for (const st of types) {
+        protos.push({
+          key: `${sysId}|${st.code}`,
+          catalogId: doc.id,
+          systemId: sysId,
+          systemName: sysName,
+          country,
+          era,
+          typeCode: st.code,
+          typeName: st.name,
+          aspects: st.aspects ?? [],
+          rawDoc: doc as unknown as Record<string, unknown>,
+        });
+      }
+    } else if (doc.domain === "SIGNAL_HARDWARE") {
+      for (const it of doc.items) {
+        articles.push({
+          id: String(it.id),
+          catalogId: doc.id,
+          article: String(it.article ?? ""),
+          name: String(it.name ?? ""),
+          maker: typeof it.maker === "string" ? it.maker : undefined,
+          scale: String(it.scale ?? ""),
+          signalSystemRef: String(it.signalSystemRef ?? ""),
+          signalTypeCode: String(it.signalTypeCode ?? ""),
+          supportedAspects: Array.isArray(it.supportedAspects) ? it.supportedAspects.map(String) : [],
+          construction: typeof it.construction === "string" ? it.construction : undefined,
+          mastType: typeof it.mastType === "string" ? it.mastType : undefined,
+          controlMethod: String(it.controlMethod ?? ""),
+          recommendedDecoderRef: typeof it.recommendedDecoderRef === "string" ? it.recommendedDecoderRef : undefined,
+          protocols: Array.isArray(it.protocols) ? it.protocols.map(String) : undefined,
+          dccAddresses: typeof it.dccAddresses === "number" ? it.dccAddresses : undefined,
+          heightMm: typeof it.heightMm === "number" ? it.heightMm : undefined,
+          certainty: typeof it.certainty === "string" ? it.certainty : undefined,
+          rawItem: it,
+        });
+      }
+    }
+  }
+
+  signalProtoRows = protos;
+  signalArticleRows = articles;
+  populateSignalFilters();
+}
+
+function populateSignalFilters(): void {
+  const prevCountry = (document.getElementById("signal-country-filter") as HTMLSelectElement | null)?.value ?? "";
+  const prevSystem = (document.getElementById("signal-system-filter") as HTMLSelectElement | null)?.value ?? "";
+  const prevConstruction = (document.getElementById("signal-construction-filter") as HTMLSelectElement | null)?.value ?? "";
+
+  fillSelect(
+    "signal-country-filter",
+    t("allCountries"),
+    uniqueSorted(signalProtoRows.map((p) => p.country)).map((c) => ({ value: c, label: c }))
+  );
+  const sysMap = new Map<string, string>();
+  for (const p of signalProtoRows) {
+    if (!sysMap.has(p.systemId)) sysMap.set(p.systemId, p.systemName);
+  }
+  fillSelect(
+    "signal-system-filter",
+    t("allSignalSystems"),
+    [...sysMap.entries()]
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([id, name]) => ({ value: id, label: name }))
+  );
+  fillSelect(
+    "signal-construction-filter",
+    t("allConstructions"),
+    uniqueSorted(signalArticleRows.map((a) => a.construction)).map((c) => ({ value: c, label: c }))
+  );
+
+  if (signalFiltersPopulated) {
+    const cSel = document.getElementById("signal-country-filter") as HTMLSelectElement | null;
+    const sSel = document.getElementById("signal-system-filter") as HTMLSelectElement | null;
+    const kSel = document.getElementById("signal-construction-filter") as HTMLSelectElement | null;
+    if (cSel) cSel.value = prevCountry;
+    if (sSel) sSel.value = prevSystem;
+    if (kSel) kSel.value = prevConstruction;
+  }
+  signalFiltersPopulated = true;
+}
+
+function renderSignalList(): void {
+  const listEl = document.getElementById("signal-list");
+  const countEl = document.getElementById("signal-count");
+  if (!listEl || !countEl) return;
+
+  const q = ((document.getElementById("signal-search") as HTMLInputElement | null)?.value ?? "").trim().toLowerCase();
+  const country = (document.getElementById("signal-country-filter") as HTMLSelectElement | null)?.value ?? "";
+  const sysFilter = (document.getElementById("signal-system-filter") as HTMLSelectElement | null)?.value ?? "";
+  const construction = (document.getElementById("signal-construction-filter") as HTMLSelectElement | null)?.value ?? "";
+
+  document.querySelectorAll<HTMLButtonElement>("[data-signal-mode]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.signalMode === signalSubMode);
+  });
+
+  if (signalSubMode === "prototypes") {
+    const matches = signalProtoRows.filter((p) => {
+      if (country && p.country !== country) return false;
+      if (sysFilter && p.systemId !== sysFilter) return false;
+      if (construction && !signalArticleRows.some((a) => a.signalSystemRef === p.systemId && a.signalTypeCode === p.typeCode && a.construction === construction)) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        p.systemName.toLowerCase().includes(q) ||
+        p.typeName.toLowerCase().includes(q) ||
+        p.typeCode.toLowerCase().includes(q) ||
+        p.country.toLowerCase().includes(q) ||
+        p.aspects.some((a) => a.code.toLowerCase().includes(q) || a.name.toLowerCase().includes(q))
+      );
+    });
+    countEl.textContent = String(matches.length);
+    if (!matches.some((m) => m.key === selectedSignalProtoKey)) {
+      selectedSignalProtoKey = matches[0]?.key ?? null;
+      selectedSignalAspectIdx = 0;
+    }
+    if (matches.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">${esc(t("noResults"))}</div>`;
+      return;
+    }
+    listEl.innerHTML = matches
+      .map((p) => {
+        const artCount = signalArticleRows.filter(
+          (a) => a.signalSystemRef === p.systemId && a.signalTypeCode === p.typeCode && matchesSignalGauge(a.scale)
+        ).length;
+        const active = p.key === selectedSignalProtoKey ? " selected" : "";
+        return `<button type="button" class="list-item${active}" role="option" data-sig-proto="${esc(p.key)}">
+          <div class="list-item-top">
+            <span class="mono list-id">${esc(p.systemId)}</span>
+            <span class="pill pill-mono">${esc(p.country)}</span>
           </div>
-          <div class="signal-grid">
-            ${types
+          <div class="list-name">${esc(p.systemName)} · ${esc(p.typeName)}</div>
+          <div class="list-meta">
+            <span>${esc(p.typeCode)}</span>
+            <span>${p.aspects.length} ${esc(t("signalAspects"))}</span>
+            <span>${artCount} Artikel</span>
+          </div>
+        </button>`;
+      })
+      .join("");
+    listEl.querySelectorAll<HTMLButtonElement>("[data-sig-proto]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSignalProtoKey = btn.dataset.sigProto!;
+        selectedSignalAspectIdx = 0;
+        renderSignalList();
+        showSignalDetail();
+      });
+    });
+  } else {
+    const matches = signalArticleRows.filter((a) => {
+      if (!matchesSignalGauge(a.scale)) return false;
+      if (sysFilter && a.signalSystemRef !== sysFilter) return false;
+      if (construction && a.construction !== construction) return false;
+      if (country) {
+        const p = signalProtoRows.find((r) => r.systemId === a.signalSystemRef);
+        if (!p || p.country !== country) return false;
+      }
+      if (!q) return true;
+      return (
+        a.id.toLowerCase().includes(q) ||
+        a.article.toLowerCase().includes(q) ||
+        a.name.toLowerCase().includes(q) ||
+        (a.maker ?? "").toLowerCase().includes(q) ||
+        a.signalSystemRef.toLowerCase().includes(q) ||
+        a.supportedAspects.some((s) => s.toLowerCase().includes(q))
+      );
+    });
+    countEl.textContent = String(matches.length);
+    if (!matches.some((m) => m.id === selectedSignalArticleId)) {
+      selectedSignalArticleId = matches[0]?.id ?? null;
+      selectedSignalAspectIdx = 0;
+    }
+    if (matches.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">${esc(globalGaugeFilter ? emptyGaugeMessage() : t("noResults"))}</div>`;
+      return;
+    }
+    listEl.innerHTML = matches
+      .map((a) => {
+        const active = a.id === selectedSignalArticleId ? " selected" : "";
+        return `<button type="button" class="list-item${active}" role="option" data-sig-art="${esc(a.id)}">
+          <div class="list-item-top">
+            <span class="mono list-id">${esc(a.id)}</span>
+            <span class="pill pill-mono">${esc(a.scale)}</span>
+          </div>
+          <div class="list-name">${esc(a.name)}</div>
+          <div class="list-meta">
+            <span>${esc(a.maker ?? "")}</span>
+            <span>${esc(a.construction ?? "")}</span>
+            <span>${esc(a.supportedAspects.join(", "))}</span>
+          </div>
+        </button>`;
+      })
+      .join("");
+    listEl.querySelectorAll<HTMLButtonElement>("[data-sig-art]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedSignalArticleId = btn.dataset.sigArt!;
+        selectedSignalAspectIdx = 0;
+        renderSignalList();
+        showSignalDetail();
+      });
+    });
+  }
+}
+
+function showSignalDetail(): void {
+  const pane = document.getElementById("signal-detail");
+  if (!pane) return;
+
+  if (signalSubMode === "prototypes") {
+    const row = signalProtoRows.find((r) => r.key === selectedSignalProtoKey);
+    if (!row) {
+      pane.innerHTML = `<div class="empty-state">${esc(t("selectItem"))}</div>`;
+      return;
+    }
+    const idx = Math.max(0, Math.min(selectedSignalAspectIdx, Math.max(0, row.aspects.length - 1)));
+    const activeAspect = row.aspects[idx];
+    const matchingArticles = signalArticleRows.filter(
+      (a) => a.signalSystemRef === row.systemId && a.signalTypeCode === row.typeCode && matchesSignalGauge(a.scale)
+    );
+    const previewSvg = activeAspect
+      ? renderSignalSvg({
+          construction: row.typeCode === "SHUNT" ? "DWARF" : "LIGHT",
+          signalTypeCode: row.typeCode,
+          aspect: activeAspect,
+        })
+      : "";
+
+    pane.innerHTML = `
+      <div class="detail-header">
+        <div>
+          <span class="pill pill-mono pill-accent">${esc(row.systemId)}</span>
+          <span class="pill pill-mono">${esc(row.country)}</span>
+          ${row.era ? `<span class="pill pill-mono">Ep. ${esc(row.era)}</span>` : ""}
+          <span class="pill pill-mono">${esc(row.typeCode)}</span>
+          <h2>${esc(row.systemName)} · ${esc(row.typeName)}</h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-report-signal-proto">${esc(t("reportError"))}</button>
+      </div>
+      <div class="signal-detail-top">
+        <div class="signal-preview-wrap">
+          <div id="signal-svg-host">${previewSvg}</div>
+          <div class="signal-preview-hint">${esc(t("signalPreviewHint"))}</div>
+        </div>
+        <div>
+          <h3 style="margin-top:0">${esc(t("signalAspects"))}</h3>
+          <table class="data-table">
+            <thead><tr><th>Signal</th><th>Code</th><th>Name</th><th>Meaning</th><th>km/h</th></tr></thead>
+            <tbody>
+              ${row.aspects
+                .map(
+                  (a, i) => `<tr class="signal-aspect-row${i === idx ? " active" : ""}" data-aspect-idx="${i}">
+                    <td>${renderLampDots(a.lights)}</td>
+                    <td class="mono"><strong>${esc(a.code)}</strong></td>
+                    <td>${esc(a.name)}</td>
+                    <td class="mono">${esc(a.meaning)}</td>
+                    <td class="mono">${a.speedLimitKmh !== undefined ? a.speedLimitKmh : "—"}</td>
+                  </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="section-block">
+        <h3>${esc(t("matchingSignalArticles"))} (${matchingArticles.length})</h3>
+        ${
+          matchingArticles.length > 0
+            ? `<table class="data-table">
+                <thead><tr><th>ID</th><th>Maker</th><th>Scale</th><th>Name</th><th>Bauart</th><th>Begriffe</th><th>Ansteuerung</th></tr></thead>
+                <tbody>
+                  ${matchingArticles
+                    .map(
+                      (a) => `<tr>
+                        <td><button type="button" class="btn-link mono" data-jump-sig-art="${esc(a.id)}">${esc(a.id)}</button></td>
+                        <td>${esc(a.maker ?? "")}</td>
+                        <td class="mono">${esc(a.scale)}</td>
+                        <td>${esc(a.name)}</td>
+                        <td class="mono">${esc(a.construction ?? "—")}</td>
+                        <td class="mono">${esc(a.supportedAspects.join(", "))}</td>
+                        <td class="mono">${esc(a.controlMethod)}</td>
+                      </tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>`
+            : `<p class="muted">${esc(t("noMatchingSignalArticles"))}</p>`
+        }
+      </div>
+      ${rawJsonBlock(row.rawDoc)}
+    `;
+
+    pane.querySelectorAll<HTMLTableRowElement>("[data-aspect-idx]").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        selectedSignalAspectIdx = Number(tr.dataset.aspectIdx);
+        const asp = row.aspects[selectedSignalAspectIdx];
+        if (!asp) return;
+        pane.querySelectorAll(".signal-aspect-row").forEach((r, i) => r.classList.toggle("active", i === selectedSignalAspectIdx));
+        const host = document.getElementById("signal-svg-host");
+        if (host) {
+          host.innerHTML = renderSignalSvg({
+            construction: row.typeCode === "SHUNT" ? "DWARF" : "LIGHT",
+            signalTypeCode: row.typeCode,
+            aspect: asp,
+          });
+        }
+      });
+    });
+    pane.querySelectorAll<HTMLButtonElement>("[data-jump-sig-art]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        signalSubMode = "articles";
+        selectedSignalArticleId = btn.dataset.jumpSigArt!;
+        selectedSignalAspectIdx = 0;
+        renderSignalList();
+        showSignalDetail();
+      });
+    });
+    document.getElementById("btn-report-signal-proto")?.addEventListener("click", () => {
+      openReportModal({
+        mode: "correction",
+        domain: "digital",
+        catalog: row.catalogId,
+        article: row.systemId,
+        fields: [{ path: "items[].signalTypes", label: "Signal aspects", current: row.typeCode }],
+      });
+    });
+  } else {
+    const art = signalArticleRows.find((a) => a.id === selectedSignalArticleId);
+    if (!art) {
+      pane.innerHTML = `<div class="empty-state">${esc(globalGaugeFilter ? emptyGaugeMessage() : t("selectItem"))}</div>`;
+      return;
+    }
+    const protoRow = signalProtoRows.find(
+      (r) => r.systemId === art.signalSystemRef && r.typeCode === art.signalTypeCode
+    );
+    const articleAspects: SignalAspectInput[] = art.supportedAspects.map((code) => {
+      const found = protoRow?.aspects.find((a) => a.code === code);
+      return found ?? { code, name: code, meaning: "OTHER" };
+    });
+    const idx = Math.max(0, Math.min(selectedSignalAspectIdx, Math.max(0, articleAspects.length - 1)));
+    const activeAspect = articleAspects[idx];
+    const previewSvg = activeAspect
+      ? renderSignalSvg({
+          construction: art.construction,
+          mastType: art.mastType,
+          signalTypeCode: art.signalTypeCode,
+          aspect: activeAspect,
+        })
+      : "";
+
+    pane.innerHTML = `
+      <div class="detail-header">
+        <div>
+          <span class="pill pill-mono pill-accent">${esc(art.id)}</span>
+          <span class="pill pill-mono">${esc(art.scale)}</span>
+          ${art.construction ? `<span class="pill pill-mono">${esc(art.construction)}</span>` : ""}
+          ${certaintyBadge(art.certainty)}
+          <h2>${esc(art.name)}</h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-report-signal-art">${esc(t("reportError"))}</button>
+      </div>
+      <div class="signal-detail-top">
+        <div class="signal-preview-wrap">
+          <div id="signal-svg-host">${previewSvg}</div>
+          <div class="signal-preview-hint">${esc(t("signalPreviewHint"))}</div>
+          <div class="signal-aspect-pills">
+            ${articleAspects
               .map(
-                (st) => `<div class="signal-card">
-                  <strong>${esc(st.name)}</strong> <span class="pill pill-mono">${esc(st.code)}</span>
-                  <div style="margin-top:8px">
-                    ${st.aspects
-                      .map(
-                        (a) => `<div class="aspect-row">
-                          ${renderLampDots(a.lights)}
-                          <span class="mono"><strong>${esc(a.code)}</strong></span>
-                          <span>${esc(a.name)}</span>
-                          ${a.speedLimitKmh !== undefined ? `<span class="pill">${a.speedLimitKmh} km/h</span>` : ""}
-                        </div>`
-                      )
-                      .join("")}
-                  </div>
-                </div>`
+                (a, i) => `<button type="button" class="btn btn-sm${i === idx ? " btn-primary" : ""}" data-aspect-btn="${i}">${esc(a.code)}</button>`
               )
               .join("")}
           </div>
-          ${rawJsonBlock(doc)}
         </div>
-      `);
-    } else if (doc.domain === "COMMAND_STATION") {
+        <div>
+          <table class="kv-table">
+            <tbody>
+              <tr><th>Hersteller</th><td>${esc(art.maker ?? "—")}</td></tr>
+              <tr><th>Artikel</th><td class="mono">${esc(art.article)}</td></tr>
+              <tr><th>Maßstab</th><td class="mono">${esc(art.scale)}</td></tr>
+              <tr><th>Signalsystem</th><td>${
+                protoRow
+                  ? `<button type="button" class="btn-link mono" id="btn-jump-sig-proto">${esc(art.signalSystemRef)} · ${esc(art.signalTypeCode)}</button>`
+                  : `<span class="mono">${esc(art.signalSystemRef)} · ${esc(art.signalTypeCode)}</span>`
+              }</td></tr>
+              <tr><th>Bauart / Mast</th><td class="mono">${esc(art.construction ?? "—")} / ${esc(art.mastType ?? "—")}</td></tr>
+              <tr><th>Ansteuerung</th><td class="mono">${esc(art.controlMethod)}</td></tr>
+              ${art.protocols?.length ? `<tr><th>Protokolle</th><td class="mono">${esc(art.protocols.join(", "))}</td></tr>` : ""}
+              ${art.dccAddresses !== undefined ? `<tr><th>Adressbedarf</th><td class="mono">${art.dccAddresses}</td></tr>` : ""}
+              ${art.heightMm !== undefined ? `<tr><th>Masthöhe</th><td class="mono">${art.heightMm} mm</td></tr>` : ""}
+              ${art.recommendedDecoderRef ? `<tr><th>Empf. Decoder</th><td class="mono">${esc(art.recommendedDecoderRef)}</td></tr>` : ""}
+            </tbody>
+          </table>
+          <div style="margin-top:12px">
+            <strong>${esc(t("signalAspects"))}:</strong>
+            <table class="data-table" style="margin-top:6px">
+              <thead><tr><th>Signal</th><th>Code</th><th>Name</th></tr></thead>
+              <tbody>
+                ${articleAspects
+                  .map(
+                    (a, i) => `<tr class="signal-aspect-row${i === idx ? " active" : ""}" data-aspect-idx="${i}">
+                      <td>${renderLampDots(a.lights)}</td>
+                      <td class="mono"><strong>${esc(a.code)}</strong></td>
+                      <td>${esc(a.name)}</td>
+                    </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      ${rawJsonBlock(art.rawItem)}
+    `;
+
+    const selectAspect = (nextIdx: number) => {
+      selectedSignalAspectIdx = nextIdx;
+      const asp = articleAspects[selectedSignalAspectIdx];
+      if (!asp) return;
+      const host = document.getElementById("signal-svg-host");
+      if (host) {
+        host.innerHTML = renderSignalSvg({
+          construction: art.construction,
+          mastType: art.mastType,
+          signalTypeCode: art.signalTypeCode,
+          aspect: asp,
+        });
+      }
+      pane.querySelectorAll<HTMLButtonElement>("[data-aspect-btn]").forEach((b, i) => {
+        b.classList.toggle("btn-primary", i === selectedSignalAspectIdx);
+      });
+      pane.querySelectorAll<HTMLTableRowElement>("[data-aspect-idx]").forEach((r, i) => {
+        r.classList.toggle("active", i === selectedSignalAspectIdx);
+      });
+    };
+    pane.querySelectorAll<HTMLButtonElement>("[data-aspect-btn]").forEach((b) => {
+      b.addEventListener("click", () => selectAspect(Number(b.dataset.aspectBtn)));
+    });
+    pane.querySelectorAll<HTMLTableRowElement>("[data-aspect-idx]").forEach((r) => {
+      r.addEventListener("click", () => selectAspect(Number(r.dataset.aspectIdx)));
+    });
+    document.getElementById("btn-jump-sig-proto")?.addEventListener("click", () => {
+      if (!protoRow) return;
+      signalSubMode = "prototypes";
+      selectedSignalProtoKey = protoRow.key;
+      selectedSignalAspectIdx = 0;
+      renderSignalList();
+      showSignalDetail();
+    });
+    document.getElementById("btn-report-signal-art")?.addEventListener("click", () => {
+      openReportModal({
+        mode: "correction",
+        domain: "digital",
+        catalog: art.catalogId,
+        article: art.id,
+        fields: [
+          { path: "name", label: "Name", current: art.name },
+          { path: "supportedAspects", label: "Supported aspects", current: art.supportedAspects.join(", ") },
+          { path: "heightMm", label: "Height (mm)", current: String(art.heightMm ?? "") },
+        ],
+      });
+    });
+  }
+}
+
+async function loadSignalsTab(): Promise<void> {
+  await ensureSignalsLoaded();
+  renderSignalList();
+  showSignalDetail();
+}
+
+const DIGITAL_CAT_OPTIONS: Array<{ key: string; i18n: string }> = [
+  { key: "COMMAND_STATION", i18n: "digitalCommandStations" },
+  { key: "BOOSTER", i18n: "digitalBoosters" },
+  { key: "FEEDBACK", i18n: "digitalFeedback" },
+  { key: "DECODER", i18n: "digitalLocoDecoders" },
+  { key: "ACCESSORY_DECODER", i18n: "digitalAccessoryDecoders" },
+  { key: "ALL", i18n: "digitalAll" },
+];
+
+const DIGITAL_DOMAIN_ORDER: Record<string, number> = {
+  COMMAND_STATION: 0,
+  BOOSTER: 1,
+  FEEDBACK: 2,
+  DECODER: 3,
+  ACCESSORY_DECODER: 4,
+};
+
+function renderDigitalTab(): void {
+  const host = document.getElementById("digital-content")!;
+  const catBar = document.getElementById("digital-category-bar");
+  const countEl = document.getElementById("digital-count");
+  const q = ((document.getElementById("digital-search") as HTMLInputElement | null)?.value ?? "").trim().toLowerCase();
+
+  if (catBar) {
+    catBar.innerHTML = DIGITAL_CAT_OPTIONS.map((opt) => {
+      const cnt = digitalDocsCache
+        .filter((d) => opt.key === "ALL" || d.domain === opt.key)
+        .reduce((s, d) => s + d.items.length, 0);
+      return `<button type="button" class="digital-cat-pill${digitalCategory === opt.key ? " active" : ""}" data-digital-cat="${opt.key}">${esc(t(opt.i18n))} (${cnt})</button>`;
+    }).join("");
+    catBar.querySelectorAll<HTMLButtonElement>("[data-digital-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        digitalCategory = btn.dataset.digitalCat!;
+        renderDigitalTab();
+      });
+    });
+  }
+
+  const cards: string[] = [];
+  let totalVisible = 0;
+
+  const filteredDocs = digitalDocsCache
+    .filter((d) => digitalCategory === "ALL" || d.domain === digitalCategory)
+    .sort((a, b) => {
+      const oa = DIGITAL_DOMAIN_ORDER[a.domain] ?? 99;
+      const ob = DIGITAL_DOMAIN_ORDER[b.domain] ?? 99;
+      if (oa !== ob) return oa - ob;
+      return a.id.localeCompare(b.id);
+    });
+
+  for (const doc of filteredDocs) {
+    const items = q
+      ? doc.items.filter((it) => JSON.stringify(it).toLowerCase().includes(q))
+      : doc.items;
+    if (items.length === 0) continue;
+    totalVisible += items.length;
+
+    if (doc.domain === "COMMAND_STATION") {
       cards.push(`
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
-            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span> <span class="pill pill-mono">COMMAND_STATION</span><h2>${esc(doc.name)}</h2></div>
+            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
             <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           <table class="data-table">
             <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Track Protocols</th><th>Feedback Buses</th><th>Host Protocols</th><th>Max Current</th><th>Certainty</th></tr></thead>
             <tbody>
-              ${doc.items
+              ${items
                 .map((it) => {
                   const tp = Array.isArray(it.trackProtocols) ? it.trackProtocols.join(", ") : "";
                   const fb = Array.isArray(it.feedbackBuses) ? it.feedbackBuses.join(", ") : "";
@@ -1799,13 +2355,13 @@ async function loadDigitalTab(): Promise<void> {
       cards.push(`
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
-            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span> <span class="pill pill-mono">BOOSTER</span><h2>${esc(doc.name)}</h2></div>
+            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
             <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           <table class="data-table">
             <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Bus</th><th>Track Protocols</th><th>Max Current</th><th>RailCom</th><th>Voltage</th><th>Certainty</th></tr></thead>
             <tbody>
-              ${doc.items
+              ${items
                 .map((it) => {
                   const tp = Array.isArray(it.trackProtocols) ? it.trackProtocols.join(", ") : "";
                   const cur = typeof it.maxCurrentMa === "number" ? `${(it.maxCurrentMa / 1000).toFixed(1)} A` : "—";
@@ -1830,54 +2386,24 @@ async function loadDigitalTab(): Promise<void> {
           ${rawJsonBlock(doc)}
         </div>
       `);
-    } else if (doc.domain === "SIGNAL_HARDWARE") {
-      cards.push(`
-        <div class="card">
-          <div class="detail-header" style="margin-bottom:10px">
-            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span> <span class="pill pill-mono">SIGNAL_HARDWARE</span><h2>${esc(doc.name)}</h2></div>
-            <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
-          </div>
-          <table class="data-table">
-            <thead><tr><th>ID</th><th>Maker</th><th>Scale</th><th>Name</th><th>System</th><th>Type</th><th>Aspects</th><th>Control</th><th>Certainty</th></tr></thead>
-            <tbody>
-              ${doc.items
-                .map((it) => {
-                  const asp = Array.isArray(it.supportedAspects) ? it.supportedAspects.join(", ") : "";
-                  return `<tr>
-                    <td class="mono">${esc(it.id)}</td>
-                    <td>${esc(it.maker ?? "")}</td>
-                    <td class="mono">${esc(it.scale ?? "")}</td>
-                    <td>${esc(it.name)}</td>
-                    <td class="mono">${esc(it.signalSystemRef ?? "")}</td>
-                    <td class="mono">${esc(it.signalTypeCode ?? "")}</td>
-                    <td class="mono">${esc(asp)}</td>
-                    <td class="mono">${esc(it.controlMethod ?? "")}</td>
-                    <td>${certaintyBadge(it.certainty as string | undefined)}</td>
-                  </tr>`;
-                })
-                .join("")}
-            </tbody>
-          </table>
-          ${rawJsonBlock(doc)}
-        </div>
-      `);
     } else if (doc.domain === "DECODER" || doc.domain === "ACCESSORY_DECODER") {
-      const dec = doc.items[0];
-      const cvs = (dec.cvs as Array<{ cv: number; name: string; description?: string; defaultValue?: number; min?: number; max?: number; readOnly?: boolean; bitmask?: Array<{ bit: number; name: string; description?: string }> }>) ?? [];
+      const dec = items[0];
+      const cvs = (dec?.cvs as Array<{ cv: number; name: string; description?: string; defaultValue?: number; min?: number; max?: number; readOnly?: boolean; bitmask?: Array<{ bit: number; name: string; description?: string }> }>) ?? [];
       cards.push(`
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
-            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span> <span class="pill pill-mono">${esc(doc.domain)}</span><h2>${esc(doc.name)}</h2></div>
+            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
             <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           ${
-            doc.items.length > 1 || cvs.length === 0
+            items.length > 1 || cvs.length === 0
               ? `<table class="data-table" style="margin-bottom:12px">
-                  <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Category</th><th>Interface</th><th>Protocols</th><th>Certainty</th></tr></thead>
+                  <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Category</th><th>Interface</th><th>Protocols</th><th>Max I</th><th>Outputs</th><th>Certainty</th></tr></thead>
                   <tbody>
-                    ${doc.items
+                    ${items
                       .map((it) => {
                         const pr = Array.isArray(it.protocols) ? it.protocols.join(", ") : "";
+                        const cur = typeof it.maxMotorCurrentMa === "number" ? `${it.maxMotorCurrentMa} mA` : "—";
                         return `<tr>
                           <td class="mono">${esc(it.id)}</td>
                           <td>${esc(it.maker ?? "")}</td>
@@ -1885,6 +2411,8 @@ async function loadDigitalTab(): Promise<void> {
                           <td class="mono">${esc(it.category ?? "")}</td>
                           <td class="mono">${esc(it.interface ?? "—")}</td>
                           <td class="mono">${esc(pr)}</td>
+                          <td class="mono">${esc(cur)}</td>
+                          <td class="mono">${esc(it.auxOutputs ?? "—")}</td>
                           <td>${certaintyBadge(it.certainty as string | undefined)}</td>
                         </tr>`;
                       })
@@ -1894,7 +2422,7 @@ async function loadDigitalTab(): Promise<void> {
               : ""
           }
           ${
-            cvs.length > 0
+            cvs.length > 0 && items.length === 1
               ? `<table class="data-table">
                   <thead><tr><th>CV</th><th>Name</th><th>Default</th><th>Range</th><th>Description / Bits</th></tr></thead>
                   <tbody>
@@ -1929,13 +2457,13 @@ async function loadDigitalTab(): Promise<void> {
       cards.push(`
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
-            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span> <span class="pill pill-mono">${esc(doc.domain)}</span><h2>${esc(doc.name)}</h2></div>
+            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
             <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           <table class="data-table">
             <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Bus</th><th>Detection</th><th>Channels</th><th>Power</th><th>Certainty</th></tr></thead>
             <tbody>
-              ${doc.items
+              ${items
                 .map(
                   (it) => `<tr>
                     <td class="mono">${esc(it.id)}</td>
@@ -1957,14 +2485,14 @@ async function loadDigitalTab(): Promise<void> {
     }
   }
 
-  host.innerHTML = cards.join("");
+  if (countEl) countEl.textContent = String(totalVisible);
+  host.innerHTML = cards.length > 0 ? cards.join("") : `<div class="empty-state">${esc(t("noResults"))}</div>`;
   host.querySelectorAll<HTMLButtonElement>("[data-report-digital]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const catId = btn.dataset.reportDigital!;
       const fields: ReportFieldOption[] = [
         { path: "name", label: "Name", current: "" },
         { path: "items[].cvs", label: "CV definition", current: "" },
-        { path: "items[].signalTypes", label: "Signal aspects", current: "" },
         { path: "items[].bus", label: "Bus protocol", current: "" },
         { path: "items[].channels", label: "Channel count", current: "" },
         { path: "items[].detectionMethod", label: "Detection method", current: "" },
@@ -1972,6 +2500,25 @@ async function loadDigitalTab(): Promise<void> {
       openReportModal({ mode: "correction", domain: "digital", catalog: catId, article: "", fields });
     });
   });
+}
+
+async function loadDigitalTab(): Promise<void> {
+  if (!digitalLoaded) {
+    digitalLoaded = true;
+    const loaded: typeof digitalDocsCache = [];
+    for (const entry of apiIndex.digital) {
+      if (entry.domain === "SIGNAL_SYSTEM" || entry.domain === "SIGNAL_HARDWARE") continue;
+      const doc = await fetchJson<{
+        id: string;
+        name: string;
+        domain: string;
+        items: Array<Record<string, unknown>>;
+      }>(entry.url);
+      loaded.push(doc);
+    }
+    digitalDocsCache = loaded;
+  }
+  renderDigitalTab();
 }
 
 async function refreshLayoutsTab(): Promise<void> {
@@ -2732,6 +3279,9 @@ function applyGlobalGaugeFilter(preferTurnout = false): void {
       loadedVehicleId = null;
       document.getElementById("vehicle-detail")!.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
     }
+  } else if (activeTab === "signals" && signalsLoaded) {
+    renderSignalList();
+    showSignalDetail();
   } else if (activeTab === "backlog") {
     if (selectedBacklogId) showBacklogDetail(selectedBacklogId);
     else {
@@ -2796,6 +3346,7 @@ function switchToTab(target: string): void {
       if (pItem) void showPrototypeDetail(pItem.catalogId, pItem.id);
     }
   }
+  if (target === "signals") void loadSignalsTab();
   if (target === "digital") void loadDigitalTab();
   if (target === "layouts") void loadLayoutsTab();
   if (target === "backlog") {
@@ -2951,6 +3502,12 @@ async function init(): Promise<void> {
         } else if (activeTab === "prototypes" && selectedPrototypeId) {
           const pItem = (searchIndex.prototypes ?? []).find((x) => x.id === selectedPrototypeId);
           if (pItem) void showPrototypeDetail(pItem.catalogId, pItem.id);
+        } else if (activeTab === "signals" && signalsLoaded) {
+          populateSignalFilters();
+          renderSignalList();
+          showSignalDetail();
+        } else if (activeTab === "digital" && digitalLoaded) {
+          renderDigitalTab();
         } else if (activeTab === "backlog") {
           if (selectedBacklogId) showBacklogDetail(selectedBacklogId);
           else document.getElementById("backlog-detail")!.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
@@ -2977,7 +3534,7 @@ async function init(): Promise<void> {
         ? "prototype"
         : tab === "vehicles"
           ? "vehicle"
-          : tab === "digital"
+          : tab === "digital" || tab === "signals"
             ? "digital"
             : "track";
     openReportModal({ mode: "missing", domain });
@@ -3010,6 +3567,21 @@ async function init(): Promise<void> {
     ["prototype-search", "prototype-catalog-filter", "prototype-kind-filter", "prototype-traction-filter", "prototype-era-filter"].forEach(
       (id) => document.getElementById(id)?.addEventListener("input", renderPrototypeList)
     );
+    document.querySelectorAll<HTMLButtonElement>("[data-signal-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        signalSubMode = btn.dataset.signalMode as "prototypes" | "articles";
+        selectedSignalAspectIdx = 0;
+        renderSignalList();
+        showSignalDetail();
+      });
+    });
+    ["signal-search", "signal-country-filter", "signal-system-filter", "signal-construction-filter"].forEach((id) =>
+      document.getElementById(id)?.addEventListener("input", () => {
+        renderSignalList();
+        showSignalDetail();
+      })
+    );
+    document.getElementById("digital-search")?.addEventListener("input", renderDigitalTab);
     ["backlog-search", "backlog-catalog-filter", "backlog-reason-filter", "backlog-priority-filter", "backlog-status-filter"].forEach(
       (id) =>
         document.getElementById(id)?.addEventListener("input", () => {

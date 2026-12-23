@@ -14,7 +14,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | `decoder` | Loco, function, sound, turnout, signal, or servo decoders | `category`, `interface`, `protocols`, `dimensionsMm`, `maxMotorCurrentMa`, `auxOutputs`, `nmraManufacturerId`, **`cvs[]`** (with optional `bitmask[]`) |
 | `feedback-module` | Track occupancy / position detectors | `bus` (`S88`, `S88N`, `LOCONET`, `BIDIB`, `RBUS`, `CAN`, `LCC`, `XPRESSNET`, `MQTT`, `OTHER`), `detectionMethod` (`CURRENT`, `RAILCOM`, `HALL`, `REED`, `OPTICAL`, `CONTACT`, `AXLE_COUNTER`), `channels`, `isolatedGroups` |
 | `signal-system` | Country/era signaling rules & aspects | `country`, `era`, `signalTypes[]` → `aspects[]` (`code`, `name`, `meaning`, `speedLimitKmh`, `lights`) |
-| `signal-hardware` | Concrete model railway signal articles | `scale`, `signalSystemRef`, `signalTypeCode`, `supportedAspects`, `construction`, `controlMethod`, `protocols`, `dccAddresses`, `heightMm` |
+| `signal-hardware` | Concrete model railway signal articles | `scale`, `signalSystemRef`, `signalTypeCode`, `supportedAspects`, `construction`, `mastType`, `controlMethod`, `recommendedDecoderRef`, `protocols`, `dccAddresses`, `heightMm` |
 | `command-station` | Digital central units & protocol bridges | `trackProtocols[]`, `feedbackBuses[]`, `hostProtocols[]`, `maxCurrentMa` |
 | `booster` | External track power amplifiers | `trackProtocols[]`, `boosterBus`, `maxCurrentMa`, `railComCutout`, `adjustableVoltage`, `voltageRangeV`, `shortCircuitDetection` |
 
@@ -87,7 +87,9 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | `signalTypeCode` | string | yes | Signal category code within the referenced `signal-system` (e.g. `MAIN`, `DISTANT`, `SHUNT`). |
 | `supportedAspects` | string[] | yes | Unique aspect codes supported by this physical signal (must exist in the referenced signal type). |
 | `construction` | enum | no | `LIGHT`, `SEMAPHORE`, `DWARF`, `GANTRY`, `OTHER`. |
+| `mastType` | enum | no | `FLAT`, `LATTICE`, `GANTRY`, `DWARF`, `WALL`, `OTHER`. |
 | `controlMethod` | enum | yes | `DIGITAL_DECODER`, `MULTIPLEX`, `CONVENTIONAL_DC`, `SOLENOID`, `SERVO`, `MOTOR`, `OTHER`. |
+| `recommendedDecoderRef` | globalId | no | Optional reference to a recommended accessory or signal decoder (e.g. `roco:10837`). |
 | `protocols` | string[] | no | Supported digital protocols when fitted with a decoder (e.g. `DCC`, `MM`, `mfx`). |
 | `dccAddresses` | int >= 1 | no | Number of consecutive accessory decoder addresses used. |
 | `heightMm` | number > 0 | no | Overall mast height above track base in mm. |
@@ -280,7 +282,9 @@ For real signal-system and occupancy-feedback files in this repository, see [`da
       "signalTypeCode": "MAIN",
       "supportedAspects": ["Hp0", "Hp1", "Hp2"],
       "construction": "LIGHT",
+      "mastType": "FLAT",
       "controlMethod": "DIGITAL_DECODER",
+      "recommendedDecoderRef": "roco:10837",
       "protocols": ["DCC", "MM"],
       "dccAddresses": 2,
       "heightMm": 95,

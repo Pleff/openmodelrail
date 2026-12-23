@@ -1173,7 +1173,8 @@ export function checkDigitalCatalog(
   doc: Record<string, unknown>,
   fileLabel: string,
   errors: ValidationIssue[],
-  knownSignalSystems?: SignalSystemRegistry
+  knownSignalSystems?: SignalSystemRegistry,
+  knownDecoderIds?: Set<string>
 ): void {
   const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
   const items = doc.items as Array<{
@@ -1184,6 +1185,7 @@ export function checkDigitalCatalog(
     signalSystemRef?: string;
     signalTypeCode?: string;
     supportedAspects?: string[];
+    recommendedDecoderRef?: string;
   }>;
   const ids = new Set<string>();
   for (const item of items) {
@@ -1201,6 +1203,16 @@ export function checkDigitalCatalog(
           severity: "error",
           code: "E_INVALID_VOLTAGE_RANGE",
           message: `${item.id}: voltageRangeV.min (${item.voltageRangeV.min}) must be <= max (${item.voltageRangeV.max})`,
+        });
+      }
+    }
+    if (item.type === "signal-hardware" && item.recommendedDecoderRef && knownDecoderIds) {
+      if (!knownDecoderIds.has(item.recommendedDecoderRef)) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_UNKNOWN_DECODER_REF",
+          message: `${item.id}: unresolved recommendedDecoderRef '${item.recommendedDecoderRef}'`,
         });
       }
     }
@@ -2390,6 +2402,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   const vehicleDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const digitalDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const signalSystems: SignalSystemRegistry = new Map();
+  const knownDecoderIds = new Set<string>();
   const layoutDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
 
   for (const absPath of files) {
@@ -2488,6 +2501,8 @@ export function validateRepository(repoRoot: string): ValidationSummary {
               typeMap.set(st.code, new Set(st.aspects.map((a) => a.code)));
             }
             signalSystems.set(it.id, typeMap);
+          } else if (it.type === "decoder") {
+            knownDecoderIds.add(it.id);
           }
         }
         digitalDocs.push({ file: rel, doc });
@@ -2557,7 +2572,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   }
 
   for (const { file, doc } of digitalDocs) {
-    checkDigitalCatalog(doc, file, summary.errors, signalSystems);
+    checkDigitalCatalog(doc, file, summary.errors, signalSystems, knownDecoderIds);
   }
 
   for (const { file, doc } of layoutDocs) {

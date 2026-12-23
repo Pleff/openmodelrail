@@ -65,7 +65,7 @@ test("all repository data files pass schema, semantic, and geometry validation",
   assert.equal(summary.prototypeCatalogs, catalogCount("prototypes"));
   assert.ok(summary.prototypeItems >= 89, `Expected >= 89 prototypes, got ${summary.prototypeItems}`);
   assert.equal(summary.vehicleCatalogs, catalogCount("vehicles"));
-  assert.ok(summary.digitalCatalogs >= 9);
+  assert.ok(summary.digitalCatalogs >= 15);
   assert.equal(summary.layouts, 2);
 });
 
@@ -3350,15 +3350,24 @@ test("digital hardware schema extensions: booster, signal-hardware, and flashing
         signalTypeCode: "MAIN",
         supportedAspects: ["Hp0", "Hp1", "Hp2"],
         construction: "LIGHT",
+        mastType: "FLAT",
         controlMethod: "CONVENTIONAL_DC",
+        recommendedDecoderRef: "roco:10837",
         heightMm: 95,
       },
     ],
   };
+  const decoders = new Set(["roco:10837"]);
   assert.equal(validateDocumentSchema(ajv, validSigHw, "test-sig-hw.omrail.json").length, 0);
   const sigOkErrs: ValidationIssue[] = [];
-  checkDigitalCatalog(validSigHw, "test-sig-hw.omrail.json", sigOkErrs, systems);
+  checkDigitalCatalog(validSigHw, "test-sig-hw.omrail.json", sigOkErrs, systems, decoders);
   assert.equal(sigOkErrs.length, 0);
+
+  const badDec = structuredClone(validSigHw);
+  badDec.items[0].recommendedDecoderRef = "unknown:9999";
+  const badDecErrs: ValidationIssue[] = [];
+  checkDigitalCatalog(badDec, "bad-dec.omrail.json", badDecErrs, systems, decoders);
+  assert.ok(badDecErrs.some((e) => e.code === "E_UNKNOWN_DECODER_REF"));
 
   const badSys = structuredClone(validSigHw);
   badSys.items[0].signalSystemRef = "missing:system";

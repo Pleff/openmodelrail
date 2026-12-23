@@ -388,6 +388,15 @@ function build(): void {
             ...(it.article ? { article: it.article } : {}),
             name: it.name,
             ...(it.maker ? { maker: it.maker } : {}),
+            ...(it.scale ? { scale: it.scale } : {}),
+            ...(it.country ? { country: it.country } : {}),
+            ...(it.era ? { era: it.era } : {}),
+            ...(it.signalSystemRef ? { signalSystemRef: it.signalSystemRef } : {}),
+            ...(it.signalTypeCode ? { signalTypeCode: it.signalTypeCode } : {}),
+            ...(it.construction ? { construction: it.construction } : {}),
+            ...(it.mastType ? { mastType: it.mastType } : {}),
+            ...(it.controlMethod ? { controlMethod: it.controlMethod } : {}),
+            ...(Array.isArray(it.supportedAspects) ? { supportedAspects: it.supportedAspects } : {}),
           });
         }
         break;

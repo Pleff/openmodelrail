@@ -35,7 +35,8 @@
       <button type="button" class="tab active" role="tab" data-tab="tracks" aria-selected="true" data-i18n="tabTracks">Gleise</button>
       <button type="button" class="tab" role="tab" data-tab="vehicles" aria-selected="false" data-i18n="tabVehicles">Fahrzeuge</button>
       <button type="button" class="tab" role="tab" data-tab="prototypes" aria-selected="false" data-i18n="tabPrototypes">Vorbilder</button>
-      <button type="button" class="tab" role="tab" data-tab="digital" aria-selected="false" data-i18n="tabDigital">Digital &amp; Signale</button>
+      <button type="button" class="tab" role="tab" data-tab="signals" aria-selected="false" data-i18n="tabSignals">Signale</button>
+      <button type="button" class="tab" role="tab" data-tab="digital" aria-selected="false" data-i18n="tabDigital">Digital</button>
       <button type="button" class="tab" role="tab" data-tab="layouts" aria-selected="false" data-i18n="tabLayouts">Anlagen</button>
       <button type="button" class="tab" role="tab" data-tab="backlog" aria-selected="false" data-i18n="tabBacklog">Offene Artikel</button>
       <button type="button" class="tab" role="tab" data-tab="tools" aria-selected="false" data-i18n="tabTools">Prüfen &amp; Konvertieren</button>
@@ -94,8 +95,32 @@
       </div>
     </section>
 
+    <!-- Signals View -->
+    <section id="view-signals" class="view" role="tabpanel" hidden>
+      <div class="filter-bar">
+        <div class="submode-toggle" role="group" aria-label="Signal view mode">
+          <button type="button" class="submode-btn active" data-signal-mode="prototypes" data-i18n="signalModePrototypes">Vorbilder</button>
+          <button type="button" class="submode-btn" data-signal-mode="articles" data-i18n="signalModeArticles">Artikel</button>
+        </div>
+        <input type="search" id="signal-search" data-i18n-placeholder="searchSignal" placeholder="Signal, System, Artikel oder Hersteller suchen…" />
+        <select id="signal-country-filter" aria-label="Country"></select>
+        <select id="signal-system-filter" aria-label="Signal system"></select>
+        <select id="signal-construction-filter" aria-label="Construction"></select>
+        <span class="count-pill" id="signal-count">0</span>
+      </div>
+      <div class="master-detail">
+        <div class="list-pane" id="signal-list" role="listbox" aria-label="Signals"></div>
+        <div class="detail-pane" id="signal-detail"></div>
+      </div>
+    </section>
+
     <!-- Digital View -->
     <section id="view-digital" class="view" role="tabpanel" hidden>
+      <div class="filter-bar digital-filter-bar">
+        <div class="digital-cat-bar" id="digital-category-bar" role="group" aria-label="Digital categories"></div>
+        <input type="search" id="digital-search" data-i18n-placeholder="searchDigital" placeholder="Artikel, Hersteller, Bus oder Protokoll suchen…" />
+        <span class="count-pill" id="digital-count">0</span>
+      </div>
       <div class="digital-grid" id="digital-content"></div>
     </section>
 

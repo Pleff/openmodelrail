@@ -708,10 +708,19 @@
           "enum": ["LIGHT", "SEMAPHORE", "DWARF", "GANTRY", "OTHER"],
           "description": "Physical construction style of the signal model."
         },
+        "mastType": {
+          "type": "string",
+          "enum": ["FLAT", "LATTICE", "GANTRY", "DWARF", "WALL", "OTHER"],
+          "description": "Physical mast geometry of the signal model (e.g. flat mast, lattice mast, gantry, dwarf)."
+        },
         "controlMethod": {
           "type": "string",
           "enum": ["DIGITAL_DECODER", "MULTIPLEX", "CONVENTIONAL_DC", "SOLENOID", "SERVO", "MOTOR", "OTHER"],
           "description": "Electrical or mechanical method used to actuate or drive this signal."
+        },
+        "recommendedDecoderRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Optional global ID of a recommended accessory or signal decoder for operating this signal."
         },
         "protocols": {
           "type": "array",

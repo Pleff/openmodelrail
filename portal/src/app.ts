@@ -1078,17 +1078,13 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
           : ""
       }
 
+      <div id="track-drives-section"></div>
       ${rawJsonBlock(item)}
     `;
 
     // Lazily populate compatible turnout drives on branching track items
     const isDriveRelevant = ["TURNOUT", "DOUBLE_SLIP", "SINGLE_SLIP", "THREE_WAY"].includes(item.kind);
     if (isDriveRelevant) {
-      const mountPoint = document.createElement("div");
-      mountPoint.id = "track-drives-section";
-      const rawBlock = pane.querySelector("details.raw-json");
-      if (rawBlock) pane.insertBefore(mountPoint, rawBlock);
-      else pane.appendChild(mountPoint);
       void ensureDigitalDocsLoaded().then(() => {
         if (selectedTrackId !== itemId) return;
         const targetEl = document.getElementById("track-drives-section");

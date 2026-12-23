@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/compatibility.schema.json",
+  "omrail": "0.1.0",
+  "kind": "track-compatibility",
+  "id": "s-compatibility",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "note": "Verträglichkeit der Spur S-Gleissysteme (gilt in beide Richtungen). compatibility: DIRECT = Standard-Schienenverbinder, ADAPTER = Übergangsgleis bzw. -verbinder nötig, INCOMPATIBLE = nicht mischbar.",
+  "pairs": [
+    {
+      "systemA": "s-american-flyer",
+      "systemB": "s-helper-strax",
+      "compatibility": "INCOMPATIBLE",
+      "reasons": [
+        "POWER_SYSTEM",
+        "PROFILE_HEIGHT",
+        "BALLAST_HEIGHT",
+        "JOINER"
+      ],
+      "note": "Unterschiedliches Stromsystem (2L-AC vs. 2L-DC)."
+    }
+  ]
+}

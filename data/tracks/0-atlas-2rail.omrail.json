@@ -1,0 +1,1566 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "0-atlas-2rail",
+  "name": "Spur 0 – Atlas O 2-Rail (Code 148)",
+  "maker": "Atlas O",
+  "scale": "0",
+  "scaleRatio": 48,
+  "gaugeMm": 32,
+  "powerSystem": "2L-DC",
+  "standard": "NMRA",
+  "railCode": 148,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 3.76,
+  "buildHeightMm": 7.2,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Atlas O Code-148-Schienenverbinder",
+  "features": [
+    "US-Spur-0-Zweileitergleissystem (1:48, 32 mm, Code 148 / 3,76 mm) ohne Bettung"
+  ],
+  "sources": {
+    "src-xtp-atlas-o2": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei O-Atlas2Rail",
+      "date": "2026-12-23",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "sf_O-Atlas2Rail.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "0-atlas-2rail:At-7062",
+      "article": "At-7062",
+      "name": "36\" Radius Full Section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 914.4,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 349.925462,
+            "y": 69.604433,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 359.08404,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.001219,
+                  "y": 914.4
+                },
+                "radiusMm": 914.4,
+                "startDeg": -90.000076,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:At-7063",
+      "article": "At-7063",
+      "name": "36\" Radius Half Section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 914.4,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 178.390448,
+            "y": 17.569917,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 179.54202,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.001219,
+                  "y": 914.4
+                },
+                "radiusMm": 914.4,
+                "startDeg": -90.000076,
+                "sweepDeg": 11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:At-7011",
+      "article": "At-7011",
+      "name": "40.5\" Radius Full Curve",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1028.7,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 393.666142,
+            "y": 78.305,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 403.969545,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.001372,
+                  "y": 1028.7
+                },
+                "radiusMm": 1028.7,
+                "startDeg": -90.000076,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:At-7012",
+      "article": "At-7012",
+      "name": "40.5\" Radius 1/3rd Curve",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1028.7,
+        "angleDeg": 7.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 134.272172,
+            "y": 8.800668,
+            "headingDeg": 7.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 134.656515,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.001372,
+                  "y": 1028.7
+                },
+                "radiusMm": 1028.7,
+                "startDeg": -90.000076,
+                "sweepDeg": 7.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:At-7013",
+      "article": "At-7013",
+      "name": "45\" Radius Full Curve",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1143,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 437.406821,
+            "y": 87.005541,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 448.85505,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.001524,
+                  "y": 1143
+                },
+                "radiusMm": 1143,
+                "startDeg": -90.000076,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:At-7014",
+      "article": "At-7014",
+      "name": "49.5\" Radius Full Curve",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1257.3,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 481.147501,
+            "y": 95.706108,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 493.740555,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.001676,
+                  "y": 1257.3
+                },
+                "radiusMm": 1257.3,
+                "startDeg": -90.000076,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:At-7024",
+      "article": "At-7024",
+      "name": "# 5 Left",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 508,
+        "radiusMm": 1961.293741,
+        "angleDeg": 11.536969
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 508,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 508,
+            "y": 57.15,
+            "headingDeg": 11.536969
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 508,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.8958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 29.8958,
+                  "y": 0
+                },
+                "end": {
+                  "x": 508,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 512.433679,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.8958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 29.898391,
+                  "y": 1961.293741
+                },
+                "radiusMm": 1961.293741,
+                "startDeg": -90.000076,
+                "sweepDeg": 11.537121
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 422.160022,
+                  "y": 39.626769
+                },
+                "end": {
+                  "x": 508,
+                  "y": 57.15
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "0-atlas-2rail:At-7025"
+    },
+    {
+      "id": "0-atlas-2rail:At-7025",
+      "article": "At-7025",
+      "name": "# 5 Right",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 508,
+        "radiusMm": 1961.293741,
+        "angleDeg": 11.536969
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 508,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 508,
+            "y": -57.15,
+            "headingDeg": 348.463031
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 508,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.8958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 29.8958,
+                  "y": 0
+                },
+                "end": {
+                  "x": 508,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 512.438654,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.8958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 29.888002,
+                  "y": -1961.293741
+                },
+                "radiusMm": 1961.293741,
+                "startDeg": 89.999924,
+                "sweepDeg": -11.537121
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 422.154731,
+                  "y": -39.62781
+                },
+                "end": {
+                  "x": 508,
+                  "y": -57.15
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "0-atlas-2rail:At-7024"
+    },
+    {
+      "id": "0-atlas-2rail:At-7074",
+      "article": "At-7074",
+      "name": "# 5 Wye",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "parametric": {
+        "lengthMm": 330.2,
+        "radiusMm": 1125.071283,
+        "angleDeg": 23.073938
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 330.2,
+            "y": 38.1,
+            "headingDeg": 11.536969
+          },
+          {
+            "id": "c",
+            "x": 330.2,
+            "y": -38.1,
+            "headingDeg": 348.463031
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 333.280404,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.8958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 29.897299,
+                  "y": 1125.071283
+                },
+                "radiusMm": 1125.071283,
+                "startDeg": -90.000076,
+                "sweepDeg": 11.537121
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 254.91321,
+                  "y": 22.731394
+                },
+                "end": {
+                  "x": 330.2,
+                  "y": 38.1
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 333.283268,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.8958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 29.89133,
+                  "y": -1125.071283
+                },
+                "radiusMm": 1125.071283,
+                "startDeg": 89.999924,
+                "sweepDeg": -11.537121
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 254.910165,
+                  "y": -22.731991
+                },
+                "end": {
+                  "x": 330.2,
+                  "y": -38.1
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:At-7021",
+      "article": "At-7021",
+      "name": "# 7.5 Left",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 622.3,
+        "radiusMm": 2502.963193,
+        "angleDeg": 7.662262
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 622.3,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 622.3,
+            "y": 57.15,
+            "headingDeg": 7.662262
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 622.3,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.8958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 29.8958,
+                  "y": 0
+                },
+                "end": {
+                  "x": 622.3,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 625.627414,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.8958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 29.899127,
+                  "y": 2502.963193
+                },
+                "radiusMm": 2502.963193,
+                "startDeg": -90.000076,
+                "sweepDeg": 7.662414
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 363.631118,
+                  "y": 22.348813
+                },
+                "end": {
+                  "x": 622.3,
+                  "y": 57.15
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "0-atlas-2rail:At-7022"
+    },
+    {
+      "id": "0-atlas-2rail:At-7022",
+      "article": "At-7022",
+      "name": "# 7.5 Right",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 622.3,
+        "radiusMm": 2502.963193,
+        "angleDeg": 7.662262
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 622.3,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 622.3,
+            "y": -57.15,
+            "headingDeg": 352.337738
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 622.3,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.8958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 29.8958,
+                  "y": 0
+                },
+                "end": {
+                  "x": 622.3,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 625.63394,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 29.8958,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 29.885843,
+                  "y": -2502.963193
+                },
+                "radiusMm": 2502.963193,
+                "startDeg": 89.999924,
+                "sweepDeg": -7.662414
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 363.624414,
+                  "y": -22.349698
+                },
+                "end": {
+                  "x": 622.3,
+                  "y": -57.15
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "0-atlas-2rail:At-7021"
+    },
+    {
+      "id": "0-atlas-2rail:At-7056",
+      "article": "At-7056",
+      "name": "40\" Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 1016
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 1016,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 1016,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1016,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:At-7050",
+      "article": "At-7050",
+      "name": "10\" Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 254
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:At-7051",
+      "article": "At-7051",
+      "name": "4.5\" Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 114.3
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 114.3,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 114.3,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 114.3,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:At-7052",
+      "article": "At-7052",
+      "name": "1.75\" Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 44.45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 44.45,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 44.45,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 44.45,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:At-7080",
+      "article": "At-7080",
+      "name": "90 Degree Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 127,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 127,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 63.500178,
+            "y": 63.5,
+            "headingDeg": 90
+          },
+          {
+            "id": "d",
+            "x": 63.499822,
+            "y": -63.5,
+            "headingDeg": 270
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 127,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 127,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 127,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 63.500178,
+                  "y": 63.5
+                },
+                "end": {
+                  "x": 63.499822,
+                  "y": -63.5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:At-7081",
+      "article": "At-7081",
+      "name": "45 Degree Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 209.55,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 209.55,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 30.687747,
+            "y": 74.086974,
+            "headingDeg": 135
+          },
+          {
+            "id": "d",
+            "x": 178.862253,
+            "y": -74.086974,
+            "headingDeg": 315
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 209.55,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 209.55,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 209.550001,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 30.687747,
+                  "y": 74.086974
+                },
+                "end": {
+                  "x": 178.862253,
+                  "y": -74.086974
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:AT-7920",
+      "article": "AT-7920",
+      "name": "40\" Single Track Pratt Truss Bridge",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 1016
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 1016,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 1016,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1016,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:AT-7921",
+      "article": "AT-7921",
+      "name": "40\" Double Track Pratt Truss Bridge",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 1016,
+        "angleDeg": 0
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 1016,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": 82.55,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 1016,
+            "y": 82.55,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 1016,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 1016,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 1016,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 82.55
+                },
+                "end": {
+                  "x": 1016,
+                  "y": 82.55
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:AT-7923",
+      "article": "AT-7923",
+      "name": "20\" Single Track Deck Girder Bridge",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 508
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 508,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 508,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 508,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-atlas-2rail:AT-7918",
+      "article": "AT-7918",
+      "name": "18\" Single Track Plate Girder Bridge",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 457.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 457.2,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 457.2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 457.2,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-o2",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

@@ -1,0 +1,650 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "s-american-flyer",
+  "name": "Spur S – American Flyer (2-Rail, historisch)",
+  "maker": "A.C. Gilbert / American Flyer",
+  "scale": "S",
+  "scaleRatio": 64,
+  "gaugeMm": 22.5,
+  "powerSystem": "2L-AC",
+  "standard": "PROPRIETARY",
+  "railMaterial": "STEEL",
+  "railShape": "HOLLOW",
+  "railHeightMm": 4.5,
+  "buildHeightMm": 7.5,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "American-Flyer-Steckstifte (2-Rail Hohlprofil)",
+  "features": [
+    "Historisches US-Spur-S-Zweileitergleissystem (1:64, 22,5 mm, 2L-AC) ohne Bettung"
+  ],
+  "sources": {
+    "src-xtp-af-s": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei S_ACG_American Flyer Track",
+      "date": "2026-12-23",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "sf_S_ACG_American_Flyer_Track.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "s-american-flyer:700",
+      "article": "700",
+      "name": "Full Straight 10\"",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 254
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-af-s",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "s-american-flyer:701",
+      "article": "701",
+      "name": "Half Straight 5\"",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 127
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 127,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 127,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 127,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-af-s",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "s-american-flyer:702",
+      "article": "702",
+      "name": "Full Curve 30 Degree 20\" Radius",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 490.690332,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 245.345153,
+            "y": -65.740051,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 256.924857,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -490.690332
+                },
+                "radiusMm": 490.690332,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-af-s",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "s-american-flyer:703",
+      "article": "703",
+      "name": "Half Curve 15 Deqree 20\" Radius",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 490.690332,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 127,
+            "y": -16.71988,
+            "headingDeg": 345
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 128.462429,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -490.690332
+                },
+                "radiusMm": 490.690332,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-af-s",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "s-american-flyer:720A/722A/668/678",
+      "article": "720A/722A/668/678",
+      "name": "Left Switch 20\" Radius 30 Degree",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 254,
+        "radiusMm": 490.690332,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 245.345153,
+            "y": 65.740051,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 256.924857,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 490.690332
+                },
+                "radiusMm": 490.690332,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-af-s",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "s-american-flyer:720A/722A/669/679",
+      "article": "720A/722A/669/679",
+      "name": "Right Switch 20\" Radius 30 Degree",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 254,
+        "radiusMm": 490.690332,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 245.345153,
+            "y": -65.740051,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 256.924857,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -490.690332
+                },
+                "radiusMm": 490.690332,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-af-s",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "s-american-flyer:725",
+      "article": "725",
+      "name": "90 Degree Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 254,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 127,
+            "y": 127,
+            "headingDeg": 90
+          },
+          {
+            "id": "d",
+            "x": 127,
+            "y": -127,
+            "headingDeg": 270
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 254,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 127,
+                  "y": 127
+                },
+                "end": {
+                  "x": 127,
+                  "y": -127
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-af-s",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "s-american-flyer:706",
+      "article": "706",
+      "name": "Electric Uncoupler",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 254
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "UNCOUPLER"
+      },
+      "src": "src-xtp-af-s",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "s-american-flyer:730",
+      "article": "730",
+      "name": "Bumper",
+      "kind": "BUFFER",
+      "parametric": {
+        "lengthMm": 254
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "a",
+            "lengthMm": 254,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-af-s",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "s-american-flyer:728",
+      "article": "728",
+      "name": "Rerailer",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 254
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "externalRefs": {
+        "altVariant": "748"
+      },
+      "src": "src-xtp-af-s",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

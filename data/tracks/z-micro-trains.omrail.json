@@ -1,0 +1,1160 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "z-micro-trains",
+  "name": "Z – Micro-Trains Micro-Track (Code 55, Bettung)",
+  "maker": "Micro-Trains Line",
+  "scale": "Z",
+  "scaleRatio": 220,
+  "gaugeMm": 6.5,
+  "powerSystem": "2L-DC",
+  "standard": "NMRA",
+  "railCode": 55,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 1.4,
+  "buildHeightMm": 4.5,
+  "ballast": {
+    "integrated": true,
+    "heightMm": 2.5,
+    "widthMm": 18
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Integrierte Micro-Trains-Micro-Track-Bettungsverbinder",
+  "features": [
+    "Amerikanisches Spur-Z-Bettungsgleissystem (1:220, 6,5 mm, Code 55) mit Steckbettung",
+    "Flexgleis 317,5 mm, Stückgleise, Radien und Weichen"
+  ],
+  "sources": {
+    "src-xtp-mtl-z": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei Z-Micro-Trains",
+      "date": "2026-12-22",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "Z-Micro-Trains.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "z-micro-trains:990-40-901",
+      "article": "990-40-901",
+      "name": "Flex Track 317.5mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 317.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 317.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 317.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 317.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-902",
+      "article": "990-40-902",
+      "name": "Straight 110mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 110.000009
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-917",
+      "article": "990-40-917",
+      "name": "Straight 220mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 219.999992
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 219.999992,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 219.999992,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 219.999992,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-906",
+      "article": "990-40-906",
+      "name": "Uncoupler Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 110.000009
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "UNCOUPLER"
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-905",
+      "article": "990-40-905",
+      "name": "Straight Feeder Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 110.000009
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-904",
+      "article": "990-40-904",
+      "name": "Curved 195mm 45d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 194.999991,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 137.885805,
+            "y": -57.114186,
+            "headingDeg": 315
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 153.152635,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -194.999991
+                },
+                "radiusMm": 194.999991,
+                "startDeg": 90,
+                "sweepDeg": -45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-903",
+      "article": "990-40-903",
+      "name": "Curved 195mm 30d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 194.999991,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 97.500008,
+            "y": -26.125043,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 102.101757,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -194.999991
+                },
+                "radiusMm": 194.999991,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-913",
+      "article": "990-40-913",
+      "name": "Curved 220mm 45d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 219.999992,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 155.563494,
+            "y": -64.436498,
+            "headingDeg": 315
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 172.78759,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -219.999992
+                },
+                "radiusMm": 219.999992,
+                "startDeg": 90,
+                "sweepDeg": -45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-912",
+      "article": "990-40-912",
+      "name": "Curved 490mm 13d",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 490.000011,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.226018,
+            "y": -12.558674,
+            "headingDeg": 347
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111.177476,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -490.000011
+                },
+                "radiusMm": 490.000011,
+                "startDeg": 90,
+                "sweepDeg": -13
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-914",
+      "article": "990-40-914",
+      "name": "Left Remote Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 110.000009,
+        "radiusMm": 490.000011,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 110.226018,
+            "y": 12.558674,
+            "headingDeg": 13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 111.177476,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 490.000011
+                },
+                "radiusMm": 490.000011,
+                "startDeg": -90,
+                "sweepDeg": 13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "z-micro-trains:990-40-915"
+    },
+    {
+      "id": "z-micro-trains:990-40-915",
+      "article": "990-40-915",
+      "name": "Right Remote Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 110.000009,
+        "radiusMm": 490.000011,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 110.226018,
+            "y": -12.558674,
+            "headingDeg": 347
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 111.177476,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -490.000011
+                },
+                "radiusMm": 490.000011,
+                "startDeg": 90,
+                "sweepDeg": -13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "z-micro-trains:990-40-914"
+    },
+    {
+      "id": "z-micro-trains:990-40-910",
+      "article": "990-40-910",
+      "name": "Left Manual Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 110.000009,
+        "radiusMm": 489.9914,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 110.226018,
+            "y": 12.558674,
+            "headingDeg": 13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 111.175522,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 489.9914
+                },
+                "radiusMm": 489.9914,
+                "startDeg": -90,
+                "sweepDeg": 13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "z-micro-trains:990-40-911"
+    },
+    {
+      "id": "z-micro-trains:990-40-911",
+      "article": "990-40-911",
+      "name": "Right Manual Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 110.000009,
+        "radiusMm": 489.9914,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 110.226018,
+            "y": -12.558674,
+            "headingDeg": 347
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 111.175522,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -489.9914
+                },
+                "radiusMm": 489.9914,
+                "startDeg": 90,
+                "sweepDeg": -13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "z-micro-trains:990-40-910"
+    },
+    {
+      "id": "z-micro-trains:990-40-950",
+      "article": "990-40-950",
+      "name": "Girder Bridge (Black) 110mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 110.000009
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-951",
+      "article": "990-40-951",
+      "name": "Girder Bridge (Gray) 110mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 110.000009
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-952",
+      "article": "990-40-952",
+      "name": "Girder Bridge (UP) 110mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 110.000009
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-953",
+      "article": "990-40-953",
+      "name": "Girder Bridge (CSX) 110mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 110.000009
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-954",
+      "article": "990-40-954",
+      "name": "Girder Bridge (Santa Fe) 110mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 110.000009
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-micro-trains:990-40-957",
+      "article": "990-40-957",
+      "name": "Girder Bridge (Rock Island) 110mm",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 110.000009
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110.000009,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110.000009,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-mtl-z",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

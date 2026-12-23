@@ -2532,11 +2532,11 @@ test("Multi-Gauge Phase 1: connection gauge, compatibility, scale, and powerSyst
   });
   assert.ok(r7.errors.some((e) => e.code === "E_CONNECTION_GAUGE_MISMATCH"));
 
-  // 8. h0-compatibility.omrail.json contains complete 861 pairs across all 42 H0/H0e/H0m/H0n3/H0f catalogs
+  // 8. h0-compatibility.omrail.json contains complete 946 pairs across all 44 H0/H0e/H0m/H0n3/H0f catalogs
   const compatDoc = JSON.parse(
     fs.readFileSync(path.join(REPO_ROOT, "data", "tracks", "h0-compatibility.omrail.json"), "utf8")
   ) as { pairs: Array<{ systemA: string; systemB: string; gaugeMm?: number; compatibility: string; reasons?: string[] }> };
-  assert.equal(compatDoc.pairs.length, 861);
+  assert.equal(compatDoc.pairs.length, 946);
   const findPair = (a: string, b: string) =>
     compatDoc.pairs.find(
       (p) => (p.systemA === a && p.systemB === b) || (p.systemA === b && p.systemB === a)

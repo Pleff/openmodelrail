@@ -1,0 +1,368 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "h0n3-micro-engineering",
+  "name": "H0n3 – Micro Engineering Code 70",
+  "maker": "Micro Engineering",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 10.5,
+  "gaugeDesignation": "H0n3",
+  "powerSystem": "2L-DC",
+  "standard": "NMRA",
+  "railCode": 70,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 1.78,
+  "buildHeightMm": 3,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Micro Engineering Schienenverbinder Code 70",
+  "features": [
+    "Amerikanische 3-Fuß-Schmalspur in H0 (1:87, Spurweite 10,5 mm)",
+    "Neusilber-Vollprofil Code 70 (1,78 mm) ohne integrierte Bettung"
+  ],
+  "sources": {
+    "src-xtp-me-hon3": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei HOn3-MicroEngineering",
+      "date": "2026-12-22",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "HOn3-MicroEngineering.xtp"
+    },
+    "src-me-hon3": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Micro Engineering HOn3 Code 70 Flextrack (11-102)",
+      "maker": "Micro Engineering",
+      "date": "2026-12-22",
+      "url": "https://microengineering.com"
+    }
+  },
+  "items": [
+    {
+      "id": "h0n3-micro-engineering:11-102",
+      "article": "11-102",
+      "name": "Flexgleis Code 70 Holzschwellen (914,4 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 914.4
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 914.4,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 914.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 914.4,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 914.4,
+        "minRadiusMm": 381
+      },
+      "sleeper": {
+        "material": "WOOD"
+      },
+      "src": "src-me-hon3",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0n3-micro-engineering:15-105",
+      "article": "15-105",
+      "name": "#6 Left-hand Turnout",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 191.385469,
+        "radiusMm": 602.218023,
+        "angleDeg": 9.527
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 191.385469,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 185.965211,
+            "y": 21.026298,
+            "headingDeg": 9.527
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 191.385469,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 10.49782,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 10.49782,
+                  "y": 0
+                },
+                "end": {
+                  "x": 191.385469,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 187.48604,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 10.49782,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 10.498607,
+                  "y": 602.218023
+                },
+                "radiusMm": 602.218023,
+                "startDeg": -90.000076,
+                "sweepDeg": 9.527152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 110.173923,
+                  "y": 8.306095
+                },
+                "end": {
+                  "x": 185.965211,
+                  "y": 21.026298
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-hon3",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0n3-micro-engineering:15-106"
+    },
+    {
+      "id": "h0n3-micro-engineering:15-106",
+      "article": "15-106",
+      "name": "#6 Right-hand Turnout",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 191.385469,
+        "radiusMm": 602.218023,
+        "angleDeg": 9.527
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 191.385469,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 185.965211,
+            "y": -21.026298,
+            "headingDeg": 350.473
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 191.385469,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 10.49782,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 10.49782,
+                  "y": 0
+                },
+                "end": {
+                  "x": 191.385469,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 187.487573,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 10.49782,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 10.495432,
+                  "y": -602.218023
+                },
+                "radiusMm": 602.218023,
+                "startDeg": 89.999924,
+                "sweepDeg": -9.527152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 110.172324,
+                  "y": -8.306359
+                },
+                "end": {
+                  "x": 185.965211,
+                  "y": -21.026298
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-me-hon3",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0n3-micro-engineering:15-105"
+    }
+  ]
+}

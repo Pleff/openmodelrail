@@ -1,0 +1,3560 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "n-atlas-code55",
+  "name": "N – Atlas Code 55",
+  "maker": "Atlas",
+  "scale": "N",
+  "scaleRatio": 160,
+  "gaugeMm": 9,
+  "powerSystem": "2L-DC",
+  "standard": "NMRA",
+  "railCode": 55,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 1.4,
+  "buildHeightMm": 2.9,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Atlas 2090 Schienenverbinder Code 55 (Spur N)",
+  "features": [
+    "Vorbildnahes US-Spur-N-Gleissystem (NMRA Code 55, 1,4 mm Profilhöhe) ohne Bettung",
+    "Breites Programm an Kreuzungen (11,25°–90°) sowie #5-, #7- und #10-Weichen"
+  ],
+  "sources": {
+    "src-xtp-atlas-n55": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei N-atlasn55",
+      "date": "2026-12-22",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "N-atlasn55.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "n-atlas-code55:2040",
+      "article": "2040",
+      "name": "11 1/4 Degree Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 162.560005,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 162.56,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.56177,
+            "y": 15.856941,
+            "headingDeg": 168.75
+          },
+          {
+            "id": "d",
+            "x": 160.99823,
+            "y": -15.856941,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 162.560005,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.56177,
+                  "y": 15.856941
+                },
+                "end": {
+                  "x": 160.99823,
+                  "y": -15.856941
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 162.56,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 162.56,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2041",
+      "article": "2041",
+      "name": "22 1/2 Degree Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 180.975012,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 174.087053,
+            "y": 34.628074,
+            "headingDeg": 22.5
+          },
+          {
+            "id": "c",
+            "x": 180.975,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "d",
+            "x": 6.887947,
+            "y": -34.628074,
+            "headingDeg": 202.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "b",
+            "to": "d",
+            "lengthMm": 180.975012,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 174.087053,
+                  "y": 34.628074
+                },
+                "end": {
+                  "x": 6.887947,
+                  "y": -34.628074
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 180.975,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180.975,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2042",
+      "article": "2042",
+      "name": "30 Degree Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 152.39999,
+        "angleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 142.19113,
+            "y": 38.1,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 152.4,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "d",
+            "x": 10.20887,
+            "y": -38.1,
+            "headingDeg": 210
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "b",
+            "to": "d",
+            "lengthMm": 152.39999,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 142.19113,
+                  "y": 38.1
+                },
+                "end": {
+                  "x": 10.20887,
+                  "y": -38.1
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 152.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2043",
+      "article": "2043",
+      "name": "45 Degree Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 101.600033,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 86.721036,
+            "y": 35.921036,
+            "headingDeg": 45
+          },
+          {
+            "id": "c",
+            "x": 101.6,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "d",
+            "x": 14.878964,
+            "y": -35.921036,
+            "headingDeg": 225
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "b",
+            "to": "d",
+            "lengthMm": 101.600033,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 86.721036,
+                  "y": 35.921036
+                },
+                "end": {
+                  "x": 14.878964,
+                  "y": -35.921036
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 101.6,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 101.6,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2044",
+      "article": "2044",
+      "name": "60 Degree Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 152.39999,
+        "angleDeg": 60
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 114.3,
+            "y": 65.99113,
+            "headingDeg": 60
+          },
+          {
+            "id": "c",
+            "x": 152.4,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "d",
+            "x": 38.1,
+            "y": -65.99113,
+            "headingDeg": 240
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "b",
+            "to": "d",
+            "lengthMm": 152.39999,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 114.3,
+                  "y": 65.99113
+                },
+                "end": {
+                  "x": 38.1,
+                  "y": -65.99113
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 152.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2045",
+      "article": "2045",
+      "name": "90 Degree Short Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 38.1,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 19.05,
+            "y": 19.05,
+            "headingDeg": 90
+          },
+          {
+            "id": "c",
+            "x": 38.1,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "d",
+            "x": 19.05,
+            "y": -19.05,
+            "headingDeg": 270
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "b",
+            "to": "d",
+            "lengthMm": 38.1,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 19.05,
+                  "y": 19.05
+                },
+                "end": {
+                  "x": 19.05,
+                  "y": -19.05
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 38.1,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 38.1,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2095",
+      "article": "2095",
+      "name": "90 Degree Long Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 152.4,
+        "angleDeg": 90
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 76.2,
+            "y": 76.2,
+            "headingDeg": 90
+          },
+          {
+            "id": "c",
+            "x": 152.4,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "d",
+            "x": 76.2,
+            "y": -76.2,
+            "headingDeg": 270
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "b",
+            "to": "d",
+            "lengthMm": 152.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 76.2,
+                  "y": 76.2
+                },
+                "end": {
+                  "x": 76.2,
+                  "y": -76.2
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 152.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2050",
+      "article": "2050",
+      "name": "#5 LH Switch",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 152.4,
+        "radiusMm": 645.97788,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 152.4,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 152.4,
+            "y": 15.875,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 152.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 8.96874,
+                  "y": 0
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 153.554504,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 8.969604,
+                  "y": 645.97788
+                },
+                "radiusMm": 645.97788,
+                "startDeg": -90.000076,
+                "sweepDeg": 11.250152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 134.994477,
+                  "y": 12.412451
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": 15.875
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "n-atlas-code55:2051"
+    },
+    {
+      "id": "n-atlas-code55:2051",
+      "article": "2051",
+      "name": "#5 RH Switch",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 152.4,
+        "radiusMm": 645.97788,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 152.4,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 152.4,
+            "y": -15.875,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 152.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 8.96874,
+                  "y": 0
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 153.556154,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 8.966175,
+                  "y": -645.97788
+                },
+                "radiusMm": 645.97788,
+                "startDeg": 89.999924,
+                "sweepDeg": -11.250152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 134.992729,
+                  "y": -12.412785
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": -15.875
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "n-atlas-code55:2050"
+    },
+    {
+      "id": "n-atlas-code55:2052",
+      "article": "2052",
+      "name": "#7 LH Switch",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 152.4,
+        "radiusMm": 461.673905,
+        "angleDeg": 8.181818
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 152.4,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 152.4,
+            "y": 15.875,
+            "headingDeg": 8.181818
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 152.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 8.96874,
+                  "y": 0
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 153.423205,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 8.96935,
+                  "y": 461.673905
+                },
+                "radiusMm": 461.673905,
+                "startDeg": -90.000076,
+                "sweepDeg": 8.18197
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 74.672952,
+                  "y": 4.69933
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": 15.875
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "n-atlas-code55:2053"
+    },
+    {
+      "id": "n-atlas-code55:2053",
+      "article": "2053",
+      "name": "#7 RH Switch",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 152.4,
+        "radiusMm": 461.673905,
+        "angleDeg": 8.181818
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 152.4,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 152.4,
+            "y": -15.875,
+            "headingDeg": 351.818182
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 152.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 8.96874,
+                  "y": 0
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 153.424355,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 8.966911,
+                  "y": -461.673905
+                },
+                "radiusMm": 461.673905,
+                "startDeg": 89.999924,
+                "sweepDeg": -8.18197
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 74.671775,
+                  "y": -4.699436
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": -15.875
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "n-atlas-code55:2052"
+    },
+    {
+      "id": "n-atlas-code55:2056",
+      "article": "2056",
+      "name": "#2.5 Wye",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "parametric": {
+        "lengthMm": 165.1,
+        "radiusMm": 735.118291,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 165.1,
+            "y": 15.875,
+            "headingDeg": 11.25
+          },
+          {
+            "id": "c",
+            "x": 165.1,
+            "y": -15.875,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 166.198076,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 12.889281,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 12.890246,
+                  "y": 735.118291
+                },
+                "radiusMm": 735.118291,
+                "startDeg": -90.000076,
+                "sweepDeg": 11.250152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 156.305666,
+                  "y": 14.125282
+                },
+                "end": {
+                  "x": 165.1,
+                  "y": 15.875
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 166.199963,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 12.889281,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 12.886334,
+                  "y": -735.118291
+                },
+                "radiusMm": 735.118291,
+                "startDeg": 89.999924,
+                "sweepDeg": -11.250152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 156.303667,
+                  "y": -14.125663
+                },
+                "end": {
+                  "x": 165.1,
+                  "y": -15.875
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2057",
+      "article": "2057",
+      "name": "#3.5 WYE  Switch",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "parametric": {
+        "lengthMm": 127,
+        "radiusMm": 563.002227,
+        "angleDeg": 16.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 127,
+            "y": 11.1252,
+            "headingDeg": 8.1
+          },
+          {
+            "id": "c",
+            "x": 127,
+            "y": -11.1252,
+            "headingDeg": 351.9
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 127.654908,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 8.969477,
+                  "y": 563.002227
+                },
+                "radiusMm": 563.002227,
+                "startDeg": -90.000076,
+                "sweepDeg": 8.100152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 88.297924,
+                  "y": 5.616808
+                },
+                "end": {
+                  "x": 127,
+                  "y": 11.1252
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 127.656358,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 8.966505,
+                  "y": -563.002227
+                },
+                "radiusMm": 563.002227,
+                "startDeg": 89.999924,
+                "sweepDeg": -8.100152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 88.29643,
+                  "y": -5.617019
+                },
+                "end": {
+                  "x": 127,
+                  "y": -11.1252
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2054",
+      "article": "2054",
+      "name": "#10 LH Switch",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 203.2,
+        "radiusMm": 723.775616,
+        "angleDeg": 5.739175
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 203.2,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 203.2,
+            "y": 15.875,
+            "headingDeg": 5.739175
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 203.2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 8.96874,
+                  "y": 0
+                },
+                "end": {
+                  "x": 203.2,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 203.935078,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 8.969705,
+                  "y": 723.775616
+                },
+                "radiusMm": 723.775616,
+                "startDeg": -90.000076,
+                "sweepDeg": 5.739327
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 81.348279,
+                  "y": 3.628073
+                },
+                "end": {
+                  "x": 203.2,
+                  "y": 15.875
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "n-atlas-code55:2055"
+    },
+    {
+      "id": "n-atlas-code55:2055",
+      "article": "2055",
+      "name": "#10 RH Switch",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 203.2,
+        "radiusMm": 723.775616,
+        "angleDeg": 5.739175
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 203.2,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 203.2,
+            "y": -15.875,
+            "headingDeg": 354.260825
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 203.2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 8.96874,
+                  "y": 0
+                },
+                "end": {
+                  "x": 203.2,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 203.936975,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 8.96587,
+                  "y": -723.775616
+                },
+                "radiusMm": 723.775616,
+                "startDeg": 89.999924,
+                "sweepDeg": -5.739327
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 81.346354,
+                  "y": -3.628265
+                },
+                "end": {
+                  "x": 203.2,
+                  "y": -15.875
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "n-atlas-code55:2054"
+    },
+    {
+      "id": "n-atlas-code55:2058",
+      "article": "2058",
+      "name": "21.25/15 LH Switch",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "radiusMm": 348.548554,
+        "angleDeg": 31.000152,
+        "outerRadiusMm": 488.155209,
+        "outerAngleDeg": 22.500191
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 204.123341,
+            "y": 40.602662,
+            "headingDeg": 22.5
+          },
+          {
+            "id": "c",
+            "x": 196.229503,
+            "y": 54.419246,
+            "headingDeg": 31
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 209.697715,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 9.000109,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 9.001074,
+                  "y": 488.155209
+                },
+                "radiusMm": 488.155209,
+                "startDeg": -90.000115,
+                "sweepDeg": 22.500191
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 195.810583,
+                  "y": 37.158851
+                },
+                "end": {
+                  "x": 204.123341,
+                  "y": 40.602662
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 206.582217,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 9.000109,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 9.000566,
+                  "y": 348.548554
+                },
+                "radiusMm": 348.548554,
+                "startDeg": -90.000076,
+                "sweepDeg": 31.000152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 188.516739,
+                  "y": 49.784369
+                },
+                "end": {
+                  "x": 196.229503,
+                  "y": 54.419246
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "n-atlas-code55:2059"
+    },
+    {
+      "id": "n-atlas-code55:2059",
+      "article": "2059",
+      "name": "21.25/15 RH Switch",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "radiusMm": 348.548554,
+        "angleDeg": 31.000152,
+        "outerRadiusMm": 488.155209,
+        "outerAngleDeg": 22.500191
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 204.123341,
+            "y": -40.602662,
+            "headingDeg": 337.5
+          },
+          {
+            "id": "c",
+            "x": 196.229503,
+            "y": -54.419246,
+            "headingDeg": 329
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 209.698813,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 9.000109,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 8.998483,
+                  "y": -488.155209
+                },
+                "radiusMm": 488.155209,
+                "startDeg": 89.999963,
+                "sweepDeg": -22.500191
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 195.809189,
+                  "y": -37.159346
+                },
+                "end": {
+                  "x": 204.123341,
+                  "y": -40.602662
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 206.582882,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 9.000109,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 8.998712,
+                  "y": -348.548554
+                },
+                "radiusMm": 348.548554,
+                "startDeg": 89.999924,
+                "sweepDeg": -31.000152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 188.515677,
+                  "y": -49.784845
+                },
+                "end": {
+                  "x": 196.229503,
+                  "y": -54.419246
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "n-atlas-code55:2058"
+    },
+    {
+      "id": "n-atlas-code55:2001",
+      "article": "2001",
+      "name": "6in Rerailer",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 152.4
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 152.4,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 152.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2008",
+      "article": "2008",
+      "name": "3/4in Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 19.05
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 19.05,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 19.05,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 19.05,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2007",
+      "article": "2007",
+      "name": "1in Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 25.4
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 25.4,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 25.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 25.4,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2006",
+      "article": "2006",
+      "name": "1 1/4in Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 31.75
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 31.75,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 31.75,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 31.75,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2005",
+      "article": "2005",
+      "name": "2in Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 50.8
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 50.8,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 50.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 50.8,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2004",
+      "article": "2004",
+      "name": "3in Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 76.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 76.2,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 76.2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 76.2,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2003",
+      "article": "2003",
+      "name": "4 1/4in Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 107.95
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 107.95,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 107.95,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 107.95,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2002",
+      "article": "2002",
+      "name": "6in Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 152.4
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 152.4,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 152.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2010",
+      "article": "2010",
+      "name": "10R full section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 254,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 97.201584,
+            "y": -19.334607,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 99.745567,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -254
+                },
+                "radiusMm": 254,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2011",
+      "article": "2011",
+      "name": "10R half  section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 254,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 49.552936,
+            "y": -4.880534,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 49.872783,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -254
+                },
+                "radiusMm": 254,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2012",
+      "article": "2012",
+      "name": "11 1/4R full section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 285.75,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 109.351801,
+            "y": -21.751417,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.213763,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -285.75
+                },
+                "radiusMm": 285.75,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2013",
+      "article": "2013",
+      "name": "11 1/4R half section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 285.75,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 55.747056,
+            "y": -5.490616,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 56.106881,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -285.75
+                },
+                "radiusMm": 285.75,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2014",
+      "article": "2014",
+      "name": "12 1/2R full section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 317.5,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 121.501992,
+            "y": -24.168252,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 124.681958,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -317.5
+                },
+                "radiusMm": 317.5,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2015",
+      "article": "2015",
+      "name": "12 1/2R half section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 317.5,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 61.941177,
+            "y": -6.100674,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 62.340979,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -317.5
+                },
+                "radiusMm": 317.5,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2016",
+      "article": "2016",
+      "name": "13 3/4R full section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 349.25,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 133.652184,
+            "y": -26.585062,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 137.150154,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -349.25
+                },
+                "radiusMm": 349.25,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2017",
+      "article": "2017",
+      "name": "13 3/4R half section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 349.25,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 68.135297,
+            "y": -6.710731,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 68.575077,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -349.25
+                },
+                "radiusMm": 349.25,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2018",
+      "article": "2018",
+      "name": "15R full section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 381,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 145.802375,
+            "y": -29.001898,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 149.61835,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -381
+                },
+                "radiusMm": 381,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2019",
+      "article": "2019",
+      "name": "15R half section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 381,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 74.329417,
+            "y": -7.320813,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 74.809175,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -381
+                },
+                "radiusMm": 381,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2020",
+      "article": "2020",
+      "name": "16 1/4R full section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 412.75,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 157.952592,
+            "y": -31.418733,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 162.086546,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -412.75
+                },
+                "radiusMm": 412.75,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2021",
+      "article": "2021",
+      "name": "16 1/4R half section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 412.75,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 80.523537,
+            "y": -7.930871,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 81.043273,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -412.75
+                },
+                "radiusMm": 412.75,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2022",
+      "article": "2022",
+      "name": "17 1/2R full section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 444.5,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 170.102784,
+            "y": -33.835543,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 174.554742,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -444.5
+                },
+                "radiusMm": 444.5,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2023",
+      "article": "2023",
+      "name": "17 1/2R half section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 444.5,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 86.717657,
+            "y": -8.540953,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 87.277371,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -444.5
+                },
+                "radiusMm": 444.5,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2024",
+      "article": "2024",
+      "name": "18 3/4R full section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 476.25,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 182.252976,
+            "y": -36.252379,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 187.022938,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -476.25
+                },
+                "radiusMm": 476.25,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2025",
+      "article": "2025",
+      "name": "18 3/4R half section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 476.25,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 92.911778,
+            "y": -9.15101,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 93.511469,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -476.25
+                },
+                "radiusMm": 476.25,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2026",
+      "article": "2026",
+      "name": "20R full section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 508,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 194.403193,
+            "y": -38.669189,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 199.491134,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -508
+                },
+                "radiusMm": 508,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2027",
+      "article": "2027",
+      "name": "20R half section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 508,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 99.105872,
+            "y": -9.761068,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 99.745567,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -508
+                },
+                "radiusMm": 508,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2028",
+      "article": "2028",
+      "name": "21 1/4R full section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 539.75,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 206.553384,
+            "y": -41.086024,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 211.959329,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -539.75
+                },
+                "radiusMm": 539.75,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2029",
+      "article": "2029",
+      "name": "21 1/4R half section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 539.75,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.299993,
+            "y": -10.37115,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105.979665,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -539.75
+                },
+                "radiusMm": 539.75,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2030",
+      "article": "2030",
+      "name": "30.609R half section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 777.4686,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 151.676583,
+            "y": -14.938832,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 152.655603,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -777.4686
+                },
+                "radiusMm": 777.4686,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2031",
+      "article": "2031",
+      "name": "71R half section",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 1803.4,
+        "angleDeg": 8.1
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254.10127,
+            "y": -17.991328,
+            "headingDeg": 351.91
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254.949669,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1803.4
+                },
+                "radiusMm": 1803.4,
+                "startDeg": 90,
+                "sweepDeg": -8.1
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2070/71",
+      "article": "2070/71",
+      "name": "Through Truss Bridge 10in",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 254
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2080",
+      "article": "2080",
+      "name": "Single-Track Thru-Girder Bridge 6in",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 152.4
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 152.4,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 152.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-atlas-code55:2081",
+      "article": "2081",
+      "name": "Double-Track Thru-Girder Bridge 6in",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 152.4,
+        "angleDeg": 0
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 152.4,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0,
+            "y": -31.75,
+            "headingDeg": 180
+          },
+          {
+            "id": "d",
+            "x": 152.4,
+            "y": -31.75,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 152.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 152.4,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -31.75
+                },
+                "end": {
+                  "x": 152.4,
+                  "y": -31.75
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-n55",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

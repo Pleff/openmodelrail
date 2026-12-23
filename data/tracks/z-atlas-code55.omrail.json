@@ -1,0 +1,439 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "z-atlas-code55",
+  "name": "Z – Atlas Code 55",
+  "maker": "Atlas",
+  "scale": "Z",
+  "scaleRatio": 220,
+  "gaugeMm": 6.5,
+  "powerSystem": "2L-DC",
+  "standard": "NMRA",
+  "railCode": 55,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 1.4,
+  "buildHeightMm": 2.6,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Atlas Spur-Z Schienenverbinder Code 55",
+  "features": [
+    "Spur-Z-Gleissystem (1:220, 6,5 mm) mit Code-55-Neusilberprofil (1,4 mm) ohne Bettung",
+    "609,6-mm-Flexgleis, #6-Weichen und 19°-Kreuzung"
+  ],
+  "sources": {
+    "src-xtp-atlas-z55": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei Z-Atlas55",
+      "date": "2026-12-22",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "Z-Atlas55.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "z-atlas-code55:2810",
+      "article": "2810",
+      "name": "Super-Flex Track Code 55 (609,6 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 609.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 609.6,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 609.6,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 609.6,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 609.6,
+        "minRadiusMm": 145
+      },
+      "sleeper": {
+        "material": "WOOD"
+      },
+      "src": "src-xtp-atlas-z55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "z-atlas-code55:2811",
+      "article": "2811",
+      "name": "#6 Left",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 105.83164,
+        "radiusMm": 327.678644,
+        "angleDeg": 9.527283
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.83164,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 105.83164,
+            "y": 12.08786,
+            "headingDeg": 9.527283
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105.83164,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 6.5024,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 6.5024,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.83164,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 106.713117,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 6.5024,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 6.502832,
+                  "y": 327.678644
+                },
+                "radiusMm": 327.678644,
+                "startDeg": -90.000076,
+                "sweepDeg": 9.527435
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 60.73968,
+                  "y": 4.519854
+                },
+                "end": {
+                  "x": 105.83164,
+                  "y": 12.08786
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-z55",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "z-atlas-code55:2812"
+    },
+    {
+      "id": "z-atlas-code55:2812",
+      "article": "2812",
+      "name": "#6 Right",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 105.83164,
+        "radiusMm": 327.678644,
+        "angleDeg": 9.527283
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 105.83164,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 105.83164,
+            "y": -12.08786,
+            "headingDeg": 350.472717
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 105.83164,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 6.5024,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 6.5024,
+                  "y": 0
+                },
+                "end": {
+                  "x": 105.83164,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 106.71392,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 6.5024,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 6.501105,
+                  "y": -327.678644
+                },
+                "radiusMm": 327.678644,
+                "startDeg": 89.999924,
+                "sweepDeg": -9.527435
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 60.738854,
+                  "y": -4.519921
+                },
+                "end": {
+                  "x": 105.83164,
+                  "y": -12.08786
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-atlas-z55",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "z-atlas-code55:2811"
+    },
+    {
+      "id": "z-atlas-code55:2813",
+      "article": "2813",
+      "name": "19d Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 72.894012,
+        "angleDeg": 19
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 72.894012,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.98567,
+            "y": 11.86594,
+            "headingDeg": 161
+          },
+          {
+            "id": "d",
+            "x": 70.908342,
+            "y": -11.86594,
+            "headingDeg": 341
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 72.894012,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 72.894012,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 72.894011,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.98567,
+                  "y": 11.86594
+                },
+                "end": {
+                  "x": 70.908342,
+                  "y": -11.86594
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-atlas-z55",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

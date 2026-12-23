@@ -4998,6 +4998,248 @@
       "src": "src-rokuhan-s037",
       "certainty": "CONFIRMED",
       "note": "Brückenlänge 130 mm, Einbauöffnung 138 mm, Außendurchmesser 170 mm, 15°-Teilung (bis 24 Anschlüsse)."
+    },
+    {
+      "id": "z-rokuhan:R006",
+      "article": "R006",
+      "name": "Elektrische Weiche links 13° (110 mm, R490)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 110,
+        "radiusMm": 490,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 110.226017,
+            "y": 12.558668,
+            "headingDeg": 13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 111.177473,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 490
+                },
+                "radiusMm": 490,
+                "startDeg": -90,
+                "sweepDeg": 13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-r039",
+      "certainty": "CONFIRMED",
+      "note": "Elektromagnetisch und von Hand stellbar; per Schraube zwischen stromführend (選択式) und nicht stromführend umschaltbar. Mit 110-mm-Passstück für den geraden Strang; mit Gegenbogen R490-13° ergibt sich 25 mm Gleisabstand.",
+      "mirrorRef": "z-rokuhan:R007"
+    },
+    {
+      "id": "z-rokuhan:R007",
+      "article": "R007",
+      "name": "Elektrische Weiche rechts 13° (110 mm, R490)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 110,
+        "radiusMm": 490,
+        "angleDeg": 13
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 110,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 110.226017,
+            "y": -12.558668,
+            "headingDeg": -13
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 110,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 110,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 111.177473,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -490
+                },
+                "radiusMm": 490,
+                "startDeg": 90,
+                "sweepDeg": -13
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "INSTALLED",
+        "driveAddresses": 1
+      },
+      "src": "src-turnout",
+      "certainty": "CONFIRMED",
+      "note": "Elektromagnetisch und von Hand stellbar; per Schraube zwischen stromführend (選択式) und nicht stromführend umschaltbar. Mit 110-mm-Passstück für den geraden Strang; mit Gegenbogen R490-13° ergibt sich 25 mm Gleisabstand.",
+      "mirrorRef": "z-rokuhan:R006"
+    },
+    {
+      "id": "z-rokuhan:R008",
+      "article": "R008",
+      "name": "Gerades Gleis mit Anschlussabdeckung (55 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 55
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 55,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 55,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 55,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-straight",
+      "certainty": "CONFIRMED"
     }
   ]
 }

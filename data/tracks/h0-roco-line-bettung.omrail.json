@@ -41,6 +41,14 @@
       "title": "Roco Line mit Bettung Gleisgeometrie (Spur H0, Code 83, 425xx)",
       "maker": "Roco / Modelleisenbahn GmbH",
       "url": "https://www.roco.cc/"
+    },
+    "src-xtp-roco83": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei HO-Roco HO Code 83",
+      "date": "2026-12-23",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "sf_HO-Roco_HO_Code_83.xtp"
     }
   },
   "items": [
@@ -2810,6 +2818,207 @@
         "replaces": "42549"
       },
       "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-roco-line-bettung:42543",
+      "article": "42543",
+      "name": "Dreiwegweiche asymmetrisch DWW15 (287,5 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 287.500009
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 229.999997,
+            "y": 30.799989,
+            "headingDeg": 15
+          },
+          {
+            "id": "c",
+            "x": 287.500009,
+            "y": -30.799989,
+            "headingDeg": 345
+          },
+          {
+            "id": "d",
+            "x": 287.500009,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 232.927589,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.475431,
+                  "y": 748.786082
+                },
+                "radiusMm": 748.786082,
+                "startDeg": -90.000076,
+                "sweepDeg": 15.000152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 210.276489,
+                  "y": 25.514524
+                },
+                "end": {
+                  "x": 229.999997,
+                  "y": 30.799989
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 287.500009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.47444,
+                  "y": 0
+                },
+                "end": {
+                  "x": 70.027952,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 70.027952,
+                  "y": 0
+                },
+                "end": {
+                  "x": 287.500009,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 290.384397,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.47444,
+                  "y": 0
+                },
+                "end": {
+                  "x": 70.027952,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 70.024854,
+                  "y": -778.764813
+                },
+                "radiusMm": 778.764813,
+                "startDeg": 89.999924,
+                "sweepDeg": -15.000152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 271.587013,
+                  "y": -26.53657
+                },
+                "end": {
+                  "x": 287.500009,
+                  "y": -30.799989
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-xtp-roco83",
       "certainty": "CONFIRMED"
     }
   ]

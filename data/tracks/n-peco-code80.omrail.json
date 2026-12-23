@@ -57,6 +57,22 @@
     "src-assumed": {
       "type": "ASSUMED",
       "title": "Assumed / approximated value (needs verification)"
+    },
+    "src-xtp-peco-n80": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei N-PecoCode80Streamline",
+      "date": "2026-12-23",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "sf_N-PecoCode80Streamline.xtp"
+    },
+    "src-xtp-peco-n55": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei pecon55.xtp (identische 10°-Geometrie)",
+      "date": "2026-12-23",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "gh_pecon55.xtp"
     }
   },
   "items": [
@@ -3306,6 +3322,789 @@
       "src": "src-derived",
       "certainty": "ASSUMED",
       "note": "Innenstrang R2 (263,5 mm, 33,75°), Außenstrang 22 mm Vorlauf + R3 (298,5 mm, 22,5°); Näherungsgeometrie aus Setrack-Parametern abgeleitet."
+    },
+    {
+      "id": "n-peco-code80:ST-20A",
+      "article": "ST-20A",
+      "name": "Setrack Bahnübergang (87 mm, ST-20A)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 87
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 87,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 87,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 87,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-peco-code80:ST-20B",
+      "article": "ST-20B",
+      "name": "Setrack Bahnübergang (87 mm, ST-20B)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 87
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 87,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 87,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 87,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-peco-code80:ST-21",
+      "article": "ST-21",
+      "name": "Setrack Bahnübergang (87 mm, ST-21)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 87
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 87,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 87,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 87,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-peco-code80:SL-384",
+      "article": "SL-384",
+      "name": "Entgleisungseinrichtung rechts (SL-384)",
+      "kind": "OTHER",
+      "parametric": {
+        "lengthMm": 85.725,
+        "radiusMm": 436.242841,
+        "angleDeg": 2.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 85.725,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 73.025,
+            "y": -2.38125,
+            "headingDeg": 357.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 85.725,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 8.96874,
+                  "y": 0
+                },
+                "end": {
+                  "x": 85.725,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 73.075087,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 8.967013,
+                  "y": -436.242841
+                },
+                "radiusMm": 436.242841,
+                "startDeg": 89.999924,
+                "sweepDeg": -2.500152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 27.997393,
+                  "y": -0.415282
+                },
+                "end": {
+                  "x": 73.025,
+                  "y": -2.38125
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-peco-n80",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-peco-code80:SL-385",
+      "article": "SL-385",
+      "name": "Entgleisungseinrichtung links (SL-385)",
+      "kind": "OTHER",
+      "parametric": {
+        "lengthMm": 85.725,
+        "radiusMm": 436.242841,
+        "angleDeg": 2.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 85.725,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 73.025,
+            "y": 2.38125,
+            "headingDeg": 2.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 85.725,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 8.96874,
+                  "y": 0
+                },
+                "end": {
+                  "x": 85.725,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 73.07396,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 8.96874,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 8.969324,
+                  "y": 436.242841
+                },
+                "radiusMm": 436.242841,
+                "startDeg": -90.000076,
+                "sweepDeg": 2.500152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 27.998522,
+                  "y": 0.415265
+                },
+                "end": {
+                  "x": 73.025,
+                  "y": 2.38125
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-peco-n80",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-peco-code80:NB-56F",
+      "article": "NB-56F",
+      "name": "Untersuchungsgrube (NB-56F)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 170.999988
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 170.999988,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 170.999988,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 170.999988,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-peco-n80",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-peco-code80:SL-394F",
+      "article": "SL-394F",
+      "name": "Kreuzung 10° Insulfrog (SL-394F)",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 153.999997,
+        "angleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 153.999997,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.169772,
+            "y": 13.370789,
+            "headingDeg": 170
+          },
+          {
+            "id": "d",
+            "x": 152.830225,
+            "y": -13.370789,
+            "headingDeg": 350
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 153.999997,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 153.999997,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 154.000016,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.169772,
+                  "y": 13.370789
+                },
+                "end": {
+                  "x": 152.830225,
+                  "y": -13.370789
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-peco-n55",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-peco-code80:SL-390F",
+      "article": "SL-390F",
+      "name": "DKW 10° Insulfrog (SL-390F)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 153.999997,
+        "angleDeg": 10
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 153.999997,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 1.169772,
+            "y": 13.370789,
+            "headingDeg": 170
+          },
+          {
+            "id": "d",
+            "x": 152.830225,
+            "y": -13.370789,
+            "headingDeg": 350
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 153.999997,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 17.940706,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 17.940706,
+                  "y": 0
+                },
+                "end": {
+                  "x": 136.059291,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 136.059291,
+                  "y": 0
+                },
+                "end": {
+                  "x": 153.999997,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 154.000016,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 1.169772,
+                  "y": 13.370789
+                },
+                "end": {
+                  "x": 18.832982,
+                  "y": 10.256114
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 18.832982,
+                  "y": 10.256114
+                },
+                "end": {
+                  "x": 135.167014,
+                  "y": -10.256114
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 135.167014,
+                  "y": -10.256114
+                },
+                "end": {
+                  "x": 152.830225,
+                  "y": -13.370789
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 153.701786,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 17.940706,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 17.938013,
+                  "y": -675.069821
+                },
+                "radiusMm": 675.069821,
+                "startDeg": 89.999924,
+                "sweepDeg": -10.000152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 135.165303,
+                  "y": -10.256294
+                },
+                "end": {
+                  "x": 152.830225,
+                  "y": -13.370789
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "b",
+            "to": "c",
+            "lengthMm": 153.700131,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 153.999997,
+                  "y": 0
+                },
+                "end": {
+                  "x": 136.059291,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 136.06018,
+                  "y": 675.069668
+                },
+                "radiusMm": 675.069821,
+                "startDeg": -90.000076,
+                "sweepDeg": -10.000152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 18.832982,
+                  "y": 10.256114
+                },
+                "end": {
+                  "x": 1.169772,
+                  "y": 13.370789
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "b-c",
+            "name": "b to c",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-xtp-peco-n55",
+      "certainty": "CONFIRMED"
     }
   ]
 }

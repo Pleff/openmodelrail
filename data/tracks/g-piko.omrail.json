@@ -50,6 +50,14 @@
       "title": "PIKO G-Gleissystem Gleisgeometrie (Code 332, 352xx)",
       "maker": "PIKO Spielwaren GmbH",
       "url": "https://www.piko-shop.de/"
+    },
+    "src-xtp-piko-g": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei G-Piko",
+      "date": "2026-12-23",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "sf_G-Piko.xtp"
     }
   },
   "items": [
@@ -1476,6 +1484,394 @@
       },
       "src": "src-piko-g",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "g-piko:35224",
+      "article": "35224",
+      "name": "Bogenweiche links G-BWL (R3 / R5)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "radiusMm": 921.539991,
+        "angleDeg": 52.5,
+        "outerRadiusMm": 1243.079988,
+        "outerAngleDeg": 37.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 731.106844,
+            "y": 360.542002,
+            "headingDeg": 52.5
+          },
+          {
+            "id": "c",
+            "x": 756.739152,
+            "y": 256.878328,
+            "headingDeg": 37.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 844.405119,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 921.539991
+                },
+                "radiusMm": 921.539991,
+                "startDeg": -90,
+                "sweepDeg": 52.5
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 813.59395,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1243.079988
+                },
+                "radiusMm": 1243.079988,
+                "startDeg": -90,
+                "sweepDeg": 37.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p0"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-piko-g",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "g-piko:35225"
+    },
+    {
+      "id": "g-piko:35225",
+      "article": "35225",
+      "name": "Bogenweiche rechts G-BWR (R3 / R5)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "radiusMm": 921.539991,
+        "angleDeg": 52.5,
+        "outerRadiusMm": 1243.079988,
+        "outerAngleDeg": 37.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 756.739152,
+            "y": -256.878328,
+            "headingDeg": 322.5
+          },
+          {
+            "id": "c",
+            "x": 731.106844,
+            "y": -360.542002,
+            "headingDeg": 307.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 844.405119,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -921.539991
+                },
+                "radiusMm": 921.539991,
+                "startDeg": 90,
+                "sweepDeg": -52.5
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 813.59395,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1243.079988
+                },
+                "radiusMm": 1243.079988,
+                "startDeg": 90,
+                "sweepDeg": -37.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p0"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-piko-g",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "g-piko:35224"
+    },
+    {
+      "id": "g-piko:35228",
+      "article": "35228",
+      "name": "Weiche links G-WLR3 (R3 22,5°)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 417.689995,
+        "radiusMm": 921.539991,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 417.689995,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 352.658096,
+            "y": 70.148044,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 417.689995,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 417.689995,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 361.887908,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 921.539991
+                },
+                "radiusMm": 921.539991,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-piko-g",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "g-piko:35229"
+    },
+    {
+      "id": "g-piko:35229",
+      "article": "35229",
+      "name": "Weiche rechts G-WRR3 (R3 22,5°)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 417.689995,
+        "radiusMm": 921.539991,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 417.689995,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 352.658096,
+            "y": -70.148044,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 417.689995,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 417.689995,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 361.887908,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -921.539991
+                },
+                "radiusMm": 921.539991,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-piko-g",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "g-piko:35228"
     }
   ]
 }

@@ -3506,6 +3506,109 @@
       "src": "src-fl-9150",
       "certainty": "ASSUMED",
       "note": "Brückenlänge 165 mm, Außendurchmesser 222 mm, Einbaumaß ca. 205 mm; Teilung 7,5° (bis 48 Abgänge) analog zur 9152."
+    },
+    {
+      "id": "n-fleischmann-piccolo:9151",
+      "article": "9151",
+      "name": "Drehscheiben-Übergangsgleis (28,5 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 28.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 28.5,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 28.5,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 28.5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-forum",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "n-fleischmann-piccolo:9119",
+      "article": "9119",
+      "name": "Flexgleis Zahnradbahn (222 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 222
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 222,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 222,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 222,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 222,
+        "minRadiusMm": 192
+      },
+      "sleeper": {
+        "material": "WOOD"
+      },
+      "src": "src-forum",
+      "certainty": "CONFIRMED"
     }
   ]
 }

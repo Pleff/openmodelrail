@@ -52,6 +52,14 @@
       "title": "Roco TT-Gleissystem (ehem. kuehn-modell, Code 70 / 1,8 mm, 4080xxx)",
       "maker": "Roco / Modelleisenbahn GmbH",
       "url": "https://www.roco.cc/"
+    },
+    "src-xtp-tt-roco": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei TT-Roco",
+      "date": "2026-12-23",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "sf_TT-Roco.xtp"
     }
   },
   "items": [
@@ -1278,6 +1286,222 @@
       },
       "src": "src-roco",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "tt-roco:4080460",
+      "article": "4080460",
+      "name": "Bogenweiche links BWL (R1 321 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "radiusMm": 320.999993,
+        "angleDeg": 30,
+        "outerRadiusMm": 320.999993,
+        "outerAngleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 204.499997,
+            "y": 43.005858,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 160.500009,
+            "y": 43.005858,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 212.075191,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 43.999988,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 43.999988,
+                  "y": 320.999993
+                },
+                "radiusMm": 320.999993,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 168.075203,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 320.999993
+                },
+                "radiusMm": 320.999993,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-tt-roco",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "tt-roco:4080461"
+    },
+    {
+      "id": "tt-roco:4080461",
+      "article": "4080461",
+      "name": "Bogenweiche rechts BWR (R1 321 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "radiusMm": 320.999993,
+        "angleDeg": 30,
+        "outerRadiusMm": 320.999993,
+        "outerAngleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 204.499997,
+            "y": -43.005858,
+            "headingDeg": 330
+          },
+          {
+            "id": "c",
+            "x": 160.500009,
+            "y": -43.005858,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 212.075191,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 43.999988,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 43.999988,
+                  "y": -320.999993
+                },
+                "radiusMm": 320.999993,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 168.075203,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -320.999993
+                },
+                "radiusMm": 320.999993,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-tt-roco",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "tt-roco:4080460"
     }
   ]
 }

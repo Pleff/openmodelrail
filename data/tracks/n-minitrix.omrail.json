@@ -4785,6 +4785,602 @@
       "src": "src-trix-66540",
       "certainty": "CONFIRMED",
       "note": "Außenmaß 220 × 300 mm, Ausschnitt 205 × 285 mm, Einbautiefe 36 mm, Bühnenlänge 170 mm, 7 Positionen im Minitrix-Gleisabstand 33,6 mm."
+    },
+    {
+      "id": "n-minitrix:14959",
+      "article": "14959",
+      "name": "Doppelkreuzungsweiche 15° Hand (129,8 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 129.8,
+        "angleDeg": 15,
+        "slipRadiusMm": 362.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 129.8,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 2.211414,
+            "y": -16.797356,
+            "headingDeg": 195
+          },
+          {
+            "id": "d",
+            "x": 127.588586,
+            "y": 16.797356,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 129.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 129.8,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 129.8,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.211414,
+                  "y": -16.797356
+                },
+                "end": {
+                  "x": 127.588586,
+                  "y": 16.797356
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 129.254067,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 17.162804,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 17.162804,
+                  "y": 362.6
+                },
+                "radiusMm": 362.6,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 111.01059,
+                  "y": 12.355295
+                },
+                "end": {
+                  "x": 127.588586,
+                  "y": 16.797356
+                }
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 129.254067,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 2.211414,
+                  "y": -16.797356
+                },
+                "end": {
+                  "x": 18.78941,
+                  "y": -12.355295
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 112.637196,
+                  "y": -362.6
+                },
+                "radiusMm": 362.6,
+                "startDeg": 105,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 112.637196,
+                  "y": 0
+                },
+                "end": {
+                  "x": 129.8,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge 129,8 mm, 15°; Bogen laut Hersteller R4 (362,6 mm) + 2 × 14903 – die Bögen beginnen also mit kurzen Geraden. Elektromagnetisch; im Betrieb zwei Stellungen (gerade / abzweigend), eine Zubehöradresse."
+    },
+    {
+      "id": "n-minitrix:14978",
+      "article": "14978",
+      "name": "Doppelkreuzungsweiche 30° Hand (104,2 mm)",
+      "kind": "DOUBLE_SLIP",
+      "parametric": {
+        "lengthMm": 104.2,
+        "angleDeg": 30,
+        "slipRadiusMm": 194.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 104.2,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 6.980076,
+            "y": -26.05,
+            "headingDeg": 210
+          },
+          {
+            "id": "d",
+            "x": 97.219924,
+            "y": 26.05,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 104.2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 104.2,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 104.2,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 6.980076,
+                  "y": -26.05
+                },
+                "end": {
+                  "x": 97.219924,
+                  "y": 26.05
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 101.808466,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 194.439847
+                },
+                "radiusMm": 194.439847,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p3",
+            "from": "c",
+            "to": "b",
+            "lengthMm": 101.808466,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 104.2,
+                  "y": -194.439847
+                },
+                "radiusMm": 194.439847,
+                "startDeg": 120,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight (both routes)",
+            "activePaths": [
+              "p0",
+              "p1"
+            ]
+          },
+          {
+            "id": "curved",
+            "name": "Diverging (both slip routes)",
+            "activePaths": [
+              "p2",
+              "p3"
+            ]
+          },
+          {
+            "id": "a-b",
+            "name": "a to b",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "c-d",
+            "name": "c to d",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "a-d",
+            "name": "a to d",
+            "activePaths": [
+              "p2"
+            ]
+          },
+          {
+            "id": "c-b",
+            "name": "c to b",
+            "activePaths": [
+              "p3"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "note": "Länge 104,2 mm, 30°, Bogen R1 (Herstellerangabe). Elektromagnetisch; zwei Stellungen, eine Zubehöradresse."
+    },
+    {
+      "id": "n-minitrix:14964",
+      "article": "14964",
+      "name": "Weiche 15° links mit Antrieb (112,6 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 112.6,
+        "radiusMm": 362.6,
+        "angleDeg": 15,
+        "branchExtensionMm": 17.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 112.6,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 110.46171,
+            "y": 16.806983,
+            "headingDeg": 15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.6,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 112.6,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.128458,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 362.6
+                },
+                "radiusMm": 362.6,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 93.847786,
+                  "y": 12.355295
+                },
+                "end": {
+                  "x": 110.46171,
+                  "y": 16.806983
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1,
+        "drive": "INSTALLED"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "n-minitrix:14965"
+    },
+    {
+      "id": "n-minitrix:14965",
+      "article": "14965",
+      "name": "Weiche 15° rechts mit Antrieb (112,6 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 112.6,
+        "radiusMm": 362.6,
+        "angleDeg": 15,
+        "branchExtensionMm": 17.2
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 112.6,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 110.46171,
+            "y": -16.806983,
+            "headingDeg": -15
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 112.6,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 112.6,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 112.128458,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -362.6
+                },
+                "radiusMm": 362.6,
+                "startDeg": 90,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 93.847786,
+                  "y": -12.355295
+                },
+                "end": {
+                  "x": 110.46171,
+                  "y": -16.806983
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight / Main",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Diverging / Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "driveAddresses": 1,
+        "drive": "INSTALLED"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "n-minitrix:14964"
     }
   ]
 }

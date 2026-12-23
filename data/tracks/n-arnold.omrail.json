@@ -3181,6 +3181,60 @@
       "src": "src-arnold-tt",
       "certainty": "ASSUMED",
       "note": "Baugleich zur elektrischen Drehscheibe 6381 (Brücke 179 mm, Außendurchmesser 215 mm, 7,5°-Teilung), Handbetrieb."
+    },
+    {
+      "id": "n-arnold:1230",
+      "article": "1230",
+      "name": "Kontaktgleis (111 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 111
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 111,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 111,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 111,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "CONTACT"
+      },
+      "externalRefs": {
+        "hornbyArnold": "HN8028"
+      },
+      "src": "src-manufacturer",
+      "certainty": "CONFIRMED"
     }
   ]
 }

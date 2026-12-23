@@ -53,6 +53,22 @@
       "title": "PECO OO/HO Code 100 Setrack & Streamline Track Geometry",
       "maker": "Pritchard Patent Product Co. Ltd. (PECO)",
       "url": "https://peco-uk.com/"
+    },
+    "src-xtp-peco100-set": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei HO-Peco Code 100 Setrack",
+      "date": "2026-12-23",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "sf_HO-Peco-Code100Setrack.xtp"
+    },
+    "src-xtp-peco100-sl": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei HO-Peco Code 100 Streamline",
+      "date": "2026-12-23",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "sf_HO-Peco-Code100Streamline.xtp"
     }
   },
   "items": [
@@ -2752,6 +2768,785 @@
       },
       "note": "Manueller Drehscheiben-Bausatz (Brücke 305 mm, Einbaudurchmesser 309 mm, Außendurchmesser 327 mm, Tiefe 31 mm).",
       "src": "src-peco",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-peco-code100:ST-244",
+      "article": "ST-244",
+      "name": "Setrack Bogenweiche rechts R2/R3 (438 / 505 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "radiusMm": 437.999988,
+        "angleDeg": 33.75,
+        "outerRadiusMm": 437.999988,
+        "outerAngleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 234.61533,
+            "y": -33.340777,
+            "headingDeg": 337.5
+          },
+          {
+            "id": "c",
+            "x": 243.339772,
+            "y": -73.816312,
+            "headingDeg": 326.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 239.002186,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 66.999993,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 66.999993,
+                  "y": -437.999988
+                },
+                "radiusMm": 437.999988,
+                "startDeg": 90,
+                "sweepDeg": -22.5
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 258.00329,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -437.999988
+                },
+                "radiusMm": 437.999988,
+                "startDeg": 90,
+                "sweepDeg": -33.75
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-peco100-set",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-peco-code100:ST-245"
+    },
+    {
+      "id": "h0-peco-code100:ST-245",
+      "article": "ST-245",
+      "name": "Setrack Bogenweiche links R2/R3 (438 / 505 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "radiusMm": 437.999988,
+        "angleDeg": 33.75,
+        "outerRadiusMm": 437.999988,
+        "outerAngleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 234.61533,
+            "y": 33.340777,
+            "headingDeg": 22.5
+          },
+          {
+            "id": "c",
+            "x": 243.339772,
+            "y": 73.816312,
+            "headingDeg": 33.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 239.002186,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 66.999993,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 66.999993,
+                  "y": 437.999988
+                },
+                "radiusMm": 437.999988,
+                "startDeg": -90,
+                "sweepDeg": 22.5
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 258.00329,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 437.999988
+                },
+                "radiusMm": 437.999988,
+                "startDeg": -90,
+                "sweepDeg": 33.75
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-peco100-set",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-peco-code100:ST-244"
+    },
+    {
+      "id": "h0-peco-code100:SL-86",
+      "article": "SL-86",
+      "name": "Streamline Bogenweiche rechts (R 1524 / 762 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "radiusMm": 492.619462,
+        "angleDeg": 12.571261,
+        "outerRadiusMm": 1440.48259,
+        "outerAngleDeg": 8.661424
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 252.222,
+            "y": -21.082,
+            "headingDeg": 350.49
+          },
+          {
+            "id": "c",
+            "x": 245.909998,
+            "y": -45.5676,
+            "headingDeg": 339.64
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 253.437754,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 30.599431,
+                  "y": -0.049378
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 5.524398,
+                  "y": -1440.31368
+                },
+                "radiusMm": 1440.48259,
+                "startDeg": 89.002581,
+                "sweepDeg": -8.661424
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.427101,
+                  "y": -1524.137338
+                },
+                "radiusMm": 1524,
+                "startDeg": 80.680986,
+                "sweepDeg": -0.190986
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 251.895557,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 30.599431,
+                  "y": -0.049378
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 28.569361,
+                  "y": -492.664648
+                },
+                "radiusMm": 492.619462,
+                "startDeg": 89.763886,
+                "sweepDeg": -12.571261
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": -78.72824,
+                  "y": -907.700801
+                },
+                "radiusMm": 921.201485,
+                "startDeg": 76.407341,
+                "sweepDeg": -6.725371
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": -8.285582,
+                  "y": -730.542202
+                },
+                "radiusMm": 730.620002,
+                "startDeg": 70.038377,
+                "sweepDeg": -0.398377
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-peco100-sl",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-peco-code100:SL-87"
+    },
+    {
+      "id": "h0-peco-code100:SL-87",
+      "article": "SL-87",
+      "name": "Streamline Bogenweiche links (R 1524 / 762 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "radiusMm": 492.619462,
+        "angleDeg": 12.571261,
+        "outerRadiusMm": 1440.48259,
+        "outerAngleDeg": 8.661424
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 252.222,
+            "y": 21.082,
+            "headingDeg": 9.51
+          },
+          {
+            "id": "c",
+            "x": 245.909998,
+            "y": 45.5676,
+            "headingDeg": 20.36
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 253.437754,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 30.599431,
+                  "y": 0.049378
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 5.524398,
+                  "y": 1440.31368
+                },
+                "radiusMm": 1440.48259,
+                "startDeg": -89.002581,
+                "sweepDeg": 8.661424
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.427101,
+                  "y": 1524.137338
+                },
+                "radiusMm": 1524,
+                "startDeg": -80.680986,
+                "sweepDeg": 0.190986
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 251.895557,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 30.599431,
+                  "y": 0.049378
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 28.569361,
+                  "y": 492.664648
+                },
+                "radiusMm": 492.619462,
+                "startDeg": -89.763886,
+                "sweepDeg": 12.571261
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": -78.72824,
+                  "y": 907.700801
+                },
+                "radiusMm": 921.201485,
+                "startDeg": -76.40734,
+                "sweepDeg": 6.725371
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": -8.285582,
+                  "y": 730.542202
+                },
+                "radiusMm": 730.620002,
+                "startDeg": -70.038377,
+                "sweepDeg": 0.398377
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-peco100-sl",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-peco-code100:SL-86"
+    },
+    {
+      "id": "h0-peco-code100:SL-99",
+      "article": "SL-99",
+      "name": "Streamline Dreiwegweiche asymmetrisch (12°, 220 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 219.71
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 216.916,
+            "y": 25.589992,
+            "headingDeg": 12
+          },
+          {
+            "id": "c",
+            "x": 216.916,
+            "y": -25.589992,
+            "headingDeg": 348
+          },
+          {
+            "id": "d",
+            "x": 219.71,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 219.71,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 5.08,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 5.08,
+                  "y": 0
+                },
+                "end": {
+                  "x": 25.529997,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 25.529997,
+                  "y": 0
+                },
+                "end": {
+                  "x": 39.150011,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 39.150011,
+                  "y": 0
+                },
+                "end": {
+                  "x": 214.63,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 214.63,
+                  "y": 0
+                },
+                "end": {
+                  "x": 219.71,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 219.248066,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 5.08,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 5.08,
+                  "y": 0
+                },
+                "end": {
+                  "x": 25.529997,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 25.529997,
+                  "y": 0
+                },
+                "end": {
+                  "x": 39.150011,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 44.620485,
+                  "y": 506.711001
+                },
+                "radiusMm": 506.740541,
+                "startDeg": -90.618542,
+                "sweepDeg": 9.892934
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": -319.568068,
+                  "y": 2349.023445
+                },
+                "radiusMm": 2384.483242,
+                "startDeg": -79.223272,
+                "sweepDeg": 2.103032
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 211.946998,
+                  "y": 24.533809
+                },
+                "end": {
+                  "x": 216.916,
+                  "y": 25.589992
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 219.142839,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 5.08,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 5.08,
+                  "y": 0
+                },
+                "end": {
+                  "x": 25.529997,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 32.547712,
+                  "y": -613.571366
+                },
+                "radiusMm": 613.611498,
+                "startDeg": -269.344709,
+                "sweepDeg": -8.801153
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": -163.822685,
+                  "y": -1672.731046
+                },
+                "radiusMm": 1690.490167,
+                "startDeg": 80.352068,
+                "sweepDeg": -3.195314
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 211.946998,
+                  "y": -24.533809
+                },
+                "end": {
+                  "x": 216.916,
+                  "y": -25.589992
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "src": "src-xtp-peco100-sl",
       "certainty": "CONFIRMED"
     }
   ]

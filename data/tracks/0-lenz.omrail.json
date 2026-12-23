@@ -1418,6 +1418,351 @@
       "note": "Schienenbündiges Drehgleis ohne Grube (Bühne 500 mm, Außendurchmesser 586 mm, 11,25°-Teilung, max. 32 Abgänge).",
       "src": "src-lenz",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "0-lenz:45034",
+      "article": "45034",
+      "name": "Bogenweiche links R2 (1028,7 mm / 30° / 18,75°)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "0-lenz:45035",
+      "parametric": {
+        "radiusMm": 1028.7,
+        "angleDeg": 30,
+        "outerRadiusMm": 1663.45,
+        "outerAngleDeg": 18.75
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 534.698479,
+            "y": 88.279076,
+            "headingDeg": 18.75
+          },
+          {
+            "id": "c",
+            "x": 514.35,
+            "y": 137.819667,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 544.36274,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1663.45
+                },
+                "radiusMm": 1663.45,
+                "startDeg": -90,
+                "sweepDeg": 18.75
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 538.62606,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1028.7
+                },
+                "radiusMm": 1028.7,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Innenbogen R2 1028,7 mm (30°), Außenbogen 18,75° mit gemitteltem Radius 1663,45 mm (Lenz-Übergangsbogen 1786,89 → 1540,00 mm, Weichenwinkel 11,25°).",
+      "src": "src-lenz",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "0-lenz:45035",
+      "article": "45035",
+      "name": "Bogenweiche rechts R2 (1028,7 mm / 30° / 18,75°)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "0-lenz:45034",
+      "parametric": {
+        "radiusMm": 1028.7,
+        "angleDeg": 30,
+        "outerRadiusMm": 1663.45,
+        "outerAngleDeg": 18.75
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 534.698479,
+            "y": -88.279076,
+            "headingDeg": 341.25
+          },
+          {
+            "id": "c",
+            "x": 514.35,
+            "y": -137.819667,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 544.36274,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1663.45
+                },
+                "radiusMm": 1663.45,
+                "startDeg": 90,
+                "sweepDeg": -18.75
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 538.62606,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1028.7
+                },
+                "radiusMm": 1028.7,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Innenbogen R2 1028,7 mm (30°), Außenbogen 18,75° mit gemitteltem Radius 1663,45 mm (Lenz-Übergangsbogen 1786,89 → 1540,00 mm, Weichenwinkel 11,25°).",
+      "src": "src-lenz",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "0-lenz:45036",
+      "article": "45036",
+      "name": "Dreiwegweiche 11,25° (585,88 mm / R 1649,39 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 585.88,
+        "radiusMm": 1649.39,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 585.88,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 585.88,
+            "y": 84.225317,
+            "headingDeg": 11.25
+          },
+          {
+            "id": "d",
+            "x": 585.88,
+            "y": -84.225317,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 585.88,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 585.88,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 593.130968,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1649.39
+                },
+                "radiusMm": 1649.39,
+                "startDeg": -90,
+                "sweepDeg": 11.25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 321.780026,
+                  "y": 31.692566
+                },
+                "end": {
+                  "x": 585.88,
+                  "y": 84.225317
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 593.130968,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1649.39
+                },
+                "radiusMm": 1649.39,
+                "startDeg": 90,
+                "sweepDeg": -11.25
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 321.780026,
+                  "y": -31.692566
+                },
+                "end": {
+                  "x": 585.88,
+                  "y": -84.225317
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "note": "Symmetrische Dreiwegweiche mit R10 (1649,39 mm) und 11,25° Abzweigwinkel auf Baulänge 585,88 mm nach Lenz-Katalog abgeleitet.",
+      "src": "src-lenz",
+      "certainty": "ASSUMED"
     }
   ]
 }

@@ -1683,6 +1683,362 @@
       },
       "src": "src-weinert",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74601",
+      "article": "74601",
+      "name": "Innenbogenweiche links 8,6° (353 mm / R 1450 / 3605 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "h0-weinert-mein-gleis:74602",
+      "parametric": {
+        "radiusMm": 1450,
+        "angleDeg": 14.21,
+        "outerRadiusMm": 3605,
+        "outerAngleDeg": 5.61
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 352.412537,
+            "y": 17.266676,
+            "headingDeg": 5.61
+          },
+          {
+            "id": "c",
+            "x": 355.941044,
+            "y": 44.366345,
+            "headingDeg": 14.21
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 352.976261,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 3605
+                },
+                "radiusMm": 3605,
+                "startDeg": -90,
+                "sweepDeg": 5.61
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 359.616366,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1450
+                },
+                "radiusMm": 1450,
+                "startDeg": -90,
+                "sweepDeg": 14.21
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Bogenwinkel (außen 5,61° / innen 14,21°, Differenz 8,6°) aus Weinert-Radien (3605/1450 mm) und Nennlänge 353 mm abgeleitet.",
+      "src": "src-weinert",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74602",
+      "article": "74602",
+      "name": "Innenbogenweiche rechts 8,6° (353 mm / R 1450 / 3605 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "h0-weinert-mein-gleis:74601",
+      "parametric": {
+        "radiusMm": 1450,
+        "angleDeg": 14.21,
+        "outerRadiusMm": 3605,
+        "outerAngleDeg": 5.61
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 352.412537,
+            "y": -17.266676,
+            "headingDeg": 354.39
+          },
+          {
+            "id": "c",
+            "x": 355.941044,
+            "y": -44.366345,
+            "headingDeg": 345.79
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 352.976261,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -3605
+                },
+                "radiusMm": 3605,
+                "startDeg": 90,
+                "sweepDeg": -5.61
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 359.616366,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1450
+                },
+                "radiusMm": 1450,
+                "startDeg": 90,
+                "sweepDeg": -14.21
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Bogenwinkel (außen 5,61° / innen 14,21°, Differenz 8,6°) aus Weinert-Radien (3605/1450 mm) und Nennlänge 353 mm abgeleitet.",
+      "src": "src-weinert",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-weinert-mein-gleis:74631",
+      "article": "74631",
+      "name": "Zweiseitige Doppelweiche links-rechts 8,6° (476 mm / R 2180 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 476,
+        "radiusMm": 2180,
+        "angleDeg": 8.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 476,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 353,
+            "y": 28.596414,
+            "headingDeg": 8.6
+          },
+          {
+            "id": "d",
+            "x": 476,
+            "y": -28.596414,
+            "headingDeg": 351.4
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 476,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 476,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 354.534456,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 2180
+                },
+                "radiusMm": 2180,
+                "startDeg": -90,
+                "sweepDeg": 8.6
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 325.987049,
+                  "y": 24.511089
+                },
+                "end": {
+                  "x": 353,
+                  "y": 28.596414
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 477.534456,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 123,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 123,
+                  "y": -2180
+                },
+                "radiusMm": 2180,
+                "startDeg": 90,
+                "sweepDeg": -8.6
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 448.987049,
+                  "y": -24.511089
+                },
+                "end": {
+                  "x": 476,
+                  "y": -28.596414
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "note": "Versetzte Doppelweiche (123 mm Längsversatz = 476 - 353 mm) mit beidseitigem Zweigradius 2180 mm / 8,6° nach Weinert-Katalog abgeleitet.",
+      "src": "src-weinert",
+      "certainty": "ASSUMED"
     }
   ]
 }

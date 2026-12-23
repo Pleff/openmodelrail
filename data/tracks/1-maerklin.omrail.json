@@ -2363,6 +2363,208 @@
       "note": "Rechter Abzweig mit 143 mm Längsversatz gegenüber dem linken Abzweig abgeleitet.",
       "src": "src-maerklin-1",
       "certainty": "ASSUMED"
+    },
+    {
+      "id": "1-maerklin:59085",
+      "article": "59085",
+      "name": "Bogenweiche links R3/R4 30° (1394 / 1550 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "mirrorRef": "1-maerklin:59086",
+      "parametric": {
+        "radiusMm": 1394,
+        "angleDeg": 30,
+        "outerRadiusMm": 1550,
+        "outerAngleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 775,
+            "y": 207.660624,
+            "headingDeg": 30
+          },
+          {
+            "id": "c",
+            "x": 697,
+            "y": 186.760587,
+            "headingDeg": 30
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 811.578102,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1550
+                },
+                "radiusMm": 1550,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 729.896693,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1394
+                },
+                "radiusMm": 1394,
+                "startDeg": -90,
+                "sweepDeg": 30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "huebner": "H1097"
+      },
+      "note": "Innenbogen R3 (1394 mm, 30°) und Außenbogen R4 (1550 mm, 30°) aus Märklin-/Hübner-Katalogangaben abgeleitet.",
+      "src": "src-maerklin-1",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "1-maerklin:59086",
+      "article": "59086",
+      "name": "Bogenweiche rechts R3/R4 30° (1394 / 1550 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "mirrorRef": "1-maerklin:59085",
+      "parametric": {
+        "radiusMm": 1394,
+        "angleDeg": 30,
+        "outerRadiusMm": 1550,
+        "outerAngleDeg": 30
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 775,
+            "y": -207.660624,
+            "headingDeg": 330
+          },
+          {
+            "id": "c",
+            "x": 697,
+            "y": -186.760587,
+            "headingDeg": 330
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 811.578102,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1550
+                },
+                "radiusMm": 1550,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 729.896693,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1394
+                },
+                "radiusMm": 1394,
+                "startDeg": 90,
+                "sweepDeg": -30
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "externalRefs": {
+        "huebner": "H1098"
+      },
+      "note": "Innenbogen R3 (1394 mm, 30°) und Außenbogen R4 (1550 mm, 30°) aus Märklin-/Hübner-Katalogangaben abgeleitet.",
+      "src": "src-maerklin-1",
+      "certainty": "ASSUMED"
     }
   ]
 }

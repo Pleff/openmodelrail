@@ -555,6 +555,125 @@
       "src": "src-enigon-raily",
       "certainty": "ASSUMED",
       "note": "Stammgleis 217 mm, Radius 600 mm, Herzstückwinkel 9,5° laut Enigon/Raily. Interner Abzweigverlauf als Bogen R 600 mm mit gerader Verlängerung bis x = 217 mm angenähert."
+    },
+    {
+      "id": "h0n3-shinohara-code70:493",
+      "article": "493",
+      "name": "Y-Weiche #3 symmetrisch 18,92° (180 mm / R 1090 mm)",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "parametric": {
+        "lengthMm": 180,
+        "radiusMm": 1090,
+        "angleDeg": 18.92,
+        "branchExtensionMm": 0.860381
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180,
+            "y": 14.964773,
+            "headingDeg": 9.46
+          },
+          {
+            "id": "c",
+            "x": 180,
+            "y": -14.964773,
+            "headingDeg": 350.54
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180.828262,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1090
+                },
+                "radiusMm": 1090,
+                "startDeg": -90,
+                "sweepDeg": 9.46
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 179.151319,
+                  "y": 14.823361
+                },
+                "end": {
+                  "x": 180,
+                  "y": 14.964773
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 180.828262,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -1090
+                },
+                "radiusMm": 1090,
+                "startDeg": 90,
+                "sweepDeg": -9.46
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 179.151319,
+                  "y": -14.823361
+                },
+                "end": {
+                  "x": 180,
+                  "y": -14.964773
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "note": "Radius 1090 mm (43\") nach Scale Link, Gesamtwinkel 18,92° (#3) und Baulänge 180 mm abgeleitet.",
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED"
     }
   ]
 }

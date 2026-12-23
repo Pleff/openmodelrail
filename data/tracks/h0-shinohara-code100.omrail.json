@@ -2038,6 +2038,429 @@
       },
       "src": "src-enigon-raily",
       "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-shinohara-code100:108",
+      "article": "108",
+      "name": "Dreiwegweiche #6 asymmetrisch (308 mm / R 1200 / 500 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 308,
+        "radiusMm": 1200,
+        "branchRadiusMm": 500,
+        "angleDeg": 9.6
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 308,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 308,
+            "y": 35.05087,
+            "headingDeg": 9.6
+          },
+          {
+            "id": "d",
+            "x": 308,
+            "y": -27.690615,
+            "headingDeg": 351.8
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 308,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 308,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 310.471603,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 1200
+                },
+                "radiusMm": 1200,
+                "startDeg": -90,
+                "sweepDeg": 9.6
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 200.122496,
+                  "y": 16.804756
+                },
+                "end": {
+                  "x": 308,
+                  "y": 35.05087
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 309.862496,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 80,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 80,
+                  "y": -500
+                },
+                "radiusMm": 500,
+                "startDeg": 90,
+                "sweepDeg": -8.2
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 151.314467,
+                  "y": -5.111885
+                },
+                "end": {
+                  "x": 308,
+                  "y": -27.690615
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "POLARIZED",
+        "drive": "PREPARED",
+        "driveAddresses": 2
+      },
+      "note": "Asymmetrische Dreiwegweiche (#6, 308 mm, R 1200 mm / 9,6° links und R 500 mm / 8,2° rechts) mit 80 mm Zungenversatz aus Enigon/Raily-Kennwerten abgeleitet.",
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-shinohara-code100:191",
+      "article": "191",
+      "name": "Weiche #5 links 11,32° (254,8 mm / R 610,4 mm)",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 254.799998,
+        "radiusMm": 610.42997,
+        "angleDeg": 11.32334
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254.799998,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 254.799998,
+            "y": 35.59998,
+            "headingDeg": 11.32334
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254.799998,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254.799998,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 257.935102,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": 610.42997
+                },
+                "radiusMm": 610.42997,
+                "startDeg": -90,
+                "sweepDeg": 11.32334
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 136.355074,
+                  "y": 11.882171
+                },
+                "end": {
+                  "x": 254.799998,
+                  "y": 35.59998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED",
+      "mirrorRef": "h0-shinohara-code100:192",
+      "note": "Geometrie von der baugleichen Walthers/Shinohara Code-83-#5-Weiche (948-83015) abgeleitet."
+    },
+    {
+      "id": "h0-shinohara-code100:192",
+      "article": "192",
+      "name": "Weiche #5 rechts 11,32° (254,8 mm / R 610,4 mm)",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 254.799998,
+        "radiusMm": 610.42997,
+        "angleDeg": 11.32334
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 254.799998,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 254.799998,
+            "y": -35.59998,
+            "headingDeg": 348.67666
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 254.799998,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.49984,
+                  "y": 0
+                },
+                "end": {
+                  "x": 254.799998,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 257.935102,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.49984,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.49984,
+                  "y": -610.42997
+                },
+                "radiusMm": 610.42997,
+                "startDeg": 90,
+                "sweepDeg": -11.32334
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 136.355074,
+                  "y": -11.882171
+                },
+                "end": {
+                  "x": 254.799998,
+                  "y": -35.59998
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-enigon-raily",
+      "certainty": "ASSUMED",
+      "mirrorRef": "h0-shinohara-code100:191",
+      "note": "Geometrie von der baugleichen Walthers/Shinohara Code-83-#5-Weiche (948-83016) abgeleitet."
     }
   ]
 }

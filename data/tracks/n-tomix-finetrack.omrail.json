@@ -9909,6 +9909,306 @@
       "certainty": "CONFIRMED",
       "note": "Elektrisch (Antrieb im Bettungskörper), Herzstück polarisiert umgeschaltet (完全選択式); gerader Strang 140 mm, Abzweig R541 15°. Mit Gegenbogen C541-15 auf 37 mm Gleisabstand.",
       "mirrorRef": "n-tomix-finetrack:1215"
+    },
+    {
+      "id": "n-tomix-finetrack:1261",
+      "article": "1261",
+      "name": "Dreiwegweiche N-PRL541/280-15 (140 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 140,
+        "radiusMm": 541,
+        "branchRadiusMm": 280,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 140,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 140,
+            "y": 18.499882,
+            "headingDeg": 15
+          },
+          {
+            "id": "d",
+            "x": 140.021103,
+            "y": -18.434128,
+            "headingDeg": 345
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 140,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 140,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 142.013985,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 34.0948,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 34.0948,
+                  "y": 280
+                },
+                "radiusMm": 280,
+                "startDeg": -90,
+                "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 106.564133,
+                  "y": 9.540769
+                },
+                "end": {
+                  "x": 140,
+                  "y": 18.499882
+                }
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 141.633469,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": -541
+                },
+                "radiusMm": 541,
+                "startDeg": 90,
+                "sweepDeg": -15
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "note": "Rechtsabzweig R 541 mm / 15° und versetzter Linksabzweig R 280 mm / 15° (34,1 mm Längsversatz) auf das 140-mm- / 37-mm-Tomix-Raster abgeleitet.",
+      "src": "src-naming",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "n-tomix-finetrack:1262",
+      "article": "1262",
+      "name": "Dreiwegweiche N-PLR541/280-15 (140 mm)",
+      "kind": "THREE_WAY",
+      "parametric": {
+        "lengthMm": 140,
+        "radiusMm": 541,
+        "branchRadiusMm": 280,
+        "angleDeg": 15
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 140,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 140.021103,
+            "y": 18.434128,
+            "headingDeg": 15
+          },
+          {
+            "id": "d",
+            "x": 140,
+            "y": -18.499882,
+            "headingDeg": 345
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 140,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 140,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 141.633469,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0,
+                  "y": 541
+                },
+                "radiusMm": 541,
+                "startDeg": -90,
+                "sweepDeg": 15
+              }
+            ]
+          },
+          {
+            "id": "p2",
+            "from": "a",
+            "to": "d",
+            "lengthMm": 142.013985,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 34.0948,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 34.0948,
+                  "y": -280
+                },
+                "radiusMm": 280,
+                "startDeg": 90,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 106.564133,
+                  "y": -9.540769
+                },
+                "end": {
+                  "x": 140,
+                  "y": -18.499882
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p1"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p2"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "INSTALLED",
+        "driveAddresses": 2
+      },
+      "note": "Linksabzweig R 541 mm / 15° und versetzter Rechtsabzweig R 280 mm / 15° (34,1 mm Längsversatz) auf das 140-mm- / 37-mm-Tomix-Raster abgeleitet.",
+      "src": "src-naming",
+      "certainty": "ASSUMED"
     }
   ]
 }

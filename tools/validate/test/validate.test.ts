@@ -3262,3 +3262,24 @@ test("DQ-26: one prototype per construction, operator liveries stay on the model
     if (number !== "12383") assert.ok(unit.livery?.body, number);
   }
 });
+
+test("DQ-28: every traction unit has a prototype unless it is a documented exception", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  // Fictional railways, stage props and types without a usable source, see DQ-28
+  const open = new Set(("7500075 7510075 5560001 5570001 737110 737190 36873 39966 37809 39544 39546 " +
+    "721015 796804 796805 796884 796885 7370020 7370021 7370040 740004 740074").split(" "));
+  // Unpowered intermediate cars of ICE 1 and RAm TEE follow with the coaches
+  const cars = new Set("744202 744302 744502 7760013 7760014 12123 16941 15878 15941 12338".split(" "));
+  const seen = new Set<string>();
+  for (const name of ["h0-maerklin", "h0-roco", "h0-roco-ac", "n-fleischmann", "n-minitrix"]) {
+    for (const a of read("vehicles", name).articles) {
+      const missing = !a.prototypeRef && (a.units ?? []).some((u: any) =>
+        !u.prototypeRef && (u.kind !== "CAR") && u.traction !== "NONE");
+      if (!missing) continue;
+      assert.ok(open.has(a.article) || cars.has(a.article), `${a.id} has no prototype`);
+      seen.add(a.article);
+    }
+  }
+  assert.deepEqual([...open, ...cars].filter(n => !seen.has(n)), [], "exceptions that are no longer needed");
+});

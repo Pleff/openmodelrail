@@ -99,6 +99,14 @@ Bei der BR 120 die Ordnungsnummer prüfen: 001 bis 005 Vorserie, 101 bis 160 Ser
 
 Ein neues Vorbild nur bei belegtem technischem oder sichtbarem Unterschied anlegen. Betreiber, Nummer, Farbe, Länderpaket und Zulassungsgeschwindigkeit an der Einheit des Artikels erfassen. Bezeichnungen anderer Bahnen als Alias am Vorbild führen. [Regel und Grenzfälle](DQ-26.md#regel)
 
+## DQ-28 · Roco H0
+
+Stromsystem, Decoder und Sound stehen im Prospekt in der Zeile der Artikelnummer. Wechselstrom gehört in `h0-roco-ac`, alles andere in `h0-roco`. Bei Vectron-Loks die Stromabnehmer zählen: vier bedeuten Mehrsystem, zwei eine Lok für ein Stromsystem. Welches, muss der Prospekt oder die Nummerngruppe belegen. [Regeln](DQ-28.md#regeln)
+
+## Fehlende Vorbilder
+
+Fehlt beim Erfassen eines Triebfahrzeugs das Vorbild, wird es im selben Schritt angelegt. Voraussetzung sind eine Quelle für Bauart und Achsfolge und der Vergleich mit dem Bestand nach der Regel „ein Vorbild je Bauart“. Einzelne unbelegte Werte bleiben leer und stehen in der Notiz. Ohne Quelle für die Bauart kommt der Artikel mit Grund in die [Liste](DQ-28.md#weiter-ohne-vorbild) und in den Test.
+
 ## Decoder und Sound bei Fleischmann
 
 Nummern mit 7 an dritter Stelle haben einen Decoder, aber nicht immer Sound. Maßgeblich ist das [Lautsprechersymbol im Prospekt](DQ-27.md#regeln). Widerspricht der Aufpreis zur Analogversion, bleibt der Bestand unverändert.

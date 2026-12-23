@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.4",
+  "revision": "2026.12.23.5",
   "kind": "vehicle-catalog",
   "id": "n-fleischmann",
   "name": "N – Fleischmann Fahrzeuge (Neuheiten ab 2018)",
@@ -2781,6 +2781,24 @@
     "set-einzelartikel": {
       "type": "DERIVED",
       "title": "Länge je Einheit aus den einzeln erhältlichen Artikeln gleicher Bauart; bei gedruckter Setlänge stimmt die Summe überein"
+    },
+    "wp-dr-baureihe-e-19": {
+      "type": "OTHER",
+      "title": "Wikipedia – DR-Baureihe E 19, Version 267298059",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=267298059"
+    },
+    "wp-db-baureihe-716": {
+      "type": "OTHER",
+      "title": "Wikipedia – DB-Baureihe 716, Version 227499883",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=227499883"
+    },
+    "wp-lts-m62": {
+      "type": "OTHER",
+      "title": "Wikipedia – LTS M62, Version 272401858",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=272401858"
     }
   },
   "articles": [
@@ -3925,13 +3943,15 @@
             "decoder": "PREPARED",
             "interface": "NEM651"
           },
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "prototypeRef": "de-rail:e-19-0"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].prototypeRef": "wp-dr-baureihe-e-19"
       }
     },
     {
@@ -13542,6 +13562,7 @@
       "article": "7560049",
       "name": "E-Lok Doppeltraktion Re 10/10",
       "family": "flm-75x0049",
+      "setLengthMm": 217,
       "units": [
         {
           "kind": "LOCO",
@@ -13552,17 +13573,56 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 217,
           "digital": {
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "runningNumber": "11672",
+          "prototypeRef": "ch-at-rail:re-6-6",
+          "livery": {
+            "body": "#c41e22",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "stripe": "#e6e8eb",
+            "label": "SBB Verkehrsrot"
+          }
+        },
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "digital": {
+            "decoder": "PREPARED",
+            "interface": "Next18"
+          },
+          "minRadiusMm": 192,
+          "runningNumber": "11361",
+          "prototypeRef": "ch-at-rail:re-4-4-ii",
+          "livery": {
+            "body": "#c41e22",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "stripe": "#e6e8eb",
+            "label": "SBB Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].runningNumber": "fleischmann-neuheiten-2025",
+        "units[0].prototypeRef": "fleischmann-neuheiten-2025",
+        "units[0].livery": "fleischmann-neuheiten-2025",
+        "units[1].runningNumber": "fleischmann-neuheiten-2025",
+        "units[1].prototypeRef": "fleischmann-neuheiten-2025",
+        "units[1].livery": "fleischmann-neuheiten-2025",
+        "units[1].minRadiusMm": "flm-r1-symbol"
       }
     },
     {
@@ -14267,6 +14327,7 @@
       "article": "7570049",
       "name": "E-Lok Doppeltraktion Re 10/10",
       "family": "flm-75x0049",
+      "setLengthMm": 217,
       "units": [
         {
           "kind": "LOCO",
@@ -14277,7 +14338,6 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 217,
           "digital": {
             "decoder": "INSTALLED",
             "interface": "Next18",
@@ -14286,12 +14346,56 @@
             ],
             "sound": "INSTALLED"
           },
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "runningNumber": "11672",
+          "prototypeRef": "ch-at-rail:re-6-6",
+          "livery": {
+            "body": "#c41e22",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "stripe": "#e6e8eb",
+            "label": "SBB Verkehrsrot"
+          }
+        },
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "protocols": [
+              "DCC"
+            ],
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 192,
+          "runningNumber": "11361",
+          "prototypeRef": "ch-at-rail:re-4-4-ii",
+          "livery": {
+            "body": "#c41e22",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "stripe": "#e6e8eb",
+            "label": "SBB Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2025",
       "prov": {
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].runningNumber": "fleischmann-neuheiten-2025",
+        "units[0].prototypeRef": "fleischmann-neuheiten-2025",
+        "units[0].livery": "fleischmann-neuheiten-2025",
+        "units[1].runningNumber": "fleischmann-neuheiten-2025",
+        "units[1].prototypeRef": "fleischmann-neuheiten-2025",
+        "units[1].livery": "fleischmann-neuheiten-2025",
+        "units[1].minRadiusMm": "flm-r1-symbol"
       }
     },
     {
@@ -18678,12 +18782,14 @@
             "decoder": "PREPARED",
             "interface": "NEM651"
           },
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "prototypeRef": "rail-plus:mav-m62"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].prototypeRef": "wp-lts-m62"
       }
     },
     {
@@ -18713,12 +18819,14 @@
             ],
             "sound": "INSTALLED"
           },
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "prototypeRef": "rail-plus:mav-m62"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
       "prov": {
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].prototypeRef": "wp-lts-m62"
       }
     },
     {
@@ -26053,7 +26161,7 @@
             "VI"
           ],
           "lengthMm": 109,
-          "vmaxKmh": 200,
+          "vmaxKmh": 180,
           "lighting": {
             "technology": "LED"
           },
@@ -26061,13 +26169,17 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "prototypeRef": "rail-plus:ns-1600",
+          "runningNumber": "1931"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].prototypeRef": "fleischmann-neuheiten-2027",
+        "units[0].runningNumber": "fleischmann-neuheiten-2027"
       }
     },
     {
@@ -28666,7 +28778,7 @@
             "VI"
           ],
           "lengthMm": 109,
-          "vmaxKmh": 200,
+          "vmaxKmh": 180,
           "lighting": {
             "technology": "LED"
           },
@@ -28678,13 +28790,17 @@
             ],
             "sound": "INSTALLED"
           },
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "prototypeRef": "rail-plus:ns-1600",
+          "runningNumber": "1931"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].prototypeRef": "fleischmann-neuheiten-2027",
+        "units[0].runningNumber": "fleischmann-neuheiten-2027"
       }
     },
     {
@@ -52348,7 +52464,8 @@
             "interface": "NEM651"
           },
           "powered": true,
-          "name": "Zuglok Re 450"
+          "name": "Zuglok Re 450",
+          "prototypeRef": "ch-at-rail:re-450"
         },
         {
           "kind": "CAR",
@@ -52388,7 +52505,10 @@
           }
         }
       ],
-      "src": "fleischmann-neuheiten-2019"
+      "src": "fleischmann-neuheiten-2019",
+      "prov": {
+        "units[0].prototypeRef": "fleischmann-neuheiten-2019"
+      }
     },
     {
       "id": "n-fleischmann:814492",
@@ -52908,7 +53028,8 @@
           "lighting": {
             "technology": "LED"
           },
-          "powered": true
+          "powered": true,
+          "prototypeRef": "rail-plus:pt-2-3"
         },
         {
           "kind": "CAR",
@@ -52941,7 +53062,10 @@
           ]
         }
       ],
-      "src": "fleischmann-neuheiten-2019"
+      "src": "fleischmann-neuheiten-2019",
+      "prov": {
+        "units[0].prototypeRef": "fleischmann-neuheiten-2019"
+      }
     },
     {
       "id": "n-fleischmann:707086",
@@ -52969,7 +53093,8 @@
             ],
             "sound": "NONE"
           },
-          "powered": true
+          "powered": true,
+          "prototypeRef": "rail-plus:pt-2-3"
         },
         {
           "kind": "CAR",
@@ -53002,7 +53127,10 @@
           ]
         }
       ],
-      "src": "fleischmann-neuheiten-2019"
+      "src": "fleischmann-neuheiten-2019",
+      "prov": {
+        "units[0].prototypeRef": "fleischmann-neuheiten-2019"
+      }
     },
     {
       "id": "n-fleischmann:738905",
@@ -53027,10 +53155,14 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "powered": true
+          "powered": true,
+          "prototypeRef": "de-rail:br-147"
         }
       ],
-      "src": "fleischmann-neuheiten-2019"
+      "src": "fleischmann-neuheiten-2019",
+      "prov": {
+        "units[0].prototypeRef": "fleischmann-neuheiten-2019"
+      }
     },
     {
       "id": "n-fleischmann:738975",
@@ -53058,10 +53190,14 @@
             ],
             "sound": "INSTALLED"
           },
-          "powered": true
+          "powered": true,
+          "prototypeRef": "de-rail:br-147"
         }
       ],
-      "src": "fleischmann-neuheiten-2019"
+      "src": "fleischmann-neuheiten-2019",
+      "prov": {
+        "units[0].prototypeRef": "fleischmann-neuheiten-2019"
+      }
     },
     {
       "id": "n-fleischmann:739313",
@@ -54629,12 +54765,14 @@
           },
           "runningNumber": "147 002-0",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "prototypeRef": "de-rail:br-147"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].prototypeRef": "fleischmann-neuheiten-2022"
       }
     },
     {
@@ -54665,12 +54803,14 @@
           },
           "runningNumber": "147 002-0",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "prototypeRef": "de-rail:br-147"
         }
       ],
       "src": "fleischmann-neuheiten-2022",
       "prov": {
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].prototypeRef": "fleischmann-neuheiten-2022"
       }
     },
     {
@@ -55193,12 +55333,14 @@
             "sound": "INSTALLED"
           },
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "prototypeRef": "de-rail:br-716"
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].prototypeRef": "wp-db-baureihe-716"
       }
     },
     {
@@ -55508,12 +55650,14 @@
           },
           "runningNumber": "188 125-9",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "prototypeRef": "rail-plus:traxx-ms3"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].prototypeRef": "fleischmann-neuheiten-2027"
       }
     },
     {
@@ -55545,12 +55689,14 @@
           },
           "runningNumber": "188 125-9",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "prototypeRef": "rail-plus:traxx-ms3"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].prototypeRef": "fleischmann-neuheiten-2027"
       }
     },
     {
@@ -55641,6 +55787,7 @@
       "article": "7760017",
       "name": "4-tlg. Set: Messzug ICE-S (BR 410)",
       "family": "flm-77x0017",
+      "prototypeRef": "de-rail:ice-s",
       "setLengthMm": 588,
       "fixedConsist": true,
       "units": [
@@ -55705,7 +55852,8 @@
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "prototypeRef": "fleischmann-neuheiten-2027"
       }
     },
     {
@@ -55713,6 +55861,7 @@
       "article": "7770017",
       "name": "4-tlg. Set: Messzug ICE-S (BR 410)",
       "family": "flm-77x0017",
+      "prototypeRef": "de-rail:ice-s",
       "setLengthMm": 588,
       "fixedConsist": true,
       "units": [
@@ -55780,7 +55929,8 @@
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "prototypeRef": "fleischmann-neuheiten-2027"
       }
     },
     {
@@ -55809,12 +55959,14 @@
           },
           "runningNumber": "724 003-9",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "prototypeRef": "de-rail:br-724-003"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].prototypeRef": "fleischmann-neuheiten-2027"
       }
     },
     {
@@ -55846,12 +55998,14 @@
           },
           "runningNumber": "724 003-9",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "prototypeRef": "de-rail:br-724-003"
         }
       ],
       "src": "fleischmann-neuheiten-2027",
       "prov": {
-        "units[0].minRadiusMm": "flm-r1-symbol"
+        "units[0].minRadiusMm": "flm-r1-symbol",
+        "units[0].prototypeRef": "fleischmann-neuheiten-2027"
       }
     },
     {

@@ -4,9 +4,9 @@
 | --- | --- | --- |
 | A · Bestand | Erledigt | Bericht nach Änderungen wiederholen |
 | C/D · Bestehende Verweise | Vier Verweise offen | [DQ-24](DQ-24.md#offene-befunde) klären (721402, 721472, 746102, 7760004) |
-| B · Vorbilder | 294 Vorbilder, Ziel 250 erreicht | Fehlende Werte ergänzen und eine zweite Quelle je Vorbild suchen. Danach Wagenbauarten |
-| D · Zuordnung | Triebfahrzeuge weitgehend erledigt | [Restliste](OPEN_ISSUES.md#dq-22-bis-dq-24) mit neuen Belegen abarbeiten |
-| E · Artikelrecherche | [Fleischmann N und Minitrix ergänzt](DQ-27.md) | Roco H0 als Probelauf mit einem Prospekt, danach Piko N, Trix H0 und Märklin |
+| B · Vorbilder | 346 Vorbilder, Ziel 250 erreicht | Fehlende Werte ergänzen und eine zweite Quelle je Vorbild suchen. Danach Wagenbauarten |
+| D · Zuordnung | Triebfahrzeuge weitgehend erledigt | [Restliste](DQ-28.md#weiter-ohne-vorbild) mit neuen Belegen abarbeiten |
+| E · Artikelrecherche | [Fleischmann N und Minitrix](DQ-27.md) ergänzt, [Roco Neuheiten 2025](DQ-28.md) erfasst | Übrige Roco-Prospekte, danach Piko N, Trix H0 und Märklin |
 | F · Sets | Offen | DQ-02 aufarbeiten und weitere Sets über Namen ermitteln |
 | G · Wagen | Offen | Personenwagen und danach Güterwagen nach belegten Bauarten ergänzen |
 | E · Digitalfunktionen | [119 Artikel geprüft](DQ-DIGITAL-02.md) | 22 generische Beschriftungen belegen, 20 Sonderfälle prüfen und fehlende Funktionslisten separat ermitteln |

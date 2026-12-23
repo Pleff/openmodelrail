@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-28 · 23.12.2026
+
+[Probelauf Roco H0](DQ-28.md). 452 Artikel aus den Neuheiten 2025 in zwei neuen Katalogen für Gleich- und Wechselstrom. 52 fehlende Vorbilder angelegt, 279 der 281 Triebfahrzeuge verknüpft. Dazu 36 ältere Artikel nachgezogen, die Re 10/10 aufgeteilt, zwei ROBEL-Wagen auf Dieselantrieb berichtigt und die Höchstgeschwindigkeit der Lok 1931 korrigiert. 3.543 Artikel, 1.649 mit Verweis, 346 Vorbilder.
+
 ## DQ-27 · 23.12.2026
 
 [Lücken bei Fleischmann N und Minitrix](DQ-27.md). 212 Artikel ergänzt, sechs Falscheinträge entfernt, 469 Tastenbelegungen erfasst. Lesefehler bei Bahn, Epoche, Sets, Schnittstelle und Sound berichtigt. 3.091 Artikel, 1.334 mit Verweis, 294 Vorbilder.

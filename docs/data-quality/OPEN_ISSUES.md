@@ -1,8 +1,12 @@
 # Offene Befunde
 
+## DQ-28
+
+[DQ-28 abgeschlossen](DQ-28.md). Offen bleiben 21 [Triebfahrzeuge ohne Vorbild](DQ-28.md#weiter-ohne-vorbild) aus dem ganzen Bestand, zwei Startpackungen, zweite Quellen für die 52 neuen Vorbilder, [einzelne Angaben](DQ-28.md#offene-angaben) wie der Decoderort im ICE 3neo und die Farben der meisten Sonderlackierungen.
+
 ## DQ-27
 
-[DQ-27 abgeschlossen](DQ-27.md). Offen bleiben die [Restliste](DQ-27.md#restliste) mit den Startpackungen, 22 [neue Triebfahrzeuge ohne Vorbild](DQ-27.md#neue-triebfahrzeuge-ohne-vorbild), die [Widersprüche der Quellen](DQ-27.md#widersprüche-in-den-quellen) und falsch gelesene Bahnen bei Märklin H0.
+[DQ-27 abgeschlossen](DQ-27.md). Offen bleiben die [Restliste](DQ-27.md#restliste) mit den Startpackungen, die [Widersprüche der Quellen](DQ-27.md#widersprüche-in-den-quellen) und falsch gelesene Bahnen bei Märklin H0.
 
 ## DQ-04
 
@@ -90,31 +94,7 @@
 
 ## DQ-22 bis DQ-24
 
-[DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen. Diese zuvor offenen Triebfahrzeuge bleiben ohne Verweis.
-
-| Artikel | Grund |
-| --- | --- |
-| 36505 | BR V 61 ohne belegte Bauart |
-| 37480 | E 70.2 ohne ausreichende Vorbildquelle |
-| 37983 | Berkshire 3505, technische Quelle zur Bauart fehlt |
-| 37174 | V 142-23, Herkunft aus DB 211 oder 212 unklar |
-| 36646 | SNCB 17, TRAXX-Bauform nicht belegt |
-| 36647, 37809 | Fantasieausführung ohne eindeutige Bauart |
-| 36873, 39966 | Kein bestimmbares Vorbild |
-| 39698 | VT 92.5, Quelle mit technischen Daten fehlt |
-| 41981 | Beiwagen 998, jetzt als antriebsloser Wagen geführt |
-| 39543, 39544, 39545, 39546 | ROBEL-Gleiskraftwagen, Bauart nicht belegt |
-| 7370040 | Beilhack-Schneeschleuder, Ausführung nicht belegt |
-| 7560030 | E 19, Betriebsnummer und damit E 19.0 oder E 19.1 unbekannt |
-| 7560049, 7570049 | Re 10/10 aus Re 6/6 und Re 4/4 II ist als eine Einheit erfasst. Zuerst aufteilen |
-| 721015 | Lok 24 (RRF), Umbauausführung nicht belegt |
-| 725210, 725290 | M62 ohne Betreiberbeleg |
-| 737110, 737190 | Zahnradlokomotive ohne bestimmbares Vorbild |
-| 7560090, 7570090 | Lok 1931, Bauart nicht belegt |
-| 740004, 740074 | RENFE 591.3, Vorbildquelle fehlt |
-| 796804, 796805, 796884, 796885 | Schienenschleiflok ohne konkretes Vorbild |
-| 744202, 744302, 744502, 7760013, 7760014 | Antriebslose Ergänzungssets zum ICE 1. Regel festlegen |
-| 12346 | VT 54 der KVG ohne Vorbildquelle |
+[DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen. Die zuvor offenen Triebfahrzeuge sind in DQ-28 nachgezogen oder stehen dort mit [Grund](DQ-28.md#weiter-ohne-vorbild). 41981 (Beiwagen 998) ist jetzt als antriebsloser Wagen geführt.
 
 Weitere Punkte:
 

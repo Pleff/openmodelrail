@@ -1,0 +1,3693 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.23.1",
+  "kind": "vehicle-catalog",
+  "id": "h0-roco-ac",
+  "name": "H0 – Roco Fahrzeuge für Wechselstrom (Neuheiten 2025)",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Modelleisenbahn GmbH (Roco)",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "3L-AC",
+  "note": "Wechselstrom-Ausführungen (Mittelleiter) mit werkseitigem Decoder und Wagen mit Wechselstromradsätzen. Die Gleichstrom-Ausführungen stehen im Katalog h0-roco. Der Prospekt nennt kein Digitalprotokoll. Längen über Puffer, Epoche und Ausstattung laut Neuheitenprospekt des Herstellers. Ohne Handelspreise (CC0-1.0).",
+  "sources": {
+    "roco-neuheiten-2025": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Roco Neuheiten 2025",
+      "maker": "Roco",
+      "date": "2025-01-14",
+      "file": "20250114_ROCO_Neuheiten_2025.pdf"
+    },
+    "roco-gleise": {
+      "type": "DERIVED",
+      "kind": "CATALOG",
+      "title": "Symbol „Mindestbefahrbarer Radius“ beim Artikel; R2 = 358 mm und R3 = 419,6 mm nach der Zeichenerklärung in Roco Neuheiten 2025 S. 195",
+      "file": "20250114_ROCO_Neuheiten_2025.pdf"
+    },
+    "set-aufteilung": {
+      "type": "DERIVED",
+      "title": "Länge je Einheit aus der Setlänge gleichmäßig aufgeteilt"
+    },
+    "set-einzelartikel": {
+      "type": "DERIVED",
+      "title": "Länge je Einheit aus den einzeln erhältlichen Artikeln gleicher Bauart; bei gedruckter Setlänge stimmt die Summe überein"
+    },
+    "oebb-tfz1116": {
+      "type": "OTHER",
+      "title": "ÖBB-Triebfahrzeugdatenblatt 1116, Stand 26.11.2020: Schweiz-Ausrüstung nur 1116 201–223",
+      "url": "https://data.oebb.at/dam/jcr:1e0c5a41-5293-439a-bed9-4f160d8aa1da/tfz1116.pdf"
+    },
+    "wp-pkp-ok1": {
+      "type": "OTHER",
+      "title": "Wikipedia: PKP class Ok1",
+      "url": "https://en.wikipedia.org/wiki/PKP_class_Ok1"
+    },
+    "wp-siemens-vectron": {
+      "type": "OTHER",
+      "title": "Wikipedia – Siemens Vectron, Version 273311616",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=273311616"
+    },
+    "wp-kkstb-310": {
+      "type": "OTHER",
+      "title": "Wikipedia – KkStB 310, Version 272514373",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=272514373"
+    },
+    "roco-winter-2024": {
+      "type": "MANUFACTURER",
+      "kind": "CATALOG",
+      "title": "Roco Winterneuheiten 2024",
+      "maker": "Roco",
+      "date": "2024-10-31",
+      "file": "20241031_ROCO_Winterneuheiten_DE.pdf"
+    },
+    "wp-pkp-ty2": {
+      "type": "OTHER",
+      "title": "Wikipedia: PKP classes Ty2 and Ty42",
+      "url": "https://en.wikipedia.org/wiki/PKP_class_Ty2"
+    }
+  },
+  "articles": [
+    {
+      "id": "h0-roco-ac:78074",
+      "article": "78074",
+      "name": "Diesellokomotive 2143 010-3",
+      "family": "roco-70073",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "DIESEL",
+          "railways": [
+            "ÖBB"
+          ],
+          "eras": [
+            "IV",
+            "V"
+          ],
+          "runningNumber": "2143 010-3",
+          "prototypeRef": "ch-at-rail:rh-2143",
+          "lengthMm": 181,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:78078",
+      "article": "78078",
+      "name": "Dampflokomotive 77.14",
+      "family": "roco-70077",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "ÖBB"
+          ],
+          "eras": [
+            "III",
+            "IV"
+          ],
+          "prototypeRef": "ch-at-rail:kkstb-629",
+          "lengthMm": 153,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "RUNNING_GEAR"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:78112",
+      "article": "78112",
+      "name": "Dampflokomotive Ty2",
+      "family": "roco-70111",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "PKP"
+          ],
+          "eras": [
+            "III",
+            "IV"
+          ],
+          "prototypeRef": "de-rail:br-52",
+          "lengthMm": 265,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "wp-pkp-ty2",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:78818",
+      "article": "78818",
+      "name": "Diesellokomotive 108 001-9",
+      "family": "roco-70817",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "DIESEL",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "108 001-9",
+          "prototypeRef": "de-rail:br-108-dr",
+          "lengthMm": 164,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:79384",
+      "article": "79384",
+      "name": "Dampflokomotive Ok1-360",
+      "family": "roco-71383",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "PKP"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "Ok1-360",
+          "prototypeRef": "de-rail:br-38",
+          "lengthMm": 214,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "RUNNING_GEAR"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "wp-pkp-ok1",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:79388",
+      "article": "79388",
+      "name": "Dampflokomotive 38 3553",
+      "family": "roco-71387",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "runningNumber": "38 3553",
+          "prototypeRef": "de-rail:br-38",
+          "lengthMm": 214,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "RUNNING_GEAR"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:79398",
+      "article": "79398",
+      "name": "Dampflokomotive 38 2833",
+      "family": "roco-71397",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "III"
+          ],
+          "runningNumber": "38 2833",
+          "prototypeRef": "de-rail:br-38",
+          "lengthMm": 214,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "RUNNING_GEAR"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:79417",
+      "article": "79417",
+      "name": "Elektrolokomotive Re 420 257-8",
+      "family": "roco-71416",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB Cargo"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Re 420 257-8",
+          "prototypeRef": "ch-at-rail:re-4-4-ii",
+          "lengthMm": 177,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "ENGINE_ROOM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#bbcca5",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "Nachhaltige Entsorgung · Hellgrün"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].livery": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:5520003",
+      "article": "5520003",
+      "name": "5-tlg. Set: „Oberammergau“",
+      "family": "roco-55x0003",
+      "setLengthMm": 670,
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "169 005",
+          "prototypeRef": "de-rail:e-69-05",
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        },
+        {
+          "name": "E",
+          "kind": "CAR",
+          "category": "OPEN",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ]
+        },
+        {
+          "name": "Gs",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ]
+        },
+        {
+          "name": "F-z 120",
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ]
+        },
+        {
+          "name": "Rs",
+          "kind": "CAR",
+          "category": "FLAT",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ]
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-winter-2024",
+        "units[0].runningNumber": "roco-winter-2024",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:6220098",
+      "article": "6220098",
+      "name": "RE-Steuerwagen",
+      "family": "roco-62x0098",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 303,
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "NONE"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025"
+    },
+    {
+      "id": "h0-roco-ac:6220144",
+      "article": "6220144",
+      "name": "3-tlg. Set: Doppelstockwagen",
+      "family": "roco-62x0144",
+      "setLengthMm": 929,
+      "units": [
+        {
+          "name": "DABdpza",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED"
+          }
+        },
+        {
+          "name": "DBpza",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED"
+          }
+        },
+        {
+          "name": "DBpbzfa",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM",
+              "DESTINATION_DISPLAY"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "NONE"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025"
+    },
+    {
+      "id": "h0-roco-ac:6220145",
+      "article": "6220145",
+      "name": "2-tlg. Set: Doppelstockwagen",
+      "family": "roco-62x0145",
+      "units": [
+        {
+          "name": "DBpza",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 308,
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED"
+          }
+        },
+        {
+          "name": "DBpza",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 308,
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].lengthMm": "set-aufteilung"
+      }
+    },
+    {
+      "id": "h0-roco-ac:6220146",
+      "article": "6220146",
+      "name": "Doppelstockwagen 2. Klasse",
+      "family": "roco-62x0146",
+      "units": [
+        {
+          "name": "DBpza",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 308,
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025"
+    },
+    {
+      "id": "h0-roco-ac:6220147",
+      "article": "6220147",
+      "name": "4-tlg. Set: Doppelstockwagen",
+      "family": "roco-62x0147",
+      "setLengthMm": 1237,
+      "units": [
+        {
+          "name": "ABs",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DSB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM",
+              "DESTINATION_DISPLAY"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "NONE"
+          }
+        },
+        {
+          "name": "B",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DSB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED"
+          }
+        },
+        {
+          "name": "Bk",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DSB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED"
+          }
+        },
+        {
+          "name": "B",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DSB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025"
+    },
+    {
+      "id": "h0-roco-ac:6220148",
+      "article": "6220148",
+      "name": "4-tlg. Set: Doppelstockwagen",
+      "family": "roco-62x0148",
+      "setLengthMm": 1237,
+      "units": [
+        {
+          "name": "DABpbdzfa",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "CFL"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM",
+              "DESTINATION_DISPLAY"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          }
+        },
+        {
+          "name": "DBpza",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "CFL"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED"
+          }
+        },
+        {
+          "name": "DBpza",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "CFL"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED"
+          }
+        },
+        {
+          "name": "DABpza",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "CFL"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025"
+    },
+    {
+      "id": "h0-roco-ac:6220156",
+      "article": "6220156",
+      "name": "IC-Steuerwagen",
+      "family": "roco-62x0156",
+      "units": [
+        {
+          "name": "Bpmbdzf 296.3",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 303,
+          "lighting": {
+            "interior": "INSTALLED",
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "NONE"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025"
+    },
+    {
+      "id": "h0-roco-ac:7120008",
+      "article": "7120008",
+      "name": "Dampflokomotive 95 0045-5",
+      "family": "roco-71x0008",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "95 0045-5",
+          "prototypeRef": "de-rail:br-95-0",
+          "lengthMm": 174,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "RUNNING_GEAR"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7120013",
+      "article": "7120013",
+      "name": "Dampflokomotive 31001",
+      "family": "roco-71x0013",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "K.W.St.E."
+          ],
+          "eras": [
+            "I"
+          ],
+          "runningNumber": "31001",
+          "prototypeRef": "ch-at-rail:kkstb-310",
+          "lengthMm": 248,
+          "powered": true,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "wp-kkstb-310",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7120015",
+      "article": "7120015",
+      "name": "Dampflokomotive 10 001",
+      "family": "roco-71x0015",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "runningNumber": "10 001",
+          "prototypeRef": "de-rail:br-10",
+          "lengthMm": 305,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 419.6,
+          "livery": {
+            "body": "#6b1f2a",
+            "roof": "#17191d",
+            "chassis": "#1f2226",
+            "wheels": "#1f2226",
+            "stripe": "#c9ccd0",
+            "label": "Designstudie Rostrot mit Chromlinien"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].livery": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7120016",
+      "article": "7120016",
+      "name": "Dampflokomotive 50.685",
+      "family": "roco-71x0016",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "ÖBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "50.685",
+          "prototypeRef": "de-rail:br-50",
+          "lengthMm": 265,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7120017",
+      "article": "7120017",
+      "name": "Dampflokomotive 01 0529-6",
+      "family": "roco-71x0017",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "01 0529-6",
+          "prototypeRef": "de-rail:br-01-5-oel",
+          "lengthMm": 281,
+          "powered": true,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 419.6
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7120018",
+      "article": "7120018",
+      "name": "Dampflokomotive 043 364-9",
+      "family": "roco-71x0018",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "043 364-9",
+          "prototypeRef": "de-rail:br-44-db-oel",
+          "lengthMm": 260,
+          "powered": true,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7120019",
+      "article": "7120019",
+      "name": "Dampflokomotive 086 407-4",
+      "family": "roco-71x0019",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "086 407-4",
+          "prototypeRef": "de-rail:br-86",
+          "lengthMm": 160,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7120023",
+      "article": "7120023",
+      "name": "Dampflokomotive 35 1111-0",
+      "family": "roco-71x0023",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "35 1111-0",
+          "prototypeRef": "de-rail:br-35-1",
+          "lengthMm": 261,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7120027",
+      "article": "7120027",
+      "name": "Dampflokomotive 86 1617-9",
+      "family": "roco-71x0027",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "STEAM",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "86 1617-9",
+          "prototypeRef": "de-rail:br-86-uek",
+          "lengthMm": 160,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7320030",
+      "article": "7320030",
+      "name": "Diesellokomotive 335 230-9",
+      "family": "roco-73x0030",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "DIESEL",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "335 230-9",
+          "prototypeRef": "de-rail:koef-3",
+          "lengthMm": 90,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7320041",
+      "article": "7320041",
+      "name": "Diesellokomotive 218 445-5",
+      "family": "roco-73x0041",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "DIESEL",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "218 445-5",
+          "prototypeRef": "de-rail:br-218-4",
+          "lengthMm": 189,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7320058",
+      "article": "7320058",
+      "name": "Diesellokomotive V 300 005",
+      "family": "roco-73x0058",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "DIESEL",
+          "railways": [
+            "SBW"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "V 300 005",
+          "prototypeRef": "de-rail:v-300-starkenberger",
+          "lengthMm": 237,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7320059",
+      "article": "7320059",
+      "name": "Diesellokomotive 234 304-4",
+      "family": "roco-73x0059",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "DIESEL",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "234 304-4",
+          "prototypeRef": "de-rail:br-234",
+          "lengthMm": 237,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7320060",
+      "article": "7320060",
+      "name": "Diesellokomotive 118 210-4",
+      "family": "roco-73x0060",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "DIESEL",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "118 210-4",
+          "prototypeRef": "de-rail:v-180-6a",
+          "lengthMm": 224,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "ENGINE_ROOM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7320064",
+      "article": "7320064",
+      "name": "Diesellokomotive 2067.82",
+      "family": "roco-73x0064",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "DIESEL",
+          "railways": [
+            "ÖBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "2067.82",
+          "prototypeRef": "ch-at-rail:rh-2067",
+          "lengthMm": 120,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7320065",
+      "article": "7320065",
+      "name": "Diesellokomotive 2419",
+      "family": "roco-73x0065",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "DIESEL",
+          "railways": [
+            "NS"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "2419",
+          "prototypeRef": "rail-plus:ns-2400",
+          "lengthMm": 143,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7320069",
+      "article": "7320069",
+      "name": "Digital-Eisenbahndrehkran EDK 750",
+      "family": "roco-73x0069",
+      "units": [
+        {
+          "kind": "CAR",
+          "railways": [
+            "ÖBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 234,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "category": "MAINTENANCE",
+          "traction": "DIESEL",
+          "prototypeRef": "rail-plus:edk-750"
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7320072",
+      "article": "7320072",
+      "name": "Diesellokomotive 68540",
+      "family": "roco-73x0072",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "DIESEL",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV",
+            "V",
+            "VI"
+          ],
+          "runningNumber": "68540",
+          "prototypeRef": "rail-plus:a1aa1a-68500",
+          "lengthMm": 207,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520007",
+      "article": "7520007",
+      "name": "Elektrolokomotive Rc4 1305",
+      "family": "roco-75x0007",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "Green Cargo"
+          ],
+          "eras": [
+            "V",
+            "VI"
+          ],
+          "runningNumber": "Rc4 1305",
+          "prototypeRef": "rail-plus:sj-rc4",
+          "lengthMm": 179,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#3f9b3a",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "stripe": "#1f2226",
+            "label": "Green Cargo Grün"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].livery": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520030",
+      "article": "7520030",
+      "name": "Elektrolokomotive 420 268-5",
+      "family": "roco-75x0030",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SERSA"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "420 268-5",
+          "prototypeRef": "ch-at-rail:re-4-4-ii",
+          "lengthMm": 177,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "ENGINE_ROOM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#c8c8c8",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "stripe": "#af3844",
+            "label": "Rhomberg Sersa · Hellgrau/Rot/Orange"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].livery": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520036",
+      "article": "7520036",
+      "name": "Elektrolokomotive 1116 233-8 „Winter im Salzburger Land“",
+      "family": "roco-75x0036",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "ÖBB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "1116 233-8",
+          "prototypeRef": "rail-plus:es64u2",
+          "lengthMm": 221,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "oebb-tfz1116",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520055",
+      "article": "7520055",
+      "name": "Elektrolokomotive 193 400-9",
+      "family": "roco-75x0055",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SIEMENS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "193 400-9",
+          "prototypeRef": "de-rail:br-193",
+          "lengthMm": 218,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "wp-siemens-vectron",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520060",
+      "article": "7520060",
+      "name": "Elektrolokomotive 1144 078-3",
+      "family": "roco-75x0060",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "ÖBB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "1144 078-3",
+          "prototypeRef": "ch-at-rail:rh-1044",
+          "lengthMm": 185,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520061",
+      "article": "7520061",
+      "name": "Elektrolokomotive 372 001-8",
+      "family": "roco-75x0061",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "ČSD"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "372 001-8",
+          "prototypeRef": "rail-plus:skoda-80e",
+          "lengthMm": 193,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "ENGINE_ROOM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520066",
+      "article": "7520066",
+      "name": "Elektrolokomotive 143 130-3",
+      "family": "roco-75x0066",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "143 130-3",
+          "prototypeRef": "de-rail:br-143",
+          "lengthMm": 192,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520079",
+      "article": "7520079",
+      "name": "Elektrolokomotive 244 127-7",
+      "family": "roco-75x0079",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "244 127-7",
+          "prototypeRef": "de-rail:e-44",
+          "lengthMm": 176,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "ENGINE_ROOM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520098",
+      "article": "7520098",
+      "name": "Elektrolokomotive 185 061-5",
+      "family": "roco-75x0098",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "PRESS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "185 061-5",
+          "prototypeRef": "de-rail:br-185-1",
+          "lengthMm": 217,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520099",
+      "article": "7520099",
+      "name": "Elektrolokomotive 186 905-6",
+      "family": "roco-75x0099",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "Crossrail"
+          ],
+          "eras": [
+            "V",
+            "VI"
+          ],
+          "runningNumber": "186 905-6",
+          "prototypeRef": "rail-plus:br-186",
+          "lengthMm": 217,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520101",
+      "article": "7520101",
+      "name": "Elektrolokomotive Re 486 501-0",
+      "family": "roco-75x0101",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "BLS Cargo"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Re 486 501-0",
+          "prototypeRef": "rail-plus:br-186",
+          "lengthMm": 217,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520102",
+      "article": "7520102",
+      "name": "Elektrolokomotive 386 204-2",
+      "family": "roco-75x0102",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "REGIOJET"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "386 204-2",
+          "prototypeRef": "rail-plus:br-186",
+          "lengthMm": 217,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520104",
+      "article": "7520104",
+      "name": "Elektrolokomotive 1293 905-6",
+      "family": "roco-75x0104",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DPB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "1293 905-6",
+          "prototypeRef": "de-rail:br-193",
+          "lengthMm": 218,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520105",
+      "article": "7520105",
+      "name": "Elektrolokomotive Re 6/6 11673",
+      "family": "roco-75x0105",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB Cargo"
+          ],
+          "eras": [
+            "V",
+            "VI"
+          ],
+          "runningNumber": "11673",
+          "prototypeRef": "ch-at-rail:re-6-6",
+          "lengthMm": 222,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520106",
+      "article": "7520106",
+      "name": "Elektrolokomotive 155 006-0",
+      "family": "roco-75x0106",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "155 006-0",
+          "prototypeRef": "de-rail:br-250-dr",
+          "lengthMm": 225,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520107",
+      "article": "7520107",
+      "name": "Elektrolokomotive 193 451-2 „Alppiercer 3“",
+      "family": "roco-75x0107",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB Cargo International"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "193 451-2",
+          "prototypeRef": "de-rail:br-193-xload",
+          "lengthMm": 218,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520109",
+      "article": "7520109",
+      "name": "Elektrolokomotive 155 013-6",
+      "family": "roco-75x0109",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "155 013-6",
+          "prototypeRef": "de-rail:br-250-dr",
+          "lengthMm": 225,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520110",
+      "article": "7520110",
+      "name": "Elektrolokomotive Re 420 505-0",
+      "family": "roco-75x0110",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "Re 420 505-0",
+          "prototypeRef": "ch-at-rail:re-420-5",
+          "lengthMm": 171,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "ENGINE_ROOM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#214737",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "stripe": "#b9bec0",
+            "label": "SBB Tannengrün"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].livery": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520111",
+      "article": "7520111",
+      "name": "Elektrolokomotive E.432.012",
+      "family": "roco-75x0111",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "FS"
+          ],
+          "eras": [
+            "II",
+            "III"
+          ],
+          "runningNumber": "E.432.012",
+          "prototypeRef": "rail-plus:fs-e432",
+          "lengthMm": 160,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "ENGINE_ROOM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520112",
+      "article": "7520112",
+      "name": "Elektrolokomotive 101 139-4",
+      "family": "roco-75x0112",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "101 139-4",
+          "prototypeRef": "de-rail:br-101",
+          "lengthMm": 220,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520113",
+      "article": "7520113",
+      "name": "Elektrolokomotive 393 002-1",
+      "family": "roco-75x0113",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "ČD Cargo"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "393 002-1",
+          "prototypeRef": "rail-plus:cdc-393",
+          "lengthMm": 218,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#1f5fa8",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "stripe": "#e6e8eb",
+            "label": "ČD Cargo Blau"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].livery": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520115",
+      "article": "7520115",
+      "name": "Elektrolokomotive 151 018-9",
+      "family": "roco-75x0115",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "Lokomotion"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "151 018-9",
+          "prototypeRef": "de-rail:br-151",
+          "lengthMm": 224,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520116",
+      "article": "7520116",
+      "name": "Elektrolokomotive 151 051-0",
+      "family": "roco-75x0116",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "151 051-0",
+          "prototypeRef": "de-rail:br-151",
+          "lengthMm": 224,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520117",
+      "article": "7520117",
+      "name": "2-tlg. Set: Elektrolokomotive 1756 mit Containertragwagen",
+      "family": "roco-75x0117",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "STRUKTON RAIL"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "1756",
+          "prototypeRef": "rail-plus:ns-1700",
+          "lengthMm": 201,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        },
+        {
+          "name": "Containertragwagen",
+          "kind": "CAR",
+          "category": "FLAT",
+          "railways": [
+            "STRUKTON RAIL"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 226
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].lengthMm": "set-einzelartikel",
+        "units[1].lengthMm": "set-einzelartikel",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520118",
+      "article": "7520118",
+      "name": "Elektrolokomotive 1753",
+      "family": "roco-75x0118",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "NS"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "1753",
+          "prototypeRef": "rail-plus:ns-1700",
+          "lengthMm": 201,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520119",
+      "article": "7520119",
+      "name": "Elektrolokomotive 193 287-0",
+      "family": "roco-75x0119",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "Snälltåget"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "193 287-0",
+          "prototypeRef": "de-rail:br-193-ac",
+          "lengthMm": 218,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "wp-siemens-vectron",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520120",
+      "article": "7520120",
+      "name": "Elektrolokomotive 484 021-1",
+      "family": "roco-75x0120",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB Cargo"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "484 021-1",
+          "prototypeRef": "ch-at-rail:re-484",
+          "lengthMm": 217,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520121",
+      "article": "7520121",
+      "name": "Elektrolokomotive 1245.522",
+      "family": "roco-75x0121",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "ÖBB"
+          ],
+          "eras": [
+            "IV",
+            "V"
+          ],
+          "runningNumber": "1245.522",
+          "prototypeRef": "ch-at-rail:rh-1245",
+          "lengthMm": 149,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520124",
+      "article": "7520124",
+      "name": "Elektrolokomotive E 44 107",
+      "family": "roco-75x0124",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "runningNumber": "E 44 107",
+          "prototypeRef": "de-rail:e-44",
+          "lengthMm": 176,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "ENGINE_ROOM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520125",
+      "article": "7520125",
+      "name": "Elektrolokomotive 1020 012-9",
+      "family": "roco-75x0125",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "ÖBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "1020 012-9",
+          "prototypeRef": "ch-at-rail:rh-1020-hg",
+          "lengthMm": 213,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520126",
+      "article": "7520126",
+      "name": "Elektrolokomotive 7193 800-8",
+      "family": "roco-75x0126",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "Beacon Rail"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "7193 800-8",
+          "prototypeRef": "de-rail:br-193",
+          "lengthMm": 218,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520127",
+      "article": "7520127",
+      "name": "2-tlg. Set: Elektrolokomotiven Re 4/4 II 11133 und Re 4/4 II 11192",
+      "family": "roco-75x0127",
+      "setLengthMm": 355,
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "V",
+            "VI"
+          ],
+          "runningNumber": "11133",
+          "prototypeRef": "ch-at-rail:re-4-4-ii-swiss-express",
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "ENGINE_ROOM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#c41e22",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "stripe": "#e6e8eb",
+            "label": "SBB Feuerrot"
+          }
+        },
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "V",
+            "VI"
+          ],
+          "runningNumber": "11192",
+          "prototypeRef": "ch-at-rail:re-4-4-ii",
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "ENGINE_ROOM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[1].prototypeRef": "roco-neuheiten-2025",
+        "units[0].livery": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise",
+        "units[1].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520129",
+      "article": "7520129",
+      "name": "Elektrolokomotive 185 142-7",
+      "family": "roco-75x0129",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V",
+            "VI"
+          ],
+          "runningNumber": "185 142-7",
+          "prototypeRef": "de-rail:br-185-1",
+          "lengthMm": 217,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520130",
+      "article": "7520130",
+      "name": "Elektrolokomotive 193 053-6",
+      "family": "roco-75x0130",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB Cargo"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "193 053-6",
+          "prototypeRef": "de-rail:br-193-ac",
+          "lengthMm": 218,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520131",
+      "article": "7520131",
+      "name": "Elektrolokomotive 460 028-4",
+      "family": "roco-75x0131",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "460 028-4",
+          "prototypeRef": "ch-at-rail:re-460",
+          "lengthMm": 212,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520133",
+      "article": "7520133",
+      "name": "Elektrolokomotive 1041.11",
+      "family": "roco-75x0133",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "ÖBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "1041.11",
+          "prototypeRef": "ch-at-rail:rh-1041",
+          "lengthMm": 176,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520134",
+      "article": "7520134",
+      "name": "Elektrolokomotive 103 113-7",
+      "family": "roco-75x0134",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "103 113-7",
+          "prototypeRef": "de-rail:br-103",
+          "lengthMm": 224,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "ENGINE_ROOM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520136",
+      "article": "7520136",
+      "name": "Elektrolokomotive BB 15056",
+      "family": "roco-75x0136",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "BB 15056",
+          "prototypeRef": "rail-plus:bb-15000",
+          "lengthMm": 201,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520137",
+      "article": "7520137",
+      "name": "Elektrolokomotive 193 507-1",
+      "family": "roco-75x0137",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "RAILLOGIX"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "193 507-1",
+          "prototypeRef": "de-rail:br-193",
+          "lengthMm": 218,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520139",
+      "article": "7520139",
+      "name": "Elektrolokomotive 1042 592-4",
+      "family": "roco-75x0139",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "ÖBB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "1042 592-4",
+          "prototypeRef": "ch-at-rail:rh-1042-5",
+          "lengthMm": 186,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520140",
+      "article": "7520140",
+      "name": "Elektrolokomotive 114 039-1",
+      "family": "roco-75x0140",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "114 039-1",
+          "prototypeRef": "de-rail:br-112-0",
+          "lengthMm": 192,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520141",
+      "article": "7520141",
+      "name": "Elektrolokomotive 4016",
+      "family": "roco-75x0141",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "CFL"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "4016",
+          "prototypeRef": "rail-plus:cfl-4000",
+          "lengthMm": 217,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520142",
+      "article": "7520142",
+      "name": "Elektrolokomotive E 16 09",
+      "family": "roco-75x0142",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "runningNumber": "E 16 09",
+          "prototypeRef": "de-rail:e-16",
+          "lengthMm": 187,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "ENGINE_ROOM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520143",
+      "article": "7520143",
+      "name": "Elektrolokomotive BB 126163",
+      "family": "roco-75x0143",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "V",
+            "VI"
+          ],
+          "runningNumber": "BB 126163",
+          "prototypeRef": "rail-plus:bb-26000",
+          "lengthMm": 204,
+          "powered": true,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520147",
+      "article": "7520147",
+      "name": "Elektrolokomotive 144 507-1",
+      "family": "roco-75x0147",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "144 507-1",
+          "prototypeRef": "de-rail:e-44-5",
+          "lengthMm": 164,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "ENGINE_ROOM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520149",
+      "article": "7520149",
+      "name": "Elektrolokomotive 1044.53",
+      "family": "roco-75x0149",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "ÖBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "1044.53",
+          "prototypeRef": "ch-at-rail:rh-1044",
+          "lengthMm": 185,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520151",
+      "article": "7520151",
+      "name": "Elektrolokomotive 1211",
+      "family": "roco-75x0151",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "NS"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "runningNumber": "1211",
+          "prototypeRef": "rail-plus:ns-1200",
+          "lengthMm": 208,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7520169",
+      "article": "7520169",
+      "name": "Elektrolokomotive 482 020-5",
+      "family": "roco-75x0169",
+      "units": [
+        {
+          "kind": "LOCO",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB Cargo International"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "482 020-5",
+          "prototypeRef": "de-rail:br-185-1",
+          "lengthMm": 217,
+          "powered": true,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM"
+            ]
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "units[0].prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7720007",
+      "article": "7720007",
+      "name": "8-tlg. Set: Fernverkehrs-Doppelstockzug RABe 502",
+      "family": "roco-77x0007",
+      "prototypeRef": "ch-at-rail:rabe-502",
+      "setLengthMm": 2306,
+      "fixedConsist": true,
+      "units": [
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED",
+            "features": [
+              "HIGH_BEAM",
+              "DESTINATION_DISPLAY"
+            ],
+            "interior": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7720015",
+      "article": "7720015",
+      "name": "Elektrotriebzug Plan V",
+      "family": "roco-77x0015",
+      "prototypeRef": "rail-plus:ns-plan-v",
+      "setLengthMm": 599,
+      "fixedConsist": true,
+      "units": [
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "NS"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 419.6
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "NS"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7720017",
+      "article": "7720017",
+      "name": "4-tlg. Set: Elektrotriebzug ICE 3neo (BR 408)",
+      "family": "roco-77x0017",
+      "prototypeRef": "de-rail:br-408",
+      "setLengthMm": 1148,
+      "fixedConsist": true,
+      "units": [
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "prototypeRef": "roco-neuheiten-2025",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    },
+    {
+      "id": "h0-roco-ac:7720018",
+      "article": "7720018",
+      "name": "4-tlg. Set: Zwischenwagen ICE 3neo (BR 408)",
+      "family": "roco-77x0018",
+      "prototypeRef": "de-rail:br-408",
+      "fixedConsist": true,
+      "units": [
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "minRadiusMm": 358,
+          "lengthMm": 278,
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 278,
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 278,
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "kind": "RAILCAR",
+          "traction": "ELECTRIC",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 278,
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        }
+      ],
+      "src": "roco-neuheiten-2025",
+      "prov": {
+        "prototypeRef": "roco-neuheiten-2025",
+        "units[0].lengthMm": "set-aufteilung",
+        "units[0].minRadiusMm": "roco-gleise"
+      }
+    }
+  ]
+}

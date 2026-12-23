@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.3",
+  "revision": "2026.12.23.4",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6668,6 +6668,24 @@
     "farbe-vorbild": {
       "type": "DERIVED",
       "title": "Schematische Farbgebung der Bahn, aus dem früheren Vorbild übernommen"
+    },
+    "wp-bombardier-traxx": {
+      "type": "OTHER",
+      "title": "Wikipedia – Bombardier Traxx, Version 272729138",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=272729138"
+    },
+    "wp-sbb-tm-235": {
+      "type": "OTHER",
+      "title": "Wikipedia – SBB Tm 235, Version 243526230",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=243526230"
+    },
+    "wp-2-8-4": {
+      "type": "OTHER",
+      "title": "Wikipedia – 2-8-4, Version 1386205148",
+      "date": "2026-12-23",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386205148"
     }
   },
   "articles": [
@@ -7452,10 +7470,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:dhg-500-c"
         }
       ],
-      "src": "maerklin-36505"
+      "src": "maerklin-36505",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-36505"
+      }
     },
     {
       "id": "h0-maerklin:36817",
@@ -7731,12 +7753,14 @@
             ],
             "sound": "INSTALLED"
           },
-          "runningNumber": "E 70 24"
+          "runningNumber": "E 70 24",
+          "prototypeRef": "de-rail:e-70-2"
         }
       ],
       "src": "maerklin-37480",
       "prov": {
-        "units[0].runningNumber": "maerklin-37480"
+        "units[0].runningNumber": "maerklin-37480",
+        "units[0].prototypeRef": "maerklin-37480"
       }
     },
     {
@@ -7847,12 +7871,14 @@
             ],
             "sound": "INSTALLED"
           },
-          "runningNumber": "3505"
+          "runningNumber": "3505",
+          "prototypeRef": "rail-plus:bm-t-1"
         }
       ],
       "src": "maerklin-37983",
       "prov": {
-        "units[0].runningNumber": "maerklin-37983"
+        "units[0].runningNumber": "maerklin-37983",
+        "units[0].prototypeRef": "wp-2-8-4"
       }
     },
     {
@@ -12160,12 +12186,14 @@
             ],
             "sound": "INSTALLED"
           },
-          "runningNumber": "V 142-23"
+          "runningNumber": "V 142-23",
+          "prototypeRef": "de-rail:br-212"
         }
       ],
       "src": "maerklin-37174",
       "prov": {
-        "units[0].runningNumber": "maerklin-37174"
+        "units[0].runningNumber": "maerklin-37174",
+        "units[0].prototypeRef": "maerklin-37174"
       }
     },
     {
@@ -13197,12 +13225,14 @@
             ],
             "sound": "INSTALLED"
           },
-          "runningNumber": "1703"
+          "runningNumber": "1703",
+          "prototypeRef": "rail-plus:traxx-ms3"
         }
       ],
       "src": "maerklin-36646",
       "prov": {
-        "units[0].runningNumber": "maerklin-36646"
+        "units[0].runningNumber": "maerklin-36646",
+        "units[0].prototypeRef": "wp-bombardier-traxx"
       }
     },
     {
@@ -13234,10 +13264,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-185-1"
         }
       ],
-      "src": "maerklin-36647"
+      "src": "maerklin-36647",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-36647"
+      }
     },
     {
       "id": "h0-maerklin:36648",
@@ -18086,12 +18120,14 @@
             ],
             "sound": "INSTALLED"
           },
-          "runningNumber": "VT 92 502"
+          "runningNumber": "VT 92 502",
+          "prototypeRef": "de-rail:vt-92-5"
         }
       ],
       "src": "maerklin-39698",
       "prov": {
-        "units[0].runningNumber": "maerklin-39698"
+        "units[0].runningNumber": "maerklin-39698",
+        "units[0].prototypeRef": "maerklin-39698"
       }
     },
     {
@@ -19031,7 +19067,7 @@
       "units": [
         {
           "kind": "RAILCAR",
-          "traction": "ELECTRIC",
+          "traction": "DIESEL",
           "eras": [
             "VI"
           ],
@@ -19052,10 +19088,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:robel-54-22"
         }
       ],
-      "src": "maerklin-39543"
+      "src": "maerklin-39543",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39543",
+        "units[0].traction": "wp-sbb-tm-235"
+      }
     },
     {
       "id": "h0-maerklin:39544",
@@ -19100,7 +19141,7 @@
       "units": [
         {
           "kind": "RAILCAR",
-          "traction": "ELECTRIC",
+          "traction": "DIESEL",
           "eras": [
             "VI"
           ],
@@ -19121,10 +19162,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:robel-54-22"
         }
       ],
-      "src": "maerklin-39545"
+      "src": "maerklin-39545",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39545",
+        "units[0].traction": "wp-sbb-tm-235"
+      }
     },
     {
       "id": "h0-maerklin:39546",

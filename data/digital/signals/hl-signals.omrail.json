@@ -1,0 +1,117 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "hl-signals",
+  "name": "DR Hl-Signale (H0, TT)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "DR Hl Signals (H0, TT)"
+    }
+  },
+  "license": "CC0-1.0",
+  "maker": "Erbert",
+  "domain": "SIGNAL_HARDWARE",
+  "sources": {
+    "erbert-hl": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Erbert DR Hl-Lichtsignale (H0 / TT)",
+      "maker": "Erbert",
+      "url": "https://www.erbert-signale.de/"
+    }
+  },
+  "items": [
+    {
+      "type": "signal-hardware",
+      "id": "erbert-h0:040101",
+      "article": "040101",
+      "name": "DR Hl-Haupt- und Vorsignal (H0)",
+      "maker": "Erbert",
+      "scale": "H0",
+      "signalSystemRef": "de-hl:system",
+      "signalTypeCode": "COMBINED",
+      "supportedAspects": ["Hl13", "Hl1", "Hl2", "Hl3a", "Hl3b", "Hl10", "Hl12a"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "qdecoder:Z1-16Signal",
+      "src": "erbert-hl",
+      "certainty": "ASSUMED",
+      "productUrl": "https://www.erbert-signale.de/"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "erbert-h0:040201",
+      "article": "040201",
+      "name": "DR Hl-Vorsignal (H0)",
+      "maker": "Erbert",
+      "scale": "H0",
+      "signalSystemRef": "de-hl:system",
+      "signalTypeCode": "DISTANT",
+      "supportedAspects": ["Hl1", "Hl4", "Hl7", "Hl10"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "qdecoder:Z1-16Signal",
+      "src": "erbert-hl",
+      "certainty": "ASSUMED",
+      "productUrl": "https://www.erbert-signale.de/"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "erbert-h0:040301",
+      "article": "040301",
+      "name": "DR Ra11/Ra12 Rangiersignal (H0)",
+      "maker": "Erbert",
+      "scale": "H0",
+      "signalSystemRef": "de-hl:system",
+      "signalTypeCode": "SHUNT",
+      "supportedAspects": ["Ra11", "Ra12"],
+      "construction": "DWARF",
+      "mastType": "DWARF",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "qdecoder:Z1-16Signal",
+      "src": "erbert-hl",
+      "certainty": "ASSUMED",
+      "productUrl": "https://www.erbert-signale.de/"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "erbert-tt:040101",
+      "article": "040101",
+      "name": "DR Hl-Haupt- und Vorsignal (TT)",
+      "maker": "Erbert",
+      "scale": "TT",
+      "signalSystemRef": "de-hl:system",
+      "signalTypeCode": "COMBINED",
+      "supportedAspects": ["Hl13", "Hl1", "Hl3a", "Hl10", "Hl12a"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "qdecoder:Z1-16Signal",
+      "src": "erbert-hl",
+      "certainty": "ASSUMED",
+      "productUrl": "https://www.erbert-signale.de/"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "erbert-tt:040201",
+      "article": "040201",
+      "name": "DR Hl-Vorsignal (TT)",
+      "maker": "Erbert",
+      "scale": "TT",
+      "signalSystemRef": "de-hl:system",
+      "signalTypeCode": "DISTANT",
+      "supportedAspects": ["Hl1", "Hl4", "Hl7", "Hl10"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "qdecoder:Z1-16Signal",
+      "src": "erbert-hl",
+      "certainty": "ASSUMED",
+      "productUrl": "https://www.erbert-signale.de/"
+    }
+  ]
+}

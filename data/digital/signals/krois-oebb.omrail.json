@@ -1,0 +1,117 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "krois-oebb-signals",
+  "name": "Krois Modell ÖBB-Signale (H0, N)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "Krois Modell ÖBB Signals (H0, N)"
+    }
+  },
+  "license": "CC0-1.0",
+  "maker": "Krois Modell",
+  "domain": "SIGNAL_HARDWARE",
+  "sources": {
+    "krois-oebb": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Krois Modell ÖBB Lichtsignale (Übersicht)",
+      "maker": "Krois Modell",
+      "url": "https://www.krois-modell.at/"
+    }
+  },
+  "items": [
+    {
+      "type": "signal-hardware",
+      "id": "krois-h0:HS4",
+      "article": "HS4",
+      "name": "ÖBB Hauptsignal 4-begriffig (H0)",
+      "maker": "Krois Modell",
+      "scale": "H0",
+      "signalSystemRef": "at-oebb:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Halt", "Frei", "Frei40", "Frei60"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "qdecoder:Z1-16Signal",
+      "src": "krois-oebb",
+      "certainty": "ASSUMED",
+      "productUrl": "https://www.krois-modell.at/"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "krois-h0:VS4",
+      "article": "VS4",
+      "name": "ÖBB Vorsignal 4-begriffig (H0)",
+      "maker": "Krois Modell",
+      "scale": "H0",
+      "signalSystemRef": "at-oebb:system",
+      "signalTypeCode": "DISTANT",
+      "supportedAspects": ["Vorsicht", "HptFrei", "HptFrei40", "HptFrei60"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "qdecoder:Z1-16Signal",
+      "src": "krois-oebb",
+      "certainty": "ASSUMED",
+      "productUrl": "https://www.krois-modell.at/"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "krois-h0:SH2",
+      "article": "SH2",
+      "name": "ÖBB Schutzsignal (H0)",
+      "maker": "Krois Modell",
+      "scale": "H0",
+      "signalSystemRef": "at-oebb:system",
+      "signalTypeCode": "SHUNT",
+      "supportedAspects": ["Fahrverbot", "FahrverbotAufgehoben"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "qdecoder:Z1-16Signal",
+      "src": "krois-oebb",
+      "certainty": "ASSUMED",
+      "productUrl": "https://www.krois-modell.at/"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "krois-n:HS4",
+      "article": "HS4",
+      "name": "ÖBB Hauptsignal 4-begriffig (N)",
+      "maker": "Krois Modell",
+      "scale": "N",
+      "signalSystemRef": "at-oebb:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Halt", "Frei", "Frei40", "Frei60"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "qdecoder:Z1-16Signal",
+      "src": "krois-oebb",
+      "certainty": "ASSUMED",
+      "productUrl": "https://www.krois-modell.at/"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "krois-n:VS4",
+      "article": "VS4",
+      "name": "ÖBB Vorsignal 4-begriffig (N)",
+      "maker": "Krois Modell",
+      "scale": "N",
+      "signalSystemRef": "at-oebb:system",
+      "signalTypeCode": "DISTANT",
+      "supportedAspects": ["Vorsicht", "HptFrei", "HptFrei40", "HptFrei60"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "qdecoder:Z1-16Signal",
+      "src": "krois-oebb",
+      "certainty": "ASSUMED",
+      "productUrl": "https://www.krois-modell.at/"
+    }
+  ]
+}

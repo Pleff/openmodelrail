@@ -847,3 +847,97 @@ test("2-wing semaphore keeps lower wing folded on mast at Hp0/Hp1 and raises it 
     assert.ok(!svg1.includes("translate(60,74)"), `1-wing ${asp.code} has no lower arm`);
   }
 });
+
+test("signal SVG renders Form-Vorsignal, Hl bars, SBB Typ N/Zwerg, and Ks Zs3v", () => {
+  const vr0 = { code: "Vr0", name: "Halt erwarten", meaning: "EXPECT_STOP", lights: ["yellow", "yellow"] };
+  const vr1 = { code: "Vr1", name: "Fahrt erwarten", meaning: "EXPECT_PROCEED", lights: ["green", "green"] };
+  const vr2 = { code: "Vr2", name: "Langsamfahrt erwarten", meaning: "EXPECT_SLOW", lights: ["green", "yellow"] };
+  const allVr = [vr0, vr1, vr2];
+
+  assert.ok(
+    renderSignalSvg({ construction: "SEMAPHORE", signalTypeCode: "DISTANT", aspect: vr0, allAspects: allVr }).includes('data-disc-ry="16"'),
+    "Form-Vorsignal Vr0 shows full disc"
+  );
+  assert.ok(
+    renderSignalSvg({ construction: "SEMAPHORE", signalTypeCode: "DISTANT", aspect: vr1, allAspects: allVr }).includes('data-disc-ry="3.5"'),
+    "Form-Vorsignal Vr1 shows tilted flat disc"
+  );
+  assert.ok(
+    renderSignalSvg({ construction: "SEMAPHORE", signalTypeCode: "DISTANT", aspect: vr2, allAspects: allVr }).includes("rotate(135)"),
+    "Form-Vorsignal Vr2 extends auxiliary wing"
+  );
+
+  const hl2 = renderSignalSvg({
+    signalSystemRef: "de-hl:system",
+    signalTypeCode: "COMBINED",
+    aspect: { code: "Hl2", name: "100 km/h", meaning: "PROCEED_SLOW", lights: ["green", "yellow"] },
+  });
+  assert.ok(hl2.includes('data-hl-bar="#22c55e"'), "Hl2 draws green 100 km/h bar");
+
+  const hl3b = renderSignalSvg({
+    signalSystemRef: "de-hl:system",
+    signalTypeCode: "COMBINED",
+    aspect: { code: "Hl3b", name: "60 km/h", meaning: "PROCEED_SLOW", lights: ["green", "yellow"] },
+  });
+  assert.ok(hl3b.includes('data-hl-bar="#facc15"'), "Hl3b draws yellow 60 km/h bar");
+
+  const sbbN = renderSignalSvg({
+    signalSystemRef: "ch-sbb-n:system",
+    signalTypeCode: "MAIN",
+    aspect: { code: "FahrtV", name: "Fahrt V", meaning: "PROCEED_SLOW", lights: ["green"] },
+  });
+  assert.ok(sbbN.includes('<circle cx="60" cy="54" r="22"'), "SBB Typ N uses circular shield");
+
+  const sbbZwergStop = renderSignalSvg({
+    signalSystemRef: "ch-sbb-l:system",
+    construction: "DWARF",
+    signalTypeCode: "SHUNT",
+    aspect: { code: "Halt", name: "Halt", meaning: "SHUNT_STOP", lights: ["white", "white"] },
+  });
+  assert.ok(sbbZwergStop.includes('cx="74" cy="134" r="4.6" fill="#f8fafc"'), "SBB Zwerg Halt horizontal pair");
+
+  const ksZs3v = renderSignalSvg({
+    signalSystemRef: "de-ks:system",
+    signalTypeCode: "COMBINED",
+    aspect: { code: "Ks1+Zs3v", name: "Fahrt mit Zs3v", meaning: "EXPECT_SLOW", lights: ["flashing-green"] },
+  });
+  assert.ok(ksZs3v.includes('data-zs3v="true"'), "Ks1+Zs3v renders Zs3v indicator");
+  assert.ok(ksZs3v.includes("lamp-dot-flash"), "Ks1+Zs3v flashes green optic");
+});
+
+test("expanded digital and signal catalogs have CV tables, URLs, and valid decoder refs", () => {
+  const index = JSON.parse(fs.readFileSync(path.join(DIST, "api/v0.1/index.json"), "utf8"));
+  const digitalDocs = index.digital.map((e: { url: string }) =>
+    JSON.parse(fs.readFileSync(path.join(DIST, e.url.replace(/^\.\//, "")), "utf8"))
+  );
+  const decoderIds = new Set<string>();
+  let cvRichDecoders = 0;
+  let hardwareCount = 0;
+  let hardwareWithUrl = 0;
+
+  for (const doc of digitalDocs) {
+    for (const it of doc.items) {
+      if (it.type === "signal-system") continue;
+      hardwareCount++;
+      const isGeneric = it.id.startsWith("nmra:") || it.id.startsWith("generic:");
+      if (it.productUrl) hardwareWithUrl++;
+      else if (isGeneric) hardwareWithUrl++;
+      if (it.type === "decoder") {
+        decoderIds.add(it.id);
+        if (Array.isArray(it.cvs) && it.cvs.length >= 5) cvRichDecoders++;
+      }
+    }
+  }
+  assert.ok(hardwareCount >= 140, `Expected >= 140 digital/signal hardware items, got ${hardwareCount}`);
+  assert.equal(hardwareWithUrl, hardwareCount, "Every manufacturer digital/signal hardware item should carry a productUrl");
+  assert.ok(cvRichDecoders >= 12, `Expected >= 12 decoders with CV tables, got ${cvRichDecoders}`);
+
+  for (const doc of digitalDocs) {
+    if (doc.domain !== "SIGNAL_HARDWARE") continue;
+    for (const it of doc.items) {
+      if (it.recommendedDecoderRef) {
+        assert.ok(decoderIds.has(it.recommendedDecoderRef), `${it.id}: unknown decoder ${it.recommendedDecoderRef}`);
+      }
+    }
+  }
+});

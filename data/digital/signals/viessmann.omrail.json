@@ -17,21 +17,21 @@
     "viessmann-hv-h0": {
       "type": "MANUFACTURER",
       "kind": "PRODUCT_PAGE",
-      "title": "Viessmann Licht- und Formsignale H0 (4010–4506)",
+      "title": "Viessmann Licht- und Formsignale H0 (4010–4516)",
       "maker": "Viessmann",
       "url": "https://www.viessmann-modell.com/"
     },
     "viessmann-ks-oebb": {
       "type": "MANUFACTURER",
       "kind": "PRODUCT_PAGE",
-      "title": "Viessmann Multiplex Ks-Signale (4042/4043) & ÖBB-Signale (4670/4690)",
+      "title": "Viessmann Multiplex Ks-Signale (4040/4042/4043) & ÖBB-Signale (4506/4670/4690)",
       "maker": "Viessmann",
       "url": "https://www.viessmann-modell.com/"
     },
     "viessmann-n-tt": {
       "type": "MANUFACTURER",
       "kind": "PRODUCT_PAGE",
-      "title": "Viessmann Signale N (4410–4412) & TT (4900–4912)",
+      "title": "Viessmann Signale N (4400–4417) & TT (4900–4913)",
       "maker": "Viessmann",
       "url": "https://www.viessmann-modell.com/"
     }
@@ -53,7 +53,8 @@
       "recommendedDecoderRef": "roco:10837",
       "heightMm": 61,
       "src": "viessmann-hv-h0",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4010"
     },
     {
       "type": "signal-hardware",
@@ -71,7 +72,8 @@
       "recommendedDecoderRef": "roco:10837",
       "heightMm": 79,
       "src": "viessmann-hv-h0",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4011"
     },
     {
       "type": "signal-hardware",
@@ -89,7 +91,8 @@
       "recommendedDecoderRef": "roco:10837",
       "heightMm": 79,
       "src": "viessmann-hv-h0",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4012"
     },
     {
       "type": "signal-hardware",
@@ -107,7 +110,8 @@
       "recommendedDecoderRef": "yamorc:YD8116",
       "heightMm": 79,
       "src": "viessmann-hv-h0",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4013"
     },
     {
       "type": "signal-hardware",
@@ -124,7 +128,8 @@
       "controlMethod": "CONVENTIONAL_DC",
       "recommendedDecoderRef": "roco:10837",
       "src": "viessmann-hv-h0",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4017"
     },
     {
       "type": "signal-hardware",
@@ -141,7 +146,8 @@
       "controlMethod": "MOTOR",
       "recommendedDecoderRef": "esu:51830",
       "src": "viessmann-hv-h0",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4500"
     },
     {
       "type": "signal-hardware",
@@ -158,7 +164,26 @@
       "controlMethod": "MOTOR",
       "recommendedDecoderRef": "esu:51830",
       "src": "viessmann-hv-h0",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4501"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "viessmann-h0:4502",
+      "article": "4502",
+      "name": "Form-Vorsignal mit beweglicher Scheibe (H0)",
+      "maker": "Viessmann",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "DISTANT",
+      "supportedAspects": ["Vr0", "Vr1"],
+      "construction": "SEMAPHORE",
+      "mastType": "LATTICE",
+      "controlMethod": "MOTOR",
+      "recommendedDecoderRef": "esu:51830",
+      "src": "viessmann-hv-h0",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4502"
     },
     {
       "type": "signal-hardware",
@@ -175,7 +200,61 @@
       "controlMethod": "MOTOR",
       "recommendedDecoderRef": "esu:51830",
       "src": "viessmann-hv-h0",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4503"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "viessmann-h0:4515",
+      "article": "4515",
+      "name": "Form-Vorsignal mit beweglicher Scheibe & Zusatzflügel (H0)",
+      "maker": "Viessmann",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "DISTANT",
+      "supportedAspects": ["Vr0", "Vr1", "Vr2"],
+      "construction": "SEMAPHORE",
+      "mastType": "LATTICE",
+      "controlMethod": "MOTOR",
+      "recommendedDecoderRef": "esu:51830",
+      "src": "viessmann-hv-h0",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4515"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "viessmann-h0:4516",
+      "article": "4516",
+      "name": "Form-Sperrsignal hoch (H0)",
+      "maker": "Viessmann",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "SHUNT",
+      "supportedAspects": ["Sh0", "Sh1"],
+      "construction": "SEMAPHORE",
+      "mastType": "FLAT",
+      "controlMethod": "MOTOR",
+      "recommendedDecoderRef": "esu:51830",
+      "src": "viessmann-hv-h0",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4516"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "viessmann-h0:4040",
+      "article": "4040",
+      "name": "Multiplex Ks-Vorsignal (H0)",
+      "maker": "Viessmann",
+      "scale": "H0",
+      "signalSystemRef": "de-ks:system",
+      "signalTypeCode": "DISTANT",
+      "supportedAspects": ["Ks1", "Ks1+Zs3v", "Ks2"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "MULTIPLEX",
+      "src": "viessmann-ks-oebb",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4040"
     },
     {
       "type": "signal-hardware",
@@ -191,7 +270,8 @@
       "mastType": "FLAT",
       "controlMethod": "MULTIPLEX",
       "src": "viessmann-ks-oebb",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4042"
     },
     {
       "type": "signal-hardware",
@@ -207,7 +287,8 @@
       "mastType": "FLAT",
       "controlMethod": "MULTIPLEX",
       "src": "viessmann-ks-oebb",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4043"
     },
     {
       "type": "signal-hardware",
@@ -224,7 +305,8 @@
       "controlMethod": "CONVENTIONAL_DC",
       "recommendedDecoderRef": "yamorc:YD8116",
       "src": "viessmann-ks-oebb",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4670"
     },
     {
       "type": "signal-hardware",
@@ -241,7 +323,8 @@
       "controlMethod": "CONVENTIONAL_DC",
       "recommendedDecoderRef": "yamorc:YD8116",
       "src": "viessmann-ks-oebb",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4690"
     },
     {
       "type": "signal-hardware",
@@ -257,7 +340,80 @@
       "mastType": "LATTICE",
       "controlMethod": "MOTOR",
       "src": "viessmann-ks-oebb",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4506"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "viessmann-n:4400",
+      "article": "4400",
+      "name": "Form-Hauptsignal 1-flügelig mit Gittermast (N)",
+      "maker": "Viessmann",
+      "scale": "N",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp1"],
+      "construction": "SEMAPHORE",
+      "mastType": "LATTICE",
+      "controlMethod": "MOTOR",
+      "recommendedDecoderRef": "esu:51830",
+      "src": "viessmann-n-tt",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4400"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "viessmann-n:4401",
+      "article": "4401",
+      "name": "Form-Hauptsignal 2-flügelig gekoppelt (N)",
+      "maker": "Viessmann",
+      "scale": "N",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp2"],
+      "construction": "SEMAPHORE",
+      "mastType": "LATTICE",
+      "controlMethod": "MOTOR",
+      "recommendedDecoderRef": "esu:51830",
+      "src": "viessmann-n-tt",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4401"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "viessmann-n:4402",
+      "article": "4402",
+      "name": "Form-Vorsignal mit beweglicher Scheibe (N)",
+      "maker": "Viessmann",
+      "scale": "N",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "DISTANT",
+      "supportedAspects": ["Vr0", "Vr1"],
+      "construction": "SEMAPHORE",
+      "mastType": "LATTICE",
+      "controlMethod": "MOTOR",
+      "recommendedDecoderRef": "esu:51830",
+      "src": "viessmann-n-tt",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4402"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "viessmann-n:4403",
+      "article": "4403",
+      "name": "Form-Hauptsignal 2-flügelig ungekoppelt (N)",
+      "maker": "Viessmann",
+      "scale": "N",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp1", "Hp2"],
+      "construction": "SEMAPHORE",
+      "mastType": "LATTICE",
+      "controlMethod": "MOTOR",
+      "recommendedDecoderRef": "esu:51830",
+      "src": "viessmann-n-tt",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4403"
     },
     {
       "type": "signal-hardware",
@@ -274,7 +430,8 @@
       "controlMethod": "CONVENTIONAL_DC",
       "recommendedDecoderRef": "roco:10837",
       "src": "viessmann-n-tt",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4410"
     },
     {
       "type": "signal-hardware",
@@ -292,7 +449,8 @@
       "recommendedDecoderRef": "roco:10837",
       "heightMm": 44,
       "src": "viessmann-n-tt",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4411"
     },
     {
       "type": "signal-hardware",
@@ -310,7 +468,45 @@
       "recommendedDecoderRef": "roco:10837",
       "heightMm": 44,
       "src": "viessmann-n-tt",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4412"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "viessmann-n:4413",
+      "article": "4413",
+      "name": "Licht-Ausfahrsignal H/V (N)",
+      "maker": "Viessmann",
+      "scale": "N",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp1", "Hp2"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "yamorc:YD8116",
+      "heightMm": 44,
+      "src": "viessmann-n-tt",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4413"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "viessmann-n:4417",
+      "article": "4417",
+      "name": "Licht-Sperrsignal niedrig (N)",
+      "maker": "Viessmann",
+      "scale": "N",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "SHUNT",
+      "supportedAspects": ["Sh0", "Sh1"],
+      "construction": "DWARF",
+      "mastType": "DWARF",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "roco:10837",
+      "src": "viessmann-n-tt",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4417"
     },
     {
       "type": "signal-hardware",
@@ -325,8 +521,46 @@
       "construction": "SEMAPHORE",
       "mastType": "LATTICE",
       "controlMethod": "MOTOR",
+      "recommendedDecoderRef": "esu:51830",
       "src": "viessmann-n-tt",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4900"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "viessmann-tt:4901",
+      "article": "4901",
+      "name": "Form-Hauptsignal 2-flügelig gekoppelt (TT)",
+      "maker": "Viessmann",
+      "scale": "TT",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp2"],
+      "construction": "SEMAPHORE",
+      "mastType": "LATTICE",
+      "controlMethod": "MOTOR",
+      "recommendedDecoderRef": "esu:51830",
+      "src": "viessmann-n-tt",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4901"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "viessmann-tt:4910",
+      "article": "4910",
+      "name": "Licht-Vorsignal H/V (TT)",
+      "maker": "Viessmann",
+      "scale": "TT",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "DISTANT",
+      "supportedAspects": ["Vr0", "Vr1", "Vr2"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "roco:10837",
+      "src": "viessmann-n-tt",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4910"
     },
     {
       "type": "signal-hardware",
@@ -343,7 +577,8 @@
       "controlMethod": "CONVENTIONAL_DC",
       "recommendedDecoderRef": "roco:10837",
       "src": "viessmann-n-tt",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4911"
     },
     {
       "type": "signal-hardware",
@@ -360,7 +595,26 @@
       "controlMethod": "CONVENTIONAL_DC",
       "recommendedDecoderRef": "roco:10837",
       "src": "viessmann-n-tt",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4912"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "viessmann-tt:4913",
+      "article": "4913",
+      "name": "Licht-Ausfahrsignal H/V (TT)",
+      "maker": "Viessmann",
+      "scale": "TT",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp1", "Hp2"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "CONVENTIONAL_DC",
+      "recommendedDecoderRef": "yamorc:YD8116",
+      "src": "viessmann-n-tt",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=4913"
     }
   ]
 }

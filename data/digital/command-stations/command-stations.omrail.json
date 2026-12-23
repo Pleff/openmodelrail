@@ -34,10 +34,10 @@
       "maker": "ESU",
       "url": "https://www.esu.eu/produkte/digitale-steuerung/ecos-50220-zentrale/"
     },
-    "lenz-lzv200": {
+    "lenz-lzv": {
       "type": "MANUFACTURER",
       "kind": "MANUAL",
-      "title": "Lenz LZV200 (20200) Beschreibung",
+      "title": "Lenz LZV200 (20200) & LZV100 (20100) Beschreibung",
       "maker": "Lenz Elektronik",
       "url": "https://www.lenz-elektronik.de/digital-plus-zentralen.php"
     },
@@ -74,6 +74,27 @@
       "kind": "MANUAL",
       "title": "DCC-EX EX-CommandStation Documentation",
       "url": "https://dcc-ex.com/"
+    },
+    "tams": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tams Elektronik Digitalzentralen (RedBox / mc²)",
+      "maker": "Tams Elektronik",
+      "url": "https://tams-online.de/"
+    },
+    "piko": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "PIKO SmartControl wlan (55821)",
+      "maker": "PIKO",
+      "url": "https://www.piko-shop.de/"
+    },
+    "digikeijs": {
+      "type": "OTHER",
+      "kind": "MANUAL",
+      "title": "Digikeijs DR5000 DCC Multi-Bus Command Station (Legacy)",
+      "maker": "Digikeijs",
+      "url": "https://yamorc.de/"
     }
   },
   "items": [
@@ -88,7 +109,8 @@
       "hostProtocols": ["Z21-UDP", "LAN", "WLAN"],
       "maxCurrentMa": 3000,
       "src": "roco-z21",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.z21.eu/de/produkte/z21"
     },
     {
       "type": "command-station",
@@ -101,7 +123,8 @@
       "hostProtocols": ["Z21-UDP"],
       "maxCurrentMa": 3000,
       "src": "roco-z21",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.z21.eu/de/produkte/z21-start"
     },
     {
       "type": "command-station",
@@ -114,7 +137,8 @@
       "hostProtocols": ["CAN-TCP", "Web", "CS3-App"],
       "maxCurrentMa": 5000,
       "src": "maerklin-cs3",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/60226"
     },
     {
       "type": "command-station",
@@ -127,7 +151,8 @@
       "hostProtocols": ["CAN-TCP", "Web", "CS3-App"],
       "maxCurrentMa": 5000,
       "src": "maerklin-cs3",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/60216"
     },
     {
       "type": "command-station",
@@ -140,7 +165,8 @@
       "hostProtocols": [],
       "maxCurrentMa": 1900,
       "src": "maerklin-cs3",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/60657"
     },
     {
       "type": "command-station",
@@ -153,7 +179,8 @@
       "hostProtocols": ["ECoS-TCP", "Web"],
       "maxCurrentMa": 6000,
       "src": "esu-ecos",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.esu.eu/produkte/digitale-steuerung/ecos-50220-zentrale/"
     },
     {
       "type": "command-station",
@@ -165,8 +192,23 @@
       "feedbackBuses": ["RS-BUS", "XPRESSNET"],
       "hostProtocols": ["XpressNet-USB"],
       "maxCurrentMa": 5000,
-      "src": "lenz-lzv200",
-      "certainty": "CONFIRMED"
+      "src": "lenz-lzv",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.lenz-elektronik.de/digital-plus-zentralen.php"
+    },
+    {
+      "type": "command-station",
+      "id": "lenz:20100",
+      "article": "20100",
+      "name": "Lenz LZV100",
+      "maker": "Lenz Elektronik",
+      "trackProtocols": ["DCC", "RailCom"],
+      "feedbackBuses": ["RS-BUS", "XPRESSNET"],
+      "hostProtocols": ["XpressNet"],
+      "maxCurrentMa": 5000,
+      "src": "lenz-lzv",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.lenz-elektronik.de/digital-plus-zentralen.php"
     },
     {
       "type": "command-station",
@@ -179,7 +221,8 @@
       "hostProtocols": ["LocoNet-USB"],
       "maxCurrentMa": 3500,
       "src": "uhlenbrock-ib",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.uhlenbrock.de/"
     },
     {
       "type": "command-station",
@@ -192,7 +235,8 @@
       "hostProtocols": ["LocoNet-USB", "LAN", "WLAN", "Z21-UDP"],
       "maxCurrentMa": 3500,
       "src": "uhlenbrock-ib",
-      "certainty": "ASSUMED"
+      "certainty": "ASSUMED",
+      "productUrl": "https://www.uhlenbrock.de/"
     },
     {
       "type": "command-station",
@@ -205,7 +249,8 @@
       "hostProtocols": ["Z21-UDP", "LocoNet-TCP", "XpressNet-LAN", "WiThrottle", "YD.Command"],
       "maxCurrentMa": 3200,
       "src": "yamorc",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://yamorc.de/"
     },
     {
       "type": "command-station",
@@ -218,7 +263,22 @@
       "hostProtocols": ["Z21-UDP", "LocoNet-TCP", "XpressNet-LAN", "WiThrottle", "YD.Command"],
       "maxCurrentMa": 3000,
       "src": "yamorc",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://yamorc.de/"
+    },
+    {
+      "type": "command-station",
+      "id": "digikeijs:DR5000",
+      "article": "DR5000",
+      "name": "Digikeijs DR5000 DCC Multi-Bus",
+      "maker": "Digikeijs",
+      "trackProtocols": ["DCC", "RailCom"],
+      "feedbackBuses": ["LOCONET", "S88N", "RBUS", "XPRESSNET"],
+      "hostProtocols": ["Z21-UDP", "LocoNet-TCP", "XpressNet-LAN", "USB"],
+      "maxCurrentMa": 3000,
+      "src": "digikeijs",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://yamorc.de/"
     },
     {
       "type": "command-station",
@@ -231,7 +291,8 @@
       "hostProtocols": ["BiDiB-USB"],
       "maxCurrentMa": 4000,
       "src": "fichtelbahn",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.fichtelbahn.de/gbmboost_index.html"
     },
     {
       "type": "command-station",
@@ -244,7 +305,8 @@
       "hostProtocols": ["Z21-UDP", "WiThrottle", "ZIMO-LAN"],
       "maxCurrentMa": 12000,
       "src": "zimo-mx10",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.zimo.at/web2010/products/mx10.htm"
     },
     {
       "type": "command-station",
@@ -257,7 +319,50 @@
       "hostProtocols": ["Z21-UDP", "WiThrottle", "ZIMO-LAN"],
       "maxCurrentMa": 12000,
       "src": "zimo-mx10",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.zimo.at/web2010/products/mx10.htm"
+    },
+    {
+      "type": "command-station",
+      "id": "tams:40-02001",
+      "article": "40-02001",
+      "name": "Tams RedBox",
+      "maker": "Tams Elektronik",
+      "trackProtocols": ["DCC", "MM", "m3"],
+      "feedbackBuses": ["S88N", "BIDIB", "EASYNET"],
+      "hostProtocols": ["P50X-USB", "LAN"],
+      "maxCurrentMa": 2500,
+      "src": "tams",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://tams-online.de/"
+    },
+    {
+      "type": "command-station",
+      "id": "tams:40-03001",
+      "article": "40-03001",
+      "name": "Tams mc² MasterControl 2",
+      "maker": "Tams Elektronik",
+      "trackProtocols": ["DCC", "MM", "m3", "RailCom"],
+      "feedbackBuses": ["S88N", "BIDIB", "LOCONET", "XPRESSNET"],
+      "hostProtocols": ["P50X-USB", "LAN", "BiDiB-USB", "Z21-UDP"],
+      "maxCurrentMa": 3500,
+      "src": "tams",
+      "certainty": "ASSUMED",
+      "productUrl": "https://tams-online.de/"
+    },
+    {
+      "type": "command-station",
+      "id": "piko:55821",
+      "article": "55821",
+      "name": "PIKO SmartControl wlan",
+      "maker": "PIKO",
+      "trackProtocols": ["DCC", "RailCom"],
+      "feedbackBuses": ["LOCONET"],
+      "hostProtocols": ["WLAN"],
+      "maxCurrentMa": 2000,
+      "src": "piko",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.piko-shop.de/de/artikel/piko-smartcontrol-wlan-set-37444.html"
     },
     {
       "type": "command-station",
@@ -270,7 +375,8 @@
       "hostProtocols": ["DCC-EX-Native", "WiThrottle"],
       "maxCurrentMa": 2000,
       "src": "dcc-ex",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://dcc-ex.com/"
     }
   ]
 }

@@ -514,6 +514,10 @@ interface SignalHardwareRow {
   dccAddresses?: number;
   heightMm?: number;
   certainty?: string;
+  src?: string;
+  sourceEntry?: SourceEntry;
+  productUrl?: string;
+  manualUrl?: string;
   rawItem: Record<string, unknown>;
 }
 
@@ -1471,6 +1475,17 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           kvRow("digital.interface", valOrMuted(u0.digital?.interface), "units[0].digital.interface", true, "vehicle"),
           kvRow("digital.protocols", valOrMuted(u0.digital?.protocols?.length ? u0.digital.protocols.join(", ") : undefined), "units[0].digital.protocols", true, "vehicle"),
           kvRow("digital.sound", valOrMuted(u0.digital?.sound), "units[0].digital.sound", true, "vehicle"),
+          ...(u0.digital?.decoderRef
+            ? [
+                kvRow(
+                  "digital.decoderRef",
+                  `<button type="button" class="btn-link mono" data-jump-digital="${esc(u0.digital.decoderRef)}">${esc(u0.digital.decoderRef)}</button>`,
+                  "units[0].digital.decoderRef",
+                  true,
+                  "vehicle"
+                ),
+              ]
+            : []),
         ].join("");
 
     const physicsRows = u0.physics
@@ -1706,6 +1721,9 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     pane.querySelectorAll<HTMLButtonElement>("[data-jump-proto]").forEach((btn) => {
       btn.addEventListener("click", () => jumpToPrototype(btn.dataset.jumpProto!));
     });
+    pane.querySelectorAll<HTMLButtonElement>("[data-jump-digital]").forEach((btn) => {
+      btn.addEventListener("click", () => void jumpToDigitalItem(btn.dataset.jumpDigital!));
+    });
     if (proto) {
       const protoCatId = proto.id.split(":")[0];
       const openProtoReport = (initialField?: string) =>
@@ -1785,6 +1803,7 @@ async function ensureSignalsLoaded(): Promise<void> {
       id: string;
       name: string;
       domain: string;
+      sources?: Record<string, SourceEntry>;
       items: Array<Record<string, unknown>>;
     }>(entry.url);
 
@@ -1829,6 +1848,10 @@ async function ensureSignalsLoaded(): Promise<void> {
           dccAddresses: typeof it.dccAddresses === "number" ? it.dccAddresses : undefined,
           heightMm: typeof it.heightMm === "number" ? it.heightMm : undefined,
           certainty: typeof it.certainty === "string" ? it.certainty : undefined,
+          src: typeof it.src === "string" ? it.src : undefined,
+          sourceEntry: typeof it.src === "string" && doc.sources ? doc.sources[it.src] : undefined,
+          productUrl: typeof it.productUrl === "string" ? it.productUrl : undefined,
+          manualUrl: typeof it.manualUrl === "string" ? it.manualUrl : undefined,
           rawItem: it,
         });
       }
@@ -2018,9 +2041,11 @@ function showSignalDetail(): void {
     );
     const previewSvg = activeAspect
       ? renderSignalSvg({
+          signalSystemRef: row.systemId,
           construction: row.typeCode === "SHUNT" ? "DWARF" : "LIGHT",
           signalTypeCode: row.typeCode,
           aspect: activeAspect,
+          allAspects: row.aspects,
         })
       : "";
 
@@ -2097,9 +2122,11 @@ function showSignalDetail(): void {
         const host = document.getElementById("signal-svg-host");
         if (host) {
           host.innerHTML = renderSignalSvg({
+            signalSystemRef: row.systemId,
             construction: row.typeCode === "SHUNT" ? "DWARF" : "LIGHT",
             signalTypeCode: row.typeCode,
             aspect: asp,
+            allAspects: row.aspects,
           });
         }
       });
@@ -2139,6 +2166,7 @@ function showSignalDetail(): void {
     const activeAspect = articleAspects[idx];
     const previewSvg = activeAspect
       ? renderSignalSvg({
+          signalSystemRef: art.signalSystemRef,
           construction: art.construction,
           mastType: art.mastType,
           signalTypeCode: art.signalTypeCode,
@@ -2186,7 +2214,22 @@ function showSignalDetail(): void {
               ${art.protocols?.length ? `<tr><th>Protokolle</th><td class="mono">${esc(art.protocols.join(", "))}</td></tr>` : ""}
               ${art.dccAddresses !== undefined ? `<tr><th>Adressbedarf</th><td class="mono">${art.dccAddresses}</td></tr>` : ""}
               ${art.heightMm !== undefined ? `<tr><th>Masthöhe</th><td class="mono">${art.heightMm} mm</td></tr>` : ""}
-              ${art.recommendedDecoderRef ? `<tr><th>Empf. Decoder</th><td class="mono">${esc(art.recommendedDecoderRef)}</td></tr>` : ""}
+              ${
+                art.recommendedDecoderRef
+                  ? `<tr><th>Empf. Decoder</th><td><button type="button" class="btn-link mono" id="btn-jump-sig-decoder">${esc(art.recommendedDecoderRef)}</button></td></tr>`
+                  : ""
+              }
+              ${art.sourceEntry ? `<tr><th>Quelle</th><td>${formatSource(art.sourceEntry)}</td></tr>` : ""}
+              ${
+                art.productUrl && /^https?:\/\//.test(art.productUrl)
+                  ? `<tr><th>Produktseite</th><td><a href="${esc(art.productUrl)}" target="_blank" rel="noopener noreferrer">${esc(art.productUrl)}</a></td></tr>`
+                  : ""
+              }
+              ${
+                art.manualUrl && /^https?:\/\//.test(art.manualUrl)
+                  ? `<tr><th>Anleitung</th><td><a href="${esc(art.manualUrl)}" target="_blank" rel="noopener noreferrer">${esc(art.manualUrl)}</a></td></tr>`
+                  : ""
+              }
             </tbody>
           </table>
           <div style="margin-top:12px">
@@ -2218,6 +2261,7 @@ function showSignalDetail(): void {
       const host = document.getElementById("signal-svg-host");
       if (host) {
         host.innerHTML = renderSignalSvg({
+          signalSystemRef: art.signalSystemRef,
           construction: art.construction,
           mastType: art.mastType,
           signalTypeCode: art.signalTypeCode,
@@ -2237,6 +2281,9 @@ function showSignalDetail(): void {
     });
     pane.querySelectorAll<HTMLTableRowElement>("[data-aspect-idx]").forEach((r) => {
       r.addEventListener("click", () => selectAspect(Number(r.dataset.aspectIdx)));
+    });
+    document.getElementById("btn-jump-sig-decoder")?.addEventListener("click", () => {
+      if (art.recommendedDecoderRef) void jumpToDigitalItem(art.recommendedDecoderRef);
     });
     document.getElementById("btn-jump-sig-proto")?.addEventListener("click", () => {
       if (!protoRow) return;
@@ -2284,6 +2331,91 @@ const DIGITAL_DOMAIN_ORDER: Record<string, number> = {
   DECODER: 3,
   ACCESSORY_DECODER: 4,
 };
+
+function renderDigitalLinks(it: Record<string, unknown>): string {
+  const parts: string[] = [];
+  const pUrl = typeof it.productUrl === "string" && /^https?:\/\//.test(it.productUrl) ? it.productUrl : undefined;
+  const mUrl = typeof it.manualUrl === "string" && /^https?:\/\//.test(it.manualUrl) ? it.manualUrl : undefined;
+  if (pUrl) {
+    parts.push(`<a href="${esc(pUrl)}" target="_blank" rel="noopener noreferrer">Produkt</a>`);
+  }
+  if (mUrl) {
+    parts.push(`<a href="${esc(mUrl)}" target="_blank" rel="noopener noreferrer">Anleitung</a>`);
+  }
+  return parts.length > 0 ? parts.join(" · ") : "—";
+}
+
+type CvRow = {
+  cv: number;
+  bank?: { cv31?: number; cv32?: number };
+  name: string;
+  description?: string;
+  defaultValue?: number;
+  min?: number;
+  max?: number;
+  readOnly?: boolean;
+  bitmask?: Array<{ bit: number; name: string; description?: string }>;
+};
+
+function renderCvTable(cvs: CvRow[]): string {
+  return `<table class="data-table">
+    <thead><tr><th>CV</th><th>Name</th><th>Default</th><th>Range</th><th>Description / Bits</th></tr></thead>
+    <tbody>
+      ${cvs
+        .map((cv) => {
+          const bankTag =
+            cv.bank && (cv.bank.cv31 !== undefined || cv.bank.cv32 !== undefined)
+              ? `<div class="muted" style="font-size:11px">Bank ${cv.bank.cv31 ?? "—"}/${cv.bank.cv32 ?? "—"}</div>`
+              : "";
+          return `<tr>
+            <td class="mono"><strong>CV${cv.cv}</strong>${bankTag}</td>
+            <td>${esc(cv.name)}</td>
+            <td class="mono">${cv.defaultValue ?? (cv.readOnly ? "RO" : "—")}</td>
+            <td class="mono">${cv.min ?? 0}..${cv.max ?? 255}</td>
+            <td>
+              ${esc(cv.description ?? "")}
+              ${
+                cv.bitmask
+                  ? `<ul style="margin:6px 0 0;padding-left:18px;font-size:12px">${cv.bitmask
+                      .map((b) => `<li><span class="mono"><strong>Bit ${b.bit}</strong></span> ${esc(b.name)}: ${esc(b.description ?? "")}</li>`)
+                      .join("")}</ul>`
+                  : ""
+              }
+            </td>
+          </tr>`;
+        })
+        .join("")}
+    </tbody>
+  </table>`;
+}
+
+let pendingDigitalHighlightId: string | null = null;
+
+async function jumpToDigitalItem(itemId: string): Promise<void> {
+  if (!digitalLoaded) {
+    await loadDigitalTab();
+  }
+  const doc = digitalDocsCache.find((d) => d.items.some((it) => String(it.id) === itemId));
+  if (doc) {
+    digitalCategory = doc.domain;
+  }
+  const searchEl = document.getElementById("digital-search") as HTMLInputElement | null;
+  if (searchEl) searchEl.value = "";
+  pendingDigitalHighlightId = itemId;
+  switchToTab("digital");
+  renderDigitalTab();
+  const row = document.querySelector<HTMLElement>(`[data-digital-id="${CSS.escape(itemId)}"]`);
+  if (row) {
+    row.scrollIntoView({ behavior: "smooth", block: "center" });
+    row.style.outline = "2px solid var(--accent, #2563eb)";
+    row.style.background = "rgba(37, 99, 235, 0.08)";
+    window.setTimeout(() => {
+      row.style.outline = "";
+      row.style.background = "";
+    }, 2400);
+  }
+  pendingDigitalHighlightId = null;
+}
 
 function renderDigitalTab(): void {
   const host = document.getElementById("digital-content")!;
@@ -2333,7 +2465,7 @@ function renderDigitalTab(): void {
             <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           <table class="data-table">
-            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Track Protocols</th><th>Feedback Buses</th><th>Host Protocols</th><th>Max Current</th><th>Certainty</th></tr></thead>
+            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Track Protocols</th><th>Feedback Buses</th><th>Host Protocols</th><th>Max Current</th><th>Links</th><th>Certainty</th></tr></thead>
             <tbody>
               ${items
                 .map((it) => {
@@ -2341,7 +2473,7 @@ function renderDigitalTab(): void {
                   const fb = Array.isArray(it.feedbackBuses) ? it.feedbackBuses.join(", ") : "";
                   const hp = Array.isArray(it.hostProtocols) && it.hostProtocols.length > 0 ? it.hostProtocols.join(", ") : "—";
                   const cur = typeof it.maxCurrentMa === "number" ? `${(it.maxCurrentMa / 1000).toFixed(1)} A` : "—";
-                  return `<tr>
+                  return `<tr data-digital-id="${esc(it.id)}">
                     <td class="mono">${esc(it.id)}</td>
                     <td>${esc(it.maker ?? "")}</td>
                     <td>${esc(it.name)}</td>
@@ -2349,6 +2481,7 @@ function renderDigitalTab(): void {
                     <td class="mono">${esc(fb)}</td>
                     <td class="mono">${esc(hp)}</td>
                     <td class="mono">${esc(cur)}</td>
+                    <td style="white-space:nowrap">${renderDigitalLinks(it)}</td>
                     <td>${certaintyBadge(it.certainty as string | undefined)}</td>
                   </tr>`;
                 })
@@ -2366,7 +2499,7 @@ function renderDigitalTab(): void {
             <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           <table class="data-table">
-            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Bus</th><th>Track Protocols</th><th>Max Current</th><th>RailCom</th><th>Voltage</th><th>Certainty</th></tr></thead>
+            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Bus</th><th>Track Protocols</th><th>Max Current</th><th>RailCom</th><th>Voltage</th><th>Links</th><th>Certainty</th></tr></thead>
             <tbody>
               ${items
                 .map((it) => {
@@ -2375,7 +2508,7 @@ function renderDigitalTab(): void {
                   const vr = it.voltageRangeV as { min: number; max: number } | undefined;
                   const vStr = vr ? `${vr.min}–${vr.max} V` : "—";
                   const rc = it.railComCutout === true ? "Yes" : it.railComCutout === false ? "No" : "—";
-                  return `<tr>
+                  return `<tr data-digital-id="${esc(it.id)}">
                     <td class="mono">${esc(it.id)}</td>
                     <td>${esc(it.maker ?? "")}</td>
                     <td>${esc(it.name)}</td>
@@ -2384,6 +2517,7 @@ function renderDigitalTab(): void {
                     <td class="mono">${esc(cur)}</td>
                     <td>${esc(rc)}</td>
                     <td class="mono">${esc(vStr)}</td>
+                    <td style="white-space:nowrap">${renderDigitalLinks(it)}</td>
                     <td>${certaintyBadge(it.certainty as string | undefined)}</td>
                   </tr>`;
                 })
@@ -2395,7 +2529,7 @@ function renderDigitalTab(): void {
       `);
     } else if (doc.domain === "DECODER" || doc.domain === "ACCESSORY_DECODER") {
       const dec = items[0];
-      const cvs = (dec?.cvs as Array<{ cv: number; name: string; description?: string; defaultValue?: number; min?: number; max?: number; readOnly?: boolean; bitmask?: Array<{ bit: number; name: string; description?: string }> }>) ?? [];
+      const singleCvs = (dec?.cvs as CvRow[] | undefined) ?? [];
       cards.push(`
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
@@ -2403,15 +2537,21 @@ function renderDigitalTab(): void {
             <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           ${
-            items.length > 1 || cvs.length === 0
+            items.length > 1 || singleCvs.length === 0
               ? `<table class="data-table" style="margin-bottom:12px">
-                  <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Category</th><th>Interface</th><th>Protocols</th><th>Max I</th><th>Outputs</th><th>Certainty</th></tr></thead>
+                  <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Category</th><th>Interface</th><th>Protocols</th><th>Max I</th><th>Outputs</th><th>CVs</th><th>Links</th><th>Certainty</th></tr></thead>
                   <tbody>
                     ${items
                       .map((it) => {
                         const pr = Array.isArray(it.protocols) ? it.protocols.join(", ") : "";
                         const cur = typeof it.maxMotorCurrentMa === "number" ? `${it.maxMotorCurrentMa} mA` : "—";
-                        return `<tr>
+                        const itemCvs = (it.cvs as CvRow[] | undefined) ?? [];
+                        const isOpen = pendingDigitalHighlightId === String(it.id);
+                        const cvToggle =
+                          itemCvs.length > 0
+                            ? `<details${isOpen ? " open" : ""}><summary class="btn-link mono" style="cursor:pointer">CVs (${itemCvs.length})</summary><div style="margin-top:8px;min-width:440px">${renderCvTable(itemCvs)}</div></details>`
+                            : "—";
+                        return `<tr data-digital-id="${esc(it.id)}">
                           <td class="mono">${esc(it.id)}</td>
                           <td>${esc(it.maker ?? "")}</td>
                           <td>${esc(it.name)}</td>
@@ -2420,6 +2560,8 @@ function renderDigitalTab(): void {
                           <td class="mono">${esc(pr)}</td>
                           <td class="mono">${esc(cur)}</td>
                           <td class="mono">${esc(it.auxOutputs ?? "—")}</td>
+                          <td>${cvToggle}</td>
+                          <td style="white-space:nowrap">${renderDigitalLinks(it)}</td>
                           <td>${certaintyBadge(it.certainty as string | undefined)}</td>
                         </tr>`;
                       })
@@ -2428,35 +2570,7 @@ function renderDigitalTab(): void {
                 </table>`
               : ""
           }
-          ${
-            cvs.length > 0 && items.length === 1
-              ? `<table class="data-table">
-                  <thead><tr><th>CV</th><th>Name</th><th>Default</th><th>Range</th><th>Description / Bits</th></tr></thead>
-                  <tbody>
-                    ${cvs
-                      .map(
-                        (cv) => `<tr>
-                          <td class="mono"><strong>CV${cv.cv}</strong></td>
-                          <td>${esc(cv.name)}</td>
-                          <td class="mono">${cv.defaultValue ?? (cv.readOnly ? "RO" : "—")}</td>
-                          <td class="mono">${cv.min ?? 0}..${cv.max ?? 255}</td>
-                          <td>
-                            ${esc(cv.description ?? "")}
-                            ${
-                              cv.bitmask
-                                ? `<ul style="margin:6px 0 0;padding-left:18px;font-size:12px">${cv.bitmask
-                                    .map((b) => `<li><span class="mono"><strong>Bit ${b.bit}</strong></span> ${esc(b.name)}: ${esc(b.description ?? "")}</li>`)
-                                    .join("")}</ul>`
-                                : ""
-                            }
-                          </td>
-                        </tr>`
-                      )
-                      .join("")}
-                  </tbody>
-                </table>`
-              : ""
-          }
+          ${singleCvs.length > 0 && items.length === 1 ? renderCvTable(singleCvs) : ""}
           ${rawJsonBlock(doc)}
         </div>
       `);
@@ -2468,11 +2582,11 @@ function renderDigitalTab(): void {
             <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           <table class="data-table">
-            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Bus</th><th>Detection</th><th>Channels</th><th>Power</th><th>Certainty</th></tr></thead>
+            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Bus</th><th>Detection</th><th>Channels</th><th>Power</th><th>Links</th><th>Certainty</th></tr></thead>
             <tbody>
               ${items
                 .map(
-                  (it) => `<tr>
+                  (it) => `<tr data-digital-id="${esc(it.id)}">
                     <td class="mono">${esc(it.id)}</td>
                     <td>${esc(it.maker ?? "")}</td>
                     <td>${esc(it.name)}</td>
@@ -2480,6 +2594,7 @@ function renderDigitalTab(): void {
                     <td class="mono">${esc(it.detectionMethod ?? "")}</td>
                     <td class="mono">${esc(it.channels ?? "")}</td>
                     <td class="mono">${esc(it.powerSystem ?? "—")}</td>
+                    <td style="white-space:nowrap">${renderDigitalLinks(it)}</td>
                     <td>${certaintyBadge(it.certainty as string | undefined)}</td>
                   </tr>`
                 )

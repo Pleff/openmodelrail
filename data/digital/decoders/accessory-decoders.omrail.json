@@ -54,6 +54,34 @@
       "title": "YaMoRC YD8116 16-Kanal Schalt- & Signaldecoder",
       "maker": "YaMoRC",
       "url": "https://yamorc.de/"
+    },
+    "qdecoder": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Qdecoder Z1-16Signal & ZA1-16+ Signal- und Schaltdecoder",
+      "maker": "Qdecoder",
+      "url": "https://www.qdecoder.de/"
+    },
+    "ldt-acc": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "LDT SA-DEC-4-DC & LS-DEC-DB Lichtsignaldecoder",
+      "maker": "Littfinski DatenTechnik",
+      "url": "https://www.ldt-infocenter.com/"
+    },
+    "tams-acc": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tams WD-34.2 Weichendecoder",
+      "maker": "Tams Elektronik",
+      "url": "https://tams-online.de/"
+    },
+    "uhlenbrock-acc": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Uhlenbrock 67800 MD2 Magnetartikeldecoder",
+      "maker": "Uhlenbrock",
+      "url": "https://www.uhlenbrock.de/"
     }
   },
   "items": [
@@ -68,7 +96,8 @@
       "auxOutputs": 8,
       "nmraManufacturerId": 131,
       "src": "maerklin-m83-m84",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/60832"
     },
     {
       "type": "decoder",
@@ -81,7 +110,8 @@
       "auxOutputs": 4,
       "nmraManufacturerId": 131,
       "src": "maerklin-m83-m84",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/60842"
     },
     {
       "type": "decoder",
@@ -94,7 +124,27 @@
       "auxOutputs": 8,
       "nmraManufacturerId": 151,
       "src": "esu-sp3",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.esu.eu/produkte/switchpilot/switchpilot-3/",
+      "cvs": [
+        { "cv": 1, "name": "Basisadresse (untere 6 Bits)", "description": "Erste Schaltadresse der 4 Ausgänge (1..63)", "defaultValue": 1, "min": 1, "max": 63 },
+        { "cv": 7, "name": "Firmware-Version", "min": 0, "max": 255, "readOnly": true },
+        { "cv": 8, "name": "Hersteller-ID (ESU = 151)", "defaultValue": 151, "min": 0, "max": 255, "readOnly": true },
+        { "cv": 9, "name": "Basisadresse (obere 3 Bits)", "description": "Erweitert die Zubehöradresse nach NMRA S-9.2.2", "defaultValue": 0, "min": 0, "max": 7 },
+        {
+          "cv": 29,
+          "name": "Zubehör-Konfiguration",
+          "defaultValue": 128,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 3, "name": "RailCom", "description": "0 = aus, 1 = ein" },
+            { "bit": 6, "name": "Adressierung", "description": "0 = Basisadressen, 1 = Ausgangsadressen" },
+            { "bit": 7, "name": "Zubehördecoder", "description": "Immer 1 für Schaltdecoder" }
+          ]
+        },
+        { "cv": 35, "name": "Schaltmodus Ausgang 1", "description": "0 = Impuls, 1 = Dauer, 2 = Doppelspule", "defaultValue": 0, "min": 0, "max": 255 }
+      ]
     },
     {
       "type": "decoder",
@@ -107,7 +157,8 @@
       "auxOutputs": 8,
       "nmraManufacturerId": 151,
       "src": "esu-sp3",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.esu.eu/produkte/switchpilot/switchpilot-3-servo/"
     },
     {
       "type": "decoder",
@@ -119,7 +170,8 @@
       "protocols": ["DCC", "MM", "RailCom"],
       "auxOutputs": 16,
       "src": "roco-10836",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.z21.eu/de/produkte/z21-switch-decoder"
     },
     {
       "type": "decoder",
@@ -131,7 +183,26 @@
       "protocols": ["DCC", "MM", "RailCom"],
       "auxOutputs": 16,
       "src": "roco-10836",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.z21.eu/de/produkte/z21-signal-decoder",
+      "cvs": [
+        { "cv": 1, "name": "Basisadresse (untere 6 Bits)", "defaultValue": 1, "min": 1, "max": 63 },
+        { "cv": 7, "name": "Firmware-Version", "min": 0, "max": 255, "readOnly": true },
+        { "cv": 8, "name": "Hersteller-ID", "min": 0, "max": 255, "readOnly": true },
+        { "cv": 9, "name": "Basisadresse (obere 3 Bits)", "defaultValue": 0, "min": 0, "max": 7 },
+        {
+          "cv": 29,
+          "name": "Zubehör-Konfiguration",
+          "defaultValue": 128,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 3, "name": "RailCom", "description": "0 = aus, 1 = ein" },
+            { "bit": 7, "name": "Zubehördecoder", "description": "Immer 1 für Signaldecoder" }
+          ]
+        },
+        { "cv": 33, "name": "Signalprofil Port 1", "description": "Auswahl des vorkonfigurierten Signalsystems (H/V, Ks, ÖBB, SBB)", "defaultValue": 0, "min": 0, "max": 255 }
+      ]
     },
     {
       "type": "decoder",
@@ -144,7 +215,8 @@
       "auxOutputs": 8,
       "nmraManufacturerId": 109,
       "src": "viessmann-5211",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=5211"
     },
     {
       "type": "decoder",
@@ -157,7 +229,8 @@
       "auxOutputs": 8,
       "nmraManufacturerId": 109,
       "src": "viessmann-5211",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://viessmann-modell.com/search?sSearch=5212"
     },
     {
       "type": "decoder",
@@ -170,7 +243,8 @@
       "auxOutputs": 12,
       "nmraManufacturerId": 99,
       "src": "lenz-ls150",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.lenz-elektronik.de/"
     },
     {
       "type": "decoder",
@@ -182,7 +256,125 @@
       "protocols": ["DCC"],
       "auxOutputs": 16,
       "src": "yamorc-yd8116",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://yamorc.de/",
+      "cvs": [
+        { "cv": 1, "name": "Basisadresse (untere 6 Bits)", "defaultValue": 1, "min": 1, "max": 63 },
+        { "cv": 7, "name": "Firmware-Version", "min": 0, "max": 255, "readOnly": true },
+        { "cv": 8, "name": "Hersteller-ID / Reset", "description": "Schreiben von 8 setzt den Decoder auf Werkseinstellungen zurück", "min": 0, "max": 255 },
+        { "cv": 9, "name": "Basisadresse (obere 3 Bits)", "defaultValue": 0, "min": 0, "max": 7 },
+        {
+          "cv": 29,
+          "name": "Zubehör-Konfiguration",
+          "defaultValue": 128,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 6, "name": "Extended Accessory", "description": "0 = Basic Accessory, 1 = Extended Accessory" },
+            { "bit": 7, "name": "Zubehördecoder", "description": "Immer 1 für Schaltdecoder" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "decoder",
+      "id": "qdecoder:Z1-16Signal",
+      "article": "Z1-16Signal",
+      "name": "Qdecoder Z1-16Signal Universal-Signaldecoder (16 Ausgänge)",
+      "maker": "Qdecoder",
+      "category": "SIGNAL",
+      "protocols": ["DCC", "MM"],
+      "auxOutputs": 16,
+      "nmraManufacturerId": 85,
+      "src": "qdecoder",
+      "certainty": "ASSUMED",
+      "productUrl": "https://www.qdecoder.de/",
+      "cvs": [
+        { "cv": 1, "name": "Basisadresse (untere 6 Bits)", "defaultValue": 1, "min": 1, "max": 63 },
+        { "cv": 7, "name": "Firmware-Version", "min": 0, "max": 255, "readOnly": true },
+        { "cv": 8, "name": "Hersteller-ID / Reset", "defaultValue": 85, "min": 0, "max": 255 },
+        { "cv": 9, "name": "Basisadresse (obere 3 Bits)", "defaultValue": 0, "min": 0, "max": 7 },
+        {
+          "cv": 29,
+          "name": "Zubehör-Konfiguration",
+          "defaultValue": 128,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 3, "name": "RailCom", "description": "0 = aus, 1 = ein" },
+            { "bit": 7, "name": "Zubehördecoder", "description": "Immer 1 für Signaldecoder" }
+          ]
+        },
+        { "cv": 550, "name": "Funktionsgenerator Gruppe A", "description": "Signalmodus für Lichtsignale (DE H/V, Ks, Hl, ÖBB, SBB)", "defaultValue": 0, "min": 0, "max": 255 }
+      ]
+    },
+    {
+      "type": "decoder",
+      "id": "qdecoder:ZA1-16plus",
+      "article": "ZA1-16+",
+      "name": "Qdecoder ZA1-16+ Signal- & Schaltdecoder (16 Ausgänge, RailCom)",
+      "maker": "Qdecoder",
+      "category": "SIGNAL",
+      "protocols": ["DCC", "MM", "RailCom"],
+      "auxOutputs": 16,
+      "nmraManufacturerId": 85,
+      "src": "qdecoder",
+      "certainty": "ASSUMED",
+      "productUrl": "https://www.qdecoder.de/"
+    },
+    {
+      "type": "decoder",
+      "id": "ldt:210212",
+      "article": "210212",
+      "name": "LDT SA-DEC-4-DC (4-fach Schaltdecoder)",
+      "maker": "Littfinski DatenTechnik",
+      "category": "FUNCTION",
+      "protocols": ["DCC"],
+      "auxOutputs": 4,
+      "src": "ldt-acc",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.ldt-infocenter.com/"
+    },
+    {
+      "type": "decoder",
+      "id": "ldt:510212",
+      "article": "510212",
+      "name": "LDT LS-DEC-DB (Lichtsignaldecoder DB H/V, 16 Ausgänge)",
+      "maker": "Littfinski DatenTechnik",
+      "category": "SIGNAL",
+      "protocols": ["DCC"],
+      "auxOutputs": 16,
+      "src": "ldt-acc",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.ldt-infocenter.com/"
+    },
+    {
+      "type": "decoder",
+      "id": "tams:41-01347",
+      "article": "41-01347",
+      "name": "Tams WD-34.2 (4-fach Weichendecoder)",
+      "maker": "Tams Elektronik",
+      "category": "TURNOUT",
+      "protocols": ["DCC", "MM"],
+      "auxOutputs": 8,
+      "nmraManufacturerId": 62,
+      "src": "tams-acc",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://tams-online.de/"
+    },
+    {
+      "type": "decoder",
+      "id": "uhlenbrock:67800",
+      "article": "67800",
+      "name": "Uhlenbrock MD2 (67800, 2-fach Magnetartikeldecoder)",
+      "maker": "Uhlenbrock",
+      "category": "TURNOUT",
+      "protocols": ["DCC", "MM"],
+      "auxOutputs": 4,
+      "nmraManufacturerId": 85,
+      "src": "uhlenbrock-acc",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.uhlenbrock.de/"
     }
   ]
 }

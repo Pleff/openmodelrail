@@ -14,12 +14,12 @@
   "maker": "Märklin",
   "domain": "SIGNAL_HARDWARE",
   "sources": {
-    "maerklin-76xxx": {
+    "maerklin-produktdatenbank": {
       "type": "MANUFACTURER",
       "kind": "PRODUCT_PAGE",
-      "title": "Märklin H0 Digitalsignale 76491 / 76493 / 76494 / 76496 & Formsignal 70391",
+      "title": "Märklin H0 Digitalsignale (703xx / 764xx)",
       "maker": "Märklin",
-      "url": "https://www.maerklin.de/de/produkte/details/article/76491"
+      "url": "https://www.maerklin.de/de/produkte/"
     }
   },
   "items": [
@@ -38,8 +38,9 @@
       "controlMethod": "DIGITAL_DECODER",
       "protocols": ["mfx", "DCC", "MM"],
       "dccAddresses": 1,
-      "src": "maerklin-76xxx",
-      "certainty": "CONFIRMED"
+      "src": "maerklin-produktdatenbank",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/76491"
     },
     {
       "type": "signal-hardware",
@@ -56,8 +57,9 @@
       "controlMethod": "DIGITAL_DECODER",
       "protocols": ["mfx", "DCC", "MM"],
       "dccAddresses": 2,
-      "src": "maerklin-76xxx",
-      "certainty": "CONFIRMED"
+      "src": "maerklin-produktdatenbank",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/76493"
     },
     {
       "type": "signal-hardware",
@@ -74,8 +76,28 @@
       "controlMethod": "DIGITAL_DECODER",
       "protocols": ["mfx", "DCC", "MM"],
       "dccAddresses": 2,
-      "src": "maerklin-76xxx",
-      "certainty": "CONFIRMED"
+      "src": "maerklin-produktdatenbank",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/76494"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "maerklin-h0:76495",
+      "article": "76495",
+      "name": "Licht-Vorsignal Digital (H0)",
+      "maker": "Märklin",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "DISTANT",
+      "supportedAspects": ["Vr0", "Vr1", "Vr2"],
+      "construction": "LIGHT",
+      "mastType": "FLAT",
+      "controlMethod": "DIGITAL_DECODER",
+      "protocols": ["mfx", "DCC", "MM"],
+      "dccAddresses": 2,
+      "src": "maerklin-produktdatenbank",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/76495"
     },
     {
       "type": "signal-hardware",
@@ -92,8 +114,47 @@
       "controlMethod": "DIGITAL_DECODER",
       "protocols": ["mfx", "DCC", "MM"],
       "dccAddresses": 3,
-      "src": "maerklin-76xxx",
-      "certainty": "CONFIRMED"
+      "src": "maerklin-produktdatenbank",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/76496"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "maerklin-h0:76471",
+      "article": "76471",
+      "name": "Licht-Sperrsignal niedrig Digital (H0)",
+      "maker": "Märklin",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "SHUNT",
+      "supportedAspects": ["Sh0", "Sh1"],
+      "construction": "DWARF",
+      "mastType": "DWARF",
+      "controlMethod": "DIGITAL_DECODER",
+      "protocols": ["mfx", "DCC", "MM"],
+      "dccAddresses": 1,
+      "src": "maerklin-produktdatenbank",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/76471"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "maerklin-h0:70381",
+      "article": "70381",
+      "name": "Form-Vorsignal Digital (H0)",
+      "maker": "Märklin",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "DISTANT",
+      "supportedAspects": ["Vr0", "Vr1"],
+      "construction": "SEMAPHORE",
+      "mastType": "LATTICE",
+      "controlMethod": "DIGITAL_DECODER",
+      "protocols": ["mfx", "DCC", "MM"],
+      "dccAddresses": 1,
+      "src": "maerklin-produktdatenbank",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/70381"
     },
     {
       "type": "signal-hardware",
@@ -110,8 +171,47 @@
       "controlMethod": "DIGITAL_DECODER",
       "protocols": ["mfx", "DCC", "MM"],
       "dccAddresses": 1,
-      "src": "maerklin-76xxx",
-      "certainty": "CONFIRMED"
+      "src": "maerklin-produktdatenbank",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/70391"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "maerklin-h0:70392",
+      "article": "70392",
+      "name": "Form-Hauptsignal 2-flügelig gekoppelt Digital (H0)",
+      "maker": "Märklin",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp2"],
+      "construction": "SEMAPHORE",
+      "mastType": "LATTICE",
+      "controlMethod": "DIGITAL_DECODER",
+      "protocols": ["mfx", "DCC", "MM"],
+      "dccAddresses": 1,
+      "src": "maerklin-produktdatenbank",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/70392"
+    },
+    {
+      "type": "signal-hardware",
+      "id": "maerklin-h0:70412",
+      "article": "70412",
+      "name": "Form-Hauptsignal 2-flügelig ungekoppelt Digital (H0)",
+      "maker": "Märklin",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp1", "Hp2"],
+      "construction": "SEMAPHORE",
+      "mastType": "LATTICE",
+      "controlMethod": "DIGITAL_DECODER",
+      "protocols": ["mfx", "DCC", "MM"],
+      "dccAddresses": 2,
+      "src": "maerklin-produktdatenbank",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/70412"
     }
   ]
 }

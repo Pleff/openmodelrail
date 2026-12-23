@@ -16,14 +16,14 @@
     "esu-lp5": {
       "type": "MANUFACTURER",
       "kind": "PRODUCT_PAGE",
-      "title": "ESU LokPilot 5 / LokSound 5 Familie Technische Daten",
+      "title": "ESU LokPilot 5 / LokSound 5 Familie Technische Daten & Anleitung",
       "maker": "ESU",
       "url": "https://www.esu.eu/produkte/lokpilot/lokpilot-5/"
     },
     "zimo-mn-ms": {
       "type": "MANUFACTURER",
       "kind": "PRODUCT_PAGE",
-      "title": "ZIMO MN / MS Decoder Familie Technische Daten",
+      "title": "ZIMO MN / MS Decoder Familie Technische Daten & Betriebsanleitung",
       "maker": "ZIMO",
       "url": "https://www.zimo.at/web2010/products/lokdecoder.htm"
     },
@@ -37,7 +37,7 @@
     "lenz-silver": {
       "type": "MANUFACTURER",
       "kind": "PRODUCT_PAGE",
-      "title": "Lenz Silver / Silver mini+ Lokdecoder",
+      "title": "Lenz Silver / Gold+ Lokdecoder",
       "maker": "Lenz Elektronik",
       "url": "https://www.lenz-elektronik.de/"
     },
@@ -47,6 +47,27 @@
       "title": "Märklin mLD3 (60972) & mSD3 (60975)",
       "maker": "Märklin",
       "url": "https://www.maerklin.de/de/produkte/details/article/60972"
+    },
+    "piko-xp51": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "PIKO SmartDecoder XP 5.1 Serie",
+      "maker": "PIKO",
+      "url": "https://www.piko-shop.de/"
+    },
+    "tams-ld": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tams LD-G-42.2 Lokdecoder",
+      "maker": "Tams Elektronik",
+      "url": "https://tams-online.de/"
+    },
+    "uhlenbrock-id2": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Uhlenbrock IntelliDrive2 (73235)",
+      "maker": "Uhlenbrock",
+      "url": "https://www.uhlenbrock.de/"
     }
   },
   "items": [
@@ -65,13 +86,63 @@
       "nmraManufacturerId": 151,
       "src": "esu-lp5",
       "certainty": "CONFIRMED",
+      "productUrl": "https://www.esu.eu/produkte/lokpilot/lokpilot-5/",
       "cvs": [
         { "cv": 1, "name": "Kurze Adresse", "defaultValue": 3, "min": 1, "max": 127 },
+        { "cv": 2, "name": "Anfahrspannung", "defaultValue": 3, "min": 1, "max": 255 },
         { "cv": 3, "name": "Anfahrverzögerung", "defaultValue": 32, "min": 0, "max": 255 },
         { "cv": 4, "name": "Bremsverzögerung", "defaultValue": 24, "min": 0, "max": 255 },
         { "cv": 5, "name": "Höchstgeschwindigkeit", "defaultValue": 255, "min": 0, "max": 255 },
+        { "cv": 6, "name": "Mittengeschwindigkeit", "defaultValue": 88, "min": 0, "max": 255 },
+        { "cv": 7, "name": "Software-Version", "min": 0, "max": 255, "readOnly": true },
         { "cv": 8, "name": "Hersteller-ID (ESU = 151)", "defaultValue": 151, "min": 0, "max": 255, "readOnly": true },
-        { "cv": 29, "name": "Konfigurationsregister", "defaultValue": 14, "min": 0, "max": 255 }
+        { "cv": 17, "name": "Lange Adresse (High-Byte)", "defaultValue": 192, "min": 192, "max": 231 },
+        { "cv": 18, "name": "Lange Adresse (Low-Byte)", "defaultValue": 128, "min": 0, "max": 255 },
+        { "cv": 19, "name": "Verbundadresse (Consist)", "defaultValue": 0, "min": 0, "max": 255 },
+        {
+          "cv": 27,
+          "name": "Bremskonfiguration (ABC / DC)",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 0, "name": "ABC rechts", "description": "Bremsen bei ABC-Asymmetrie rechte Schiene" },
+            { "bit": 1, "name": "ABC links", "description": "Bremsen bei ABC-Asymmetrie linke Schiene" }
+          ]
+        },
+        {
+          "cv": 28,
+          "name": "RailCom-Konfiguration",
+          "defaultValue": 131,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 0, "name": "Kanal 1", "description": "Broadcast-Adresse" },
+            { "bit": 1, "name": "Kanal 2", "description": "Datenrückmeldung (CV/QoS)" },
+            { "bit": 7, "name": "RailComPlus", "description": "Automatische Anmeldung" }
+          ]
+        },
+        {
+          "cv": 29,
+          "name": "Konfigurationsregister",
+          "defaultValue": 14,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 0, "name": "Fahrtrichtung", "description": "0 = normal, 1 = invers" },
+            { "bit": 1, "name": "Fahrstufen", "description": "0 = 14, 1 = 28/128" },
+            { "bit": 2, "name": "Analogbetrieb", "description": "0 = aus, 1 = ein" },
+            { "bit": 3, "name": "RailCom", "description": "0 = aus, 1 = ein" },
+            { "bit": 5, "name": "Adressmodus", "description": "0 = CV1, 1 = CV17/CV18" }
+          ]
+        },
+        { "cv": 31, "name": "Indexregister High-Byte", "defaultValue": 16, "min": 0, "max": 255 },
+        { "cv": 32, "name": "Indexregister Low-Byte", "defaultValue": 0, "min": 0, "max": 255 },
+        { "cv": 49, "name": "Erweiterte Konfiguration", "defaultValue": 19, "min": 0, "max": 255 },
+        { "cv": 53, "name": "Regelungsreferenz", "defaultValue": 130, "min": 0, "max": 255 },
+        { "cv": 54, "name": "Lastregelung Parameter K", "defaultValue": 50, "min": 0, "max": 255 },
+        { "cv": 55, "name": "Lastregelung Parameter I", "defaultValue": 100, "min": 0, "max": 255 },
+        { "cv": 56, "name": "Lastregelung Einfluss", "defaultValue": 255, "min": 0, "max": 255 }
       ]
     },
     {
@@ -88,7 +159,8 @@
       "auxOutputs": 10,
       "nmraManufacturerId": 151,
       "src": "esu-lp5",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.esu.eu/produkte/lokpilot/lokpilot-5/"
     },
     {
       "type": "decoder",
@@ -104,7 +176,8 @@
       "auxOutputs": 10,
       "nmraManufacturerId": 151,
       "src": "esu-lp5",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.esu.eu/produkte/lokpilot/lokpilot-5/"
     },
     {
       "type": "decoder",
@@ -120,7 +193,8 @@
       "auxOutputs": 6,
       "nmraManufacturerId": 151,
       "src": "esu-lp5",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.esu.eu/produkte/lokpilot/lokpilot-5-micro/"
     },
     {
       "type": "decoder",
@@ -136,7 +210,37 @@
       "auxOutputs": 10,
       "nmraManufacturerId": 151,
       "src": "esu-lp5",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.esu.eu/produkte/loksound/loksound-5/",
+      "cvs": [
+        { "cv": 1, "name": "Kurze Adresse", "defaultValue": 3, "min": 1, "max": 127 },
+        { "cv": 2, "name": "Anfahrspannung", "defaultValue": 3, "min": 1, "max": 255 },
+        { "cv": 3, "name": "Anfahrverzögerung", "defaultValue": 32, "min": 0, "max": 255 },
+        { "cv": 4, "name": "Bremsverzögerung", "defaultValue": 24, "min": 0, "max": 255 },
+        { "cv": 5, "name": "Höchstgeschwindigkeit", "defaultValue": 255, "min": 0, "max": 255 },
+        { "cv": 7, "name": "Software-Version", "min": 0, "max": 255, "readOnly": true },
+        { "cv": 8, "name": "Hersteller-ID (ESU = 151)", "defaultValue": 151, "min": 0, "max": 255, "readOnly": true },
+        { "cv": 17, "name": "Lange Adresse (High-Byte)", "defaultValue": 192, "min": 192, "max": 231 },
+        { "cv": 18, "name": "Lange Adresse (Low-Byte)", "defaultValue": 128, "min": 0, "max": 255 },
+        {
+          "cv": 29,
+          "name": "Konfigurationsregister",
+          "defaultValue": 14,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 0, "name": "Fahrtrichtung", "description": "0 = normal, 1 = invers" },
+            { "bit": 1, "name": "Fahrstufen", "description": "0 = 14, 1 = 28/128" },
+            { "bit": 2, "name": "Analogbetrieb", "description": "0 = aus, 1 = ein" },
+            { "bit": 3, "name": "RailCom", "description": "0 = aus, 1 = ein" },
+            { "bit": 5, "name": "Adressmodus", "description": "0 = CV1, 1 = CV17/CV18" }
+          ]
+        },
+        { "cv": 31, "name": "Indexregister High-Byte", "defaultValue": 16, "min": 0, "max": 255 },
+        { "cv": 32, "name": "Indexregister Low-Byte", "defaultValue": 0, "min": 0, "max": 255 },
+        { "cv": 63, "name": "Gesamtlautstärke", "description": "Maximale Lautstärke aller Sound-Slots", "defaultValue": 180, "min": 0, "max": 192 },
+        { "cv": 259, "bank": { "cv31": 16, "cv32": 1 }, "name": "Sound-Slot 1 Lautstärke", "description": "Lautstärke des primären Motorgeräusches (Bank 16/1)", "defaultValue": 128, "min": 0, "max": 128 }
+      ]
     },
     {
       "type": "decoder",
@@ -152,7 +256,8 @@
       "auxOutputs": 10,
       "nmraManufacturerId": 151,
       "src": "esu-lp5",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.esu.eu/produkte/loksound/loksound-5/"
     },
     {
       "type": "decoder",
@@ -168,7 +273,8 @@
       "auxOutputs": 6,
       "nmraManufacturerId": 151,
       "src": "esu-lp5",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.esu.eu/produkte/loksound/loksound-5-micro/"
     },
     {
       "type": "decoder",
@@ -184,7 +290,8 @@
       "auxOutputs": 4,
       "nmraManufacturerId": 145,
       "src": "zimo-mn-ms",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.zimo.at/web2010/products/lokdecoder.htm"
     },
     {
       "type": "decoder",
@@ -200,7 +307,40 @@
       "auxOutputs": 4,
       "nmraManufacturerId": 145,
       "src": "zimo-mn-ms",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.zimo.at/web2010/products/lokdecoder.htm",
+      "cvs": [
+        { "cv": 1, "name": "Kurze Adresse", "defaultValue": 3, "min": 1, "max": 127 },
+        { "cv": 2, "name": "Anfahrspannung", "defaultValue": 1, "min": 1, "max": 255 },
+        { "cv": 3, "name": "Anfahrzeit", "defaultValue": 2, "min": 0, "max": 255 },
+        { "cv": 4, "name": "Bremszeit", "defaultValue": 1, "min": 0, "max": 255 },
+        { "cv": 5, "name": "Höchstgeschwindigkeit", "defaultValue": 1, "min": 0, "max": 255 },
+        { "cv": 6, "name": "Mittengeschwindigkeit", "defaultValue": 1, "min": 0, "max": 255 },
+        { "cv": 7, "name": "Software-Version", "min": 0, "max": 255, "readOnly": true },
+        { "cv": 8, "name": "Hersteller-ID (ZIMO = 145)", "defaultValue": 145, "min": 0, "max": 255, "readOnly": true },
+        { "cv": 9, "name": "Motor-Ansteuerfrequenz", "defaultValue": 0, "min": 0, "max": 255 },
+        { "cv": 17, "name": "Lange Adresse (High-Byte)", "defaultValue": 192, "min": 192, "max": 231 },
+        { "cv": 18, "name": "Lange Adresse (Low-Byte)", "defaultValue": 128, "min": 0, "max": 255 },
+        { "cv": 27, "name": "Asymmetrisches Bremsen (ABC)", "defaultValue": 0, "min": 0, "max": 255 },
+        { "cv": 28, "name": "RailCom-Konfiguration", "defaultValue": 3, "min": 0, "max": 255 },
+        {
+          "cv": 29,
+          "name": "Konfigurationsregister",
+          "defaultValue": 14,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 0, "name": "Fahrtrichtung", "description": "0 = normal, 1 = invers" },
+            { "bit": 1, "name": "Fahrstufen", "description": "0 = 14, 1 = 28/128" },
+            { "bit": 2, "name": "Analogbetrieb", "description": "0 = aus, 1 = ein" },
+            { "bit": 3, "name": "RailCom", "description": "0 = aus, 1 = ein" },
+            { "bit": 5, "name": "Adressmodus", "description": "0 = CV1, 1 = CV17/CV18" }
+          ]
+        },
+        { "cv": 56, "name": "P- und I-Wert Lastregelung", "defaultValue": 55, "min": 0, "max": 99 },
+        { "cv": 57, "name": "Regelungsreferenzspannung", "defaultValue": 0, "min": 0, "max": 255 },
+        { "cv": 58, "name": "Regelungseinfluss", "defaultValue": 255, "min": 0, "max": 255 }
+      ]
     },
     {
       "type": "decoder",
@@ -216,7 +356,8 @@
       "auxOutputs": 10,
       "nmraManufacturerId": 145,
       "src": "zimo-mn-ms",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.zimo.at/web2010/products/lokdecoder.htm"
     },
     {
       "type": "decoder",
@@ -232,7 +373,36 @@
       "auxOutputs": 10,
       "nmraManufacturerId": 145,
       "src": "zimo-mn-ms",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.zimo.at/web2010/products/ms-sound-decoder.htm",
+      "cvs": [
+        { "cv": 1, "name": "Kurze Adresse", "defaultValue": 3, "min": 1, "max": 127 },
+        { "cv": 2, "name": "Anfahrspannung", "defaultValue": 1, "min": 1, "max": 255 },
+        { "cv": 3, "name": "Anfahrzeit", "defaultValue": 2, "min": 0, "max": 255 },
+        { "cv": 4, "name": "Bremszeit", "defaultValue": 1, "min": 0, "max": 255 },
+        { "cv": 5, "name": "Höchstgeschwindigkeit", "defaultValue": 1, "min": 0, "max": 255 },
+        { "cv": 7, "name": "Software-Version", "min": 0, "max": 255, "readOnly": true },
+        { "cv": 8, "name": "Hersteller-ID (ZIMO = 145)", "defaultValue": 145, "min": 0, "max": 255, "readOnly": true },
+        { "cv": 17, "name": "Lange Adresse (High-Byte)", "defaultValue": 192, "min": 192, "max": 231 },
+        { "cv": 18, "name": "Lange Adresse (Low-Byte)", "defaultValue": 128, "min": 0, "max": 255 },
+        {
+          "cv": 29,
+          "name": "Konfigurationsregister",
+          "defaultValue": 14,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 0, "name": "Fahrtrichtung", "description": "0 = normal, 1 = invers" },
+            { "bit": 1, "name": "Fahrstufen", "description": "0 = 14, 1 = 28/128" },
+            { "bit": 2, "name": "Analogbetrieb", "description": "0 = aus, 1 = ein" },
+            { "bit": 3, "name": "RailCom", "description": "0 = aus, 1 = ein" },
+            { "bit": 5, "name": "Adressmodus", "description": "0 = CV1, 1 = CV17/CV18" }
+          ]
+        },
+        { "cv": 266, "name": "Gesamtlautstärke", "description": "Hauptlautstärke des Soundprojekts", "defaultValue": 64, "min": 0, "max": 255 },
+        { "cv": 267, "name": "Dampfschlag-Häufigkeit", "description": "Simulierte Achsrad-Synchronisation ohne Radsensor", "defaultValue": 70, "min": 0, "max": 255 },
+        { "cv": 310, "name": "Sound-Ein/Aus Funktionstaste", "description": "F-Taste für Master-Sound (z. B. 8 = F8, 1 = F1)", "defaultValue": 8, "min": 0, "max": 255 }
+      ]
     },
     {
       "type": "decoder",
@@ -248,7 +418,8 @@
       "auxOutputs": 4,
       "nmraManufacturerId": 145,
       "src": "zimo-mn-ms",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.zimo.at/web2010/products/ms-sound-decoder.htm"
     },
     {
       "type": "decoder",
@@ -263,7 +434,8 @@
       "auxOutputs": 2,
       "nmraManufacturerId": 97,
       "src": "dh-decoders",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://doehler-haass.de/cms/pages/produkte/fahrzeugdecoder/dh05c.php"
     },
     {
       "type": "decoder",
@@ -279,7 +451,39 @@
       "auxOutputs": 4,
       "nmraManufacturerId": 97,
       "src": "dh-decoders",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://doehler-haass.de/cms/pages/produkte/fahrzeugdecoder/dh18a.php",
+      "cvs": [
+        { "cv": 1, "name": "Kurze Adresse", "defaultValue": 3, "min": 1, "max": 127 },
+        { "cv": 2, "name": "Minimalgeschwindigkeit", "defaultValue": 0, "min": 0, "max": 15 },
+        { "cv": 3, "name": "Anfahrverzögerung", "defaultValue": 3, "min": 0, "max": 255 },
+        { "cv": 4, "name": "Bremsverzögerung", "defaultValue": 3, "min": 0, "max": 255 },
+        { "cv": 5, "name": "Maximalgeschwindigkeit", "defaultValue": 92, "min": 0, "max": 127 },
+        { "cv": 7, "name": "Firmware-Version", "min": 0, "max": 255, "readOnly": true },
+        { "cv": 8, "name": "Hersteller-ID (D&H = 97)", "defaultValue": 97, "min": 0, "max": 255, "readOnly": true },
+        { "cv": 17, "name": "Lange Adresse (High-Byte)", "defaultValue": 192, "min": 192, "max": 231 },
+        { "cv": 18, "name": "Lange Adresse (Low-Byte)", "defaultValue": 128, "min": 0, "max": 255 },
+        { "cv": 28, "name": "RailCom-Konfiguration", "defaultValue": 3, "min": 0, "max": 255 },
+        {
+          "cv": 29,
+          "name": "Konfigurationsregister",
+          "defaultValue": 14,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 0, "name": "Fahrtrichtung", "description": "0 = normal, 1 = invers" },
+            { "bit": 1, "name": "Fahrstufen", "description": "0 = 14, 1 = 28/128" },
+            { "bit": 2, "name": "Analogbetrieb", "description": "0 = aus, 1 = ein" },
+            { "bit": 3, "name": "RailCom", "description": "0 = aus, 1 = ein" },
+            { "bit": 5, "name": "Adressmodus", "description": "0 = CV1, 1 = CV17/CV18" }
+          ]
+        },
+        { "cv": 48, "name": "Geschwindigkeitskennlinie", "defaultValue": 7, "min": 0, "max": 7 },
+        { "cv": 49, "name": "Impulsbreite Motorregelung", "defaultValue": 2, "min": 0, "max": 7 },
+        { "cv": 50, "name": "Regelvariante", "defaultValue": 3, "min": 0, "max": 7 },
+        { "cv": 56, "name": "Proportional-Anteil (Kp)", "defaultValue": 3, "min": 0, "max": 7 },
+        { "cv": 57, "name": "Integral-Anteil (Ki)", "defaultValue": 3, "min": 0, "max": 7 }
+      ]
     },
     {
       "type": "decoder",
@@ -295,7 +499,8 @@
       "auxOutputs": 6,
       "nmraManufacturerId": 97,
       "src": "dh-decoders",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://doehler-haass.de/cms/pages/produkte/fahrzeugdecoder/dh21a.php"
     },
     {
       "type": "decoder",
@@ -311,7 +516,8 @@
       "auxOutputs": 4,
       "nmraManufacturerId": 97,
       "src": "dh-decoders",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://doehler-haass.de/cms/pages/produkte/soundsystem/sd18a.php"
     },
     {
       "type": "decoder",
@@ -326,7 +532,8 @@
       "auxOutputs": 4,
       "nmraManufacturerId": 99,
       "src": "lenz-silver",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.lenz-elektronik.de/"
     },
     {
       "type": "decoder",
@@ -342,7 +549,52 @@
       "auxOutputs": 5,
       "nmraManufacturerId": 99,
       "src": "lenz-silver",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.lenz-elektronik.de/",
+      "cvs": [
+        { "cv": 1, "name": "Kurze Adresse", "defaultValue": 3, "min": 1, "max": 127 },
+        { "cv": 2, "name": "Anfahrspannung", "defaultValue": 0, "min": 0, "max": 255 },
+        { "cv": 3, "name": "Anfahrverzögerung", "defaultValue": 6, "min": 0, "max": 255 },
+        { "cv": 4, "name": "Bremsverzögerung", "defaultValue": 5, "min": 0, "max": 255 },
+        { "cv": 5, "name": "Maximalgeschwindigkeit", "defaultValue": 254, "min": 0, "max": 255 },
+        { "cv": 6, "name": "Mittengeschwindigkeit", "defaultValue": 48, "min": 0, "max": 255 },
+        { "cv": 7, "name": "Software-Version", "min": 0, "max": 255, "readOnly": true },
+        { "cv": 8, "name": "Hersteller-ID (Lenz = 99)", "defaultValue": 99, "min": 0, "max": 255, "readOnly": true },
+        { "cv": 17, "name": "Lange Adresse (High-Byte)", "defaultValue": 192, "min": 192, "max": 231 },
+        { "cv": 18, "name": "Lange Adresse (Low-Byte)", "defaultValue": 128, "min": 0, "max": 255 },
+        {
+          "cv": 29,
+          "name": "Konfigurationsregister",
+          "defaultValue": 14,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 0, "name": "Fahrtrichtung", "description": "0 = normal, 1 = invers" },
+            { "bit": 1, "name": "Fahrstufen", "description": "0 = 14, 1 = 28/128" },
+            { "bit": 2, "name": "Analogbetrieb", "description": "0 = aus, 1 = ein" },
+            { "bit": 3, "name": "RailCom", "description": "0 = aus, 1 = ein" },
+            { "bit": 5, "name": "Adressmodus", "description": "0 = CV1, 1 = CV17/CV18" }
+          ]
+        },
+        { "cv": 50, "name": "Motortyp", "description": "Wahl der EMF-Regelcharakteristik", "defaultValue": 0, "min": 0, "max": 5 },
+        { "cv": 51, "name": "ABC-Brems- und Pendelzugkonfiguration", "defaultValue": 0, "min": 0, "max": 255 }
+      ]
+    },
+    {
+      "type": "decoder",
+      "id": "lenz:10433-01",
+      "article": "10433-01",
+      "name": "Lenz Gold+ (NEM652 8-polig)",
+      "maker": "Lenz Elektronik",
+      "category": "LOCO",
+      "interface": "NEM652",
+      "protocols": ["DCC", "RailCom"],
+      "maxMotorCurrentMa": 1000,
+      "auxOutputs": 5,
+      "nmraManufacturerId": 99,
+      "src": "lenz-silver",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.lenz-elektronik.de/"
     },
     {
       "type": "decoder",
@@ -357,7 +609,37 @@
       "auxOutputs": 6,
       "nmraManufacturerId": 131,
       "src": "maerklin-mld3",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/60972",
+      "cvs": [
+        { "cv": 1, "name": "Kurze Adresse", "defaultValue": 3, "min": 1, "max": 127 },
+        { "cv": 2, "name": "Anfahrspannung", "defaultValue": 3, "min": 1, "max": 255 },
+        { "cv": 3, "name": "Anfahrverzögerung", "defaultValue": 10, "min": 0, "max": 255 },
+        { "cv": 4, "name": "Bremsverzögerung", "defaultValue": 7, "min": 0, "max": 255 },
+        { "cv": 5, "name": "Höchstgeschwindigkeit", "defaultValue": 200, "min": 0, "max": 255 },
+        { "cv": 7, "name": "Software-Version", "min": 0, "max": 255, "readOnly": true },
+        { "cv": 8, "name": "Hersteller-ID (Märklin = 131)", "defaultValue": 131, "min": 0, "max": 255, "readOnly": true },
+        { "cv": 17, "name": "Lange Adresse (High-Byte)", "defaultValue": 192, "min": 192, "max": 231 },
+        { "cv": 18, "name": "Lange Adresse (Low-Byte)", "defaultValue": 128, "min": 0, "max": 255 },
+        {
+          "cv": 29,
+          "name": "Konfigurationsregister",
+          "defaultValue": 14,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 0, "name": "Fahrtrichtung", "description": "0 = normal, 1 = invers" },
+            { "bit": 1, "name": "Fahrstufen", "description": "0 = 14, 1 = 28/128" },
+            { "bit": 2, "name": "Analogbetrieb", "description": "0 = aus, 1 = ein" },
+            { "bit": 5, "name": "Adressmodus", "description": "0 = CV1, 1 = CV17/CV18" }
+          ]
+        },
+        { "cv": 50, "name": "Protokollauswahl", "description": "Aktiviert AC/DC-Analog, MM, mfx und DCC", "defaultValue": 15, "min": 0, "max": 255 },
+        { "cv": 52, "name": "Motortyp", "defaultValue": 0, "min": 0, "max": 15 },
+        { "cv": 53, "name": "Regelungsreferenz", "defaultValue": 128, "min": 0, "max": 255 },
+        { "cv": 54, "name": "Lastregelung K", "defaultValue": 64, "min": 0, "max": 255 },
+        { "cv": 55, "name": "Lastregelung I", "defaultValue": 64, "min": 0, "max": 255 }
+      ]
     },
     {
       "type": "decoder",
@@ -372,7 +654,141 @@
       "auxOutputs": 6,
       "nmraManufacturerId": 131,
       "src": "maerklin-mld3",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/60975",
+      "cvs": [
+        { "cv": 1, "name": "Kurze Adresse", "defaultValue": 3, "min": 1, "max": 127 },
+        { "cv": 3, "name": "Anfahrverzögerung", "defaultValue": 10, "min": 0, "max": 255 },
+        { "cv": 4, "name": "Bremsverzögerung", "defaultValue": 7, "min": 0, "max": 255 },
+        { "cv": 5, "name": "Höchstgeschwindigkeit", "defaultValue": 200, "min": 0, "max": 255 },
+        { "cv": 7, "name": "Software-Version", "min": 0, "max": 255, "readOnly": true },
+        { "cv": 8, "name": "Hersteller-ID (Märklin = 131)", "defaultValue": 131, "min": 0, "max": 255, "readOnly": true },
+        {
+          "cv": 29,
+          "name": "Konfigurationsregister",
+          "defaultValue": 14,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 0, "name": "Fahrtrichtung", "description": "0 = normal, 1 = invers" },
+            { "bit": 1, "name": "Fahrstufen", "description": "0 = 14, 1 = 28/128" },
+            { "bit": 2, "name": "Analogbetrieb", "description": "0 = aus, 1 = ein" },
+            { "bit": 5, "name": "Adressmodus", "description": "0 = CV1, 1 = CV17/CV18" }
+          ]
+        },
+        { "cv": 50, "name": "Protokollauswahl", "defaultValue": 15, "min": 0, "max": 255 },
+        { "cv": 63, "name": "Gesamtlautstärke", "defaultValue": 180, "min": 0, "max": 255 }
+      ]
+    },
+    {
+      "type": "decoder",
+      "id": "piko:56500",
+      "article": "56500",
+      "name": "PIKO SmartDecoder XP 5.1 (PluX22)",
+      "maker": "PIKO",
+      "category": "LOCO",
+      "interface": "PluX22",
+      "protocols": ["DCC", "mfx", "MM", "RailCom"],
+      "maxMotorCurrentMa": 1200,
+      "auxOutputs": 9,
+      "nmraManufacturerId": 162,
+      "src": "piko-xp51",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.piko-shop.de/",
+      "cvs": [
+        { "cv": 1, "name": "Kurze Adresse", "defaultValue": 3, "min": 1, "max": 127 },
+        { "cv": 2, "name": "Anfahrspannung", "defaultValue": 3, "min": 1, "max": 255 },
+        { "cv": 3, "name": "Anfahrverzögerung", "defaultValue": 10, "min": 0, "max": 255 },
+        { "cv": 4, "name": "Bremsverzögerung", "defaultValue": 8, "min": 0, "max": 255 },
+        { "cv": 5, "name": "Höchstgeschwindigkeit", "defaultValue": 255, "min": 0, "max": 255 },
+        { "cv": 6, "name": "Mittengeschwindigkeit", "defaultValue": 88, "min": 0, "max": 255 },
+        { "cv": 7, "name": "Software-Version", "min": 0, "max": 255, "readOnly": true },
+        { "cv": 8, "name": "Hersteller-ID (PIKO = 162)", "defaultValue": 162, "min": 0, "max": 255, "readOnly": true },
+        { "cv": 17, "name": "Lange Adresse (High-Byte)", "defaultValue": 192, "min": 192, "max": 231 },
+        { "cv": 18, "name": "Lange Adresse (Low-Byte)", "defaultValue": 128, "min": 0, "max": 255 },
+        { "cv": 28, "name": "RailCom-Konfiguration", "defaultValue": 131, "min": 0, "max": 255 },
+        {
+          "cv": 29,
+          "name": "Konfigurationsregister",
+          "defaultValue": 14,
+          "min": 0,
+          "max": 255,
+          "bitmask": [
+            { "bit": 0, "name": "Fahrtrichtung", "description": "0 = normal, 1 = invers" },
+            { "bit": 1, "name": "Fahrstufen", "description": "0 = 14, 1 = 28/128" },
+            { "bit": 2, "name": "Analogbetrieb", "description": "0 = aus, 1 = ein" },
+            { "bit": 3, "name": "RailCom", "description": "0 = aus, 1 = ein" },
+            { "bit": 5, "name": "Adressmodus", "description": "0 = CV1, 1 = CV17/CV18" }
+          ]
+        },
+        { "cv": 53, "name": "PID-Regelreferenz", "defaultValue": 128, "min": 0, "max": 255 },
+        { "cv": 54, "name": "PID-Regelung P-Anteil", "defaultValue": 60, "min": 0, "max": 255 },
+        { "cv": 55, "name": "PID-Regelung I-Anteil", "defaultValue": 40, "min": 0, "max": 255 }
+      ]
+    },
+    {
+      "type": "decoder",
+      "id": "piko:56503",
+      "article": "56503",
+      "name": "PIKO SmartDecoder XP 5.1 (Next18)",
+      "maker": "PIKO",
+      "category": "LOCO",
+      "interface": "Next18",
+      "protocols": ["DCC", "mfx", "MM", "RailCom"],
+      "maxMotorCurrentMa": 1000,
+      "auxOutputs": 6,
+      "nmraManufacturerId": 162,
+      "src": "piko-xp51",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.piko-shop.de/"
+    },
+    {
+      "type": "decoder",
+      "id": "piko:56506",
+      "article": "56506",
+      "name": "PIKO SmartDecoder XP 5.1 Sound (PluX22)",
+      "maker": "PIKO",
+      "category": "SOUND",
+      "interface": "PluX22",
+      "protocols": ["DCC", "mfx", "MM", "RailCom"],
+      "maxMotorCurrentMa": 1200,
+      "auxOutputs": 9,
+      "nmraManufacturerId": 162,
+      "src": "piko-xp51",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.piko-shop.de/"
+    },
+    {
+      "type": "decoder",
+      "id": "tams:41-02421",
+      "article": "41-02421",
+      "name": "Tams LD-G-42.2 (PluX22)",
+      "maker": "Tams Elektronik",
+      "category": "LOCO",
+      "interface": "PluX22",
+      "protocols": ["DCC", "MM", "m3", "RailCom"],
+      "maxMotorCurrentMa": 1200,
+      "auxOutputs": 8,
+      "nmraManufacturerId": 62,
+      "src": "tams-ld",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://tams-online.de/"
+    },
+    {
+      "type": "decoder",
+      "id": "uhlenbrock:73235",
+      "article": "73235",
+      "name": "Uhlenbrock IntelliDrive2 (PluX22)",
+      "maker": "Uhlenbrock",
+      "category": "LOCO",
+      "interface": "PluX22",
+      "protocols": ["DCC", "MM", "RailCom"],
+      "maxMotorCurrentMa": 1200,
+      "auxOutputs": 7,
+      "nmraManufacturerId": 85,
+      "src": "uhlenbrock-id2",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.uhlenbrock.de/"
     }
   ]
 }

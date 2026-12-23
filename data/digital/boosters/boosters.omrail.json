@@ -54,6 +54,27 @@
       "title": "Fichtelbahn ReadyBoost (BiDiB) Dokumentation",
       "maker": "Fichtelbahn",
       "url": "https://www.fichtelbahn.de/"
+    },
+    "tams-booster": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tams B-4 Booster (40-19407)",
+      "maker": "Tams Elektronik",
+      "url": "https://tams-online.de/"
+    },
+    "uhlenbrock-booster": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Uhlenbrock Power 4 (63240) / Power 8 (63280)",
+      "maker": "Uhlenbrock",
+      "url": "https://www.uhlenbrock.de/"
+    },
+    "ldt-booster": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "LDT DB-4 DigitalBooster (700402)",
+      "maker": "Littfinski DatenTechnik",
+      "url": "https://www.ldt-infocenter.com/"
     }
   },
   "items": [
@@ -71,7 +92,8 @@
       "voltageRangeV": { "min": 12, "max": 24 },
       "shortCircuitDetection": true,
       "src": "roco-z21-booster",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.z21.eu/de/produkte/z21-single-booster"
     },
     {
       "type": "booster",
@@ -87,7 +109,8 @@
       "voltageRangeV": { "min": 12, "max": 24 },
       "shortCircuitDetection": true,
       "src": "roco-z21-booster",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.z21.eu/de/produkte/z21-dual-booster"
     },
     {
       "type": "booster",
@@ -101,7 +124,8 @@
       "railComCutout": false,
       "shortCircuitDetection": true,
       "src": "maerklin-60175",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.maerklin.de/de/produkte/details/article/60175"
     },
     {
       "type": "booster",
@@ -115,7 +139,8 @@
       "railComCutout": true,
       "shortCircuitDetection": true,
       "src": "esu-ecosboost",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.esu.eu/produkte/digitale-steuerung/ecosboost-booster/"
     },
     {
       "type": "booster",
@@ -129,7 +154,8 @@
       "railComCutout": true,
       "shortCircuitDetection": true,
       "src": "esu-ecosboost",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.esu.eu/produkte/digitale-steuerung/ecosboost-booster/"
     },
     {
       "type": "booster",
@@ -145,7 +171,8 @@
       "voltageRangeV": { "min": 11, "max": 22 },
       "shortCircuitDetection": true,
       "src": "lenz-lv103",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.lenz-elektronik.de/"
     },
     {
       "type": "booster",
@@ -159,7 +186,8 @@
       "railComCutout": true,
       "shortCircuitDetection": true,
       "src": "yamorc-yd7403",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://yamorc.de/"
     },
     {
       "type": "booster",
@@ -173,7 +201,70 @@
       "railComCutout": true,
       "shortCircuitDetection": true,
       "src": "fichtelbahn-readyboost",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.fichtelbahn.de/"
+    },
+    {
+      "type": "booster",
+      "id": "tams:40-19407",
+      "article": "40-19407",
+      "name": "Tams B-4 Booster (5 A)",
+      "maker": "Tams Elektronik",
+      "trackProtocols": ["DCC", "MM", "m3", "RailCom"],
+      "boosterBus": "CDE",
+      "maxCurrentMa": 5000,
+      "railComCutout": true,
+      "adjustableVoltage": true,
+      "voltageRangeV": { "min": 12, "max": 22 },
+      "shortCircuitDetection": true,
+      "src": "tams-booster",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://tams-online.de/"
+    },
+    {
+      "type": "booster",
+      "id": "uhlenbrock:63240",
+      "article": "63240",
+      "name": "Uhlenbrock Power 4 Booster (3,5 A)",
+      "maker": "Uhlenbrock",
+      "trackProtocols": ["DCC", "MM", "SX", "RailCom"],
+      "boosterBus": "LOCONET",
+      "maxCurrentMa": 3500,
+      "railComCutout": true,
+      "shortCircuitDetection": true,
+      "src": "uhlenbrock-booster",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.uhlenbrock.de/"
+    },
+    {
+      "type": "booster",
+      "id": "uhlenbrock:63280",
+      "article": "63280",
+      "name": "Uhlenbrock Power 8 Booster (7 A)",
+      "maker": "Uhlenbrock",
+      "trackProtocols": ["DCC", "MM", "SX", "RailCom"],
+      "boosterBus": "LOCONET",
+      "maxCurrentMa": 7000,
+      "railComCutout": true,
+      "shortCircuitDetection": true,
+      "src": "uhlenbrock-booster",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.uhlenbrock.de/"
+    },
+    {
+      "type": "booster",
+      "id": "ldt:700402",
+      "article": "700402",
+      "name": "LDT DB-4 DigitalBooster (4,5 A)",
+      "maker": "Littfinski DatenTechnik",
+      "trackProtocols": ["DCC", "MM", "mfx", "RailCom"],
+      "boosterBus": "CDE",
+      "maxCurrentMa": 4500,
+      "railComCutout": true,
+      "shortCircuitDetection": true,
+      "src": "ldt-booster",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.ldt-infocenter.com/"
     }
   ]
 }

@@ -12,7 +12,7 @@
 | Chapter | Covers | Schema |
 | --- | --- | --- |
 | **[1. Tracks & Compatibility](tracks.md)** | Parametric dimensions, canonical `ports`/`paths`/`states`, arc math, snapping, electrics, turntables, compatibility matrix, missing-track backlog | [`track-system.schema.json`](../../spec/v0.1/track-system.schema.json)<br>[`compatibility.schema.json`](../../spec/v0.1/compatibility.schema.json)<br>[`track-backlog.schema.json`](../../spec/v0.1/track-backlog.schema.json) |
-| **[2. Rolling Stock](vehicles.md)** | Explicit `units[]` model, `fixedConsist` vs. divisible sets, semantic `F0..F68` function roles, optional `physics`, field-level `prov` | [`vehicle-catalog.schema.json`](../../spec/v0.1/vehicle-catalog.schema.json) |
+| **[2. Rolling Stock](vehicles.md)** | Explicit `units[]` model, `fixedConsist` vs. divisible sets, semantic `F0..F68` function roles, optional `physics`, direct `productUrl`/`manualUrl` & `certainty` | [`vehicle-catalog.schema.json`](../../spec/v0.1/vehicle-catalog.schema.json) |
 | **[3. Digital Hardware & Signals](digital.md)** | Decoders & CVs (with bitmasks), occupancy feedback modules, signal systems & aspects, command stations | [`digital-hardware.schema.json`](../../spec/v0.1/digital-hardware.schema.json) |
 | **[4. Layout Exchange](layouts.md)** | Modular `profiles`, `customTracks`, placed tracks & connections, digital layer (blocks/signals/routes), trains, scenery | [`layout.schema.json`](../../spec/v0.1/layout.schema.json) |
 | **[5. Prototypes & Silhouettes](prototypes.md)** | Scale-free real-world classes, `axleFormula`, `lengthMm`, `vmaxKmh`, `silhouette` side profiles, `prototypeRef` override rule | [`prototype-catalog.schema.json`](../../spec/v0.1/prototype-catalog.schema.json) |
@@ -114,18 +114,17 @@ All physical quantities use consistent SI-based model railway units:
 
 ---
 
-## 6. Provenance & Data Quality (`sources`, `src`, `prov`, `certainty`)
+## 6. Provenance & Data Quality (`sources`, `src`, `certainty`, `productUrl`, `manualUrl`)
 
-OpenModelRail treats **traceability** as a first-class feature:
+OpenModelRail uses a **lean, uniform 3-part provenance model** across all catalog domains:
 
-* `sources`: a dictionary mapping short source IDs to metadata (`type`, optional `kind`, `title`, `maker`, `date`, `url`, `file`).
-* `src`: points to the item's default source entry in `sources`.
-* `prov`: optional field-level overrides mapping a field path (e.g. `"units[0].lengthMm"`, `"units[0].digital.interface"`) to a different source ID in `sources`.
+* `sources` + `src`: a dictionary of **shared** sources (catalogs, standards, databases, multi-article brochures) referenced by each item's `src` key. Single-use per-article URLs do not belong in `sources`.
 * `certainty`: how reliable the data is:
   * `CONFIRMED` — verified from official manufacturer specification/manual.
   * `MEASURED` — physically measured by a contributor (typically paired with `type: "COMMUNITY_MEASURED"`).
   * `CONFLICTING` — authoritative sources disagree.
   * `ASSUMED` — estimated or approximated; needs verification.
+* `productUrl` & `manualUrl`: optional direct `https://` / `http://` URLs stored straight on items/articles for the manufacturer's product page and operating manual / decoder sheet / spare-parts PDF.
 
 > **CC0 1.0 Data Hygiene:** Reference files under `data/` contain **pure facts and measurements only** — no retail prices/MSRP and no copied marketing prose.
 

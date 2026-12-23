@@ -110,15 +110,16 @@
         }
       }
     },
+    "httpUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "description": "HTTP or HTTPS URL pointing to a manufacturer product page, manual, or external reference."
+    },
     "sourcesMap": {
       "type": "object",
-      "description": "Dictionary mapping short source keys to sourceEntry records referenced by src, prov, and docs.",
+      "description": "Dictionary mapping short source keys to shared sourceEntry records referenced by src.",
       "additionalProperties": { "$ref": "#/$defs/sourceEntry" }
-    },
-    "provenanceMap": {
-      "type": "object",
-      "description": "Maps JSON field paths (e.g. units[0].lengthMm) to a key in the document's sources map.",
-      "additionalProperties": { "type": "string", "minLength": 1 }
     },
     "i18nMap": {
       "type": "object",

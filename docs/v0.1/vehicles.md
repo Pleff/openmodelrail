@@ -64,18 +64,14 @@ For layout control software and accurate stopping at block sensors, units can op
 
 ---
 
-## Field-Level Provenance (`prov`)
+## Provenance & Direct Links (`sources`, `src`, `certainty`, `productUrl`, `manualUrl`)
 
-`article.src` specifies the default source for the entire article. Whenever a single field comes from a different source (e.g. a user caliper measurement or derived prototype speed), record it in `prov`:
+Every article uses the unified slim provenance model shared across OpenModelRail:
 
-```json
-"prov": {
-  "units[0].lengthMm": "user-measure-1",
-  "units[0].digital.interface": "manual-2025"
-}
-```
-
-The validator enforces that every `prov` key is a valid schema path and every unit index is `< units.length`.
+* `src` references a **shared** source entry in the catalog's `sources` map (e.g. a manufacturer catalog, product database, or standard).
+* `certainty` states the overall confidence level (`CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`).
+* `productUrl` stores the optional direct HTTP/HTTPS link to the manufacturer's product page for that article.
+* `manualUrl` stores the optional direct HTTP/HTTPS link to the operating manual, decoder sheet, or spare-parts PDF.
 
 ---
 
@@ -89,7 +85,7 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `scale`, `scaleRatio`, `gaugeMm`, `powerSystem` | — | `scale`, `scaleRatio` | Scale code, denominator, track gauge (mm), and electrical system. |
 | `note` | string | no | Scope note summarizing catalog coverage. |
 | `defaults.coupler` | string | no | Default coupler standard applied when omitted on a unit (e.g. `NEM 355`). |
-| `sources` | `sourcesMap` | yes | Source register cited by `src`, `prov`, and `docs`. |
+| `sources` | `sourcesMap` | yes | Register of shared sources (catalogs, databases, standards) cited by `src`. |
 | `articles` | `vehicleArticle[]` | yes | All retail rolling stock articles. |
 
 ### `vehicleArticle` Object
@@ -112,10 +108,10 @@ The validator enforces that every `prov` key is a valid schema path and every un
 | `fixedConsist` | boolean | no | `true` for operationally indivisible fixed trainsets (`false` when units can be uncoupled and run separately). |
 | `complements` | string[] | no | Article numbers of base trainsets/packs this expansion article complements. |
 | `units` | `vehicleUnit[]` | conditional | Explicit list of physical units on the rails (may be omitted when only total `setLengthMm` is known). |
-| `src` | string | yes | Default source key in `sources`. |
-| `prov` | `provenanceMap` | no | Field-level source overrides (e.g. `units[0].lengthMm` → source key). |
+| `src` | string | yes | Primary source key referencing a shared entry in `sources`. |
 | `certainty` | enum | no | `CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`. |
-| `docs` | string[] | no | Keys into `sources` pointing to manuals, wiring sheets, or parts lists. |
+| `productUrl` | string (URI) | no | Optional direct HTTP/HTTPS URL to the manufacturer's product page for this article. |
+| `manualUrl` | string (URI) | no | Optional direct HTTP/HTTPS URL to the operating manual, decoder sheet, or spare-parts PDF. |
 | `extensions` | object | no | App-specific extension data. |
 
 ### `vehicleUnit` Object
@@ -188,7 +184,7 @@ Models **physical lighting hardware** independent of decoder configuration (also
 
 ## Example: Complete Mini `vehicle-catalog`
 
-Shows both a single sound-equipped diesel locomotive (with `physics`, semantic function roles, and field-level `prov`) and a 2-unit fixed railcar trainset:
+Shows both a single sound-equipped diesel locomotive (with `physics`, semantic function roles, `productUrl`, and `manualUrl`) and a 2-unit fixed railcar trainset:
 
 ```json omrail-example
 {
@@ -211,12 +207,6 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
       "kind": "CATALOG",
       "title": "Example Rail Catalog 2025",
       "date": "2025"
-    },
-    "caliper-1": {
-      "type": "COMMUNITY_MEASURED",
-      "kind": "MEASUREMENT",
-      "title": "Digital caliper measurement over buffers",
-      "date": "2026-12-01"
     }
   },
   "articles": [
@@ -226,10 +216,9 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
       "name": "Class 218 Diesel Locomotive",
       "ean": "4012345678901",
       "src": "cat-2025",
-      "prov": {
-        "units[0].lengthMm": "caliper-1"
-      },
       "certainty": "MEASURED",
+      "productUrl": "https://example.org/products/12001",
+      "manualUrl": "https://example.org/manuals/12001.pdf",
       "units": [
         {
           "id": "loco",

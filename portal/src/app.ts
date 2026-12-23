@@ -237,6 +237,8 @@ interface TrackCatalogDoc {
       externalRefs?: Record<string, string | string[]>;
       src?: string;
       certainty?: string;
+      productUrl?: string;
+      manualUrl?: string;
       note?: string;
     }
   >;
@@ -314,9 +316,9 @@ interface VehicleCatalogDoc {
     fixedConsist?: boolean;
     complements?: string[];
     src: string;
-    prov?: Record<string, string>;
     certainty?: string;
-    docs?: string[];
+    productUrl?: string;
+    manualUrl?: string;
     units?: Array<{
       id?: string;
       name?: string;
@@ -383,9 +385,6 @@ function lookupFieldDesc(domain: FieldDomain | undefined, key: string): string |
   if (cleaned.startsWith("parametric.")) {
     const paramKey = cleaned.slice("parametric.".length);
     return PARAMETRIC_FALLBACK_DESCS[paramKey] ?? dict.parametric;
-  }
-  if (cleaned.startsWith("doc: ")) {
-    return dict.docs;
   }
   return undefined;
 }
@@ -823,7 +822,13 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       ...Object.entries(item.parametric ?? {}).map(([k, v]) =>
         kvRow(k, esc(v), `parametric.${k}`, true, "track")
       ),
-      ...(srcInfo ? [kvRow("src", `${esc(srcInfo.type)} — ${esc(srcInfo.title)}`, undefined, false, "track")] : []),
+      ...(srcInfo ? [kvRow("src", formatSource(srcInfo), undefined, false, "track")] : []),
+      ...(item.productUrl && /^https?:\/\//.test(item.productUrl)
+        ? [kvRow("productUrl", `<a href="${esc(item.productUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.productUrl)}</a>`, undefined, false, "track")]
+        : []),
+      ...(item.manualUrl && /^https?:\/\//.test(item.manualUrl)
+        ? [kvRow("manualUrl", `<a href="${esc(item.manualUrl)}" target="_blank" rel="noopener noreferrer">${esc(item.manualUrl)}</a>`, undefined, false, "track")]
+        : []),
     ].join("");
 
     const specialRows = [
@@ -1474,12 +1479,9 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           .join("")
       : "";
 
-    const docsRows = [
-      ...(v.complements?.length ? [kvRow("complements", esc(v.complements.join(", ")), "complements", true, "vehicle")] : []),
-      ...(v.docs?.length
-        ? v.docs.map((dk) => kvRow(`doc: ${dk}`, formatSource(doc.sources[dk]), undefined, false, "vehicle"))
-        : []),
-    ].join("");
+    const complementsRow = v.complements?.length
+      ? kvRow("complements", esc(v.complements.join(", ")), "complements", true, "vehicle")
+      : "";
 
     const fns = u0.digital?.functions ?? [];
     const fnTable =
@@ -1498,12 +1500,16 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           </div>`
         : "";
 
-    const provEntries = Object.entries(v.prov ?? {});
+    const formatExtUrl = (url?: string) =>
+      url && /^https?:\/\//.test(url)
+        ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a>`
+        : "—";
+
     const provRows = [
-      `<tr><th class="mono">* (default)</th><td>${formatSource(doc.sources[v.src])}</td></tr>`,
-      ...provEntries.map(
-        ([field, srcKey]) => `<tr><th class="mono">${esc(field)}</th><td>${formatSource(doc.sources[srcKey])}</td></tr>`
-      ),
+      kvRow("src", formatSource(doc.sources[v.src]), "src", false, "vehicle"),
+      ...(v.certainty ? [kvRow("certainty", certaintyBadge(v.certainty), "certainty", false, "vehicle")] : []),
+      ...(v.productUrl ? [kvRow("productUrl", formatExtUrl(v.productUrl), "productUrl", false, "vehicle")] : []),
+      ...(v.manualUrl ? [kvRow("manualUrl", formatExtUrl(v.manualUrl), "manualUrl", false, "vehicle")] : []),
     ].join("");
 
     pane.innerHTML = `
@@ -1633,15 +1639,14 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       ${fnTable}
 
       ${
-        docsRows
-          ? `<div class="section-block"><h3>${esc(t("documents"))}</h3><table class="kv-table"><tbody>${docsRows}</tbody></table></div>`
+        complementsRow
+          ? `<div class="section-block"><h3>${esc(t("documents"))}</h3><table class="kv-table"><tbody>${complementsRow}</tbody></table></div>`
           : ""
       }
 
       <div class="section-block">
         <h3>${esc(t("provenance"))}</h3>
         <table class="kv-table">
-          <thead><tr><th>${esc(t("field"))}</th><th>${esc(t("source"))}</th></tr></thead>
           <tbody>${provRows}</tbody>
         </table>
       </div>

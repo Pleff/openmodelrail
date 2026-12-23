@@ -5,7 +5,7 @@ type Unit = Fields & {
 };
 type Article = Fields & {
   id: string; article: string; name: string; category?: string; units?: Unit[];
-  unitCount?: number; prototypeRef?: string; src?: string; prov?: Record<string, string>;
+  unitCount?: number; prototypeRef?: string; src?: string; productUrl?: string; manualUrl?: string;
 };
 type Prototype = Fields & {
   id: string; class: string; aliases?: string[]; src?: string; appearance?: Fields;
@@ -117,9 +117,6 @@ export function analyze(vehicles: Vehicles[], prototypes: Prototypes[]) {
       if (a.ean) vehicleKeys.add("EAN " + a.ean, a.id);
       const source = a.src && Object.hasOwn(c.sources, a.src);
       if (!source) sourceIssues.push(a.id);
-      for (const [path, key] of Object.entries(a.prov ?? {})) {
-        if (!Object.hasOwn(c.sources, key)) sourceIssues.push(a.id + "." + path);
-      }
       const refs = [a.prototypeRef, ...units.map(u => u.prototypeRef)];
       let valid = 0, unknown = 0;
       refs.forEach((ref, i) => {

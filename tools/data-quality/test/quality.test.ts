@@ -58,9 +58,9 @@ test("distinguish decoder preparation, fitted devices and unknown trainset drive
 
 test("report missing source keys and shared EANs without merging articles", () => {
   const r = run({ ...base, src: "unknown", ean: "12345678" },
-    { ...base, id: "v:2", article: "2", ean: "12345678", prov: { eras: "missing" } });
+    { ...base, id: "v:2", article: "2", ean: "12345678", src: "original" });
   assert.equal(r.total.missingSources, 1);
-  assert.deepEqual(r.sourceIssues, ["v:1", "v:2.eras"]);
+  assert.deepEqual(r.sourceIssues, ["v:1"]);
   assert.equal(r.vehicleDuplicates.length, 1);
   assert.equal(r.total.articles, 2);
 });

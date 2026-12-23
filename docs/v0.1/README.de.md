@@ -7,7 +7,7 @@ Dieses Dokument bietet einen kompakten deutschen Einstieg in das offene Austausc
 
 * **[Englische Gesamtübersicht](README.md)** – Aufbau, IDs, Koordinatensystem, Mehrsprachigkeit, Quellen & Erweiterungen
 * **[1. Gleissysteme & Kompatibilität](tracks.md)** – Parametrische Maße, kanonische `ports`/`paths`/`states`, Bogenmathematik, Elektrik, Übergänge & offener Gleis-Backlog (`track-backlog`)
-* **[2. Rollendes Material](vehicles.md)** – Explizite `units[]`, feste Verbände (`fixedConsist`), Digitalfunktionen (`F0..F68` mit semantischer `role`), `physics` & Feld-Provenienz (`prov`)
+* **[2. Rollendes Material](vehicles.md)** – Explizite `units[]`, feste Verbände (`fixedConsist`), Digitalfunktionen (`F0..F68` mit semantischer `role`), `physics` sowie schlanke Provenienz (`src`, `certainty`, `productUrl`, `manualUrl`)
 * **[3. Digital-Hardware & Signale](digital.md)** – Decoder & CVs (mit Bitmasken), Rückmelder, Signalsysteme & Zentralen
 * **[4. Anlagenaustausch](layouts.md)** – Profile (`topology`, `digital`, `rolling-stock`, `scenery`, `construction`), Höhenmodell (`levels`, `heightPoints`, `portHeightsMm`), Gruppen (`groups`), Verbindungen, Blöcke, Signale, Fahrstraßen, Züge & universelle Szenerie (`terrain` mit `contours`/`heightGrid`, `buildings`, `roads`, `areas`)
 * **[5. Vorbilddaten & Silhouetten](prototypes.md)** – Maßstabsunabhängige Vorbild-Baureihen (`axleFormula`, LüP, Vmax, Leistung, Baujahre), abstrakte SVG-Seitenansichten & `prototypeRef`-Verknüpfung (Modell überschreibt Vorbild)
@@ -22,7 +22,7 @@ Dieses Dokument bietet einen kompakten deutschen Einstieg in das offene Austausc
 3. **Einheiten & Koordinaten:** Immer in **`mm`**, **`deg`**, **`km/h`**, **`g`**, **`mA`**. Mathematisches 2D-Koordinatensystem (`+x` rechts, `+y` oben, positive Winkel gegen den Uhrzeigersinn). Für SVG/Canvas: `svgY = -y`, Bogenrichtung `sweepFlag = sweepDeg >= 0 ? 0 : 1`.
 4. **Doppelte Gleisgeometrie:** Jedes Gleisstück speichert sowohl **parametrische Werte** (für Pflege & Stücklisten) als auch **kanonische `ports`/`paths`/`states`** (Geraden, Kreisbögen und kubische Bézier-Kurven für Flex-/Übergangsgleise). Fremde Gleisplaner müssen also keine herstellerspezifischen Weichenformeln nachbauen.
 5. **Explizite Fahrzeugeinheiten:** Es gibt **kein** `count`-Feld mehr. Ein 4-teiliger Triebzug besitzt genau **4 Einträge** in `units[]` (`fixedConsist: true`). Keine Handelspreise, kein `status`, kein `soldPerUnit` – reine technische Fakten unter **CC0 1.0**.
-6. **Nachvollziehbarkeit:** Jede Datei bringt ihr Quellenregister (`sources`) mit. Artikel verweisen via `src`, einzelne abweichende Felder via `prov` (z. B. `units[0].digital.interface`) auf den jeweiligen Beleg.
+6. **Nachvollziehbarkeit:** Jede Datei führt ein schlankes Register gemeinsamer Quellen (`sources`, z. B. Kataloge, Standards, Datenbanken). Artikel verweisen über `src`, bewerten die Zuverlässigkeit per `certainty` und speichern artikelspezifische Links direkt als `productUrl` und `manualUrl`.
 7. **Erweiterbarkeit:** Eigene App-Felder gehören sauber gekapselt in `"extensions": { "meine-app": { ... } }`, damit das Kernformat stabil bleibt.
 
 Tipp: Im **[interaktiven OpenModelRail-Portal](https://pleff.github.io/openmodelrail/)** findest du unter **„Format & Doku“** eine grafische Darstellung des Koordinatensystems sowie alle Beispiele direkt zum Kopieren.

@@ -925,46 +925,6 @@ export function checkTrackCatalog(
   return ids;
 }
 
-const ALLOWED_VEHICLE_TOP_PROV = new Set([
-  "name",
-  "ean",
-  "family",
-  "prototypeRef",
-  "unitCount",
-  "category",
-  "railways",
-  "eras",
-  "coupler",
-  "lighting",
-  "appearance",
-  "livery",
-  "setLengthMm",
-  "gaugeMm",
-  "fixedConsist",
-  "certainty",
-  "complements",
-]);
-
-const VEHICLE_TOP_LIGHTING_PROV_RE =
-  /^lighting\.(technology|headlights|rearLights|directional|cab|interior|features)$/;
-const VEHICLE_UNIT_PROV_RE =
-  /^units\[(\d+)\]\.(id|name|runningNumber|prototypeRef|kind|category|traction|powered|axleFormula|railways|eras|lengthMm|gaugeMm|vmaxKmh|minRadiusMm|coupler|lighting|appearance|livery|contents)$/;
-const VEHICLE_LIGHTING_PROV_RE =
-  /^units\[(\d+)\]\.lighting\.(technology|headlights|rearLights|directional|cab|interior|features)$/;
-const VEHICLE_DIGITAL_PROV_RE =
-  /^units\[(\d+)\]\.digital\.(decoder|interface|protocols|sound|decoderRef|functions)$/;
-
-function isValidVehicleProvKey(field: string, unitCount: number): boolean {
-  if (ALLOWED_VEHICLE_TOP_PROV.has(field) || VEHICLE_TOP_LIGHTING_PROV_RE.test(field)) return true;
-  const m =
-    VEHICLE_UNIT_PROV_RE.exec(field) ??
-    VEHICLE_LIGHTING_PROV_RE.exec(field) ??
-    VEHICLE_DIGITAL_PROV_RE.exec(field);
-  if (!m) return false;
-  const idx = Number(m[1]);
-  return Number.isInteger(idx) && idx >= 0 && idx < unitCount;
-}
-
 export function checkPrototypeCatalog(
   doc: Record<string, unknown>,
   fileLabel: string,
@@ -1064,8 +1024,6 @@ export function checkVehicleCatalog(
     src: string;
     prototypeRef?: string;
     setLengthMm?: number;
-    prov?: Record<string, string>;
-    docs?: string[];
     units?: Array<{ id?: string; prototypeRef?: string; lengthMm?: number }>;
   }>;
   const ids = new Set<string>();
@@ -1136,32 +1094,6 @@ export function checkVehicleCatalog(
           });
         }
       });
-    }
-    if (art.prov) {
-      for (const [field, srcKey] of Object.entries(art.prov)) {
-        if (!isValidVehicleProvKey(field, unitCount)) {
-          errors.push({
-            file: fileLabel,
-            message: `${art.id}: invalid prov field path '${field}'`,
-          });
-        }
-        if (!(srcKey in sources)) {
-          errors.push({
-            file: fileLabel,
-            message: `${art.id}: prov['${field}'] references unknown source '${srcKey}'`,
-          });
-        }
-      }
-    }
-    if (art.docs) {
-      for (const docKey of art.docs) {
-        if (!(docKey in sources)) {
-          errors.push({
-            file: fileLabel,
-            message: `${art.id}: doc '${docKey}' not found in sources`,
-          });
-        }
-      }
     }
   }
   return ids;

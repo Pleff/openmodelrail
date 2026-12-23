@@ -151,6 +151,8 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `externalRefs` | map | no | Cross-references (`manufacturerCode`, `wintrack`, `winrail`, `xtrackcad`, `replaces`). |
 | `src` | string | no | Key into catalog `sources`. |
 | `certainty` | enum | no | `CONFIRMED`, `MEASURED`, `CONFLICTING`, `ASSUMED`. |
+| `productUrl` | string (URI) | no | Optional direct HTTP/HTTPS URL of the manufacturer's product page for this track item. |
+| `manualUrl` | string (URI) | no | Optional direct HTTP/HTTPS URL of the operating manual, geometry sheet, or parts PDF. |
 | `note` | string | no | Factual note on geometry approximations or special behavior. |
 | `extensions` | object | no | App-specific extension data. |
 

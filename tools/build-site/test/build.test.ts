@@ -523,9 +523,7 @@ test("DQ-18: distinguish the Metropolitan equipment from the BR 101 paint scheme
         assert.equal(u.minRadiusMm, 192, a.id);
         assert.equal(u.digital.interface, "NEM651", a.id);
       }
-      for (const field of ["runningNumber", "prototypeRef", "vmaxKmh", "powered"]) {
-        assert.ok(sources[a.prov["units[0]." + field]].url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       checked.add(a.id);
     }
   }
@@ -634,9 +632,7 @@ test("DQ-19: match BR 86 by original number, running gear and operator", () => {
         assert.deepEqual(u.railways, ["ÖBB"]);
         assert.deepEqual(u.eras, ["III", "IV"]);
       }
-      for (const field of ["runningNumber", "prototypeRef", "vmaxKmh", "powered"]) {
-        assert.ok(sources[a.prov["units[0]." + field]].url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       checked.add(a.id);
     }
   }
@@ -699,9 +695,7 @@ test("DQ-20: distinguish BR 52, general repairs, reconstruction and foreign vari
       assert.equal(u.prototypeRef, expected[2], a.id);
       assert.equal(u.vmaxKmh, 80, a.id);
       assert.equal(u.powered, true, a.id);
-      for (const field of ["runningNumber", "prototypeRef", "vmaxKmh", "powered"]) {
-        assert.ok(sources[a.prov["units[0]." + field]].url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if (a.article === "16521") {
         assert.equal(u.lighting.headlights, "TRIPLE");
         assert.equal(u.lighting.rearLights, "DUAL_RED");

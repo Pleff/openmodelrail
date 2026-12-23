@@ -654,6 +654,14 @@
           "$ref": "common.schema.json#/$defs/certainty",
           "description": "Confidence level of this item's measurements and specifications."
         },
+        "productUrl": {
+          "$ref": "common.schema.json#/$defs/httpUrl",
+          "description": "Optional direct HTTP/HTTPS URL of the manufacturer's product page for this track item."
+        },
+        "manualUrl": {
+          "$ref": "common.schema.json#/$defs/httpUrl",
+          "description": "Optional direct HTTP/HTTPS URL of the operating manual, geometry sheet, or parts PDF for this track item."
+        },
         "note": {
           "type": "string",
           "description": "Optional factual note explaining geometry approximations or special behavior."

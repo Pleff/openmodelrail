@@ -483,7 +483,7 @@ function build(): void {
     "- Units: millimeters (`mm`), degrees (`deg`), kilometers per hour (`km/h`).",
     "- Global IDs: `<namespace>:<local-id>` (e.g., `n-minitrix:14954`, `de-hv:system`).",
     "- Track items include both `parametric` specs and canonical `geometry.ports` / `geometry.paths` (`line`, `arc`, and `bezier` segments) / `geometry.states`.",
-    "- Vehicle catalogs include field-level provenance (`sources` register + `prov` overrides + `certainty`) and semantic digital function roles (`F0..F68`).",
+    "- All catalogs use a uniform slim provenance model (shared `sources` register + item `src`, `certainty`, and optional direct `productUrl` / `manualUrl`), and vehicle catalogs include semantic digital function roles (`F0..F68`).",
     "- Data license: CC0 1.0 Universal (no retail prices included). Spec & tools license: MIT.",
     "",
     "## Entry Points",

@@ -81,7 +81,7 @@ const EXAMPLE_VEHICLE = JSON.stringify(
     setLengthMm: 174,
     fixedConsist: true,
     src: "cat-2025",
-    prov: { "units[0].lengthMm": "caliper-1" },
+    productUrl: "https://example.org/products/12002",
     units: [
       {
         id: "motor",
@@ -227,7 +227,7 @@ export function renderDocsTab(): void {
               <tr><th>${isDe ? "Globale IDs" : "Global IDs"}</th><td class="mono">&lt;namespace&gt;:&lt;article&gt;</td></tr>
               <tr><th>${isDe ? "Einheiten" : "Units"}</th><td class="mono">mm · deg · km/h · g · mA</td></tr>
               <tr><th>${isDe ? "Sprache" : "Localization"}</th><td>${isDe ? "Keys englisch; Texte in <code>lang</code> + optionales <code>i18n</code>" : "English keys; text in <code>lang</code> + optional <code>i18n</code>"}</td></tr>
-              <tr><th>${isDe ? "Herkunft" : "Provenance"}</th><td class="mono">sources · src · prov · certainty</td></tr>
+              <tr><th>${isDe ? "Herkunft" : "Provenance"}</th><td class="mono">sources · src · certainty · productUrl · manualUrl</td></tr>
               <tr><th>${isDe ? "Erweiterungen" : "Extensions"}</th><td class="mono">extensions: { "&lt;app&gt;": { ... } }</td></tr>
               <tr><th>${isDe ? "Lizenzen" : "Licenses"}</th><td>${isDe ? "Daten CC0 1.0 (ohne Preise) · Spec & Tools MIT" : "Data CC0 1.0 (no prices) · Spec & Tools MIT"}</td></tr>
             </tbody>

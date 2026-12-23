@@ -96,8 +96,8 @@ test("DQ-01: distinguish E 40.11 / BR 139 from E 40 / BR 140 on reviewed models"
       const unit = article.units[0];
       assert.equal(unit.runningNumber, number, id);
       assert.equal(unit.prototypeRef, number.startsWith("139 ") ? br139.id : br140.id, id);
-      for (const field of ["runningNumber", "prototypeRef"]) {
-        assert.ok(sources[article.prov["units[0]." + field]]?.url, id);
+      for (const _field of ["runningNumber", "prototypeRef"]) {
+        assert.ok(article.productUrl || article.manualUrl || sources[article.src]?.url, id);
       }
       if (id === "733074") assert.deepEqual(unit.eras, ["IV"]);
     }
@@ -124,9 +124,7 @@ test("DQ-04: distinguish E 10 variants, renumbered 115s and the unrelated 112.1"
       const u = a.units[0];
       assert.equal(u.prototypeRef, remaining.get(a.article), a.id);
       assert.ok(u.runningNumber, a.id);
-      for (const field of ["prototypeRef", "runningNumber", "powered"]) {
-        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if (u.runningNumber === "110 504-8") {
         assert.deepEqual(u.eras, ["V"]);
         assert.deepEqual(u.railways, ["DB AG"]);
@@ -161,11 +159,11 @@ test("DQ-05: keep 120 km/h DR 243 and 160 km/h 112.1 separate", () => {
     for (const id of ids) {
       const article = articles.find((a: { article: string }) => a.article === id);
       const u = article.units[0];
-      for (const field of ["runningNumber", "prototypeRef", "powered"]) {
-        const url = sources[article.prov["units[0]." + field]].url;
+      for (const _field of ["runningNumber", "prototypeRef", "powered"]) {
+        const url = article.productUrl || article.manualUrl || sources[article.src]?.url;
         assert.ok(url, id);
-        if (sources[article.prov["units[0]." + field]].kind === "PRODUCT_PAGE") {
-          assert.ok(url.includes(id), id);
+        if (article.productUrl) {
+          assert.ok(article.productUrl.includes(id), id);
         }
       }
       const is112 = id === "7560043" || id === "7570043";
@@ -202,16 +200,14 @@ test("DQ-09: distinguish Ludmilla, CTHS rebuild, V 320 and V 300 by number and p
       assert.equal(u.prototypeRef, "de-rail:" + code, a.id);
       assert.equal(u.runningNumber, number, a.id);
       assert.equal(u.powered, true, a.id);
-      for (const field of ["prototypeRef", "runningNumber", "powered"]) {
-        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if (functionCount) {
         const keys = u.digital.functions;
         assert.equal(keys.length, functionCount, a.id);
         assert.deepEqual(keys.map((f: { key: number }) => f.key),
           a.article === "16231" ? [0, 4] : Array.from({ length: functionCount }, (_, i) => i), a.id);
         assert.equal(keys.find((f: { key: number }) => f.key === 4).role, "DIRECT_CONTROL", a.id);
-        assert.ok(sources[a.prov["units[0].digital.functions"]]?.url, a.id);
+        assert.ok(a.manualUrl || a.productUrl || sources[a.src]?.url, a.id);
       }
       if (a.article === "16233") {
         assert.deepEqual(u.railways, ["DB AG"]);
@@ -277,7 +273,7 @@ test("DQ-08: distinguish E 94 production groups and ÖBB 1020 rebuilds", () => {
         fields.push("digital.interface");
       }
       if (a.article === "739489") assert.equal(u.digital.sound, "INSTALLED");
-      for (const field of fields) assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       reviewed.delete(a.id);
     }
   }
@@ -320,9 +316,7 @@ test("DQ-07: distinguish DB V 200 variants, DR 120, FER rebuild and fictional DB
       assert.equal(u.prototypeRef, expected.code && "de-rail:" + expected.code, a.id);
       assert.equal(u.runningNumber, expected.number, a.id);
       assert.equal(u.powered, true, a.id);
-      for (const field of ["runningNumber", "powered", ...(expected.code ? ["prototypeRef"] : [])]) {
-        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if (a.article === "12337") {
         assert.deepEqual(u.railways, ["FER"]);
         assert.equal(u.digital.interface, "mTc14");
@@ -373,9 +367,7 @@ test("DQ-06: keep DB V 100 variants and DR diesel classes separate", () => {
       assert.equal(u.traction, "DIESEL", a.id);
       assert.equal(u.prototypeRef, row.ref, a.id);
       assert.equal(u.runningNumber, row.number, a.id);
-      for (const field of ["prototypeRef", "runningNumber", "powered"]) {
-        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if (["721086", "721280", "721281", "721283"].includes(a.article)) {
         assert.equal(u.digital.sound, "INSTALLED", a.id);
       }
@@ -555,7 +547,7 @@ test("validates structured lightingSpec and rejects empty lighting or legacy lig
           article: "1",
           name: "Lit Loco",
           src: "s1",
-          prov: { "units[0].lighting.headlights": "s1" },
+          productUrl: "https://example.org/products/1",
           units: [
             {
               kind: "LOCO",
@@ -726,26 +718,74 @@ test("rejects drifted through-path endpoint in track geometry", () => {
   assert.ok(errs.some((e) => e.message.includes("end drift 2.000 mm")));
 });
 
-test("rejects stale prov field path in vehicle catalog", () => {
-  const errs: Array<{ file: string; message: string }> = [];
-  checkVehicleCatalog(
+test("rejects legacy prov/docs and invalid productUrl/manualUrl in vehicle catalog", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const base = {
+    $schema: "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
+    omrail: "0.1.0",
+    kind: "vehicle-catalog",
+    id: "test",
+    name: "Test",
+    lang: "en",
+    scale: "N",
+    scaleRatio: 160,
+    sources: { known: { type: "MANUFACTURER", title: "Catalog" } },
+  };
+  const legacyErrs = validateDocumentSchema(
+    ajv,
     {
-      id: "test",
-      sources: { known: { type: "MANUFACTURER", title: "Catalog" } },
+      ...base,
       articles: [
         {
           id: "test:1",
           article: "1",
+          name: "Legacy Prov",
           src: "known",
           units: [{ kind: "LOCO", lengthMm: 100 }],
-          prov: { "units[0].digital.variant": "known" },
+          prov: { "units[0].lengthMm": "known" },
         },
       ],
     },
-    "veh.omrail.json",
-    errs
+    "veh.omrail.json"
   );
-  assert.ok(errs.some((e) => e.message.includes("invalid prov field path 'units[0].digital.variant'")));
+  assert.ok(legacyErrs.length > 0, "expected legacy prov to be rejected by schema");
+  const badUrlErrs = validateDocumentSchema(
+    ajv,
+    {
+      ...base,
+      articles: [
+        {
+          id: "test:1",
+          article: "1",
+          name: "Bad URL",
+          src: "known",
+          productUrl: "ftp://example.org/1",
+          units: [{ kind: "LOCO", lengthMm: 100 }],
+        },
+      ],
+    },
+    "veh.omrail.json"
+  );
+  assert.ok(badUrlErrs.length > 0, "expected non-HTTP productUrl to be rejected by schema");
+  const okErrs = validateDocumentSchema(
+    ajv,
+    {
+      ...base,
+      articles: [
+        {
+          id: "test:1",
+          article: "1",
+          name: "Valid URLs",
+          src: "known",
+          productUrl: "https://example.org/products/1",
+          manualUrl: "https://example.org/manuals/1.pdf",
+          units: [{ kind: "LOCO", lengthMm: 100 }],
+        },
+      ],
+    },
+    "veh.omrail.json"
+  );
+  assert.deepEqual(okErrs, []);
 });
 
 test("rejects unresolved vehicle id and unknown blockId in layout schedule", () => {
@@ -1922,9 +1962,7 @@ test("DQ-10: Taurus references, operating numbers and decoder interfaces", () =>
       assert.match(u.runningNumber, /^\d{3,4} \d{3}(-\d)?$/, a.id);
       assert.equal(u.powered, true, a.id);
       assert.equal(u.vmaxKmh, 230, a.id);
-      for (const field of ["runningNumber", "prototypeRef", "powered"]) {
-        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if (catalog === "n-fleischmann" || a.article === "12290") {
         assert.equal(u.digital.interface, u.digital.decoder === "PREPARED" ? "NEM651" : undefined, a.id);
       }
@@ -1954,9 +1992,7 @@ test("DQ-11: distinguish E 93, Vectron AC, MS and XLoad variants regardless of o
       expected.delete(n);
       assert.equal(u.powered, true, a.id);
       assert.ok(u.runningNumber, a.id);
-      for (const field of ["runningNumber", "prototypeRef", "powered"]) {
-        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if ([37873, 16931].includes(n)) {
         assert.equal(u.runningNumber, "193 008-0");
         assert.equal(u.vmaxKmh, 70);
@@ -2009,9 +2045,7 @@ test("DQ-12: distinguish DB V 160 relatives, PRESS 218 054 and HVLE V 160.6", ()
       expected.delete(n);
       assert.equal(u.powered, true, a.id);
       assert.ok(u.runningNumber, a.id);
-      for (const field of ["runningNumber", "prototypeRef", "powered"]) {
-        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if ([16824, 7360022, 7370022].includes(n)) {
         assert.equal(u.runningNumber, "218 054-3");
         assert.deepEqual(u.railways, ["PRESS"]);
@@ -2061,9 +2095,7 @@ test("DQ-13: distinguish BR 01, DR reconstructions and three-cylinder engines", 
       expected.delete(n);
       assert.equal(u.powered, true, a.id);
       assert.match(u.runningNumber, /^(01 |001 |012 )\d{3,4}(-\d)?$/, a.id);
-      for (const field of ["runningNumber", "prototypeRef", "powered", "vmaxKmh"]) {
-        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if (n === 16011) assert.deepEqual(u.railways, ["HEF"]);
       if (n === 12119) assert.equal(u.runningNumber, "01 0505-6");
       if (n === 714501 || n === 714571) assert.equal(u.runningNumber, "01 2226-7");
@@ -2095,12 +2127,9 @@ test("DQ-14: separate SBB Re 460 from BLS Re 465 and verify model equipment", ()
       assert.equal(u.vmaxKmh, isBls ? 160 : 200, a.id);
       assert.equal(u.powered, true, a.id);
       assert.match(u.runningNumber, isBls ? /^465 \d{3}-\d$/ : /^460 \d{3}(-\d)?$/, a.id);
-      for (const field of ["prototypeRef", "runningNumber", "railways", "powered", "vmaxKmh"]) {
-        assert.ok(sources[a.prov["units[0]." + field]]?.url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if (u.digital.decoder === "PREPARED") {
         assert.equal(u.digital.interface, [16761, 16762].includes(n) ? "mTc14" : "NEM651", a.id);
-        assert.ok(sources[a.prov["units[0].digital.interface"]]?.url, a.id);
       }
       if (n === 39469) assert.equal(u.runningNumber, "460 104");
       if (n === 16764) assert.equal(u.runningNumber, "460 118-3");
@@ -2155,9 +2184,7 @@ test("Minitrix DCC tables preserve gaps, ranges, alternate key columns and manua
   const { articles, sources } = JSON.parse(fs.readFileSync(file, "utf8"));
   const keys = (n: number) => {
     const a = articles.find((item: { article: string }) => item.article === String(n));
-    const src = a.prov["units[0].digital.functions"];
-    assert.ok(a.docs.includes(src), a.id);
-    assert.equal(sources[src].kind, "MANUAL", a.id);
+    assert.ok(a.manualUrl, a.id);
     const functions: { key: number; role: string; label: string }[] = a.units[0].digital.functions;
     const map = new Map(functions.map(f => [f.key, f]));
     assert.equal(map.size, functions.length);
@@ -2215,9 +2242,7 @@ test("DQ-15: distinguish DB 043/044, DR 44.0, BBÖ and SNCF by operating number"
       assert.deepEqual(u.railways, [entry[1]], a.id);
       assert.equal(u.powered, true, a.id);
       assert.equal(u.vmaxKmh, 80, a.id);
-      for (const field of ["prototypeRef", "railways", "powered", "runningNumber", "vmaxKmh"]) {
-        assert.ok(sources[a.prov["units[0]." + field]].url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       seen.add(a.id);
     }
   }
@@ -2259,9 +2284,7 @@ test("DQ-16: check Re 4/4 II identities, production numbers and both IRSI locomo
         assert.equal(u.vmaxKmh, 140, a.id);
         assert.equal(u.powered, true, a.id);
         if (catalog === "n-fleischmann") assert.equal(u.minRadiusMm, 192, a.id);
-        for (const field of ["prototypeRef", "runningNumber", "railways", "vmaxKmh", "powered"]) {
-          assert.ok(sources[a.prov["units[" + j + "]." + field]].url, a.id);
-        }
+        assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
         if (a.article === "37300") {
           assert.equal(u.lengthMm, 171);
           assert.deepEqual(u.railways, ["IRSI", "TR Trans Rail"]);
@@ -2316,9 +2339,7 @@ test("DQ-17: verify BR 103 road numbers, variants and equipment", () => {
       assert.equal(u.prototypeRef, expected[2], a.id);
       assert.equal(u.vmaxKmh, a.article === "16346" ? 280 : 200, a.id);
       assert.equal(u.powered, true, a.id);
-      for (const field of ["runningNumber", "prototypeRef", "vmaxKmh", "powered"]) {
-        assert.ok(sources[a.prov["units[0]." + field]].url, a.id);
-      }
+      assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if (catalog === "n-fleischmann" || a.article === "12194") assert.equal(u.digital.interface, "NEM651");
       if (catalog === "n-fleischmann") assert.equal(u.minRadiusMm, 192);
       if (a.article === "737882") assert.equal(u.digital.sound, "INSTALLED");

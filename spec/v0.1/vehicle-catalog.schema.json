@@ -80,7 +80,7 @@
     },
     "sources": {
       "$ref": "common.schema.json#/$defs/sourcesMap",
-      "description": "Register of sources cited by article src, field-level prov, and docs arrays."
+      "description": "Register of shared sources (catalogs, databases, standards) cited by article src."
     },
     "articles": {
       "type": "array",
@@ -552,20 +552,19 @@
         "src": {
           "type": "string",
           "minLength": 1,
-          "description": "Default source key referencing an entry in the catalog's sources register."
-        },
-        "prov": {
-          "$ref": "common.schema.json#/$defs/provenanceMap",
-          "description": "Field-level source overrides mapping schema paths (e.g. units[0].lengthMm) to sources keys."
+          "description": "Primary source key referencing a shared entry in the catalog's sources register."
         },
         "certainty": {
           "$ref": "common.schema.json#/$defs/certainty",
           "description": "Overall confidence level for this article's technical data."
         },
-        "docs": {
-          "type": "array",
-          "items": { "type": "string", "minLength": 1 },
-          "description": "Keys into sources pointing to manuals, wiring sheets, or spare-parts documents."
+        "productUrl": {
+          "$ref": "common.schema.json#/$defs/httpUrl",
+          "description": "Optional direct HTTP/HTTPS URL of the manufacturer's product page for this article."
+        },
+        "manualUrl": {
+          "$ref": "common.schema.json#/$defs/httpUrl",
+          "description": "Optional direct HTTP/HTTPS URL of the operating manual, decoder sheet, or spare-parts PDF for this article."
         },
         "extensions": {
           "$ref": "common.schema.json#/$defs/extensions",

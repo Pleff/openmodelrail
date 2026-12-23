@@ -1,0 +1,84 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "gb-br",
+  "name": "Britisches Signalsystem (BR 2/3/4-aspect)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "British Rail Colour-Light Signal System"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "SIGNAL_SYSTEM",
+  "sources": {
+    "br-rulebook": {
+      "type": "OTHER",
+      "kind": "MANUAL",
+      "title": "British Rail / Network Rail Rule Book – Colour Light Signals"
+    }
+  },
+  "items": [
+    {
+      "type": "signal-system",
+      "id": "gb-br:system",
+      "name": "BR Colour-Light System",
+      "country": "GB",
+      "era": "III-VI",
+      "src": "br-rulebook",
+      "signalTypes": [
+        {
+          "code": "MAIN",
+          "name": "Colour-Light Main Signal",
+          "aspects": [
+            {
+              "code": "Danger",
+              "name": "Danger (Stop)",
+              "meaning": "STOP",
+              "speedLimitKmh": 0,
+              "lights": ["red"]
+            },
+            {
+              "code": "Caution",
+              "name": "Caution (Single Yellow)",
+              "meaning": "EXPECT_STOP",
+              "lights": ["yellow"]
+            },
+            {
+              "code": "PrelimCaution",
+              "name": "Preliminary Caution (Double Yellow)",
+              "meaning": "EXPECT_SLOW",
+              "lights": ["yellow", "yellow"]
+            },
+            {
+              "code": "Clear",
+              "name": "Clear (Green)",
+              "meaning": "PROCEED",
+              "lights": ["green"]
+            }
+          ]
+        },
+        {
+          "code": "SHUNT",
+          "name": "Position Light Signal (PLS)",
+          "aspects": [
+            {
+              "code": "Stop",
+              "name": "Stop (Red + White)",
+              "meaning": "SHUNT_STOP",
+              "speedLimitKmh": 0,
+              "lights": ["red", "white"]
+            },
+            {
+              "code": "Proceed",
+              "name": "Proceed (Double White)",
+              "meaning": "SHUNT_PROCEED",
+              "lights": ["white", "white"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

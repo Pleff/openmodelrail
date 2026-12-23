@@ -3408,3 +3408,69 @@ test("digital hardware schema extensions: booster, signal-hardware, and flashing
   checkDigitalCatalog(badAspect, "bad-aspect.omrail.json", badAspectErrs, systems);
   assert.ok(badAspectErrs.some((e) => e.code === "E_UNKNOWN_SIGNAL_ASPECT"));
 });
+
+test("turnout-drive and reverse-loop schema and semantic cross-checks", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const driveDoc = {
+    $schema: "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+    omrail: "0.1.0",
+    kind: "digital-catalog",
+    id: "test-drives",
+    name: "Test Drives",
+    lang: "en",
+    domain: "TURNOUT_DRIVE",
+    sources: { s1: { type: "ASSUMED", title: "Test" } },
+    items: [
+      {
+        type: "turnout-drive",
+        id: "test:d1",
+        article: "d1",
+        name: "Test Motor Drive",
+        driveType: "MOTOR",
+        mounting: "UNDER_TABLE",
+        frogPolarization: true,
+        universal: true,
+        compatibleTrackSystems: ["missing-system"],
+        recommendedDecoderRef: "missing:dec",
+        src: "s1",
+      },
+    ],
+  };
+  assert.deepEqual(validateDocumentSchema(ajv, driveDoc, "drives.omrail.json"), []);
+  const semErrs: ValidationIssue[] = [];
+  checkDigitalCatalog(
+    driveDoc,
+    "drives.omrail.json",
+    semErrs,
+    undefined,
+    new Set(["esu:51830"]),
+    new Set(["h0-maerklin-c"])
+  );
+  assert.ok(semErrs.some((e) => e.code === "E_UNKNOWN_TRACK_SYSTEM_REF"));
+  assert.ok(semErrs.some((e) => e.code === "E_UNKNOWN_DECODER_REF"));
+
+  const rlDoc = {
+    $schema: "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+    omrail: "0.1.0",
+    kind: "digital-catalog",
+    id: "test-rl",
+    name: "Test Reverse Loop",
+    lang: "en",
+    domain: "REVERSE_LOOP",
+    sources: { s1: { type: "ASSUMED", title: "Test" } },
+    items: [
+      {
+        type: "reverse-loop",
+        id: "test:rl1",
+        article: "rl1",
+        name: "Test Reverse Loop Module",
+        detectionMethod: "SENSOR_TRACK",
+        maxCurrentMa: 5000,
+        railComCompatible: true,
+        powerSystem: "2L-DC",
+        src: "s1",
+      },
+    ],
+  };
+  assert.deepEqual(validateDocumentSchema(ajv, rlDoc, "rl.omrail.json"), []);
+});

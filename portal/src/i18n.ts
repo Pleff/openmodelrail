@@ -49,6 +49,15 @@ const DICT: Record<string, { de: string; en: string }> = {
   digitalFeedback: { de: "Rückmelder", en: "Feedback" },
   digitalLocoDecoders: { de: "Lokdecoder", en: "Loco decoders" },
   digitalAccessoryDecoders: { de: "Zubehördecoder", en: "Accessory decoders" },
+  digitalTurnoutDrives: { de: "Weichenantriebe", en: "Turnout drives" },
+  digitalReverseLoops: { de: "Kehrschleifen", en: "Reverse loops" },
+  compatibleTurnoutDrives: { de: "Passende Weichenantriebe", en: "Compatible turnout drives" },
+  systemSpecificDrives: { de: "Systemspezifisch", en: "System-specific" },
+  universalDrives: { de: "Universelle Unterflurantriebe", en: "Universal under-table drives" },
+  polarizedFrogHint: {
+    de: "Herzstückpolarisierung empfohlen (POLARIZED)",
+    en: "Frog polarization recommended (POLARIZED)",
+  },
   searchDigital: {
     de: "Artikel, Hersteller, Bus oder Protokoll suchen…",
     en: "Search article, maker, bus or protocol…",

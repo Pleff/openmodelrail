@@ -98,6 +98,9 @@ export function renderSignalSvg(opts: SignalSvgOptions): string {
   const isHl = signalSystemRef === "de-hl:system";
   const isKs = signalSystemRef === "de-ks:system";
   const isOebb = signalSystemRef === "at-oebb:system";
+  const isNs = signalSystemRef === "nl-ns:system";
+  const isSncf = signalSystemRef === "fr-sncf:system";
+  const isBr = signalSystemRef === "gb-br:system";
 
   const basePlinth = `<rect x="32" y="${baseY}" width="56" height="7" rx="2" fill="#334155"/>
     <line x1="16" y1="${baseY + 7}" x2="104" y2="${baseY + 7}" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -375,6 +378,55 @@ export function renderSignalSvg(opts: SignalSvgOptions): string {
       ${mastPlate}
       <rect x="${headX}" y="${headY}" width="${headW}" height="${headH}" rx="6" fill="#0f172a" stroke="#e2e8f0" stroke-width="2.2"/>
       ${dots.join("")}
+      ${basePlinth}
+    </svg>`;
+  }
+
+  // 10b. Dutch NS (iconic pointed-top shield for MAIN, low trapezoidal dwarf for SHUNT)
+  if (isNs && !isDwarf) {
+    const primary = lights[0] ?? parseLamp("red");
+    const headY = 20;
+    const headH = 68;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 185" class="signal-preview-svg" role="img" aria-label="${aria}">
+      ${renderMast(mastType ?? "FLAT", headY + headH - 2, baseY)}
+      <path d="M40,${headY + 18} L60,${headY} L80,${headY + 18} L80,${headY + headH - 6} Q80,${headY + headH} 74,${headY + headH} L46,${headY + headH} Q40,${headY + headH} 40,${headY + headH - 6} Z" fill="#0f172a" stroke="#e2e8f0" stroke-width="2.2" data-ns-shield="true"/>
+      ${lampDot(60, headY + 34, 7.2, primary)}
+      ${basePlinth}
+    </svg>`;
+  }
+
+  // 10c. French SNCF (tall rounded black cible with white border + Nf plate)
+  if (isSncf && !isDwarf) {
+    const headY = 18;
+    const headH = 74;
+    const isH = lights.length === 2;
+    const dots = isH
+      ? `${lampDot(49, headY + 37, 6.2, lights[0])}${lampDot(71, headY + 37, 6.2, lights[1])}`
+      : lampDot(60, headY + 37, 6.8, lights[0] ?? parseLamp("red"));
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 185" class="signal-preview-svg" role="img" aria-label="${aria}">
+      ${renderMast(mastType ?? "FLAT", headY + headH - 2, baseY)}
+      <rect x="34" y="${headY}" width="52" height="${headH}" rx="20" fill="#0f172a" stroke="#f8fafc" stroke-width="2.5" data-sncf-cible="true"/>
+      ${dots}
+      <rect x="49" y="${headY + headH + 8}" width="22" height="14" rx="2" fill="#f8fafc" stroke="#1e293b" stroke-width="1"/>
+      <text x="60" y="${headY + headH + 18.5}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#0f172a">Nf</text>
+      ${basePlinth}
+    </svg>`;
+  }
+
+  // 10d. British Rail colour-light (vertical pill head + yellow/black plate)
+  if (isBr && !isDwarf) {
+    const lampCount = Math.max(1, Math.min(lights.length, 4));
+    const headH = Math.max(66, lampCount * 20 + 26);
+    const headY = 20;
+    const stepY = lampCount === 1 ? 0 : (headH - 30) / (lampCount - 1);
+    const startY = lampCount === 1 ? headY + headH / 2 : headY + 15;
+    const dots = lights.slice(0, 4).map((l, idx) => lampDot(60, startY + idx * stepY, 5.8, l));
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 185" class="signal-preview-svg" role="img" aria-label="${aria}">
+      ${renderMast(mastType ?? "FLAT", headY + headH - 2, baseY)}
+      <rect x="42" y="${headY}" width="36" height="${headH}" rx="18" fill="#0f172a" stroke="#f8fafc" stroke-width="2" data-br-head="true"/>
+      ${dots.join("")}
+      <rect x="48" y="${headY + headH + 8}" width="24" height="14" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1"/>
+      <text x="60" y="${headY + headH + 18.5}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#0f172a">A12</text>
       ${basePlinth}
     </svg>`;
   }

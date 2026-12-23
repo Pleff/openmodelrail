@@ -7,7 +7,7 @@ Back to: [Format Overview](README.md)
 
 ## Domains & Item Types
 
-A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM`, `SIGNAL_HARDWARE`, `COMMAND_STATION`, `BOOSTER`, or `ACCESSORY_DECODER`) and contains one or more typed items:
+A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM`, `SIGNAL_HARDWARE`, `COMMAND_STATION`, `BOOSTER`, `ACCESSORY_DECODER`, `TURNOUT_DRIVE`, or `REVERSE_LOOP`) and contains one or more typed items:
 
 | Item `type` | Purpose | Key Fields |
 | --- | --- | --- |
@@ -17,6 +17,8 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | `signal-hardware` | Concrete model railway signal articles | `scale`, `signalSystemRef`, `signalTypeCode`, `supportedAspects`, `construction`, `mastType`, `controlMethod`, `recommendedDecoderRef`, `protocols`, `dccAddresses`, `heightMm` |
 | `command-station` | Digital central units & protocol bridges | `trackProtocols[]`, `feedbackBuses[]`, `hostProtocols[]`, `maxCurrentMa` |
 | `booster` | External track power amplifiers | `trackProtocols[]`, `boosterBus`, `maxCurrentMa`, `railComCutout`, `adjustableVoltage`, `voltageRangeV`, `shortCircuitDetection` |
+| `turnout-drive` | Electric turnout motors, solenoids & servos | `driveType`, `mounting`, `hand`, `frogPolarization`, `endSwitch`, `feedbackContacts`, `integratedDecoder`, `recommendedDecoderRef`, `universal`, `compatibleTrackSystems[]` |
+| `reverse-loop` | Automatic reverse loop polarity-reversing modules | `detectionMethod`, `maxCurrentMa`, `railComCompatible`, `powerSystem` |
 
 ---
 
@@ -27,7 +29,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `omrail`, `kind`, `id`, `name`, `lang`, `i18n`, `license`, `maker`, `sources`, `extensions` | — | — | Standard envelope (`kind: "digital-catalog"`; omit `maker` for vendor-neutral standards). |
-| `domain` | enum | yes | `DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM`, `SIGNAL_HARDWARE`, `COMMAND_STATION`, `BOOSTER`, `ACCESSORY_DECODER`. |
+| `domain` | enum | yes | `DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM`, `SIGNAL_HARDWARE`, `COMMAND_STATION`, `BOOSTER`, `ACCESSORY_DECODER`, `TURNOUT_DRIVE`, `REVERSE_LOOP`. |
 | `items` | array | yes | Typed item objects discriminated by `type`. |
 
 ### `decoder` Item & `cvs[]`
@@ -118,6 +120,35 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | `adjustableVoltage` | boolean | no | `true` if output voltage can be adjusted. |
 | `voltageRangeV` | object | no | Output voltage range `{ min, max }` in volts (`min` <= `max`). |
 | `shortCircuitDetection` | boolean | no | `true` if integrated short-circuit detection/cutout is provided. |
+
+### `turnout-drive` Item
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `type` | `"turnout-drive"` | yes | Item discriminator. |
+| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
+| `driveType` | enum | yes | `SOLENOID`, `MOTOR`, `SERVO`, or `MEMORY_WIRE`. |
+| `mounting` | enum | yes | `CLIP_ON`, `UNDER_TABLE`, `SURFACE`, or `BEDDING_INTEGRATED`. |
+| `hand` | enum | no | Optional turnout hand orientation (`UNIVERSAL`, `LEFT`, `RIGHT`) when separate left/right drives exist. |
+| `frogPolarization` | boolean | no | `true` if an integrated switch contact polarizes conductive frogs. |
+| `endSwitch` | boolean | no | `true` if integrated end-position cutoff switches are included. |
+| `feedbackContacts` | int >= 0 | no | Number of auxiliary SPDT contacts for position feedback or frog switching. |
+| `integratedDecoder` | boolean | no | `true` if a digital accessory decoder is built into the drive unit. |
+| `protocols` | string[] | no | Supported digital protocols when `integratedDecoder` is `true`. |
+| `recommendedDecoderRef` | globalId | no | Optional global ID of a recommended accessory or servo decoder. |
+| `universal` | boolean | no | `true` for universal under-table drives compatible with most track systems. |
+| `compatibleTrackSystems` | slug[] | no | Explicit list of compatible `track-system` catalog IDs (e.g. `h0-maerklin-c`, `n-minitrix`). |
+
+### `reverse-loop` Item
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `type` | `"reverse-loop"` | yes | Item discriminator. |
+| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
+| `detectionMethod` | enum | yes | Polarity-reversal detection method: `SHORT_CIRCUIT`, `SENSOR_TRACK`, or `CURRENT`. |
+| `maxCurrentMa` | int > 0 | yes | Continuous maximum track current handled by the module in mA. |
+| `railComCompatible` | boolean | no | `true` if the module transparently supports the DCC RailCom cutout. |
+| `powerSystem` | enum | no | Compatible rail power system (typically `2L-DC`). |
 
 ---
 
@@ -215,6 +246,79 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 }
 ```
 
+---
+
+## Example 5: Turnout Drive Catalog
+
+```json omrail-example
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "demo-turnout-drives",
+  "name": "Example Turnout Drive",
+  "lang": "en",
+  "license": "CC0-1.0",
+  "domain": "TURNOUT_DRIVE",
+  "sources": {
+    "spec": { "type": "ASSUMED", "title": "Illustrative reference entry" }
+  },
+  "items": [
+    {
+      "type": "turnout-drive",
+      "id": "example-drive:u1",
+      "article": "u1",
+      "name": "Example Motor Under-Table Drive",
+      "driveType": "MOTOR",
+      "mounting": "UNDER_TABLE",
+      "hand": "UNIVERSAL",
+      "frogPolarization": true,
+      "endSwitch": true,
+      "feedbackContacts": 2,
+      "universal": true,
+      "compatibleTrackSystems": ["h0-tillig-elite"],
+      "recommendedDecoderRef": "esu:51830",
+      "src": "spec",
+      "certainty": "ASSUMED"
+    }
+  ]
+}
+```
+
+---
+
+## Example 6: Reverse Loop Module Catalog
+
+```json omrail-example
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "demo-reverse-loops",
+  "name": "Example Reverse Loop Module",
+  "lang": "en",
+  "license": "CC0-1.0",
+  "domain": "REVERSE_LOOP",
+  "sources": {
+    "spec": { "type": "ASSUMED", "title": "Illustrative reference entry" }
+  },
+  "items": [
+    {
+      "type": "reverse-loop",
+      "id": "example-rl:rl-1",
+      "article": "rl-1",
+      "name": "Example Sensor-Track Reverse Loop Module",
+      "detectionMethod": "SENSOR_TRACK",
+      "maxCurrentMa": 5000,
+      "railComCompatible": true,
+      "powerSystem": "2L-DC",
+      "src": "spec",
+      "certainty": "ASSUMED"
+    }
+  ]
+}
+```
+
 For real signal-system and occupancy-feedback files in this repository, see [`data/digital/signals/de-hv.omrail.json`](../../data/digital/signals/de-hv.omrail.json) and [`data/digital/feedback/generic-occupancy.omrail.json`](../../data/digital/feedback/generic-occupancy.omrail.json).
 
 ---
@@ -256,6 +360,79 @@ For real signal-system and occupancy-feedback files in this repository, see [`da
 
 ---
 
+## Example 5: Turnout Drive Catalog
+
+```json omrail-example
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "demo-turnout-drives",
+  "name": "Example Turnout Drive",
+  "lang": "en",
+  "license": "CC0-1.0",
+  "domain": "TURNOUT_DRIVE",
+  "sources": {
+    "spec": { "type": "ASSUMED", "title": "Illustrative reference entry" }
+  },
+  "items": [
+    {
+      "type": "turnout-drive",
+      "id": "example-drive:u1",
+      "article": "u1",
+      "name": "Example Motor Under-Table Drive",
+      "driveType": "MOTOR",
+      "mounting": "UNDER_TABLE",
+      "hand": "UNIVERSAL",
+      "frogPolarization": true,
+      "endSwitch": true,
+      "feedbackContacts": 2,
+      "universal": true,
+      "compatibleTrackSystems": ["h0-tillig-elite"],
+      "recommendedDecoderRef": "esu:51830",
+      "src": "spec",
+      "certainty": "ASSUMED"
+    }
+  ]
+}
+```
+
+---
+
+## Example 6: Reverse Loop Module Catalog
+
+```json omrail-example
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "demo-reverse-loops",
+  "name": "Example Reverse Loop Module",
+  "lang": "en",
+  "license": "CC0-1.0",
+  "domain": "REVERSE_LOOP",
+  "sources": {
+    "spec": { "type": "ASSUMED", "title": "Illustrative reference entry" }
+  },
+  "items": [
+    {
+      "type": "reverse-loop",
+      "id": "example-rl:rl-1",
+      "article": "rl-1",
+      "name": "Example Sensor-Track Reverse Loop Module",
+      "detectionMethod": "SENSOR_TRACK",
+      "maxCurrentMa": 5000,
+      "railComCompatible": true,
+      "powerSystem": "2L-DC",
+      "src": "spec",
+      "certainty": "ASSUMED"
+    }
+  ]
+}
+```
+
+---
+
 ## Example 4: Signal Hardware Catalog
 
 ```json omrail-example
@@ -288,6 +465,79 @@ For real signal-system and occupancy-feedback files in this repository, see [`da
       "protocols": ["DCC", "MM"],
       "dccAddresses": 2,
       "heightMm": 95,
+      "src": "spec",
+      "certainty": "ASSUMED"
+    }
+  ]
+}
+```
+
+---
+
+## Example 5: Turnout Drive Catalog
+
+```json omrail-example
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "demo-turnout-drives",
+  "name": "Example Turnout Drive",
+  "lang": "en",
+  "license": "CC0-1.0",
+  "domain": "TURNOUT_DRIVE",
+  "sources": {
+    "spec": { "type": "ASSUMED", "title": "Illustrative reference entry" }
+  },
+  "items": [
+    {
+      "type": "turnout-drive",
+      "id": "example-drive:u1",
+      "article": "u1",
+      "name": "Example Motor Under-Table Drive",
+      "driveType": "MOTOR",
+      "mounting": "UNDER_TABLE",
+      "hand": "UNIVERSAL",
+      "frogPolarization": true,
+      "endSwitch": true,
+      "feedbackContacts": 2,
+      "universal": true,
+      "compatibleTrackSystems": ["h0-tillig-elite"],
+      "recommendedDecoderRef": "esu:51830",
+      "src": "spec",
+      "certainty": "ASSUMED"
+    }
+  ]
+}
+```
+
+---
+
+## Example 6: Reverse Loop Module Catalog
+
+```json omrail-example
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "demo-reverse-loops",
+  "name": "Example Reverse Loop Module",
+  "lang": "en",
+  "license": "CC0-1.0",
+  "domain": "REVERSE_LOOP",
+  "sources": {
+    "spec": { "type": "ASSUMED", "title": "Illustrative reference entry" }
+  },
+  "items": [
+    {
+      "type": "reverse-loop",
+      "id": "example-rl:rl-1",
+      "article": "rl-1",
+      "name": "Example Sensor-Track Reverse Loop Module",
+      "detectionMethod": "SENSOR_TRACK",
+      "maxCurrentMa": 5000,
+      "railComCompatible": true,
+      "powerSystem": "2L-DC",
       "src": "spec",
       "certainty": "ASSUMED"
     }

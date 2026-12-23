@@ -1,0 +1,73 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "fr-sncf",
+  "name": "Französisches Signalsystem (SNCF)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "French Signal System (SNCF)"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "SIGNAL_SYSTEM",
+  "sources": {
+    "sncf-s1a": {
+      "type": "OTHER",
+      "kind": "MANUAL",
+      "title": "SNCF Règlement S 1 A – Signaux"
+    }
+  },
+  "items": [
+    {
+      "type": "signal-system",
+      "id": "fr-sncf:system",
+      "name": "SNCF-Signalsystem",
+      "country": "FR",
+      "era": "III-VI",
+      "src": "sncf-s1a",
+      "signalTypes": [
+        {
+          "code": "MAIN",
+          "name": "Panneau lumineux (BAL)",
+          "aspects": [
+            {
+              "code": "Carre",
+              "name": "Carré (absoluter Halt)",
+              "meaning": "STOP",
+              "speedLimitKmh": 0,
+              "lights": ["red", "red"]
+            },
+            {
+              "code": "Semaphore",
+              "name": "Sémaphore (Blockhalt)",
+              "meaning": "STOP",
+              "speedLimitKmh": 0,
+              "lights": ["red"]
+            },
+            {
+              "code": "Avertissement",
+              "name": "Avertissement (Halt erwarten)",
+              "meaning": "EXPECT_STOP",
+              "lights": ["yellow"]
+            },
+            {
+              "code": "VoieLibre",
+              "name": "Voie Libre (Freie Fahrt)",
+              "meaning": "PROCEED",
+              "lights": ["green"]
+            },
+            {
+              "code": "Ralentissement30",
+              "name": "Ralentissement 30 (30 km/h erwarten)",
+              "meaning": "EXPECT_SLOW",
+              "speedLimitKmh": 30,
+              "lights": ["yellow", "yellow"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

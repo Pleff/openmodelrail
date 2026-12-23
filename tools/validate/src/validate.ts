@@ -1106,7 +1106,8 @@ export function checkDigitalCatalog(
   fileLabel: string,
   errors: ValidationIssue[],
   knownSignalSystems?: SignalSystemRegistry,
-  knownDecoderIds?: Set<string>
+  knownDecoderIds?: Set<string>,
+  knownTrackSystemIds?: Set<string>
 ): void {
   const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
   const items = doc.items as Array<{
@@ -1118,6 +1119,7 @@ export function checkDigitalCatalog(
     signalTypeCode?: string;
     supportedAspects?: string[];
     recommendedDecoderRef?: string;
+    compatibleTrackSystems?: string[];
   }>;
   const ids = new Set<string>();
   for (const item of items) {
@@ -1138,7 +1140,11 @@ export function checkDigitalCatalog(
         });
       }
     }
-    if (item.type === "signal-hardware" && item.recommendedDecoderRef && knownDecoderIds) {
+    if (
+      (item.type === "signal-hardware" || item.type === "turnout-drive") &&
+      item.recommendedDecoderRef &&
+      knownDecoderIds
+    ) {
       if (!knownDecoderIds.has(item.recommendedDecoderRef)) {
         errors.push({
           file: fileLabel,
@@ -1146,6 +1152,18 @@ export function checkDigitalCatalog(
           code: "E_UNKNOWN_DECODER_REF",
           message: `${item.id}: unresolved recommendedDecoderRef '${item.recommendedDecoderRef}'`,
         });
+      }
+    }
+    if (item.type === "turnout-drive" && item.compatibleTrackSystems && knownTrackSystemIds) {
+      for (const sysId of item.compatibleTrackSystems) {
+        if (!knownTrackSystemIds.has(sysId)) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_UNKNOWN_TRACK_SYSTEM_REF",
+            message: `${item.id}: unresolved compatibleTrackSystems entry '${sysId}'`,
+          });
+        }
       }
     }
     if (item.type === "signal-hardware" && knownSignalSystems) {
@@ -2504,7 +2522,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   }
 
   for (const { file, doc } of digitalDocs) {
-    checkDigitalCatalog(doc, file, summary.errors, signalSystems, knownDecoderIds);
+    checkDigitalCatalog(doc, file, summary.errors, signalSystems, knownDecoderIds, trackCatalogIds);
   }
 
   for (const { file, doc } of layoutDocs) {

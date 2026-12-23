@@ -1,0 +1,109 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "reverse-loops",
+  "name": "Kehrschleifenmodule (2L-DC / DCC)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "Reverse Loop Modules (2L-DC / DCC)"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "REVERSE_LOOP",
+  "sources": {
+    "reverse-loop-mfrs": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Lenz LK200 / Roco multi LOOP / LDT KSM-SG / Tams KSM-4 / Uhlenbrock 61080 / Digikeijs DR5013",
+      "url": "https://www.lenz-elektronik.de/"
+    }
+  },
+  "items": [
+    {
+      "type": "reverse-loop",
+      "id": "lenz:12200",
+      "article": "12200",
+      "name": "Lenz LK200 Kehrschleifenmodul",
+      "maker": "Lenz Elektronik",
+      "detectionMethod": "SHORT_CIRCUIT",
+      "maxCurrentMa": 5000,
+      "railComCompatible": true,
+      "powerSystem": "2L-DC",
+      "src": "reverse-loop-mfrs",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.lenz-elektronik.de/"
+    },
+    {
+      "type": "reverse-loop",
+      "id": "roco:10797",
+      "article": "10797",
+      "name": "Roco Z21 multi LOOP Kehrschleifenmodul",
+      "maker": "Roco",
+      "detectionMethod": "SENSOR_TRACK",
+      "maxCurrentMa": 3000,
+      "railComCompatible": true,
+      "powerSystem": "2L-DC",
+      "src": "reverse-loop-mfrs",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.z21.eu/de/produkte/z21-multi-loop"
+    },
+    {
+      "type": "reverse-loop",
+      "id": "ldt:700602",
+      "article": "700602",
+      "name": "LDT KSM-SG Kehrschleifenmodul (kurzschlussfrei)",
+      "maker": "Littfinski DatenTechnik",
+      "detectionMethod": "SENSOR_TRACK",
+      "maxCurrentMa": 8000,
+      "railComCompatible": true,
+      "powerSystem": "2L-DC",
+      "src": "reverse-loop-mfrs",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.ldt-infocenter.com/"
+    },
+    {
+      "type": "reverse-loop",
+      "id": "tams:49-01147",
+      "article": "49-01147",
+      "name": "Tams KSM-4 Kehrschleifenmodul",
+      "maker": "Tams Elektronik",
+      "detectionMethod": "SENSOR_TRACK",
+      "maxCurrentMa": 5000,
+      "railComCompatible": true,
+      "powerSystem": "2L-DC",
+      "src": "reverse-loop-mfrs",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://tams-online.de/"
+    },
+    {
+      "type": "reverse-loop",
+      "id": "uhlenbrock:61080",
+      "article": "61080",
+      "name": "Uhlenbrock 61080 Kehrschleifenmodul",
+      "maker": "Uhlenbrock",
+      "detectionMethod": "SHORT_CIRCUIT",
+      "maxCurrentMa": 3000,
+      "railComCompatible": true,
+      "powerSystem": "2L-DC",
+      "src": "reverse-loop-mfrs",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://www.uhlenbrock.de/"
+    },
+    {
+      "type": "reverse-loop",
+      "id": "digikeijs:DR5013",
+      "article": "DR5013",
+      "name": "Digikeijs DR5013 Reverse Loop Module (LocoNet)",
+      "maker": "Digikeijs",
+      "detectionMethod": "SENSOR_TRACK",
+      "maxCurrentMa": 3000,
+      "railComCompatible": true,
+      "powerSystem": "2L-DC",
+      "src": "reverse-loop-mfrs",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://yamorc.de/"
+    }
+  ]
+}

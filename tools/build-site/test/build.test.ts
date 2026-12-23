@@ -941,3 +941,65 @@ test("expanded digital and signal catalogs have CV tables, URLs, and valid decod
     }
   }
 });
+
+test("turnout drives link to valid track systems/decoders, reverse loops exist, and NL/FR/GB SVGs render", () => {
+  const index = JSON.parse(fs.readFileSync(path.join(DIST, "api/v0.1/index.json"), "utf8"));
+  const trackSysIds = new Set<string>(index.tracks.map((t: { id: string }) => t.id));
+  const digitalDocs = index.digital.map((e: { url: string }) =>
+    JSON.parse(fs.readFileSync(path.join(DIST, e.url.replace(/^\.\//, "")), "utf8"))
+  );
+  const decoderIds = new Set<string>();
+  let driveCount = 0;
+  let reverseLoopCount = 0;
+  let functionDecoderCount = 0;
+  for (const doc of digitalDocs) {
+    for (const it of doc.items) {
+      if (it.type === "decoder") {
+        decoderIds.add(it.id);
+        if (it.category === "FUNCTION") functionDecoderCount++;
+      }
+      if (it.type === "turnout-drive") driveCount++;
+      if (it.type === "reverse-loop") reverseLoopCount++;
+    }
+  }
+  assert.ok(driveCount >= 22, `Expected >= 22 turnout drives, got ${driveCount}`);
+  assert.ok(reverseLoopCount >= 6, `Expected >= 6 reverse loop modules, got ${reverseLoopCount}`);
+  assert.ok(functionDecoderCount >= 6, `Expected >= 6 function decoders, got ${functionDecoderCount}`);
+
+  for (const doc of digitalDocs) {
+    if (doc.domain !== "TURNOUT_DRIVE") continue;
+    for (const it of doc.items) {
+      for (const sysId of it.compatibleTrackSystems ?? []) {
+        assert.ok(trackSysIds.has(sysId), `${it.id}: unknown track system ${sysId}`);
+      }
+      if (it.recommendedDecoderRef) {
+        assert.ok(decoderIds.has(it.recommendedDecoderRef), `${it.id}: unknown decoder ${it.recommendedDecoderRef}`);
+      }
+    }
+  }
+
+  assert.ok(
+    renderSignalSvg({
+      signalSystemRef: "nl-ns:system",
+      signalTypeCode: "MAIN",
+      aspect: { code: "Groen", name: "Doorrijden", meaning: "PROCEED", lights: ["green"] },
+    }).includes('data-ns-shield="true"'),
+    "NL NS shield renders"
+  );
+  assert.ok(
+    renderSignalSvg({
+      signalSystemRef: "fr-sncf:system",
+      signalTypeCode: "MAIN",
+      aspect: { code: "Carre", name: "Carré", meaning: "STOP", lights: ["red", "red"] },
+    }).includes('data-sncf-cible="true"'),
+    "FR SNCF cible renders"
+  );
+  assert.ok(
+    renderSignalSvg({
+      signalSystemRef: "gb-br:system",
+      signalTypeCode: "MAIN",
+      aspect: { code: "PrelimCaution", name: "Double Yellow", meaning: "EXPECT_SLOW", lights: ["yellow", "yellow"] },
+    }).includes('data-br-head="true"'),
+    "GB BR head renders"
+  );
+});

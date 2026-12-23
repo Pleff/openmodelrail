@@ -1081,6 +1081,70 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       ${rawJsonBlock(item)}
     `;
 
+    // Lazily populate compatible turnout drives on branching track items
+    const isDriveRelevant = ["TURNOUT", "DOUBLE_SLIP", "SINGLE_SLIP", "THREE_WAY"].includes(item.kind);
+    if (isDriveRelevant) {
+      const mountPoint = document.createElement("div");
+      mountPoint.id = "track-drives-section";
+      const rawBlock = pane.querySelector("details.raw-json");
+      if (rawBlock) pane.insertBefore(mountPoint, rawBlock);
+      else pane.appendChild(mountPoint);
+      void ensureDigitalDocsLoaded().then(() => {
+        if (selectedTrackId !== itemId) return;
+        const targetEl = document.getElementById("track-drives-section");
+        if (!targetEl) return;
+        const allDrives = digitalDocsCache
+          .filter((d) => d.domain === "TURNOUT_DRIVE")
+          .flatMap((d) => d.items);
+        const sysMatches = allDrives.filter((dr) => {
+          const sysList = Array.isArray(dr.compatibleTrackSystems) ? dr.compatibleTrackSystems.map(String) : [];
+          if (!sysList.includes(doc.id)) return false;
+          const dh = typeof dr.hand === "string" ? dr.hand : "UNIVERSAL";
+          if (dh === "UNIVERSAL" || !item.hand || item.hand === "SYMMETRIC") return true;
+          return dh === item.hand;
+        });
+        const sysIds = new Set(sysMatches.map((d) => String(d.id)));
+        const isPolarized = item.electric?.frogType === "POLARIZED";
+        const univMatches = allDrives
+          .filter((dr) => dr.universal === true && !sysIds.has(String(dr.id)))
+          .sort((a, b) => {
+            if (!isPolarized) return 0;
+            return Number(b.frogPolarization === true) - Number(a.frogPolarization === true);
+          });
+        if (sysMatches.length === 0 && univMatches.length === 0) return;
+        const driveRow = (dr: Record<string, unknown>) => {
+          const tags: string[] = [];
+          if (typeof dr.driveType === "string") tags.push(`<span class="pill pill-mono" style="font-size:10.5px">${esc(dr.driveType)}</span>`);
+          if (typeof dr.mounting === "string") tags.push(`<span class="pill pill-mono" style="font-size:10.5px">${esc(dr.mounting)}</span>`);
+          if (dr.frogPolarization === true) tags.push(`<span class="pill pill-ok" style="font-size:10.5px">Polarisierung</span>`);
+          if (dr.integratedDecoder === true) tags.push(`<span class="pill pill-accent" style="font-size:10.5px">Decoder int.</span>`);
+          return `<tr>
+            <td><button type="button" class="btn-link mono" data-jump-digital="${esc(dr.id)}">${esc(dr.id)}</button></td>
+            <td>${esc(dr.name ?? "")}</td>
+            <td>${tags.join(" ")}</td>
+          </tr>`;
+        };
+        targetEl.innerHTML = `<div class="section-block">
+          <h3>${esc(t("compatibleTurnoutDrives"))} ${isPolarized ? `<span class="pill pill-warn" style="font-size:10.5px;margin-left:6px">${esc(t("polarizedFrogHint"))}</span>` : ""}</h3>
+          ${
+            sysMatches.length > 0
+              ? `<div style="font-size:12px;color:var(--muted);margin-bottom:4px">${esc(t("systemSpecificDrives"))}</div>
+                 <table class="data-table" style="margin-bottom:10px"><tbody>${sysMatches.map(driveRow).join("")}</tbody></table>`
+              : ""
+          }
+          ${
+            univMatches.length > 0
+              ? `<div style="font-size:12px;color:var(--muted);margin-bottom:4px">${esc(t("universalDrives"))}</div>
+                 <table class="data-table"><tbody>${univMatches.map(driveRow).join("")}</tbody></table>`
+              : ""
+          }
+        </div>`;
+        targetEl.querySelectorAll<HTMLButtonElement>("[data-jump-digital]").forEach((btn) => {
+          btn.addEventListener("click", () => void jumpToDigitalItem(btn.dataset.jumpDigital!));
+        });
+      });
+    }
+
     const renderTrackPreview = () => {
       destroyActive3d();
       const vp = document.getElementById("track-preview-viewport");
@@ -2321,6 +2385,8 @@ const DIGITAL_CAT_OPTIONS: Array<{ key: string; i18n: string }> = [
   { key: "FEEDBACK", i18n: "digitalFeedback" },
   { key: "DECODER", i18n: "digitalLocoDecoders" },
   { key: "ACCESSORY_DECODER", i18n: "digitalAccessoryDecoders" },
+  { key: "TURNOUT_DRIVE", i18n: "digitalTurnoutDrives" },
+  { key: "REVERSE_LOOP", i18n: "digitalReverseLoops" },
   { key: "ALL", i18n: "digitalAll" },
 ];
 
@@ -2330,6 +2396,8 @@ const DIGITAL_DOMAIN_ORDER: Record<string, number> = {
   FEEDBACK: 2,
   DECODER: 3,
   ACCESSORY_DECODER: 4,
+  TURNOUT_DRIVE: 5,
+  REVERSE_LOOP: 6,
 };
 
 function renderDigitalLinks(it: Record<string, unknown>): string {
@@ -2574,6 +2642,88 @@ function renderDigitalTab(): void {
           ${rawJsonBlock(doc)}
         </div>
       `);
+    } else if (doc.domain === "TURNOUT_DRIVE") {
+      cards.push(`
+        <div class="card">
+          <div class="detail-header" style="margin-bottom:10px">
+            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
+            <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Type</th><th>Mounting</th><th>Frog / End</th><th>Compatible Systems</th><th>Decoder</th><th>Links</th><th>Certainty</th></tr></thead>
+            <tbody>
+              ${items
+                .map((it) => {
+                  const frogEnd = [
+                    it.frogPolarization === true ? "Polar" : "",
+                    it.endSwitch === true ? "Endsch." : "",
+                    typeof it.feedbackContacts === "number" && it.feedbackContacts > 0 ? `${it.feedbackContacts}×SPDT` : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" · ");
+                  const sysList = Array.isArray(it.compatibleTrackSystems)
+                    ? it.compatibleTrackSystems
+                        .map((s) => `<button type="button" class="btn-link mono" data-jump-track-sys="${esc(s)}" style="margin-right:4px;font-size:11.5px">${esc(s)}</button>`)
+                        .join("")
+                    : "";
+                  const compatHtml = `${sysList}${it.universal === true ? `<span class="pill pill-ok" style="font-size:10.5px">Universal</span>` : ""}` || "—";
+                  const decHtml =
+                    it.integratedDecoder === true
+                      ? `<span class="pill pill-accent" style="font-size:10.5px">Integriert${Array.isArray(it.protocols) ? ` (${esc(it.protocols.join(", "))})` : ""}</span>`
+                      : typeof it.recommendedDecoderRef === "string"
+                        ? `<button type="button" class="btn-link mono" data-jump-digital="${esc(it.recommendedDecoderRef)}">${esc(it.recommendedDecoderRef)}</button>`
+                        : "—";
+                  return `<tr data-digital-id="${esc(it.id)}">
+                    <td class="mono">${esc(it.id)}</td>
+                    <td>${esc(it.maker ?? "")}</td>
+                    <td>${esc(it.name)}${it.hand && it.hand !== "UNIVERSAL" ? ` <span class="pill pill-mono" style="font-size:10px">${esc(it.hand)}</span>` : ""}</td>
+                    <td class="mono">${esc(it.driveType ?? "—")}</td>
+                    <td class="mono">${esc(it.mounting ?? "—")}</td>
+                    <td class="mono">${frogEnd || "—"}</td>
+                    <td>${compatHtml}</td>
+                    <td>${decHtml}</td>
+                    <td style="white-space:nowrap">${renderDigitalLinks(it)}</td>
+                    <td>${certaintyBadge(it.certainty as string | undefined)}</td>
+                  </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+          ${rawJsonBlock(doc)}
+        </div>
+      `);
+    } else if (doc.domain === "REVERSE_LOOP") {
+      cards.push(`
+        <div class="card">
+          <div class="detail-header" style="margin-bottom:10px">
+            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
+            <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Detection</th><th>Max Current</th><th>RailCom</th><th>Power</th><th>Links</th><th>Certainty</th></tr></thead>
+            <tbody>
+              ${items
+                .map((it) => {
+                  const cur = typeof it.maxCurrentMa === "number" ? `${(it.maxCurrentMa / 1000).toFixed(1)} A` : "—";
+                  const rc = it.railComCompatible === true ? "Yes" : it.railComCompatible === false ? "No" : "—";
+                  return `<tr data-digital-id="${esc(it.id)}">
+                    <td class="mono">${esc(it.id)}</td>
+                    <td>${esc(it.maker ?? "")}</td>
+                    <td>${esc(it.name)}</td>
+                    <td class="mono">${esc(it.detectionMethod ?? "—")}</td>
+                    <td class="mono">${esc(cur)}</td>
+                    <td>${esc(rc)}</td>
+                    <td class="mono">${esc(it.powerSystem ?? "—")}</td>
+                    <td style="white-space:nowrap">${renderDigitalLinks(it)}</td>
+                    <td>${certaintyBadge(it.certainty as string | undefined)}</td>
+                  </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+          ${rawJsonBlock(doc)}
+        </div>
+      `);
     } else {
       cards.push(`
         <div class="card">
@@ -2609,6 +2759,27 @@ function renderDigitalTab(): void {
 
   if (countEl) countEl.textContent = String(totalVisible);
   host.innerHTML = cards.length > 0 ? cards.join("") : `<div class="empty-state">${esc(t("noResults"))}</div>`;
+  host.querySelectorAll<HTMLButtonElement>("[data-jump-digital]").forEach((btn) => {
+    btn.addEventListener("click", () => void jumpToDigitalItem(btn.dataset.jumpDigital!));
+  });
+  host.querySelectorAll<HTMLButtonElement>("[data-jump-track-sys]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const catId = btn.dataset.jumpTrackSys!;
+      const catFilter = document.getElementById("track-catalog-filter") as HTMLSelectElement | null;
+      if (catFilter) catFilter.value = catId;
+      const searchEl = document.getElementById("track-search") as HTMLInputElement | null;
+      if (searchEl) searchEl.value = "";
+      switchToTab("tracks");
+      const matches = renderTrackList();
+      const turnout = matches.find((m) => m.kind === "TURNOUT") ?? matches[0];
+      if (turnout) {
+        selectedTrackId = turnout.id;
+        selectedTrackStateIdx = undefined;
+        renderTrackList();
+        void showTrackDetail(turnout.catalogId, turnout.id);
+      }
+    });
+  });
   host.querySelectorAll<HTMLButtonElement>("[data-report-digital]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const catId = btn.dataset.reportDigital!;
@@ -2624,22 +2795,32 @@ function renderDigitalTab(): void {
   });
 }
 
-async function loadDigitalTab(): Promise<void> {
-  if (!digitalLoaded) {
-    digitalLoaded = true;
-    const loaded: typeof digitalDocsCache = [];
-    for (const entry of apiIndex.digital) {
-      if (entry.domain === "SIGNAL_SYSTEM" || entry.domain === "SIGNAL_HARDWARE") continue;
-      const doc = await fetchJson<{
-        id: string;
-        name: string;
-        domain: string;
-        items: Array<Record<string, unknown>>;
-      }>(entry.url);
-      loaded.push(doc);
-    }
-    digitalDocsCache = loaded;
+let digitalLoadPromise: Promise<void> | null = null;
+
+async function ensureDigitalDocsLoaded(): Promise<void> {
+  if (digitalLoaded) return;
+  if (!digitalLoadPromise) {
+    digitalLoadPromise = (async () => {
+      const loaded: typeof digitalDocsCache = [];
+      for (const entry of apiIndex.digital) {
+        if (entry.domain === "SIGNAL_SYSTEM" || entry.domain === "SIGNAL_HARDWARE") continue;
+        const doc = await fetchJson<{
+          id: string;
+          name: string;
+          domain: string;
+          items: Array<Record<string, unknown>>;
+        }>(entry.url);
+        loaded.push(doc);
+      }
+      digitalDocsCache = loaded;
+      digitalLoaded = true;
+    })();
   }
+  await digitalLoadPromise;
+}
+
+async function loadDigitalTab(): Promise<void> {
+  await ensureDigitalDocsLoaded();
   renderDigitalTab();
 }
 

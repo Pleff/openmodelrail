@@ -1,0 +1,100 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "nl-ns",
+  "name": "Niederländisches Signalsystem (NS)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "Dutch Signal System (NS)"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "SIGNAL_SYSTEM",
+  "sources": {
+    "ns-reglement": {
+      "type": "OTHER",
+      "kind": "MANUAL",
+      "title": "Reglement Seinen (NS / ProRail)"
+    }
+  },
+  "items": [
+    {
+      "type": "signal-system",
+      "id": "nl-ns:system",
+      "name": "NS-Signalsystem",
+      "country": "NL",
+      "era": "III-VI",
+      "src": "ns-reglement",
+      "signalTypes": [
+        {
+          "code": "MAIN",
+          "name": "Hoog lichtsein",
+          "aspects": [
+            {
+              "code": "Rood",
+              "name": "Stoppen (Halt)",
+              "meaning": "STOP",
+              "speedLimitKmh": 0,
+              "lights": ["red"]
+            },
+            {
+              "code": "Groen",
+              "name": "Doorrijden (Fahrt)",
+              "meaning": "PROCEED",
+              "lights": ["green"]
+            },
+            {
+              "code": "Geel",
+              "name": "Snelheid begrenzen (40 km/h / Halt erwarten)",
+              "meaning": "EXPECT_STOP",
+              "speedLimitKmh": 40,
+              "lights": ["yellow"]
+            },
+            {
+              "code": "GroenKnipper",
+              "name": "Groen knipper (40 km/h)",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["flashing-green"]
+            },
+            {
+              "code": "GeelKnipper",
+              "name": "Geel knipper (Fahren auf Sicht)",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["flashing-yellow"]
+            }
+          ]
+        },
+        {
+          "code": "SHUNT",
+          "name": "Dwergsein",
+          "aspects": [
+            {
+              "code": "Rood",
+              "name": "Stoppen",
+              "meaning": "SHUNT_STOP",
+              "speedLimitKmh": 0,
+              "lights": ["red"]
+            },
+            {
+              "code": "Geel",
+              "name": "Voorbijrijden op zicht",
+              "meaning": "SHUNT_PROCEED",
+              "speedLimitKmh": 40,
+              "lights": ["yellow"]
+            },
+            {
+              "code": "Wit",
+              "name": "Rangeerbeweging toegestaan",
+              "meaning": "SHUNT_PROCEED",
+              "lights": ["white"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

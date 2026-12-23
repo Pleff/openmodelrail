@@ -55,7 +55,9 @@
         "SIGNAL_HARDWARE",
         "COMMAND_STATION",
         "BOOSTER",
-        "ACCESSORY_DECODER"
+        "ACCESSORY_DECODER",
+        "TURNOUT_DRIVE",
+        "REVERSE_LOOP"
       ]
     },
     "sources": {
@@ -65,7 +67,7 @@
     "items": {
       "type": "array",
       "minItems": 1,
-      "description": "Typed entries (decoder, feedback-module, signal-system, signal-hardware, command-station, or booster).",
+      "description": "Typed entries (decoder, feedback-module, signal-system, signal-hardware, command-station, booster, turnout-drive, or reverse-loop).",
       "items": {
         "oneOf": [
           { "$ref": "#/$defs/decoderItem" },
@@ -73,7 +75,9 @@
           { "$ref": "#/$defs/signalSystemItem" },
           { "$ref": "#/$defs/signalHardwareItem" },
           { "$ref": "#/$defs/commandStationItem" },
-          { "$ref": "#/$defs/boosterItem" }
+          { "$ref": "#/$defs/boosterItem" },
+          { "$ref": "#/$defs/turnoutDriveItem" },
+          { "$ref": "#/$defs/reverseLoopItem" }
         ]
       }
     },
@@ -778,6 +782,187 @@
         "certainty": {
           "$ref": "common.schema.json#/$defs/certainty",
           "description": "Confidence level of this signal hardware entry."
+        },
+        "productUrl": {
+          "$ref": "common.schema.json#/$defs/httpUrl",
+          "description": "Optional direct HTTP/HTTPS URL of the manufacturer's product page for this item."
+        },
+        "manualUrl": {
+          "$ref": "common.schema.json#/$defs/httpUrl",
+          "description": "Optional direct HTTP/HTTPS URL of the operating manual or datasheet PDF for this item."
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
+      }
+    },
+    "turnoutDriveItem": {
+      "type": "object",
+      "description": "Electric turnout/point motor, solenoid, or servo drive with optional links to compatible track systems and decoders.",
+      "required": ["type", "id", "article", "name", "driveType", "mounting"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "turnout-drive",
+          "description": "Item discriminator fixed to 'turnout-drive'."
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Globally unique turnout drive ID formatted as <maker>:<article>."
+        },
+        "article": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Manufacturer article number."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name of the turnout drive."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/i18nMap",
+          "description": "Optional translations of the turnout drive name."
+        },
+        "maker": {
+          "type": "string",
+          "description": "Manufacturer name."
+        },
+        "driveType": {
+          "type": "string",
+          "enum": ["SOLENOID", "MOTOR", "SERVO", "MEMORY_WIRE"],
+          "description": "Physical actuation technology used by the turnout drive."
+        },
+        "mounting": {
+          "type": "string",
+          "enum": ["CLIP_ON", "UNDER_TABLE", "SURFACE", "BEDDING_INTEGRATED"],
+          "description": "How the turnout drive attaches to the turnout or layout baseboard."
+        },
+        "hand": {
+          "type": "string",
+          "enum": ["UNIVERSAL", "LEFT", "RIGHT"],
+          "description": "Optional turnout hand orientation when separate left/right drives exist."
+        },
+        "frogPolarization": {
+          "type": "boolean",
+          "description": "True if the drive includes an integrated switch contact for polarizing conductive frogs."
+        },
+        "endSwitch": {
+          "type": "boolean",
+          "description": "True if the drive provides integrated end-position cutoff switches."
+        },
+        "feedbackContacts": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of auxiliary SPDT contacts available for position feedback or frog switching."
+        },
+        "integratedDecoder": {
+          "type": "boolean",
+          "description": "True if a digital accessory decoder is built into the drive unit."
+        },
+        "protocols": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Supported digital protocols when integratedDecoder is true (e.g. DCC, MM)."
+        },
+        "recommendedDecoderRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Optional global ID of a recommended accessory or servo decoder for operating this drive."
+        },
+        "universal": {
+          "type": "boolean",
+          "description": "True for universal under-table drives compatible with most track systems."
+        },
+        "compatibleTrackSystems": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/slug" },
+          "description": "Explicit list of compatible track-system catalog IDs (e.g. h0-maerklin-c, n-minitrix)."
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Source key referencing an entry in the catalog's sources register."
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty",
+          "description": "Confidence level of this turnout drive specification."
+        },
+        "productUrl": {
+          "$ref": "common.schema.json#/$defs/httpUrl",
+          "description": "Optional direct HTTP/HTTPS URL of the manufacturer's product page for this item."
+        },
+        "manualUrl": {
+          "$ref": "common.schema.json#/$defs/httpUrl",
+          "description": "Optional direct HTTP/HTTPS URL of the operating manual or datasheet PDF for this item."
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
+      }
+    },
+    "reverseLoopItem": {
+      "type": "object",
+      "description": "Automatic reverse loop polarity-reversing module for two-rail track sections.",
+      "required": ["type", "id", "article", "name", "detectionMethod", "maxCurrentMa"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "reverse-loop",
+          "description": "Item discriminator fixed to 'reverse-loop'."
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Globally unique reverse loop module ID formatted as <maker>:<article>."
+        },
+        "article": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Manufacturer article number."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name of the reverse loop module."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/i18nMap",
+          "description": "Optional translations of the reverse loop module name."
+        },
+        "maker": {
+          "type": "string",
+          "description": "Manufacturer name."
+        },
+        "detectionMethod": {
+          "type": "string",
+          "enum": ["SHORT_CIRCUIT", "SENSOR_TRACK", "CURRENT"],
+          "description": "Method used to detect polarity reversal inside the reverse loop section."
+        },
+        "maxCurrentMa": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "description": "Continuous maximum track current handled by the module in milliamps."
+        },
+        "railComCompatible": {
+          "type": "boolean",
+          "description": "True if the module transparently supports the DCC RailCom cutout."
+        },
+        "powerSystem": {
+          "$ref": "common.schema.json#/$defs/powerSystem",
+          "description": "Compatible rail power system (typically 2L-DC)."
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Source key referencing an entry in the catalog's sources register."
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty",
+          "description": "Confidence level of this reverse loop module specification."
         },
         "productUrl": {
           "$ref": "common.schema.json#/$defs/httpUrl",

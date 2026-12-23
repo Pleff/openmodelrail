@@ -1,0 +1,179 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "boosters",
+  "name": "Digitalbooster (Übersicht)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "Digital Boosters (Overview)"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "BOOSTER",
+  "sources": {
+    "roco-z21-booster": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Roco Z21 single BOOSTER (10806) / dual BOOSTER (10807)",
+      "maker": "Roco",
+      "url": "https://www.z21.eu/de/produkte/z21-dual-booster"
+    },
+    "maerklin-60175": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin Booster 60175",
+      "maker": "Märklin",
+      "url": "https://www.maerklin.de/de/produkte/details/article/60175"
+    },
+    "esu-ecosboost": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "ESU ECoSBoost 4A (50010) / 8A (50011)",
+      "maker": "ESU",
+      "url": "https://www.esu.eu/produkte/digitale-steuerung/ecosboost-booster/"
+    },
+    "lenz-lv103": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Lenz LV103 (22103) Leistungsverstärker",
+      "maker": "Lenz Elektronik",
+      "url": "https://www.lenz-elektronik.de/"
+    },
+    "yamorc-yd7403": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "YaMoRC YD7403 Universal Booster",
+      "maker": "YaMoRC",
+      "url": "https://yamorc.de/"
+    },
+    "fichtelbahn-readyboost": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Fichtelbahn ReadyBoost (BiDiB) Dokumentation",
+      "maker": "Fichtelbahn",
+      "url": "https://www.fichtelbahn.de/"
+    }
+  },
+  "items": [
+    {
+      "type": "booster",
+      "id": "roco:10806",
+      "article": "10806",
+      "name": "Roco Z21 single BOOSTER (3 A)",
+      "maker": "Roco",
+      "trackProtocols": ["DCC", "MM", "RailCom"],
+      "boosterBus": "CAN",
+      "maxCurrentMa": 3000,
+      "railComCutout": true,
+      "adjustableVoltage": true,
+      "voltageRangeV": { "min": 12, "max": 24 },
+      "shortCircuitDetection": true,
+      "src": "roco-z21-booster",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "booster",
+      "id": "roco:10807",
+      "article": "10807",
+      "name": "Roco Z21 dual BOOSTER (2 × 3 A)",
+      "maker": "Roco",
+      "trackProtocols": ["DCC", "MM", "RailCom"],
+      "boosterBus": "CAN",
+      "maxCurrentMa": 6000,
+      "railComCutout": true,
+      "adjustableVoltage": true,
+      "voltageRangeV": { "min": 12, "max": 24 },
+      "shortCircuitDetection": true,
+      "src": "roco-z21-booster",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "booster",
+      "id": "maerklin:60175",
+      "article": "60175",
+      "name": "Märklin Digital Booster (3 A / 5 A je nach Netzteil)",
+      "maker": "Märklin",
+      "trackProtocols": ["mfx", "mfx+", "DCC", "MM"],
+      "boosterBus": "MAERKLIN_BUS",
+      "maxCurrentMa": 5000,
+      "railComCutout": false,
+      "shortCircuitDetection": true,
+      "src": "maerklin-60175",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "booster",
+      "id": "esu:50010",
+      "article": "50010",
+      "name": "ESU ECoSBoost 4 A",
+      "maker": "ESU",
+      "trackProtocols": ["DCC", "MM", "SX", "M4", "RailCom"],
+      "boosterBus": "ECOSLINK",
+      "maxCurrentMa": 4000,
+      "railComCutout": true,
+      "shortCircuitDetection": true,
+      "src": "esu-ecosboost",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "booster",
+      "id": "esu:50011",
+      "article": "50011",
+      "name": "ESU ECoSBoost 8 A",
+      "maker": "ESU",
+      "trackProtocols": ["DCC", "MM", "SX", "M4", "RailCom"],
+      "boosterBus": "ECOSLINK",
+      "maxCurrentMa": 8000,
+      "railComCutout": true,
+      "shortCircuitDetection": true,
+      "src": "esu-ecosboost",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "booster",
+      "id": "lenz:22103",
+      "article": "22103",
+      "name": "Lenz LV103 Leistungsverstärker (5 A)",
+      "maker": "Lenz Elektronik",
+      "trackProtocols": ["DCC", "RailCom"],
+      "boosterBus": "CDE",
+      "maxCurrentMa": 5000,
+      "railComCutout": true,
+      "adjustableVoltage": true,
+      "voltageRangeV": { "min": 11, "max": 22 },
+      "shortCircuitDetection": true,
+      "src": "lenz-lv103",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "booster",
+      "id": "yamorc:YD7403",
+      "article": "YD7403",
+      "name": "YaMoRC YD7403 Universal Booster (3,5 A)",
+      "maker": "YaMoRC",
+      "trackProtocols": ["DCC", "MM", "RailCom"],
+      "boosterBus": "LOCONET",
+      "maxCurrentMa": 3500,
+      "railComCutout": true,
+      "shortCircuitDetection": true,
+      "src": "yamorc-yd7403",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "booster",
+      "id": "fichtelbahn:readyboost",
+      "article": "readyboost",
+      "name": "Fichtelbahn ReadyBoost (BiDiB, 4 A)",
+      "maker": "Fichtelbahn",
+      "trackProtocols": ["DCC", "RailCom"],
+      "boosterBus": "BIDIB",
+      "maxCurrentMa": 4000,
+      "railComCutout": true,
+      "shortCircuitDetection": true,
+      "src": "fichtelbahn-readyboost",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

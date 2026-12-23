@@ -1,0 +1,264 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "feedback-modules",
+  "name": "Rückmeldemodule & Gleisbesetztmelder",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "Feedback Modules & Occupancy Detectors"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "FEEDBACK",
+  "sources": {
+    "roco-z21-detector": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Roco Z21 DETECTOR (10808 / 10819) & Rückmeldemodul (10787)",
+      "maker": "Roco",
+      "url": "https://www.z21.eu/de/produkte/z21-detector"
+    },
+    "maerklin-s88": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin s88 AC (60881) & s88 DC (60882)",
+      "maker": "Märklin",
+      "url": "https://www.maerklin.de/de/produkte/details/article/60881"
+    },
+    "viessmann-fb": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Viessmann Rückmeldedecoder 5217 / 5233",
+      "maker": "Viessmann",
+      "url": "https://www.viessmann-modell.com/"
+    },
+    "uhlenbrock-fb": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Uhlenbrock Rückmeldemodule 63320 / 63330",
+      "maker": "Uhlenbrock",
+      "url": "https://www.uhlenbrock.de/"
+    },
+    "yamorc-fb": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "YaMoRC YD6016LN-CS / YD6016ES-CS / YD6016RB-CS",
+      "maker": "YaMoRC",
+      "url": "https://yamorc.de/"
+    },
+    "lenz-lr101": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Lenz LR101 (11201) Rückmeldebaustein",
+      "maker": "Lenz Elektronik",
+      "url": "https://www.lenz-elektronik.de/"
+    },
+    "fichtelbahn-gbm16t": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Fichtelbahn GBM16T (BiDiB) Dokumentation",
+      "maker": "Fichtelbahn",
+      "url": "https://www.fichtelbahn.de/"
+    }
+  },
+  "items": [
+    {
+      "type": "feedback-module",
+      "id": "roco:10808",
+      "article": "10808",
+      "name": "Roco Z21 DETECTOR (8-fach RailCom)",
+      "maker": "Roco",
+      "bus": "CAN",
+      "detectionMethod": "RAILCOM",
+      "channels": 8,
+      "powerSystem": "2L-DC",
+      "isolatedGroups": 1,
+      "src": "roco-z21-detector",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "feedback-module",
+      "id": "roco:10819",
+      "article": "10819",
+      "name": "Roco Z21 DETECTOR x16 (16-fach Stromfühler)",
+      "maker": "Roco",
+      "bus": "RBUS",
+      "detectionMethod": "CURRENT",
+      "channels": 16,
+      "powerSystem": "2L-DC",
+      "isolatedGroups": 2,
+      "src": "roco-z21-detector",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "feedback-module",
+      "id": "roco:10787",
+      "article": "10787",
+      "name": "Roco Rückmeldemodul (8-fach Kontakt)",
+      "maker": "Roco",
+      "bus": "RBUS",
+      "detectionMethod": "CONTACT",
+      "channels": 8,
+      "powerSystem": "2L-DC",
+      "isolatedGroups": 1,
+      "src": "roco-z21-detector",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "feedback-module",
+      "id": "maerklin:60881",
+      "article": "60881",
+      "name": "Märklin s88 AC (16-fach Mittelleiter)",
+      "maker": "Märklin",
+      "bus": "S88N",
+      "detectionMethod": "CONTACT",
+      "channels": 16,
+      "powerSystem": "3L-AC",
+      "isolatedGroups": 1,
+      "src": "maerklin-s88",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "feedback-module",
+      "id": "maerklin:60882",
+      "article": "60882",
+      "name": "Märklin s88 DC (16-fach Stromfühler)",
+      "maker": "Märklin",
+      "bus": "S88N",
+      "detectionMethod": "CURRENT",
+      "channels": 16,
+      "powerSystem": "2L-DC",
+      "isolatedGroups": 2,
+      "src": "maerklin-s88",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "feedback-module",
+      "id": "viessmann:5217",
+      "article": "5217",
+      "name": "Viessmann Rückmeldedecoder s88 (16-fach)",
+      "maker": "Viessmann",
+      "bus": "S88",
+      "detectionMethod": "CONTACT",
+      "channels": 16,
+      "powerSystem": "3L-AC",
+      "isolatedGroups": 1,
+      "src": "viessmann-fb",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "feedback-module",
+      "id": "viessmann:5233",
+      "article": "5233",
+      "name": "Viessmann Rückmeldedecoder mit Gleisbesetztmelder (8-fach)",
+      "maker": "Viessmann",
+      "bus": "S88",
+      "detectionMethod": "CURRENT",
+      "channels": 8,
+      "powerSystem": "2L-DC",
+      "isolatedGroups": 2,
+      "src": "viessmann-fb",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "feedback-module",
+      "id": "uhlenbrock:63320",
+      "article": "63320",
+      "name": "Uhlenbrock Rückmeldemodul 2L (8-fach Stromfühler)",
+      "maker": "Uhlenbrock",
+      "bus": "LOCONET",
+      "detectionMethod": "CURRENT",
+      "channels": 8,
+      "powerSystem": "2L-DC",
+      "isolatedGroups": 1,
+      "src": "uhlenbrock-fb",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "feedback-module",
+      "id": "uhlenbrock:63330",
+      "article": "63330",
+      "name": "Uhlenbrock Rückmeldemodul 3L (8-fach Kontakt)",
+      "maker": "Uhlenbrock",
+      "bus": "LOCONET",
+      "detectionMethod": "CONTACT",
+      "channels": 8,
+      "powerSystem": "3L-AC",
+      "isolatedGroups": 1,
+      "src": "uhlenbrock-fb",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "feedback-module",
+      "id": "yamorc:YD6016LN-CS",
+      "article": "YD6016LN-CS",
+      "name": "YaMoRC YD6016LN-CS (16-fach LocoNet Stromfühler)",
+      "maker": "YaMoRC",
+      "bus": "LOCONET",
+      "detectionMethod": "CURRENT",
+      "channels": 16,
+      "powerSystem": "2L-DC",
+      "isolatedGroups": 2,
+      "src": "yamorc-fb",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "feedback-module",
+      "id": "yamorc:YD6016ES-CS",
+      "article": "YD6016ES-CS",
+      "name": "YaMoRC YD6016ES-CS (16-fach S88N Stromfühler)",
+      "maker": "YaMoRC",
+      "bus": "S88N",
+      "detectionMethod": "CURRENT",
+      "channels": 16,
+      "powerSystem": "2L-DC",
+      "isolatedGroups": 2,
+      "src": "yamorc-fb",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "feedback-module",
+      "id": "yamorc:YD6016RB-CS",
+      "article": "YD6016RB-CS",
+      "name": "YaMoRC YD6016RB-CS (16-fach R-Bus Stromfühler)",
+      "maker": "YaMoRC",
+      "bus": "RBUS",
+      "detectionMethod": "CURRENT",
+      "channels": 16,
+      "powerSystem": "2L-DC",
+      "isolatedGroups": 2,
+      "src": "yamorc-fb",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "feedback-module",
+      "id": "lenz:11201",
+      "article": "11201",
+      "name": "Lenz LR101 Rückmeldebaustein (8-fach RS-Bus)",
+      "maker": "Lenz Elektronik",
+      "bus": "OTHER",
+      "detectionMethod": "CONTACT",
+      "channels": 8,
+      "powerSystem": "2L-DC",
+      "isolatedGroups": 1,
+      "src": "lenz-lr101",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "feedback-module",
+      "id": "fichtelbahn:gbm16t",
+      "article": "gbm16t",
+      "name": "Fichtelbahn GBM16T (16-fach BiDiB RailCom)",
+      "maker": "Fichtelbahn",
+      "bus": "BIDIB",
+      "detectionMethod": "RAILCOM",
+      "channels": 16,
+      "powerSystem": "2L-DC",
+      "isolatedGroups": 1,
+      "src": "fichtelbahn-gbm16t",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

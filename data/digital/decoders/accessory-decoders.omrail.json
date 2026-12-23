@@ -1,0 +1,188 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "accessory-decoders",
+  "name": "Schalt-, Weichen-, Signal- und Servodecoder",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "Accessory, Turnout, Signal, and Servo Decoders"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "ACCESSORY_DECODER",
+  "sources": {
+    "maerklin-m83-m84": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin m83 (60832) & m84 (60842)",
+      "maker": "Märklin",
+      "url": "https://www.maerklin.de/de/produkte/details/article/60832"
+    },
+    "esu-sp3": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "ESU SwitchPilot 3 (51830) & SwitchPilot 3 Servo (51832)",
+      "maker": "ESU",
+      "url": "https://www.esu.eu/produkte/switchpilot/switchpilot-3/"
+    },
+    "roco-10836": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Roco Z21 switch DECODER (10836) & signal DECODER (10837)",
+      "maker": "Roco",
+      "url": "https://www.z21.eu/de/produkte/z21-switch-decoder"
+    },
+    "viessmann-5211": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Viessmann Magnetartikeldecoder 5211 / 5212",
+      "maker": "Viessmann",
+      "url": "https://www.viessmann-modell.com/"
+    },
+    "lenz-ls150": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Lenz LS150 (11150) 6-fach Weichendecoder",
+      "maker": "Lenz Elektronik",
+      "url": "https://www.lenz-elektronik.de/"
+    },
+    "yamorc-yd8116": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "YaMoRC YD8116 16-Kanal Schalt- & Signaldecoder",
+      "maker": "YaMoRC",
+      "url": "https://yamorc.de/"
+    }
+  },
+  "items": [
+    {
+      "type": "decoder",
+      "id": "maerklin:60832",
+      "article": "60832",
+      "name": "Märklin m83 Magnetartikeldecoder (4 Weichen / 8 Ausgänge)",
+      "maker": "Märklin",
+      "category": "TURNOUT",
+      "protocols": ["mfx", "DCC", "MM"],
+      "auxOutputs": 8,
+      "nmraManufacturerId": 131,
+      "src": "maerklin-m83-m84",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "decoder",
+      "id": "maerklin:60842",
+      "article": "60842",
+      "name": "Märklin m84 Schaltdecoder (4 Dauerstromausgänge)",
+      "maker": "Märklin",
+      "category": "FUNCTION",
+      "protocols": ["mfx", "DCC", "MM"],
+      "auxOutputs": 4,
+      "nmraManufacturerId": 131,
+      "src": "maerklin-m83-m84",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "decoder",
+      "id": "esu:51830",
+      "article": "51830",
+      "name": "ESU SwitchPilot 3 (4 Weichen / 8 Ausgänge)",
+      "maker": "ESU",
+      "category": "TURNOUT",
+      "protocols": ["DCC", "MM", "RailCom"],
+      "auxOutputs": 8,
+      "nmraManufacturerId": 151,
+      "src": "esu-sp3",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "decoder",
+      "id": "esu:51832",
+      "article": "51832",
+      "name": "ESU SwitchPilot 3 Servo (8 Servos)",
+      "maker": "ESU",
+      "category": "SERVO",
+      "protocols": ["DCC", "MM", "RailCom"],
+      "auxOutputs": 8,
+      "nmraManufacturerId": 151,
+      "src": "esu-sp3",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "decoder",
+      "id": "roco:10836",
+      "article": "10836",
+      "name": "Roco Z21 switch DECODER (8 Weichen / 16 Ausgänge)",
+      "maker": "Roco",
+      "category": "TURNOUT",
+      "protocols": ["DCC", "MM", "RailCom"],
+      "auxOutputs": 16,
+      "src": "roco-10836",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "decoder",
+      "id": "roco:10837",
+      "article": "10837",
+      "name": "Roco Z21 signal DECODER (16 Ausgänge)",
+      "maker": "Roco",
+      "category": "SIGNAL",
+      "protocols": ["DCC", "MM", "RailCom"],
+      "auxOutputs": 16,
+      "src": "roco-10836",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "decoder",
+      "id": "viessmann:5211",
+      "article": "5211",
+      "name": "Viessmann Magnetartikeldecoder (4 Weichen, MM)",
+      "maker": "Viessmann",
+      "category": "TURNOUT",
+      "protocols": ["MM"],
+      "auxOutputs": 8,
+      "nmraManufacturerId": 109,
+      "src": "viessmann-5211",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "decoder",
+      "id": "viessmann:5212",
+      "article": "5212",
+      "name": "Viessmann Magnetartikeldecoder (4 Weichen, DCC/MM)",
+      "maker": "Viessmann",
+      "category": "TURNOUT",
+      "protocols": ["DCC", "MM"],
+      "auxOutputs": 8,
+      "nmraManufacturerId": 109,
+      "src": "viessmann-5211",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "decoder",
+      "id": "lenz:11150",
+      "article": "11150",
+      "name": "Lenz LS150 6-fach Weichendecoder",
+      "maker": "Lenz Elektronik",
+      "category": "TURNOUT",
+      "protocols": ["DCC"],
+      "auxOutputs": 12,
+      "nmraManufacturerId": 99,
+      "src": "lenz-ls150",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "decoder",
+      "id": "yamorc:YD8116",
+      "article": "YD8116",
+      "name": "YaMoRC YD8116 16-Kanal Schalt- & Signaldecoder",
+      "maker": "YaMoRC",
+      "category": "SIGNAL",
+      "protocols": ["DCC"],
+      "auxOutputs": 16,
+      "src": "yamorc-yd8116",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-33 · 23.12.2026
+
+[Güterwagen von Roco](DQ-33.md). 91 Vorbilder im neuen Katalog `freight-cars` angelegt, 576 von 766 Wagen verknüpft. Bei 13 Wagen die Fahrzeugart angeglichen, 190 Wagen aus 99 Artikeln zurückgestellt. 5.089 Artikel, 2.920 mit Verweis, 492 Vorbilder.
+
 ## DQ-32 · 23.12.2026
 
 [Roco Neuheiten und Winterneuheiten 2024](DQ-32.md). 450 Artikel ergänzt, zehn fehlende Vorbilder angelegt, alle 299 neuen Triebfahrzeuge verknüpft. Innenbeleuchtung bei zwei Artikeln aus DQ-31 nachgetragen, fünf Artikel zurückgestellt. 5.089 Artikel, 2.604 mit Verweis, 401 Vorbilder.

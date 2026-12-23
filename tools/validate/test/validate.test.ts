@@ -3258,7 +3258,7 @@ test("track-backlog schema and semantic cross-checks", () => {
 test("DQ-26: one prototype per construction, operator liveries stay on the models", () => {
   const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
-  const prototypes = ["de-rail", "ch-at-rail", "rail-plus"].flatMap(n => read("prototypes", n).prototypes);
+  const prototypes = ["de-rail", "ch-at-rail", "rail-plus", "freight-cars"].flatMap(n => read("prototypes", n).prototypes);
   const names = new Map<string, string>();
   for (const p of prototypes) {
     for (const name of new Set<string>([p.class, ...(p.aliases ?? [])].map((s: string) => s.toLowerCase()))) {
@@ -3473,4 +3473,44 @@ test("turnout-drive and reverse-loop schema and semantic cross-checks", () => {
     ],
   };
   assert.deepEqual(validateDocumentSchema(ajv, rlDoc, "rl.omrail.json"), []);
+});
+
+test("DQ-33: every Roco freight wagon has a prototype unless it is a documented exception", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(read("prototypes", "freight-cars").prototypes.map((p: any) => [p.id, p]));
+  const freight = new Set(["FLAT", "BOX", "TANK", "HOPPER", "OPEN", "FREIGHTMIX", "OTHER", "MAINTENANCE"]);
+  // No independent source for the type, or the type cannot be told from the model, see DQ-33
+  const open = new Set(("46400 76315 76323 76555 76602 76604 76844 77047 5540001 5550001 6200010 6200266 6200291 " +
+    "6210277 6600016 6600053 6600056 6600060 6600062 6600071 6600073 6600074 6600079 6600082 " +
+    "6600086 6600088 6600090 6600092 6600093 6600094 6600101 6600114 6600126 6600140 6600148 " +
+    "6600162 6600163 6600174 6600176 6600193 6600195 6600196 6600199 6600203 6600218 6600223 " +
+    "6600224 6600229 6600233 6600245 6600246 6600247 6600249 6600251 6600255 6600258 6600259 " +
+    "6600261 6600265 6600266 6600269 6600276 6600280 6600283 6600287 6600302 6600309 6600328 " +
+    "6600345 6600347 6600350 6600358 6600367 6600372 6600378 6600379 6600382 6600383 6600384 " +
+    "6600387 6600392 6600395 6600420 6600422 6600423 6600428 6600433 6600438 6600465 6600467 " +
+    "6600469 6600474 6600484 6640003 6640004 6640005 6640007 6640008 6640009").split(" "));
+  const seen = new Set<string>();
+  const used = new Set<string>();
+  for (const name of ["h0-roco", "h0-roco-ac"]) {
+    for (const a of read("vehicles", name).articles) {
+      for (const u of a.units ?? []) {
+        if (u.kind !== "CAR" || !freight.has(u.category)) continue;
+        if (!u.prototypeRef) {
+          assert.ok(open.has(a.article), `${name}:${a.article} ${u.name ?? ""}`);
+          seen.add(a.article);
+          continue;
+        }
+        const p = prototypes.get(u.prototypeRef);
+        if (!p) continue;
+        used.add(p.id);
+        // Wagons with a brake platform are up to 0.7 m longer than the documented base length
+        if (u.lengthMm && p.lengthMm) {
+          assert.ok(Math.abs(u.lengthMm * 87 / p.lengthMm - 1) < 0.09, `${a.article} ${u.lengthMm} mm / ${p.id}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual([...open].filter(n => !seen.has(n)), []);
+  assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
 });

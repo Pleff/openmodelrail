@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-33 · 23.12.2026
+
+Wagenkataloge von DB Schenker (2011), Rail Cargo (2022), PKP Cargo (2019), Mercitalia, Wascosa und GATX, archivierte Seiten von dybas sowie Wikipedia mit fester Version. Die [Tabelle der 91 Vorbilder](DQ-33.md#vorbilder) nennt die Fundstelle je Bauart. Für die Z-5 der Schweizer Post liegt nur die Beschreibung eines Händlers vor.
+
 ## DQ-32 · 23.12.2026
 
 Roco Neuheiten 2024 vom 16.01.2024, gegengeprüft mit der Preisliste vom 25.01.2024, und Winterneuheiten vom 31.10.2024. Technische Daten der [zehn neuen Vorbilder](DQ-32.md#neue-vorbilder) aus Wikipedia mit fester Version. Alle 200 Wikipedia-Verweise der Vorbildkataloge führen auf den angegebenen Artikel.

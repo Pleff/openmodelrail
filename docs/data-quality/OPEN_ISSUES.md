@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-33
+
+[DQ-33 abgeschlossen](DQ-33.md). Offen bleiben die [Restliste](DQ-33.md#restliste) mit 190 Wagen aus 99 Artikeln, die Länge von [neun Vorbildern](DQ-33.md#offene-angaben) und zweite Quellen für die Hauptmaße.
+
 ## DQ-32
 
 [DQ-32 abgeschlossen](DQ-32.md). Offen bleiben die [Restliste](DQ-32.md#restliste) mit fünf Artikeln, zweite Quellen für die zehn neuen Vorbilder und [einzelne Angaben](DQ-32.md#offene-angaben) wie Betriebsnummern und die Gestaltung der 75x0067.

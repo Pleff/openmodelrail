@@ -1,0 +1,98 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "z-peco-code60",
+  "name": "Z – Peco Code 60 (Streamline)",
+  "maker": "Peco",
+  "scale": "Z",
+  "scaleRatio": 220,
+  "gaugeMm": 6.5,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "railCode": 60,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 1.52,
+  "buildHeightMm": 2.8,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Peco SL-210 Schienenverbinder Spur Z (Code 60)",
+  "features": [
+    "Peco Spur-Z-Streamline-Flexgleis (Code 60, 1,52 mm) ohne Bettung"
+  ],
+  "sources": {
+    "src-xtp-peco-z60": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei Z-Peco60",
+      "date": "2026-12-23",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "Z-Peco60.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "z-peco-code60:SL-200",
+      "article": "SL-200",
+      "name": "Streamline Flexgleis Code 60 (609 mm)",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 609
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 609,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 609,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 609,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "flex": {
+        "pieceLengthMm": 609,
+        "minRadiusMm": 145
+      },
+      "sleeper": {
+        "material": "WOOD"
+      },
+      "src": "src-xtp-peco-z60",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

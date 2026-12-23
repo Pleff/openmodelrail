@@ -1,0 +1,1799 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/track-system.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.1",
+  "kind": "track-system",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "id": "h0-lima",
+  "name": "H0 – Lima (Code 100, historisch)",
+  "maker": "Lima",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "2L-DC",
+  "standard": "NEM",
+  "railCode": 100,
+  "railMaterial": "NICKEL_SILVER",
+  "railShape": "VIGNOLES",
+  "railHeightMm": 2.54,
+  "buildHeightMm": 4.5,
+  "ballast": {
+    "integrated": false
+  },
+  "sleeper": {
+    "material": "WOOD"
+  },
+  "joiner": "Standard-Schienenverbinder Code 100 (2,54 mm)",
+  "features": [
+    "Historisches Lima H0 Gleissystem (Code 100, 2,54 mm) ohne integrierte Bettung"
+  ],
+  "sources": {
+    "src-xtp-lima-h0": {
+      "type": "COMMUNITY_REPORT",
+      "kind": "DATABASE",
+      "title": "XTrackCAD Parameterdatei LimaHO",
+      "date": "2026-12-23",
+      "url": "https://sourceforge.net/projects/xtrkcad-fork/",
+      "file": "sf_LimaHO.xtp"
+    }
+  },
+  "items": [
+    {
+      "id": "h0-lima:R.614",
+      "article": "R.614",
+      "name": "Left Hand Diamond Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 180.999994,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 180.999994,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 12.894056,
+            "y": 32.145275,
+            "headingDeg": 157.5
+          },
+          {
+            "id": "d",
+            "x": 168.105938,
+            "y": -32.145275,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 180.999994,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 180.999994,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 168.000009,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 12.894056,
+                  "y": 32.145275
+                },
+                "end": {
+                  "x": 168.105938,
+                  "y": -32.145275
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.615",
+      "article": "R.615",
+      "name": "Right Hand Diamond Crossing",
+      "kind": "CROSSING",
+      "parametric": {
+        "lengthMm": 167.999994,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 167.999994,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 0.388849,
+            "y": 34.632722,
+            "headingDeg": 157.5
+          },
+          {
+            "id": "d",
+            "x": 167.611146,
+            "y": -34.632722,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 167.999994,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 167.999994,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "c",
+            "to": "d",
+            "lengthMm": 180.999995,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0.388849,
+                  "y": 34.632722
+                },
+                "end": {
+                  "x": 167.611146,
+                  "y": -34.632722
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.604",
+      "article": "R.604",
+      "name": "Curve 1st Radius",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 370.999995,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 141.975434,
+            "y": 28.240634,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 145.691357,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.000483,
+                  "y": 370.999995
+                },
+                "radiusMm": 370.999995,
+                "startDeg": -90.000076,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.606",
+      "article": "R.606",
+      "name": "2nd Radius Std Curve",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 437.999988,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 167.61521,
+            "y": 33.3407,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 172.002193,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.000584,
+                  "y": 437.999988
+                },
+                "radiusMm": 437.999988,
+                "startDeg": -90.000076,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.643",
+      "article": "R.643",
+      "name": "2nd Radius Half Curve",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 437.999988,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 85.449486,
+            "y": 8.416036,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 86.001097,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.000584,
+                  "y": 437.999988
+                },
+                "radiusMm": 437.999988,
+                "startDeg": -90.000076,
+                "sweepDeg": 11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.608",
+      "article": "R.608",
+      "name": "3rd Radius Std Curve",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 505.000006,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 193.254986,
+            "y": 38.440766,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 198.313039,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.00066,
+                  "y": 505.000006
+                },
+                "radiusMm": 505.000006,
+                "startDeg": -90.000076,
+                "sweepDeg": 22.5
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.609",
+      "article": "R.609",
+      "name": "3rd Radius Double Curve",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 505.000006,
+        "angleDeg": 45
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 357.088694,
+            "y": 147.910829,
+            "headingDeg": 45
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 396.626077,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.00066,
+                  "y": 505.000006
+                },
+                "radiusMm": 505.000006,
+                "startDeg": -90.000076,
+                "sweepDeg": 45
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.628",
+      "article": "R.628",
+      "name": "2nd Radius Half Curve",
+      "kind": "CURVE",
+      "parametric": {
+        "radiusMm": 851.999998,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 166.216813,
+            "y": 16.37091,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 167.289808,
+            "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": 0.001143,
+                  "y": 851.999998
+                },
+                "radiusMm": 851.999998,
+                "startDeg": -90.000076,
+                "sweepDeg": 11.25
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.8076",
+      "article": "R.8076",
+      "name": "WYE Point",
+      "kind": "TURNOUT",
+      "hand": "SYMMETRIC",
+      "parametric": {
+        "lengthMm": 167.999994,
+        "radiusMm": 657.976992,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 167.999994,
+            "y": 17.250004,
+            "headingDeg": 11.25
+          },
+          {
+            "id": "c",
+            "x": 167.999994,
+            "y": -17.250004,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 169.282344,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.475304,
+                  "y": 657.976992
+                },
+                "radiusMm": 657.976992,
+                "startDeg": -90.000076,
+                "sweepDeg": 11.250152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 144.841103,
+                  "y": 12.643014
+                },
+                "end": {
+                  "x": 167.999994,
+                  "y": 17.250004
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 169.284012,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.471824,
+                  "y": -657.976992
+                },
+                "radiusMm": 657.976992,
+                "startDeg": 89.999924,
+                "sweepDeg": -11.250152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 144.839335,
+                  "y": -12.643354
+                },
+                "end": {
+                  "x": 167.999994,
+                  "y": -17.250004
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "left",
+            "name": "Left branch",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "right",
+            "name": "Right branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.8073",
+      "article": "R.8073",
+      "name": "Left Hand Std Point",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 167.999994,
+        "radiusMm": 355.181256,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 167.999994,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 167.999994,
+            "y": 33.500009,
+            "headingDeg": 22.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 167.999994,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.47444,
+                  "y": 0
+                },
+                "end": {
+                  "x": 167.999994,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 172.843092,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.474923,
+                  "y": 355.181256
+                },
+                "radiusMm": 355.181256,
+                "startDeg": -90.000076,
+                "sweepDeg": 22.500152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 152.39734,
+                  "y": 27.036744
+                },
+                "end": {
+                  "x": 167.999994,
+                  "y": 33.500009
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-lima:R.8072"
+    },
+    {
+      "id": "h0-lima:R.8072",
+      "article": "R.8072",
+      "name": "Right Hand Std Point",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 167.999994,
+        "radiusMm": 355.181256,
+        "angleDeg": 22.5
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 167.999994,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 167.999994,
+            "y": -33.500009,
+            "headingDeg": 337.5
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 167.999994,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.47444,
+                  "y": 0
+                },
+                "end": {
+                  "x": 167.999994,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 172.84391,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.473018,
+                  "y": -355.181256
+                },
+                "radiusMm": 355.181256,
+                "startDeg": 89.999924,
+                "sweepDeg": -22.500152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 152.396306,
+                  "y": -27.037104
+                },
+                "end": {
+                  "x": 167.999994,
+                  "y": -33.500009
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-lima:R.8073"
+    },
+    {
+      "id": "h0-lima:R.8074",
+      "article": "R.8074",
+      "name": "Left Hand Curved Point",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "radiusMm": 343.244145,
+        "angleDeg": 33.750152,
+        "outerRadiusMm": 357.265859,
+        "outerAngleDeg": 22.500152
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 235.000013,
+            "y": 33.500009,
+            "headingDeg": 22.5
+          },
+          {
+            "id": "c",
+            "x": 244.999993,
+            "y": 66.999993,
+            "headingDeg": 33.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 239.832446,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 40.606015,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 40.606015,
+                  "y": 0
+                },
+                "end": {
+                  "x": 83.060032,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 83.060515,
+                  "y": 357.265859
+                },
+                "radiusMm": 357.265859,
+                "startDeg": -90.000076,
+                "sweepDeg": 22.500152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 219.780678,
+                  "y": 27.195426
+                },
+                "end": {
+                  "x": 235.000013,
+                  "y": 33.500009
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 259.267956,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 40.606015,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 40.606447,
+                  "y": 343.244145
+                },
+                "radiusMm": 343.244145,
+                "startDeg": -90.000076,
+                "sweepDeg": 33.750152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 231.303055,
+                  "y": 57.847322
+                },
+                "end": {
+                  "x": 244.999993,
+                  "y": 66.999993
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-lima:R.8075"
+    },
+    {
+      "id": "h0-lima:R.8075",
+      "article": "R.8075",
+      "name": "Right Hand Curved Point",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "radiusMm": 343.244145,
+        "angleDeg": 33.750152,
+        "outerRadiusMm": 357.265859,
+        "outerAngleDeg": 22.500152
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 235.000013,
+            "y": -33.500009,
+            "headingDeg": 337.5
+          },
+          {
+            "id": "c",
+            "x": 244.999993,
+            "y": -66.999993,
+            "headingDeg": 326.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 239.833258,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 40.606015,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 40.606015,
+                  "y": 0
+                },
+                "end": {
+                  "x": 83.060032,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 83.05861,
+                  "y": -357.265859
+                },
+                "radiusMm": 357.265859,
+                "startDeg": 89.999924,
+                "sweepDeg": -22.500152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 219.779649,
+                  "y": -27.195788
+                },
+                "end": {
+                  "x": 235.000013,
+                  "y": -33.500009
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 259.268545,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 40.606015,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 40.604643,
+                  "y": -343.244145
+                },
+                "radiusMm": 343.244145,
+                "startDeg": 89.999924,
+                "sweepDeg": -33.750152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 231.302008,
+                  "y": -57.847828
+                },
+                "end": {
+                  "x": 244.999993,
+                  "y": -66.999993
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "outer",
+            "name": "Outer curve",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "inner",
+            "name": "Inner curve",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-lima:R.8074"
+    },
+    {
+      "id": "h0-lima:R.8077",
+      "article": "R.8077",
+      "name": "Left Hand Express Point",
+      "kind": "TURNOUT",
+      "hand": "LEFT",
+      "parametric": {
+        "lengthMm": 244.999993,
+        "radiusMm": 701.698724,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 244.999993,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 244.999993,
+            "y": 33.500009,
+            "headingDeg": 11.25
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 244.999993,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.47444,
+                  "y": 0
+                },
+                "end": {
+                  "x": 244.999993,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 248.044513,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.47538,
+                  "y": 701.698724
+                },
+                "radiusMm": 701.698724,
+                "startDeg": -90.000076,
+                "sweepDeg": 11.250152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 153.370923,
+                  "y": 13.483126
+                },
+                "end": {
+                  "x": 244.999993,
+                  "y": 33.500009
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-lima:R.8078"
+    },
+    {
+      "id": "h0-lima:R.8078",
+      "article": "R.8078",
+      "name": "Right Hand Express Point",
+      "kind": "TURNOUT",
+      "hand": "RIGHT",
+      "parametric": {
+        "lengthMm": 244.999993,
+        "radiusMm": 701.698724,
+        "angleDeg": 11.25
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 244.999993,
+            "y": 0,
+            "headingDeg": 0
+          },
+          {
+            "id": "c",
+            "x": 244.999993,
+            "y": -33.500009,
+            "headingDeg": 348.75
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 244.999993,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 16.47444,
+                  "y": 0
+                },
+                "end": {
+                  "x": 244.999993,
+                  "y": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "p1",
+            "from": "a",
+            "to": "c",
+            "lengthMm": 248.0463,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 16.47444,
+                  "y": 0
+                }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 16.471646,
+                  "y": -701.698724
+                },
+                "radiusMm": 701.698724,
+                "startDeg": 89.999924,
+                "sweepDeg": -11.250152
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 153.369015,
+                  "y": -13.483489
+                },
+                "end": {
+                  "x": 244.999993,
+                  "y": -33.500009
+                }
+              }
+            ]
+          }
+        ],
+        "states": [
+          {
+            "id": "straight",
+            "name": "Straight",
+            "activePaths": [
+              "p0"
+            ]
+          },
+          {
+            "id": "diverging",
+            "name": "Branch",
+            "activePaths": [
+              "p1"
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "frogType": "INSULATED",
+        "drive": "PREPARED",
+        "driveAddresses": 1
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED",
+      "mirrorRef": "h0-lima:R.8077"
+    },
+    {
+      "id": "h0-lima:R.600",
+      "article": "R.600",
+      "name": "Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 167.999994
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 167.999994,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 167.999994,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 167.999994,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.601",
+      "article": "R.601",
+      "name": "Double Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 334.99999
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 334.99999,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 334.99999,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 334.99999,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.603",
+      "article": "R.603",
+      "name": "Long straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 670.000006
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 670.000006,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 670.000006,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 670.000006,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.610",
+      "article": "R.610",
+      "name": "Short Straight",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 38
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 38,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 38,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 38,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.8206",
+      "article": "R.8206",
+      "name": "Power Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 370.999995
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 370.999995,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 370.999995,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 370.999995,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "FEEDER"
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.618",
+      "article": "R.618",
+      "name": "Isolating Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 167.999994
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 167.999994,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 167.999994,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 167.999994,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "ISOLATOR"
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "h0-lima:R.620",
+      "article": "R.620",
+      "name": "Railer/Uncoupler Track",
+      "kind": "STRAIGHT",
+      "parametric": {
+        "lengthMm": 167.999994
+      },
+      "geometry": {
+        "ports": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0,
+            "headingDeg": 180
+          },
+          {
+            "id": "b",
+            "x": 167.999994,
+            "y": 0,
+            "headingDeg": 0
+          }
+        ],
+        "paths": [
+          {
+            "id": "p0",
+            "from": "a",
+            "to": "b",
+            "lengthMm": 167.999994,
+            "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 0
+                },
+                "end": {
+                  "x": 167.999994,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "electric": {
+        "function": "UNCOUPLER"
+      },
+      "src": "src-xtp-lima-h0",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

@@ -90,3 +90,7 @@ Vor der Zuordnung die ursprüngliche Ordnungsnummer ermitteln. Länge, Laufachsb
 ## DQ-20 · Baureihe 52
 
 Die Nummern 52 8001 bis 8200 der DR kennzeichnen die Rekonstruktion. Die GR behielt die Ordnungsnummer. Vor einer Zuordnung Betreiber, Tender, Vorlauf und Betriebszustand prüfen. Die ÖBB-Reihe 152 trägt einen Barrenrahmen. Bei der SNCF gehört die 150 Y zur BR 52. [Beispiele](DQ-20.md#technische-entscheidungen)
+
+## DQ-21 bis DQ-24 · Baureihe 120, TRAXX und V 180
+
+Bei der BR 120 die Ordnungsnummer prüfen: 001 bis 005 Vorserie, 101 bis 160 Serie, 201 bis 208 Nahverkehrsumbau. 185 001 bis 200 gehören zu 185.1, 185 201 bis 399 zu 185.2. V 180 ab Nummer 201 und 118 ab 201 haben sechs Achsen. Bei bayerischen Loks der BR 89 die Unterbaureihe beachten: 89.6 ist die D II, 89.8 die R 3/3, 89.70 bis 75 die preußische T 3. Ein Alias steht nur beim genauesten Vorbild. [Beispiele](DQ-24.md#umgestellte-verweise)

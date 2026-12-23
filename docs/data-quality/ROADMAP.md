@@ -3,14 +3,14 @@
 | Paket | Stand | Nächster messbarer Schritt |
 | --- | --- | --- |
 | A · Bestand | Erledigt | Bericht nach Änderungen wiederholen |
-| C/D · Bestehende Verweise | 543 von 922 geprüft | DQ-01 und DQ-04 bis DQ-20 erledigt. Weiter mit DQ-21 zur BR 120 |
-| B · Vorbilder | Offen | 1.963 Artikel ohne Verweis nach Klasse, Bauart, Betreiber, Land, Epoche und Traktion gruppieren. Häufig belegte Vorbilder zuerst ergänzen. 150 Vorbilder erreicht, nächstes Ziel 250 |
-| D · Zuordnung | Offen | Nur eindeutige Treffer übernehmen und die übrigen mit Begründung ausgeben |
+| C/D · Bestehende Verweise | Vier Verweise offen | [DQ-24](DQ-24.md#offene-befunde) klären (721402, 721472, 746102, 7760004) |
+| B · Vorbilder | 331 Vorbilder, Ziel 250 erreicht | Fehlende Werte ergänzen und eine zweite Quelle je Vorbild suchen. Danach Wagenbauarten |
+| D · Zuordnung | Triebfahrzeuge weitgehend erledigt | [Restliste](OPEN_ISSUES.md#dq-22-bis-dq-24) mit neuen Belegen abarbeiten |
 | E · Artikelrecherche | Offen | Triebfahrzeuge von Minitrix, Fleischmann und Märklin in dieser Reihenfolge prüfen |
 | F · Sets | Offen | DQ-02 aufarbeiten und weitere Sets über Namen ermitteln |
 | G · Wagen | Offen | Personenwagen und danach Güterwagen nach belegten Bauarten ergänzen |
 | E · Digitalfunktionen | [119 Artikel geprüft](DQ-DIGITAL-02.md) | 22 generische Beschriftungen belegen, 20 Sonderfälle prüfen und fehlende Funktionslisten separat ermitteln |
-| E/H · Ausstattung und Darstellung | Offen | Anleitungen prüfen und die 29 fehlenden Silhouetten in rail-plus aufarbeiten |
+| E/H · Ausstattung und Darstellung | Offen | Anleitungen prüfen. Abgeleitete Silhouetten aus DQ-23 mit Maßzeichnungen verfeinern |
 | I/J · Konsistenz | Offen | Plausibilitätsregeln und Vererbung prüfen, Vorher-Nachher-Bericht erstellen |
 
 Die Reihenfolge folgt der Mission. Die erste Prüfung historischer Identitäten und bestehender Verweise geht der Erweiterung voraus. Zielzahlen dürfen keine unsicheren Zuordnungen begründen.

@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-21 bis DQ-24 · 23.12.2026
+
+Artikelbelege in [DQ-21](DQ-21.md#artikelbelege), [DQ-22](DQ-22.md), [DQ-23](DQ-23.md#belege-der-artikel) und [DQ-24](DQ-24.md#umgestellte-verweise). Produktseiten von Märklin und Trix sowie Neuheitenkataloge von Fleischmann. Die technischen Daten der neuen Vorbilder stammen meist aus einer einzelnen Wikipedia-Artikelversion. Der [Quellenlink](DQ-23.md#vorbilder-und-quellen) nennt die feste Versionsnummer. Eine zweite unabhängige Quelle steht aus.
+
 ## DQ-20 · 21.12.2026
 
 [20 Artikelbelege](DQ-20.md#artikelbelege) sowie [Quellen zu Tendern, Generalreparatur, Rekonstruktion und Auslandsvarianten](DQ-20.md#technische-entscheidungen). [Quellenvergleich](DQ-20.md#offene-befunde) für 715212, 16521 und die Maße der 52.80.

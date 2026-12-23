@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.21.8",
+  "revision": "2026.12.23.1",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6660,6 +6660,10 @@
       "type": "OTHER",
       "title": "DR-Baureihe 52 – Grunddaten",
       "url": "https://de.wikipedia.org/wiki/DR-Baureihe_52"
+    },
+    "vmax-vorbild": {
+      "type": "DERIVED",
+      "title": "Vmax aus dem verknüpften Vorbild"
     }
   },
   "articles": [
@@ -6692,10 +6696,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:s-2-6"
         }
       ],
-      "src": "maerklin-38015"
+      "src": "maerklin-38015",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38015"
+      }
     },
     {
       "id": "h0-maerklin:39381",
@@ -6727,10 +6735,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "2424"
         }
       ],
-      "src": "maerklin-39381"
+      "src": "maerklin-39381",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39381",
+        "units[0].prototypeRef": "maerklin-39381"
+      }
     },
     {
       "id": "h0-maerklin:39435",
@@ -6738,7 +6751,7 @@
       "name": "Dampflokomotive Gattung S 3/6 \"Hochhaxige\"",
       "units": [
         {
-          "prototypeRef": "de-rail:br-18",
+          "prototypeRef": "de-rail:br-18-4-hochhaxige",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -6761,10 +6774,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "3627"
         }
       ],
-      "src": "maerklin-39435"
+      "src": "maerklin-39435",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39435",
+        "units[0].runningNumber": "maerklin-39435"
+      }
     },
     {
       "id": "h0-maerklin:39438",
@@ -6772,7 +6790,7 @@
       "name": "Dampflokomotive S 3/6",
       "units": [
         {
-          "prototypeRef": "de-rail:br-18",
+          "prototypeRef": "de-rail:br-18-4-hochhaxige",
           "kind": "LOCO",
           "traction": "STEAM",
           "eras": [
@@ -6792,10 +6810,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "3622"
         }
       ],
-      "src": "maerklin-39438"
+      "src": "maerklin-39438",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39438",
+        "units[0].runningNumber": "maerklin-39438"
+      }
     },
     {
       "id": "h0-maerklin:39772",
@@ -6826,10 +6849,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:e-71-1",
+          "runningNumber": "EG 524"
         }
       ],
-      "src": "maerklin-39772"
+      "src": "maerklin-39772",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39772",
+        "units[0].runningNumber": "maerklin-39772"
+      }
     },
     {
       "id": "h0-maerklin:30111",
@@ -6846,7 +6875,7 @@
             "II"
           ],
           "lengthMm": 165,
-          "vmaxKmh": 80,
+          "vmaxKmh": 90,
           "lighting": {
             "headlights": "DUAL",
             "directional": true
@@ -6859,12 +6888,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "de-rail:e-44",
+          "runningNumber": "E 44 024"
         }
       ],
       "src": "maerklin-30111",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].prototypeRef": "maerklin-30111",
+        "units[0].runningNumber": "maerklin-30111"
       }
     },
     {
@@ -6896,10 +6929,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-17-0",
+          "runningNumber": "17 008"
         }
       ],
-      "src": "maerklin-37197"
+      "src": "maerklin-37197",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37197",
+        "units[0].runningNumber": "maerklin-37197"
+      }
     },
     {
       "id": "h0-maerklin:37515",
@@ -6930,10 +6969,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:ae-3-6-ii",
+          "runningNumber": "10435"
         }
       ],
-      "src": "maerklin-37515"
+      "src": "maerklin-37515",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37515",
+        "units[0].runningNumber": "maerklin-37515"
+      }
     },
     {
       "id": "h0-maerklin:38700",
@@ -6961,10 +7006,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:shay-d"
         }
       ],
-      "src": "maerklin-38700"
+      "src": "maerklin-38700",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38700"
+      }
     },
     {
       "id": "h0-maerklin:38950",
@@ -6995,10 +7044,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:e-95",
+          "runningNumber": "E 95 01"
         }
       ],
-      "src": "maerklin-38950"
+      "src": "maerklin-38950",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38950",
+        "units[0].runningNumber": "maerklin-38950"
+      }
     },
     {
       "id": "h0-maerklin:39003",
@@ -7072,10 +7127,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:est-241-a",
+          "runningNumber": "EST 241-004"
         }
       ],
-      "src": "maerklin-39244"
+      "src": "maerklin-39244",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39244",
+        "units[0].runningNumber": "maerklin-39244"
+      }
     },
     {
       "id": "h0-maerklin:39532",
@@ -7153,10 +7214,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-06-stromlinie",
+          "runningNumber": "06 001"
         }
       ],
-      "src": "maerklin-39662"
+      "src": "maerklin-39662",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39662",
+        "units[0].runningNumber": "maerklin-39662"
+      }
     },
     {
       "id": "h0-maerklin:30130",
@@ -7195,7 +7262,7 @@
       "src": "maerklin-30130",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-30130",
         "units[0].runningNumber": "rq-art-30130",
         "units[0].powered": "rq-art-30130"
       }
@@ -7237,7 +7304,7 @@
       "src": "maerklin-30131",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-30131",
         "units[0].runningNumber": "rq-art-30131",
         "units[0].powered": "rq-art-30131"
       }
@@ -7269,10 +7336,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "rail-plus:fs-e424",
+          "runningNumber": "E 424.109"
         }
       ],
-      "src": "maerklin-30350"
+      "src": "maerklin-30350",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-30350",
+        "units[0].runningNumber": "maerklin-30350"
+      }
     },
     {
       "id": "h0-maerklin:30391",
@@ -7337,10 +7410,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "rail-plus:emd-f7",
+          "runningNumber": "5641"
         }
       ],
-      "src": "maerklin-30601"
+      "src": "maerklin-30601",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-30601",
+        "units[0].runningNumber": "maerklin-30601"
+      }
     },
     {
       "id": "h0-maerklin:36505",
@@ -7404,10 +7483,15 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "runningNumber": "1002"
         }
       ],
-      "src": "maerklin-36817"
+      "src": "maerklin-36817",
+      "prov": {
+        "units[0].runningNumber": "maerklin-36817",
+        "units[0].prototypeRef": "maerklin-36817"
+      }
     },
     {
       "id": "h0-maerklin:37066",
@@ -7438,12 +7522,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-80",
+          "runningNumber": "80 016"
         }
       ],
       "src": "maerklin-37066",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "maerklin-37066",
+        "units[0].runningNumber": "maerklin-37066"
       }
     },
     {
@@ -7523,7 +7611,10 @@
           }
         }
       ],
-      "src": "maerklin-37149"
+      "src": "maerklin-37149",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37149"
+      }
     },
     {
       "id": "h0-maerklin:37176",
@@ -7595,10 +7686,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:eb-3-5",
+          "runningNumber": "5815"
         }
       ],
-      "src": "maerklin-37191"
+      "src": "maerklin-37191",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37191",
+        "units[0].runningNumber": "maerklin-37191"
+      }
     },
     {
       "id": "h0-maerklin:37480",
@@ -7629,10 +7726,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "E 70 24"
         }
       ],
-      "src": "maerklin-37480"
+      "src": "maerklin-37480",
+      "prov": {
+        "units[0].runningNumber": "maerklin-37480"
+      }
     },
     {
       "id": "h0-maerklin:37509",
@@ -7649,7 +7750,7 @@
             "III"
           ],
           "lengthMm": 211,
-          "vmaxKmh": 65,
+          "vmaxKmh": 70,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "DUAL",
@@ -7663,12 +7764,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-56-2-8",
+          "runningNumber": "56 765"
         }
       ],
       "src": "maerklin-37509",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].prototypeRef": "maerklin-37509",
+        "units[0].runningNumber": "maerklin-37509"
       }
     },
     {
@@ -7686,7 +7791,7 @@
             "III"
           ],
           "lengthMm": 211,
-          "vmaxKmh": 65,
+          "vmaxKmh": 70,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "DUAL",
@@ -7700,12 +7805,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-56-2-8",
+          "runningNumber": "56 814"
         }
       ],
       "src": "maerklin-37518",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].prototypeRef": "maerklin-37518",
+        "units[0].runningNumber": "maerklin-37518"
       }
     },
     {
@@ -7733,10 +7842,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "3505"
         }
       ],
-      "src": "maerklin-37983"
+      "src": "maerklin-37983",
+      "prov": {
+        "units[0].runningNumber": "maerklin-37983"
+      }
     },
     {
       "id": "h0-maerklin:38059",
@@ -7766,10 +7879,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-59",
+          "runningNumber": "59 032"
         }
       ],
-      "src": "maerklin-38059"
+      "src": "maerklin-38059",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38059",
+        "units[0].runningNumber": "maerklin-38059"
+      }
     },
     {
       "id": "h0-maerklin:38135",
@@ -7798,10 +7917,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:vt-88-9",
+          "runningNumber": "VT 88 902"
         }
       ],
-      "src": "maerklin-38135"
+      "src": "maerklin-38135",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38135",
+        "units[0].runningNumber": "maerklin-38135"
+      }
     },
     {
       "id": "h0-maerklin:38190",
@@ -7831,10 +7956,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-19-0",
+          "runningNumber": "19 016"
         }
       ],
-      "src": "maerklin-38190"
+      "src": "maerklin-38190",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38190",
+        "units[0].runningNumber": "maerklin-38190"
+      }
     },
     {
       "id": "h0-maerklin:38205",
@@ -7957,7 +8088,7 @@
             "III"
           ],
           "lengthMm": 272,
-          "vmaxKmh": 120,
+          "vmaxKmh": 140,
           "minRadiusMm": 360,
           "coupler": "NEM 362",
           "lighting": {
@@ -7972,12 +8103,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-18-3",
+          "runningNumber": "18 323"
         }
       ],
       "src": "maerklin-38323",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].prototypeRef": "maerklin-38323",
+        "units[0].runningNumber": "maerklin-38323"
       }
     },
     {
@@ -7995,7 +8130,7 @@
             "III"
           ],
           "lengthMm": 272,
-          "vmaxKmh": 120,
+          "vmaxKmh": 140,
           "minRadiusMm": 360,
           "coupler": "NEM 362",
           "lighting": {
@@ -8010,12 +8145,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-18-3",
+          "runningNumber": "18 323"
         }
       ],
       "src": "maerklin-38327",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].prototypeRef": "maerklin-38327",
+        "units[0].runningNumber": "maerklin-38327"
       }
     },
     {
@@ -8050,7 +8189,10 @@
           }
         }
       ],
-      "src": "maerklin-38600"
+      "src": "maerklin-38600",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38600"
+      }
     },
     {
       "id": "h0-maerklin:38650",
@@ -8081,10 +8223,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:sncf-cc-65000"
         }
       ],
-      "src": "maerklin-38650"
+      "src": "maerklin-38650",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38650"
+      }
     },
     {
       "id": "h0-maerklin:38680",
@@ -8116,10 +8262,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:ae-6-8"
         }
       ],
-      "src": "maerklin-38680"
+      "src": "maerklin-38680",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38680"
+      }
     },
     {
       "id": "h0-maerklin:38940",
@@ -8136,7 +8286,7 @@
             "III"
           ],
           "lengthMm": 146,
-          "vmaxKmh": 50,
+          "vmaxKmh": 60,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "TRIPLE",
@@ -8150,12 +8300,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-94-5",
+          "runningNumber": "94 539"
         }
       ],
       "src": "maerklin-38940",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].prototypeRef": "maerklin-38940",
+        "units[0].runningNumber": "maerklin-38940"
       }
     },
     {
@@ -8217,7 +8371,7 @@
             "III"
           ],
           "lengthMm": 272,
-          "vmaxKmh": 120,
+          "vmaxKmh": 150,
           "minRadiusMm": 360,
           "coupler": "NEM 362",
           "lighting": {
@@ -8232,12 +8386,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-18-314",
+          "runningNumber": "18 314"
         }
       ],
       "src": "maerklin-39029",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].prototypeRef": "maerklin-39029",
+        "units[0].runningNumber": "maerklin-39029"
       }
     },
     {
@@ -8406,10 +8564,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:ae-3-6-i",
+          "runningNumber": "10703"
         }
       ],
-      "src": "maerklin-39360"
+      "src": "maerklin-39360",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39360",
+        "units[0].runningNumber": "maerklin-39360"
+      }
     },
     {
       "id": "h0-maerklin:39423",
@@ -8441,12 +8605,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:re-4-4-i",
+          "runningNumber": "10011"
         }
       ],
       "src": "maerklin-39423",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "maerklin-39423",
+        "units[0].runningNumber": "maerklin-39423"
       }
     },
     {
@@ -8479,12 +8647,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:e-44-5",
+          "runningNumber": "E 44 507"
         }
       ],
       "src": "maerklin-39445",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "maerklin-39445",
+        "units[0].runningNumber": "maerklin-39445"
       }
     },
     {
@@ -8517,10 +8689,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:be-4-6",
+          "runningNumber": "12306"
         }
       ],
-      "src": "maerklin-39511"
+      "src": "maerklin-39511",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39511",
+        "units[0].runningNumber": "maerklin-39511"
+      }
     },
     {
       "id": "h0-maerklin:39521",
@@ -8552,10 +8730,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:ce-6-8-i",
+          "runningNumber": "14201"
         }
       ],
-      "src": "maerklin-39521"
+      "src": "maerklin-39521",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39521",
+        "units[0].runningNumber": "maerklin-39521"
+      }
     },
     {
       "id": "h0-maerklin:39530",
@@ -8724,12 +8908,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:sncb-81",
+          "runningNumber": "81.340"
         }
       ],
       "src": "maerklin-39539",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "maerklin-39539",
+        "units[0].runningNumber": "maerklin-39539"
       }
     },
     {
@@ -8762,10 +8950,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "13254"
         }
       ],
-      "src": "maerklin-39596"
+      "src": "maerklin-39596",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39596",
+        "units[0].prototypeRef": "maerklin-39596"
+      }
     },
     {
       "id": "h0-maerklin:39631",
@@ -8796,10 +8989,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:nohab-nmbs-202"
         }
       ],
-      "src": "maerklin-39631"
+      "src": "maerklin-39631",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39631"
+      }
     },
     {
       "id": "h0-maerklin:39661",
@@ -8830,10 +9027,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-06",
+          "runningNumber": "06 002"
         }
       ],
-      "src": "maerklin-39661"
+      "src": "maerklin-39661",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39661",
+        "units[0].runningNumber": "maerklin-39661"
+      }
     },
     {
       "id": "h0-maerklin:39686",
@@ -8864,10 +9067,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:nsb-di-3a",
+          "runningNumber": "3.613"
         }
       ],
-      "src": "maerklin-39686"
+      "src": "maerklin-39686",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39686",
+        "units[0].runningNumber": "maerklin-39686"
+      }
     },
     {
       "id": "h0-maerklin:39744",
@@ -8988,10 +9197,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-75-4",
+          "runningNumber": "75 407"
         }
       ],
-      "src": "maerklin-39754"
+      "src": "maerklin-39754",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39754",
+        "units[0].runningNumber": "maerklin-39754"
+      }
     },
     {
       "id": "h0-maerklin:39760",
@@ -9095,7 +9310,7 @@
       "name": "Dampflokomotive Baureihe 78.10",
       "units": [
         {
-          "prototypeRef": "de-rail:br-78",
+          "prototypeRef": "de-rail:br-78-10",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -9119,10 +9334,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "78 1002"
         }
       ],
-      "src": "maerklin-39782"
+      "src": "maerklin-39782",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39782",
+        "units[0].runningNumber": "maerklin-39782"
+      }
     },
     {
       "id": "h0-maerklin:39787",
@@ -9155,10 +9375,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "78 507"
         }
       ],
-      "src": "maerklin-39787"
+      "src": "maerklin-39787",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39787",
+        "units[0].prototypeRef": "maerklin-39787"
+      }
     },
     {
       "id": "h0-maerklin:39790",
@@ -9191,10 +9416,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "78 054"
         }
       ],
-      "src": "maerklin-39790"
+      "src": "maerklin-39790",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39790",
+        "units[0].prototypeRef": "maerklin-39790"
+      }
     },
     {
       "id": "h0-maerklin:39888",
@@ -9401,10 +9631,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:v-80"
         }
       ],
-      "src": "maerklin-36083"
+      "src": "maerklin-36083",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-36083"
+      }
     },
     {
       "id": "h0-maerklin:36436",
@@ -9493,7 +9727,7 @@
       "src": "maerklin-36951",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe"
+        "units[0].prototypeRef": "maerklin-36951"
       }
     },
     {
@@ -9511,7 +9745,7 @@
             "IV"
           ],
           "lengthMm": 208,
-          "vmaxKmh": 200,
+          "vmaxKmh": 150,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "TRIPLE",
@@ -9526,12 +9760,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:ns-1200",
+          "runningNumber": "1220"
         }
       ],
       "src": "maerklin-37025",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].prototypeRef": "maerklin-37025",
+        "units[0].runningNumber": "maerklin-37025"
       }
     },
     {
@@ -9650,10 +9888,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:nsb-di-5",
+          "runningNumber": "Di5 870"
         }
       ],
-      "src": "maerklin-37244"
+      "src": "maerklin-37244",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37244",
+        "units[0].runningNumber": "maerklin-37244"
+      }
     },
     {
       "id": "h0-maerklin:37278",
@@ -9670,7 +9914,7 @@
             "IV"
           ],
           "lengthMm": 208,
-          "vmaxKmh": 200,
+          "vmaxKmh": 150,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "TRIPLE",
@@ -9685,12 +9929,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:ns-1200",
+          "runningNumber": "1210"
         }
       ],
       "src": "maerklin-37278",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].prototypeRef": "maerklin-37278",
+        "units[0].runningNumber": "maerklin-37278"
       }
     },
     {
@@ -9722,10 +9970,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:nmbs-201"
         }
       ],
-      "src": "maerklin-37279"
+      "src": "maerklin-37279",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37279"
+      }
     },
     {
       "id": "h0-maerklin:37407",
@@ -9797,10 +10049,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "260 319-9"
         }
       ],
-      "src": "maerklin-37689"
+      "src": "maerklin-37689",
+      "prov": {
+        "units[0].runningNumber": "maerklin-37689",
+        "units[0].prototypeRef": "maerklin-37689"
+      }
     },
     {
       "id": "h0-maerklin:37814",
@@ -9808,7 +10065,7 @@
       "name": "Dampflokomotive mit Kabinentender Baureihe 051",
       "units": [
         {
-          "prototypeRef": "de-rail:br-50",
+          "prototypeRef": "de-rail:br-50-kabinentender",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -9832,10 +10089,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "051 341-6"
         }
       ],
-      "src": "maerklin-37814"
+      "src": "maerklin-37814",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37814",
+        "units[0].runningNumber": "maerklin-37814"
+      }
     },
     {
       "id": "h0-maerklin:37824",
@@ -9950,10 +10212,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "120 120-1"
         }
       ],
-      "src": "maerklin-37829"
+      "src": "maerklin-37829",
+      "prov": {
+        "units[0].runningNumber": "maerklin-37829",
+        "units[0].prototypeRef": "maerklin-37829"
+      }
     },
     {
       "id": "h0-maerklin:37873",
@@ -10040,12 +10307,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-41-db-neubaukessel",
+          "runningNumber": "042 206-3"
         }
       ],
       "src": "maerklin-37931",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "maerklin-37931",
+        "units[0].runningNumber": "maerklin-37931"
       }
     },
     {
@@ -10128,7 +10399,7 @@
       "src": "maerklin-38110",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38110",
         "units[0].runningNumber": "rq-art-38110"
       }
     },
@@ -10161,10 +10432,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:dsb-mz-iii"
         }
       ],
-      "src": "maerklin-38290"
+      "src": "maerklin-38290",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38290"
+      }
     },
     {
       "id": "h0-maerklin:38420",
@@ -10241,10 +10516,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:ae-8-14-11852",
+          "runningNumber": "11852"
         }
       ],
-      "src": "maerklin-38590"
+      "src": "maerklin-38590",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38590",
+        "units[0].runningNumber": "maerklin-38590"
+      }
     },
     {
       "id": "h0-maerklin:38601",
@@ -10278,7 +10559,10 @@
           }
         }
       ],
-      "src": "maerklin-38601"
+      "src": "maerklin-38601",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38601"
+      }
     },
     {
       "id": "h0-maerklin:39089",
@@ -10318,7 +10602,7 @@
       ],
       "src": "maerklin-39089",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39089",
         "units[0].runningNumber": "rq-art-39089",
         "units[0].powered": "rq-art-39089"
       }
@@ -10360,7 +10644,7 @@
       ],
       "src": "maerklin-39090",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39090",
         "units[0].runningNumber": "rq-art-39090",
         "units[0].powered": "rq-art-39090"
       }
@@ -10402,7 +10686,7 @@
       ],
       "src": "maerklin-39092",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39092",
         "units[0].runningNumber": "rq-art-39092"
       }
     },
@@ -10440,7 +10724,7 @@
       ],
       "src": "maerklin-39093",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39093",
         "units[0].runningNumber": "rq-art-39093"
       }
     },
@@ -10516,10 +10800,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "151 034-6"
         }
       ],
-      "src": "maerklin-39132"
+      "src": "maerklin-39132",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39132",
+        "units[0].prototypeRef": "maerklin-39132"
+      }
     },
     {
       "id": "h0-maerklin:39151",
@@ -10597,10 +10886,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "120 052"
         }
       ],
-      "src": "maerklin-39200"
+      "src": "maerklin-39200",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39200",
+        "units[0].prototypeRef": "maerklin-39200"
+      }
     },
     {
       "id": "h0-maerklin:39202",
@@ -10628,10 +10922,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:csd-t679-1",
+          "runningNumber": "T 679.1266"
         }
       ],
-      "src": "maerklin-39202"
+      "src": "maerklin-39202",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39202",
+        "units[0].runningNumber": "maerklin-39202"
+      }
     },
     {
       "id": "h0-maerklin:39203",
@@ -10663,10 +10963,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "120 323-1"
         }
       ],
-      "src": "maerklin-39203"
+      "src": "maerklin-39203",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39203",
+        "units[0].prototypeRef": "maerklin-39203"
+      }
     },
     {
       "id": "h0-maerklin:39215",
@@ -10808,10 +11113,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:c-5-6",
+          "runningNumber": "2969"
         }
       ],
-      "src": "maerklin-39253"
+      "src": "maerklin-39253",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39253",
+        "units[0].runningNumber": "maerklin-39253"
+      }
     },
     {
       "id": "h0-maerklin:39274",
@@ -11090,13 +11401,15 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "de-rail:br-38"
+          "prototypeRef": "de-rail:br-38",
+          "runningNumber": "038 382-8"
         }
       ],
       "src": "maerklin-39382",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe"
+        "units[0].prototypeRef": "maerklin-39382",
+        "units[0].runningNumber": "maerklin-39382"
       }
     },
     {
@@ -11129,10 +11442,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:be-4-6"
         }
       ],
-      "src": "maerklin-39513"
+      "src": "maerklin-39513",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39513"
+      }
     },
     {
       "id": "h0-maerklin:39651",
@@ -11165,12 +11482,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-65",
+          "runningNumber": "065 001"
         }
       ],
       "src": "maerklin-39651",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "maerklin-39651",
+        "units[0].runningNumber": "maerklin-39651"
       }
     },
     {
@@ -11202,12 +11523,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-64",
+          "runningNumber": "064 106-8"
         }
       ],
       "src": "maerklin-39659",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "maerklin-39659",
+        "units[0].runningNumber": "maerklin-39659"
       }
     },
     {
@@ -11239,10 +11564,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:nohab-nmbs-202",
+          "runningNumber": "5209"
         }
       ],
-      "src": "maerklin-39679"
+      "src": "maerklin-39679",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39679",
+        "units[0].runningNumber": "maerklin-39679"
+      }
     },
     {
       "id": "h0-maerklin:39688",
@@ -11273,10 +11604,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:dsb-my",
+          "runningNumber": "1104"
         }
       ],
-      "src": "maerklin-39688"
+      "src": "maerklin-39688",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39688",
+        "units[0].runningNumber": "maerklin-39688"
+      }
     },
     {
       "id": "h0-maerklin:39723",
@@ -11317,7 +11654,7 @@
       "src": "maerklin-39723",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39723",
         "units[0].runningNumber": "rq-art-39723",
         "units[0].powered": "rq-art-39723"
       }
@@ -11428,7 +11765,7 @@
             "IV"
           ],
           "lengthMm": 164,
-          "vmaxKmh": 70,
+          "vmaxKmh": 80,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "TRIPLE",
@@ -11443,12 +11780,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "290 090-0"
         }
       ],
       "src": "maerklin-39903",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].runningNumber": "maerklin-39903",
+        "units[0].prototypeRef": "maerklin-39903"
       }
     },
     {
@@ -11650,12 +11990,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:koef-3",
+          "runningNumber": "335 227-5"
         }
       ],
       "src": "maerklin-36348",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "maerklin-36348",
+        "units[0].runningNumber": "maerklin-36348"
       }
     },
     {
@@ -11687,10 +12031,16 @@
               "DCC"
             ],
             "sound": "NONE"
-          }
+          },
+          "prototypeRef": "ch-at-rail:ee-3-3",
+          "runningNumber": "16352"
         }
       ],
-      "src": "maerklin-36354"
+      "src": "maerklin-36354",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-36354",
+        "units[0].runningNumber": "maerklin-36354"
+      }
     },
     {
       "id": "h0-maerklin:37019",
@@ -11765,10 +12115,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "V 142-23"
         }
       ],
-      "src": "maerklin-37174"
+      "src": "maerklin-37174",
+      "prov": {
+        "units[0].runningNumber": "maerklin-37174"
+      }
     },
     {
       "id": "h0-maerklin:37602",
@@ -11799,10 +12153,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:nmbs-205"
         }
       ],
-      "src": "maerklin-37602"
+      "src": "maerklin-37602",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37602"
+      }
     },
     {
       "id": "h0-maerklin:37858",
@@ -11834,10 +12192,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "150 144-4"
         }
       ],
-      "src": "maerklin-37858"
+      "src": "maerklin-37858",
+      "prov": {
+        "units[0].runningNumber": "maerklin-37858",
+        "units[0].prototypeRef": "maerklin-37858"
+      }
     },
     {
       "id": "h0-maerklin:37896",
@@ -11867,10 +12230,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "360 204-2"
         }
       ],
-      "src": "maerklin-37896"
+      "src": "maerklin-37896",
+      "prov": {
+        "units[0].runningNumber": "maerklin-37896",
+        "units[0].prototypeRef": "maerklin-37896"
+      }
     },
     {
       "id": "h0-maerklin:37946",
@@ -11901,10 +12269,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:nsb-di-7",
+          "runningNumber": "Di 7 634"
         }
       ],
-      "src": "maerklin-37946"
+      "src": "maerklin-37946",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37946",
+        "units[0].runningNumber": "maerklin-37946"
+      }
     },
     {
       "id": "h0-maerklin:38138",
@@ -11933,10 +12307,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:vt-88-9"
         }
       ],
-      "src": "maerklin-38138"
+      "src": "maerklin-38138",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38138"
+      }
     },
     {
       "id": "h0-maerklin:39136",
@@ -11968,10 +12346,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "151 025-4"
         }
       ],
-      "src": "maerklin-39136"
+      "src": "maerklin-39136",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39136",
+        "units[0].prototypeRef": "maerklin-39136"
+      }
     },
     {
       "id": "h0-maerklin:39152",
@@ -12152,10 +12535,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:sj-rc5"
         }
       ],
-      "src": "maerklin-39281"
+      "src": "maerklin-39281",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39281"
+      }
     },
     {
       "id": "h0-maerklin:39282",
@@ -12186,10 +12573,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:sj-rc6"
         }
       ],
-      "src": "maerklin-39282"
+      "src": "maerklin-39282",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39282"
+      }
     },
     {
       "id": "h0-maerklin:39366",
@@ -12221,10 +12612,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "610 519-1"
         }
       ],
-      "src": "maerklin-39366"
+      "src": "maerklin-39366",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39366",
+        "units[0].prototypeRef": "maerklin-39366"
+      }
     },
     {
       "id": "h0-maerklin:39491",
@@ -12255,10 +12651,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:sj-f"
         }
       ],
-      "src": "maerklin-39491"
+      "src": "maerklin-39491",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39491"
+      }
     },
     {
       "id": "h0-maerklin:39630",
@@ -12289,10 +12689,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:dsb-my",
+          "runningNumber": "1105"
         }
       ],
-      "src": "maerklin-39630"
+      "src": "maerklin-39630",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39630",
+        "units[0].runningNumber": "maerklin-39630"
+      }
     },
     {
       "id": "h0-maerklin:39720",
@@ -12309,7 +12715,7 @@
             "V"
           ],
           "lengthMm": 203,
-          "vmaxKmh": 160,
+          "vmaxKmh": 180,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "TRIPLE",
@@ -12324,12 +12730,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:ns-1700",
+          "runningNumber": "1707"
         }
       ],
       "src": "maerklin-39720",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].prototypeRef": "maerklin-39720",
+        "units[0].runningNumber": "maerklin-39720"
       }
     },
     {
@@ -12338,7 +12748,7 @@
       "name": "Weihnachtslokomotive Baureihe 185.2",
       "units": [
         {
-          "prototypeRef": "de-rail:br-185",
+          "prototypeRef": "de-rail:br-185-2",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -12365,7 +12775,10 @@
           }
         }
       ],
-      "src": "maerklin-36025"
+      "src": "maerklin-36025",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-36025"
+      }
     },
     {
       "id": "h0-maerklin:36060",
@@ -12373,7 +12786,7 @@
       "name": "Elektrolokomotive Baureihe 185.2",
       "units": [
         {
-          "prototypeRef": "de-rail:br-185",
+          "prototypeRef": "de-rail:br-185-2",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "eras": [
@@ -12397,7 +12810,10 @@
           }
         }
       ],
-      "src": "maerklin-36060"
+      "src": "maerklin-36060",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-36060"
+      }
     },
     {
       "id": "h0-maerklin:36435",
@@ -12698,12 +13114,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-187",
+          "runningNumber": "187 108-6"
         }
       ],
       "src": "maerklin-36643",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "maerklin-36643",
+        "units[0].runningNumber": "maerklin-36643"
       }
     },
     {
@@ -12732,10 +13152,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "1703"
         }
       ],
-      "src": "maerklin-36646"
+      "src": "maerklin-36646",
+      "prov": {
+        "units[0].runningNumber": "maerklin-36646"
+      }
     },
     {
       "id": "h0-maerklin:36647",
@@ -12777,7 +13201,7 @@
       "name": "Elektrolokomotive Baureihe 185.2",
       "units": [
         {
-          "prototypeRef": "de-rail:br-185",
+          "prototypeRef": "de-rail:br-185-2",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -12801,10 +13225,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "185 367-0"
         }
       ],
-      "src": "maerklin-36648"
+      "src": "maerklin-36648",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-36648",
+        "units[0].runningNumber": "maerklin-36648"
+      }
     },
     {
       "id": "h0-maerklin:36659",
@@ -12812,7 +13241,7 @@
       "name": "Elektrolokomotive Baureihe 185.1",
       "units": [
         {
-          "prototypeRef": "de-rail:br-185",
+          "prototypeRef": "de-rail:br-185-1",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -12839,7 +13268,10 @@
           }
         }
       ],
-      "src": "maerklin-36659"
+      "src": "maerklin-36659",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-36659"
+      }
     },
     {
       "id": "h0-maerklin:37094",
@@ -12878,7 +13310,7 @@
       ],
       "src": "maerklin-37094",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-37094",
         "units[0].runningNumber": "rq-art-37094",
         "units[0].powered": "rq-art-37094"
       }
@@ -12917,7 +13349,7 @@
       ],
       "src": "maerklin-37213",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-37213",
         "units[0].runningNumber": "rq-art-37213",
         "units[0].powered": "rq-art-37213"
       }
@@ -12958,7 +13390,7 @@
       ],
       "src": "maerklin-37295",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-37295",
         "units[0].runningNumber": "rq-art-37295"
       }
     },
@@ -12998,7 +13430,7 @@
       ],
       "src": "maerklin-37297",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-37297",
         "units[0].runningNumber": "rq-art-37297"
       }
     },
@@ -13039,7 +13471,7 @@
       ],
       "src": "maerklin-37298",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-37298",
         "units[0].runningNumber": "rq-art-37298",
         "units[0].powered": "rq-art-37298"
       }
@@ -13078,7 +13510,7 @@
       ],
       "src": "maerklin-37299",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-37299",
         "units[0].runningNumber": "rq-art-37299",
         "units[0].powered": "rq-art-37299"
       }
@@ -13212,10 +13644,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "620 063-8"
         }
       ],
-      "src": "maerklin-37328"
+      "src": "maerklin-37328",
+      "prov": {
+        "units[0].runningNumber": "maerklin-37328",
+        "units[0].prototypeRef": "maerklin-37328"
+      }
     },
     {
       "id": "h0-maerklin:37340",
@@ -13276,7 +13713,7 @@
       "name": "Elektrolokomotive Baureihe 146.5",
       "units": [
         {
-          "prototypeRef": "de-rail:br-185",
+          "prototypeRef": "de-rail:br-146-5",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -13301,12 +13738,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "146 572-3"
         }
       ],
       "src": "maerklin-37449",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "maerklin-37449",
+        "units[0].runningNumber": "maerklin-37449"
       }
     },
     {
@@ -13440,7 +13880,7 @@
       "src": "maerklin-38111",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38111",
         "units[0].runningNumber": "rq-art-38111"
       }
     },
@@ -13475,12 +13915,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:sncf-141-r",
+          "runningNumber": "141.R.1244"
         }
       ],
       "src": "maerklin-38141",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "maerklin-38141",
+        "units[0].runningNumber": "maerklin-38141"
       }
     },
     {
@@ -13515,7 +13959,7 @@
       ],
       "src": "maerklin-38243",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38243",
         "units[0].runningNumber": "rq-art-38243",
         "units[0].traction": "rq-br-249"
       }
@@ -13545,10 +13989,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:mav-m28",
+          "runningNumber": "M28.1001"
         }
       ],
-      "src": "maerklin-38280"
+      "src": "maerklin-38280",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38280",
+        "units[0].runningNumber": "maerklin-38280"
+      }
     },
     {
       "id": "h0-maerklin:38350",
@@ -13580,10 +14030,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:ae-3-5",
+          "runningNumber": "10217"
         }
       ],
-      "src": "maerklin-38350"
+      "src": "maerklin-38350",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38350",
+        "units[0].runningNumber": "maerklin-38350"
+      }
     },
     {
       "id": "h0-maerklin:38440",
@@ -13619,7 +14075,7 @@
       ],
       "src": "maerklin-38440",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38440",
         "units[0].runningNumber": "rq-art-38440"
       }
     },
@@ -13657,7 +14113,7 @@
       ],
       "src": "maerklin-38441",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38441",
         "units[0].runningNumber": "rq-art-38441"
       }
     },
@@ -13696,7 +14152,7 @@
       ],
       "src": "maerklin-38442",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38442",
         "units[0].runningNumber": "rq-art-38442",
         "units[0].powered": "rq-art-38442"
       }
@@ -13736,7 +14192,7 @@
       ],
       "src": "maerklin-38443",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38443",
         "units[0].runningNumber": "rq-art-38443",
         "units[0].powered": "rq-art-38443"
       }
@@ -13769,12 +14225,14 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "rail-plus:es44ac"
+          "prototypeRef": "rail-plus:es44ac",
+          "runningNumber": "8099"
         }
       ],
       "src": "maerklin-38444",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe"
+        "units[0].prototypeRef": "maerklin-38444",
+        "units[0].runningNumber": "maerklin-38444"
       }
     },
     {
@@ -13812,7 +14270,7 @@
       ],
       "src": "maerklin-38445",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38445",
         "units[0].runningNumber": "rq-art-38445",
         "units[0].powered": "rq-art-38445"
       }
@@ -13852,7 +14310,7 @@
       ],
       "src": "maerklin-38446",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38446",
         "units[0].runningNumber": "rq-art-38446",
         "units[0].powered": "rq-art-38446"
       }
@@ -13892,7 +14350,7 @@
       ],
       "src": "maerklin-38447",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38447",
         "units[0].runningNumber": "rq-art-38447",
         "units[0].powered": "rq-art-38447"
       }
@@ -13932,7 +14390,7 @@
       ],
       "src": "maerklin-38448",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38448",
         "units[0].runningNumber": "rq-art-38448",
         "units[0].powered": "rq-art-38448"
       }
@@ -13971,7 +14429,7 @@
       ],
       "src": "maerklin-38449",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38449",
         "units[0].runningNumber": "rq-art-38449"
       }
     },
@@ -14003,10 +14461,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:csd-477-0"
         }
       ],
-      "src": "maerklin-38477"
+      "src": "maerklin-38477",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38477"
+      }
     },
     {
       "id": "h0-maerklin:38800",
@@ -14047,7 +14509,7 @@
       "src": "maerklin-38800",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38800",
         "units[0].runningNumber": "rq-art-38800",
         "units[0].powered": "rq-art-38800"
       }
@@ -14084,14 +14546,16 @@
             "sound": "INSTALLED"
           },
           "prototypeRef": "rail-plus:br-186",
-          "powered": true
+          "powered": true,
+          "runningNumber": "186 904-9"
         }
       ],
       "src": "maerklin-38801",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
-        "units[0].powered": "rq-art-38801"
+        "units[0].prototypeRef": "maerklin-38801",
+        "units[0].powered": "rq-art-38801",
+        "units[0].runningNumber": "maerklin-38801"
       }
     },
     {
@@ -14133,7 +14597,7 @@
       "src": "maerklin-38803",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38803",
         "units[0].runningNumber": "rq-art-38803",
         "units[0].powered": "rq-art-38803"
       }
@@ -14177,7 +14641,7 @@
       "src": "maerklin-38804",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38804",
         "units[0].runningNumber": "rq-art-38804",
         "units[0].powered": "rq-art-38804"
       }
@@ -14218,7 +14682,7 @@
       ],
       "src": "maerklin-38900",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38900",
         "units[0].runningNumber": "rq-art-38900",
         "units[0].traction": "rq-eurodual"
       }
@@ -14230,7 +14694,7 @@
       "units": [
         {
           "kind": "LOCO",
-          "traction": "ELECTRIC",
+          "traction": "HYBRID",
           "railways": [
             "ELP"
           ],
@@ -14252,10 +14716,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:euro9000",
+          "runningNumber": "2019 302-9"
         }
       ],
-      "src": "maerklin-38901"
+      "src": "maerklin-38901",
+      "prov": {
+        "units[0].traction": "maerklin-38901",
+        "units[0].prototypeRef": "maerklin-38901",
+        "units[0].runningNumber": "maerklin-38901"
+      }
     },
     {
       "id": "h0-maerklin:38902",
@@ -14293,7 +14764,7 @@
       ],
       "src": "maerklin-38902",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38902",
         "units[0].runningNumber": "rq-art-38902",
         "units[0].traction": "rq-eurodual"
       }
@@ -14334,7 +14805,7 @@
       ],
       "src": "maerklin-38903",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-38903",
         "units[0].runningNumber": "rq-art-38903",
         "units[0].traction": "rq-eurodual"
       }
@@ -14346,7 +14817,7 @@
       "units": [
         {
           "kind": "LOCO",
-          "traction": "ELECTRIC",
+          "traction": "HYBRID",
           "railways": [
             "ELP"
           ],
@@ -14368,10 +14839,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:euro9000",
+          "runningNumber": "2019 310-2"
         }
       ],
-      "src": "maerklin-38905"
+      "src": "maerklin-38905",
+      "prov": {
+        "units[0].traction": "maerklin-38905",
+        "units[0].prototypeRef": "maerklin-38905",
+        "units[0].runningNumber": "maerklin-38905"
+      }
     },
     {
       "id": "h0-maerklin:39065",
@@ -14406,7 +14884,7 @@
       ],
       "src": "maerklin-39065",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39065",
         "units[0].powered": "rq-art-39065"
       }
     },
@@ -14446,7 +14924,7 @@
       ],
       "src": "maerklin-39066",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39066",
         "units[0].powered": "rq-art-39066"
       }
     },
@@ -14486,7 +14964,7 @@
       ],
       "src": "maerklin-39067",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39067",
         "units[0].powered": "rq-art-39067"
       }
     },
@@ -14522,7 +15000,7 @@
       ],
       "src": "maerklin-39068",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe"
+        "units[0].prototypeRef": "maerklin-39068"
       }
     },
     {
@@ -14561,7 +15039,7 @@
       ],
       "src": "maerklin-39070",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39070",
         "units[0].powered": "rq-art-39070"
       }
     },
@@ -14598,7 +15076,7 @@
       ],
       "src": "maerklin-39071",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39071",
         "units[0].powered": "rq-art-39071"
       }
     },
@@ -14635,7 +15113,7 @@
       ],
       "src": "maerklin-39072",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39072",
         "units[0].powered": "rq-art-39072"
       }
     },
@@ -14675,7 +15153,7 @@
       ],
       "src": "maerklin-39074",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39074",
         "units[0].powered": "rq-art-39074"
       }
     },
@@ -14715,7 +15193,7 @@
       ],
       "src": "maerklin-39075",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39075",
         "units[0].runningNumber": "rq-art-39075"
       }
     },
@@ -14754,7 +15232,7 @@
       ],
       "src": "maerklin-39076",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe"
+        "units[0].prototypeRef": "maerklin-39076"
       }
     },
     {
@@ -14831,10 +15309,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "151 035-3"
         }
       ],
-      "src": "maerklin-39133"
+      "src": "maerklin-39133",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39133",
+        "units[0].prototypeRef": "maerklin-39133"
+      }
     },
     {
       "id": "h0-maerklin:39173",
@@ -15216,10 +15699,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:sj-rc6"
         }
       ],
-      "src": "maerklin-39280"
+      "src": "maerklin-39280",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39280"
+      }
     },
     {
       "id": "h0-maerklin:39290",
@@ -15258,7 +15745,7 @@
       ],
       "src": "maerklin-39290",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39290",
         "units[0].runningNumber": "rq-art-39290",
         "units[0].powered": "rq-art-39290",
         "units[0].traction": "rq-br-249"
@@ -15300,7 +15787,7 @@
       "src": "maerklin-39291",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39291",
         "units[0].runningNumber": "rq-art-39291",
         "units[0].powered": "rq-art-39291",
         "units[0].traction": "rq-br-248"
@@ -15343,7 +15830,7 @@
       ],
       "src": "maerklin-39293",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39293",
         "units[0].runningNumber": "rq-art-39293",
         "units[0].powered": "rq-art-39293",
         "units[0].traction": "rq-br-249"
@@ -15388,7 +15875,7 @@
       "src": "maerklin-39294",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39294",
         "units[0].runningNumber": "rq-art-39294",
         "units[0].powered": "rq-art-39294",
         "units[0].traction": "rq-br-248"
@@ -15430,7 +15917,7 @@
       "src": "maerklin-39295",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39295",
         "units[0].runningNumber": "rq-art-39295",
         "units[0].powered": "rq-art-39295",
         "units[0].traction": "rq-br-248"
@@ -15472,7 +15959,7 @@
       "src": "maerklin-39296",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39296",
         "units[0].runningNumber": "rq-art-39296",
         "units[0].powered": "rq-art-39296",
         "units[0].traction": "rq-br-248"
@@ -15514,7 +16001,7 @@
       ],
       "src": "maerklin-39297",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39297",
         "units[0].runningNumber": "rq-art-39297",
         "units[0].powered": "rq-art-39297",
         "units[0].traction": "rq-br-249"
@@ -15556,7 +16043,7 @@
       ],
       "src": "maerklin-39299",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-39299",
         "units[0].runningNumber": "rq-art-39299",
         "units[0].traction": "rq-br-249"
       }
@@ -15729,10 +16216,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:dsb-eb",
+          "runningNumber": "3203"
         }
       ],
-      "src": "maerklin-39331"
+      "src": "maerklin-39331",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39331",
+        "units[0].runningNumber": "maerklin-39331"
+      }
     },
     {
       "id": "h0-maerklin:39332",
@@ -16096,10 +16589,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:dsb-eb"
         }
       ],
-      "src": "maerklin-39338"
+      "src": "maerklin-39338",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39338"
+      }
     },
     {
       "id": "h0-maerklin:39365",
@@ -16128,10 +16625,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "11421"
         }
       ],
-      "src": "maerklin-39365"
+      "src": "maerklin-39365",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39365",
+        "units[0].prototypeRef": "maerklin-39365"
+      }
     },
     {
       "id": "h0-maerklin:39376",
@@ -16503,10 +17005,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:sncb-1",
+          "runningNumber": "1.002"
         }
       ],
-      "src": "maerklin-39481"
+      "src": "maerklin-39481",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39481",
+        "units[0].runningNumber": "maerklin-39481"
+      }
     },
     {
       "id": "h0-maerklin:39490",
@@ -16537,10 +17045,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:sj-f"
         }
       ],
-      "src": "maerklin-39490"
+      "src": "maerklin-39490",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39490"
+      }
     },
     {
       "id": "h0-maerklin:39498",
@@ -16567,10 +17079,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:csd-498-1"
         }
       ],
-      "src": "maerklin-39498"
+      "src": "maerklin-39498",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39498"
+      }
     },
     {
       "id": "h0-maerklin:39587",
@@ -16603,10 +17119,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-181-2",
+          "runningNumber": "181 218-9"
         }
       ],
-      "src": "maerklin-39587"
+      "src": "maerklin-39587",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39587",
+        "units[0].runningNumber": "maerklin-39587"
+      }
     },
     {
       "id": "h0-maerklin:39595",
@@ -16635,10 +17157,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "14253"
         }
       ],
-      "src": "maerklin-39595"
+      "src": "maerklin-39595",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39595",
+        "units[0].prototypeRef": "maerklin-39595"
+      }
     },
     {
       "id": "h0-maerklin:39721",
@@ -16652,7 +17179,7 @@
             "VI"
           ],
           "lengthMm": 203,
-          "vmaxKmh": 120,
+          "vmaxKmh": 180,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "TRIPLE",
@@ -16667,12 +17194,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:ns-1600",
+          "runningNumber": "1824"
         }
       ],
       "src": "maerklin-39721",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].prototypeRef": "maerklin-39721",
+        "units[0].runningNumber": "maerklin-39721"
       }
     },
     {
@@ -16855,7 +17386,10 @@
           }
         }
       ],
-      "src": "maerklin-39866"
+      "src": "maerklin-39866",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39866"
+      }
     },
     {
       "id": "h0-maerklin:39867",
@@ -16887,10 +17421,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "189 091-2"
         }
       ],
-      "src": "maerklin-39867"
+      "src": "maerklin-39867",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39867",
+        "units[0].prototypeRef": "maerklin-39867"
+      }
     },
     {
       "id": "h0-maerklin:39870",
@@ -17118,7 +17657,7 @@
             "VI"
           ],
           "lengthMm": 164,
-          "vmaxKmh": 70,
+          "vmaxKmh": 80,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "TRIPLE",
@@ -17133,12 +17672,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "294 863-6"
         }
       ],
       "src": "maerklin-39900",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].runningNumber": "maerklin-39900",
+        "units[0].prototypeRef": "maerklin-39900"
       }
     },
     {
@@ -17157,7 +17699,7 @@
             "VI"
           ],
           "lengthMm": 164,
-          "vmaxKmh": 70,
+          "vmaxKmh": 80,
           "coupler": "NEM 362",
           "lighting": {
             "headlights": "TRIPLE",
@@ -17172,12 +17714,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "294 202-3"
         }
       ],
       "src": "maerklin-39904",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-vorbild",
+        "units[0].runningNumber": "maerklin-39904",
+        "units[0].prototypeRef": "maerklin-39904"
       }
     },
     {
@@ -17210,10 +17755,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:up-challenger",
+          "runningNumber": "3977"
         }
       ],
-      "src": "maerklin-39913"
+      "src": "maerklin-39913",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39913",
+        "units[0].runningNumber": "maerklin-39913"
+      }
     },
     {
       "id": "h0-maerklin:39968",
@@ -17240,10 +17791,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:lner-a3"
         }
       ],
-      "src": "maerklin-39968"
+      "src": "maerklin-39968",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39968"
+      }
     },
     {
       "id": "h0-maerklin:39969",
@@ -17270,10 +17825,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:lner-a3",
+          "runningNumber": "60103"
         }
       ],
-      "src": "maerklin-39969"
+      "src": "maerklin-39969",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39969",
+        "units[0].runningNumber": "maerklin-39969"
+      }
     },
     {
       "id": "h0-maerklin:36873",
@@ -17321,10 +17882,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:up-big-boy"
         }
       ],
-      "src": "maerklin-39400"
+      "src": "maerklin-39400",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39400"
+      }
     },
     {
       "id": "h0-maerklin:39966",
@@ -17383,10 +17948,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:et-85"
         }
       ],
-      "src": "maerklin-39852"
+      "src": "maerklin-39852",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39852"
+      }
     },
     {
       "id": "h0-maerklin:39698",
@@ -17419,10 +17988,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "VT 92 502"
         }
       ],
-      "src": "maerklin-39698"
+      "src": "maerklin-39698",
+      "prov": {
+        "units[0].runningNumber": "maerklin-39698"
+      }
     },
     {
       "id": "h0-maerklin:39853",
@@ -17455,10 +18028,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:et-85"
         }
       ],
-      "src": "maerklin-39853"
+      "src": "maerklin-39853",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39853"
+      }
     },
     {
       "id": "h0-maerklin:37424",
@@ -17490,10 +18067,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:icm",
+          "runningNumber": "4011"
         }
       ],
-      "src": "maerklin-37424"
+      "src": "maerklin-37424",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37424",
+        "units[0].runningNumber": "maerklin-37424"
+      }
     },
     {
       "id": "h0-maerklin:38980",
@@ -17526,10 +18109,15 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "runningNumber": "798 666-4"
         }
       ],
-      "src": "maerklin-38980"
+      "src": "maerklin-38980",
+      "prov": {
+        "units[0].runningNumber": "maerklin-38980",
+        "prototypeRef": "maerklin-38980"
+      }
     },
     {
       "id": "h0-maerklin:39425",
@@ -17561,10 +18149,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:icm",
+          "runningNumber": "4015"
         }
       ],
-      "src": "maerklin-39425"
+      "src": "maerklin-39425",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39425",
+        "units[0].runningNumber": "maerklin-39425"
+      }
     },
     {
       "id": "h0-maerklin:39426",
@@ -17596,10 +18190,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:icm",
+          "runningNumber": "4012"
         }
       ],
-      "src": "maerklin-39426"
+      "src": "maerklin-39426",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39426",
+        "units[0].runningNumber": "maerklin-39426"
+      }
     },
     {
       "id": "h0-maerklin:39705",
@@ -17632,10 +18232,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:ram-tee"
         }
       ],
-      "src": "maerklin-39705"
+      "src": "maerklin-39705",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39705"
+      }
     },
     {
       "id": "h0-maerklin:39958",
@@ -17644,7 +18248,7 @@
       "units": [
         {
           "kind": "RAILCAR",
-          "traction": "ELECTRIC",
+          "traction": "DIESEL",
           "railways": [
             "DB"
           ],
@@ -17667,10 +18271,17 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-724",
+          "runningNumber": "724 003-9"
         }
       ],
-      "src": "maerklin-39958"
+      "src": "maerklin-39958",
+      "prov": {
+        "units[0].traction": "maerklin-39958",
+        "units[0].prototypeRef": "maerklin-39958",
+        "units[0].runningNumber": "maerklin-39958"
+      }
     },
     {
       "id": "h0-maerklin:41981",
@@ -17678,8 +18289,8 @@
       "name": "Schienenbus-Beiwagen Baureihe 998.0",
       "units": [
         {
-          "kind": "RAILCAR",
-          "traction": "DIESEL",
+          "kind": "CAR",
+          "traction": "NONE",
           "railways": [
             "DB"
           ],
@@ -17690,10 +18301,20 @@
           "lighting": {
             "technology": "LED",
             "interior": "INSTALLED"
-          }
+          },
+          "runningNumber": "998 042-6",
+          "category": "PASSENGER",
+          "powered": false
         }
       ],
-      "src": "maerklin-41981"
+      "src": "maerklin-41981",
+      "prov": {
+        "units[0].runningNumber": "maerklin-41981",
+        "units[0].kind": "maerklin-41981",
+        "units[0].category": "maerklin-41981",
+        "units[0].traction": "maerklin-41981",
+        "units[0].powered": "maerklin-41981"
+      }
     },
     {
       "id": "h0-maerklin:36965",
@@ -17734,7 +18355,7 @@
       ],
       "src": "maerklin-36965",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-36965",
         "units[0].runningNumber": "rq-art-36965",
         "units[0].powered": "rq-art-36965"
       }
@@ -17778,7 +18399,7 @@
       ],
       "src": "maerklin-36966",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-36966",
         "units[0].runningNumber": "rq-art-36966",
         "units[0].powered": "rq-art-36966"
       }
@@ -17812,10 +18433,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:br-650",
+          "runningNumber": "840 006-1"
         }
       ],
-      "src": "maerklin-36967"
+      "src": "maerklin-36967",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-36967",
+        "units[0].runningNumber": "maerklin-36967"
+      }
     },
     {
       "id": "h0-maerklin:36968",
@@ -17852,7 +18479,7 @@
       ],
       "src": "maerklin-36968",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-36968",
         "units[0].runningNumber": "rq-art-36968"
       }
     },
@@ -17894,7 +18521,7 @@
       ],
       "src": "maerklin-36971",
       "prov": {
-        "units[0].prototypeRef": "rq-baureihe",
+        "units[0].prototypeRef": "maerklin-36971",
         "units[0].runningNumber": "rq-art-36971"
       }
     },
@@ -17929,12 +18556,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:lint-41"
         }
       ],
       "src": "maerklin-37714",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "maerklin-37714"
       }
     },
     {
@@ -17968,12 +18597,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:lint-41"
         }
       ],
       "src": "maerklin-37715",
       "prov": {
-        "units[0].vmaxKmh": "vmax-baureihe"
+        "units[0].vmaxKmh": "vmax-baureihe",
+        "units[0].prototypeRef": "maerklin-37715"
       }
     },
     {
@@ -18010,7 +18641,10 @@
           }
         }
       ],
-      "src": "maerklin-37784"
+      "src": "maerklin-37784",
+      "prov": {
+        "prototypeRef": "maerklin-37784"
+      }
     },
     {
       "id": "h0-maerklin:37793",
@@ -18043,10 +18677,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:tgv-duplex"
         }
       ],
-      "src": "maerklin-37793"
+      "src": "maerklin-37793",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37793"
+      }
     },
     {
       "id": "h0-maerklin:37798",
@@ -18078,10 +18716,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "rail-plus:tgv-duplex"
         }
       ],
-      "src": "maerklin-37798"
+      "src": "maerklin-37798",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-37798"
+      }
     },
     {
       "id": "h0-maerklin:38175",
@@ -18114,10 +18756,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:vt-18-16"
         }
       ],
-      "src": "maerklin-38175"
+      "src": "maerklin-38175",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38175"
+      }
     },
     {
       "id": "h0-maerklin:38462",
@@ -18150,10 +18796,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-462"
         }
       ],
-      "src": "maerklin-38462"
+      "src": "maerklin-38462",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38462"
+      }
     },
     {
       "id": "h0-maerklin:38463",
@@ -18186,10 +18836,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "de-rail:br-462"
         }
       ],
-      "src": "maerklin-38463"
+      "src": "maerklin-38463",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38463"
+      }
     },
     {
       "id": "h0-maerklin:38860",
@@ -18221,10 +18875,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rce-2-4",
+          "runningNumber": "607"
         }
       ],
-      "src": "maerklin-38860"
+      "src": "maerklin-38860",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-38860",
+        "units[0].runningNumber": "maerklin-38860"
+      }
     },
     {
       "id": "h0-maerklin:39260",
@@ -18256,10 +18916,16 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rae-4-8",
+          "runningNumber": "RAe 4/8 1021"
         }
       ],
-      "src": "maerklin-39260"
+      "src": "maerklin-39260",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39260",
+        "units[0].runningNumber": "maerklin-39260"
+      }
     },
     {
       "id": "h0-maerklin:39543",
@@ -18430,10 +19096,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rabe-501"
         }
       ],
-      "src": "maerklin-39810"
+      "src": "maerklin-39810",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39810"
+      }
     },
     {
       "id": "h0-maerklin:39811",
@@ -18466,10 +19136,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rabe-501"
         }
       ],
-      "src": "maerklin-39811"
+      "src": "maerklin-39811",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39811"
+      }
     },
     {
       "id": "h0-maerklin:39812",
@@ -18502,10 +19176,14 @@
               "DCC"
             ],
             "sound": "INSTALLED"
-          }
+          },
+          "prototypeRef": "ch-at-rail:rabe-501"
         }
       ],
-      "src": "maerklin-39812"
+      "src": "maerklin-39812",
+      "prov": {
+        "units[0].prototypeRef": "maerklin-39812"
+      }
     },
     {
       "id": "h0-maerklin:41353",

@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-21 bis DQ-24 · 23.12.2026
+
+Offene Triebfahrzeuge und alle übrigen Verweise bearbeitet. [DQ-21](DQ-21.md) prüft die Baureihe 120, [DQ-22](DQ-22.md) verknüpft 81 Artikel mit vorhandenen Vorbildern, [DQ-23](DQ-23.md) ergänzt 150 Vorbilder für 258 weitere Artikel, [DQ-24](DQ-24.md) prüft den Rest der 379 Verweise (339 bestätigt, 35 präzisiert, ein Fehlverweis entfernt, vier offen). 1.260 Artikel mit Verweis, 331 Vorbilder. 250 zusätzliche Betriebsnummern. 7.692 fehlende Modellfeldwerte (254 weniger als vorher, 1.476 weniger als zur Baseline). In der Berichtstabelle der Vorbilder fehlen 843 Werte, vorher 492 bei 150 Vorbildern weniger.
+
 ## DQ-20 · 21.12.2026
 
 [20 Modelle der Baureihe 52](DQ-20.md) extern geprüft. 13 Artikel korrigiert oder präzisiert, 115 Einheitsfelder einschließlich Unterfeldern ergänzt. Vier Erstverknüpfungen, acht zusätzliche Vorbilder mit Silhouetten, keine Sets. Drei Quellenabweichungen dokumentiert. 7.946 fehlende Modellfeldwerte (48 weniger als vorher, 1.222 weniger als zur Baseline). 550 fehlende Vorbildwerte (13 mehr als vorher, 210 mehr als zur Baseline bei 92 zusätzlichen Vorbildern).

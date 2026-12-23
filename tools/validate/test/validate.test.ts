@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import {
+  buildCompatibilityOverrideMap,
   checkDigitalCatalog,
   checkLayout,
   checkPrototypeCatalog,
@@ -12,6 +13,7 @@ import {
   checkTrackGeometry,
   checkVehicleCatalog,
   createAjv,
+  resolveTrackCompatibility,
   validateDocumentSchema,
   validateRepository,
   type CompatibilityPairInfo,
@@ -50,7 +52,7 @@ test("all repository data files pass schema, semantic, and geometry validation",
   const systems = trackDocs.filter(doc => doc.kind === "track-system");
   const compatibility = trackDocs.filter(doc => doc.kind === "track-compatibility");
   const backlogs = trackDocs.filter(doc => doc.kind === "track-backlog");
-  assert.ok(systems.length >= 11 && compatibility.length >= 2 && backlogs.length >= 1);
+  assert.ok(systems.length >= 11 && compatibility.length === 1 && backlogs.length >= 1);
   assert.equal(summary.trackCatalogs, systems.length);
   assert.equal(summary.trackItems, systems.reduce((total, doc) => total + doc.items.length, 0));
   assert.equal(summary.compatibilityFiles, compatibility.length);
@@ -2532,15 +2534,52 @@ test("Multi-Gauge Phase 1: connection gauge, compatibility, scale, and powerSyst
   });
   assert.ok(r7.errors.some((e) => e.code === "E_CONNECTION_GAUGE_MISMATCH"));
 
-  // 8. h0-compatibility.omrail.json contains complete 1275 pairs across all 51 H0/H0e/H0m/H0n3/H0f catalogs
+  // 8. Single sparse compatibility override file + deterministic rule engine covers all catalogs
+  const tracksDir = path.join(REPO_ROOT, "data", "tracks");
+  const trackFiles = fs.readdirSync(tracksDir).filter((f) => f.endsWith(".omrail.json"));
+  const compatFiles = trackFiles.filter((f) => f.includes("compatibility"));
+  assert.deepEqual(compatFiles, ["compatibility.omrail.json"]);
+
   const compatDoc = JSON.parse(
-    fs.readFileSync(path.join(REPO_ROOT, "data", "tracks", "h0-compatibility.omrail.json"), "utf8")
-  ) as { pairs: Array<{ systemA: string; systemB: string; gaugeMm?: number; compatibility: string; reasons?: string[] }> };
-  assert.equal(compatDoc.pairs.length, 1275);
-  const findPair = (a: string, b: string) =>
-    compatDoc.pairs.find(
-      (p) => (p.systemA === a && p.systemB === b) || (p.systemA === b && p.systemB === a)
-    );
+    fs.readFileSync(path.join(tracksDir, "compatibility.omrail.json"), "utf8")
+  ) as {
+    pairs: Array<{
+      systemA: string;
+      systemB: string;
+      gaugeMm?: number;
+      compatibility: "DIRECT" | "ADAPTER" | "INCOMPATIBLE";
+      reasons?: Array<"POWER_SYSTEM" | "PROFILE_HEIGHT" | "BALLAST_HEIGHT" | "JOINER" | "GAUGE">;
+      adapterRefs?: string[];
+    }>;
+  };
+  assert.ok(compatDoc.pairs.length >= 40 && compatDoc.pairs.length < 150);
+
+  const catalogMetas = new Map<string, TrackCatalogMeta>();
+  for (const file of trackFiles) {
+    const doc = JSON.parse(fs.readFileSync(path.join(tracksDir, file), "utf8")) as Record<string, unknown>;
+    if (doc.kind !== "track-system") continue;
+    catalogMetas.set(String(doc.id), {
+      id: String(doc.id),
+      scale: String(doc.scale),
+      scaleRatio: Number(doc.scaleRatio),
+      gaugeMm: Number(doc.gaugeMm),
+      additionalGaugesMm: Array.isArray(doc.additionalGaugesMm)
+        ? (doc.additionalGaugesMm as number[])
+        : undefined,
+      gaugeDesignation: typeof doc.gaugeDesignation === "string" ? doc.gaugeDesignation : undefined,
+      powerSystem: typeof doc.powerSystem === "string" ? doc.powerSystem : undefined,
+      railShape: typeof doc.railShape === "string" ? doc.railShape : undefined,
+      railHeightMm: typeof doc.railHeightMm === "number" ? doc.railHeightMm : undefined,
+      ballastIntegrated: Boolean((doc.ballast as { integrated?: boolean } | undefined)?.integrated),
+    });
+  }
+  const overrides = buildCompatibilityOverrideMap(compatDoc.pairs);
+  const resolvePair = (a: string, b: string, gaugeMm?: number) => {
+    const metaA = catalogMetas.get(a);
+    const metaB = catalogMetas.get(b);
+    assert.ok(metaA && metaB, `Missing catalog meta for ${a} <-> ${b}`);
+    return resolveTrackCompatibility(metaA, metaB, overrides, gaugeMm);
+  };
   for (const [a, b] of [
     ["h0e-roco", "h0-piko-a"],
     ["h0e-roco", "h0-roco-line"],
@@ -2557,46 +2596,61 @@ test("Multi-Gauge Phase 1: connection gauge, compatibility, scale, and powerSyst
     ["h0m-tillig-elite", "h0e-tillig-elite"],
     ["h0-h0e-tillig-elite", "h0m-tillig-elite"],
   ]) {
-    const pair = findPair(a, b);
-    assert.ok(pair, `Missing compatibility pair ${a} <-> ${b}`);
-    assert.equal(pair.compatibility, "INCOMPATIBLE");
-    assert.ok(pair.reasons?.includes("GAUGE"), `Pair ${a} <-> ${b} must include GAUGE reason`);
+    const pair = resolvePair(a, b);
+    assert.equal(pair.compatibility, "INCOMPATIBLE", `Expected INCOMPATIBLE for ${a} <-> ${b}`);
+    assert.ok(pair.reasons.includes("GAUGE"), `Pair ${a} <-> ${b} must include GAUGE reason`);
   }
-  const tilligRoco = findPair("h0-h0m-tillig-elite", "h0-roco-line");
-  assert.equal(tilligRoco?.gaugeMm, 16.5);
-  assert.equal(tilligRoco?.compatibility, "DIRECT");
-  const tilligH0m = findPair("h0-h0m-tillig-elite", "h0m-tillig-elite");
-  assert.equal(tilligH0m?.gaugeMm, 12.0);
-  assert.equal(tilligH0m?.compatibility, "DIRECT");
-  const tilligH0e = findPair("h0-h0e-tillig-elite", "h0e-tillig-elite");
-  assert.equal(tilligH0e?.gaugeMm, 9.0);
-  assert.equal(tilligH0e?.compatibility, "DIRECT");
-  const tilligDualDual = findPair("h0-h0e-tillig-elite", "h0-h0m-tillig-elite");
-  assert.equal(tilligDualDual?.gaugeMm, 16.5);
-  assert.equal(tilligDualDual?.compatibility, "DIRECT");
-  const tilligH0eRoco = findPair("h0e-tillig-elite", "h0e-roco");
-  assert.equal(tilligH0eRoco?.compatibility, "DIRECT");
-  const tilligStdPiko = findPair("h0-tillig-standard", "h0-piko-a");
-  assert.equal(tilligStdPiko?.compatibility, "DIRECT");
-  const tilligEliteDual = findPair("h0-tillig-elite", "h0-h0m-tillig-elite");
-  assert.equal(tilligEliteDual?.gaugeMm, 16.5);
-  assert.equal(tilligEliteDual?.compatibility, "DIRECT");
-  const tilligStdElite = findPair("h0-tillig-standard", "h0-tillig-elite");
-  assert.equal(tilligStdElite?.compatibility, "ADAPTER");
-  const maerklinKC = findPair("h0-maerklin-k", "h0-maerklin-c");
-  assert.equal(maerklinKC?.compatibility, "ADAPTER");
-  const maerklinKM = findPair("h0-maerklin-k", "h0-maerklin-m");
-  assert.equal(maerklinKM?.compatibility, "ADAPTER");
-  const trixMaerklinC = findPair("h0-trix-c", "h0-maerklin-c");
-  assert.equal(trixMaerklinC?.compatibility, "INCOMPATIBLE");
-  assert.ok(trixMaerklinC?.reasons?.includes("POWER_SYSTEM"));
-  const trixRoco = findPair("h0-trix-c", "h0-roco-line");
-  assert.equal(trixRoco?.compatibility, "ADAPTER");
-  const bemoTillig = findPair("h0m-bemo", "h0m-tillig-elite");
-  assert.equal(bemoTillig?.compatibility, "DIRECT");
-  const bemoDual = findPair("h0m-bemo", "h0-h0m-tillig-elite");
-  assert.equal(bemoDual?.gaugeMm, 12.0);
-  assert.equal(bemoDual?.compatibility, "DIRECT");
+  const tilligRoco = resolvePair("h0-h0m-tillig-elite", "h0-roco-line");
+  assert.equal(tilligRoco.gaugeMm, 16.5);
+  assert.equal(tilligRoco.compatibility, "DIRECT");
+  const tilligH0m = resolvePair("h0-h0m-tillig-elite", "h0m-tillig-elite");
+  assert.equal(tilligH0m.gaugeMm, 12.0);
+  assert.equal(tilligH0m.compatibility, "DIRECT");
+  const tilligH0e = resolvePair("h0-h0e-tillig-elite", "h0e-tillig-elite");
+  assert.equal(tilligH0e.gaugeMm, 9.0);
+  assert.equal(tilligH0e.compatibility, "DIRECT");
+  const tilligDualDual = resolvePair("h0-h0e-tillig-elite", "h0-h0m-tillig-elite");
+  assert.equal(tilligDualDual.gaugeMm, 16.5);
+  assert.equal(tilligDualDual.compatibility, "DIRECT");
+  const tilligH0eRoco = resolvePair("h0e-tillig-elite", "h0e-roco");
+  assert.equal(tilligH0eRoco.compatibility, "DIRECT");
+  const tilligStdPiko = resolvePair("h0-tillig-standard", "h0-piko-a");
+  assert.equal(tilligStdPiko.compatibility, "DIRECT");
+  const tilligEliteDual = resolvePair("h0-tillig-elite", "h0-h0m-tillig-elite");
+  assert.equal(tilligEliteDual.gaugeMm, 16.5);
+  assert.equal(tilligEliteDual.compatibility, "DIRECT");
+  const tilligStdElite = resolvePair("h0-tillig-standard", "h0-tillig-elite");
+  assert.equal(tilligStdElite.compatibility, "ADAPTER");
+  const maerklinKC = resolvePair("h0-maerklin-k", "h0-maerklin-c");
+  assert.equal(maerklinKC.compatibility, "ADAPTER");
+  assert.ok((maerklinKC.adapterRefs?.length ?? 0) > 0);
+  const maerklinKM = resolvePair("h0-maerklin-k", "h0-maerklin-m");
+  assert.equal(maerklinKM.compatibility, "ADAPTER");
+  assert.ok((maerklinKM.adapterRefs?.length ?? 0) > 0);
+  const trixMaerklinC = resolvePair("h0-trix-c", "h0-maerklin-c");
+  assert.equal(trixMaerklinC.compatibility, "INCOMPATIBLE");
+  assert.ok(trixMaerklinC.reasons.includes("POWER_SYSTEM"));
+  const trixRoco = resolvePair("h0-trix-c", "h0-roco-line");
+  assert.equal(trixRoco.compatibility, "ADAPTER");
+  const bemoTillig = resolvePair("h0m-bemo", "h0m-tillig-elite");
+  assert.equal(bemoTillig.compatibility, "DIRECT");
+  const bemoDual = resolvePair("h0m-bemo", "h0-h0m-tillig-elite");
+  assert.equal(bemoDual.gaugeMm, 12.0);
+  assert.equal(bemoDual.compatibility, "DIRECT");
+
+  // Curated cross-scale overrides and exceptions
+  const nPeco = resolvePair("n-minitrix", "n-peco-code55");
+  assert.equal(nPeco.compatibility, "DIRECT");
+  assert.equal(nPeco.source, "override");
+  const nFlTrix = resolvePair("n-fleischmann-piccolo", "n-minitrix");
+  assert.equal(nFlTrix.compatibility, "ADAPTER");
+  assert.ok(nFlTrix.adapterRefs?.includes("n-fleischmann-piccolo:9117"));
+  const ttBttb = resolvePair("tt-bttb", "tt-tillig-modellgleis");
+  assert.equal(ttBttb.compatibility, "ADAPTER");
+  assert.ok(ttBttb.adapterNote?.includes("83132"));
+  const rocoGeo = resolvePair("h0-roco-geoline", "h0-roco-line-bettung");
+  assert.equal(rocoGeo.compatibility, "ADAPTER");
+  assert.ok(rocoGeo.adapterRefs?.includes("h0-roco-geoline:61120"));
 });
 
 test("Multi-Gauge Phase 2: dual-gauge schema, Stage-2 validation rules, and Tillig Elite H0/H0m catalog", () => {

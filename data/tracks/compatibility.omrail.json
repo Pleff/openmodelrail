@@ -2,269 +2,407 @@
   "$schema": "https://openmodelrail.org/schema/v0.1/compatibility.schema.json",
   "omrail": "0.1.0",
   "kind": "track-compatibility",
-  "id": "n-compatibility",
+  "id": "track-compatibility",
   "lang": "de",
   "license": "CC0-1.0",
-  "note": "Verträglichkeit je Katalogpaar (gilt in beide Richtungen). compatibility: DIRECT = Standard-Schienenverbinder, ADAPTER = Übergangsgleis bzw. -verbinder nötig, INCOMPATIBLE = nicht mischbar. Höhenunterschied ergibt sich aus buildHeightMm.",
+  "note": "Kuratiertes Sparse-Override- und Adapter-Register. Basis-Kompatibilitäten (DIRECT / ADAPTER / INCOMPATIBLE) werden deterministisch aus den Katalogeigenschaften (gaugeMm, additionalGaugesMm, powerSystem, railShape, railHeightMm mit 0,15 mm Toleranz, ballast.integrated) abgeleitet. Diese Datei enthält nur Einträge mit konkreten Adapterartikeln/Übergangshinweisen sowie physische Ausnahmen.",
   "pairs": [
     {
-      "systemA": "n-minitrix",
-      "systemB": "n-fleischmann",
+      "systemA": "h0-atlas-code100",
+      "systemB": "h0-fleischmann-modell",
       "compatibility": "DIRECT",
-      "note": "Gleiches Raster und Profil; Standard-Schienenverbinder."
+      "note": "Gleiche Spurweite (16.5 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
     },
     {
-      "systemA": "n-minitrix",
-      "systemB": "n-peco-code55",
+      "systemA": "h0-fleischmann-modell",
+      "systemB": "h0-jouef",
       "compatibility": "DIRECT",
-      "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Code 55 liegt etwas tiefer."
+      "note": "Gleiche Spurweite (16.5 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
     },
     {
-      "systemA": "n-fleischmann",
-      "systemB": "n-peco-code55",
+      "systemA": "h0-fleischmann-modell",
+      "systemB": "h0-lima",
       "compatibility": "DIRECT",
-      "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Code 55 liegt etwas tiefer."
+      "note": "Gleiche Spurweite (16.5 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
     },
     {
-      "systemA": "n-fleischmann-piccolo",
-      "systemB": "n-minitrix",
+      "systemA": "h0-h0e-tillig-elite",
+      "systemB": "h0-piko-a",
+      "gaugeMm": 16.5,
       "compatibility": "ADAPTER",
-      "adapterNote": "Übergangsgleis 9117 oder Bettung am Gleisende entfernen und Standardverbinder",
-      "note": "Gleis mit und ohne Bettung: am Übergang unterfüttern.",
-      "reasons": [
-        "BALLAST_HEIGHT"
-      ],
-      "adapterRefs": [
-        "n-fleischmann-piccolo:9117"
-      ]
-    },
-    {
-      "systemA": "n-fleischmann-piccolo",
-      "systemB": "n-fleischmann",
-      "compatibility": "ADAPTER",
-      "adapterNote": "Übergangsgleis 9117 oder Bettung am Gleisende entfernen und Standardverbinder 22213",
-      "note": "Gleis mit und ohne Bettung: am Übergang unterfüttern.",
-      "reasons": [
-        "BALLAST_HEIGHT"
-      ],
-      "adapterRefs": [
-        "n-fleischmann-piccolo:9117"
-      ]
-    },
-    {
-      "systemA": "n-fleischmann-piccolo",
-      "systemB": "n-peco-code55",
-      "compatibility": "ADAPTER",
-      "adapterNote": "Übergangsgleis 9117 oder Bettung am Gleisende entfernen und Peco-Verbinder SL-310",
-      "note": "Gleis mit und ohne Bettung: am Übergang unterfüttern.",
-      "reasons": [
-        "BALLAST_HEIGHT"
-      ],
-      "adapterRefs": [
-        "n-fleischmann-piccolo:9117"
-      ]
-    },
-    {
-      "systemA": "n-kato-unitrack",
-      "systemB": "n-minitrix",
-      "compatibility": "ADAPTER",
-      "adapterNote": "Kato-Übergangsgleis 20-045",
-      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern.",
-      "reasons": [
-        "BALLAST_HEIGHT"
-      ],
-      "adapterRefs": [
-        "n-kato-unitrack:20-045"
-      ]
-    },
-    {
-      "systemA": "n-kato-unitrack",
-      "systemB": "n-fleischmann",
-      "compatibility": "ADAPTER",
-      "adapterNote": "Kato-Übergangsgleis 20-045",
-      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern.",
-      "reasons": [
-        "BALLAST_HEIGHT"
-      ],
-      "adapterRefs": [
-        "n-kato-unitrack:20-045"
-      ]
-    },
-    {
-      "systemA": "n-kato-unitrack",
-      "systemB": "n-fleischmann-piccolo",
-      "compatibility": "ADAPTER",
-      "adapterNote": "Kato-Übergangsgleis 20-045 (piccolo-Seite: Verbinder ohne Bettung)",
-      "note": "Unitrack liegt deutlich höher – piccolo unterfüttern.",
-      "reasons": [
-        "BALLAST_HEIGHT"
-      ],
-      "adapterRefs": [
-        "n-kato-unitrack:20-045"
-      ]
-    },
-    {
-      "systemA": "n-kato-unitrack",
-      "systemB": "n-peco-code55",
-      "compatibility": "ADAPTER",
-      "adapterNote": "Kato-Übergangsgleis 20-045 und Peco-Verbinder SL-310",
-      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern.",
-      "reasons": [
-        "BALLAST_HEIGHT"
-      ],
-      "adapterRefs": [
-        "n-kato-unitrack:20-045"
-      ]
-    },
-    {
-      "systemA": "n-peco-code80",
-      "systemB": "n-peco-code55",
-      "compatibility": "DIRECT",
-      "note": "Gleiche Schienenoberkante und Verbinder SL-310 – Peco verbindet Code 80 und Code 55 ohne Ausgleich."
-    },
-    {
-      "systemA": "n-peco-code80",
-      "systemB": "n-minitrix",
-      "compatibility": "DIRECT",
-      "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Peco liegt etwas tiefer."
-    },
-    {
-      "systemA": "n-peco-code80",
-      "systemB": "n-fleischmann",
-      "compatibility": "DIRECT",
-      "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Peco liegt etwas tiefer."
-    },
-    {
-      "systemA": "n-fleischmann-piccolo",
-      "systemB": "n-peco-code80",
-      "compatibility": "ADAPTER",
-      "adapterNote": "Übergangsgleis 9117 oder Bettung am Gleisende entfernen und Peco-Verbinder SL-310",
-      "note": "Gleis mit und ohne Bettung: am Übergang unterfüttern.",
-      "reasons": [
-        "BALLAST_HEIGHT"
-      ],
-      "adapterRefs": [
-        "n-fleischmann-piccolo:9117"
-      ]
-    },
-    {
-      "systemA": "n-kato-unitrack",
-      "systemB": "n-peco-code80",
-      "compatibility": "ADAPTER",
-      "adapterNote": "Kato-Übergangsgleis 20-045 und Peco-Verbinder SL-310",
-      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern.",
-      "reasons": [
-        "BALLAST_HEIGHT"
-      ],
-      "adapterRefs": [
-        "n-kato-unitrack:20-045"
-      ]
-    },
-    {
-      "systemA": "n-minitrix-beton",
-      "systemB": "n-minitrix",
-      "compatibility": "ADAPTER",
-      "adapterNote": "Übergangsgleis 14590",
-      "note": "Code 60 auf Code 80: das Übergangsgleis gleicht die Profilhöhe aus.",
       "reasons": [
         "PROFILE_HEIGHT"
       ],
-      "adapterRefs": [
-        "n-minitrix-beton:14590"
-      ]
+      "adapterNote": "Übergangsschienenverbinder Code 83 (2,07 mm) ↔ Code 100 (2,5 mm)",
+      "note": "H0-Regelspuranteil (16,5 mm): beide 2L-DC ohne Bettung; Profilhöhenunterschied am Übergang ausgleichen."
     },
     {
-      "systemA": "n-minitrix-beton",
-      "systemB": "n-fleischmann",
+      "systemA": "h0-h0e-tillig-elite",
+      "systemB": "h0-piko-a-bettung",
+      "gaugeMm": 16.5,
       "compatibility": "ADAPTER",
-      "adapterNote": "Übergangsgleis 14590 (Fleischmann ohne Bettung hat das Minitrix-Profil)",
-      "note": "Code 60 auf Code 80: das Übergangsgleis gleicht die Profilhöhe aus.",
       "reasons": [
         "BALLAST_HEIGHT",
         "PROFILE_HEIGHT"
       ],
-      "adapterRefs": [
-        "n-minitrix-beton:14590"
-      ]
+      "adapterNote": "Übergangsgleis 55434 auf A-Gleis ohne Bettung; Übergangsschienenverbinder Code 83 (2,07 mm) ↔ Code 100 (2,5 mm)",
+      "note": "Übergang über das A-Gleis ohne Bettung; Höhenunterschied ausgleichen."
     },
     {
-      "systemA": "n-minitrix-beton",
-      "systemB": "n-fleischmann-piccolo",
+      "systemA": "h0-h0e-tillig-elite",
+      "systemB": "h0-tillig-standard",
+      "gaugeMm": 16.5,
       "compatibility": "ADAPTER",
-      "adapterNote": "Übergangsgleis 14590 und Übergangsgleis 9117",
-      "note": "Gleis mit und ohne Bettung und unterschiedliche Profile – am Übergang unterfüttern.",
+      "reasons": [
+        "PROFILE_HEIGHT"
+      ],
+      "adapterNote": "Übergangsschienenverbinder Code 100 (2,5 mm) ↔ Code 83 (2,07 mm)",
+      "note": "H0-Regelspuranteil (16,5 mm): Profilhöhenunterschied am Übergang ausgleichen."
+    },
+    {
+      "systemA": "h0-h0e-tillig-elite",
+      "systemB": "h0-trix-c",
+      "gaugeMm": 16.5,
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "JOINER",
+        "BALLAST_HEIGHT"
+      ],
+      "adapterNote": "Übergangsstück bzw. Schienenverbinder Code 83 (2,1 mm ↔ 2,07 mm); Bettungshöhe 8 mm ausgleichen",
+      "note": "H0-Regelspuranteil (16,5 mm): beide 2L-DC mit Code-83-Profil; Bettungskörper und Steckverbindung unterscheiden sich."
+    },
+    {
+      "systemA": "h0-h0e-tillig-elite",
+      "systemB": "h0e-egger",
+      "gaugeMm": 9,
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "JOINER"
+      ],
+      "adapterNote": "Übergang auf Vollprofil (Hohlprofil-Steckverbinder ↔ Neusilber-Verbinder)",
+      "note": "H0e-Anteil (9 mm, 2L-DC) ohne Bettung; historisches Egger-Hohlprofil ca. 2,0 mm benötigt Übergangs- oder Bastelverbinder zu modernem Vollprofil."
+    },
+    {
+      "systemA": "h0-h0m-tillig-elite",
+      "systemB": "h0-piko-a",
+      "gaugeMm": 16.5,
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT"
+      ],
+      "adapterNote": "Übergangsschienenverbinder Code 83 (2,07 mm) ↔ Code 100 (2,5 mm)",
+      "note": "H0-Regelspuranteil (16,5 mm): beide 2L-DC ohne Bettung; Profilhöhenunterschied am Übergang ausgleichen."
+    },
+    {
+      "systemA": "h0-h0m-tillig-elite",
+      "systemB": "h0-piko-a-bettung",
+      "gaugeMm": 16.5,
+      "compatibility": "ADAPTER",
       "reasons": [
         "BALLAST_HEIGHT",
         "PROFILE_HEIGHT"
       ],
-      "adapterRefs": [
-        "n-minitrix-beton:14590",
-        "n-fleischmann-piccolo:9117"
-      ]
+      "adapterNote": "Übergangsgleis 55434 auf A-Gleis ohne Bettung; Übergangsschienenverbinder Code 83 (2,07 mm) ↔ Code 100 (2,5 mm)",
+      "note": "Übergang über das A-Gleis ohne Bettung; Höhenunterschied ausgleichen."
     },
     {
-      "systemA": "n-minitrix-beton",
-      "systemB": "n-peco-code55",
+      "systemA": "h0-h0m-tillig-elite",
+      "systemB": "h0-tillig-standard",
+      "gaugeMm": 16.5,
       "compatibility": "ADAPTER",
-      "adapterNote": "Übergangsgleis 14590 und Peco-Verbinder SL-310",
-      "note": "Peco Code 55 hat einen tiefer eingebetteten Code-80-Fuß – Übergang über 14590.",
       "reasons": [
         "PROFILE_HEIGHT"
       ],
-      "adapterRefs": [
-        "n-minitrix-beton:14590"
-      ]
+      "adapterNote": "Übergangsschienenverbinder Code 100 (2,5 mm) ↔ Code 83 (2,07 mm)",
+      "note": "H0-Regelspuranteil (16,5 mm): Profilhöhenunterschied am Übergang ausgleichen."
     },
     {
-      "systemA": "n-minitrix-beton",
-      "systemB": "n-peco-code80",
+      "systemA": "h0-h0m-tillig-elite",
+      "systemB": "h0-trix-c",
+      "gaugeMm": 16.5,
       "compatibility": "ADAPTER",
-      "adapterNote": "Übergangsgleis 14590 und Peco-Verbinder SL-310",
-      "note": "Code 60 auf Code 80: das Übergangsgleis gleicht die Profilhöhe aus.",
       "reasons": [
-        "PROFILE_HEIGHT"
+        "JOINER",
+        "BALLAST_HEIGHT"
+      ],
+      "adapterNote": "Übergangsstück bzw. Schienenverbinder Code 83 (2,1 mm ↔ 2,07 mm); Bettungshöhe 8 mm ausgleichen",
+      "note": "H0-Regelspuranteil (16,5 mm): beide 2L-DC mit Code-83-Profil; Bettungskörper und Steckverbindung unterscheiden sich."
+    },
+    {
+      "systemA": "h0-h0m-tillig-elite",
+      "systemB": "h0m-tillig-bettung",
+      "gaugeMm": 12,
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT"
+      ],
+      "adapterNote": "Bettung am Gleisende entfernen und Schienenverbinder H0m",
+      "note": "Gleis mit und ohne Bettung: Gleis ohne Bettung auf Höhe des Bettungsgleises unterfüttern. Keine Herstellerangabe zum Übergang."
+    },
+    {
+      "systemA": "h0-maerklin-c",
+      "systemB": "h0-maerklin-k",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "JOINER",
+        "BALLAST_HEIGHT"
       ],
       "adapterRefs": [
-        "n-minitrix-beton:14590"
-      ]
+        "h0-maerklin-c:24922"
+      ],
+      "adapterNote": "Übergangsgleis Märklin 24922 (C-Gleis ↔ K-Gleis, 180 mm)",
+      "note": "Beide 3L-AC Mittelleiter; unterschiedliches Steck- und Bettungssystem."
     },
     {
-      "systemA": "n-minitrix-beton",
-      "systemB": "n-kato-unitrack",
+      "systemA": "h0-maerklin-c",
+      "systemB": "h0-maerklin-m",
       "compatibility": "ADAPTER",
-      "adapterNote": "Kato-Übergangsgleis 20-045 und Übergangsgleis 14590",
-      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern.",
+      "reasons": [
+        "JOINER",
+        "BALLAST_HEIGHT"
+      ],
+      "adapterRefs": [
+        "h0-maerklin-c:24951"
+      ],
+      "adapterNote": "Übergangsgleis Märklin 24951 (C-Gleis ↔ M-Gleis, 180 mm)",
+      "note": "Beide 3L-AC Mittelleiter; unterschiedliches Steck-/Bettungssystem."
+    },
+    {
+      "systemA": "h0-maerklin-k",
+      "systemB": "h0-maerklin-m",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "JOINER",
+        "BALLAST_HEIGHT"
+      ],
+      "adapterRefs": [
+        "h0-maerklin-k:2291"
+      ],
+      "adapterNote": "Übergangsgleis Märklin 2291 (K-Gleis ↔ M-Gleis, 180 mm)",
+      "note": "Beide 3L-AC Mittelleiter; unterschiedliches Steck- und Bettungssystem."
+    },
+    {
+      "systemA": "h0-peco-code100",
+      "systemB": "h0-peco-code75",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT",
+        "JOINER"
+      ],
+      "adapterNote": "Übergangsgleis Peco SL-113 (Code 75 ↔ Code 100)",
+      "note": "Beide Peco 2L-DC ohne Bettung; 1,9 mm Code 75 vs. 2,54 mm Code 100."
+    },
+    {
+      "systemA": "h0-piko-a-bettung",
+      "systemB": "h0-roco-line",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "PROFILE_HEIGHT"
+      ],
+      "adapterNote": "Übergangsgleis 55434 auf A-Gleis ohne Bettung; Übergangsschienenverbinder Code 100 (2,5 mm) ↔ Code 83 (2,1 mm)",
+      "note": "Übergang über das A-Gleis ohne Bettung; Höhenunterschied ausgleichen."
+    },
+    {
+      "systemA": "h0-piko-a-bettung",
+      "systemB": "h0-tillig-elite",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "PROFILE_HEIGHT"
+      ],
+      "adapterNote": "Übergangsgleis 55434 auf A-Gleis ohne Bettung; Übergangsschienenverbinder Code 83 (2,07 mm) ↔ Code 100 (2,5 mm)",
+      "note": "Übergang über das A-Gleis ohne Bettung; Höhenunterschied ausgleichen."
+    },
+    {
+      "systemA": "h0-piko-a-bettung",
+      "systemB": "h0-tillig-standard",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT"
+      ],
+      "adapterNote": "Übergangsgleis 55434 auf A-Gleis ohne Bettung",
+      "note": "Übergang über das A-Gleis ohne Bettung; Höhenunterschied ausgleichen."
+    },
+    {
+      "systemA": "h0-piko-a-bettung",
+      "systemB": "h0-trix-c",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "JOINER",
+        "PROFILE_HEIGHT"
+      ],
+      "adapterNote": "Übergangsgleis 55434 auf A-Gleis ohne Bettung; Übergangsschienenverbinder Code 83 (2,1 mm) ↔ Code 100 (2,5 mm); Bettungshöhe 8 mm ausgleichen",
+      "note": "Übergang über das A-Gleis ohne Bettung; Höhenunterschied ausgleichen."
+    },
+    {
+      "systemA": "h0-piko-a",
+      "systemB": "h0-piko-a-bettung",
+      "compatibility": "ADAPTER",
       "reasons": [
         "BALLAST_HEIGHT"
       ],
       "adapterRefs": [
-        "n-kato-unitrack:20-045",
-        "n-minitrix-beton:14590"
-      ]
+        "h0-piko-a-bettung:55434"
+      ],
+      "adapterNote": "Übergangsgleis 55434",
+      "note": "Gleis mit und ohne Bettung: A-Gleis ohne Bettung am Übergang unterfüttern."
     },
     {
-      "systemA": "n-arnold",
-      "systemB": "n-minitrix",
-      "compatibility": "DIRECT",
-      "note": "Beide Code 80 ohne Bettung; Standardverbinder, Arnold liegt ca. 0,75 mm tiefer – am Übergang unterfüttern."
+      "systemA": "h0-piko-a",
+      "systemB": "h0-roco-line",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT"
+      ],
+      "adapterNote": "Übergangsschienenverbinder Code 100 (2,5 mm) ↔ Code 83 (2,1 mm)",
+      "note": "Beide 2L-DC ohne Bettung; 0,4 mm Profil-/0,5 mm Bauhöhenunterschied am Übergang ausgleichen."
     },
     {
-      "systemA": "n-arnold",
-      "systemB": "n-fleischmann",
-      "compatibility": "DIRECT",
-      "note": "Beide Code 80 ohne Bettung; Standardverbinder, Arnold liegt ca. 0,85 mm tiefer – am Übergang unterfüttern."
+      "systemA": "h0-piko-a",
+      "systemB": "h0-tillig-elite",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT"
+      ],
+      "adapterNote": "Übergangsschienenverbinder Code 83 (2,07 mm) ↔ Code 100 (2,5 mm)",
+      "note": "Beide 2L-DC ohne Bettung; 0,43 mm Profilhöhenunterschied am Übergang ausgleichen."
     },
     {
-      "systemA": "n-arnold",
-      "systemB": "n-peco-code80",
-      "compatibility": "DIRECT",
-      "note": "Beide Code 80 ohne Bettung; Peco-Verbinder SL-310 bzw. Standardverbinder, Höhenunterschied am Übergang ausgleichen."
+      "systemA": "h0-piko-a",
+      "systemB": "h0-trix-c",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "JOINER",
+        "BALLAST_HEIGHT",
+        "PROFILE_HEIGHT"
+      ],
+      "adapterNote": "Übergangsschienenverbinder Code 83 (2,1 mm) ↔ Code 100 (2,5 mm); Bettungshöhe 8 mm ausgleichen",
+      "note": "Beide 2L-DC; Steckverbindung, Bettungshöhe und Profilhöhe unterscheiden sich."
     },
     {
-      "systemA": "n-arnold",
-      "systemB": "n-peco-code55",
+      "systemA": "h0-roco-geoline",
+      "systemB": "h0-roco-line-bettung",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "JOINER",
+        "BALLAST_HEIGHT"
+      ],
+      "adapterRefs": [
+        "h0-roco-geoline:61120"
+      ],
+      "adapterNote": "Übergangsgleis Roco geoLINE 61120 (G100, 100 mm) verbindet geoLINE direkt mit Roco Line mit Bettung."
+    },
+    {
+      "systemA": "h0-roco-line",
+      "systemB": "h0-tillig-standard",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT"
+      ],
+      "adapterNote": "Übergangsschienenverbinder Code 100 (2,5 mm) ↔ Code 83 (2,1 mm)",
+      "note": "Beide 2L-DC ohne Bettung; 0,4 mm Profilhöhenunterschied am Übergang ausgleichen."
+    },
+    {
+      "systemA": "h0-roco-line",
+      "systemB": "h0-trix-c",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "JOINER",
+        "BALLAST_HEIGHT"
+      ],
+      "adapterNote": "Übergangsstück bzw. Schienenverbinder Code 83 (2,1 mm); Bettungshöhe 8 mm ausgleichen",
+      "note": "Beide 2L-DC mit Code-83-Profil (2,1 mm); Bettungskörper und Steckverbindung unterscheiden sich."
+    },
+    {
+      "systemA": "h0-tillig-elite",
+      "systemB": "h0-tillig-standard",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT"
+      ],
+      "adapterNote": "Übergangsschienenverbinder Code 83 (2,07 mm) ↔ Code 100 (2,5 mm)",
+      "note": "Beide Tillig 2L-DC ohne Bettung; 0,43 mm Profilhöhenunterschied am Übergang ausgleichen."
+    },
+    {
+      "systemA": "h0-tillig-elite",
+      "systemB": "h0-trix-c",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "JOINER",
+        "BALLAST_HEIGHT"
+      ],
+      "adapterNote": "Übergangsstück bzw. Schienenverbinder Code 83 (2,1 mm ↔ 2,07 mm); Bettungshöhe 8 mm ausgleichen",
+      "note": "Beide 2L-DC mit Code-83-Profil; Bettungskörper und Steckverbindung unterscheiden sich."
+    },
+    {
+      "systemA": "h0-tillig-standard",
+      "systemB": "h0-trix-c",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "JOINER",
+        "BALLAST_HEIGHT",
+        "PROFILE_HEIGHT"
+      ],
+      "adapterNote": "Übergangsschienenverbinder Code 83 (2,1 mm) ↔ Code 100 (2,5 mm); Bettungshöhe 8 mm ausgleichen",
+      "note": "Beide 2L-DC; Steckverbindung, Bettungshöhe und Profilhöhe unterscheiden sich."
+    },
+    {
+      "systemA": "h0e-bemo",
+      "systemB": "h0e-egger",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "JOINER"
+      ],
+      "adapterNote": "Übergang auf Vollprofil (Hohlprofil-Steckverbinder ↔ Neusilber-Verbinder)",
+      "note": "Beide H0e (9 mm, 2L-DC) ohne Bettung; historisches Egger-Hohlprofil ca. 2,0 mm benötigt Übergangs- oder Bastelverbinder zu modernem Vollprofil."
+    },
+    {
+      "systemA": "h0e-egger",
+      "systemB": "h0e-roco",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "JOINER"
+      ],
+      "adapterNote": "Übergang auf Vollprofil (Hohlprofil-Steckverbinder ↔ Neusilber-Verbinder)",
+      "note": "Beide H0e (9 mm, 2L-DC) ohne Bettung; historisches Egger-Hohlprofil ca. 2,0 mm benötigt Übergangs- oder Bastelverbinder zu modernem Vollprofil."
+    },
+    {
+      "systemA": "h0e-egger",
+      "systemB": "h0e-tillig-elite",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "JOINER"
+      ],
+      "adapterNote": "Übergang auf Vollprofil (Hohlprofil-Steckverbinder ↔ Neusilber-Verbinder)",
+      "note": "Beide H0e (9 mm, 2L-DC) ohne Bettung; historisches Egger-Hohlprofil ca. 2,0 mm benötigt Übergangs- oder Bastelverbinder zu modernem Vollprofil."
+    },
+    {
+      "systemA": "h0m-bemo",
+      "systemB": "h0m-bemo-code70",
       "compatibility": "DIRECT",
-      "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Peco Code 55 hat Code-80-Schienenfuß, Höhenunterschied am Übergang ausgleichen."
+      "note": "Gleiche Spurweite (12 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
+    },
+    {
+      "systemA": "h0m-bemo",
+      "systemB": "h0m-tillig-bettung",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT"
+      ],
+      "adapterNote": "Bettung am Gleisende entfernen und Schienenverbinder H0m",
+      "note": "Gleis mit und ohne Bettung: Gleis ohne Bettung auf Höhe des Bettungsgleises unterfüttern. Keine Herstellerangabe zum Übergang."
+    },
+    {
+      "systemA": "h0m-tillig-bettung",
+      "systemB": "h0m-tillig-elite",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT"
+      ],
+      "adapterNote": "Bettung am Gleisende entfernen und Schienenverbinder H0m",
+      "note": "Gleis mit und ohne Bettung: Gleis ohne Bettung auf Höhe des Bettungsgleises unterfüttern. Keine Herstellerangabe zum Übergang."
     },
     {
       "systemA": "n-arnold",
@@ -304,763 +442,282 @@
     },
     {
       "systemA": "n-arnold",
-      "systemB": "n-kato-unitram",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-arnold",
-      "systemB": "n-roco",
+      "systemB": "n-peco-code55",
       "compatibility": "DIRECT",
-      "note": "Gleiche Spurweite (9 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
-    },
-    {
-      "systemA": "n-arnold",
-      "systemB": "n-tomix-finetrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-fleischmann",
-      "systemB": "n-kato-unitram",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-fleischmann",
-      "systemB": "n-roco",
-      "compatibility": "DIRECT",
-      "note": "Gleiche Spurweite (9 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
-    },
-    {
-      "systemA": "n-fleischmann",
-      "systemB": "n-tomix-finetrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
+      "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Peco Code 55 hat Code-80-Schienenfuß, Höhenunterschied am Übergang ausgleichen."
     },
     {
       "systemA": "n-fleischmann-piccolo",
-      "systemB": "n-kato-unitram",
+      "systemB": "n-kato-unitrack",
       "compatibility": "ADAPTER",
       "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
+        "BALLAST_HEIGHT"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
+      "adapterRefs": [
+        "n-kato-unitrack:20-045"
+      ],
+      "adapterNote": "Kato-Übergangsgleis 20-045 (piccolo-Seite: Verbinder ohne Bettung)",
+      "note": "Unitrack liegt deutlich höher – piccolo unterfüttern."
     },
     {
       "systemA": "n-fleischmann-piccolo",
-      "systemB": "n-roco",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-fleischmann-piccolo",
-      "systemB": "n-tomix-finetrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-kato-unitrack",
-      "systemB": "n-kato-unitram",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-kato-unitrack",
-      "systemB": "n-roco",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-kato-unitrack",
-      "systemB": "n-tomix-finetrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-kato-unitram",
       "systemB": "n-minitrix",
       "compatibility": "ADAPTER",
       "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
+        "BALLAST_HEIGHT"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
+      "adapterRefs": [
+        "n-fleischmann-piccolo:9117"
+      ],
+      "adapterNote": "Übergangsgleis 9117 oder Bettung am Gleisende entfernen und Standardverbinder",
+      "note": "Gleis mit und ohne Bettung: am Übergang unterfüttern."
     },
     {
-      "systemA": "n-kato-unitram",
+      "systemA": "n-fleischmann-piccolo",
       "systemB": "n-minitrix-beton",
       "compatibility": "ADAPTER",
       "reasons": [
-        "PROFILE_HEIGHT",
         "BALLAST_HEIGHT",
-        "JOINER"
+        "PROFILE_HEIGHT"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
+      "adapterRefs": [
+        "n-minitrix-beton:14590",
+        "n-fleischmann-piccolo:9117"
+      ],
+      "adapterNote": "Übergangsgleis 14590 und Übergangsgleis 9117",
+      "note": "Gleis mit und ohne Bettung und unterschiedliche Profile – am Übergang unterfüttern."
     },
     {
-      "systemA": "n-kato-unitram",
+      "systemA": "n-fleischmann-piccolo",
       "systemB": "n-peco-code55",
       "compatibility": "ADAPTER",
       "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
+        "BALLAST_HEIGHT"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
+      "adapterRefs": [
+        "n-fleischmann-piccolo:9117"
+      ],
+      "adapterNote": "Übergangsgleis 9117 oder Bettung am Gleisende entfernen und Peco-Verbinder SL-310",
+      "note": "Gleis mit und ohne Bettung: am Übergang unterfüttern."
     },
     {
-      "systemA": "n-kato-unitram",
+      "systemA": "n-fleischmann-piccolo",
       "systemB": "n-peco-code80",
       "compatibility": "ADAPTER",
       "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
+        "BALLAST_HEIGHT"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
+      "adapterRefs": [
+        "n-fleischmann-piccolo:9117"
+      ],
+      "adapterNote": "Übergangsgleis 9117 oder Bettung am Gleisende entfernen und Peco-Verbinder SL-310",
+      "note": "Gleis mit und ohne Bettung: am Übergang unterfüttern."
     },
     {
-      "systemA": "n-kato-unitram",
-      "systemB": "n-roco",
+      "systemA": "n-fleischmann",
+      "systemB": "n-fleischmann-piccolo",
       "compatibility": "ADAPTER",
       "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
+        "BALLAST_HEIGHT"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
+      "adapterRefs": [
+        "n-fleischmann-piccolo:9117"
+      ],
+      "adapterNote": "Übergangsgleis 9117 oder Bettung am Gleisende entfernen und Standardverbinder 22213",
+      "note": "Gleis mit und ohne Bettung: am Übergang unterfüttern."
     },
     {
-      "systemA": "n-kato-unitram",
-      "systemB": "n-tomix-finetrack",
+      "systemA": "n-fleischmann",
+      "systemB": "n-kato-unitrack",
       "compatibility": "ADAPTER",
       "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
+        "BALLAST_HEIGHT"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
+      "adapterRefs": [
+        "n-kato-unitrack:20-045"
+      ],
+      "adapterNote": "Kato-Übergangsgleis 20-045",
+      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern."
     },
     {
-      "systemA": "n-minitrix",
-      "systemB": "n-roco",
+      "systemA": "n-fleischmann",
+      "systemB": "n-minitrix-beton",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT",
+        "PROFILE_HEIGHT"
+      ],
+      "adapterRefs": [
+        "n-minitrix-beton:14590"
+      ],
+      "adapterNote": "Übergangsgleis 14590 (Fleischmann ohne Bettung hat das Minitrix-Profil)",
+      "note": "Code 60 auf Code 80: das Übergangsgleis gleicht die Profilhöhe aus."
+    },
+    {
+      "systemA": "n-fleischmann",
+      "systemB": "n-peco-code55",
       "compatibility": "DIRECT",
-      "note": "Gleiche Spurweite (9 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
+      "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Code 55 liegt etwas tiefer."
     },
     {
-      "systemA": "n-minitrix",
-      "systemB": "n-tomix-finetrack",
+      "systemA": "n-kato-unitrack",
+      "systemB": "n-minitrix",
       "compatibility": "ADAPTER",
       "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
+        "BALLAST_HEIGHT"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
+      "adapterRefs": [
+        "n-kato-unitrack:20-045"
+      ],
+      "adapterNote": "Kato-Übergangsgleis 20-045",
+      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern."
+    },
+    {
+      "systemA": "n-kato-unitrack",
+      "systemB": "n-minitrix-beton",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT"
+      ],
+      "adapterRefs": [
+        "n-kato-unitrack:20-045",
+        "n-minitrix-beton:14590"
+      ],
+      "adapterNote": "Kato-Übergangsgleis 20-045 und Übergangsgleis 14590",
+      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern."
+    },
+    {
+      "systemA": "n-kato-unitrack",
+      "systemB": "n-peco-code55",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT"
+      ],
+      "adapterRefs": [
+        "n-kato-unitrack:20-045"
+      ],
+      "adapterNote": "Kato-Übergangsgleis 20-045 und Peco-Verbinder SL-310",
+      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern."
+    },
+    {
+      "systemA": "n-kato-unitrack",
+      "systemB": "n-peco-code80",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "BALLAST_HEIGHT"
+      ],
+      "adapterRefs": [
+        "n-kato-unitrack:20-045"
+      ],
+      "adapterNote": "Kato-Übergangsgleis 20-045 und Peco-Verbinder SL-310",
+      "note": "Unitrack liegt deutlich höher – Gegenseite unterfüttern."
     },
     {
       "systemA": "n-minitrix-beton",
-      "systemB": "n-roco",
+      "systemB": "n-peco-code55",
       "compatibility": "ADAPTER",
       "reasons": [
-        "PROFILE_HEIGHT",
-        "JOINER"
+        "PROFILE_HEIGHT"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, JOINER)."
+      "adapterRefs": [
+        "n-minitrix-beton:14590"
+      ],
+      "adapterNote": "Übergangsgleis 14590 und Peco-Verbinder SL-310",
+      "note": "Peco Code 55 hat einen tiefer eingebetteten Code-80-Fuß – Übergang über 14590."
     },
     {
       "systemA": "n-minitrix-beton",
-      "systemB": "n-tomix-finetrack",
+      "systemB": "n-peco-code80",
       "compatibility": "ADAPTER",
       "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
+        "PROFILE_HEIGHT"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
+      "adapterRefs": [
+        "n-minitrix-beton:14590"
+      ],
+      "adapterNote": "Übergangsgleis 14590 und Peco-Verbinder SL-310",
+      "note": "Code 60 auf Code 80: das Übergangsgleis gleicht die Profilhöhe aus."
+    },
+    {
+      "systemA": "n-minitrix",
+      "systemB": "n-minitrix-beton",
+      "compatibility": "ADAPTER",
+      "reasons": [
+        "PROFILE_HEIGHT"
+      ],
+      "adapterRefs": [
+        "n-minitrix-beton:14590"
+      ],
+      "adapterNote": "Übergangsgleis 14590",
+      "note": "Code 60 auf Code 80: das Übergangsgleis gleicht die Profilhöhe aus."
+    },
+    {
+      "systemA": "n-minitrix",
+      "systemB": "n-peco-code55",
+      "compatibility": "DIRECT",
+      "note": "Peco-Verbinder SL-310 bzw. Standardverbinder; Code 55 liegt etwas tiefer."
     },
     {
       "systemA": "n-peco-code55",
-      "systemB": "n-roco",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-peco-code55",
-      "systemB": "n-tomix-finetrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-peco-code80",
-      "systemB": "n-roco",
-      "compatibility": "DIRECT",
-      "note": "Gleiche Spurweite (9 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
-    },
-    {
-      "systemA": "n-peco-code80",
-      "systemB": "n-tomix-finetrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-roco",
-      "systemB": "n-tomix-finetrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-arnold",
-      "systemB": "n-atlas-code55",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-arnold",
-      "systemB": "n-atlas-code80",
-      "compatibility": "DIRECT",
-      "note": "Gleiche Spurweite (9 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
-    },
-    {
-      "systemA": "n-arnold",
-      "systemB": "n-bachmann-ez",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code55",
-      "systemB": "n-atlas-code80",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code55",
-      "systemB": "n-bachmann-ez",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code55",
-      "systemB": "n-fleischmann",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code55",
-      "systemB": "n-fleischmann-piccolo",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code55",
-      "systemB": "n-kato-unitrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code55",
-      "systemB": "n-kato-unitram",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code55",
-      "systemB": "n-minitrix",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code55",
-      "systemB": "n-minitrix-beton",
-      "compatibility": "DIRECT",
-      "note": "Gleiche Spurweite (9 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
-    },
-    {
-      "systemA": "n-atlas-code55",
-      "systemB": "n-peco-code55",
-      "compatibility": "DIRECT",
-      "note": "Gleiche Spurweite (9 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
-    },
-    {
-      "systemA": "n-atlas-code55",
-      "systemB": "n-peco-code80",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code55",
-      "systemB": "n-roco",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code55",
-      "systemB": "n-tomix-finetrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code80",
-      "systemB": "n-bachmann-ez",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code80",
-      "systemB": "n-fleischmann",
-      "compatibility": "DIRECT",
-      "note": "Gleiche Spurweite (9 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
-    },
-    {
-      "systemA": "n-atlas-code80",
-      "systemB": "n-fleischmann-piccolo",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code80",
-      "systemB": "n-kato-unitrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code80",
-      "systemB": "n-kato-unitram",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code80",
-      "systemB": "n-minitrix",
-      "compatibility": "DIRECT",
-      "note": "Gleiche Spurweite (9 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
-    },
-    {
-      "systemA": "n-atlas-code80",
-      "systemB": "n-minitrix-beton",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code80",
-      "systemB": "n-peco-code55",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code80",
       "systemB": "n-peco-code80",
       "compatibility": "DIRECT",
-      "note": "Gleiche Spurweite (9 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
+      "note": "Gleiche Schienenoberkante und Verbinder SL-310 – Peco verbindet Code 80 und Code 55 ohne Ausgleich."
     },
     {
-      "systemA": "n-atlas-code80",
-      "systemB": "n-roco",
-      "compatibility": "DIRECT",
-      "note": "Gleiche Spurweite (9 mm, 2L-DC) ohne Bettung mit kompatibler Profilhöhe."
-    },
-    {
-      "systemA": "n-atlas-code80",
-      "systemB": "n-tomix-finetrack",
+      "systemA": "tt-bttb",
+      "systemB": "tt-roco",
       "compatibility": "ADAPTER",
       "reasons": [
-        "BALLAST_HEIGHT",
+        "PROFILE_HEIGHT",
         "JOINER"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
+      "adapterNote": "Kein direkter Übergangsverbinder; Kopplung über Tillig 83132 + Code-83/70-Übergangsverbinder oder Eigenbau-Übergang",
+      "note": "Beide Spur TT (12 mm, 2L-DC) ohne Bettung; BTTB-Stahl-Hohlprofil (ca. 2,5 mm) vs. Roco TT Neusilber-Vollprofil Code 70 (1,8 mm)."
     },
     {
-      "systemA": "n-bachmann-ez",
-      "systemB": "n-fleischmann",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-bachmann-ez",
-      "systemB": "n-fleischmann-piccolo",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-bachmann-ez",
-      "systemB": "n-kato-unitrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-bachmann-ez",
-      "systemB": "n-kato-unitram",
+      "systemA": "tt-bttb",
+      "systemB": "tt-tillig-bettung",
       "compatibility": "ADAPTER",
       "reasons": [
         "PROFILE_HEIGHT",
         "BALLAST_HEIGHT",
         "JOINER"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
+      "adapterNote": "Übergang über Tillig 83132 auf Modellgleis und Höhenausgleich (ca. 6,5 mm) zur angespritzten Bettung",
+      "note": "Beide Spur TT (12 mm, 2L-DC); historisches BTTB-Hohlprofil ohne Bettung (ca. 2,5 mm) vs. Tillig Bettungsgleis Code 83 (2,07 mm) mit 6,5 mm Bettung."
     },
     {
-      "systemA": "n-bachmann-ez",
-      "systemB": "n-minitrix",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-bachmann-ez",
-      "systemB": "n-minitrix-beton",
+      "systemA": "tt-bttb",
+      "systemB": "tt-tillig-modellgleis",
       "compatibility": "ADAPTER",
       "reasons": [
         "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
         "JOINER"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
+      "adapterNote": "Tillig Übergangsgleis 83132 (57 mm, Standardgleis-Hohlprofil ↔ Modellgleis Code 83)",
+      "note": "Beide Spur TT (12 mm, 2L-DC) ohne Bettung; BTTB-Hohlprofil (ca. 2,5 mm, Steckstifte, 44 mm Gleisabstand) vs. Tillig Modellgleis Code 83 (2,07 mm, 43 mm Gleisabstand)."
     },
     {
-      "systemA": "n-bachmann-ez",
-      "systemB": "n-peco-code55",
+      "systemA": "tt-roco",
+      "systemB": "tt-tillig-modellgleis",
       "compatibility": "ADAPTER",
       "reasons": [
         "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
         "JOINER"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
+      "adapterNote": "Übergangsschienenverbinder Code 70 (1,8 mm) ↔ Code 83 (2,07 mm); 0,27 mm Profilhöhenunterschied ausgleichen",
+      "note": "Beide Spur TT (12 mm, 2L-DC) ohne Bettung; Roco TT (ehem. Kühn) nutzt 1,8 mm Profil (Code 70) vs. Tillig Modellgleis 2,07 mm (Code 83)."
     },
     {
-      "systemA": "n-bachmann-ez",
-      "systemB": "n-peco-code80",
+      "systemA": "tt-tillig-bettung",
+      "systemB": "tt-tillig-modellgleis",
       "compatibility": "ADAPTER",
       "reasons": [
         "BALLAST_HEIGHT",
         "JOINER"
       ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-bachmann-ez",
-      "systemB": "n-roco",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-bachmann-ez",
-      "systemB": "n-tomix-finetrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-arnold",
-      "systemB": "n-atlas-truetrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code55",
-      "systemB": "n-atlas-truetrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-code80",
-      "systemB": "n-atlas-truetrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-truetrack",
-      "systemB": "n-bachmann-ez",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-truetrack",
-      "systemB": "n-fleischmann",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-truetrack",
-      "systemB": "n-fleischmann-piccolo",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-truetrack",
-      "systemB": "n-kato-unitrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-truetrack",
-      "systemB": "n-kato-unitram",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-truetrack",
-      "systemB": "n-minitrix",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-truetrack",
-      "systemB": "n-minitrix-beton",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-truetrack",
-      "systemB": "n-peco-code55",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-truetrack",
-      "systemB": "n-peco-code80",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-truetrack",
-      "systemB": "n-roco",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
-    },
-    {
-      "systemA": "n-atlas-truetrack",
-      "systemB": "n-tomix-finetrack",
-      "compatibility": "ADAPTER",
-      "reasons": [
-        "PROFILE_HEIGHT",
-        "BALLAST_HEIGHT",
-        "JOINER"
-      ],
-      "note": "Gleiche Spurweite (9 mm, 2L-DC); Übergang/Höhenausgleich nötig (PROFILE_HEIGHT, BALLAST_HEIGHT, JOINER)."
+      "adapterNote": "Bettung am Übergang entfernen oder Modellgleis um ca. 6,5 mm unterfüttern; Standard-Schienenverbinder Code 83",
+      "note": "Beide Spur TT (12 mm, 2L-DC) mit identischem Neusilber-Profil Code 83 (2,07 mm) und 43 mm Gleisabstand; Höhenausgleich zur angespritzten Bettung nötig."
     }
   ]
 }

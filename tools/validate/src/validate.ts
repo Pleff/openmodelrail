@@ -5,6 +5,17 @@ import { fileURLToPath } from "node:url";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import type { ValidateFunction } from "ajv";
+import {
+  buildCompatibilityOverrideMap,
+  compatPairKey,
+  lookupCompatibilityOverride,
+  resolveTrackCompatibility,
+  type CompatibilityLevel,
+  type CompatibilityOverride,
+  type CompatibilityReason,
+} from "../../../portal/src/track-compatibility.js";
+
+export { buildCompatibilityOverrideMap, resolveTrackCompatibility };
 
 const SCHEMA_BASE = "https://openmodelrail.org/schema/v0.1/";
 const GEOMETRY_TOLERANCE_MM = 0.5;
@@ -18,38 +29,20 @@ export interface TrackCatalogMeta {
   additionalGaugesMm?: number[];
   gaugeDesignation?: string;
   powerSystem?: string;
+  railShape?: string;
+  railHeightMm?: number;
+  ballastIntegrated?: boolean;
 }
 
 export interface CompatibilityPairInfo {
   systemA: string;
   systemB: string;
   gaugeMm?: number;
-  compatibility: "DIRECT" | "ADAPTER" | "INCOMPATIBLE";
-  reasons?: string[];
-}
-
-function lookupCompatPair(
-  pairs: Map<string, CompatibilityPairInfo> | undefined,
-  a: string,
-  b: string,
-  gaugeMm?: number
-): CompatibilityPairInfo | undefined {
-  if (!pairs) return undefined;
-  const baseKey = compatPairKey(a, b);
-  if (gaugeMm !== undefined) {
-    const exact = pairs.get(`${baseKey}|${gaugeMm}`);
-    if (exact) return exact;
-    for (const info of pairs.values()) {
-      if (
-        info.gaugeMm !== undefined &&
-        compatPairKey(info.systemA, info.systemB) === baseKey &&
-        Math.abs(info.gaugeMm - gaugeMm) <= GAUGE_TOLERANCE_MM
-      ) {
-        return info;
-      }
-    }
-  }
-  return pairs.get(baseKey);
+  compatibility: CompatibilityLevel;
+  reasons?: CompatibilityReason[];
+  adapterRefs?: string[];
+  adapterNote?: string;
+  note?: string;
 }
 
 function trackRefCatalogId(trackRef: string): string | undefined {
@@ -57,10 +50,6 @@ function trackRefCatalogId(trackRef: string): string | undefined {
   if (idx <= 0) return undefined;
   const ns = trackRef.slice(0, idx);
   return ns === "custom" ? undefined : ns;
-}
-
-function compatPairKey(a: string, b: string): string {
-  return [a, b].sort().join("|");
 }
 
 function canonicalScale(scale: string): string {
@@ -1581,9 +1570,17 @@ export function checkLayout(
       if (warnings) {
         if (infoA.catalogId && infoB.catalogId && infoA.catalogId !== infoB.catalogId) {
           const sharedGauge = gaugesKnown && gaugeDiff <= GAUGE_TOLERANCE_MM ? infoA.gaugeMm : undefined;
-          const pair = lookupCompatPair(compatibilityPairs, infoA.catalogId, infoB.catalogId, sharedGauge);
-          if (pair?.compatibility === "INCOMPATIBLE") {
-            const reasonsText = pair.reasons && pair.reasons.length > 0 ? ` (${pair.reasons.join(", ")})` : "";
+          const metaA = trackCatalogMeta?.get(infoA.catalogId);
+          const metaB = trackCatalogMeta?.get(infoB.catalogId);
+          const resolvedCompat =
+            metaA && metaB
+              ? resolveTrackCompatibility(metaA, metaB, compatibilityPairs, sharedGauge)
+              : lookupCompatibilityOverride(compatibilityPairs, infoA.catalogId, infoB.catalogId, sharedGauge);
+          if (resolvedCompat?.compatibility === "INCOMPATIBLE") {
+            const reasonsText =
+              resolvedCompat.reasons && resolvedCompat.reasons.length > 0
+                ? ` (${resolvedCompat.reasons.join(", ")})`
+                : "";
             warnings.push({
               file: fileLabel,
               severity: "warning",
@@ -2372,6 +2369,9 @@ export function validateRepository(repoRoot: string): ValidationSummary {
           additionalGaugesMm: Array.isArray(doc.additionalGaugesMm) ? (doc.additionalGaugesMm as number[]) : undefined,
           gaugeDesignation: typeof doc.gaugeDesignation === "string" ? doc.gaugeDesignation : undefined,
           powerSystem: typeof doc.powerSystem === "string" ? doc.powerSystem : undefined,
+          railShape: typeof doc.railShape === "string" ? doc.railShape : undefined,
+          railHeightMm: typeof doc.railHeightMm === "number" ? doc.railHeightMm : undefined,
+          ballastIntegrated: Boolean((doc.ballast as { integrated?: boolean } | undefined)?.integrated),
         });
         // Layout catalogRefs pin tracks only. Vehicle catalogs can share the same ID.
         catalogChecksums.set(cid, crypto.createHash("sha256").update(rawBuf).digest("hex"));
@@ -2431,14 +2431,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   }
 
   for (const { file, doc } of compatDocs) {
-    const pairs = doc.pairs as Array<{
-      systemA: string;
-      systemB: string;
-      gaugeMm?: number;
-      compatibility: "DIRECT" | "ADAPTER" | "INCOMPATIBLE";
-      reasons?: string[];
-      adapterRefs?: string[];
-    }>;
+    const pairs = doc.pairs as CompatibilityOverride[];
     const seen = new Set<string>();
     for (const pair of pairs) {
       if (!trackCatalogIds.has(pair.systemA)) {
@@ -2472,6 +2465,9 @@ export function validateRepository(repoRoot: string): ValidationSummary {
         gaugeMm: pair.gaugeMm,
         compatibility: pair.compatibility,
         reasons: pair.reasons,
+        adapterRefs: pair.adapterRefs,
+        adapterNote: pair.adapterNote,
+        note: pair.note,
       });
     }
   }

@@ -6,6 +6,12 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { resolveVehicleVisual } from "../../../portal/src/vehicle-appearance.js";
 import { renderTrackSvg, renderVehicleElevationSvg } from "../../../portal/src/svg.js";
+import {
+  buildCompatibilityOverrideMap,
+  listCompatibleSystemsForCatalog,
+  type CompatibilityOverride,
+  type TrackSystemCompatMeta,
+} from "../../../portal/src/track-compatibility.js";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const DIST = path.join(REPO_ROOT, "dist");
@@ -93,6 +99,7 @@ test("dist contains core portal, API, llms.txt, and schema files", () => {
     "styles.css",
     "js/app.js",
     "js/gauge-filter.js",
+    "js/track-compatibility.js",
     "js/docs.js",
     "js/svg.js",
     "js/vehicle-appearance.js",
@@ -135,7 +142,8 @@ test("api index counts match repository baseline and all URLs resolve", () => {
     assert.deepEqual(index[key].map((c: { id: string }) => c.id).sort(), docs.map(c => c.id).sort());
   };
   checkCatalogs("tracks", tracks, 11);
-  checkCatalogs("compatibility", trackFiles.filter(c => c.kind === "track-compatibility"), 2);
+  checkCatalogs("compatibility", trackFiles.filter(c => c.kind === "track-compatibility"), 1);
+  assert.equal(index.compatibility.length, 1);
   checkCatalogs("prototypes", catalogs("prototypes"), 3);
   checkCatalogs("vehicles", catalogs("vehicles"), 3);
   assert.equal(index.digital.length, 3);
@@ -158,6 +166,26 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   const search = JSON.parse(fs.readFileSync(path.join(DIST, "data/search-index.json"), "utf8"));
   const trackIds = tracks.flatMap(c => c.items.map((item: { id: string }) => item.id));
   assert.ok(new Set(trackIds).size >= 491);
+
+  // Verify api/v0.1/index.json exposes rule-engine metadata and resolves compatibility dynamically
+  const compatFile = JSON.parse(
+    fs.readFileSync(path.join(DIST, index.compatibility[0].url.replace(/^\.\//, "")), "utf8")
+  ) as { pairs: CompatibilityOverride[] };
+  const overrides = buildCompatibilityOverrideMap(compatFile.pairs);
+  const metas: TrackSystemCompatMeta[] = index.tracks;
+  for (const m of metas) {
+    assert.equal(typeof m.ballastIntegrated, "boolean", `Missing ballastIntegrated for ${m.id}`);
+    assert.ok(m.powerSystem, `Missing powerSystem for ${m.id}`);
+  }
+  const byId = new Map(metas.map((m) => [m.id, m]));
+  const maerklinC = listCompatibleSystemsForCatalog(byId.get("h0-maerklin-c")!, metas, overrides);
+  assert.ok(maerklinC.some((r) => r.otherId === "h0-maerklin-k" && r.compatibility === "ADAPTER"));
+  assert.ok(maerklinC.some((r) => r.otherId === "h0-roco-line" && r.compatibility === "INCOMPATIBLE"));
+  const minitrix = listCompatibleSystemsForCatalog(byId.get("n-minitrix")!, metas, overrides);
+  assert.ok(minitrix.some((r) => r.otherId === "n-peco-code55" && r.compatibility === "DIRECT"));
+  assert.ok(minitrix.some((r) => r.otherId === "n-fleischmann-piccolo" && r.compatibility === "ADAPTER"));
+  const bttb = listCompatibleSystemsForCatalog(byId.get("tt-bttb")!, metas, overrides);
+  assert.ok(bttb.some((r) => r.otherId === "tt-tillig-modellgleis" && r.compatibility === "ADAPTER"));
   assert.deepEqual(search.tracks.map((track: { id: string }) => track.id).sort(), trackIds.sort());
   assert.ok(search.prototypes.length >= 89);
   assert.ok(search.vehicles.length >= 2885);

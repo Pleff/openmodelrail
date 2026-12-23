@@ -17,6 +17,12 @@ import {
 } from "./svg.js";
 import { renderToolsTab } from "./tools.js";
 import {
+  buildCompatibilityOverrideMap,
+  listCompatibleSystemsForCatalog,
+  type CompatibilityOverride,
+  type TrackSystemCompatMeta,
+} from "./track-compatibility.js";
+import {
   renderTrackCrossSectionSvg,
   resolveTrackProfile,
   type ClearanceMode,
@@ -41,6 +47,10 @@ interface ApiIndexEntry {
   gaugeMm?: number;
   additionalGaugesMm?: number[];
   gaugeDesignation?: string;
+  powerSystem?: string;
+  railShape?: string;
+  railHeightMm?: number;
+  ballastIntegrated?: boolean;
   domain?: string;
   itemCount?: number;
   articleCount?: number;
@@ -645,8 +655,37 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
     const compatDocs = await Promise.all(
       apiIndex.compatibility.map((entry) => fetchJson<CompatDoc>(entry.url))
     );
-    const compatPairs = compatDocs.flatMap((d) =>
-      d.pairs.filter((p) => p.systemA === catalogId || p.systemB === catalogId)
+    const overrideMap = buildCompatibilityOverrideMap(
+      compatDocs.flatMap((d) => d.pairs as CompatibilityOverride[])
+    );
+    const currentCompatMeta: TrackSystemCompatMeta = {
+      id: doc.id,
+      name: doc.name,
+      scale: doc.scale,
+      gaugeMm: doc.gaugeMm,
+      additionalGaugesMm: doc.additionalGaugesMm,
+      powerSystem: doc.powerSystem,
+      railShape: doc.railShape,
+      railHeightMm: doc.railHeightMm,
+      ballastIntegrated: Boolean(doc.ballast?.integrated),
+    };
+    const allCompatMetas: TrackSystemCompatMeta[] = apiIndex.tracks
+      .filter((c) => c.scale !== undefined && c.gaugeMm !== undefined)
+      .map((c) => ({
+        id: c.id,
+        name: c.name,
+        scale: c.scale!,
+        gaugeMm: c.gaugeMm!,
+        additionalGaugesMm: c.additionalGaugesMm,
+        powerSystem: c.powerSystem,
+        railShape: c.railShape,
+        railHeightMm: c.railHeightMm,
+        ballastIntegrated: c.ballastIntegrated,
+      }));
+    const compatRows = listCompatibleSystemsForCatalog(
+      currentCompatMeta,
+      allCompatMetas,
+      overrideMap
     );
 
     const states = item.geometry.states ?? [];
@@ -960,11 +999,11 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
           : ""
       }
       ${
-        compatPairs.length > 0
+        compatRows.length > 0
           ? `<div class="section-block"><h3>${esc(t("compatibility"))}</h3><table class="data-table"><thead><tr><th>System</th><th>Status</th><th>Reasons / Adapter / Note</th></tr></thead><tbody>` +
-            compatPairs
+            compatRows
               .map((p) => {
-                const other = p.systemA === catalogId ? p.systemB : p.systemA;
+                const other = p.otherId;
                 const cls = p.compatibility === "DIRECT" ? "pill-ok" : p.compatibility === "ADAPTER" ? "pill-warn" : "pill-err";
                 const gaugePill = p.gaugeMm !== undefined ? `<span class="pill pill-mono" style="margin-right:4px;font-size:10.5px">${esc(p.gaugeMm)} mm</span>` : "";
                 const reasonsHtml = (p.reasons ?? []).map((r) => `<span class="pill" style="margin-right:4px;font-size:10.5px">${esc(r)}</span>`).join("");

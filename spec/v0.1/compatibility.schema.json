@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openmodelrail.org/schema/v0.1/compatibility.schema.json",
-  "title": "OpenModelRail Track Compatibility Matrix (v0.1)",
-  "description": "Describes physical and electrical interoperability between pairs of track systems.",
+  "title": "OpenModelRail Track Compatibility Overrides (v0.1)",
+  "description": "Sparse override and adapter registry declaring physical/electrical exceptions and transition tracks between pairs of track systems. Baseline compatibility is derived deterministically from track catalog properties (gaugeMm, additionalGaugesMm, powerSystem, railShape, railHeightMm, ballast.integrated).",
   "type": "object",
   "required": ["omrail", "kind", "id", "lang", "pairs"],
   "additionalProperties": false,
@@ -35,7 +35,7 @@
     "pairs": {
       "type": "array",
       "minItems": 1,
-      "description": "Unordered, symmetric compatibility declarations between pairs of track systems.",
+      "description": "Unordered, symmetric compatibility overrides and adapter declarations between pairs of track systems, supplementing deterministic rule-based derivation.",
       "items": {
         "type": "object",
         "required": ["systemA", "systemB", "compatibility"],

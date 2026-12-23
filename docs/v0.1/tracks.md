@@ -312,7 +312,7 @@ Contains a straight (`104.2 mm`), a curve (`R=194.6 mm`, `30°`), and a left tur
 
 ## Example: `track-compatibility`
 
-Describes how two track systems connect (order-independent symmetric pairs):
+Describes how two track systems connect (order-independent symmetric pairs). OpenModelRail avoids quadratic O(n²) full pair matrices: **baseline compatibility is derived deterministically in O(n)** from each catalog's `gaugeMm` / `additionalGaugesMm`, `powerSystem`, `railShape`, `railHeightMm` (0.15 mm height tolerance), and `ballast.integrated`. The single sparse override registry [`data/tracks/compatibility.omrail.json`](../../data/tracks/compatibility.omrail.json) only stores pairs that either document concrete adapter articles / transition notes (`adapterRefs`, `adapterNote`) or represent genuine physical exceptions (such as Peco N Code 55's embedded Code 80 rail foot matching standard Code 80 joiners):
 
 ```json omrail-example
 {

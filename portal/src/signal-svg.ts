@@ -13,6 +13,7 @@ export interface SignalSvgOptions {
   mastType?: string;
   signalTypeCode?: string;
   aspect: SignalAspectInput;
+  allAspects?: SignalAspectInput[];
 }
 
 const LAMP_HEX: Record<string, string> = {
@@ -85,22 +86,28 @@ export function renderSignalSvg(opts: SignalSvgOptions): string {
     const meaning = aspect.meaning;
     const isProceed = meaning === "PROCEED" || meaning === "PROCEED_SLOW";
     const isSlow = meaning === "PROCEED_SLOW";
+    const hasLowerArm =
+      isSlow ||
+      /Hp2|40|60|2/.test(aspect.code) ||
+      (opts.allAspects ?? []).some((a) => a.meaning === "PROCEED_SLOW" || /Hp2/i.test(a.code));
     const topArmAngle = isProceed ? -42 : 0;
-    const lowerArmAngle = isSlow ? -42 : 0;
+    const lowerArmAngle = isSlow ? -42 : 90;
     const lamp1 = lights[0]?.hex ?? (isProceed ? "#22c55e" : "#ef4444");
-    const lamp2 = isSlow ? "#facc15" : undefined;
+    const lamp2 = isSlow ? (lights[1]?.hex ?? "#facc15") : "#334155";
 
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 185" class="signal-preview-svg" role="img" aria-label="${escXml(aspect.code + " – " + aspect.name)}">
       ${renderMast(mastType ?? "LATTICE", 26, baseY)}
       <circle cx="60" cy="26" r="3.5" fill="#475569"/>
       ${renderSemaphoreArm(60, 40, topArmAngle)}
+      <circle cx="60" cy="40" r="2.2" fill="#1e293b"/>
       <circle cx="51" cy="40" r="4.5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
       <circle cx="51" cy="40" r="2.8" fill="${lamp1}"/>
       ${
-        isSlow || /Hp2|40|60|2/.test(aspect.code)
+        hasLowerArm
           ? `${renderSemaphoreArm(60, 74, lowerArmAngle)}
+             <circle cx="60" cy="74" r="2.2" fill="#1e293b"/>
              <circle cx="51" cy="74" r="4.5" fill="#0f172a" stroke="#475569" stroke-width="1"/>
-             <circle cx="51" cy="74" r="2.8" fill="${lamp2 ?? "#334155"}"/>`
+             <circle cx="51" cy="74" r="2.8" fill="${lamp2}"/>`
           : ""
       }
       ${basePlinth}

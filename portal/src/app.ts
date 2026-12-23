@@ -2143,6 +2143,7 @@ function showSignalDetail(): void {
           mastType: art.mastType,
           signalTypeCode: art.signalTypeCode,
           aspect: activeAspect,
+          allAspects: articleAspects,
         })
       : "";
 
@@ -2221,6 +2222,7 @@ function showSignalDetail(): void {
           mastType: art.mastType,
           signalTypeCode: art.signalTypeCode,
           aspect: asp,
+          allAspects: articleAspects,
         });
       }
       pane.querySelectorAll<HTMLButtonElement>("[data-aspect-btn]").forEach((b, i) => {

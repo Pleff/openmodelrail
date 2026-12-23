@@ -812,3 +812,38 @@ test("DQ-VISUAL-01: the ÖBB tender cabin has its own windows and rises above th
     }
   }
 });
+
+test("2-wing semaphore keeps lower wing folded on mast at Hp0/Hp1 and raises it at Hp2", () => {
+  const hp0 = { code: "Hp0", name: "Halt", meaning: "STOP", lights: ["red"] };
+  const hp1 = { code: "Hp1", name: "Fahrt", meaning: "PROCEED", lights: ["green"] };
+  const hp2 = {
+    code: "Hp2",
+    name: "Langsamfahrt",
+    meaning: "PROCEED_SLOW",
+    speedLimitKmh: 40,
+    lights: ["green", "yellow"],
+  };
+  const twoWingAspects = [hp0, hp1, hp2];
+  const oneWingAspects = [hp0, hp1];
+
+  const svg2Hp0 = renderSignalSvg({ construction: "SEMAPHORE", mastType: "LATTICE", aspect: hp0, allAspects: twoWingAspects });
+  assert.ok(svg2Hp0.includes("translate(60,40) rotate(0)"), "2-wing Hp0 top arm horizontal");
+  assert.ok(svg2Hp0.includes("translate(60,74) rotate(90)"), "2-wing Hp0 lower arm folded down along mast");
+  assert.ok(svg2Hp0.includes('cy="74" r="2.8" fill="#334155"'), "2-wing Hp0 lower lamp dark");
+
+  const svg2Hp1 = renderSignalSvg({ construction: "SEMAPHORE", mastType: "LATTICE", aspect: hp1, allAspects: twoWingAspects });
+  assert.ok(svg2Hp1.includes("translate(60,40) rotate(-42)"), "2-wing Hp1 top arm raised");
+  assert.ok(svg2Hp1.includes("translate(60,74) rotate(90)"), "2-wing Hp1 lower arm folded down along mast");
+  assert.ok(svg2Hp1.includes('cy="74" r="2.8" fill="#334155"'), "2-wing Hp1 lower lamp dark");
+
+  const svg2Hp2 = renderSignalSvg({ construction: "SEMAPHORE", mastType: "LATTICE", aspect: hp2, allAspects: twoWingAspects });
+  assert.ok(svg2Hp2.includes("translate(60,40) rotate(-42)"), "2-wing Hp2 top arm raised");
+  assert.ok(svg2Hp2.includes("translate(60,74) rotate(-42)"), "2-wing Hp2 lower arm raised");
+  assert.ok(svg2Hp2.includes('cy="74" r="2.8" fill="#facc15"'), "2-wing Hp2 lower lamp yellow");
+
+  for (const asp of oneWingAspects) {
+    const svg1 = renderSignalSvg({ construction: "SEMAPHORE", mastType: "LATTICE", aspect: asp, allAspects: oneWingAspects });
+    assert.ok(svg1.includes("translate(60,40)"), `1-wing ${asp.code} has top arm`);
+    assert.ok(!svg1.includes("translate(60,74)"), `1-wing ${asp.code} has no lower arm`);
+  }
+});

@@ -319,7 +319,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 }
 ```
 
-For real signal-system and occupancy-feedback files in this repository, see [`data/digital/signals/de-hv.omrail.json`](../../data/digital/signals/de-hv.omrail.json) and [`data/digital/feedback/generic-occupancy.omrail.json`](../../data/digital/feedback/generic-occupancy.omrail.json).
+For real signal-system and occupancy-feedback files in this repository, see [`data/digital/signals/de-hv.omrail.json`](../../data/digital/signals/de-hv.omrail.json) and [`data/digital/feedback/feedback-modules.omrail.json`](../../data/digital/feedback/feedback-modules.omrail.json).
 
 ---
 

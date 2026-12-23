@@ -920,9 +920,9 @@ test("expanded digital and signal catalogs have CV tables, URLs, and valid decod
     for (const it of doc.items) {
       if (it.type === "signal-system") continue;
       hardwareCount++;
-      const isGeneric = it.id.startsWith("nmra:") || it.id.startsWith("generic:");
+      const isStandard = it.id.startsWith("nmra:");
       if (it.productUrl) hardwareWithUrl++;
-      else if (isGeneric) hardwareWithUrl++;
+      else if (isStandard) hardwareWithUrl++;
       if (it.type === "decoder") {
         decoderIds.add(it.id);
         if (Array.isArray(it.cvs) && it.cvs.length >= 5) cvRichDecoders++;

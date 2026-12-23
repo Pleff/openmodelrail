@@ -25,7 +25,7 @@
   - **102 Gleissysteme (2.547 Artikel)** über **Z, N, TT, H0, H0e, H0m, H0f, H0n3, OO, OO-9, S, 0, 0e, 0m, 1 und G** (inkl. Dreischienengleisen, `2L-DC` / `3L-AC`), Kompatibilitäts-Regelwerk (89 Overrides) & Backlog (77 Einträge, 0 offen).
   - **3 Vorbild-Kataloge (`de-rail`, `ch-at-rail`, `rail-plus`: 401 Baureihen)** mit Achsfolge, LüP, Vmax & SVG-Seitenansichten.
   - **5 Fahrzeugkataloge (5.089 Artikel)** mit schlanker Provenienz (`sources`/`src`, `certainty`, `productUrl`, `manualUrl`) und digitalen Funktionsrollen (`F0..F68`).
-  - **23 Digital- & Signalkataloge (201 Einträge):** 20 Zentralen, 12 Booster, 23 Rückmelder, 33 Lok-/Sound-/Funktionsdecoder (inkl. CV-Tabellen mit Bitmasken), 16 Zubehör-/Signaldecoder, 22 Weichenantriebe (direkt mit Gleissystemen verknüpft), 6 Kehrschleifenmodule, 9 Signalsysteme (`DE H/V`, `Ks`, `Hl`, `AT ÖBB`, `CH SBB L/N`, `NL NS`, `FR SNCF`, `GB BR`) & 60 Signalartikel.
+  - **22 Digital- & Signalkataloge (198 Einträge):** 20 Zentralen, 12 Booster, 20 Rückmelder, 33 Lok-/Sound-/Funktionsdecoder (inkl. CV-Tabellen mit Bitmasken), 16 Zubehör-/Signaldecoder, 22 Weichenantriebe (direkt mit Gleissystemen verknüpft), 6 Kehrschleifenmodule, 9 Signalsysteme (`DE H/V`, `Ks`, `Hl`, `AT ÖBB`, `CH SBB L/N`, `NL NS`, `FR SNCF`, `GB BR`) & 60 Signalartikel.
   - **2 Referenz-Anlagen** im `omrail`-Format.
 - **Entwickler-Beispiel (`examples/typescript-consumer/`):** Minimaler, abhängigkeitsfreier TypeScript-Client (`OpenModelRailClient`) + ausführbare Demo für Gleise/Weichenantriebe, Signale, Decoder-CVs und Fahrzeuge/Vorbilder.
 - **Interaktives Web-Portal (`portal/` + `tools/build-site/`):**

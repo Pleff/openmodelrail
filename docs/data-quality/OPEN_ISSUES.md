@@ -76,6 +76,14 @@
 
 [DQ-21 abgeschlossen](DQ-21.md). Äußere Unterschiede der Vorserie 120.0 und die Ausrüstung der 120 160-7 als Messlok sind nicht abgebildet.
 
+## DQ-25
+
+[DQ-25](DQ-25.md) abgeschlossen. Die Überschneidung von Rh 1044 und Rh 1144 ist in DQ-26 geklärt.
+
+## DQ-26
+
+[DQ-26](DQ-26.md) abgeschlossen. Zu prüfen bleiben DSB EB gegen BR 193 AC sowie M62 und T 679.1 gegen die BR 120 der DR.
+
 ## DQ-22 bis DQ-24
 
 [DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen. Diese zuvor offenen Triebfahrzeuge bleiben ohne Verweis.

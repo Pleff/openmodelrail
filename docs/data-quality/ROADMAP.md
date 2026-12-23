@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | A · Bestand | Erledigt | Bericht nach Änderungen wiederholen |
 | C/D · Bestehende Verweise | Vier Verweise offen | [DQ-24](DQ-24.md#offene-befunde) klären (721402, 721472, 746102, 7760004) |
-| B · Vorbilder | 331 Vorbilder, Ziel 250 erreicht | Fehlende Werte ergänzen und eine zweite Quelle je Vorbild suchen. Danach Wagenbauarten |
+| B · Vorbilder | 294 Vorbilder, Ziel 250 erreicht | Fehlende Werte ergänzen und eine zweite Quelle je Vorbild suchen. Danach Wagenbauarten |
 | D · Zuordnung | Triebfahrzeuge weitgehend erledigt | [Restliste](OPEN_ISSUES.md#dq-22-bis-dq-24) mit neuen Belegen abarbeiten |
 | E · Artikelrecherche | Offen | Triebfahrzeuge von Minitrix, Fleischmann und Märklin in dieser Reihenfolge prüfen |
 | F · Sets | Offen | DQ-02 aufarbeiten und weitere Sets über Namen ermitteln |

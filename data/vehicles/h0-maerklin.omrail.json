@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.1",
+  "revision": "2026.12.23.3",
   "kind": "vehicle-catalog",
   "id": "h0-maerklin",
   "name": "H0 – Märklin Fahrzeuge (Neuheiten 2021–2026)",
@@ -6664,6 +6664,10 @@
     "vmax-vorbild": {
       "type": "DERIVED",
       "title": "Vmax aus dem verknüpften Vorbild"
+    },
+    "farbe-vorbild": {
+      "type": "DERIVED",
+      "title": "Schematische Farbgebung der Bahn, aus dem früheren Vorbild übernommen"
     }
   },
   "articles": [
@@ -8793,7 +8797,7 @@
       "name": "Dampflokomotive Baureihe 52",
       "units": [
         {
-          "prototypeRef": "ch-at-rail:rh-52",
+          "prototypeRef": "de-rail:br-52-speichen",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -8909,15 +8913,23 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "rail-plus:sncb-81",
-          "runningNumber": "81.340"
+          "prototypeRef": "de-rail:g-8-1",
+          "runningNumber": "81.340",
+          "livery": {
+            "body": "#2f4a3c",
+            "roof": "#17191d",
+            "chassis": "#9e2320",
+            "wheels": "#b02621",
+            "label": "SNCB 81 · schematische Grundfarben"
+          }
         }
       ],
       "src": "maerklin-39539",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
         "units[0].prototypeRef": "maerklin-39539",
-        "units[0].runningNumber": "maerklin-39539"
+        "units[0].runningNumber": "maerklin-39539",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -9432,7 +9444,7 @@
       "name": "Dampflokomotive Baureihe 44",
       "units": [
         {
-          "prototypeRef": "ch-at-rail:rh-44",
+          "prototypeRef": "de-rail:br-44",
           "kind": "LOCO",
           "traction": "STEAM",
           "railways": [
@@ -9459,7 +9471,14 @@
           },
           "powered": true,
           "runningNumber": "44 542",
-          "vmaxKmh": 80
+          "vmaxKmh": 80,
+          "livery": {
+            "body": "#1f2226",
+            "roof": "#17191d",
+            "chassis": "#17191d",
+            "wheels": "#25272b",
+            "label": "Schwarz"
+          }
         }
       ],
       "src": "maerklin-39888",
@@ -9468,7 +9487,8 @@
         "units[0].railways": "maerklin-39888",
         "units[0].powered": "maerklin-39888",
         "units[0].runningNumber": "maerklin-39888",
-        "units[0].vmaxKmh": "dq15-44"
+        "units[0].vmaxKmh": "dq15-44",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -9547,9 +9567,16 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "ch-at-rail:rh-1020",
+          "prototypeRef": "de-rail:e-94",
           "runningNumber": "1020.27",
-          "powered": true
+          "powered": true,
+          "livery": {
+            "body": "#234b3a",
+            "roof": "#757a80",
+            "chassis": "#262a30",
+            "stripe": "#b9bec4",
+            "label": "ÖBB Tannengrün"
+          }
         }
       ],
       "src": "maerklin-39992",
@@ -9557,7 +9584,8 @@
         "units[0].vmaxKmh": "vmax-baureihe",
         "units[0].prototypeRef": "dq08-39992",
         "units[0].runningNumber": "dq08-39992",
-        "units[0].powered": "dq08-39992"
+        "units[0].powered": "dq08-39992",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -9889,14 +9917,21 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "rail-plus:nsb-di-5",
-          "runningNumber": "Di5 870"
+          "prototypeRef": "de-rail:v-60",
+          "runningNumber": "Di5 870",
+          "livery": {
+            "body": "#c9682b",
+            "roof": "#7f848a",
+            "chassis": "#2b2f35",
+            "label": "NSB Di 5 · schematische Grundfarben"
+          }
         }
       ],
       "src": "maerklin-37244",
       "prov": {
         "units[0].prototypeRef": "maerklin-37244",
-        "units[0].runningNumber": "maerklin-37244"
+        "units[0].runningNumber": "maerklin-37244",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -11839,7 +11874,7 @@
       "name": "Elektrolokomotive Baureihe 254",
       "units": [
         {
-          "prototypeRef": "de-rail:br-254",
+          "prototypeRef": "de-rail:e-94",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -11865,14 +11900,23 @@
             "sound": "INSTALLED"
           },
           "runningNumber": "254 106-8",
-          "powered": true
+          "powered": true,
+          "livery": {
+            "body": "#294734",
+            "roof": "#757a80",
+            "chassis": "#822e2e",
+            "stripe": "#b9bec4",
+            "label": "DR Grün mit rotem Fahrwerk",
+            "wheels": "#a4312a"
+          }
         }
       ],
       "src": "maerklin-39991",
       "prov": {
         "units[0].prototypeRef": "dq08-39991",
         "units[0].runningNumber": "dq08-39991",
-        "units[0].powered": "dq08-39991"
+        "units[0].powered": "dq08-39991",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -15379,7 +15423,7 @@
       "name": "Elektrolokomotive Baureihe 193",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193-db",
+          "prototypeRef": "de-rail:br-193",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -15407,7 +15451,15 @@
           },
           "runningNumber": "193 310",
           "powered": true,
-          "vmaxKmh": 160
+          "vmaxKmh": 160,
+          "livery": {
+            "body": "#be2028",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "Verkehrsrot"
+          }
         }
       ],
       "src": "maerklin-39197",
@@ -15416,7 +15468,8 @@
         "units[0].prototypeRef": "dq11-39197",
         "units[0].powered": "dq11-39197",
         "units[0].vmaxKmh": "vectron-bauart",
-        "units[0].lighting.technology": "dq11-39197"
+        "units[0].lighting.technology": "dq11-39197",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -15452,8 +15505,16 @@
             "sound": "INSTALLED"
           },
           "runningNumber": "1293 011",
-          "prototypeRef": "rail-plus:rh-1293",
-          "powered": true
+          "prototypeRef": "de-rail:br-193",
+          "powered": true,
+          "livery": {
+            "body": "#c0262e",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "ÖBB Rot"
+          }
         }
       ],
       "src": "maerklin-39198",
@@ -15462,7 +15523,8 @@
         "units[0].runningNumber": "dq11-39198",
         "units[0].prototypeRef": "dq11-39198",
         "units[0].powered": "dq11-39198",
-        "units[0].lighting.technology": "dq11-39198"
+        "units[0].lighting.technology": "dq11-39198",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -15471,7 +15533,7 @@
       "name": "Elektrolokomotive Baureihe 193",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193-sbb",
+          "prototypeRef": "de-rail:br-193",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -15499,7 +15561,15 @@
           },
           "runningNumber": "193 524",
           "powered": true,
-          "vmaxKmh": 160
+          "vmaxKmh": 160,
+          "livery": {
+            "body": "#25427a",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e73039",
+            "label": "SBB Cargo International"
+          }
         }
       ],
       "src": "maerklin-39199",
@@ -15508,7 +15578,8 @@
         "units[0].prototypeRef": "dq11-39199",
         "units[0].powered": "dq11-39199",
         "units[0].vmaxKmh": "vectron-bauart",
-        "units[0].lighting.technology": "dq11-39199"
+        "units[0].lighting.technology": "dq11-39199",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -16103,7 +16174,7 @@
       "name": "Elektrolokomotive Baureihe 193",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193-db",
+          "prototypeRef": "de-rail:br-193",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -16130,7 +16201,15 @@
           },
           "runningNumber": "193 352",
           "powered": true,
-          "vmaxKmh": 160
+          "vmaxKmh": 160,
+          "livery": {
+            "body": "#be2028",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "Verkehrsrot"
+          }
         }
       ],
       "src": "maerklin-39329",
@@ -16138,7 +16217,8 @@
         "units[0].runningNumber": "dq11-39329",
         "units[0].prototypeRef": "dq11-39329",
         "units[0].powered": "dq11-39329",
-        "units[0].vmaxKmh": "vectron-bauart"
+        "units[0].vmaxKmh": "vectron-bauart",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -16147,7 +16227,7 @@
       "name": "Elektrolokomotive Baureihe 193",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193-db",
+          "prototypeRef": "de-rail:br-193",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -16175,7 +16255,15 @@
           },
           "runningNumber": "193 343",
           "powered": true,
-          "vmaxKmh": 160
+          "vmaxKmh": 160,
+          "livery": {
+            "body": "#be2028",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "Verkehrsrot"
+          }
         }
       ],
       "src": "maerklin-39330",
@@ -16184,7 +16272,8 @@
         "units[0].prototypeRef": "dq11-39330",
         "units[0].powered": "dq11-39330",
         "units[0].vmaxKmh": "vectron-bauart",
-        "units[0].lighting.technology": "dq11-39330"
+        "units[0].lighting.technology": "dq11-39330",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -16313,7 +16402,7 @@
             "sound": "INSTALLED"
           },
           "runningNumber": "383 006-4",
-          "prototypeRef": "rail-plus:rh-383",
+          "prototypeRef": "de-rail:br-193",
           "powered": true,
           "vmaxKmh": 160,
           "livery": {
@@ -16370,7 +16459,7 @@
             "sound": "INSTALLED"
           },
           "runningNumber": "475 417",
-          "prototypeRef": "rail-plus:re-475",
+          "prototypeRef": "de-rail:br-193",
           "powered": true,
           "livery": {
             "body": "#bcc4ca",
@@ -16480,7 +16569,7 @@
             "sound": "INSTALLED"
           },
           "runningNumber": "370 057",
-          "prototypeRef": "rail-plus:pkp-370",
+          "prototypeRef": "de-rail:br-193",
           "powered": true,
           "vmaxKmh": 160,
           "livery": {
@@ -17212,7 +17301,7 @@
       "name": "Elektrolokomotive Baureihe 182",
       "units": [
         {
-          "prototypeRef": "de-rail:br-182",
+          "prototypeRef": "rail-plus:es64u2",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -17337,7 +17426,14 @@
           },
           "runningNumber": "182 293-1",
           "powered": true,
-          "vmaxKmh": 230
+          "vmaxKmh": 230,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "maerklin-39829",
@@ -17347,7 +17443,8 @@
         "units[0].powered": "taurus-39829",
         "units[0].vmaxKmh": "taurus-vmax",
         "units[0].lighting.technology": "taurus-39829",
-        "units[0].digital.functions": "anleitung-39829"
+        "units[0].digital.functions": "anleitung-39829",
+        "units[0].livery": "farbe-vorbild"
       },
       "docs": [
         "anleitung-39829"

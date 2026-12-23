@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.1",
+  "revision": "2026.12.23.3",
   "kind": "vehicle-catalog",
   "id": "n-fleischmann",
   "name": "N – Fleischmann Fahrzeuge (Neuheiten ab 2018)",
@@ -2767,6 +2767,10 @@
       "type": "MANUFACTURER",
       "kind": "CATALOG",
       "title": "Fleischmann Neuheiten 2025 – 7370020, S. 68"
+    },
+    "farbe-vorbild": {
+      "type": "DERIVED",
+      "title": "Schematische Farbgebung der Bahn, aus dem früheren Vorbild übernommen"
     }
   },
   "articles": [
@@ -5003,7 +5007,7 @@
           "digital": {
             "decoder": "PREPARED"
           },
-          "prototypeRef": "rail-plus:fs-460",
+          "prototypeRef": "de-rail:g-8-1",
           "runningNumber": "460 010"
         }
       ],
@@ -5036,7 +5040,7 @@
             ],
             "sound": "NONE"
           },
-          "prototypeRef": "rail-plus:fs-460",
+          "prototypeRef": "de-rail:g-8-1",
           "runningNumber": "460 010"
         }
       ],
@@ -5270,13 +5274,21 @@
           "digital": {
             "decoder": "PREPARED"
           },
-          "prototypeRef": "rail-plus:sncb-64"
+          "prototypeRef": "de-rail:br-38",
+          "livery": {
+            "body": "#2f4a3c",
+            "roof": "#17191d",
+            "chassis": "#9e2320",
+            "wheels": "#b02621",
+            "label": "SNCB 64 · schematische Grundfarben"
+          }
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "fleischmann-winterneuheiten-2024-25"
+        "units[0].prototypeRef": "fleischmann-winterneuheiten-2024-25",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -5298,7 +5310,7 @@
           "digital": {
             "decoder": "PREPARED"
           },
-          "prototypeRef": "ch-at-rail:rh-638"
+          "prototypeRef": "de-rail:br-38"
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
@@ -5353,7 +5365,7 @@
           "digital": {
             "decoder": "PREPARED"
           },
-          "prototypeRef": "rail-plus:sncf-232-tc"
+          "prototypeRef": "de-rail:br-78"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -5385,7 +5397,7 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "ch-at-rail:rh-792"
+          "prototypeRef": "de-rail:br-92"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -5421,9 +5433,17 @@
             "interface": "NEM651"
           },
           "runningNumber": "150.Y.3",
-          "prototypeRef": "rail-plus:150-y",
+          "prototypeRef": "de-rail:br-52-speichen",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#1f2226",
+            "roof": "#17191d",
+            "chassis": "#17191d",
+            "wheels": "#303133",
+            "label": "SNCF Schwarz mit roten Zierlinien",
+            "stripe": "#b02621"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -5435,7 +5455,8 @@
         "units[0].minRadiusMm": "flm-7160037",
         "units[0].lighting.headlights": "flm-7160037",
         "units[0].lighting.directional": "flm-7160037",
-        "units[0].digital.interface": "flm-7160037"
+        "units[0].digital.interface": "flm-7160037",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -5843,13 +5864,21 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "rail-plus:sncb-64"
+          "prototypeRef": "de-rail:br-38",
+          "livery": {
+            "body": "#2f4a3c",
+            "roof": "#17191d",
+            "chassis": "#9e2320",
+            "wheels": "#b02621",
+            "label": "SNCB 64 · schematische Grundfarben"
+          }
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "fleischmann-winterneuheiten-2024-25"
+        "units[0].prototypeRef": "fleischmann-winterneuheiten-2024-25",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -5875,7 +5904,7 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "ch-at-rail:rh-638"
+          "prototypeRef": "de-rail:br-38"
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25",
@@ -5906,7 +5935,7 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "rail-plus:sncf-232-tc"
+          "prototypeRef": "de-rail:br-78"
         }
       ],
       "src": "fleischmann-neuheiten-2025",
@@ -5942,7 +5971,7 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "ch-at-rail:rh-792"
+          "prototypeRef": "de-rail:br-92"
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -5982,9 +6011,17 @@
             "interface": "NEM651"
           },
           "runningNumber": "150.Y.3",
-          "prototypeRef": "rail-plus:150-y",
+          "prototypeRef": "de-rail:br-52-speichen",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#1f2226",
+            "roof": "#17191d",
+            "chassis": "#17191d",
+            "wheels": "#303133",
+            "label": "SNCF Schwarz mit roten Zierlinien",
+            "stripe": "#b02621"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2026",
@@ -5996,7 +6033,8 @@
         "units[0].minRadiusMm": "flm-7170037",
         "units[0].lighting.headlights": "flm-7170037",
         "units[0].lighting.directional": "flm-7170037",
-        "units[0].digital.interface": "flm-7170037"
+        "units[0].digital.interface": "flm-7170037",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -12552,7 +12590,7 @@
       "family": "flm-7394x6",
       "units": [
         {
-          "prototypeRef": "de-rail:br-254",
+          "prototypeRef": "de-rail:e-94",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -12570,7 +12608,15 @@
             "interface": "NEM651"
           },
           "runningNumber": "254 059-9",
-          "powered": true
+          "powered": true,
+          "livery": {
+            "body": "#294734",
+            "roof": "#757a80",
+            "chassis": "#822e2e",
+            "stripe": "#b9bec4",
+            "label": "DR Grün mit rotem Fahrwerk",
+            "wheels": "#a4312a"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -12578,7 +12624,8 @@
         "units[0].prototypeRef": "dq08-nr-739416",
         "units[0].runningNumber": "dq08-nr-739416",
         "units[0].powered": "dq08-739416",
-        "units[0].digital.interface": "dq08-739416"
+        "units[0].digital.interface": "dq08-739416",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -12704,7 +12751,7 @@
       "family": "flm-7394x6",
       "units": [
         {
-          "prototypeRef": "de-rail:br-254",
+          "prototypeRef": "de-rail:e-94",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -12726,7 +12773,15 @@
             "interface": "NEM651"
           },
           "runningNumber": "254 059-9",
-          "powered": true
+          "powered": true,
+          "livery": {
+            "body": "#294734",
+            "roof": "#757a80",
+            "chassis": "#822e2e",
+            "stripe": "#b9bec4",
+            "label": "DR Grün mit rotem Fahrwerk",
+            "wheels": "#a4312a"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -12734,7 +12789,8 @@
         "units[0].prototypeRef": "dq08-nr-739476",
         "units[0].runningNumber": "dq08-nr-739476",
         "units[0].powered": "dq08-739416",
-        "units[0].digital.interface": "dq08-739416"
+        "units[0].digital.interface": "dq08-739416",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -12890,10 +12946,18 @@
             "decoder": "PREPARED",
             "interface": "NEM651"
           },
-          "prototypeRef": "de-rail:br-254",
+          "prototypeRef": "de-rail:e-94",
           "runningNumber": "254 017-7",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#294734",
+            "roof": "#757a80",
+            "chassis": "#822e2e",
+            "stripe": "#b9bec4",
+            "label": "DR Grün mit rotem Fahrwerk",
+            "wheels": "#a4312a"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -12903,7 +12967,8 @@
         "units[0].runningNumber": "dq08-7560004",
         "units[0].powered": "dq08-7560004",
         "units[0].minRadiusMm": "dq08-7560004",
-        "units[0].digital.interface": "dq08-7560004"
+        "units[0].digital.interface": "dq08-7560004",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -13554,10 +13619,18 @@
             "sound": "INSTALLED",
             "interface": "NEM651"
           },
-          "prototypeRef": "de-rail:br-254",
+          "prototypeRef": "de-rail:e-94",
           "runningNumber": "254 017-7",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#294734",
+            "roof": "#757a80",
+            "chassis": "#822e2e",
+            "stripe": "#b9bec4",
+            "label": "DR Grün mit rotem Fahrwerk",
+            "wheels": "#a4312a"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -13567,7 +13640,8 @@
         "units[0].runningNumber": "dq08-7570004",
         "units[0].powered": "dq08-7570004",
         "units[0].minRadiusMm": "dq08-7570004",
-        "units[0].digital.interface": "dq08-7570004"
+        "units[0].digital.interface": "dq08-7570004",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -21097,13 +21171,20 @@
           "digital": {
             "decoder": "PREPARED"
           },
-          "prototypeRef": "ch-at-rail:re-485"
+          "prototypeRef": "de-rail:br-185-1",
+          "livery": {
+            "body": "#2f5d8a",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "label": "Re 485 · schematische Grundfarben"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2019",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "fleischmann-neuheiten-2019"
+        "units[0].prototypeRef": "fleischmann-neuheiten-2019",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -21203,10 +21284,18 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "de-rail:br-193-db",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 318-3",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#be2028",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -21217,7 +21306,8 @@
         "units[0].powered": "dq11-739277",
         "units[0].minRadiusMm": "dq11-739277",
         "ean": "dq11-739277",
-        "units[0].digital.decoder": "dq11-739277"
+        "units[0].digital.decoder": "dq11-739277",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575256575"
     },
@@ -21333,7 +21423,7 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "rail-plus:rh-1293-a60",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "1293 200-2",
           "powered": true,
           "minRadiusMm": 192,
@@ -21433,10 +21523,18 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "de-rail:br-193-sbb",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 525-3",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#25427a",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e73039",
+            "label": "SBB Cargo International"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -21448,7 +21546,8 @@
         "units[0].powered": "dq11-739283",
         "units[0].minRadiusMm": "dq11-739283",
         "ean": "dq11-739283",
-        "units[0].digital.decoder": "dq11-739283"
+        "units[0].digital.decoder": "dq11-739283",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575253086"
     },
@@ -21513,7 +21612,7 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "de-rail:br-193-hupac",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 497-5",
           "powered": true,
           "minRadiusMm": 192,
@@ -21599,7 +21698,7 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "de-rail:br-193-sbb",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 658-2",
           "powered": true,
           "livery": {
@@ -21692,10 +21791,18 @@
             "interface": "Next18"
           },
           "runningNumber": "471 502-9",
-          "prototypeRef": "rail-plus:rh-471-5",
+          "prototypeRef": "de-rail:br-193",
           "powered": true,
           "vmaxKmh": 160,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#296544",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#fbd02d",
+            "label": "GYSEV Grün und Gelb"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -21705,7 +21812,8 @@
         "units[0].powered": "dq11-739308",
         "units[0].vmaxKmh": "vectron-bauart",
         "units[0].minRadiusMm": "dq11-739308",
-        "ean": "dq11-739308"
+        "ean": "dq11-739308",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575192644"
     },
@@ -21756,7 +21864,7 @@
       "family": "flm-7393x0",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193-hupac",
+          "prototypeRef": "de-rail:br-193",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -21775,7 +21883,15 @@
           },
           "runningNumber": "193 492-6",
           "powered": true,
-          "vmaxKmh": 160
+          "vmaxKmh": 160,
+          "livery": {
+            "body": "#25487b",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "Hupac Blau"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -21785,7 +21901,8 @@
         "units[0].powered": "dq11-739310",
         "units[0].vmaxKmh": "vectron-bauart",
         "ean": "dq11-739310",
-        "units[0].railways": "dq11-739310"
+        "units[0].railways": "dq11-739310",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575192668"
     },
@@ -21796,7 +21913,7 @@
       "family": "flm-7393x1",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193-db",
+          "prototypeRef": "de-rail:br-193",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -21815,7 +21932,15 @@
           },
           "runningNumber": "193 307-6",
           "powered": true,
-          "vmaxKmh": 160
+          "vmaxKmh": 160,
+          "livery": {
+            "body": "#be2028",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -21824,7 +21949,8 @@
         "units[0].prototypeRef": "dq11-739311",
         "units[0].powered": "dq11-739311",
         "units[0].vmaxKmh": "vectron-bauart",
-        "ean": "dq11-739311"
+        "ean": "dq11-739311",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575192675"
     },
@@ -21900,9 +22026,17 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "rail-plus:rh-1293",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "1293 018-8",
-          "powered": true
+          "powered": true,
+          "livery": {
+            "body": "#c0262e",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "ÖBB Rot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -21910,7 +22044,8 @@
         "units[0].vmaxKmh": "vectron-bauart",
         "units[0].prototypeRef": "dq11-739314",
         "units[0].runningNumber": "dq11-739314",
-        "units[0].powered": "dq11-739314"
+        "units[0].powered": "dq11-739314",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -21937,7 +22072,7 @@
             "interface": "Next18"
           },
           "runningNumber": "383 003-1",
-          "prototypeRef": "rail-plus:rh-383",
+          "prototypeRef": "de-rail:br-193",
           "powered": true,
           "vmaxKmh": 160,
           "minRadiusMm": 192,
@@ -21968,7 +22103,7 @@
       "family": "flm-7393x6",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193-hupac",
+          "prototypeRef": "de-rail:br-193",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -21988,7 +22123,15 @@
           "runningNumber": "193 491-8",
           "powered": true,
           "vmaxKmh": 160,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#25487b",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "Hupac Blau"
+          }
         }
       ],
       "src": "fleischmann-winterneuheiten-2019-20",
@@ -21998,7 +22141,8 @@
         "units[0].powered": "dq11-739316",
         "units[0].vmaxKmh": "vectron-bauart",
         "units[0].minRadiusMm": "dq11-739316",
-        "ean": "dq11-739316"
+        "ean": "dq11-739316",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575196024"
     },
@@ -22026,10 +22170,18 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "de-rail:br-193-db",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 301-9",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#be2028",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-winterneuheiten-2019-20",
@@ -22039,7 +22191,8 @@
         "units[0].runningNumber": "dq11-739317",
         "units[0].powered": "dq11-739317",
         "units[0].minRadiusMm": "dq11-739317",
-        "ean": "dq11-739317"
+        "ean": "dq11-739317",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575196109"
     },
@@ -22106,7 +22259,7 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "de-rail:br-193-sbb",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 521-2",
           "powered": true,
           "livery": {
@@ -22156,10 +22309,18 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "de-rail:br-193-db",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 318-3",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#be2028",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -22171,7 +22332,8 @@
         "units[0].minRadiusMm": "dq11-739347",
         "units[0].digital.decoder": "dq11-739347",
         "units[0].digital.protocols": "dq11-739347",
-        "units[0].digital.sound": "dq11-739347"
+        "units[0].digital.sound": "dq11-739347",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -22302,7 +22464,7 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "rail-plus:rh-1293-a60",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "1293 200-2",
           "powered": true,
           "minRadiusMm": 192,
@@ -22414,10 +22576,18 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "de-rail:br-193-sbb",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 525-3",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#25427a",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e73039",
+            "label": "SBB Cargo International"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -22431,7 +22601,8 @@
         "ean": "dq11-739353",
         "units[0].digital.decoder": "dq11-739353",
         "units[0].digital.protocols": "dq11-739353",
-        "units[0].digital.sound": "dq11-739353"
+        "units[0].digital.sound": "dq11-739353",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575253093"
     },
@@ -22508,7 +22679,7 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "de-rail:br-193-hupac",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 497-5",
           "powered": true,
           "livery": {
@@ -22604,7 +22775,7 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "de-rail:br-193-sbb",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 658-2",
           "powered": true,
           "minRadiusMm": 192,
@@ -22713,9 +22884,17 @@
             "sound": "INSTALLED"
           },
           "runningNumber": "471 502-9",
-          "prototypeRef": "rail-plus:rh-471-5",
+          "prototypeRef": "de-rail:br-193",
           "powered": true,
-          "vmaxKmh": 160
+          "vmaxKmh": 160,
+          "livery": {
+            "body": "#296544",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#fbd02d",
+            "label": "GYSEV Grün und Gelb"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2023",
@@ -22723,7 +22902,8 @@
         "units[0].runningNumber": "dq11-739378",
         "units[0].prototypeRef": "dq11-739378",
         "units[0].powered": "dq11-739378",
-        "units[0].vmaxKmh": "vectron-bauart"
+        "units[0].vmaxKmh": "vectron-bauart",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -22754,7 +22934,7 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "de-rail:br-193-sbb",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 521-2",
           "powered": true,
           "livery": {
@@ -22787,7 +22967,7 @@
       "family": "flm-7393x0",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193-hupac",
+          "prototypeRef": "de-rail:br-193",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -22810,7 +22990,15 @@
           },
           "runningNumber": "193 492-6",
           "powered": true,
-          "vmaxKmh": 160
+          "vmaxKmh": 160,
+          "livery": {
+            "body": "#25487b",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "Hupac Blau"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -22820,7 +23008,8 @@
         "units[0].powered": "dq11-739390",
         "units[0].vmaxKmh": "vectron-bauart",
         "ean": "dq11-739390",
-        "units[0].railways": "dq11-739390"
+        "units[0].railways": "dq11-739390",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575192705"
     },
@@ -22831,7 +23020,7 @@
       "family": "flm-7393x1",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193-db",
+          "prototypeRef": "de-rail:br-193",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -22854,7 +23043,15 @@
           },
           "runningNumber": "193 307-6",
           "powered": true,
-          "vmaxKmh": 160
+          "vmaxKmh": 160,
+          "livery": {
+            "body": "#be2028",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -22863,7 +23060,8 @@
         "units[0].prototypeRef": "dq11-739391",
         "units[0].powered": "dq11-739391",
         "units[0].vmaxKmh": "vectron-bauart",
-        "ean": "dq11-739391"
+        "ean": "dq11-739391",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575192712"
     },
@@ -22945,10 +23143,18 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "rail-plus:rh-1293",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "1293 018-8",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#c0262e",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "ÖBB Rot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2019",
@@ -22958,7 +23164,8 @@
         "units[0].runningNumber": "dq11-739394",
         "units[0].powered": "dq11-739394",
         "units[0].minRadiusMm": "dq11-739394",
-        "ean": "dq11-739394"
+        "ean": "dq11-739394",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575194709"
     },
@@ -22990,7 +23197,7 @@
             "sound": "INSTALLED"
           },
           "runningNumber": "383 003-1",
-          "prototypeRef": "rail-plus:rh-383",
+          "prototypeRef": "de-rail:br-193",
           "powered": true,
           "vmaxKmh": 160,
           "minRadiusMm": 192,
@@ -23023,7 +23230,7 @@
       "family": "flm-7393x6",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193-hupac",
+          "prototypeRef": "de-rail:br-193",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -23047,7 +23254,15 @@
           "runningNumber": "193 491-8",
           "powered": true,
           "vmaxKmh": 160,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#25487b",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "Hupac Blau"
+          }
         }
       ],
       "src": "fleischmann-winterneuheiten-2019-20",
@@ -23057,7 +23272,8 @@
         "units[0].powered": "dq11-739396",
         "units[0].vmaxKmh": "vectron-bauart",
         "units[0].minRadiusMm": "dq11-739396",
-        "ean": "dq11-739396"
+        "ean": "dq11-739396",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575196031"
     },
@@ -23089,10 +23305,18 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "de-rail:br-193-db",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 301-9",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#be2028",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-winterneuheiten-2019-20",
@@ -23102,7 +23326,8 @@
         "units[0].runningNumber": "dq11-739397",
         "units[0].powered": "dq11-739397",
         "units[0].minRadiusMm": "dq11-739397",
-        "ean": "dq11-739397"
+        "ean": "dq11-739397",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575196116"
     },
@@ -23371,7 +23596,7 @@
             "interface": "Next18"
           },
           "runningNumber": "475 425-5",
-          "prototypeRef": "rail-plus:re-475",
+          "prototypeRef": "de-rail:br-193",
           "powered": true,
           "minRadiusMm": 192,
           "lighting": {
@@ -23547,7 +23772,7 @@
             "decoder": "PREPARED",
             "interface": "NEM651"
           },
-          "prototypeRef": "ch-at-rail:rh-1116",
+          "prototypeRef": "rail-plus:es64u2",
           "runningNumber": "1116 181-9",
           "powered": true,
           "minRadiusMm": 192,
@@ -23763,15 +23988,22 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "rail-plus:rh-1144",
-          "runningNumber": "1144 279-7"
+          "prototypeRef": "ch-at-rail:rh-1044",
+          "runningNumber": "1144 279-7",
+          "livery": {
+            "body": "#bf342d",
+            "secondary": "#e1e2dd",
+            "roof": "#66686d",
+            "label": "ÖBB Rot/Grau, schematisch"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
         "units[0].prototypeRef": "fleischmann-neuheiten-2024",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].runningNumber": "rq-nummer",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -23844,10 +24076,18 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "de-rail:br-193-sbb",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 110-4",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#25427a",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e73039",
+            "label": "SBB Cargo International"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -23857,7 +24097,8 @@
         "units[0].runningNumber": "dq11-7560027",
         "units[0].powered": "dq11-7560027",
         "units[0].minRadiusMm": "dq11-7560027",
-        "ean": "dq11-7560027"
+        "ean": "dq11-7560027",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575261418"
     },
@@ -23885,15 +24126,24 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "rail-plus:pkp-eu46",
-          "runningNumber": "EU46-523"
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "EU46-523",
+          "livery": {
+            "body": "#224b87",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#79ab47",
+            "label": "PKP Cargo Blau"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
         "units[0].prototypeRef": "fleischmann-neuheiten-2024",
-        "units[0].runningNumber": "fleischmann-neuheiten-2024"
+        "units[0].runningNumber": "fleischmann-neuheiten-2024",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -23920,10 +24170,17 @@
             "decoder": "PREPARED",
             "interface": "NEM651"
           },
-          "prototypeRef": "rail-plus:rh-1216",
+          "prototypeRef": "rail-plus:es64u4",
           "runningNumber": "1216 227-9",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -23933,7 +24190,8 @@
         "units[0].runningNumber": "taurus-7560029",
         "units[0].powered": "taurus-7560029",
         "units[0].minRadiusMm": "taurus-7560029",
-        "units[0].digital.interface": "taurus-7560029"
+        "units[0].digital.interface": "taurus-7560029",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -24105,7 +24363,7 @@
             "decoder": "PREPARED",
             "interface": "NEM651"
           },
-          "prototypeRef": "ch-at-rail:rh-1116",
+          "prototypeRef": "rail-plus:es64u2",
           "runningNumber": "1116 195-9",
           "powered": true,
           "minRadiusMm": 192,
@@ -24542,10 +24800,17 @@
             "decoder": "PREPARED",
             "interface": "NEM651"
           },
-          "prototypeRef": "ch-at-rail:rh-1116-ch",
+          "prototypeRef": "rail-plus:es64u2-3p",
           "runningNumber": "1116 212-2",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
@@ -24555,7 +24820,8 @@
         "units[0].runningNumber": "taurus-7560070",
         "units[0].powered": "taurus-7560070",
         "units[0].minRadiusMm": "taurus-7560070",
-        "units[0].digital.interface": "taurus-7560070"
+        "units[0].digital.interface": "taurus-7560070",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -25015,10 +25281,17 @@
             "decoder": "PREPARED",
             "interface": "NEM651"
           },
-          "prototypeRef": "ch-at-rail:rh-1116",
+          "prototypeRef": "rail-plus:es64u2",
           "runningNumber": "1116 088-6",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -25028,7 +25301,8 @@
         "units[0].runningNumber": "taurus-7560091",
         "units[0].powered": "taurus-7560091",
         "units[0].minRadiusMm": "taurus-7560091",
-        "units[0].digital.interface": "taurus-7560091"
+        "units[0].digital.interface": "taurus-7560091",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -25055,7 +25329,7 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "de-rail:br-185",
+          "prototypeRef": "de-rail:br-185-2",
           "runningNumber": "185 704-5"
         }
       ],
@@ -25090,9 +25364,17 @@
             "interface": "Next18"
           },
           "runningNumber": "370 094-2",
-          "prototypeRef": "rail-plus:pkp-370-ic",
+          "prototypeRef": "de-rail:br-193",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#2a5791",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e57a32",
+            "label": "PKP Intercity Adriatic Express"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -25101,7 +25383,8 @@
         "units[0].prototypeRef": "dq11-7560093",
         "units[0].powered": "dq11-7560093",
         "units[0].minRadiusMm": "dq11-7560093",
-        "units[0].railways": "dq11-7560093"
+        "units[0].railways": "dq11-7560093",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -25167,10 +25450,17 @@
             "decoder": "PREPARED",
             "interface": "NEM651"
           },
-          "prototypeRef": "ch-at-rail:rh-1116-ch",
+          "prototypeRef": "rail-plus:es64u2-3p",
           "runningNumber": "1116 203-1",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "roco-fleischmann-messeneuheiten-2026",
@@ -25180,7 +25470,8 @@
         "units[0].runningNumber": "taurus-7560095",
         "units[0].powered": "taurus-7560095",
         "units[0].minRadiusMm": "taurus-7560095",
-        "units[0].digital.interface": "taurus-7560095"
+        "units[0].digital.interface": "taurus-7560095",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -25242,10 +25533,18 @@
             "decoder": "PREPARED",
             "interface": "Next18"
           },
-          "prototypeRef": "rail-plus:rh-1293-a41",
+          "prototypeRef": "de-rail:br-193-xload",
           "runningNumber": "1293 164-0",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#c0262e",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "ÖBB Rot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -25255,7 +25554,8 @@
         "units[0].runningNumber": "dq11-7560101",
         "units[0].powered": "dq11-7560101",
         "units[0].minRadiusMm": "dq11-7560101",
-        "ean": "dq11-7560101"
+        "ean": "dq11-7560101",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "9005033404482"
     },
@@ -25695,7 +25995,7 @@
             "sound": "INSTALLED"
           },
           "runningNumber": "475 425-5",
-          "prototypeRef": "rail-plus:re-475",
+          "prototypeRef": "de-rail:br-193",
           "powered": true,
           "minRadiusMm": 192,
           "lighting": {
@@ -25884,7 +26184,7 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "ch-at-rail:rh-1116",
+          "prototypeRef": "rail-plus:es64u2",
           "runningNumber": "1116 181-9",
           "powered": true,
           "minRadiusMm": 192,
@@ -26121,15 +26421,22 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "rail-plus:rh-1144",
-          "runningNumber": "1144 279-7"
+          "prototypeRef": "ch-at-rail:rh-1044",
+          "runningNumber": "1144 279-7",
+          "livery": {
+            "body": "#bf342d",
+            "secondary": "#e1e2dd",
+            "roof": "#66686d",
+            "label": "ÖBB Rot/Grau, schematisch"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
         "units[0].prototypeRef": "fleischmann-neuheiten-2024",
-        "units[0].runningNumber": "rq-nummer"
+        "units[0].runningNumber": "rq-nummer",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -26208,10 +26515,18 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "de-rail:br-193-sbb",
+          "prototypeRef": "de-rail:br-193",
           "runningNumber": "193 110-4",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#25427a",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e73039",
+            "label": "SBB Cargo International"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -26221,7 +26536,8 @@
         "units[0].runningNumber": "dq11-7570027",
         "units[0].powered": "dq11-7570027",
         "units[0].minRadiusMm": "dq11-7570027",
-        "ean": "dq11-7570027"
+        "ean": "dq11-7570027",
+        "units[0].livery": "farbe-vorbild"
       },
       "ean": "4005575261425"
     },
@@ -26253,15 +26569,24 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "rail-plus:pkp-eu46",
-          "runningNumber": "EU46-523"
+          "prototypeRef": "de-rail:br-193",
+          "runningNumber": "EU46-523",
+          "livery": {
+            "body": "#224b87",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#79ab47",
+            "label": "PKP Cargo Blau"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2024",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
         "units[0].prototypeRef": "fleischmann-neuheiten-2024",
-        "units[0].runningNumber": "fleischmann-neuheiten-2024"
+        "units[0].runningNumber": "fleischmann-neuheiten-2024",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -26291,10 +26616,17 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "rail-plus:rh-1216",
+          "prototypeRef": "rail-plus:es64u4",
           "runningNumber": "1216 227-9",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -26303,7 +26635,8 @@
         "units[0].prototypeRef": "taurus-7570029",
         "units[0].runningNumber": "taurus-7570029",
         "units[0].powered": "taurus-7570029",
-        "units[0].minRadiusMm": "taurus-7570029"
+        "units[0].minRadiusMm": "taurus-7570029",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -26494,7 +26827,7 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "ch-at-rail:rh-1116",
+          "prototypeRef": "rail-plus:es64u2",
           "runningNumber": "1116 195-9",
           "powered": true,
           "minRadiusMm": 192,
@@ -26965,10 +27298,17 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "ch-at-rail:rh-1116-ch",
+          "prototypeRef": "rail-plus:es64u2-3p",
           "runningNumber": "1116 212-2",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025",
@@ -26977,7 +27317,8 @@
         "units[0].prototypeRef": "taurus-7570070",
         "units[0].runningNumber": "taurus-7570070",
         "units[0].powered": "taurus-7570070",
-        "units[0].minRadiusMm": "taurus-7570070"
+        "units[0].minRadiusMm": "taurus-7570070",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -27480,10 +27821,17 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "ch-at-rail:rh-1116",
+          "prototypeRef": "rail-plus:es64u2",
           "runningNumber": "1116 088-6",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -27492,7 +27840,8 @@
         "units[0].prototypeRef": "taurus-7570091",
         "units[0].runningNumber": "taurus-7570091",
         "units[0].powered": "taurus-7570091",
-        "units[0].minRadiusMm": "taurus-7570091"
+        "units[0].minRadiusMm": "taurus-7570091",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -27523,7 +27872,7 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "de-rail:br-185",
+          "prototypeRef": "de-rail:br-185-2",
           "runningNumber": "185 704-5"
         }
       ],
@@ -27562,8 +27911,16 @@
             "sound": "INSTALLED"
           },
           "runningNumber": "370 094-2",
-          "prototypeRef": "rail-plus:pkp-370-ic",
-          "powered": true
+          "prototypeRef": "de-rail:br-193",
+          "powered": true,
+          "livery": {
+            "body": "#2a5791",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e57a32",
+            "label": "PKP Intercity Adriatic Express"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -27571,7 +27928,8 @@
         "units[0].runningNumber": "dq11-7570093",
         "units[0].prototypeRef": "dq11-7570093",
         "units[0].powered": "dq11-7570093",
-        "units[0].railways": "dq11-7570093"
+        "units[0].railways": "dq11-7570093",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -27642,10 +28000,17 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "ch-at-rail:rh-1116-ch",
+          "prototypeRef": "rail-plus:es64u2-3p",
           "runningNumber": "1116 203-1",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "roco-fleischmann-messeneuheiten-2026",
@@ -27654,7 +28019,8 @@
         "units[0].prototypeRef": "taurus-7570095",
         "units[0].runningNumber": "taurus-7570095",
         "units[0].powered": "taurus-7570095",
-        "units[0].minRadiusMm": "taurus-7570095"
+        "units[0].minRadiusMm": "taurus-7570095",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -27724,10 +28090,18 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "rail-plus:rh-1293-a41",
+          "prototypeRef": "de-rail:br-193-xload",
           "runningNumber": "1293 164-0",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#c0262e",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e9ebed",
+            "label": "ÖBB Rot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2027",
@@ -27736,7 +28110,8 @@
         "units[0].prototypeRef": "dq11-7570101",
         "units[0].runningNumber": "dq11-7570101",
         "units[0].powered": "dq11-7570101",
-        "units[0].minRadiusMm": "dq11-7570101"
+        "units[0].minRadiusMm": "dq11-7570101",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -28025,10 +28400,17 @@
             "decoder": "PREPARED",
             "interface": "NEM651"
           },
-          "prototypeRef": "ch-at-rail:rh-1116",
+          "prototypeRef": "rail-plus:es64u2",
           "runningNumber": "1116 225-4",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -28038,7 +28420,8 @@
         "units[0].runningNumber": "taurus-781703",
         "units[0].powered": "taurus-781703",
         "units[0].minRadiusMm": "taurus-781703",
-        "units[0].digital.interface": "taurus-781703"
+        "units[0].digital.interface": "taurus-781703",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -28065,10 +28448,17 @@
             "decoder": "PREPARED",
             "interface": "NEM651"
           },
-          "prototypeRef": "ch-at-rail:rh-1116",
+          "prototypeRef": "rail-plus:es64u2",
           "runningNumber": "1116 199-1",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -28078,7 +28468,8 @@
         "units[0].runningNumber": "taurus-781705",
         "units[0].powered": "taurus-781705",
         "units[0].minRadiusMm": "taurus-781705",
-        "units[0].digital.interface": "taurus-781705"
+        "units[0].digital.interface": "taurus-781705",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -28108,10 +28499,17 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "ch-at-rail:rh-1116",
+          "prototypeRef": "rail-plus:es64u2",
           "runningNumber": "1116 225-4",
           "powered": true,
-          "minRadiusMm": 192
+          "minRadiusMm": 192,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -28120,7 +28518,8 @@
         "units[0].prototypeRef": "taurus-781773",
         "units[0].runningNumber": "taurus-781773",
         "units[0].powered": "taurus-781773",
-        "units[0].minRadiusMm": "taurus-781773"
+        "units[0].minRadiusMm": "taurus-781773",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -28150,9 +28549,16 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "ch-at-rail:rh-1116",
+          "prototypeRef": "rail-plus:es64u2",
           "runningNumber": "1116 199-1",
-          "powered": true
+          "powered": true,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "fleischmann-neuheiten-2022",
@@ -28160,7 +28566,8 @@
         "units[0].vmaxKmh": "taurus-vmax",
         "units[0].prototypeRef": "taurus-781775",
         "units[0].runningNumber": "taurus-781775",
-        "units[0].powered": "taurus-781775"
+        "units[0].powered": "taurus-781775",
+        "units[0].livery": "farbe-vorbild"
       }
     },
     {
@@ -28187,7 +28594,7 @@
             "decoder": "PREPARED",
             "interface": "NEM651"
           },
-          "prototypeRef": "rail-plus:rh-1216",
+          "prototypeRef": "rail-plus:es64u4",
           "runningNumber": "1216 012-5",
           "powered": true,
           "minRadiusMm": 192,
@@ -28238,7 +28645,7 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "rail-plus:rh-1216",
+          "prototypeRef": "rail-plus:es64u4",
           "runningNumber": "1216 012-5",
           "powered": true,
           "minRadiusMm": 192,
@@ -29851,13 +30258,24 @@
           "digital": {
             "decoder": "PREPARED"
           },
-          "prototypeRef": "ch-at-rail:rh-5022"
+          "prototypeRef": "rail-plus:br-642",
+          "livery": {
+            "body": "#c4161c",
+            "roof": "#565a60",
+            "chassis": "#292d32",
+            "label": "Rh 5022 · schematische Grundfarben"
+          },
+          "railways": [
+            "ÖBB"
+          ]
         }
       ],
       "src": "fleischmann-neuheiten-2020",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "fleischmann-neuheiten-2020"
+        "units[0].prototypeRef": "fleischmann-neuheiten-2020",
+        "units[0].livery": "farbe-vorbild",
+        "units[0].railways": "fleischmann-neuheiten-2020"
       }
     },
     {
@@ -29883,13 +30301,24 @@
             ],
             "sound": "INSTALLED"
           },
-          "prototypeRef": "ch-at-rail:rh-5022"
+          "prototypeRef": "rail-plus:br-642",
+          "livery": {
+            "body": "#c4161c",
+            "roof": "#565a60",
+            "chassis": "#292d32",
+            "label": "Rh 5022 · schematische Grundfarben"
+          },
+          "railways": [
+            "ÖBB"
+          ]
         }
       ],
       "src": "fleischmann-neuheiten-2020",
       "prov": {
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "fleischmann-neuheiten-2020"
+        "units[0].prototypeRef": "fleischmann-neuheiten-2020",
+        "units[0].livery": "farbe-vorbild",
+        "units[0].railways": "fleischmann-neuheiten-2020"
       }
     },
     {

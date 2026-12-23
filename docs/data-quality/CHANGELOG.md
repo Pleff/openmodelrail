@@ -1,5 +1,13 @@
 # Fortschritt
 
+## DQ-26 · 23.12.2026
+
+[Ein Vorbild je Bauart](DQ-26.md). 36 Einträge, die sich nur durch die Bahn unterschieden, zusammengelegt. 102 Artikel umgestellt, 66 schematische Bahnfarben an die Modelle übertragen. 1.260 Artikel mit Verweis, 294 Vorbilder.
+
+## DQ-25 · 23.12.2026
+
+[Alle Vorbilder auf Dubletten geprüft](DQ-25.md). PKP Cargo EU46 mit 370 zusammengeführt, vier Artikel umgestellt, Alias der BR 295 und Baubeginn der BR 120.1 berichtigt. 1.260 Artikel mit Verweis, 330 Vorbilder.
+
 ## DQ-21 bis DQ-24 · 23.12.2026
 
 Offene Triebfahrzeuge und alle übrigen Verweise bearbeitet. [DQ-21](DQ-21.md) prüft die Baureihe 120, [DQ-22](DQ-22.md) verknüpft 81 Artikel mit vorhandenen Vorbildern, [DQ-23](DQ-23.md) ergänzt 150 Vorbilder für 258 weitere Artikel, [DQ-24](DQ-24.md) prüft den Rest der 379 Verweise (339 bestätigt, 35 präzisiert, ein Fehlverweis entfernt, vier offen). 1.260 Artikel mit Verweis, 331 Vorbilder. 250 zusätzliche Betriebsnummern. 7.692 fehlende Modellfeldwerte (254 weniger als vorher, 1.476 weniger als zur Baseline). In der Berichtstabelle der Vorbilder fehlen 843 Werte, vorher 492 bei 150 Vorbildern weniger.

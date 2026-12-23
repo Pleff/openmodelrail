@@ -231,32 +231,32 @@ test("DQ-09: distinguish Ludmilla, CTHS rebuild, V 320 and V 300 by number and p
   assert.deepEqual([...reviewed.keys()], []);
 });
 
-test("DQ-08: distinguish E 94 production groups, DR 254 and ÖBB 1020 rebuilds", () => {
+test("DQ-08: distinguish E 94 production groups and ÖBB 1020 rebuilds", () => {
   const reviewed = new Map<string, [string, string]>([
     ["h0-maerklin:39990", ["194 050-1", "de-rail:e-94"]],
-    ["h0-maerklin:39991", ["254 106-8", "de-rail:br-254"]],
-    ["h0-maerklin:39992", ["1020.27", "ch-at-rail:rh-1020"]],
+    ["h0-maerklin:39991", ["254 106-8", "de-rail:e-94"]],
+    ["h0-maerklin:39992", ["1020.27", "de-rail:e-94"]],
     ["h0-maerklin:39993", ["E 94 026", "de-rail:e-94"]],
     ["h0-maerklin:39994", ["194 178-0", "de-rail:e-94-aeg"]],
-    ["n-fleischmann:739416", ["254 059-9", "de-rail:br-254"]],
+    ["n-fleischmann:739416", ["254 059-9", "de-rail:e-94"]],
     ["n-fleischmann:739417", ["1020.17", "ch-at-rail:rh-1020-hg"]],
     ["n-fleischmann:739418", ["E 94 044", "de-rail:e-94"]],
     ["n-fleischmann:739419", ["194 054-3", "de-rail:e-94"]],
     ["n-fleischmann:739420", ["1020 016-0", "ch-at-rail:rh-1020-hg"]],
     ["n-fleischmann:739421", ["194 178-0", "de-rail:e-94-aeg"]],
     ["n-fleischmann:739422", ["1020.027-7", "ch-at-rail:rh-1020-hg"]],
-    ["n-fleischmann:739476", ["254 059-9", "de-rail:br-254"]],
+    ["n-fleischmann:739476", ["254 059-9", "de-rail:e-94"]],
     ["n-fleischmann:739477", ["1020.17", "ch-at-rail:rh-1020-hg"]],
     ["n-fleischmann:739478", ["E 94 044", "de-rail:e-94"]],
     ["n-fleischmann:739489", ["194 054-3", "de-rail:e-94"]],
     ["n-fleischmann:739490", ["1020 016-0", "ch-at-rail:rh-1020-hg"]],
     ["n-fleischmann:739491", ["194 178-0", "de-rail:e-94-aeg"]],
     ["n-fleischmann:739492", ["1020.027-7", "ch-at-rail:rh-1020-hg"]],
-    ["n-fleischmann:7560004", ["254 017-7", "de-rail:br-254"]],
+    ["n-fleischmann:7560004", ["254 017-7", "de-rail:e-94"]],
     ["n-fleischmann:7560005", ["E 94 282", "de-rail:e-94-ssw"]],
     ["n-fleischmann:7560069", ["1020 012-9", "ch-at-rail:rh-1020-hg"]],
     ["n-fleischmann:7560071", ["E 94 003", "de-rail:e-94"]],
-    ["n-fleischmann:7570004", ["254 017-7", "de-rail:br-254"]],
+    ["n-fleischmann:7570004", ["254 017-7", "de-rail:e-94"]],
     ["n-fleischmann:7570005", ["E 94 282", "de-rail:e-94-ssw"]],
     ["n-fleischmann:7570069", ["1020 012-9", "ch-at-rail:rh-1020-hg"]],
     ["n-fleischmann:7570071", ["E 94 003", "de-rail:e-94"]],
@@ -1904,16 +1904,11 @@ test("Fachreview-03: all 6 acceptance cases and new schema/semantic constraints"
 
 test("DQ-10: Taurus references, operating numbers and decoder interfaces", () => {
   const expected: Record<string, string[]> = {
-    "rail-plus:es64u2": ["12290", "16955", "16959", "39872", "7560026", "7560079", "7570026", "7570079"],
+    "rail-plus:es64u2": ["12290", "16955", "16959", "39872", "7560026", "7560079", "7570026", "7570079", "16952", "16953", "16954", "16957", "39829", "781703", "781705", "781773", "781775", "7560016", "7560039", "7560091", "7570016", "7570039", "7570091"],
     "de-rail:br-183": ["16951"],
-    "rail-plus:rh-470": ["16952", "16953", "16954"],
-    "de-rail:br-182": ["16957", "39829"],
     "ch-at-rail:rh-1016": ["39870"],
-    "ch-at-rail:rh-1116": ["781703", "781705", "781773", "781775", "7560016", "7560039", "7560091", "7570016", "7570039", "7570091"],
-    "rail-plus:rh-1216": ["781804", "781874", "7560029", "7570029"],
-    "rail-plus:es64u4": ["7560024", "7560041", "7570024", "7570041"],
-    "ch-at-rail:rh-1116-ch": ["7560070", "7560095", "7570070", "7570095"],
-    "rail-plus:es64u2-3p": ["7560084", "7570084"],
+    "rail-plus:es64u4": ["7560024", "7560041", "7570024", "7570041", "781804", "781874", "7560029", "7570029"],
+    "rail-plus:es64u2-3p": ["7560084", "7570084", "7560070", "7560095", "7570070", "7570095"],
   };
   const reviewed = new Set<string>();
   for (const catalog of ["h0-maerklin", "n-minitrix", "n-fleischmann"]) {
@@ -1939,23 +1934,12 @@ test("DQ-10: Taurus references, operating numbers and decoder interfaces", () =>
   assert.equal(reviewed.size, 39);
 });
 
-test("DQ-11: distinguish E 93, Vectron AC, MS fleets and national variants", () => {
+test("DQ-11: distinguish E 93, Vectron AC, MS and XLoad variants regardless of operator", () => {
   const groups: Record<string, number[]> = {
-    "de-rail:br-193-db": [16831, 39197, 39329, 39330, 739277, 739311, 739317, 739347, 739391, 739397],
-    "de-rail:br-193-sbb": [16832, 39199, 739283, 739291, 739319, 739353, 739361, 739389, 7560027, 7570027],
     "de-rail:e-93": [16931, 16932, 16933, 37873],
-    "rail-plus:rh-1293": [39198, 739314, 739394],
-    "de-rail:br-193": [39332, 39335, 739278, 739279, 739282, 739284, 739290, 739306, 739309, 739312, 739318, 739348, 739349, 739352, 739354, 739360, 739376, 739392, 739398, 739399, 7560011, 7560056, 7560094, 7570011, 7570056, 7570094],
-    "rail-plus:rh-383": [39333, 739315, 739395],
-    "rail-plus:re-475": [39334, 7560010, 7570010],
-    "rail-plus:pkp-370": [39336],
+    "de-rail:br-193": [39332, 39335, 739278, 739279, 739282, 739284, 739290, 739306, 739309, 739312, 739318, 739348, 739349, 739352, 739354, 739360, 739376, 739392, 739398, 739399, 7560011, 7560056, 7560094, 7570011, 7570056, 7570094, 16831, 39197, 39329, 39330, 739277, 739311, 739317, 739347, 739391, 739397, 16832, 39199, 739283, 739291, 739319, 739353, 739361, 739389, 7560027, 7570027, 39198, 739314, 739394, 39333, 739315, 739395, 39334, 7560010, 7570010, 39336, 739281, 739351, 739285, 739310, 739316, 739355, 739390, 739396, 739308, 739378, 7560093, 7570093],
     "de-rail:br-193-ac": [39337],
-    "rail-plus:rh-1293-a60": [739281, 739351],
-    "de-rail:br-193-hupac": [739285, 739310, 739316, 739355, 739390, 739396],
-    "rail-plus:rh-471-5": [739308, 739378],
-    "de-rail:br-193-xload": [7560048, 7560074, 7560088, 7560107, 7570048, 7570074, 7570088, 7570107],
-    "rail-plus:pkp-370-ic": [7560093, 7570093],
-    "rail-plus:rh-1293-a41": [7560101, 7570101],
+    "de-rail:br-193-xload": [7560048, 7560074, 7560088, 7560107, 7570048, 7570074, 7570088, 7570107, 7560101, 7570101],
   };
   const expected = new Map(Object.entries(groups).flatMap(([id, numbers]) =>
     numbers.map(n => [n, id] as const)));
@@ -1977,7 +1961,7 @@ test("DQ-11: distinguish E 93, Vectron AC, MS fleets and national variants", () 
         assert.equal(u.runningNumber, "193 008-0");
         assert.equal(u.vmaxKmh, 70);
       }
-      if (u.prototypeRef === "de-rail:br-193-db") assert.equal(u.vmaxKmh, 160);
+      if (u.railways?.[0] === "DB AG") assert.equal(u.vmaxKmh, 160);
       if (n === 739390) assert.equal(u.runningNumber, "193 492-6");
       if (n === 739389) assert.equal(u.runningNumber, "193 521-2");
       if (catalog === "n-fleischmann") {
@@ -2201,7 +2185,7 @@ test("DQ-15: distinguish DB 043/044, DR 44.0, BBÖ and SNCF by operating number"
   const expected = new Map<string, [string, string, string]>([
     ["150 X 192", ["rail-plus:150-x", "SNCF", "39744"]],
     ["44 1143", ["de-rail:br-44-wanne", "DB", "39745"]],
-    ["44 542", ["ch-at-rail:rh-44", "BBÖ", "39888"]],
+    ["44 542", ["de-rail:br-44", "BBÖ", "39888"]],
     ["44 1315", ["de-rail:br-44-db-oel", "DB", "39889 16445"]],
     ["043 087-6", ["de-rail:br-44-db-oel", "DB", "39884"]],
     ["044 657-5", ["de-rail:br-44-db", "DB", "39885"]],
@@ -3248,4 +3232,33 @@ test("track-backlog schema and semantic cross-checks", () => {
   assert.ok(badErrs.some((e) => e.code === "E_BACKLOG_SCALE_MISMATCH"));
   assert.ok(badErrs.some((e) => e.code === "E_BACKLOG_GAUGE_MISMATCH"));
   assert.ok(badErrs.filter((e) => e.code === "E_BACKLOG_ALREADY_IN_CATALOG").length >= 2);
+});
+
+test("DQ-26: one prototype per construction, operator liveries stay on the models", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = ["de-rail", "ch-at-rail", "rail-plus"].flatMap(n => read("prototypes", n).prototypes);
+  const names = new Map<string, string>();
+  for (const p of prototypes) {
+    for (const name of new Set<string>([p.class, ...(p.aliases ?? [])].map((s: string) => s.toLowerCase()))) {
+      assert.ok(!names.has(name), `${name}: ${names.get(name)} / ${p.id}`);
+      names.set(name, p.id);
+    }
+  }
+  const articles = ["h0-maerklin", "n-fleischmann", "n-minitrix"].flatMap(n => read("vehicles", n).articles);
+  const expected: [string, string, string][] = [
+    ["7560028", "de-rail:br-193", "PKP"],
+    ["738512", "de-rail:br-185-1", "BLS"],
+    ["7160020", "de-rail:br-38", "SNCB"],
+    ["12383", "de-rail:br-50", "SNCF"],
+    ["37244", "de-rail:v-60", "NSB"],
+    ["742206", "rail-plus:br-642", "ÖBB"],
+  ];
+  for (const [number, id, railway] of expected) {
+    const unit = articles.find(a => a.article === number).units[0];
+    assert.equal(unit.prototypeRef, id, number);
+    assert.deepEqual(unit.railways, [railway], number);
+    // SNCF 150 Z shares the black and red of the class 50 and inherits it
+    if (number !== "12383") assert.ok(unit.livery?.body, number);
+  }
 });

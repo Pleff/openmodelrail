@@ -30,7 +30,7 @@ test("reviewed variants retain their specific visuals in the portal", () => {
     assert.ok(p.appearance?.bodyStyle && p.livery?.body && p.silhouette?.bodyPath, p.id);
   }
   const families: [string, number, string[]][] = [
-    ["CROCODILE", 6, ["e-94-aeg", "e-94-ssw", "br-254", "rh-1020", "rh-1020-hg"]],
+    ["CROCODILE", 6, ["e-94", "e-94-aeg", "e-94-ssw", "rh-1020-hg"]],
     ["SLOPE", 6, ["v-320", "v-320-wiebe", "v-300", "cths-232-002"]],
     ["SLOPE", 4, ["v-200-vorserie", "br-221", "d-220-fer", "br-110-3", "e-10-12"]],
     ["BOX", 4, ["e-10-rheingold-1962", "br-112-1"]],
@@ -208,9 +208,9 @@ test("api index counts match repository baseline and all URLs resolve", () => {
 test("Taurus variants render with the correct number of single-arm pantographs", () => {
   const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
   const variants: [number, string[]][] = [
-    [2, ["rh-1016", "rh-1116", "br-182", "br-183", "rh-470", "es64u2"]],
-    [3, ["rh-1116-ch", "es64u2-3p"]],
-    [4, ["rh-1216", "es64u4"]],
+    [2, ["rh-1016", "br-183", "es64u2"]],
+    [3, ["es64u2-3p"]],
+    [4, ["es64u4"]],
   ];
   for (const [count, codes] of variants) {
     for (const code of codes) {
@@ -229,7 +229,7 @@ test("Taurus variants render with the correct number of single-arm pantographs",
 test("DQ-11: render historic 193 and Vectron variants with matching roofs", () => {
   const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
   const articles = catalogs("vehicles").flatMap(c => c.articles);
-  const variants = ["br-193-db", "br-193-sbb", "e-93", "rh-1293", "br-193", "rh-383", "re-475", "pkp-370", "br-193-ac", "rh-1293-a60", "br-193-hupac", "rh-471-5", "br-193-xload", "pkp-370-ic", "rh-1293-a41"];
+  const variants = ["br-193", "br-193-ac", "br-193-xload", "e-93"];
   for (const code of variants) {
     const prototype = prototypes.find(p => p.code === code);
     assert.ok(prototype?.appearance && prototype.livery?.body && prototype.silhouette?.bodyPath, code);
@@ -360,7 +360,6 @@ test("DQ-15: render the BR 44 family with matching deflectors, running gear and 
     ["de-rail:br-44-db-oel", "WITTE"],
     ["de-rail:br-44-dr", "WITTE"],
     ["de-rail:br-44-dr-oel", "WITTE"],
-    ["ch-at-rail:rh-44", "WAGNER"],
     ["ch-at-rail:rh-44-ohne-bleche", "NONE"],
     ["rail-plus:150-x", "NONE"],
   ]) {
@@ -377,7 +376,7 @@ test("DQ-15: render the BR 44 family with matching deflectors, running gear and 
       assert.equal(visual.appearance.steam?.windDeflectors, deflectors);
       assert.equal(visual.appearance.steam?.tenderStyle, id.endsWith("-wanne") ? "TUB" : "BOX");
       assert.equal(visual.appearance.wheels?.filter(w => w.driven).length, 5);
-      assert.equal(visual.livery.wheels, prototype.livery.wheels);
+      assert.equal(visual.livery.wheels, article.units[0].livery?.wheels ?? prototype.livery.wheels);
       assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, article.id);
     }
   }
@@ -640,11 +639,11 @@ test("DQ-19: BR 86 tank engines retain four coupled axles and distinct carrying 
 const br52Cases: [string, string, string][] = [
   ["39532", "52 1400", "de-rail:br-52-frostschutz"],
   ["39530", "52 1530", "de-rail:br-52"],
-  ["39533", "52 3810", "ch-at-rail:rh-52"],
+  ["39533", "52 3810", "de-rail:br-52-speichen"],
   ["39535 12325", "52 6884", "de-rail:br-52-steifrahmentender"],
   ["16521", "52 8154-8", "de-rail:br-52-80"],
   ["715213 715293", "52 2606", "de-rail:br-52"],
-  ["7160037 7170037", "150.Y.3", "rail-plus:150-y"],
+  ["7160037 7170037", "150.Y.3", "de-rail:br-52-speichen"],
   ["7160038 7170038", "52 5365", "de-rail:br-52"],
   ["715212 715292", "52.3440", "ch-at-rail:rh-52-kabinentender"],
   ["715214 715294", "52 5468-5", "de-rail:br-52-gr"],
@@ -695,8 +694,8 @@ test("DQ-20: BR 52 tender geometry, deflectors and reconstruction survive visual
   assert.equal(profile("br-52-gr").powerKw, 1192);
   assert.ok(!profile("br-52").aliases.includes("BR 52.80"));
   assert.notDeepEqual(profile("br-52-80").silhouette, profile("br-52-gr").silhouette);
-  assert.notDeepEqual(profile("rh-52").silhouette, profile("rh-52-kabinentender").silhouette);
-  assert.notDeepEqual(profile("rh-52").silhouette, profile("rh-152").silhouette);
+  assert.notDeepEqual(profile("br-52-speichen").silhouette, profile("rh-52-kabinentender").silhouette);
+  assert.notDeepEqual(profile("br-52-speichen").silhouette, profile("rh-152").silhouette);
   for (const [numbers, , id] of br52Cases) {
     const prototype = prototypes.find(p => p.id === id);
     assert.ok(prototype.appearance && prototype.livery && prototype.silhouette.bodyPath, id);
@@ -713,7 +712,7 @@ test("DQ-20: BR 52 tender geometry, deflectors and reconstruction survive visual
       assert.equal(visual.appearance.steam?.tenderStyle, unit.runningNumber === "52 6884" ? "BOX" : "TUB");
       assert.equal(visual.appearance.steam?.windDeflectors, number === "39532" ? "NONE" : "WITTE");
       if (number === "39532") assert.equal(visual.livery.body, "#373b3e");
-      if (id === "rail-plus:150-y") assert.equal(visual.livery.stripe, "#b02621");
+      if (unit.runningNumber === "150.Y.3") assert.equal(visual.livery.stripe, "#b02621");
       assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, article.id);
     }
   }

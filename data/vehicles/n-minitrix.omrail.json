@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.1",
+  "revision": "2026.12.23.3",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -8942,6 +8942,10 @@
       "maker": "Trix",
       "date": "2026-12-23",
       "url": "https://www.trix.de/de/produkte/details/article/16981"
+    },
+    "farbe-vorbild": {
+      "type": "DERIVED",
+      "title": "Schematische Farbgebung der Bahn, aus dem früheren Vorbild übernommen"
     }
   },
   "articles": [
@@ -10872,7 +10876,7 @@
           "digital": {
             "sound": "NONE"
           },
-          "prototypeRef": "rail-plus:pkp-ty5"
+          "prototypeRef": "de-rail:br-50"
         }
       ],
       "src": "minitrix-neuheiten-2011",
@@ -10903,7 +10907,7 @@
             "decoder": "PREPARED",
             "interface": "OWN"
           },
-          "prototypeRef": "rail-plus:sncf-150-z"
+          "prototypeRef": "de-rail:br-50"
         }
       ],
       "src": "minitrix-neuheiten-2011",
@@ -14166,7 +14170,7 @@
               }
             ]
           },
-          "prototypeRef": "ch-at-rail:rh-638"
+          "prototypeRef": "de-rail:br-38"
         }
       ],
       "src": "minitrix-neuheiten-2022",
@@ -28569,14 +28573,21 @@
             "decoder": "PREPARED",
             "interface": "14pol"
           },
-          "prototypeRef": "rail-plus:gc-re"
+          "prototypeRef": "de-rail:br-185-2",
+          "livery": {
+            "body": "#2f4a3c",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "label": "Green Cargo Re · schematische Grundfarben"
+          }
         }
       ],
       "src": "minitrix-neuheiten-2013",
       "prov": {
         "units[0].digital.interface": "trix-12385",
         "units[0].digital.decoder": "trix-12385",
-        "units[0].prototypeRef": "trix-produkt-12385"
+        "units[0].prototypeRef": "trix-produkt-12385",
+        "units[0].livery": "farbe-vorbild"
       },
       "docs": [
         "trix-anleitung-12385"
@@ -36099,7 +36110,7 @@
       "name": "E-Lok BR 193 Vectron (DB Cargo)",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193-db",
+          "prototypeRef": "de-rail:br-193",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -36308,7 +36319,7 @@
       "name": "Elektrolokomotive Baureihe 193",
       "units": [
         {
-          "prototypeRef": "de-rail:br-193-sbb",
+          "prototypeRef": "de-rail:br-193",
           "kind": "LOCO",
           "traction": "ELECTRIC",
           "railways": [
@@ -36473,7 +36484,15 @@
           },
           "runningNumber": "193 524-6",
           "powered": true,
-          "vmaxKmh": 160
+          "vmaxKmh": 160,
+          "livery": {
+            "body": "#25427a",
+            "secondary": "#333942",
+            "roof": "#555d65",
+            "chassis": "#2e333a",
+            "stripe": "#e73039",
+            "label": "SBB Cargo International"
+          }
         }
       ],
       "src": "minitrix-neuheiten-2023",
@@ -36484,7 +36503,8 @@
         "units[0].runningNumber": "dq11-16832",
         "units[0].prototypeRef": "dq11-16832",
         "units[0].powered": "dq11-16832",
-        "units[0].vmaxKmh": "vectron-bauart"
+        "units[0].vmaxKmh": "vectron-bauart",
+        "units[0].livery": "farbe-vorbild"
       },
       "docs": [
         "trix-anleitung-16832"
@@ -36518,7 +36538,13 @@
             ],
             "sound": "NONE"
           },
-          "prototypeRef": "ch-at-rail:re-486"
+          "prototypeRef": "rail-plus:br-186",
+          "livery": {
+            "body": "#2f5d8a",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "label": "Re 486 · schematische Grundfarben"
+          }
         }
       ],
       "src": "minitrix-neuheiten-2014",
@@ -36526,7 +36552,8 @@
         "units[0].digital.protocols": "trix-16871",
         "units[0].digital.decoder": "trix-16871",
         "units[0].vmaxKmh": "vmax-vorbild",
-        "units[0].prototypeRef": "trix-produkt-16871"
+        "units[0].prototypeRef": "trix-produkt-16871",
+        "units[0].livery": "farbe-vorbild"
       },
       "docs": [
         "trix-anleitung-16871"
@@ -38146,7 +38173,13 @@
               }
             ]
           },
-          "prototypeRef": "ch-at-rail:re-482"
+          "prototypeRef": "de-rail:br-185-1",
+          "livery": {
+            "body": "#8a2327",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "label": "Re 482 · schematische Grundfarben"
+          }
         }
       ],
       "src": "minitrix-neuheiten-2016",
@@ -38154,7 +38187,8 @@
         "units[0].digital.functions": "trix-anleitung-16903",
         "units[0].digital.decoder": "trix-16903",
         "units[0].vmaxKmh": "vmax-baureihe",
-        "units[0].prototypeRef": "trix-produkt-16903"
+        "units[0].prototypeRef": "trix-produkt-16903",
+        "units[0].livery": "farbe-vorbild"
       },
       "docs": [
         "trix-anleitung-16903"
@@ -38522,7 +38556,7 @@
             ]
           },
           "runningNumber": "470 503-3",
-          "prototypeRef": "rail-plus:rh-470",
+          "prototypeRef": "rail-plus:es64u2",
           "powered": true,
           "vmaxKmh": 230,
           "railways": [
@@ -38576,9 +38610,16 @@
             "interface": "14pol"
           },
           "runningNumber": "470 010-4",
-          "prototypeRef": "rail-plus:rh-470",
+          "prototypeRef": "rail-plus:es64u2",
           "powered": true,
-          "vmaxKmh": 230
+          "vmaxKmh": 230,
+          "livery": {
+            "body": "#224d89",
+            "roof": "#777e85",
+            "chassis": "#363b42",
+            "stripe": "#ffca36",
+            "label": "MÁV Blau"
+          }
         }
       ],
       "src": "minitrix-neuheiten-2016",
@@ -38588,7 +38629,8 @@
         "units[0].runningNumber": "taurus-16953",
         "units[0].prototypeRef": "taurus-16953",
         "units[0].powered": "taurus-16953",
-        "units[0].vmaxKmh": "taurus-vmax"
+        "units[0].vmaxKmh": "taurus-vmax",
+        "units[0].livery": "farbe-vorbild"
       },
       "docs": [
         "trix-anleitung-16953"
@@ -38618,7 +38660,7 @@
             "interface": "14pol"
           },
           "runningNumber": "470 505-8",
-          "prototypeRef": "rail-plus:rh-470",
+          "prototypeRef": "rail-plus:es64u2",
           "powered": true,
           "vmaxKmh": 230,
           "minRadiusMm": 192,
@@ -38800,9 +38842,16 @@
               }
             ]
           },
-          "prototypeRef": "de-rail:br-182",
+          "prototypeRef": "rail-plus:es64u2",
           "runningNumber": "182 007-5",
-          "powered": true
+          "powered": true,
+          "livery": {
+            "body": "#bf1e24",
+            "roof": "#7a8086",
+            "chassis": "#363b42",
+            "stripe": "#f0f2f4",
+            "label": "RAL 3020 Verkehrsrot"
+          }
         }
       ],
       "src": "minitrix-neuheiten-2017",
@@ -38812,7 +38861,8 @@
         "units[0].vmaxKmh": "taurus-vmax",
         "units[0].prototypeRef": "taurus-16957",
         "units[0].runningNumber": "taurus-16957",
-        "units[0].powered": "taurus-16957"
+        "units[0].powered": "taurus-16957",
+        "units[0].livery": "farbe-vorbild"
       },
       "docs": [
         "trix-anleitung-16957"

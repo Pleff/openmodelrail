@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.1",
+  "revision": "2026.12.23.3",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -669,6 +669,11 @@
       "title": "Wikipedia – Siemens Desiro HC, Version 272758552",
       "date": "2026-12-23",
       "url": "https://de.wikipedia.org/w/index.php?oldid=272758552"
+    },
+    "dq20-oebb": {
+      "type": "MANUFACTURER",
+      "title": "Märklin 39533 – ÖBB 52 3810",
+      "url": "https://www.modellbahnen-am-mierendorffplatz.de/service/neuheitenservice.html?file=files%2Fmam-uploads%2FNeuheiten%2F2025%2FM%C3%A4rklin+Neuheiten+2025.pdf#page=88"
     }
   },
   "prototypes": [
@@ -840,7 +845,8 @@
       "code": "br-44",
       "class": "BR 44",
       "aliases": [
-        "44"
+        "44",
+        "Rh 44 BBÖ"
       ],
       "name": "Schwere Güterzugdampflokomotive BR 44 – Regelausführung mit Wagner-Blechen",
       "kind": "LOCO",
@@ -853,10 +859,12 @@
       "builtFrom": 1926,
       "builtTo": 1949,
       "eras": [
-        "II"
+        "II",
+        "III"
       ],
       "railways": [
-        "DRG"
+        "DRG",
+        "BBÖ"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -1002,7 +1010,11 @@
         "BR 050",
         "BR 051",
         "BR 052",
-        "BR 053"
+        "BR 053",
+        "PKP Ty5",
+        "Ty5",
+        "SNCF 150 Z",
+        "150 Z"
       ],
       "name": "Güterzug-Dampflokomotive Einheitsbauart BR 50 (mit Tender)",
       "kind": "LOCO",
@@ -1022,7 +1034,9 @@
       "railways": [
         "DRG",
         "DB",
-        "DR"
+        "DR",
+        "PKP",
+        "SNCF"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -1156,7 +1170,8 @@
         ]
       },
       "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "note": "Auch PKP Ty5 und SNCF 150 Z."
     },
     {
       "id": "de-rail:br-52",
@@ -1315,6 +1330,162 @@
       "src": "dq20-basis",
       "certainty": "CONFIRMED",
       "note": "Grunddaten der deutschen Kriegsserie. Leistungs- und Masseangaben beziehen sich auf die Lok ohne Tender."
+    },
+    {
+      "id": "de-rail:br-52-speichen",
+      "code": "br-52-speichen",
+      "class": "BR 52 (Speichenvorlauf)",
+      "aliases": [
+        "Rh 52",
+        "ÖBB 52",
+        "SNCF 150 Y",
+        "150.Y"
+      ],
+      "name": "BR 52 mit Wannentender und Speichenrädern im Vorlauf",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'E h2",
+      "lengthMm": 22975,
+      "vmaxKmh": 80,
+      "powerKw": 1192,
+      "weightTonnes": 84,
+      "eras": [
+        "III"
+      ],
+      "railways": [
+        "ÖBB",
+        "SNCF"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3100,
+        "heightMm": 4400,
+        "steam": {
+          "boilerDiameterMm": 1700,
+          "boilerCenterHeightMm": 2950,
+          "windDeflectors": "WITTE",
+          "domes": 2,
+          "tenderStyle": "TUB",
+          "locoFraction": 0.592
+        },
+        "wheels": [
+          {
+            "pos": 0.085745,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.198912,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.270729,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.342546,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.414363,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.486181,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.65593,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.734276,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.834385,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.912731,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#17191d",
+        "wheels": "#b02621",
+        "label": "ÖBB Schwarz mit roten Rädern"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 V24 H22 V14 H28 V24 H45 V22 A5 5 0 0 1 55 22 V24 H69 V22 A5 5 0 0 1 79 22 V24 H92 V14 H115 V44 Z M120 35 V21 H149 V26 H186 V35 Q186 44 177 44 H129 Q120 44 120 35 Z",
+        "detailPaths": [
+          "M96 18 H109 V28 H96 Z M14 41 H115 M120 41 H186 M9 42 H14 M186 42 H191",
+          "M16 21 H34 L36 32 H16 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 24.61,
+            "r": 3.37
+          },
+          {
+            "cx": 45.2,
+            "r": 5.55
+          },
+          {
+            "cx": 58.27,
+            "r": 5.55
+          },
+          {
+            "cx": 71.34,
+            "r": 5.55
+          },
+          {
+            "cx": 84.41,
+            "r": 5.55
+          },
+          {
+            "cx": 97.48,
+            "r": 5.55
+          },
+          {
+            "cx": 128.38,
+            "r": 3.96
+          },
+          {
+            "cx": 142.64,
+            "r": 3.96
+          },
+          {
+            "cx": 160.86,
+            "r": 3.96
+          },
+          {
+            "cx": 175.12,
+            "r": 3.96
+          }
+        ]
+      },
+      "src": "dq20-oebb",
+      "certainty": "CONFIRMED",
+      "note": "Wie BR 52 mit Wannentender und Witte-Blechen, aber mit Speichenrädern im Vorlauf. ÖBB-Reihe 52 (52 3810) und SNCF 150 Y (150 Y 3)."
     },
     {
       "id": "de-rail:br-52-frostschutz",
@@ -3112,7 +3283,7 @@
       "vmaxKmh": 200,
       "powerKw": 5600,
       "weightTonnes": 84,
-      "builtFrom": 1979,
+      "builtFrom": 1987,
       "builtTo": 1989,
       "eras": [
         "IV",
@@ -3222,7 +3393,8 @@
         ]
       },
       "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "note": "Serienausführung 120.1. Baujahre 1987 bis 1989 laut Wikipedia, DB-Baureihe 120, Version 272471204. Vorserie siehe BR 120.0."
     },
     {
       "id": "de-rail:br-140",
@@ -3356,132 +3528,6 @@
       "note": "Die E 40.11 mit elektrischer Widerstandsbremse wurde ab 1968 als Baureihe 139 geführt und ist separat erfasst."
     },
     {
-      "id": "de-rail:br-185",
-      "code": "br-185",
-      "class": "BR 185",
-      "aliases": [
-        "TRAXX",
-        "BR 146"
-      ],
-      "name": "Mehrsystem-Elektrolokomotive Bombardier TRAXX (BR 185)",
-      "kind": "LOCO",
-      "traction": "ELECTRIC",
-      "axleFormula": "Bo'Bo'",
-      "lengthMm": 18900,
-      "vmaxKmh": 140,
-      "powerKw": 5600,
-      "weightTonnes": 84,
-      "builtFrom": 2000,
-      "builtTo": 2012,
-      "eras": [
-        "V",
-        "VI"
-      ],
-      "railways": [
-        "DB AG",
-        "SBB",
-        "ÖBB"
-      ],
-      "appearance": {
-        "bodyStyle": "MODERN",
-        "widthMm": 2978,
-        "heightMm": 4280,
-        "frontSlope": 0.07,
-        "pantographs": [
-          0.28,
-          0.72
-        ],
-        "pantographStyle": "SINGLE_ARM",
-        "windows": [
-          [
-            0.08,
-            0.14
-          ],
-          [
-            0.86,
-            0.92
-          ]
-        ],
-        "louvres": [
-          [
-            0.28,
-            0.42
-          ],
-          [
-            0.58,
-            0.72
-          ]
-        ],
-        "bogies": [
-          [
-            0.14,
-            0.34
-          ],
-          [
-            0.66,
-            0.86
-          ]
-        ],
-        "wheels": [
-          {
-            "pos": 0.168,
-            "diameterMm": 1250
-          },
-          {
-            "pos": 0.312,
-            "diameterMm": 1250
-          },
-          {
-            "pos": 0.688,
-            "diameterMm": 1250
-          },
-          {
-            "pos": 0.832,
-            "diameterMm": 1250
-          }
-        ]
-      },
-      "livery": {
-        "body": "#bf1e24",
-        "roof": "#7a8086",
-        "chassis": "#363b42",
-        "stripe": "#f0f2f4",
-        "label": "RAL 3020 Verkehrsrot"
-      },
-      "silhouette": {
-        "viewBox": "0 0 200 60",
-        "bodyPath": "M 18 44 L 22 20 L 178 20 L 182 44 Z",
-        "detailPaths": [
-          "M 42 20 L 54 10 L 62 10 L 50 20",
-          "M 76 20 L 88 10 L 96 10 L 84 20",
-          "M 158 20 L 146 10 L 138 10 L 150 20",
-          "M 26 24 L 44 24 L 44 31 L 26 31 Z",
-          "M 156 24 L 174 24 L 174 31 L 156 31 Z",
-          "M 12 42 L 18 42 M 182 42 L 188 42"
-        ],
-        "wheels": [
-          {
-            "cx": 46,
-            "r": 5.2
-          },
-          {
-            "cx": 66,
-            "r": 5.2
-          },
-          {
-            "cx": 134,
-            "r": 5.2
-          },
-          {
-            "cx": 154,
-            "r": 5.2
-          }
-        ]
-      },
-      "src": "ref-facts",
-      "certainty": "CONFIRMED"
-    },
-    {
       "id": "de-rail:br-193",
       "code": "br-193",
       "class": "BR 193",
@@ -3493,7 +3539,15 @@
       "powerKw": 6400,
       "aliases": [
         "Vectron",
-        "BR 193 MS"
+        "BR 193 MS",
+        "ÖBB 1293",
+        "Rh 1293",
+        "ČD Cargo 383",
+        "GYSEV 471.5",
+        "BLS Re 475",
+        "Re 475",
+        "PKP 370",
+        "EU46"
       ],
       "builtFrom": 2010,
       "eras": [
@@ -3511,7 +3565,15 @@
         "Rail Force One",
         "Raillogix",
         "SBB Cargo International",
-        "Mercitalia Rail"
+        "Mercitalia Rail",
+        "DB AG",
+        "HUPAC",
+        "BLS Cargo",
+        "ÖBB",
+        "CD Cargo",
+        "GYSEV",
+        "PKP Cargo",
+        "PKP Intercity"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -3615,7 +3677,7 @@
         ]
       },
       "src": "vectron-br-193",
-      "note": "Mehrsystemausführung für Wechsel- und Gleichspannung. Länderpakete und Zulassung für 160 oder 200 km/h unterscheiden sich. Die Leistung bezieht sich auf Wechselspannung."
+      "note": "Mehrsystemausführung für Wechsel- und Gleichspannung, unabhängig vom Betreiber. Länderpakete und Zulassung für 160 oder 200 km/h unterscheiden sich und stehen am Artikel. 6.400 kW unter Wechselspannung, 6.000 kW unter Gleichspannung (ÖBB 1293). 90 t belegt für ÖBB 1293 und SBB Cargo International. PKP Cargo führt die Loks als EU46, die Fahrzeugnummer enthält 370. Ausführungen mit XLoad und reine Wechselstromloks stehen getrennt."
     },
     {
       "id": "de-rail:e-94",
@@ -3623,7 +3685,10 @@
       "class": "E 94 / DB 194 (Ursprungsbauart)",
       "aliases": [
         "E 94",
-        "BR 194"
+        "BR 194",
+        "BR 254",
+        "DR 254",
+        "ÖBB 1020.01–44 Ursprung"
       ],
       "name": "Schwere Güterzug-Elektrolokomotive E 94 („Deutsches Krokodil“)",
       "kind": "LOCO",
@@ -3640,7 +3705,9 @@
       ],
       "railways": [
         "DRB",
-        "DB"
+        "DB",
+        "DR",
+        "ÖBB"
       ],
       "appearance": {
         "bodyStyle": "CROCODILE",
@@ -3759,7 +3826,7 @@
         ]
       },
       "src": "e94-db",
-      "note": "Ursprungsbauart vor der Umzeichnung bei der DR und vor österreichischen Umbauten. DB-Nachbauten ab 178 separat erfasst."
+      "note": "Ursprungsbauart, auch bei der DR (254 ab 1970, 3.000 kW Dauerleistung nach TEV) und als ÖBB 1020.01 bis 44 vor der Grundüberholung. DB-Nachbauten ab 178 und die umgebauten ÖBB-Loks stehen getrennt."
     },
     {
       "id": "de-rail:e-94-aeg",
@@ -4002,148 +4069,6 @@
         "chassis": "#262a30",
         "stripe": "#b9bec4",
         "label": "RAL 6007 Flaschengrün"
-      },
-      "silhouette": {
-        "viewBox": "0 0 200 60",
-        "bodyPath": "M 18 44 L 18 32 L 58 29 L 58 19 L 142 19 L 142 29 L 182 32 L 182 44 Z",
-        "detailPaths": [
-          "M 66 19 L 78 10 L 90 19 M 72 10 L 84 10",
-          "M 110 19 L 122 10 L 134 19 M 116 10 L 128 10",
-          "M 64 24 L 78 24 L 78 30 L 64 30 Z",
-          "M 122 24 L 136 24 L 136 30 L 122 30 Z",
-          "M 12 42 L 18 42 M 182 42 L 188 42"
-        ],
-        "wheels": [
-          {
-            "cx": 36,
-            "r": 5
-          },
-          {
-            "cx": 52,
-            "r": 5
-          },
-          {
-            "cx": 68,
-            "r": 5
-          },
-          {
-            "cx": 132,
-            "r": 5
-          },
-          {
-            "cx": 148,
-            "r": 5
-          },
-          {
-            "cx": 164,
-            "r": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": "de-rail:br-254",
-      "code": "br-254",
-      "class": "DR BR 254",
-      "aliases": [
-        "BR 254",
-        "DR 254"
-      ],
-      "name": "Reichsbahn-Elektrolokomotive 254 nach Umzeichnung der E 94",
-      "kind": "LOCO",
-      "traction": "ELECTRIC",
-      "axleFormula": "Co'Co'",
-      "lengthMm": 18600,
-      "vmaxKmh": 90,
-      "weightTonnes": 118.5,
-      "railways": [
-        "DR"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "powerKw": 3000,
-      "src": "e94-dr",
-      "note": "Betriebszustand ab 1970. Aus der E 94 hervorgegangen. Leistung als Dauerleistung nach TEV.",
-      "appearance": {
-        "bodyStyle": "CROCODILE",
-        "widthMm": 3050,
-        "heightMm": 4450,
-        "pantographs": [
-          0.38,
-          0.62
-        ],
-        "pantographStyle": "DIAMOND",
-        "windows": [
-          [
-            0.31,
-            0.38
-          ],
-          [
-            0.62,
-            0.69
-          ]
-        ],
-        "louvres": [
-          [
-            0.07,
-            0.24
-          ],
-          [
-            0.76,
-            0.93
-          ]
-        ],
-        "bogies": [
-          [
-            0.08,
-            0.4
-          ],
-          [
-            0.6,
-            0.92
-          ]
-        ],
-        "wheels": [
-          {
-            "pos": 0.13,
-            "diameterMm": 1250,
-            "spokes": true
-          },
-          {
-            "pos": 0.24,
-            "diameterMm": 1250,
-            "spokes": true
-          },
-          {
-            "pos": 0.35,
-            "diameterMm": 1250,
-            "spokes": true
-          },
-          {
-            "pos": 0.65,
-            "diameterMm": 1250,
-            "spokes": true
-          },
-          {
-            "pos": 0.76,
-            "diameterMm": 1250,
-            "spokes": true
-          },
-          {
-            "pos": 0.87,
-            "diameterMm": 1250,
-            "spokes": true
-          }
-        ]
-      },
-      "livery": {
-        "body": "#294734",
-        "roof": "#757a80",
-        "chassis": "#822e2e",
-        "stripe": "#b9bec4",
-        "label": "DR Grün mit rotem Fahrwerk",
-        "wheels": "#a4312a"
       },
       "silhouette": {
         "viewBox": "0 0 200 60",
@@ -5011,7 +4936,9 @@
         "BR 261",
         "BR 360",
         "BR 362",
-        "BR 363"
+        "BR 363",
+        "NSB Di 5",
+        "Di 5"
       ],
       "name": "Rangier-Diesellokomotive V 60 / BR 260",
       "kind": "LOCO",
@@ -5031,7 +4958,8 @@
       ],
       "railways": [
         "DB",
-        "DB AG"
+        "DB AG",
+        "NSB"
       ],
       "appearance": {
         "bodyStyle": "CENTER_CAB",
@@ -5101,7 +5029,8 @@
         ]
       },
       "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "note": "Auch NSB Di 5, von der DB übernommen."
     },
     {
       "id": "de-rail:br-601",
@@ -5959,7 +5888,11 @@
       "aliases": [
         "P 8",
         "BR 38",
-        "BR 038"
+        "BR 038",
+        "Rh 638",
+        "ÖBB 638",
+        "SNCB 64",
+        "NMBS 64"
       ],
       "name": "Preußische Personenzug-Dampflokomotive P 8 / BR 38.10–40",
       "kind": "LOCO",
@@ -5981,7 +5914,9 @@
         "K.P.E.V.",
         "DRG",
         "DB",
-        "DR"
+        "DR",
+        "ÖBB",
+        "SNCB"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -6103,7 +6038,8 @@
         ]
       },
       "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "note": "Auch ÖBB 638 und SNCB-Reihe 64. Spätere Umbauten einzelner Bahnen sind nicht abgebildet."
     },
     {
       "id": "de-rail:br-41",
@@ -6389,7 +6325,9 @@
       "aliases": [
         "T 18",
         "BR 78",
-        "BR 078"
+        "BR 078",
+        "SNCF 232 TC",
+        "232 TC"
       ],
       "name": "Preußische Tenderlokomotive T 18 / BR 78",
       "kind": "LOCO",
@@ -6411,7 +6349,8 @@
         "K.P.E.V.",
         "DRG",
         "DB",
-        "DR"
+        "DR",
+        "SNCF"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TANK",
@@ -6515,7 +6454,8 @@
         ]
       },
       "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "note": "Auch SNCF 232 TC."
     },
     {
       "id": "de-rail:br-89",
@@ -6621,7 +6561,9 @@
       "aliases": [
         "T 13",
         "BR 92",
-        "BR 92.5"
+        "BR 92.5",
+        "Rh 792",
+        "ÖBB 792"
       ],
       "name": "Preußische Güterzug-Tenderlokomotive T 13 / BR 92.5–10",
       "kind": "LOCO",
@@ -6643,7 +6585,8 @@
         "K.P.E.V.",
         "DRG",
         "DB",
-        "DR"
+        "DR",
+        "ÖBB"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TANK",
@@ -6720,7 +6663,8 @@
         ]
       },
       "src": "ref-facts",
-      "certainty": "CONFIRMED"
+      "certainty": "CONFIRMED",
+      "note": "Auch ÖBB 792."
     },
     {
       "id": "de-rail:br-101",
@@ -7944,8 +7888,7 @@
       "aliases": [
         "V 90",
         "BR 290",
-        "BR 294",
-        "BR 295"
+        "BR 294"
       ],
       "name": "Schwere Rangier-Diesellokomotive V 90 / BR 290",
       "kind": "LOCO",
@@ -10508,126 +10451,6 @@
       }
     },
     {
-      "id": "de-rail:br-182",
-      "code": "br-182",
-      "class": "BR 182",
-      "name": "Siemens ES64U2 – BR 182",
-      "kind": "LOCO",
-      "traction": "ELECTRIC",
-      "axleFormula": "Bo'Bo'",
-      "lengthMm": 19280,
-      "vmaxKmh": 230,
-      "powerKw": 6400,
-      "weightTonnes": 86,
-      "builtFrom": 2000,
-      "eras": [
-        "V",
-        "VI"
-      ],
-      "railways": [
-        "DB AG"
-      ],
-      "appearance": {
-        "bodyStyle": "MODERN",
-        "widthMm": 3000,
-        "heightMm": 4330,
-        "frontSlope": 0.09,
-        "splitHeight": 0.14,
-        "pantographs": [
-          0.28,
-          0.72
-        ],
-        "pantographStyle": "SINGLE_ARM",
-        "windows": [
-          [
-            0.09,
-            0.15
-          ],
-          [
-            0.85,
-            0.91
-          ]
-        ],
-        "louvres": [
-          [
-            0.26,
-            0.4
-          ],
-          [
-            0.6,
-            0.74
-          ]
-        ],
-        "bogies": [
-          [
-            0.14,
-            0.34
-          ],
-          [
-            0.66,
-            0.86
-          ]
-        ],
-        "wheels": [
-          {
-            "pos": 0.168,
-            "diameterMm": 1150
-          },
-          {
-            "pos": 0.312,
-            "diameterMm": 1150
-          },
-          {
-            "pos": 0.688,
-            "diameterMm": 1150
-          },
-          {
-            "pos": 0.832,
-            "diameterMm": 1150
-          }
-        ]
-      },
-      "livery": {
-        "body": "#bf1e24",
-        "roof": "#7a8086",
-        "chassis": "#363b42",
-        "stripe": "#f0f2f4",
-        "label": "RAL 3020 Verkehrsrot"
-      },
-      "silhouette": {
-        "viewBox": "0 0 200 60",
-        "bodyPath": "M 16 44 Q 18 24 42 18 L 158 18 Q 182 24 184 44 Z",
-        "detailPaths": [
-          "M 46 18 L 58 9 L 66 9 L 54 18",
-          "M 154 18 L 142 9 L 134 9 L 146 18",
-          "M 30 25 L 48 22 L 52 29 L 30 29 Z",
-          "M 170 25 L 152 22 L 148 29 L 170 29 Z",
-          "M 58 28 L 142 28",
-          "M 10 42 L 16 42 M 184 42 L 190 42"
-        ],
-        "wheels": [
-          {
-            "cx": 46,
-            "r": 5.2
-          },
-          {
-            "cx": 66,
-            "r": 5.2
-          },
-          {
-            "cx": 134,
-            "r": 5.2
-          },
-          {
-            "cx": 154,
-            "r": 5.2
-          }
-        ]
-      },
-      "src": "bahn-galerie-182",
-      "note": "DB-Serie 182 001–025 für 15 und 25 kV Wechselspannung. Mietlokomotiven der Nummerngruppe 182.5 separat."
-    },
-    {
       "id": "de-rail:br-183",
       "code": "br-183",
       "class": "BR 183",
@@ -10741,127 +10564,6 @@
       },
       "src": "alex-183",
       "note": "Einsystemausführung für 15 kV Wechselspannung. Die Form des Minitrix-Modells ist vereinfacht."
-    },
-    {
-      "id": "de-rail:br-193-db",
-      "code": "br-193-db",
-      "class": "BR 193 DB Cargo",
-      "name": "Siemens Vectron MS – BR 193 DB Cargo",
-      "kind": "LOCO",
-      "traction": "ELECTRIC",
-      "axleFormula": "Bo'Bo'",
-      "lengthMm": 18980,
-      "vmaxKmh": 160,
-      "powerKw": 6400,
-      "eras": [
-        "VI"
-      ],
-      "railways": [
-        "DB AG"
-      ],
-      "appearance": {
-        "bodyStyle": "MODERN",
-        "widthMm": 3014,
-        "heightMm": 4248,
-        "frontSlope": 0.08,
-        "splitHeight": 0.18,
-        "pantographs": [
-          0.24,
-          0.38,
-          0.62,
-          0.76
-        ],
-        "pantographStyle": "SINGLE_ARM",
-        "windows": [
-          [
-            0.09,
-            0.15
-          ],
-          [
-            0.85,
-            0.91
-          ]
-        ],
-        "louvres": [
-          [
-            0.3,
-            0.43
-          ],
-          [
-            0.57,
-            0.7
-          ]
-        ],
-        "bogies": [
-          [
-            0.14,
-            0.34
-          ],
-          [
-            0.66,
-            0.86
-          ]
-        ],
-        "wheels": [
-          {
-            "pos": 0.168,
-            "diameterMm": 1250
-          },
-          {
-            "pos": 0.312,
-            "diameterMm": 1250
-          },
-          {
-            "pos": 0.688,
-            "diameterMm": 1250
-          },
-          {
-            "pos": 0.832,
-            "diameterMm": 1250
-          }
-        ]
-      },
-      "livery": {
-        "body": "#be2028",
-        "secondary": "#333942",
-        "roof": "#555d65",
-        "chassis": "#2e333a",
-        "stripe": "#e9ebed",
-        "label": "Verkehrsrot"
-      },
-      "silhouette": {
-        "viewBox": "0 0 200 60",
-        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
-        "detailPaths": [
-          "M 40 17 L 54 9 L 62 9 L 50 17",
-          "M 67 17 L 81 9 L 89 9 L 77 17",
-          "M 133 17 L 119 9 L 111 9 L 123 17",
-          "M 160 17 L 146 9 L 138 9 L 150 17",
-          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
-          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
-          "M 11 42 L 16 42 M 184 42 L 189 42"
-        ],
-        "wheels": [
-          {
-            "cx": 46,
-            "r": 5.2
-          },
-          {
-            "cx": 66,
-            "r": 5.2
-          },
-          {
-            "cx": 134,
-            "r": 5.2
-          },
-          {
-            "cx": 154,
-            "r": 5.2
-          }
-        ]
-      },
-      "src": "vectron-br-193-db",
-      "note": "Mehrsystem-Güterlok der DB-Cargo-Beschaffung für den internationalen Verkehr."
     },
     {
       "id": "de-rail:br-193-ac",
@@ -10983,144 +10685,22 @@
       "note": "Wechselstromausführung für die Schweiz, Deutschland und Österreich. Zwei Stromabnehmer. Nummerngruppe 193 051–085."
     },
     {
-      "id": "de-rail:br-193-sbb",
-      "code": "br-193-sbb",
-      "class": "BR 193 SBB Cargo International",
-      "name": "Siemens Vectron MS – BR 193 SBB Cargo International",
-      "kind": "LOCO",
-      "traction": "ELECTRIC",
-      "axleFormula": "Bo'Bo'",
-      "lengthMm": 18980,
-      "vmaxKmh": 160,
-      "powerKw": 6400,
-      "weightTonnes": 90,
-      "eras": [
-        "VI"
-      ],
-      "railways": [
-        "SBB Cargo International"
-      ],
-      "appearance": {
-        "bodyStyle": "MODERN",
-        "widthMm": 3014,
-        "heightMm": 4248,
-        "frontSlope": 0.08,
-        "splitHeight": 0.18,
-        "pantographs": [
-          0.24,
-          0.38,
-          0.62,
-          0.76
-        ],
-        "pantographStyle": "SINGLE_ARM",
-        "windows": [
-          [
-            0.09,
-            0.15
-          ],
-          [
-            0.85,
-            0.91
-          ]
-        ],
-        "louvres": [
-          [
-            0.3,
-            0.43
-          ],
-          [
-            0.57,
-            0.7
-          ]
-        ],
-        "bogies": [
-          [
-            0.14,
-            0.34
-          ],
-          [
-            0.66,
-            0.86
-          ]
-        ],
-        "wheels": [
-          {
-            "pos": 0.168,
-            "diameterMm": 1250
-          },
-          {
-            "pos": 0.312,
-            "diameterMm": 1250
-          },
-          {
-            "pos": 0.688,
-            "diameterMm": 1250
-          },
-          {
-            "pos": 0.832,
-            "diameterMm": 1250
-          }
-        ]
-      },
-      "livery": {
-        "body": "#25427a",
-        "secondary": "#333942",
-        "roof": "#555d65",
-        "chassis": "#2e333a",
-        "stripe": "#e73039",
-        "label": "SBB Cargo International"
-      },
-      "silhouette": {
-        "viewBox": "0 0 200 60",
-        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
-        "detailPaths": [
-          "M 40 17 L 54 9 L 62 9 L 50 17",
-          "M 67 17 L 81 9 L 89 9 L 77 17",
-          "M 133 17 L 119 9 L 111 9 L 123 17",
-          "M 160 17 L 146 9 L 138 9 L 150 17",
-          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
-          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
-          "M 11 42 L 16 42 M 184 42 L 189 42"
-        ],
-        "wheels": [
-          {
-            "cx": 46,
-            "r": 5.2
-          },
-          {
-            "cx": 66,
-            "r": 5.2
-          },
-          {
-            "cx": 134,
-            "r": 5.2
-          },
-          {
-            "cx": 154,
-            "r": 5.2
-          }
-        ]
-      },
-      "src": "vectron-br-193-sbb",
-      "note": "Mehrsystem-Güterloks mit Italienzulassung. Länderpakete je nach Los, darunter D/A/CH/I/NL bei 193 516–535."
-    },
-    {
       "id": "de-rail:br-193-xload",
       "code": "br-193-xload",
-      "class": "BR 193 SBB XLoad",
-      "name": "Siemens Vectron MS – BR 193 SBB XLoad",
+      "class": "BR 193 XLoad",
+      "name": "Siemens Vectron MS mit XLoad",
       "kind": "LOCO",
       "traction": "ELECTRIC",
       "axleFormula": "Bo'Bo'",
       "lengthMm": 18980,
-      "vmaxKmh": 160,
       "powerKw": 6400,
       "builtFrom": 2024,
       "eras": [
         "VI"
       ],
       "railways": [
-        "SBB Cargo International"
+        "SBB Cargo International",
+        "ÖBB"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -11224,130 +10804,7 @@
         ]
       },
       "src": "vectron-br-193-xload",
-      "note": "Mehrsystemausführung mit XLoad für den alpenquerenden Güterverkehr. Zur 193 451–460 kommen Fahrzeuge mit der Ziffernfolge 7193."
-    },
-    {
-      "id": "de-rail:br-193-hupac",
-      "code": "br-193-hupac",
-      "class": "BR 193 Hupac",
-      "name": "Siemens Vectron MS – BR 193 Hupac",
-      "kind": "LOCO",
-      "traction": "ELECTRIC",
-      "axleFormula": "Bo'Bo'",
-      "lengthMm": 18980,
-      "vmaxKmh": 160,
-      "powerKw": 6400,
-      "eras": [
-        "VI"
-      ],
-      "railways": [
-        "HUPAC",
-        "BLS Cargo",
-        "SBB Cargo International"
-      ],
-      "appearance": {
-        "bodyStyle": "MODERN",
-        "widthMm": 3014,
-        "heightMm": 4248,
-        "frontSlope": 0.08,
-        "splitHeight": 0.18,
-        "pantographs": [
-          0.24,
-          0.38,
-          0.62,
-          0.76
-        ],
-        "pantographStyle": "SINGLE_ARM",
-        "windows": [
-          [
-            0.09,
-            0.15
-          ],
-          [
-            0.85,
-            0.91
-          ]
-        ],
-        "louvres": [
-          [
-            0.3,
-            0.43
-          ],
-          [
-            0.57,
-            0.7
-          ]
-        ],
-        "bogies": [
-          [
-            0.14,
-            0.34
-          ],
-          [
-            0.66,
-            0.86
-          ]
-        ],
-        "wheels": [
-          {
-            "pos": 0.168,
-            "diameterMm": 1250
-          },
-          {
-            "pos": 0.312,
-            "diameterMm": 1250
-          },
-          {
-            "pos": 0.688,
-            "diameterMm": 1250
-          },
-          {
-            "pos": 0.832,
-            "diameterMm": 1250
-          }
-        ]
-      },
-      "livery": {
-        "body": "#25487b",
-        "secondary": "#333942",
-        "roof": "#555d65",
-        "chassis": "#2e333a",
-        "stripe": "#e9ebed",
-        "label": "Hupac Blau"
-      },
-      "silhouette": {
-        "viewBox": "0 0 200 60",
-        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
-        "detailPaths": [
-          "M 40 17 L 54 9 L 62 9 L 50 17",
-          "M 67 17 L 81 9 L 89 9 L 77 17",
-          "M 133 17 L 119 9 L 111 9 L 123 17",
-          "M 160 17 L 146 9 L 138 9 L 150 17",
-          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
-          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
-          "M 11 42 L 16 42 M 184 42 L 189 42"
-        ],
-        "wheels": [
-          {
-            "cx": 46,
-            "r": 5.2
-          },
-          {
-            "cx": 66,
-            "r": 5.2
-          },
-          {
-            "cx": 134,
-            "r": 5.2
-          },
-          {
-            "cx": 154,
-            "r": 5.2
-          }
-        ]
-      },
-      "src": "vectron-br-193-hupac",
-      "note": "193 490–497 mit Mehrsystemausrüstung für den alpenquerenden Verkehr. Vermietung unter anderem an BLS Cargo."
+      "note": "Mehrsystemausführung mit XLoad für den alpenquerenden Güterverkehr. SBB Cargo International 193 451–460 mit 160 km/h, ÖBB 1293 157–172 (A41) mit 200 km/h Bauartgeschwindigkeit."
     },
     {
       "id": "de-rail:v-160-lollo",
@@ -17071,7 +16528,10 @@
       "aliases": [
         "G 8.1",
         "BR 55.25",
-        "BR 055"
+        "BR 055",
+        "SNCB 81",
+        "NMBS 81",
+        "FS 460"
       ],
       "name": "Preußische G 8.1, spätere BR 55.25–56",
       "kind": "LOCO",
@@ -17093,7 +16553,9 @@
         "K.P.E.V.",
         "DRG",
         "DB",
-        "DR"
+        "DR",
+        "SNCB",
+        "FS"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -17193,7 +16655,8 @@
           }
         ]
       },
-      "src": "wp-preussische-g-8-1"
+      "src": "wp-preussische-g-8-1",
+      "note": "Auch SNCB-Reihe 81 und FS-Reihe 460."
     },
     {
       "id": "de-rail:br-54-15",
@@ -20700,7 +20163,9 @@
       "class": "BR 185.1",
       "aliases": [
         "BR 185.0",
-        "TRAXX F140 AC1"
+        "TRAXX F140 AC1",
+        "Re 482",
+        "Re 485"
       ],
       "name": "Bombardier TRAXX F140 AC1",
       "kind": "LOCO",
@@ -20715,7 +20180,9 @@
         "VI"
       ],
       "railways": [
-        "DB AG"
+        "DB AG",
+        "SBB",
+        "BLS"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -20812,14 +20279,17 @@
           }
         ]
       },
-      "src": "wp-bombardier-traxx"
+      "src": "wp-bombardier-traxx",
+      "note": "Auch SBB Cargo Re 482 (000 bis 034) und BLS Re 485 (001 bis 020). Länderpakete unterscheiden sich."
     },
     {
       "id": "de-rail:br-185-2",
       "code": "br-185-2",
       "class": "BR 185.2",
       "aliases": [
-        "TRAXX F140 AC2"
+        "TRAXX F140 AC2",
+        "Green Cargo Re",
+        "Re 14"
       ],
       "name": "Bombardier TRAXX F140 AC2",
       "kind": "LOCO",
@@ -20833,7 +20303,8 @@
         "VI"
       ],
       "railways": [
-        "DB AG"
+        "DB AG",
+        "Green Cargo"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -20930,7 +20401,8 @@
           }
         ]
       },
-      "src": "wp-bombardier-traxx"
+      "src": "wp-bombardier-traxx",
+      "note": "Auch Green Cargo Re. Mietloks der Nummerngruppe 185 561 bis 717 gehören ebenfalls zu dieser Bauform."
     },
     {
       "id": "de-rail:br-146-5",
@@ -21979,7 +21451,8 @@
       "code": "v-90-291",
       "class": "BR 291",
       "aliases": [
-        "V 90 P"
+        "V 90 P",
+        "BR 295"
       ],
       "name": "Rangierlokomotive BR 291 mit Achtzylinder-Reihenmotor",
       "kind": "LOCO",

@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.7",
+  "revision": "2026.12.23.8",
   "kind": "prototype-catalog",
   "id": "rail-plus",
   "name": "Baureihen aus den Fahrzeugkatalogen – Ergänzungen",
@@ -733,6 +733,36 @@
       "title": "Wikipedia – FS ALn 442/448, Version 245156455",
       "date": "2026-12-23",
       "url": "https://de.wikipedia.org/w/index.php?oldid=245156455"
+    },
+    "wp-fs-e-656": {
+      "type": "OTHER",
+      "title": "Wikipedia – FS E.656, Version 271690370",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271690370"
+    },
+    "wp-fs-e-412": {
+      "type": "OTHER",
+      "title": "Wikipedia – FS E.412, Version 267903608",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=267903608"
+    },
+    "wp-fr-bb-9300": {
+      "type": "OTHER",
+      "title": "Wikipedia – BB 9300, Version 240760258",
+      "date": "2026-12-23",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=240760258"
+    },
+    "wp-fr-a1aa1a-68000": {
+      "type": "OTHER",
+      "title": "Wikipedia – A1AA1A 68000, Version 242417052",
+      "date": "2026-12-23",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=242417052"
+    },
+    "wp-fr-cc-72100": {
+      "type": "OTHER",
+      "title": "Wikipedia – CC 72100, Version 234529192",
+      "date": "2026-12-23",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=234529192"
     }
   },
   "prototypes": [
@@ -1393,7 +1423,10 @@
         "NS",
         "BLS",
         "SNCB",
-        "LTE"
+        "LTE",
+        "SBB Cargo International",
+        "METRANS",
+        "Lokomotion"
       ],
       "aliases": [
         "Re 486",
@@ -2381,7 +2414,9 @@
       "railways": [
         "NS",
         "Rail Force One",
-        "DB AG"
+        "DB AG",
+        "RAILLOGIX",
+        "Railexperts"
       ]
     },
     {
@@ -3103,7 +3138,10 @@
         "ÖBB",
         "WLE",
         "SETG",
-        "Beacon Rail"
+        "Beacon Rail",
+        "Adria Transport",
+        "METRANS",
+        "RailAdventure"
       ]
     },
     {
@@ -4304,7 +4342,8 @@
         "DB AG",
         "MAV",
         "GYSEV",
-        "DB Systemtechnik"
+        "DB Systemtechnik",
+        "HUPAC"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -4556,7 +4595,7 @@
       "lengthMm": 19580,
       "vmaxKmh": 230,
       "railways": [
-        "CD",
+        "ČD",
         "RAILADVENTURE",
         "ÖBB",
         "PKP Intercity"
@@ -8493,7 +8532,8 @@
         "GYSEV",
         "PTKiGK",
         "RZD",
-        "LOTOS"
+        "LOTOS",
+        "MAV-START"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -12105,7 +12145,8 @@
         "Green Cargo",
         "NRFAB",
         "STAB",
-        "Grenland Rail"
+        "Grenland Rail",
+        "ITAB"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -12224,7 +12265,8 @@
         "VI"
       ],
       "railways": [
-        "NS"
+        "NS",
+        "KAREL"
       ],
       "appearance": {
         "bodyStyle": "STREAMLINED",
@@ -12383,7 +12425,9 @@
       ],
       "railways": [
         "ČSD",
-        "ČD"
+        "ČD",
+        "ČD Cargo",
+        "ŽSSK Cargo"
       ],
       "appearance": {
         "bodyStyle": "CENTER_CAB",
@@ -13617,12 +13661,14 @@
       "eras": [
         "III",
         "IV",
+        "V",
         "VI"
       ],
       "railways": [
         "ÖBB",
         "DB AG",
-        "RTS"
+        "RTS",
+        "PKP"
       ],
       "appearance": {
         "bodyStyle": "SHUNTER",
@@ -16236,6 +16282,772 @@
       },
       "src": "wp-fs-aln-442-448",
       "note": "Umbau der ALn 442 bis 1979 zur ALn 460 ohne Küche und Zollabteil. Baujahre der Ursprungsfahrzeuge, Werte für den zweiteiligen Zug."
+    },
+    {
+      "id": "rail-plus:fs-e656",
+      "code": "fs-e656",
+      "class": "FS E.656",
+      "aliases": [
+        "E 656",
+        "Caimano"
+      ],
+      "name": "FS E.656 – sechsachsige Elektrolokomotive mit geteiltem Kasten, „Caimano“",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'Bo'",
+      "lengthMm": 18290,
+      "vmaxKmh": 150,
+      "powerKw": 4200,
+      "weightTonnes": 120,
+      "builtFrom": 1975,
+      "builtTo": 1989,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "FS"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.26,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.435,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.565,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.74,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1250
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "DIAMOND",
+        "bogies": [
+          [
+            0.1,
+            0.29
+          ],
+          [
+            0.405,
+            0.595
+          ],
+          [
+            0.71,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#0f7f7a",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "FS E.656 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 5.4
+          },
+          {
+            "cx": 56.8,
+            "r": 5.4
+          },
+          {
+            "cx": 88.3,
+            "r": 5.4
+          },
+          {
+            "cx": 111.7,
+            "r": 5.4
+          },
+          {
+            "cx": 143.2,
+            "r": 5.4
+          },
+          {
+            "cx": 166.6,
+            "r": 5.4
+          }
+        ]
+      },
+      "src": "wp-fs-e-656",
+      "note": "Dauerleistung. Die für den Güterverkehr umgebauten E.655 fahren 120 km/h. Der italienische Wikipedia-Artikel nennt 1.250 mm Raddurchmesser. Mindestens ein Raddurchmesser der Darstellung ist ein nicht belegter Zeichenwert."
+    },
+    {
+      "id": "rail-plus:fs-e412",
+      "code": "fs-e412",
+      "class": "FS E.412",
+      "aliases": [
+        "E 412",
+        "112E"
+      ],
+      "name": "FS E.412 – Mehrsystem-Elektrolokomotive für den Brennerverkehr",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 19400,
+      "vmaxKmh": 150,
+      "powerKw": 5600,
+      "weightTonnes": 88,
+      "builtFrom": 1997,
+      "builtTo": 1999,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "FS",
+        "Mercitalia Rail",
+        "RTC"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3050,
+        "heightMm": 4320,
+        "frontSlope": 0.07,
+        "splitHeight": 0.36,
+        "pantographs": [
+          0.29,
+          0.71
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.26,
+            0.42
+          ],
+          [
+            0.58,
+            0.74
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.165,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.315,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.685,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.835,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#d8dadd",
+        "roof": "#8c9298",
+        "chassis": "#2b2f36",
+        "label": "FS E.412 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 L 24 22 Q 26 18 32 18 L 168 18 Q 174 18 176 22 L 182 44 Z",
+        "detailPaths": [
+          "M 46 18 L 58 9 L 64 9 L 54 18",
+          "M 154 18 L 142 9 L 136 9 L 146 18",
+          "M 30 23 L 48 23 L 48 30 L 30 30 Z",
+          "M 152 23 L 170 23 L 170 30 L 152 30 Z",
+          "M 56 26 L 144 26",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5.2
+          },
+          {
+            "cx": 68,
+            "r": 5.2
+          },
+          {
+            "cx": 132,
+            "r": 5.2
+          },
+          {
+            "cx": 152,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "wp-fs-e-412",
+      "note": "150 km/h in Italien, 140 in Deutschland, 120 in Österreich. Dauerleistung unter 15 kV, unter 3 kV Gleichspannung 5.400 kW. Acht baugleiche Lokomotiven waren als EU43 für die PKP bestimmt und gingen an RTC."
+    },
+    {
+      "id": "rail-plus:sj-rm",
+      "code": "sj-rm",
+      "class": "SJ Rm",
+      "aliases": [
+        "Rm"
+      ],
+      "name": "SJ Rm – Erzzuglokomotive auf Grundlage der Rc4",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 15400,
+      "vmaxKmh": 100,
+      "powerKw": 3600,
+      "weightTonnes": 90,
+      "builtFrom": 1977,
+      "builtTo": 1977,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SJ",
+        "Green Cargo"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1300
+          },
+          {
+            "pos": 0.305,
+            "diameterMm": 1300
+          },
+          {
+            "pos": 0.695,
+            "diameterMm": 1300
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1300
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "DIAMOND",
+        "bogies": [
+          [
+            0.1,
+            0.335
+          ],
+          [
+            0.665,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#c9682b",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "SJ Rm · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 5.6
+          },
+          {
+            "cx": 65.0,
+            "r": 5.6
+          },
+          {
+            "cx": 135.0,
+            "r": 5.6
+          },
+          {
+            "cx": 166.6,
+            "r": 5.6
+          }
+        ]
+      },
+      "src": "wp-sj-rc",
+      "note": "Gegenüber der Rc4 andere Übersetzung, Ballast, automatische Kupplung und 1.250 mm Treibraddurchmesser. Stundenleistung."
+    },
+    {
+      "id": "rail-plus:bb-9300",
+      "code": "bb-9300",
+      "class": "SNCF BB 9300",
+      "aliases": [
+        "9301 bis 9340"
+      ],
+      "name": "SNCF BB 9300 – aus der BB 9200 weiterentwickelte Elektrolokomotive",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 16200,
+      "vmaxKmh": 160,
+      "powerKw": 3850,
+      "weightTonnes": 82,
+      "builtFrom": 1967,
+      "builtTo": 1969,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SNCF"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.15,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.3,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.7,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.85,
+            "diameterMm": 1050
+          }
+        ],
+        "bogies": [
+          [
+            0.12,
+            0.33
+          ],
+          [
+            0.67,
+            0.88
+          ]
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "SNCF BB 9300 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 37,
+            "r": 5
+          },
+          {
+            "cx": 64,
+            "r": 5
+          },
+          {
+            "cx": 136,
+            "r": 5
+          },
+          {
+            "cx": 163,
+            "r": 5
+          }
+        ]
+      },
+      "src": "wp-fr-bb-9300",
+      "note": "Gegenüber der BB 9200 Einholm-Stromabnehmer, andere Drehgestellfederung, längere Lüftergitter und durchgehend Widerstandsbremse. Roco nennt 4.240 kW (Neuheiten 2024, S. 104)."
+    },
+    {
+      "id": "rail-plus:a1aa1a-68000",
+      "code": "a1aa1a-68000",
+      "class": "SNCF A1AA1A 68000",
+      "aliases": [
+        "A1A-A1A 68000"
+      ],
+      "name": "SNCF A1AA1A 68000 – dieselelektrische Lokomotive mit Sulzer-Motor",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "(A1A)(A1A)",
+      "lengthMm": 18010,
+      "vmaxKmh": 130,
+      "powerKw": 1660,
+      "weightTonnes": 105,
+      "builtFrom": 1963,
+      "builtTo": 1968,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SNCF"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1040,
+            "driven": true
+          },
+          {
+            "pos": 0.233,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.336,
+            "diameterMm": 1040,
+            "driven": true
+          },
+          {
+            "pos": 0.664,
+            "diameterMm": 1040,
+            "driven": true
+          },
+          {
+            "pos": 0.767,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1040,
+            "driven": true
+          }
+        ],
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.22,
+            0.42
+          ],
+          [
+            0.5,
+            0.77
+          ]
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.366
+          ],
+          [
+            0.634,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#24568a",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "SNCF A1AA1A 68000 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 4.5
+          },
+          {
+            "cx": 52.0,
+            "r": 4.5
+          },
+          {
+            "cx": 70.5,
+            "r": 4.5
+          },
+          {
+            "cx": 129.5,
+            "r": 4.5
+          },
+          {
+            "cx": 148.0,
+            "r": 4.5
+          },
+          {
+            "cx": 166.6,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "wp-fr-a1aa1a-68000",
+      "note": "Unterscheidet sich von der Reihe 68500 durch den Motor. Leistung des Dieselmotors."
+    },
+    {
+      "id": "rail-plus:cc-72100",
+      "code": "cc-72100",
+      "class": "SNCF CC 72100",
+      "aliases": [
+        "72121 bis 72190"
+      ],
+      "name": "SNCF CC 72100 – CC 72000 mit neuem Dieselmotor",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "C'C'",
+      "lengthMm": 20190,
+      "vmaxKmh": 160,
+      "powerKw": 2250,
+      "weightTonnes": 109,
+      "builtFrom": 2002,
+      "builtTo": 2004,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SNCF"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.227,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.323,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.677,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.773,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1140
+          }
+        ],
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.353
+          ],
+          [
+            0.647,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#1c2a5a",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "SNCF CC 72100 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 4.9
+          },
+          {
+            "cx": 50.8,
+            "r": 4.9
+          },
+          {
+            "cx": 68.2,
+            "r": 4.9
+          },
+          {
+            "cx": 131.8,
+            "r": 4.9
+          },
+          {
+            "cx": 149.2,
+            "r": 4.9
+          },
+          {
+            "cx": 166.6,
+            "r": 4.9
+          }
+        ]
+      },
+      "src": "wp-fr-cc-72100",
+      "note": "30 zwischen 2002 und 2004 aus der CC 72000 umgebaute Lokomotiven mit Pielstick-Motor. 2.250 kW an den Rädern laut Wikipedia-Artikel zur CC 72000, Motorleistung 2.650 kW."
     }
   ],
   "note": "Die Darstellungen sind schematisch. Radmaße, Positionen, Proportionen und Grundfarben in appearance, silhouette und livery sind teilweise aus verwandten Bauarten abgeleitet. Technische Maße nur anhand der jeweiligen Vorbildquelle verwenden."

@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-32 · 23.12.2026
+
+[Roco Neuheiten und Winterneuheiten 2024](DQ-32.md). 450 Artikel ergänzt, zehn fehlende Vorbilder angelegt, alle 299 neuen Triebfahrzeuge verknüpft. Innenbeleuchtung bei zwei Artikeln aus DQ-31 nachgetragen, fünf Artikel zurückgestellt. 5.089 Artikel, 2.604 mit Verweis, 401 Vorbilder.
+
 ## DQ-31 · 23.12.2026
 
 [Roco Neuheitenkatalog 2027](DQ-31.md). 543 Artikel ergänzt, 19 fehlende Vorbilder angelegt, alle 325 neuen Triebfahrzeuge verknüpft. Fünf ältere Artikel berichtigt oder ergänzt, 16 zurückgestellt. 4.639 Artikel, 2.305 mit Verweis, 391 Vorbilder.

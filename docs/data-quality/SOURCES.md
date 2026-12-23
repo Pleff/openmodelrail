@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-32 · 23.12.2026
+
+Roco Neuheiten 2024 vom 16.01.2024, gegengeprüft mit der Preisliste vom 25.01.2024, und Winterneuheiten vom 31.10.2024. Technische Daten der [zehn neuen Vorbilder](DQ-32.md#neue-vorbilder) aus Wikipedia mit fester Version. Alle 200 Wikipedia-Verweise der Vorbildkataloge führen auf den angegebenen Artikel.
+
 ## DQ-31 · 23.12.2026
 
 Roco Neuheitenkatalog 2027 vom 28.10.2026, gegengeprüft mit der Preisliste Neuheiten 2027. Technische Daten der [19 neuen Vorbilder](DQ-31.md#neue-vorbilder) aus Wikipedia mit fester Version. Alle 191 Wikipedia-Verweise der Vorbildkataloge führen auf den angegebenen Artikel.

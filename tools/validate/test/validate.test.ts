@@ -65,7 +65,7 @@ test("all repository data files pass schema, semantic, and geometry validation",
   assert.equal(summary.prototypeCatalogs, catalogCount("prototypes"));
   assert.ok(summary.prototypeItems >= 89, `Expected >= 89 prototypes, got ${summary.prototypeItems}`);
   assert.equal(summary.vehicleCatalogs, catalogCount("vehicles"));
-  assert.equal(summary.digitalCatalogs, 3);
+  assert.ok(summary.digitalCatalogs >= 9);
   assert.equal(summary.layouts, 2);
 });
 
@@ -3282,4 +3282,99 @@ test("DQ-28: every traction unit has a prototype unless it is a documented excep
     }
   }
   assert.deepEqual([...open, ...cars].filter(n => !seen.has(n)), [], "exceptions that are no longer needed");
+});
+
+test("digital hardware schema extensions: booster, signal-hardware, and flashing lamps", () => {
+  const ajv = createAjv(SPEC_DIR);
+  const systems = new Map<string, Map<string, Set<string>>>([
+    [
+      "de-hv:system",
+      new Map([
+        ["MAIN", new Set(["Hp0", "Hp1", "Hp2"])],
+        ["DISTANT", new Set(["Vr0", "Vr1", "Vr2"])],
+      ]),
+    ],
+  ]);
+
+  const validBooster = {
+    $schema: "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+    omrail: "0.1.0",
+    kind: "digital-catalog",
+    id: "test-booster",
+    name: "Test Booster",
+    lang: "de",
+    domain: "BOOSTER",
+    items: [
+      {
+        type: "booster",
+        id: "roco:10806",
+        article: "10806",
+        name: "Z21 Dual Booster",
+        trackProtocols: ["DCC", "MM"],
+        boosterBus: "CAN",
+        maxCurrentMa: 3000,
+        railComCutout: true,
+        adjustableVoltage: true,
+        voltageRangeV: { min: 12, max: 20 },
+        shortCircuitDetection: true,
+      },
+    ],
+  };
+  assert.equal(validateDocumentSchema(ajv, validBooster, "test-booster.omrail.json").length, 0);
+  const boosterErrs: ValidationIssue[] = [];
+  checkDigitalCatalog(validBooster, "test-booster.omrail.json", boosterErrs, systems);
+  assert.equal(boosterErrs.length, 0);
+
+  const badBooster = structuredClone(validBooster);
+  badBooster.items[0].voltageRangeV = { min: 22, max: 14 };
+  const badBoosterErrs: ValidationIssue[] = [];
+  checkDigitalCatalog(badBooster, "bad-booster.omrail.json", badBoosterErrs, systems);
+  assert.ok(badBoosterErrs.some((e) => e.code === "E_INVALID_VOLTAGE_RANGE"));
+
+  const validSigHw = {
+    $schema: "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+    omrail: "0.1.0",
+    kind: "digital-catalog",
+    id: "test-sig-hw",
+    name: "Test Signal Hardware",
+    lang: "de",
+    domain: "SIGNAL_HARDWARE",
+    items: [
+      {
+        type: "signal-hardware",
+        id: "viessmann-h0:4011",
+        article: "4011",
+        name: "Ausfahrsignal H/V",
+        scale: "H0",
+        signalSystemRef: "de-hv:system",
+        signalTypeCode: "MAIN",
+        supportedAspects: ["Hp0", "Hp1", "Hp2"],
+        construction: "LIGHT",
+        controlMethod: "CONVENTIONAL_DC",
+        heightMm: 95,
+      },
+    ],
+  };
+  assert.equal(validateDocumentSchema(ajv, validSigHw, "test-sig-hw.omrail.json").length, 0);
+  const sigOkErrs: ValidationIssue[] = [];
+  checkDigitalCatalog(validSigHw, "test-sig-hw.omrail.json", sigOkErrs, systems);
+  assert.equal(sigOkErrs.length, 0);
+
+  const badSys = structuredClone(validSigHw);
+  badSys.items[0].signalSystemRef = "missing:system";
+  const badSysErrs: ValidationIssue[] = [];
+  checkDigitalCatalog(badSys, "bad-sys.omrail.json", badSysErrs, systems);
+  assert.ok(badSysErrs.some((e) => e.code === "E_UNKNOWN_SIGNAL_SYSTEM"));
+
+  const badType = structuredClone(validSigHw);
+  badType.items[0].signalTypeCode = "SHUNT";
+  const badTypeErrs: ValidationIssue[] = [];
+  checkDigitalCatalog(badType, "bad-type.omrail.json", badTypeErrs, systems);
+  assert.ok(badTypeErrs.some((e) => e.code === "E_UNKNOWN_SIGNAL_TYPE"));
+
+  const badAspect = structuredClone(validSigHw);
+  badAspect.items[0].supportedAspects = ["Hp0", "Ks1"];
+  const badAspectErrs: ValidationIssue[] = [];
+  checkDigitalCatalog(badAspect, "bad-aspect.omrail.json", badAspectErrs, systems);
+  assert.ok(badAspectErrs.some((e) => e.code === "E_UNKNOWN_SIGNAL_ASPECT"));
 });

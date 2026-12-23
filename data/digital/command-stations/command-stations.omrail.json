@@ -1,0 +1,276 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "command-stations",
+  "name": "Digitalzentralen (Übersicht)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "Digital Command Stations (Overview)"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "COMMAND_STATION",
+  "sources": {
+    "roco-z21": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Roco Z21 / z21 start Technische Daten",
+      "maker": "Roco",
+      "url": "https://www.z21.eu/de/z21-system/die-varianten"
+    },
+    "maerklin-cs3": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Märklin Central Station 3 / 3 plus (60226 / 60216) & Mobile Station 2 (60657)",
+      "maker": "Märklin",
+      "url": "https://www.maerklin.de/de/produkte/details/article/60226"
+    },
+    "esu-ecos": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "ESU ECoS 50220 Technische Daten",
+      "maker": "ESU",
+      "url": "https://www.esu.eu/produkte/digitale-steuerung/ecos-50220-zentrale/"
+    },
+    "lenz-lzv200": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Lenz LZV200 (20200) Beschreibung",
+      "maker": "Lenz Elektronik",
+      "url": "https://www.lenz-elektronik.de/digital-plus-zentralen.php"
+    },
+    "uhlenbrock-ib": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Uhlenbrock Intellibox II (65100) / IB-NEO (65410)",
+      "maker": "Uhlenbrock",
+      "url": "https://www.uhlenbrock.de/"
+    },
+    "yamorc": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "YaMoRC YD7001 / YD7010 Produktbeschreibung",
+      "maker": "YaMoRC",
+      "url": "https://yamorc.de/"
+    },
+    "fichtelbahn": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "Fichtelbahn GBMboost Master (BiDiB) Dokumentation",
+      "maker": "Fichtelbahn",
+      "url": "https://www.fichtelbahn.de/gbmboost_index.html"
+    },
+    "zimo-mx10": {
+      "type": "MANUFACTURER",
+      "kind": "MANUAL",
+      "title": "ZIMO MX10 / MX10EC Betriebsanleitung",
+      "maker": "ZIMO",
+      "url": "https://www.zimo.at/web2010/products/mx10.htm"
+    },
+    "dcc-ex": {
+      "type": "OTHER",
+      "kind": "MANUAL",
+      "title": "DCC-EX EX-CommandStation Documentation",
+      "url": "https://dcc-ex.com/"
+    }
+  },
+  "items": [
+    {
+      "type": "command-station",
+      "id": "roco:10820",
+      "article": "10820",
+      "name": "Roco Z21 (schwarz)",
+      "maker": "Roco",
+      "trackProtocols": ["DCC", "MM", "RailCom"],
+      "feedbackBuses": ["CAN", "LOCONET", "RBUS", "XPRESSNET"],
+      "hostProtocols": ["Z21-UDP", "LAN", "WLAN"],
+      "maxCurrentMa": 3000,
+      "src": "roco-z21",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "command-station",
+      "id": "roco:10825",
+      "article": "10825",
+      "name": "Roco z21 start (weiß)",
+      "maker": "Roco",
+      "trackProtocols": ["DCC", "MM"],
+      "feedbackBuses": ["RBUS", "XPRESSNET"],
+      "hostProtocols": ["Z21-UDP"],
+      "maxCurrentMa": 3000,
+      "src": "roco-z21",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "command-station",
+      "id": "maerklin:60226",
+      "article": "60226",
+      "name": "Märklin Central Station 3 (CS3)",
+      "maker": "Märklin",
+      "trackProtocols": ["mfx", "mfx+", "DCC", "MM"],
+      "feedbackBuses": ["CAN", "S88N"],
+      "hostProtocols": ["CAN-TCP", "Web", "CS3-App"],
+      "maxCurrentMa": 5000,
+      "src": "maerklin-cs3",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "command-station",
+      "id": "maerklin:60216",
+      "article": "60216",
+      "name": "Märklin Central Station 3 plus (CS3+)",
+      "maker": "Märklin",
+      "trackProtocols": ["mfx", "mfx+", "DCC", "MM"],
+      "feedbackBuses": ["S88", "S88N", "CAN"],
+      "hostProtocols": ["CAN-TCP", "Web", "CS3-App"],
+      "maxCurrentMa": 5000,
+      "src": "maerklin-cs3",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "command-station",
+      "id": "maerklin:60657",
+      "article": "60657",
+      "name": "Märklin Mobile Station 2 (MS2, mit Gleisbox 60116)",
+      "maker": "Märklin",
+      "trackProtocols": ["mfx", "DCC", "MM"],
+      "feedbackBuses": ["CAN"],
+      "hostProtocols": [],
+      "maxCurrentMa": 1900,
+      "src": "maerklin-cs3",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "command-station",
+      "id": "esu:50220",
+      "article": "50220",
+      "name": "ESU ECoS 50220 (ECoS 2.5)",
+      "maker": "ESU",
+      "trackProtocols": ["DCC", "RailCom", "RailComPlus", "M4", "MM", "SX"],
+      "feedbackBuses": ["ECOSLINK", "S88"],
+      "hostProtocols": ["ECoS-TCP", "Web"],
+      "maxCurrentMa": 6000,
+      "src": "esu-ecos",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "command-station",
+      "id": "lenz:20200",
+      "article": "20200",
+      "name": "Lenz LZV200",
+      "maker": "Lenz Elektronik",
+      "trackProtocols": ["DCC", "RailCom"],
+      "feedbackBuses": ["RS-BUS", "XPRESSNET"],
+      "hostProtocols": ["XpressNet-USB"],
+      "maxCurrentMa": 5000,
+      "src": "lenz-lzv200",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "command-station",
+      "id": "uhlenbrock:65100",
+      "article": "65100",
+      "name": "Uhlenbrock Intellibox II",
+      "maker": "Uhlenbrock",
+      "trackProtocols": ["DCC", "MM", "SX", "mfx"],
+      "feedbackBuses": ["LOCONET", "S88", "S88N"],
+      "hostProtocols": ["LocoNet-USB"],
+      "maxCurrentMa": 3500,
+      "src": "uhlenbrock-ib",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "command-station",
+      "id": "uhlenbrock:65410",
+      "article": "65410",
+      "name": "Uhlenbrock Intellibox II neo (IB-NEO)",
+      "maker": "Uhlenbrock",
+      "trackProtocols": ["DCC", "MM", "SX", "mfx"],
+      "feedbackBuses": ["LOCONET", "S88N"],
+      "hostProtocols": ["LocoNet-USB", "LAN", "WLAN", "Z21-UDP"],
+      "maxCurrentMa": 3500,
+      "src": "uhlenbrock-ib",
+      "certainty": "ASSUMED"
+    },
+    {
+      "type": "command-station",
+      "id": "yamorc:YD7001",
+      "article": "YD7001",
+      "name": "YaMoRC YD7001",
+      "maker": "YaMoRC",
+      "trackProtocols": ["DCC", "RailCom"],
+      "feedbackBuses": ["LOCONET", "S88N", "RBUS", "RS-BUS", "XPRESSNET"],
+      "hostProtocols": ["Z21-UDP", "LocoNet-TCP", "XpressNet-LAN", "WiThrottle", "YD.Command"],
+      "maxCurrentMa": 3200,
+      "src": "yamorc",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "command-station",
+      "id": "yamorc:YD7010",
+      "article": "YD7010",
+      "name": "YaMoRC YD7010",
+      "maker": "YaMoRC",
+      "trackProtocols": ["DCC", "RailCom"],
+      "feedbackBuses": ["LOCONET", "S88N", "RBUS", "XPRESSNET"],
+      "hostProtocols": ["Z21-UDP", "LocoNet-TCP", "XpressNet-LAN", "WiThrottle", "YD.Command"],
+      "maxCurrentMa": 3000,
+      "src": "yamorc",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "command-station",
+      "id": "fichtelbahn:gbmboost-master",
+      "article": "gbmboost-master",
+      "name": "Fichtelbahn GBMboost Master (BiDiB)",
+      "maker": "Fichtelbahn",
+      "trackProtocols": ["DCC", "RailCom"],
+      "feedbackBuses": ["BIDIB", "XPRESSNET"],
+      "hostProtocols": ["BiDiB-USB"],
+      "maxCurrentMa": 4000,
+      "src": "fichtelbahn",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "command-station",
+      "id": "zimo:MX10",
+      "article": "MX10",
+      "name": "ZIMO MX10",
+      "maker": "ZIMO",
+      "trackProtocols": ["DCC", "MM", "RailCom"],
+      "feedbackBuses": ["CAN", "LOCONET", "XPRESSNET"],
+      "hostProtocols": ["Z21-UDP", "WiThrottle", "ZIMO-LAN"],
+      "maxCurrentMa": 12000,
+      "src": "zimo-mx10",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "command-station",
+      "id": "zimo:MX10EC",
+      "article": "MX10EC",
+      "name": "ZIMO MX10EC",
+      "maker": "ZIMO",
+      "trackProtocols": ["DCC", "MM", "RailCom"],
+      "feedbackBuses": ["CAN", "XPRESSNET"],
+      "hostProtocols": ["Z21-UDP", "WiThrottle", "ZIMO-LAN"],
+      "maxCurrentMa": 12000,
+      "src": "zimo-mx10",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "type": "command-station",
+      "id": "dcc-ex:ex-commandstation",
+      "article": "ex-commandstation",
+      "name": "DCC-EX EX-CommandStation (Open Source)",
+      "maker": "DCC-EX",
+      "trackProtocols": ["DCC"],
+      "feedbackBuses": ["I2C", "MQTT"],
+      "hostProtocols": ["DCC-EX-Native", "WiThrottle"],
+      "maxCurrentMa": 2000,
+      "src": "dcc-ex",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

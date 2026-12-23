@@ -1685,10 +1685,26 @@ function renderLampDots(lights?: string[]): string {
     off: "#334155",
   };
   const dots = lights
-    .map((c) => `<span class="lamp-dot" style="background:${colorMap[c.trim()] ?? "#94a3b8"}"></span>`)
+    .map((c) => {
+      const raw = c.trim();
+      const flashing = raw.startsWith("flashing-");
+      const base = flashing ? raw.slice("flashing-".length) : raw;
+      const cls = flashing ? "lamp-dot lamp-dot-flash" : "lamp-dot";
+      return `<span class="${cls}" style="background:${colorMap[base] ?? "#94a3b8"}"></span>`;
+    })
     .join("");
   return `<span class="lamp-dots" aria-hidden="true">${dots}</span>`;
 }
+
+const DIGITAL_DOMAIN_ORDER: Record<string, number> = {
+  COMMAND_STATION: 0,
+  BOOSTER: 1,
+  SIGNAL_SYSTEM: 2,
+  SIGNAL_HARDWARE: 3,
+  FEEDBACK: 4,
+  DECODER: 5,
+  ACCESSORY_DECODER: 6,
+};
 
 async function loadDigitalTab(): Promise<void> {
   if (digitalLoaded) return;
@@ -1696,7 +1712,14 @@ async function loadDigitalTab(): Promise<void> {
   const host = document.getElementById("digital-content")!;
   const cards: string[] = [];
 
-  for (const entry of apiIndex.digital) {
+  const sortedEntries = [...apiIndex.digital].sort((a, b) => {
+    const oa = DIGITAL_DOMAIN_ORDER[a.domain ?? ""] ?? 99;
+    const ob = DIGITAL_DOMAIN_ORDER[b.domain ?? ""] ?? 99;
+    if (oa !== ob) return oa - ob;
+    return a.id.localeCompare(b.id);
+  });
+
+  for (const entry of sortedEntries) {
     const doc = await fetchJson<{
       id: string;
       name: string;
@@ -1707,10 +1730,12 @@ async function loadDigitalTab(): Promise<void> {
     if (doc.domain === "SIGNAL_SYSTEM") {
       const sys = doc.items[0];
       const types = (sys.signalTypes as Array<{ code: string; name: string; aspects: Array<{ code: string; name: string; meaning: string; speedLimitKmh?: number; lights?: string[] }> }>) ?? [];
+      const country = typeof sys.country === "string" ? `<span class="pill pill-mono">${esc(sys.country)}</span>` : "";
+      const era = typeof sys.era === "string" ? `<span class="pill pill-mono">Ep. ${esc(sys.era)}</span>` : "";
       cards.push(`
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
-            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
+            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span> ${country} ${era}<h2>${esc(doc.name)}</h2></div>
             <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           <div class="signal-grid">
@@ -1737,40 +1762,166 @@ async function loadDigitalTab(): Promise<void> {
           ${rawJsonBlock(doc)}
         </div>
       `);
-    } else if (doc.domain === "DECODER") {
+    } else if (doc.domain === "COMMAND_STATION") {
+      cards.push(`
+        <div class="card">
+          <div class="detail-header" style="margin-bottom:10px">
+            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span> <span class="pill pill-mono">COMMAND_STATION</span><h2>${esc(doc.name)}</h2></div>
+            <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Track Protocols</th><th>Feedback Buses</th><th>Host Protocols</th><th>Max Current</th><th>Certainty</th></tr></thead>
+            <tbody>
+              ${doc.items
+                .map((it) => {
+                  const tp = Array.isArray(it.trackProtocols) ? it.trackProtocols.join(", ") : "";
+                  const fb = Array.isArray(it.feedbackBuses) ? it.feedbackBuses.join(", ") : "";
+                  const hp = Array.isArray(it.hostProtocols) && it.hostProtocols.length > 0 ? it.hostProtocols.join(", ") : "—";
+                  const cur = typeof it.maxCurrentMa === "number" ? `${(it.maxCurrentMa / 1000).toFixed(1)} A` : "—";
+                  return `<tr>
+                    <td class="mono">${esc(it.id)}</td>
+                    <td>${esc(it.maker ?? "")}</td>
+                    <td>${esc(it.name)}</td>
+                    <td class="mono">${esc(tp)}</td>
+                    <td class="mono">${esc(fb)}</td>
+                    <td class="mono">${esc(hp)}</td>
+                    <td class="mono">${esc(cur)}</td>
+                    <td>${certaintyBadge(it.certainty as string | undefined)}</td>
+                  </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+          ${rawJsonBlock(doc)}
+        </div>
+      `);
+    } else if (doc.domain === "BOOSTER") {
+      cards.push(`
+        <div class="card">
+          <div class="detail-header" style="margin-bottom:10px">
+            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span> <span class="pill pill-mono">BOOSTER</span><h2>${esc(doc.name)}</h2></div>
+            <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Bus</th><th>Track Protocols</th><th>Max Current</th><th>RailCom</th><th>Voltage</th><th>Certainty</th></tr></thead>
+            <tbody>
+              ${doc.items
+                .map((it) => {
+                  const tp = Array.isArray(it.trackProtocols) ? it.trackProtocols.join(", ") : "";
+                  const cur = typeof it.maxCurrentMa === "number" ? `${(it.maxCurrentMa / 1000).toFixed(1)} A` : "—";
+                  const vr = it.voltageRangeV as { min: number; max: number } | undefined;
+                  const vStr = vr ? `${vr.min}–${vr.max} V` : "—";
+                  const rc = it.railComCutout === true ? "Yes" : it.railComCutout === false ? "No" : "—";
+                  return `<tr>
+                    <td class="mono">${esc(it.id)}</td>
+                    <td>${esc(it.maker ?? "")}</td>
+                    <td>${esc(it.name)}</td>
+                    <td class="mono">${esc(it.boosterBus ?? "—")}</td>
+                    <td class="mono">${esc(tp)}</td>
+                    <td class="mono">${esc(cur)}</td>
+                    <td>${esc(rc)}</td>
+                    <td class="mono">${esc(vStr)}</td>
+                    <td>${certaintyBadge(it.certainty as string | undefined)}</td>
+                  </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+          ${rawJsonBlock(doc)}
+        </div>
+      `);
+    } else if (doc.domain === "SIGNAL_HARDWARE") {
+      cards.push(`
+        <div class="card">
+          <div class="detail-header" style="margin-bottom:10px">
+            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span> <span class="pill pill-mono">SIGNAL_HARDWARE</span><h2>${esc(doc.name)}</h2></div>
+            <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Maker</th><th>Scale</th><th>Name</th><th>System</th><th>Type</th><th>Aspects</th><th>Control</th><th>Certainty</th></tr></thead>
+            <tbody>
+              ${doc.items
+                .map((it) => {
+                  const asp = Array.isArray(it.supportedAspects) ? it.supportedAspects.join(", ") : "";
+                  return `<tr>
+                    <td class="mono">${esc(it.id)}</td>
+                    <td>${esc(it.maker ?? "")}</td>
+                    <td class="mono">${esc(it.scale ?? "")}</td>
+                    <td>${esc(it.name)}</td>
+                    <td class="mono">${esc(it.signalSystemRef ?? "")}</td>
+                    <td class="mono">${esc(it.signalTypeCode ?? "")}</td>
+                    <td class="mono">${esc(asp)}</td>
+                    <td class="mono">${esc(it.controlMethod ?? "")}</td>
+                    <td>${certaintyBadge(it.certainty as string | undefined)}</td>
+                  </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+          ${rawJsonBlock(doc)}
+        </div>
+      `);
+    } else if (doc.domain === "DECODER" || doc.domain === "ACCESSORY_DECODER") {
       const dec = doc.items[0];
       const cvs = (dec.cvs as Array<{ cv: number; name: string; description?: string; defaultValue?: number; min?: number; max?: number; readOnly?: boolean; bitmask?: Array<{ bit: number; name: string; description?: string }> }>) ?? [];
       cards.push(`
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
-            <div><span class="pill pill-mono pill-accent">${esc(dec.id)}</span><h2>${esc(doc.name)}</h2></div>
+            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span> <span class="pill pill-mono">${esc(doc.domain)}</span><h2>${esc(doc.name)}</h2></div>
             <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
-          <table class="data-table">
-            <thead><tr><th>CV</th><th>Name</th><th>Default</th><th>Range</th><th>Description / Bits</th></tr></thead>
-            <tbody>
-              ${cvs
-                .map(
-                  (cv) => `<tr>
-                    <td class="mono"><strong>CV${cv.cv}</strong></td>
-                    <td>${esc(cv.name)}</td>
-                    <td class="mono">${cv.defaultValue ?? (cv.readOnly ? "RO" : "—")}</td>
-                    <td class="mono">${cv.min ?? 0}..${cv.max ?? 255}</td>
-                    <td>
-                      ${esc(cv.description ?? "")}
-                      ${
-                        cv.bitmask
-                          ? `<ul style="margin:6px 0 0;padding-left:18px;font-size:12px">${cv.bitmask
-                              .map((b) => `<li><span class="mono"><strong>Bit ${b.bit}</strong></span> ${esc(b.name)}: ${esc(b.description ?? "")}</li>`)
-                              .join("")}</ul>`
-                          : ""
-                      }
-                    </td>
-                  </tr>`
-                )
-                .join("")}
-            </tbody>
-          </table>
+          ${
+            doc.items.length > 1 || cvs.length === 0
+              ? `<table class="data-table" style="margin-bottom:12px">
+                  <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Category</th><th>Interface</th><th>Protocols</th><th>Certainty</th></tr></thead>
+                  <tbody>
+                    ${doc.items
+                      .map((it) => {
+                        const pr = Array.isArray(it.protocols) ? it.protocols.join(", ") : "";
+                        return `<tr>
+                          <td class="mono">${esc(it.id)}</td>
+                          <td>${esc(it.maker ?? "")}</td>
+                          <td>${esc(it.name)}</td>
+                          <td class="mono">${esc(it.category ?? "")}</td>
+                          <td class="mono">${esc(it.interface ?? "—")}</td>
+                          <td class="mono">${esc(pr)}</td>
+                          <td>${certaintyBadge(it.certainty as string | undefined)}</td>
+                        </tr>`;
+                      })
+                      .join("")}
+                  </tbody>
+                </table>`
+              : ""
+          }
+          ${
+            cvs.length > 0
+              ? `<table class="data-table">
+                  <thead><tr><th>CV</th><th>Name</th><th>Default</th><th>Range</th><th>Description / Bits</th></tr></thead>
+                  <tbody>
+                    ${cvs
+                      .map(
+                        (cv) => `<tr>
+                          <td class="mono"><strong>CV${cv.cv}</strong></td>
+                          <td>${esc(cv.name)}</td>
+                          <td class="mono">${cv.defaultValue ?? (cv.readOnly ? "RO" : "—")}</td>
+                          <td class="mono">${cv.min ?? 0}..${cv.max ?? 255}</td>
+                          <td>
+                            ${esc(cv.description ?? "")}
+                            ${
+                              cv.bitmask
+                                ? `<ul style="margin:6px 0 0;padding-left:18px;font-size:12px">${cv.bitmask
+                                    .map((b) => `<li><span class="mono"><strong>Bit ${b.bit}</strong></span> ${esc(b.name)}: ${esc(b.description ?? "")}</li>`)
+                                    .join("")}</ul>`
+                                : ""
+                            }
+                          </td>
+                        </tr>`
+                      )
+                      .join("")}
+                  </tbody>
+                </table>`
+              : ""
+          }
           ${rawJsonBlock(doc)}
         </div>
       `);
@@ -1778,20 +1929,22 @@ async function loadDigitalTab(): Promise<void> {
       cards.push(`
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
-            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
+            <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span> <span class="pill pill-mono">${esc(doc.domain)}</span><h2>${esc(doc.name)}</h2></div>
             <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           <table class="data-table">
-            <thead><tr><th>ID</th><th>Name</th><th>Bus</th><th>Detection</th><th>Channels</th><th>Certainty</th></tr></thead>
+            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Bus</th><th>Detection</th><th>Channels</th><th>Power</th><th>Certainty</th></tr></thead>
             <tbody>
               ${doc.items
                 .map(
                   (it) => `<tr>
                     <td class="mono">${esc(it.id)}</td>
+                    <td>${esc(it.maker ?? "")}</td>
                     <td>${esc(it.name)}</td>
                     <td class="mono">${esc(it.bus ?? "")}</td>
                     <td class="mono">${esc(it.detectionMethod ?? "")}</td>
                     <td class="mono">${esc(it.channels ?? "")}</td>
+                    <td class="mono">${esc(it.powerSystem ?? "—")}</td>
                     <td>${certaintyBadge(it.certainty as string | undefined)}</td>
                   </tr>`
                 )

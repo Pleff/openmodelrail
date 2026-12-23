@@ -1167,13 +1167,24 @@ export function checkVehicleCatalog(
   return ids;
 }
 
+export type SignalSystemRegistry = Map<string, Map<string, Set<string>>>;
+
 export function checkDigitalCatalog(
   doc: Record<string, unknown>,
   fileLabel: string,
-  errors: ValidationIssue[]
+  errors: ValidationIssue[],
+  knownSignalSystems?: SignalSystemRegistry
 ): void {
   const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
-  const items = doc.items as Array<{ id: string; src?: string }>;
+  const items = doc.items as Array<{
+    type?: string;
+    id: string;
+    src?: string;
+    voltageRangeV?: { min: number; max: number };
+    signalSystemRef?: string;
+    signalTypeCode?: string;
+    supportedAspects?: string[];
+  }>;
   const ids = new Set<string>();
   for (const item of items) {
     if (ids.has(item.id)) {
@@ -1182,6 +1193,50 @@ export function checkDigitalCatalog(
     ids.add(item.id);
     if (item.src && !(item.src in sources)) {
       errors.push({ file: fileLabel, message: `${item.id}: unknown source key '${item.src}'` });
+    }
+    if (item.type === "booster" && item.voltageRangeV) {
+      if (item.voltageRangeV.min > item.voltageRangeV.max) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_INVALID_VOLTAGE_RANGE",
+          message: `${item.id}: voltageRangeV.min (${item.voltageRangeV.min}) must be <= max (${item.voltageRangeV.max})`,
+        });
+      }
+    }
+    if (item.type === "signal-hardware" && knownSignalSystems) {
+      const sysRef = item.signalSystemRef;
+      const typeCode = item.signalTypeCode;
+      const typeMap = sysRef ? knownSignalSystems.get(sysRef) : undefined;
+      if (!typeMap) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_UNKNOWN_SIGNAL_SYSTEM",
+          message: `${item.id}: unresolved signalSystemRef '${sysRef}'`,
+        });
+      } else {
+        const aspectSet = typeCode ? typeMap.get(typeCode) : undefined;
+        if (!aspectSet) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_UNKNOWN_SIGNAL_TYPE",
+            message: `${item.id}: unknown signalTypeCode '${typeCode}' in signal system '${sysRef}'`,
+          });
+        } else {
+          for (const asp of item.supportedAspects ?? []) {
+            if (!aspectSet.has(asp)) {
+              errors.push({
+                file: fileLabel,
+                severity: "error",
+                code: "E_UNKNOWN_SIGNAL_ASPECT",
+                message: `${item.id}: unknown aspect '${asp}' for signal type '${typeCode}' in '${sysRef}'`,
+              });
+            }
+          }
+        }
+      }
     }
   }
 }
@@ -2333,6 +2388,8 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   const compatDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const backlogDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const vehicleDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
+  const digitalDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
+  const signalSystems: SignalSystemRegistry = new Map();
   const layoutDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
 
   for (const absPath of files) {
@@ -2418,8 +2475,22 @@ export function validateRepository(repoRoot: string): ValidationSummary {
       }
       case "digital-catalog": {
         summary.digitalCatalogs++;
-        summary.digitalItems += (doc.items as unknown[]).length;
-        checkDigitalCatalog(doc, rel, summary.errors);
+        const items = doc.items as Array<{
+          type?: string;
+          id: string;
+          signalTypes?: Array<{ code: string; aspects: Array<{ code: string }> }>;
+        }>;
+        summary.digitalItems += items.length;
+        for (const it of items) {
+          if (it.type === "signal-system" && Array.isArray(it.signalTypes)) {
+            const typeMap = new Map<string, Set<string>>();
+            for (const st of it.signalTypes) {
+              typeMap.set(st.code, new Set(st.aspects.map((a) => a.code)));
+            }
+            signalSystems.set(it.id, typeMap);
+          }
+        }
+        digitalDocs.push({ file: rel, doc });
         break;
       }
       case "layout": {
@@ -2483,6 +2554,10 @@ export function validateRepository(repoRoot: string): ValidationSummary {
     for (const art of (doc.articles as Array<{ id: string; gaugeMm?: number; units?: Array<{ id?: string; gaugeMm?: number }> }>)) {
       allVehicleArticles.set(art.id, { ...art, catalogGaugeMm });
     }
+  }
+
+  for (const { file, doc } of digitalDocs) {
+    checkDigitalCatalog(doc, file, summary.errors, signalSystems);
   }
 
   for (const { file, doc } of layoutDocs) {

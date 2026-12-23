@@ -146,7 +146,7 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   assert.equal(index.compatibility.length, 1);
   checkCatalogs("prototypes", catalogs("prototypes"), 3);
   checkCatalogs("vehicles", catalogs("vehicles"), 3);
-  assert.equal(index.digital.length, 3);
+  assert.ok(index.digital.length >= 9);
   assert.equal(index.layouts.length, 2);
 
   const allEntries = [
@@ -189,7 +189,7 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   assert.deepEqual(search.tracks.map((track: { id: string }) => track.id).sort(), trackIds.sort());
   assert.ok(search.prototypes.length >= 89);
   assert.ok(search.vehicles.length >= 2885);
-  assert.equal(search.digital.length, 5);
+  assert.ok(search.digital.length >= 25);
   assert.equal(search.layouts.length, 2);
 
   const descs = JSON.parse(fs.readFileSync(path.join(DIST, "data/field-descriptions.json"), "utf8"));

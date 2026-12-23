@@ -556,6 +556,15 @@ code, pre, .mono {
   display: inline-block;
 }
 
+@keyframes omrail-lamp-flash {
+  0%, 45% { opacity: 1; }
+  55%, 100% { opacity: 0.2; }
+}
+
+.lamp-dot-flash {
+  animation: omrail-lamp-flash 1.2s ease-in-out infinite;
+}
+
 .api-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));

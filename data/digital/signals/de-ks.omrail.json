@@ -1,0 +1,173 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "de-ks",
+  "name": "Deutsches Ks-Signalsystem (DB AG)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "German Ks Signal System (DB AG)"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "SIGNAL_SYSTEM",
+  "sources": {
+    "db-ril301": {
+      "type": "OTHER",
+      "kind": "MANUAL",
+      "title": "Eisenbahn-Signalordnung (ESO) / DB Signalbuch (Ril 301) – Ks-Signale"
+    }
+  },
+  "items": [
+    {
+      "type": "signal-system",
+      "id": "de-ks:system",
+      "name": "Ks-Signalsystem",
+      "country": "DE",
+      "era": "V-VI",
+      "src": "db-ril301",
+      "signalTypes": [
+        {
+          "code": "MAIN",
+          "name": "Ks-Hauptsignal",
+          "aspects": [
+            {
+              "code": "Hp0",
+              "name": "Halt",
+              "meaning": "STOP",
+              "speedLimitKmh": 0,
+              "lights": ["red"]
+            },
+            {
+              "code": "Ks1",
+              "name": "Fahrt",
+              "meaning": "PROCEED",
+              "lights": ["green"]
+            },
+            {
+              "code": "Hp0+Sh1",
+              "name": "Halt! Fahrverbot aufgehoben",
+              "meaning": "SHUNT_PROCEED",
+              "speedLimitKmh": 25,
+              "lights": ["red", "white", "white"]
+            },
+            {
+              "code": "Zs1",
+              "name": "Ersatzsignal",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["red", "white", "white", "white"]
+            },
+            {
+              "code": "Kl",
+              "name": "Kennlicht",
+              "meaning": "OTHER",
+              "lights": ["white"]
+            }
+          ]
+        },
+        {
+          "code": "COMBINED",
+          "name": "Ks-Mehrabschnittssignal",
+          "aspects": [
+            {
+              "code": "Hp0",
+              "name": "Halt",
+              "meaning": "STOP",
+              "speedLimitKmh": 0,
+              "lights": ["red"]
+            },
+            {
+              "code": "Ks1",
+              "name": "Fahrt",
+              "meaning": "PROCEED",
+              "lights": ["green"]
+            },
+            {
+              "code": "Ks1+Zs3v",
+              "name": "Fahrt mit Geschwindigkeitsvoranzeiger",
+              "meaning": "EXPECT_SLOW",
+              "lights": ["flashing-green"]
+            },
+            {
+              "code": "Ks2",
+              "name": "Halt erwarten",
+              "meaning": "EXPECT_STOP",
+              "lights": ["yellow"]
+            },
+            {
+              "code": "Hp0+Sh1",
+              "name": "Halt! Fahrverbot aufgehoben",
+              "meaning": "SHUNT_PROCEED",
+              "speedLimitKmh": 25,
+              "lights": ["red", "white", "white"]
+            },
+            {
+              "code": "Zs1",
+              "name": "Ersatzsignal",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["red", "white", "white", "white"]
+            },
+            {
+              "code": "Kl",
+              "name": "Kennlicht",
+              "meaning": "OTHER",
+              "lights": ["white"]
+            }
+          ]
+        },
+        {
+          "code": "DISTANT",
+          "name": "Ks-Vorsignal",
+          "aspects": [
+            {
+              "code": "Ks1",
+              "name": "Fahrt erwarten",
+              "meaning": "EXPECT_PROCEED",
+              "lights": ["green"]
+            },
+            {
+              "code": "Ks1+Zs3v",
+              "name": "Geschwindigkeitsbegrenzung erwarten",
+              "meaning": "EXPECT_SLOW",
+              "lights": ["flashing-green"]
+            },
+            {
+              "code": "Ks2",
+              "name": "Halt erwarten",
+              "meaning": "EXPECT_STOP",
+              "lights": ["yellow"]
+            },
+            {
+              "code": "Kl",
+              "name": "Kennlicht (Vorsignal abgeschaltet)",
+              "meaning": "OTHER",
+              "lights": ["white"]
+            }
+          ]
+        },
+        {
+          "code": "SHUNT",
+          "name": "Licht-Sperrsignal (Sh)",
+          "aspects": [
+            {
+              "code": "Hp0",
+              "name": "Halt",
+              "meaning": "SHUNT_STOP",
+              "speedLimitKmh": 0,
+              "lights": ["red", "red"]
+            },
+            {
+              "code": "Sh1",
+              "name": "Fahrverbot aufgehoben",
+              "meaning": "SHUNT_PROCEED",
+              "lights": ["white", "white"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

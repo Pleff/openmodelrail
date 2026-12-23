@@ -1,0 +1,208 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "de-hl",
+  "name": "Deutsches Hl-Signalsystem (DR)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "German Hl Signal System (DR)"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "SIGNAL_SYSTEM",
+  "sources": {
+    "dr-dv301": {
+      "type": "OTHER",
+      "kind": "MANUAL",
+      "title": "DR Signalbuch (DV 301) / DB Ril 301 – Hl-Signale"
+    }
+  },
+  "items": [
+    {
+      "type": "signal-system",
+      "id": "de-hl:system",
+      "name": "Hl-Signalsystem",
+      "country": "DE",
+      "era": "III-VI",
+      "src": "dr-dv301",
+      "signalTypes": [
+        {
+          "code": "COMBINED",
+          "name": "Hl-Haupt- und Vorsignal",
+          "aspects": [
+            {
+              "code": "Hl13",
+              "name": "Halt",
+              "meaning": "STOP",
+              "speedLimitKmh": 0,
+              "lights": ["red"]
+            },
+            {
+              "code": "Hl1",
+              "name": "Höchstgeschwindigkeit zugelassen",
+              "meaning": "PROCEED",
+              "lights": ["green"]
+            },
+            {
+              "code": "Hl2",
+              "name": "100 km/h zugelassen, dann Höchstgeschwindigkeit",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 100,
+              "lights": ["green", "yellow"]
+            },
+            {
+              "code": "Hl3a",
+              "name": "40 km/h zugelassen, dann Höchstgeschwindigkeit",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["green", "yellow"]
+            },
+            {
+              "code": "Hl3b",
+              "name": "60 km/h zugelassen, dann Höchstgeschwindigkeit",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 60,
+              "lights": ["green", "yellow"]
+            },
+            {
+              "code": "Hl4",
+              "name": "Höchstgeschwindigkeit, 100 km/h erwarten",
+              "meaning": "EXPECT_SLOW",
+              "speedLimitKmh": 100,
+              "lights": ["flashing-green"]
+            },
+            {
+              "code": "Hl5",
+              "name": "100 km/h zugelassen und erwarten",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 100,
+              "lights": ["flashing-green", "yellow"]
+            },
+            {
+              "code": "Hl6a",
+              "name": "40 km/h zugelassen, 100 km/h erwarten",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["flashing-green", "yellow"]
+            },
+            {
+              "code": "Hl6b",
+              "name": "60 km/h zugelassen, 100 km/h erwarten",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 60,
+              "lights": ["flashing-green", "yellow"]
+            },
+            {
+              "code": "Hl7",
+              "name": "Höchstgeschwindigkeit, 40/60 km/h erwarten",
+              "meaning": "EXPECT_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["flashing-yellow"]
+            },
+            {
+              "code": "Hl8",
+              "name": "100 km/h zugelassen, 40/60 km/h erwarten",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 100,
+              "lights": ["flashing-yellow", "yellow"]
+            },
+            {
+              "code": "Hl9a",
+              "name": "40 km/h zugelassen und erwarten",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["flashing-yellow", "yellow"]
+            },
+            {
+              "code": "Hl9b",
+              "name": "60 km/h zugelassen, 40/60 km/h erwarten",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 60,
+              "lights": ["flashing-yellow", "yellow"]
+            },
+            {
+              "code": "Hl10",
+              "name": "Höchstgeschwindigkeit, Halt erwarten",
+              "meaning": "EXPECT_STOP",
+              "lights": ["yellow"]
+            },
+            {
+              "code": "Hl11",
+              "name": "100 km/h zugelassen, Halt erwarten",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 100,
+              "lights": ["yellow", "yellow"]
+            },
+            {
+              "code": "Hl12a",
+              "name": "40 km/h zugelassen, Halt erwarten",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["yellow", "yellow"]
+            },
+            {
+              "code": "Hl12b",
+              "name": "60 km/h zugelassen, Halt erwarten",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 60,
+              "lights": ["yellow", "yellow"]
+            }
+          ]
+        },
+        {
+          "code": "DISTANT",
+          "name": "Hl-Vorsignal",
+          "aspects": [
+            {
+              "code": "Hl1",
+              "name": "Höchstgeschwindigkeit erwarten",
+              "meaning": "EXPECT_PROCEED",
+              "lights": ["green"]
+            },
+            {
+              "code": "Hl4",
+              "name": "100 km/h erwarten",
+              "meaning": "EXPECT_SLOW",
+              "speedLimitKmh": 100,
+              "lights": ["flashing-green"]
+            },
+            {
+              "code": "Hl7",
+              "name": "40/60 km/h erwarten",
+              "meaning": "EXPECT_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["flashing-yellow"]
+            },
+            {
+              "code": "Hl10",
+              "name": "Halt erwarten",
+              "meaning": "EXPECT_STOP",
+              "lights": ["yellow"]
+            }
+          ]
+        },
+        {
+          "code": "SHUNT",
+          "name": "Rangiersignal (Ra)",
+          "aspects": [
+            {
+              "code": "Ra11",
+              "name": "Wartezeichen (Rangierhalt)",
+              "meaning": "SHUNT_STOP",
+              "speedLimitKmh": 0,
+              "lights": ["yellow", "yellow"]
+            },
+            {
+              "code": "Ra12",
+              "name": "Rangierfahrterlaubnis",
+              "meaning": "SHUNT_PROCEED",
+              "lights": ["white", "white"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

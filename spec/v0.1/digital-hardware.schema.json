@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
   "title": "OpenModelRail Digital Hardware & Signal Catalog (v0.1)",
-  "description": "Covers decoders with CV definitions, occupancy feedback modules, signal systems, and command stations.",
+  "description": "Covers decoders with CV definitions, occupancy feedback modules, signal systems, physical signal hardware, command stations, and boosters.",
   "type": "object",
   "required": ["omrail", "kind", "id", "name", "lang", "domain", "items"],
   "additionalProperties": false,
@@ -54,6 +54,7 @@
         "SIGNAL_SYSTEM",
         "SIGNAL_HARDWARE",
         "COMMAND_STATION",
+        "BOOSTER",
         "ACCESSORY_DECODER"
       ]
     },
@@ -64,13 +65,15 @@
     "items": {
       "type": "array",
       "minItems": 1,
-      "description": "Typed entries (decoder, feedback-module, signal-system, or command-station).",
+      "description": "Typed entries (decoder, feedback-module, signal-system, signal-hardware, command-station, or booster).",
       "items": {
         "oneOf": [
           { "$ref": "#/$defs/decoderItem" },
           { "$ref": "#/$defs/feedbackModuleItem" },
           { "$ref": "#/$defs/signalSystemItem" },
-          { "$ref": "#/$defs/commandStationItem" }
+          { "$ref": "#/$defs/signalHardwareItem" },
+          { "$ref": "#/$defs/commandStationItem" },
+          { "$ref": "#/$defs/boosterItem" }
         ]
       }
     },
@@ -385,9 +388,20 @@
           "minItems": 1,
           "items": {
             "type": "string",
-            "enum": ["red", "green", "yellow", "white", "blue", "off"]
+            "enum": [
+              "red",
+              "green",
+              "yellow",
+              "white",
+              "blue",
+              "off",
+              "flashing-red",
+              "flashing-green",
+              "flashing-yellow",
+              "flashing-white"
+            ]
           },
-          "description": "Ordered list of illuminated signal lamp colors displayed for this aspect (e.g. ['green', 'yellow'])."
+          "description": "Ordered list of illuminated signal lamp colors displayed for this aspect, including optional flashing states (e.g. ['green', 'yellow'] or ['flashing-green'])."
         },
         "i18n": {
           "$ref": "common.schema.json#/$defs/i18nMap",
@@ -527,6 +541,202 @@
         "certainty": {
           "$ref": "common.schema.json#/$defs/certainty",
           "description": "Confidence level of this command station specification."
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
+      }
+    },
+    "boosterItem": {
+      "type": "object",
+      "description": "External digital power booster amplifying the command station track signal for an isolated power district.",
+      "required": ["type", "id", "article", "name", "trackProtocols", "maxCurrentMa"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "booster",
+          "description": "Item discriminator fixed to 'booster'."
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Globally unique booster ID formatted as <maker>:<article>."
+        },
+        "article": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Manufacturer article number."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name of the booster."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/i18nMap",
+          "description": "Optional translations of the booster name."
+        },
+        "maker": {
+          "type": "string",
+          "description": "Manufacturer name."
+        },
+        "trackProtocols": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Supported track-level digital protocols amplified by the booster (e.g. DCC, mfx, MM)."
+        },
+        "boosterBus": {
+          "type": "string",
+          "enum": ["CDE", "LOCONET", "CAN", "BIDIB", "BBUS", "ECOSLINK", "MAERKLIN_BUS", "TRACK_SNIFFER", "OTHER"],
+          "description": "Booster control bus connecting this booster to the command station."
+        },
+        "maxCurrentMa": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "description": "Maximum continuous booster output current on the track in milliamps."
+        },
+        "railComCutout": {
+          "type": "boolean",
+          "description": "True if the booster generates or passes through the DCC RailCom cutout."
+        },
+        "adjustableVoltage": {
+          "type": "boolean",
+          "description": "True if the track output voltage can be adjusted via software or hardware."
+        },
+        "voltageRangeV": {
+          "type": "object",
+          "description": "Supported track output voltage range in volts (min <= max).",
+          "required": ["min", "max"],
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Minimum supported track output voltage in volts."
+            },
+            "max": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Maximum supported track output voltage in volts."
+            }
+          }
+        },
+        "shortCircuitDetection": {
+          "type": "boolean",
+          "description": "True if the booster provides integrated short-circuit cutout and reporting."
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Source key referencing an entry in the catalog's sources register."
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty",
+          "description": "Confidence level of this booster specification."
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
+      }
+    },
+    "signalHardwareItem": {
+      "type": "object",
+      "description": "Concrete model railway signal hardware article referencing an abstract signal system and type.",
+      "required": [
+        "type",
+        "id",
+        "article",
+        "name",
+        "scale",
+        "signalSystemRef",
+        "signalTypeCode",
+        "supportedAspects",
+        "controlMethod"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "signal-hardware",
+          "description": "Item discriminator fixed to 'signal-hardware'."
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Globally unique signal hardware ID formatted as <maker-scale>:<article>."
+        },
+        "article": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Manufacturer article number."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name of the physical signal model."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/i18nMap",
+          "description": "Optional translations of the signal model name."
+        },
+        "maker": {
+          "type": "string",
+          "description": "Manufacturer name."
+        },
+        "scale": {
+          "$ref": "common.schema.json#/$defs/scaleCode",
+          "description": "Model scale designation of this signal hardware (e.g. H0, N, TT)."
+        },
+        "signalSystemRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Global ID of the abstract signal-system entry implemented by this hardware (e.g. de-hv:system)."
+        },
+        "signalTypeCode": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Signal type code within the referenced signal system (e.g. MAIN, DISTANT, SHUNT)."
+        },
+        "supportedAspects": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "List of aspect codes from the referenced signal type that this physical signal can display."
+        },
+        "construction": {
+          "type": "string",
+          "enum": ["LIGHT", "SEMAPHORE", "DWARF", "GANTRY", "OTHER"],
+          "description": "Physical construction style of the signal model."
+        },
+        "controlMethod": {
+          "type": "string",
+          "enum": ["DIGITAL_DECODER", "MULTIPLEX", "CONVENTIONAL_DC", "SOLENOID", "SERVO", "MOTOR", "OTHER"],
+          "description": "Electrical or mechanical method used to actuate or drive this signal."
+        },
+        "protocols": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Supported digital control protocols when equipped with a built-in decoder (e.g. DCC, MM, mfx)."
+        },
+        "dccAddresses": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of consecutive accessory decoder addresses occupied by this signal."
+        },
+        "heightMm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Overall physical mast height above track base in millimeters."
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Source key referencing an entry in the catalog's sources register."
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty",
+          "description": "Confidence level of this signal hardware entry."
         },
         "extensions": {
           "$ref": "common.schema.json#/$defs/extensions",

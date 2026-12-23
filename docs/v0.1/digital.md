@@ -7,14 +7,16 @@ Back to: [Format Overview](README.md)
 
 ## Domains & Item Types
 
-A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM`, `SIGNAL_HARDWARE`, `COMMAND_STATION`, or `ACCESSORY_DECODER`) and contains one or more typed items:
+A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM`, `SIGNAL_HARDWARE`, `COMMAND_STATION`, `BOOSTER`, or `ACCESSORY_DECODER`) and contains one or more typed items:
 
 | Item `type` | Purpose | Key Fields |
 | --- | --- | --- |
 | `decoder` | Loco, function, sound, turnout, signal, or servo decoders | `category`, `interface`, `protocols`, `dimensionsMm`, `maxMotorCurrentMa`, `auxOutputs`, `nmraManufacturerId`, **`cvs[]`** (with optional `bitmask[]`) |
 | `feedback-module` | Track occupancy / position detectors | `bus` (`S88`, `S88N`, `LOCONET`, `BIDIB`, `RBUS`, `CAN`, `LCC`, `XPRESSNET`, `MQTT`, `OTHER`), `detectionMethod` (`CURRENT`, `RAILCOM`, `HALL`, `REED`, `OPTICAL`, `CONTACT`, `AXLE_COUNTER`), `channels`, `isolatedGroups` |
 | `signal-system` | Country/era signaling rules & aspects | `country`, `era`, `signalTypes[]` → `aspects[]` (`code`, `name`, `meaning`, `speedLimitKmh`, `lights`) |
+| `signal-hardware` | Concrete model railway signal articles | `scale`, `signalSystemRef`, `signalTypeCode`, `supportedAspects`, `construction`, `controlMethod`, `protocols`, `dccAddresses`, `heightMm` |
 | `command-station` | Digital central units & protocol bridges | `trackProtocols[]`, `feedbackBuses[]`, `hostProtocols[]`, `maxCurrentMa` |
+| `booster` | External track power amplifiers | `trackProtocols[]`, `boosterBus`, `maxCurrentMa`, `railComCutout`, `adjustableVoltage`, `voltageRangeV`, `shortCircuitDetection` |
 
 ---
 
@@ -25,7 +27,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `omrail`, `kind`, `id`, `name`, `lang`, `i18n`, `license`, `maker`, `sources`, `extensions` | — | — | Standard envelope (`kind: "digital-catalog"`; omit `maker` for vendor-neutral standards). |
-| `domain` | enum | yes | `DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM`, `SIGNAL_HARDWARE`, `COMMAND_STATION`, `ACCESSORY_DECODER`. |
+| `domain` | enum | yes | `DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM`, `SIGNAL_HARDWARE`, `COMMAND_STATION`, `BOOSTER`, `ACCESSORY_DECODER`. |
 | `items` | array | yes | Typed item objects discriminated by `type`. |
 
 ### `decoder` Item & `cvs[]`
@@ -72,7 +74,23 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | `country` | string (2–3 chars) | yes | ISO country code (e.g. `DE`, `AT`, `CH`). |
 | `era` | string | no | Prototypical era range (e.g. `III-VI`). |
 | `signalTypes` | object[] | yes | Signal categories with `code`, `name`, and `aspects`. `code` is referenced by `layout.digital.signals[].signalType`. |
-| `aspects` | object[] | yes | Indications inside each signal type (`code`, `name`, `meaning`, `speedLimitKmh`, `lights`, `i18n`). `meaning` is language-neutral (`STOP`, `PROCEED`, `PROCEED_SLOW`, `EXPECT_STOP`, `EXPECT_PROCEED`, `EXPECT_SLOW`, `SHUNT_STOP`, `SHUNT_PROCEED`, `OTHER`); `lights` is an ordered array of lamp colors (`["green", "yellow"]`). |
+| `aspects` | object[] | yes | Indications inside each signal type (`code`, `name`, `meaning`, `speedLimitKmh`, `lights`, `i18n`). `meaning` is language-neutral (`STOP`, `PROCEED`, `PROCEED_SLOW`, `EXPECT_STOP`, `EXPECT_PROCEED`, `EXPECT_SLOW`, `SHUNT_STOP`, `SHUNT_PROCEED`, `OTHER`); `lights` is an ordered array of lamp colors (`red`, `green`, `yellow`, `white`, `blue`, `off`, `flashing-red`, `flashing-green`, `flashing-yellow`, `flashing-white`). |
+
+### `signal-hardware` Item
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `type` | `"signal-hardware"` | yes | Item discriminator. |
+| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields. |
+| `scale` | enum | yes | Model scale designation (`H0`, `N`, `TT`, …). |
+| `signalSystemRef` | globalId | yes | Reference to an abstract `signal-system` entry (e.g. `de-hv:system`). |
+| `signalTypeCode` | string | yes | Signal category code within the referenced `signal-system` (e.g. `MAIN`, `DISTANT`, `SHUNT`). |
+| `supportedAspects` | string[] | yes | Unique aspect codes supported by this physical signal (must exist in the referenced signal type). |
+| `construction` | enum | no | `LIGHT`, `SEMAPHORE`, `DWARF`, `GANTRY`, `OTHER`. |
+| `controlMethod` | enum | yes | `DIGITAL_DECODER`, `MULTIPLEX`, `CONVENTIONAL_DC`, `SOLENOID`, `SERVO`, `MOTOR`, `OTHER`. |
+| `protocols` | string[] | no | Supported digital protocols when fitted with a decoder (e.g. `DCC`, `MM`, `mfx`). |
+| `dccAddresses` | int >= 1 | no | Number of consecutive accessory decoder addresses used. |
+| `heightMm` | number > 0 | no | Overall mast height above track base in mm. |
 
 ### `command-station` Item
 
@@ -84,6 +102,20 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | `feedbackBuses` | string[] | yes | Supported feedback buses (e.g. `S88N`, `LOCONET`, `BIDIB`). |
 | `hostProtocols` | string[] | yes | Host/network control protocols (e.g. `Z21-UDP`, `SRCP`, `MQTT`). |
 | `maxCurrentMa` | int > 0 | no | Integrated booster max output current in mA. |
+
+### `booster` Item
+
+| Field | Type | Req. | Semantics |
+| --- | --- | --- | --- |
+| `type` | `"booster"` | yes | Item discriminator. |
+| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields. |
+| `trackProtocols` | string[] | yes | Supported track-level digital protocols amplified by the booster. |
+| `boosterBus` | enum | no | `CDE`, `LOCONET`, `CAN`, `BIDIB`, `BBUS`, `ECOSLINK`, `MAERKLIN_BUS`, `TRACK_SNIFFER`, `OTHER`. |
+| `maxCurrentMa` | int > 0 | yes | Continuous max booster output current in mA. |
+| `railComCutout` | boolean | no | `true` if the booster supports the DCC RailCom cutout. |
+| `adjustableVoltage` | boolean | no | `true` if output voltage can be adjusted. |
+| `voltageRangeV` | object | no | Output voltage range `{ min, max }` in volts (`min` <= `max`). |
+| `shortCircuitDetection` | boolean | no | `true` if integrated short-circuit detection/cutout is provided. |
 
 ---
 
@@ -182,3 +214,79 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 ```
 
 For real signal-system and occupancy-feedback files in this repository, see [`data/digital/signals/de-hv.omrail.json`](../../data/digital/signals/de-hv.omrail.json) and [`data/digital/feedback/generic-occupancy.omrail.json`](../../data/digital/feedback/generic-occupancy.omrail.json).
+
+---
+
+## Example 3: Booster Catalog
+
+```json omrail-example
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "demo-booster",
+  "name": "Example DCC Track Booster",
+  "lang": "en",
+  "license": "CC0-1.0",
+  "domain": "BOOSTER",
+  "sources": {
+    "spec": { "type": "ASSUMED", "title": "Illustrative reference entry" }
+  },
+  "items": [
+    {
+      "type": "booster",
+      "id": "example-booster:b-3a",
+      "article": "b-3a",
+      "name": "Example 3 A Dual Booster",
+      "trackProtocols": ["DCC", "RailCom"],
+      "boosterBus": "CAN",
+      "maxCurrentMa": 3000,
+      "railComCutout": true,
+      "adjustableVoltage": true,
+      "voltageRangeV": { "min": 12, "max": 20 },
+      "shortCircuitDetection": true,
+      "src": "spec",
+      "certainty": "ASSUMED"
+    }
+  ]
+}
+```
+
+---
+
+## Example 4: Signal Hardware Catalog
+
+```json omrail-example
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "demo-signal-hardware",
+  "name": "Example H0 Light Signal",
+  "lang": "en",
+  "license": "CC0-1.0",
+  "domain": "SIGNAL_HARDWARE",
+  "sources": {
+    "spec": { "type": "ASSUMED", "title": "Illustrative reference entry" }
+  },
+  "items": [
+    {
+      "type": "signal-hardware",
+      "id": "example-sig-h0:4011",
+      "article": "4011",
+      "name": "Example DB H/V Entry Signal",
+      "scale": "H0",
+      "signalSystemRef": "de-hv:system",
+      "signalTypeCode": "MAIN",
+      "supportedAspects": ["Hp0", "Hp1", "Hp2"],
+      "construction": "LIGHT",
+      "controlMethod": "DIGITAL_DECODER",
+      "protocols": ["DCC", "MM"],
+      "dccAddresses": 2,
+      "heightMm": 95,
+      "src": "spec",
+      "certainty": "ASSUMED"
+    }
+  ]
+}
+```

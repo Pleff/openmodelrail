@@ -1,0 +1,138 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "at-oebb",
+  "name": "Österreichisches Signalsystem (ÖBB)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "Austrian Signal System (ÖBB)"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "SIGNAL_SYSTEM",
+  "sources": {
+    "oebb-v2": {
+      "type": "OTHER",
+      "kind": "MANUAL",
+      "title": "ÖBB Signalvorschrift V2"
+    }
+  },
+  "items": [
+    {
+      "type": "signal-system",
+      "id": "at-oebb:system",
+      "name": "ÖBB-Lichtsignalsystem",
+      "country": "AT",
+      "era": "III-VI",
+      "src": "oebb-v2",
+      "signalTypes": [
+        {
+          "code": "MAIN",
+          "name": "Hauptsignal",
+          "aspects": [
+            {
+              "code": "Halt",
+              "name": "Halt",
+              "meaning": "STOP",
+              "speedLimitKmh": 0,
+              "lights": ["red"]
+            },
+            {
+              "code": "Frei",
+              "name": "Frei",
+              "meaning": "PROCEED",
+              "lights": ["green"]
+            },
+            {
+              "code": "Frei40",
+              "name": "Frei mit 40 km/h",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["green", "yellow"]
+            },
+            {
+              "code": "Frei60",
+              "name": "Frei mit 60 km/h",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 60,
+              "lights": ["green", "green"]
+            },
+            {
+              "code": "Ersatz",
+              "name": "Ersatzsignal",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["red", "flashing-white"]
+            }
+          ]
+        },
+        {
+          "code": "DISTANT",
+          "name": "Vorsignal",
+          "aspects": [
+            {
+              "code": "Vorsicht",
+              "name": "Vorsicht (Halt erwarten)",
+              "meaning": "EXPECT_STOP",
+              "lights": ["yellow", "yellow"]
+            },
+            {
+              "code": "HptFrei",
+              "name": "Hauptsignal frei",
+              "meaning": "EXPECT_PROCEED",
+              "lights": ["green", "green"]
+            },
+            {
+              "code": "HptFrei40",
+              "name": "Hauptsignal frei mit 40 km/h",
+              "meaning": "EXPECT_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["green", "yellow", "yellow"]
+            },
+            {
+              "code": "HptFrei60",
+              "name": "Hauptsignal frei mit 60 km/h",
+              "meaning": "EXPECT_SLOW",
+              "speedLimitKmh": 60,
+              "lights": ["green", "green", "yellow"]
+            }
+          ]
+        },
+        {
+          "code": "SHUNT",
+          "name": "Schutz- und Verschubsignal",
+          "aspects": [
+            {
+              "code": "Fahrverbot",
+              "name": "Fahrverbot",
+              "meaning": "SHUNT_STOP",
+              "speedLimitKmh": 0,
+              "lights": ["red"]
+            },
+            {
+              "code": "FahrverbotAufgehoben",
+              "name": "Fahrverbot aufgehoben",
+              "meaning": "SHUNT_PROCEED",
+              "lights": ["white", "white"]
+            },
+            {
+              "code": "Verschubverbot",
+              "name": "Verschubverbot",
+              "meaning": "SHUNT_STOP",
+              "speedLimitKmh": 0,
+              "lights": ["white", "white"]
+            },
+            {
+              "code": "VerschubverbotAufgehoben",
+              "name": "Verschubverbot aufgehoben",
+              "meaning": "SHUNT_PROCEED",
+              "lights": ["white", "white"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

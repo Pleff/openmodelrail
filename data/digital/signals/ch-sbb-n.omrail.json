@@ -1,0 +1,127 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/digital-hardware.schema.json",
+  "omrail": "0.1.0",
+  "kind": "digital-catalog",
+  "id": "ch-sbb-n",
+  "name": "Schweizer Signalsystem Typ N (SBB)",
+  "lang": "de",
+  "i18n": {
+    "en": {
+      "name": "Swiss Light Signal System Type N (SBB)"
+    }
+  },
+  "license": "CC0-1.0",
+  "domain": "SIGNAL_SYSTEM",
+  "sources": {
+    "ch-fdv-n": {
+      "type": "OTHER",
+      "kind": "MANUAL",
+      "title": "Schweizerische Fahrdienstvorschriften (FDV) R 300.2 – Signale Typ N"
+    }
+  },
+  "items": [
+    {
+      "type": "signal-system",
+      "id": "ch-sbb-n:system",
+      "name": "SBB Signalsystem Typ N",
+      "country": "CH",
+      "era": "V-VI",
+      "src": "ch-fdv-n",
+      "signalTypes": [
+        {
+          "code": "MAIN",
+          "name": "Hauptsignal Typ N",
+          "aspects": [
+            {
+              "code": "Halt",
+              "name": "Halt",
+              "meaning": "STOP",
+              "speedLimitKmh": 0,
+              "lights": ["red"]
+            },
+            {
+              "code": "Fahrt",
+              "name": "Fahrt (Streckengeschwindigkeit)",
+              "meaning": "PROCEED",
+              "lights": ["green"]
+            },
+            {
+              "code": "FahrtV",
+              "name": "Fahrt mit Geschwindigkeitsbegrenzung",
+              "meaning": "PROCEED_SLOW",
+              "lights": ["green"]
+            },
+            {
+              "code": "Warnung",
+              "name": "Warnung (Halt erwarten)",
+              "meaning": "EXPECT_STOP",
+              "lights": ["yellow"]
+            },
+            {
+              "code": "AnkuendigungV",
+              "name": "Ankündigung Geschwindigkeitsbegrenzung",
+              "meaning": "EXPECT_SLOW",
+              "lights": ["yellow"]
+            },
+            {
+              "code": "KurzeFahrt",
+              "name": "Kurze Fahrt (40 km/h, besetztes Gleis)",
+              "meaning": "PROCEED_SLOW",
+              "speedLimitKmh": 40,
+              "lights": ["flashing-yellow"]
+            }
+          ]
+        },
+        {
+          "code": "DISTANT",
+          "name": "Vorsignal Typ N",
+          "aspects": [
+            {
+              "code": "Warnung",
+              "name": "Warnung (Halt erwarten)",
+              "meaning": "EXPECT_STOP",
+              "lights": ["yellow"]
+            },
+            {
+              "code": "FahrtErwarten",
+              "name": "Fahrt erwarten",
+              "meaning": "EXPECT_PROCEED",
+              "lights": ["green"]
+            },
+            {
+              "code": "AnkuendigungV",
+              "name": "Ankündigung Geschwindigkeitsbegrenzung",
+              "meaning": "EXPECT_SLOW",
+              "lights": ["yellow"]
+            }
+          ]
+        },
+        {
+          "code": "SHUNT",
+          "name": "Zwergsignal",
+          "aspects": [
+            {
+              "code": "Halt",
+              "name": "Halt",
+              "meaning": "SHUNT_STOP",
+              "speedLimitKmh": 0,
+              "lights": ["white", "white"]
+            },
+            {
+              "code": "Fahrt",
+              "name": "Fahrt",
+              "meaning": "SHUNT_PROCEED",
+              "lights": ["white", "white"]
+            },
+            {
+              "code": "FahrtVorsicht",
+              "name": "Fahrt mit Vorsicht",
+              "meaning": "SHUNT_PROCEED",
+              "lights": ["white", "white"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

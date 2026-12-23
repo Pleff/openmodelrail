@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-31 · 23.12.2026
+
+[Roco Neuheitenkatalog 2027](DQ-31.md). 543 Artikel ergänzt, 19 fehlende Vorbilder angelegt, alle 325 neuen Triebfahrzeuge verknüpft. Fünf ältere Artikel berichtigt oder ergänzt, 16 zurückgestellt. 4.639 Artikel, 2.305 mit Verweis, 391 Vorbilder.
+
 ## DQ-30 · 23.12.2026
 
 [Roco-Prospekte 2026](DQ-30.md). 400 Artikel aus Neuheiten und Messeneuheiten ergänzt, 18 fehlende Vorbilder angelegt, alle 228 neuen Triebfahrzeuge verknüpft. Fünf ältere Roco-Artikel und zwei Farben bei Fleischmann N berichtigt. Das Portal zeichnet Speise-, Schlaf- und Steuerwagen als Reisezugwagen. 4.096 Artikel, 1.980 mit Verweis, 372 Vorbilder.

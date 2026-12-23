@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.7",
+  "revision": "2026.12.23.8",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -794,6 +794,30 @@
       "title": "Wikipedia – DR-Baureihe 22, Version 267123211",
       "date": "2026-12-23",
       "url": "https://de.wikipedia.org/w/index.php?oldid=267123211"
+    },
+    "wp-dr-baureihe-85": {
+      "type": "OTHER",
+      "title": "Wikipedia – DR-Baureihe 85, Version 272398931",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=272398931"
+    },
+    "wp-dr-baureihe-58-30": {
+      "type": "OTHER",
+      "title": "Wikipedia – DR-Baureihe 58.30, Version 261009229",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=261009229"
+    },
+    "wp-dr-baureihe-e-60": {
+      "type": "OTHER",
+      "title": "Wikipedia – DR-Baureihe E 60, Version 265418123",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=265418123"
+    },
+    "wp-db-baureihe-605": {
+      "type": "OTHER",
+      "title": "Wikipedia – DB-Baureihe 605, Version 271919673",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271919673"
     }
   },
   "prototypes": [
@@ -1134,7 +1158,8 @@
         "PKP Ty5",
         "Ty5",
         "SNCF 150 Z",
-        "150 Z"
+        "150 Z",
+        "ČSD 555.1"
       ],
       "name": "Güterzug-Dampflokomotive Einheitsbauart BR 50 (mit Tender)",
       "kind": "LOCO",
@@ -1156,7 +1181,8 @@
         "DB",
         "DR",
         "PKP",
-        "SNCF"
+        "SNCF",
+        "ČSD"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -1291,7 +1317,7 @@
       },
       "src": "ref-facts",
       "certainty": "CONFIRMED",
-      "note": "Auch PKP Ty5 und SNCF 150 Z."
+      "note": "Auch PKP Ty5 und SNCF 150 Z. Auch ČSD 555.1."
     },
     {
       "id": "de-rail:br-52",
@@ -1300,7 +1326,8 @@
       "aliases": [
         "52",
         "PKP Ty2",
-        "Ty2"
+        "Ty2",
+        "JŽ 33"
       ],
       "name": "BR 52 mit Wannentender und Witte-Windleitblechen",
       "kind": "LOCO",
@@ -1315,7 +1342,9 @@
       "eras": [
         "II",
         "III",
-        "IV"
+        "IV",
+        "V",
+        "VI"
       ],
       "railways": [
         "DRB",
@@ -1323,7 +1352,8 @@
         "DR",
         "PKP",
         "SNCF",
-        "CFL"
+        "CFL",
+        "ZFBH"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -1454,7 +1484,7 @@
       },
       "src": "dq20-basis",
       "certainty": "CONFIRMED",
-      "note": "Grunddaten der deutschen Kriegsserie; bei der PKP als Ty2 geführt. Leistungs- und Masseangaben beziehen sich auf die Lok ohne Tender. Auch SNCF 150 Y mit Scheibenrädern im Vorlauf (150 Y 16). Auch CFL 5601 ff. als KDL 1 (Roco Neuheiten 2026, S. 41)."
+      "note": "Grunddaten der deutschen Kriegsserie; bei der PKP als Ty2 geführt. Leistungs- und Masseangaben beziehen sich auf die Lok ohne Tender. Auch SNCF 150 Y mit Scheibenrädern im Vorlauf (150 Y 16). Auch CFL 5601 ff. als KDL 1 (Roco Neuheiten 2026, S. 41). In Jugoslawien Reihe 33, fünf Lokomotiven im Bergwerk Kreka als 33 501 bis 505."
     },
     {
       "id": "de-rail:br-52-speichen",
@@ -3672,7 +3702,8 @@
         "BLS Re 475",
         "Re 475",
         "PKP 370",
-        "EU46"
+        "EU46",
+        "ČD 384"
       ],
       "builtFrom": 2010,
       "eras": [
@@ -3705,7 +3736,9 @@
         "Alpha Trains",
         "RheinCargo",
         "TX Logistik",
-        "RTC"
+        "RTC",
+        "METRANS",
+        "ŽSSK"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -6359,13 +6392,15 @@
       "eras": [
         "II",
         "III",
-        "IV"
+        "IV",
+        "VI"
       ],
       "railways": [
         "DRG",
         "DB",
         "DR",
-        "ÖBB"
+        "ÖBB",
+        "VSM"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TANK",
@@ -6620,7 +6655,8 @@
         "K.P.E.V.",
         "DRG",
         "DB",
-        "DR"
+        "DR",
+        "PKP"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TANK",
@@ -7746,7 +7782,8 @@
       "class": "BR 189",
       "aliases": [
         "ES64F4",
-        "BR 189"
+        "BR 189",
+        "Re 474"
       ],
       "name": "Viersystem-Güterzuglokomotive Siemens ES64F4 (BR 189)",
       "kind": "LOCO",
@@ -7768,7 +7805,8 @@
         "MRCE",
         "RTC",
         "ČD Cargo",
-        "Beacon Rail"
+        "Beacon Rail",
+        "SBB Cargo"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -8419,7 +8457,8 @@
         "DR",
         "DB AG",
         "PMT",
-        "EBS"
+        "EBS",
+        "SGL"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -10725,7 +10764,9 @@
       "railways": [
         "SBB Cargo",
         "Snälltåget",
-        "CargoServ"
+        "CargoServ",
+        "railCare",
+        "MAV"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -10825,7 +10866,7 @@
         ]
       },
       "src": "vectron-br-193-ac",
-      "note": "Wechselstromausführung mit zwei Stromabnehmern, unabhängig vom Betreiber. Nummerngruppen 193 051–085 (SBB Cargo, für die Schweiz, Deutschland und Österreich, 160 km/h, ab 2024) und 193 287–288 (ELL). Auch CargoServ 7193 601 (ELL, Übernahme im Dezember 2025 nach Roco Messeneuheiten 2026, S. 4)."
+      "note": "Wechselstromausführung mit zwei Stromabnehmern, unabhängig vom Betreiber. Nummerngruppen 193 051–085 (SBB Cargo, für die Schweiz, Deutschland und Österreich, 160 km/h, ab 2024) und 193 287–288 (ELL). Auch CargoServ 7193 601 (ELL, Übernahme im Dezember 2025 nach Roco Messeneuheiten 2026, S. 4). Auch railCare 193 084 und MÁV 7193 658 (ELL, Roco Neuheiten 2027, S. 83 und 126)."
     },
     {
       "id": "de-rail:br-193-xload",
@@ -11641,6 +11682,7 @@
       "builtTo": 1968,
       "weightTonnes": 79,
       "eras": [
+        "V",
         "VI"
       ],
       "railways": [
@@ -11740,7 +11782,7 @@
         ]
       },
       "src": "dq12-br-217-hutzen",
-      "note": "Später Betriebszustand der 217 014 mit aufgesetzten Abgashutzen gemäß Minitrix 16271."
+      "note": "Später Betriebszustand der 217 014 mit aufgesetzten Abgashutzen gemäß Minitrix 16271. Auch 217 017 (Roco Neuheiten 2027, S. 181)."
     },
     {
       "id": "de-rail:br-218-1-ohne-hutzen",
@@ -19394,7 +19436,9 @@
       ],
       "railways": [
         "DR",
-        "DB AG"
+        "DB AG",
+        "PRESS",
+        "Integro"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -20451,7 +20495,9 @@
         "Green Cargo",
         "NRFAB",
         "EBS",
-        "Trust Rail"
+        "Trust Rail",
+        "CARGONET",
+        "Railpool"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -21401,7 +21447,8 @@
         "V"
       ],
       "railways": [
-        "DR"
+        "DR",
+        "OKR"
       ],
       "appearance": {
         "bodyStyle": "CENTER_CAB",
@@ -21485,7 +21532,10 @@
         ]
       },
       "src": "wp-dr-baureihe-v-100",
-      "note": "Nicht mit der Elektrolokomotive BR 111 der DB verwechseln."
+      "note": "Nicht mit der Elektrolokomotive BR 111 der DB verwechseln. Drei Lokomotiven gingen an Werkbahnen in der ČSSR, hier T 436 4528 (Roco Neuheiten 2027, S. 155).",
+      "aliases": [
+        "T 436.45"
+      ]
     },
     {
       "id": "de-rail:br-203-sri",
@@ -21507,7 +21557,8 @@
         "VI"
       ],
       "railways": [
-        "DB AG"
+        "DB AG",
+        "DB Netz"
       ],
       "appearance": {
         "bodyStyle": "CENTER_CAB",
@@ -26620,7 +26671,9 @@
       ],
       "railways": [
         "DB AG",
-        "RBH"
+        "RBH",
+        "TRI",
+        "MEG"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -26719,6 +26772,897 @@
       },
       "src": "wp-bombardier-traxx",
       "note": "Auch die baugleichen Leasinglokomotiven 145-CL. Die Baureihe 146.0 mit 160 km/h ist nicht enthalten."
+    },
+    {
+      "id": "de-rail:br-85",
+      "code": "br-85",
+      "class": "BR 85",
+      "aliases": [
+        "BR 85"
+      ],
+      "name": "Einheits-Tenderlokomotive BR 85 für die Höllentalbahn",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'E1' h3t",
+      "lengthMm": 16300,
+      "vmaxKmh": 80,
+      "powerKw": 1103,
+      "weightTonnes": 133.6,
+      "builtFrom": 1932,
+      "builtTo": 1933,
+      "eras": [
+        "II",
+        "III"
+      ],
+      "railways": [
+        "DRG",
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "widthMm": 3050,
+        "heightMm": 4165,
+        "steam": {
+          "boilerDiameterMm": 1500,
+          "boilerCenterHeightMm": 2780,
+          "windDeflectors": "NONE",
+          "domes": 4,
+          "tenderStyle": "NONE",
+          "locoFraction": 1,
+          "waterTankCutout": "LONG"
+        },
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.26,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.38,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.5,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.62,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.74,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 850,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "BR 85 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M32 44 L36 24 H44 V14 H50 V24 H58 V20 H60 v-2 a4 4 0 0 1 8 0 v2 H74 v-2 a4 4 0 0 1 8 0 v2 H88 v-2 a4 4 0 0 1 8 0 v2 H102 v-2 a4 4 0 0 1 8 0 v2 H116 V14 H146 V22 H164 V44 Z",
+        "detailPaths": [
+          "M121 19 h8 v9 h-8 Z M132 19 h8 v9 h-8 Z",
+          "M32 44 H166 M26 42 H32 M164 42 H172",
+          "M56 35 V26 H116 V40 H87 v-3 q0 -2 -2 -2 H56"
+        ],
+        "wheels": [
+          {
+            "cx": 45.0,
+            "r": 3.7
+          },
+          {
+            "cx": 63.9,
+            "r": 6.0
+          },
+          {
+            "cx": 81.5,
+            "r": 6.0
+          },
+          {
+            "cx": 99.0,
+            "r": 6.0
+          },
+          {
+            "cx": 116.5,
+            "r": 6.0
+          },
+          {
+            "cx": 134.1,
+            "r": 6.0
+          },
+          {
+            "cx": 153.0,
+            "r": 3.7
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-85",
+      "note": "Indizierte Leistung."
+    },
+    {
+      "id": "de-rail:br-58-30",
+      "code": "br-58-30",
+      "class": "BR 58.30",
+      "aliases": [
+        "58.30",
+        "58 3001 bis 3056"
+      ],
+      "name": "DR BR 58.30 – Rekolokomotive aus der G 12",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'E h3",
+      "lengthMm": 22110,
+      "vmaxKmh": 70,
+      "powerKw": 1188,
+      "weightTonnes": 97.2,
+      "builtFrom": 1958,
+      "builtTo": 1962,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3100,
+        "heightMm": 4500,
+        "steam": {
+          "boilerDiameterMm": 1700,
+          "boilerCenterHeightMm": 2950,
+          "windDeflectors": "WITTE",
+          "domes": 2,
+          "tenderStyle": "TUB",
+          "locoFraction": 0.592,
+          "feedwaterHeater": "MIXING"
+        },
+        "wheels": [
+          {
+            "pos": 0.07,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.173,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.263,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.353,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.442,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.532,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.652,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.702,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.88,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.93,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "BR 58.30 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 V19 H21 V24 H22 V14 H28 V24 H45 V22 A5 5 0 0 1 55 22 V24 H69 V22 A5 5 0 0 1 79 22 V24 H92 V14 H115 V44 Z M120 35 V21 H149 V26 H186 V35 Q186 44 177 44 H129 Q120 44 120 35 Z",
+        "detailPaths": [
+          "M96 18 H109 V28 H96 Z M14 41 H115 M120 41 H186 M9 42 H14 M186 42 H191",
+          "M16 21 H34 L36 32 H16 Z",
+          "M15 22 H21 M31 33 H43 V39 H31 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 21.7,
+            "r": 4.3
+          },
+          {
+            "cx": 40.5,
+            "r": 5.6
+          },
+          {
+            "cx": 56.9,
+            "r": 5.6
+          },
+          {
+            "cx": 73.2,
+            "r": 5.6
+          },
+          {
+            "cx": 89.5,
+            "r": 5.6
+          },
+          {
+            "cx": 105.8,
+            "r": 5.6
+          },
+          {
+            "cx": 127.7,
+            "r": 4.3
+          },
+          {
+            "cx": 136.8,
+            "r": 4.3
+          },
+          {
+            "cx": 169.2,
+            "r": 4.3
+          },
+          {
+            "cx": 178.3,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-58-30",
+      "note": "Länge und Vorräte mit Neubautender 2’2’ T 28, indizierte Leistung. Roco bildet die 58 3005 mit Tender 2’2’ T 26 nach (Neuheiten 2027, S. 28)."
+    },
+    {
+      "id": "de-rail:e-60",
+      "code": "e-60",
+      "class": "E 60 / BR 160",
+      "aliases": [
+        "E 60",
+        "BR 160"
+      ],
+      "name": "Rangier-Elektrolokomotive E 60 / BR 160 „Bügeleisen“",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "1'C",
+      "lengthMm": 11100,
+      "vmaxKmh": 55,
+      "powerKw": 1074,
+      "weightTonnes": 72.5,
+      "builtFrom": 1927,
+      "builtTo": 1934,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DRG",
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "CROCODILE",
+        "widthMm": 2950,
+        "heightMm": 4500,
+        "pantographs": [
+          0.42
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.67
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.25
+          ],
+          [
+            0.75,
+            0.91
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.397,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.633,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1250,
+            "driven": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#777b7a",
+        "chassis": "#25282c",
+        "label": "E 60 / BR 160 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 14 34 L 62 30 L 66 19 L 134 19 L 138 30 L 186 34 L 186 44 Z",
+        "detailPaths": [
+          "M 74 19 L 84 9 L 94 19 M 79 9 L 89 9",
+          "M 70 24 L 84 24 L 84 30 L 70 30 Z",
+          "M 116 24 L 130 24 L 130 30 L 116 30 Z",
+          "M 8 42 L 14 42 M 186 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 33.5,
+            "r": 3.7
+          },
+          {
+            "cx": 81.5,
+            "r": 5.4
+          },
+          {
+            "cx": 124.0,
+            "r": 5.4
+          },
+          {
+            "cx": 166.5,
+            "r": 5.4
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-e-60"
+    },
+    {
+      "id": "de-rail:br-146-0",
+      "code": "br-146-0",
+      "class": "BR 146.0",
+      "aliases": [
+        "BR 146.0"
+      ],
+      "name": "Bombardier 146.0 – Regionalverkehrslokomotive aus der BR 145",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18900,
+      "vmaxKmh": 160,
+      "powerKw": 4200,
+      "weightTonnes": 82,
+      "builtFrom": 2001,
+      "builtTo": 2002,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 2978,
+        "heightMm": 4280,
+        "frontSlope": 0.07,
+        "pantographs": [
+          0.28,
+          0.72
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.08,
+            0.14
+          ],
+          [
+            0.86,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c4161c",
+        "roof": "#7a8086",
+        "chassis": "#363b42",
+        "label": "BR 146.0 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 L 22 20 L 178 20 L 182 44 Z",
+        "detailPaths": [
+          "M 42 20 L 54 10 L 62 10 L 50 20",
+          "M 76 20 L 88 10 L 96 10 L 84 20",
+          "M 158 20 L 146 10 L 138 10 L 150 20",
+          "M 26 24 L 44 24 L 44 31 L 26 31 Z",
+          "M 156 24 L 174 24 L 174 31 L 156 31 Z",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "wp-bombardier-traxx",
+      "note": "Gegenüber der BR 145 Hohlwellenantrieb für 160 km/h und Zugzielanzeiger über den Frontfenstern."
+    },
+    {
+      "id": "de-rail:v-240",
+      "code": "v-240",
+      "class": "DR V 240 001",
+      "aliases": [
+        "V 240 001",
+        "V 180 202",
+        "118 202"
+      ],
+      "name": "V 240 001 – sechsachsiger Prototyp der V 180 mit stärkeren Motoren",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "C'C'",
+      "lengthMm": 19460,
+      "vmaxKmh": 140,
+      "builtFrom": 1965,
+      "builtTo": 1965,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 3060,
+        "heightMm": 4280,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.16
+          ],
+          [
+            0.84,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.27,
+            0.42
+          ],
+          [
+            0.58,
+            0.73
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.23,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.33,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.67,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.77,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1000
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.36
+          ],
+          [
+            0.64,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#9a9ca0",
+        "roof": "#84898f",
+        "chassis": "#30343a",
+        "label": "DR V 240 001 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 22 23 Q 25 19 32 19 L 168 19 Q 175 19 178 23 L 184 44 Z",
+        "detailPaths": [
+          "M 28 24 L 46 24 L 46 31 L 28 31 Z",
+          "M 154 24 L 172 24 L 172 31 L 154 31 Z",
+          "M 56 30 L 144 30",
+          "M 10 42 L 16 42 M 184 42 L 190 42"
+        ],
+        "wheels": [
+          {
+            "cx": 41.2,
+            "r": 4.3
+          },
+          {
+            "cx": 57.2,
+            "r": 4.3
+          },
+          {
+            "cx": 73.1,
+            "r": 4.3
+          },
+          {
+            "cx": 126.9,
+            "r": 4.3
+          },
+          {
+            "cx": 142.8,
+            "r": 4.3
+          },
+          {
+            "cx": 158.8,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-v-180",
+      "note": "Zwei Motoren mit je 883 kW. Von der DR als V 180 202 übernommen."
+    },
+    {
+      "id": "de-rail:br-605",
+      "code": "br-605",
+      "class": "ICE TD / BR 605",
+      "aliases": [
+        "ICE TD",
+        "BR 605"
+      ],
+      "name": "ICE TD / BR 605 – dieselelektrischer Triebzug mit Neigetechnik",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "2'Bo'+Bo'2'+2'Bo'+Bo'2'",
+      "lengthMm": 106700,
+      "vmaxKmh": 200,
+      "powerKw": 1700,
+      "weightTonnes": 219,
+      "builtFrom": 1997,
+      "builtTo": 1999,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB AG",
+        "DB Systemtechnik"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "widthMm": 2850,
+        "heightMm": 4100,
+        "frontSlope": 0.19,
+        "splitHeight": 0.18,
+        "windows": [
+          [
+            0.075,
+            0.225
+          ],
+          [
+            0.275,
+            0.475
+          ],
+          [
+            0.525,
+            0.725
+          ],
+          [
+            0.775,
+            0.925
+          ]
+        ],
+        "bogies": [
+          [
+            0.0213,
+            0.0638
+          ],
+          [
+            0.1862,
+            0.2287
+          ],
+          [
+            0.2712,
+            0.3137
+          ],
+          [
+            0.4363,
+            0.4788
+          ],
+          [
+            0.5212,
+            0.5637
+          ],
+          [
+            0.6863,
+            0.7288
+          ],
+          [
+            0.7712,
+            0.8137
+          ],
+          [
+            0.9363,
+            0.9788
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.03,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.055,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.195,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.22,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.28,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.305,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.445,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.47,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.53,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.555,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.695,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.72,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.805,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.945,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.97,
+            "diameterMm": 900
+          }
+        ]
+      },
+      "livery": {
+        "body": "#e4e6e8",
+        "roof": "#8a9096",
+        "chassis": "#343940",
+        "label": "ICE TD / BR 605 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 8 44 Q 24 23 58 20 L 186 20 L 186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M21.8 26 H49.4 V33 H21.8 Z",
+          "M58.6 26 H95.4 V33 H58.6 Z",
+          "M104.6 26 H141.4 V33 H104.6 Z",
+          "M150.6 26 H178.2 V33 H150.6 Z",
+          "M54.0 20 V44 M100.0 20 V44 M146.0 20 V44"
+        ],
+        "wheels": [
+          {
+            "cx": 13.5,
+            "r": 1.8
+          },
+          {
+            "cx": 18.1,
+            "r": 1.8
+          },
+          {
+            "cx": 43.9,
+            "r": 1.8
+          },
+          {
+            "cx": 48.5,
+            "r": 1.8
+          },
+          {
+            "cx": 59.5,
+            "r": 1.8
+          },
+          {
+            "cx": 64.1,
+            "r": 1.8
+          },
+          {
+            "cx": 89.9,
+            "r": 1.8
+          },
+          {
+            "cx": 94.5,
+            "r": 1.8
+          },
+          {
+            "cx": 105.5,
+            "r": 1.8
+          },
+          {
+            "cx": 110.1,
+            "r": 1.8
+          },
+          {
+            "cx": 135.9,
+            "r": 1.8
+          },
+          {
+            "cx": 140.5,
+            "r": 1.8
+          },
+          {
+            "cx": 151.5,
+            "r": 1.8
+          },
+          {
+            "cx": 156.1,
+            "r": 1.8
+          },
+          {
+            "cx": 181.9,
+            "r": 1.8
+          },
+          {
+            "cx": 186.5,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-db-baureihe-605",
+      "note": "Alle Werte gelten für den vierteiligen Zug. Leermasse 219 t. Die Züge 5517 und 5519 fahren bei DB Systemtechnik als „advanced TrainLab“."
     }
   ]
 }

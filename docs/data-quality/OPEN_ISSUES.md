@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-31
+
+[DQ-31 abgeschlossen](DQ-31.md). Offen bleiben die [Restliste](DQ-31.md#restliste) mit 16 Artikeln, zweite Quellen für die 19 neuen Vorbilder und [einzelne Angaben](DQ-31.md#offene-angaben) wie Betriebsnummern und nicht gedruckte Wagenbauarten.
+
 ## DQ-30
 
 [DQ-30 abgeschlossen](DQ-30.md). Offen bleiben die [Restliste](DQ-30.md#restliste) mit 15 Artikeln, zweite Quellen für die 18 neuen Vorbilder und [einzelne Angaben](DQ-30.md#offene-angaben) wie Betriebsnummern und nicht gedruckte Wagenbauarten.

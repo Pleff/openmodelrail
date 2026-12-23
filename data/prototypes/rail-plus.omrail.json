@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.6",
+  "revision": "2026.12.23.7",
   "kind": "prototype-catalog",
   "id": "rail-plus",
   "name": "Baureihen aus den Fahrzeugkatalogen – Ergänzungen",
@@ -691,6 +691,48 @@
       "title": "Wikipedia – Y 8000, Version 240363571",
       "date": "2026-12-23",
       "url": "https://fr.wikipedia.org/w/index.php?oldid=240363571"
+    },
+    "wp-en-usatc-s160-class": {
+      "type": "OTHER",
+      "title": "Wikipedia – USATC S160 Class, Version 1392159708",
+      "date": "2026-12-23",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392159708"
+    },
+    "wp-siemens-smartron": {
+      "type": "OTHER",
+      "title": "Wikipedia – Siemens Smartron, Version 272627914",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=272627914"
+    },
+    "wp-csd-baureihe-es-499-1": {
+      "type": "OTHER",
+      "title": "Wikipedia – ČSD-Baureihe ES 499.1, Version 266957926",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=266957926"
+    },
+    "wp-csd-baureihe-e-499-3": {
+      "type": "OTHER",
+      "title": "Wikipedia – ČSD-Baureihe E 499.3, Version 267857709",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=267857709"
+    },
+    "wp-mtab-iore": {
+      "type": "OTHER",
+      "title": "Wikipedia – MTAB IORE, Version 269160252",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=269160252"
+    },
+    "wp-locomotiva-fs-225": {
+      "type": "OTHER",
+      "title": "Wikipedia – Locomotiva FS 225, Version 150593157",
+      "date": "2026-12-23",
+      "url": "https://it.wikipedia.org/w/index.php?oldid=150593157"
+    },
+    "wp-fs-aln-442-448": {
+      "type": "OTHER",
+      "title": "Wikipedia – FS ALn 442/448, Version 245156455",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=245156455"
     }
   },
   "prototypes": [
@@ -3059,7 +3101,9 @@
       ],
       "railways": [
         "ÖBB",
-        "WLE"
+        "WLE",
+        "SETG",
+        "Beacon Rail"
       ]
     },
     {
@@ -3517,7 +3561,8 @@
         "VI"
       ],
       "railways": [
-        "BLS"
+        "BLS",
+        "Stadler Rail"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -4258,7 +4303,8 @@
         "ÖBB",
         "DB AG",
         "MAV",
-        "GYSEV"
+        "GYSEV",
+        "DB Systemtechnik"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -4512,7 +4558,8 @@
       "railways": [
         "CD",
         "RAILADVENTURE",
-        "ÖBB"
+        "ÖBB",
+        "PKP Intercity"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -8445,7 +8492,8 @@
         "MÁV",
         "GYSEV",
         "PTKiGK",
-        "RZD"
+        "RZD",
+        "LOTOS"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -10126,7 +10174,8 @@
       "builtTo": 1975,
       "eras": [
         "IV",
-        "V"
+        "V",
+        "VI"
       ],
       "railways": [
         "SNCF"
@@ -11929,7 +11978,8 @@
       "builtTo": 1961,
       "eras": [
         "IV",
-        "V"
+        "V",
+        "VI"
       ],
       "railways": [
         "PKP"
@@ -12053,7 +12103,9 @@
       "railways": [
         "SJ",
         "Green Cargo",
-        "NRFAB"
+        "NRFAB",
+        "STAB",
+        "Grenland Rail"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -12526,7 +12578,8 @@
       "class": "ČSD T 669.0 / 770",
       "aliases": [
         "T 669.0",
-        "770"
+        "770",
+        "PKP S200"
       ],
       "name": "ČSD T 669.0 – schwere Rangierlokomotive, spätere Reihe 770",
       "kind": "LOCO",
@@ -12545,7 +12598,9 @@
       ],
       "railways": [
         "ČSD",
-        "ČD"
+        "ČD",
+        "NZTK",
+        "Privat"
       ],
       "appearance": {
         "bodyStyle": "CENTER_CAB",
@@ -13566,7 +13621,8 @@
       ],
       "railways": [
         "ÖBB",
-        "DB AG"
+        "DB AG",
+        "RTS"
       ],
       "appearance": {
         "bodyStyle": "SHUNTER",
@@ -14672,11 +14728,13 @@
       "eras": [
         "III",
         "IV",
-        "V"
+        "V",
+        "VI"
       ],
       "railways": [
         "ČSD",
-        "ČD"
+        "ČD",
+        "ŽSSK Cargo"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -14856,6 +14914,1328 @@
       },
       "src": "wp-fr-y-8000",
       "note": "Hydraulische Kraftübertragung, Motoren später teilweise ersetzt."
+    },
+    {
+      "id": "rail-plus:usatc-s160",
+      "code": "usatc-s160",
+      "class": "USATC S160",
+      "aliases": [
+        "S160",
+        "ČSD 456.1",
+        "PKP Tr203",
+        "FS 736"
+      ],
+      "name": "USATC S160 – Kriegs-Güterzuglokomotive der US-Armee",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D h2",
+      "lengthMm": 18590,
+      "builtFrom": 1942,
+      "builtTo": 1945,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "USATC",
+        "PKP",
+        "ČSD",
+        "ÖBB",
+        "FS"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "steam": {
+          "windDeflectors": "NONE",
+          "tenderStyle": "BOX",
+          "locoFraction": 0.63,
+          "tenderFrame": "RIGID"
+        },
+        "wheels": [
+          {
+            "pos": 0.07,
+            "diameterMm": 838,
+            "spokes": true
+          },
+          {
+            "pos": 0.201,
+            "diameterMm": 1448,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.324,
+            "diameterMm": 1448,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.447,
+            "diameterMm": 1448,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.57,
+            "diameterMm": 1448,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.69,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.74,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.88,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.93,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ],
+        "widthMm": 2900,
+        "heightMm": 4310
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "USATC S160 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M10 42 v-17 h9 v-10 h6 v10 H93 V14 H124 V42 Z M128 42 V25 H190 V42 Z",
+        "detailPaths": [
+          "M97 18 h12 v10 h-12 Z",
+          "M34 25 v-4 h7 v4 m9 0 v-4 h7 v4",
+          "M6 42 H194"
+        ],
+        "wheels": [
+          {
+            "cx": 22.6,
+            "r": 3.6
+          },
+          {
+            "cx": 46.1,
+            "r": 5.6
+          },
+          {
+            "cx": 68.3,
+            "r": 5.6
+          },
+          {
+            "cx": 90.4,
+            "r": 5.6
+          },
+          {
+            "cx": 112.6,
+            "r": 5.6
+          },
+          {
+            "cx": 134.2,
+            "r": 4.3
+          },
+          {
+            "cx": 143.2,
+            "r": 4.3
+          },
+          {
+            "cx": 168.4,
+            "r": 4.3
+          },
+          {
+            "cx": 177.4,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-en-usatc-s160-class",
+      "note": "Länge mit Tender, aus 61 Fuß umgerechnet. Raddurchmesser aus 57 und 33 Zoll umgerechnet. Mindestens ein Raddurchmesser der Darstellung ist ein nicht belegter Zeichenwert."
+    },
+    {
+      "id": "rail-plus:smartron",
+      "code": "smartron",
+      "class": "Siemens Smartron / BR 192",
+      "aliases": [
+        "Smartron",
+        "BR 192",
+        "BDZ 80"
+      ],
+      "name": "Siemens Smartron – vereinfachte Ausführung der Vectron AC",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18980,
+      "vmaxKmh": 160,
+      "powerKw": 5600,
+      "weightTonnes": 83,
+      "builtFrom": 2018,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "BDZ"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.24,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.3,
+            0.43
+          ],
+          [
+            0.57,
+            0.7
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#0f8a4a",
+        "roof": "#555d65",
+        "chassis": "#2e333a",
+        "label": "Siemens Smartron / BR 192 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 160 17 L 146 9 L 138 9 L 150 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "wp-siemens-smartron",
+      "note": "Nur für Wechselspannung."
+    },
+    {
+      "id": "rail-plus:csd-es499-1",
+      "code": "csd-es499-1",
+      "class": "ČSD ES 499.1 / 363",
+      "aliases": [
+        "ES 499.1",
+        "363",
+        "362"
+      ],
+      "name": "ČSD ES 499.1 – Zweisystem-Universallokomotive, spätere Reihe 363",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 16800,
+      "vmaxKmh": 120,
+      "powerKw": 3480,
+      "weightTonnes": 87,
+      "builtFrom": 1980,
+      "builtTo": 1990,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "ČSD",
+        "ČD",
+        "ŽSSK"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.15,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.3,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.7,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.85,
+            "diameterMm": 1050
+          }
+        ],
+        "bogies": [
+          [
+            0.12,
+            0.33
+          ],
+          [
+            0.67,
+            0.88
+          ]
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#28588a",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "ČSD ES 499.1 / 363 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -10 h12",
+          "M144 20 l-10 -10 h12"
+        ],
+        "wheels": [
+          {
+            "cx": 37,
+            "r": 5
+          },
+          {
+            "cx": 64,
+            "r": 5
+          },
+          {
+            "cx": 136,
+            "r": 5
+          },
+          {
+            "cx": 163,
+            "r": 5
+          }
+        ]
+      },
+      "src": "wp-csd-baureihe-es-499-1",
+      "note": "Prototyp 1980, Serie 1984 bis 1990. Leistung unter 3 kV, unter 25 kV 3.060 kW. Auch bei ŽSSK Cargo. Die Umbauten der Reihe 362 fahren 140 km/h."
+    },
+    {
+      "id": "rail-plus:csd-e499-3",
+      "code": "csd-e499-3",
+      "class": "ČSD E 499.3 / 163 / 162",
+      "aliases": [
+        "E 499.3",
+        "163",
+        "162"
+      ],
+      "name": "ČSD E 499.3 – Universallokomotive für 3 kV, spätere Reihen 163 und 162",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 16800,
+      "vmaxKmh": 120,
+      "powerKw": 3480,
+      "weightTonnes": 84,
+      "builtFrom": 1984,
+      "builtTo": 1992,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "ČSD",
+        "ČD",
+        "ŽSSK"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.15,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.3,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.7,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.85,
+            "diameterMm": 1050
+          }
+        ],
+        "bogies": [
+          [
+            0.12,
+            0.33
+          ],
+          [
+            0.67,
+            0.88
+          ]
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#2f7858",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "ČSD E 499.3 / 163 / 162 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -10 h12",
+          "M144 20 l-10 -10 h12"
+        ],
+        "wheels": [
+          {
+            "cx": 37,
+            "r": 5
+          },
+          {
+            "cx": 64,
+            "r": 5
+          },
+          {
+            "cx": 136,
+            "r": 5
+          },
+          {
+            "cx": 163,
+            "r": 5
+          }
+        ]
+      },
+      "src": "wp-csd-baureihe-e-499-3",
+      "note": "Geschwindigkeit der Reihe 163. Die Reihe 162 fährt 140 km/h."
+    },
+    {
+      "id": "rail-plus:iore",
+      "code": "iore",
+      "class": "MTAB IORE",
+      "aliases": [
+        "IORE"
+      ],
+      "name": "MTAB/LKAB IORE – Doppellokomotive der Erzbahn",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Co'Co'+Co'Co'",
+      "lengthMm": 45810,
+      "vmaxKmh": 80,
+      "powerKw": 10800,
+      "weightTonnes": 360,
+      "builtFrom": 2000,
+      "builtTo": 2014,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "LKAB",
+        "MTAB"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 3060,
+        "heightMm": 4450,
+        "frontSlope": 0.04,
+        "pantographs": [
+          0.12,
+          0.88
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.035,
+            0.065
+          ],
+          [
+            0.435,
+            0.465
+          ],
+          [
+            0.535,
+            0.565
+          ],
+          [
+            0.935,
+            0.965
+          ]
+        ],
+        "louvres": [
+          [
+            0.21,
+            0.34
+          ],
+          [
+            0.39,
+            0.49
+          ],
+          [
+            0.52,
+            0.62
+          ],
+          [
+            0.66,
+            0.79
+          ]
+        ],
+        "bogies": [
+          [
+            0.05,
+            0.19
+          ],
+          [
+            0.31,
+            0.45
+          ],
+          [
+            0.55,
+            0.69
+          ],
+          [
+            0.81,
+            0.95
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.064,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.12,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.176,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.324,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.38,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.436,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.564,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.62,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.676,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.824,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.88,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.936,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#28388a",
+        "roof": "#80858a",
+        "chassis": "#2a2e34",
+        "label": "MTAB IORE · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 20 20 L 180 20 L 184 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M14.4 26 H20.0 V33 H14.4 Z",
+          "M88.0 26 H93.6 V33 H88.0 Z",
+          "M106.4 26 H112.0 V33 H106.4 Z",
+          "M180.0 26 H185.6 V33 H180.0 Z",
+          "M100.0 20 V44",
+          "M26.1 20 L34.1 15 L27.1 9",
+          "M165.9 20 L173.9 15 L166.9 9"
+        ],
+        "wheels": [
+          {
+            "cx": 19.8,
+            "r": 1.8
+          },
+          {
+            "cx": 30.1,
+            "r": 1.8
+          },
+          {
+            "cx": 40.4,
+            "r": 1.8
+          },
+          {
+            "cx": 67.6,
+            "r": 1.8
+          },
+          {
+            "cx": 77.9,
+            "r": 1.8
+          },
+          {
+            "cx": 88.2,
+            "r": 1.8
+          },
+          {
+            "cx": 111.8,
+            "r": 1.8
+          },
+          {
+            "cx": 122.1,
+            "r": 1.8
+          },
+          {
+            "cx": 132.4,
+            "r": 1.8
+          },
+          {
+            "cx": 159.6,
+            "r": 1.8
+          },
+          {
+            "cx": 169.9,
+            "r": 1.8
+          },
+          {
+            "cx": 180.2,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-mtab-iore",
+      "note": "Alle Werte gelten für die Doppellok aus zwei Hälften. Länge über Kupplung 2 × 22.905 mm, Dauerleistung 2 × 5.400 kW, Masse 2 × 180 t."
+    },
+    {
+      "id": "rail-plus:fs-225-6000",
+      "code": "fs-225-6000",
+      "class": "FS 225.6000",
+      "aliases": [
+        "D.225.6000"
+      ],
+      "name": "FS 225.6000 – zweiachsige Rangierlokomotive nach Jenbacher Bauart",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B",
+      "lengthMm": 8322,
+      "powerKw": 185,
+      "weightTonnes": 28,
+      "builtFrom": 1959,
+      "builtTo": 1961,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "FS"
+      ],
+      "appearance": {
+        "bodyStyle": "SHUNTER",
+        "widthMm": 2720,
+        "heightMm": 3420,
+        "windows": [
+          [
+            0.67,
+            0.88
+          ]
+        ],
+        "louvres": [
+          [
+            0.14,
+            0.56
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 950
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#4f9a58",
+        "roof": "#2a2d32",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "FS 225.6000 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 58 44 L 58 30 L 106 30 L 106 18 L 142 18 L 142 44 Z",
+        "detailPaths": [
+          "M 114 23 L 134 23 L 134 31 L 114 31 Z",
+          "M 52 42 L 58 42 M 142 42 L 148 42"
+        ],
+        "wheels": [
+          {
+            "cx": 63.0,
+            "r": 4.1
+          },
+          {
+            "cx": 137.0,
+            "r": 4.1
+          }
+        ]
+      },
+      "src": "wp-locomotiva-fs-225",
+      "note": "Aus der Jenbacher JW400 abgeleitet, in Italien in Lizenz gebaut. Die Quelle nennt 8.322 mm, für die verwandte ÖBB 2062 sind 7.900 mm erfasst. Streckengang laut Quelle 50 oder 60 km/h."
+    },
+    {
+      "id": "rail-plus:flirt-evo-4",
+      "code": "flirt-evo-4",
+      "class": "Stadler FLIRT Evo, vierteilig",
+      "aliases": [
+        "RABe 531",
+        "RABe 533"
+      ],
+      "name": "Stadler FLIRT Evo – vierteiliger Elektrotriebzug",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'2'2'2'Bo'",
+      "lengthMm": 73500,
+      "vmaxKmh": 160,
+      "builtFrom": 2024,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "SBB",
+        "THURBO"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0325,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.0575,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.2375,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.2625,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.4875,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.5125,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.7375,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.7625,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.9425,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.9675,
+            "diameterMm": 770
+          }
+        ],
+        "bogies": [
+          [
+            0.025,
+            0.065
+          ],
+          [
+            0.23,
+            0.27
+          ],
+          [
+            0.48,
+            0.52
+          ],
+          [
+            0.73,
+            0.77
+          ],
+          [
+            0.935,
+            0.975
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.07,
+            0.225
+          ],
+          [
+            0.275,
+            0.475
+          ],
+          [
+            0.525,
+            0.725
+          ],
+          [
+            0.775,
+            0.93
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.338
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#c4161c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "Stadler FLIRT Evo, vierteilig · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M20.9 26 H49.4 V33 H20.9 Z",
+          "M58.6 26 H95.4 V33 H58.6 Z",
+          "M104.6 26 H141.4 V33 H104.6 Z",
+          "M150.6 26 H179.1 V33 H150.6 Z",
+          "M54.0 20 V44 M100.0 20 V44 M146.0 20 V44",
+          "M66.2 20 L74.2 15 L67.2 9"
+        ],
+        "wheels": [
+          {
+            "cx": 14.0,
+            "r": 1.8
+          },
+          {
+            "cx": 18.6,
+            "r": 1.8
+          },
+          {
+            "cx": 51.7,
+            "r": 1.8
+          },
+          {
+            "cx": 56.3,
+            "r": 1.8
+          },
+          {
+            "cx": 97.7,
+            "r": 1.8
+          },
+          {
+            "cx": 102.3,
+            "r": 1.8
+          },
+          {
+            "cx": 143.7,
+            "r": 1.8
+          },
+          {
+            "cx": 148.3,
+            "r": 1.8
+          },
+          {
+            "cx": 181.4,
+            "r": 1.8
+          },
+          {
+            "cx": 186.0,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-stadler-flirt",
+      "note": "Alle Werte gelten für den vierteiligen Zug. Die Quelle nennt rund 73,5 m, die Achsfolge gilt dort für vierteilige FLIRT allgemein."
+    },
+    {
+      "id": "rail-plus:flirt-3-4",
+      "code": "flirt-3-4",
+      "class": "Stadler FLIRT 3, vierteilig",
+      "aliases": [
+        "BR 1428"
+      ],
+      "name": "Stadler FLIRT 3 – vierteiliger Elektrotriebzug",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'2'2'2'Bo'",
+      "lengthMm": 74700,
+      "vmaxKmh": 160,
+      "powerKw": 2000,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "Arverio"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0325,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.0575,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.2375,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.2625,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.4875,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.5125,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.7375,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.7625,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.9425,
+            "diameterMm": 770
+          },
+          {
+            "pos": 0.9675,
+            "diameterMm": 770
+          }
+        ],
+        "bogies": [
+          [
+            0.025,
+            0.065
+          ],
+          [
+            0.23,
+            0.27
+          ],
+          [
+            0.48,
+            0.52
+          ],
+          [
+            0.73,
+            0.77
+          ],
+          [
+            0.935,
+            0.975
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.07,
+            0.225
+          ],
+          [
+            0.275,
+            0.475
+          ],
+          [
+            0.525,
+            0.725
+          ],
+          [
+            0.775,
+            0.93
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.338
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#2f5d8a",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "Stadler FLIRT 3, vierteilig · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M20.9 26 H49.4 V33 H20.9 Z",
+          "M58.6 26 H95.4 V33 H58.6 Z",
+          "M104.6 26 H141.4 V33 H104.6 Z",
+          "M150.6 26 H179.1 V33 H150.6 Z",
+          "M54.0 20 V44 M100.0 20 V44 M146.0 20 V44",
+          "M66.2 20 L74.2 15 L67.2 9"
+        ],
+        "wheels": [
+          {
+            "cx": 14.0,
+            "r": 1.8
+          },
+          {
+            "cx": 18.6,
+            "r": 1.8
+          },
+          {
+            "cx": 51.7,
+            "r": 1.8
+          },
+          {
+            "cx": 56.3,
+            "r": 1.8
+          },
+          {
+            "cx": 97.7,
+            "r": 1.8
+          },
+          {
+            "cx": 102.3,
+            "r": 1.8
+          },
+          {
+            "cx": 143.7,
+            "r": 1.8
+          },
+          {
+            "cx": 148.3,
+            "r": 1.8
+          },
+          {
+            "cx": 181.4,
+            "r": 1.8
+          },
+          {
+            "cx": 186.0,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-stadler-flirt",
+      "note": "Alle Werte gelten für den vierteiligen Zug. Dauerleistung am Rad 2.000 kW."
+    },
+    {
+      "id": "rail-plus:fs-aln-448-460",
+      "code": "fs-aln-448-460",
+      "class": "FS ALn 448/460",
+      "aliases": [
+        "ALn 448/460"
+      ],
+      "name": "FS ALn 448/460 – zweiteiliger Dieseltriebwagen, Umbau des TEE „Binato Breda“",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "B'2'+2'B'",
+      "lengthMm": 56150,
+      "vmaxKmh": 140,
+      "powerKw": 680,
+      "weightTonnes": 104,
+      "builtFrom": 1957,
+      "builtTo": 1958,
+      "eras": [
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "FS"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "widthMm": 3008,
+        "heightMm": 4230,
+        "frontSlope": 0.21,
+        "splitHeight": 0.42,
+        "windows": [
+          [
+            0.15,
+            0.45
+          ],
+          [
+            0.55,
+            0.85
+          ]
+        ],
+        "louvres": [
+          [
+            0.58,
+            0.74
+          ],
+          [
+            0.78,
+            0.92
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.0585,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.1115,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.3885,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.4415,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.5585,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.6115,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.8885,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.9415,
+            "diameterMm": 900
+          }
+        ],
+        "bogies": [
+          [
+            0.04,
+            0.13
+          ],
+          [
+            0.37,
+            0.46
+          ],
+          [
+            0.5399,
+            0.63
+          ],
+          [
+            0.87,
+            0.9601
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#a03028",
+        "roof": "#8c9298",
+        "chassis": "#2b2f36",
+        "label": "FS ALn 448/460 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 Q 16 25 46 21 L 184 21 L 184 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M35.6 26 H90.8 V33 H35.6 Z",
+          "M109.2 26 H164.4 V33 H109.2 Z",
+          "M100.0 20 V44"
+        ],
+        "wheels": [
+          {
+            "cx": 18.8,
+            "r": 1.8
+          },
+          {
+            "cx": 28.5,
+            "r": 1.8
+          },
+          {
+            "cx": 79.5,
+            "r": 1.8
+          },
+          {
+            "cx": 89.2,
+            "r": 1.8
+          },
+          {
+            "cx": 110.8,
+            "r": 1.8
+          },
+          {
+            "cx": 120.5,
+            "r": 1.8
+          },
+          {
+            "cx": 171.5,
+            "r": 1.8
+          },
+          {
+            "cx": 181.2,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-fs-aln-442-448",
+      "note": "Umbau der ALn 442 bis 1979 zur ALn 460 ohne Küche und Zollabteil. Baujahre der Ursprungsfahrzeuge, Werte für den zweiteiligen Zug."
     }
   ],
   "note": "Die Darstellungen sind schematisch. Radmaße, Positionen, Proportionen und Grundfarben in appearance, silhouette und livery sind teilweise aus verwandten Bauarten abgeleitet. Technische Maße nur anhand der jeweiligen Vorbildquelle verwenden."

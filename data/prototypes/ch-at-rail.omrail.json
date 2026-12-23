@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.6",
+  "revision": "2026.12.23.7",
   "kind": "prototype-catalog",
   "id": "ch-at-rail",
   "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
@@ -342,6 +342,18 @@
       "title": "Wikipedia – BBÖ VT 42, Version 257615546",
       "date": "2026-12-23",
       "url": "https://de.wikipedia.org/w/index.php?oldid=257615546"
+    },
+    "wp-noelb-mh": {
+      "type": "OTHER",
+      "title": "Wikipedia – NÖLB Mh, Version 261299460",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=261299460"
+    },
+    "wp-stadler-euro-dufour": {
+      "type": "OTHER",
+      "title": "Wikipedia – Stadler Euro DuFour, Version 272772039",
+      "date": "2026-12-23",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=272772039"
     }
   },
   "prototypes": [
@@ -1297,11 +1309,13 @@
       "vmaxKmh": 90,
       "weightTonnes": 118.5,
       "railways": [
-        "ÖBB"
+        "ÖBB",
+        "MWB"
       ],
       "eras": [
         "IV",
-        "V"
+        "V",
+        "VI"
       ],
       "src": "oebb-1020-hg",
       "note": "Grundüberholung der Maschinen 01 bis 44 von 1967 bis 1980. Baureihenmaße nach Obermayr (oebb-1020).",
@@ -6868,7 +6882,8 @@
       ],
       "railways": [
         "ÖBB",
-        "REGIOBAHN"
+        "REGIOBAHN",
+        "RTS"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -7976,7 +7991,9 @@
       "railways": [
         "SBB",
         "SOB",
-        "Crossrail"
+        "Crossrail",
+        "EBT",
+        "RM"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -8492,6 +8509,658 @@
       },
       "src": "wp-bboe-vt-42",
       "note": "Zwei Dieselmotoren mit je 154 kW Dauerleistung."
+    },
+    {
+      "id": "ch-at-rail:noelb-mh",
+      "code": "noelb-mh",
+      "class": "NÖLB Mh / ÖBB 399",
+      "aliases": [
+        "NÖLB Mh",
+        "ÖBB 399",
+        "ÖBB 0399"
+      ],
+      "name": "NÖLB Mh – Schmalspurlokomotive mit Stütztender, spätere ÖBB 399",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "D2' h2t",
+      "lengthMm": 11660,
+      "gaugeMm": 760,
+      "vmaxKmh": 40,
+      "weightTonnes": 45.08,
+      "builtFrom": 1906,
+      "builtTo": 1908,
+      "eras": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "NÖLB",
+        "BBÖ",
+        "ÖBB",
+        "NÖVOG"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "widthMm": 3000,
+        "heightMm": 4180,
+        "steam": {
+          "boilerDiameterMm": 1450,
+          "boilerCenterHeightMm": 2550,
+          "windDeflectors": "NONE",
+          "domes": 2,
+          "tenderStyle": "NONE",
+          "locoFraction": 1
+        },
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 900,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.275,
+            "diameterMm": 900,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.42,
+            "diameterMm": 900,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.565,
+            "diameterMm": 900,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.736,
+            "diameterMm": 690,
+            "spokes": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 690,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "NÖLB Mh / ÖBB 399 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 44 44 L 48 25 L 114 25 L 114 15 L 148 15 L 148 44 Z",
+        "detailPaths": [
+          "M 58 25 L 58 16 L 64 16 L 64 25",
+          "M 84 25 A 5 5 0 0 1 94 25",
+          "M 120 20 L 140 20 L 140 28 L 120 28 Z",
+          "M 38 42 L 44 42 M 148 42 L 154 42"
+        ],
+        "wheels": [
+          {
+            "cx": 56.2,
+            "r": 3.9
+          },
+          {
+            "cx": 72.3,
+            "r": 3.9
+          },
+          {
+            "cx": 88.4,
+            "r": 3.9
+          },
+          {
+            "cx": 104.5,
+            "r": 3.9
+          },
+          {
+            "cx": 123.6,
+            "r": 3.0
+          },
+          {
+            "cx": 138.4,
+            "r": 3.0
+          }
+        ]
+      },
+      "src": "wp-noelb-mh",
+      "note": "Masse mit Stütztender. Ab 1933 mit 40 km/h zugelassen."
+    },
+    {
+      "id": "ch-at-rail:rh-1042",
+      "code": "rh-1042",
+      "class": "ÖBB 1042.0",
+      "aliases": [
+        "1042.01 bis 60"
+      ],
+      "name": "ÖBB 1042.0 – erste Bauserie der Universallokomotive 1042",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 16220,
+      "vmaxKmh": 130,
+      "powerKw": 3600,
+      "weightTonnes": 83.9,
+      "builtFrom": 1963,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 2950,
+        "heightMm": 4440,
+        "frontSlope": 0.05,
+        "pantographs": [
+          0.28,
+          0.72
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.08,
+            0.14
+          ],
+          [
+            0.86,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.24,
+            0.42
+          ],
+          [
+            0.58,
+            0.76
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.332,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.668,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#90959a",
+        "chassis": "#30343a",
+        "label": "ÖBB 1042.0 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 21 L 174 21 L 178 44 Z",
+        "detailPaths": [
+          "M 46 21 L 58 10 L 66 10 L 54 21",
+          "M 154 21 L 142 10 L 134 10 L 146 21",
+          "M 30 26 L 46 26 L 46 32 L 30 32 Z",
+          "M 154 26 L 170 26 L 170 32 L 154 32 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5.2
+          },
+          {
+            "cx": 68,
+            "r": 5.2
+          },
+          {
+            "cx": 132,
+            "r": 5.2
+          },
+          {
+            "cx": 152,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "wp-oebb-1042-1142",
+      "note": "1042.01 bis 60 mit 130 km/h. Die stärkeren Lokomotiven ab 1042.501 stehen als ÖBB 1042.5 getrennt."
+    },
+    {
+      "id": "ch-at-rail:re-494",
+      "code": "re-494",
+      "class": "SBB Re 494 / EURO DuFour",
+      "aliases": [
+        "Re 494",
+        "EURO DuFour"
+      ],
+      "name": "SBB Re 494 – Güterzuglokomotive Stadler EURO DuFour",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 20000,
+      "powerKw": 7000,
+      "weightTonnes": 80,
+      "builtFrom": 2026,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "SBB Cargo"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 2978,
+        "heightMm": 4280,
+        "frontSlope": 0.09,
+        "pantographs": [
+          0.28,
+          0.72
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.08,
+            0.14
+          ],
+          [
+            0.86,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.36
+          ],
+          [
+            0.64,
+            0.75
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#d81e34",
+        "roof": "#7a8086",
+        "chassis": "#363b42",
+        "label": "SBB Re 494 / EURO DuFour · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 L 22 20 L 178 20 L 182 44 Z",
+        "detailPaths": [
+          "M 42 20 L 54 10 L 62 10 L 50 20",
+          "M 158 20 L 146 10 L 138 10 L 150 20",
+          "M 26 24 L 44 24 L 44 31 L 26 31 Z",
+          "M 156 24 L 174 24 L 174 31 L 156 31 Z",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "wp-stadler-euro-dufour",
+      "note": "Werte der rein elektrischen Ausführung 494 001 bis 014, höchste Dauerleistung 7.000 kW. Die Rea 494 mit Batteriemodul wiegt 84 t. Die Quelle nennt für die Bauart 160 bis 230 km/h."
+    },
+    {
+      "id": "ch-at-rail:rh-4705",
+      "code": "rh-4705",
+      "class": "ÖBB 4705 / CAT",
+      "aliases": [
+        "4705"
+      ],
+      "name": "ÖBB 4705 – fünfteiliger Doppelstock-Triebzug des City Airport Train",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'+2'2'+2'2'+2'2'+Bo'Bo'",
+      "vmaxKmh": 200,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "CAT"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "widthMm": 2850,
+        "heightMm": 4100,
+        "frontSlope": 0.19,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.45,
+          0.55
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.06,
+            0.18
+          ],
+          [
+            0.22,
+            0.38
+          ],
+          [
+            0.42,
+            0.58
+          ],
+          [
+            0.62,
+            0.78
+          ],
+          [
+            0.82,
+            0.94
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.024,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.044,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.156,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.176,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.224,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.244,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.356,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.376,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.424,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.444,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.556,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.576,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.624,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.644,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.756,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.776,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.824,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.844,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.956,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.976,
+            "diameterMm": 900
+          }
+        ],
+        "bogies": [
+          [
+            0.017,
+            0.051
+          ],
+          [
+            0.149,
+            0.183
+          ],
+          [
+            0.217,
+            0.251
+          ],
+          [
+            0.349,
+            0.383
+          ],
+          [
+            0.417,
+            0.451
+          ],
+          [
+            0.549,
+            0.583
+          ],
+          [
+            0.617,
+            0.651
+          ],
+          [
+            0.749,
+            0.783
+          ],
+          [
+            0.817,
+            0.851
+          ],
+          [
+            0.949,
+            0.983
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#7bbc36",
+        "roof": "#8a9096",
+        "chassis": "#343940",
+        "label": "ÖBB 4705 / CAT · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 8 44 Q 24 23 58 20 L 186 20 L 186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M19.0 26 H41.1 V33 H19.0 Z",
+          "M48.5 26 H77.9 V33 H48.5 Z",
+          "M85.3 26 H114.7 V33 H85.3 Z",
+          "M122.1 26 H151.5 V33 H122.1 Z",
+          "M158.9 26 H181.0 V33 H158.9 Z",
+          "M44.8 20 V44 M81.6 20 V44 M118.4 20 V44 M155.2 20 V44",
+          "M86.8 20 L94.8 15 L87.8 9",
+          "M105.2 20 L113.2 15 L106.2 9"
+        ],
+        "wheels": [
+          {
+            "cx": 12.4,
+            "r": 1.8
+          },
+          {
+            "cx": 16.1,
+            "r": 1.8
+          },
+          {
+            "cx": 36.7,
+            "r": 1.8
+          },
+          {
+            "cx": 40.4,
+            "r": 1.8
+          },
+          {
+            "cx": 49.2,
+            "r": 1.8
+          },
+          {
+            "cx": 52.9,
+            "r": 1.8
+          },
+          {
+            "cx": 73.5,
+            "r": 1.8
+          },
+          {
+            "cx": 77.2,
+            "r": 1.8
+          },
+          {
+            "cx": 86.0,
+            "r": 1.8
+          },
+          {
+            "cx": 89.7,
+            "r": 1.8
+          },
+          {
+            "cx": 110.3,
+            "r": 1.8
+          },
+          {
+            "cx": 114.0,
+            "r": 1.8
+          },
+          {
+            "cx": 122.8,
+            "r": 1.8
+          },
+          {
+            "cx": 126.5,
+            "r": 1.8
+          },
+          {
+            "cx": 147.1,
+            "r": 1.8
+          },
+          {
+            "cx": 150.8,
+            "r": 1.8
+          },
+          {
+            "cx": 159.6,
+            "r": 1.8
+          },
+          {
+            "cx": 163.3,
+            "r": 1.8
+          },
+          {
+            "cx": 183.9,
+            "r": 1.8
+          },
+          {
+            "cx": 187.6,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-oebb-4705-4706-4734-4736",
+      "note": "Stadler KISS 200, drei Züge bestellt. Länge und Masse nennt die Quelle nicht."
     }
   ]
 }

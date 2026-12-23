@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-27 · 23.12.2026
+
+[Lücken bei Fleischmann N und Minitrix](DQ-27.md). 212 Artikel ergänzt, sechs Falscheinträge entfernt, 469 Tastenbelegungen erfasst. Lesefehler bei Bahn, Epoche, Sets, Schnittstelle und Sound berichtigt. 3.091 Artikel, 1.334 mit Verweis, 294 Vorbilder.
+
 ## DQ-26 · 23.12.2026
 
 [Ein Vorbild je Bauart](DQ-26.md). 36 Einträge, die sich nur durch die Bahn unterschieden, zusammengelegt. 102 Artikel umgestellt, 66 schematische Bahnfarben an die Modelle übertragen. 1.260 Artikel mit Verweis, 294 Vorbilder.

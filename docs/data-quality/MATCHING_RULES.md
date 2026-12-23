@@ -98,3 +98,7 @@ Bei der BR 120 die Ordnungsnummer prüfen: 001 bis 005 Vorserie, 101 bis 160 Ser
 ## DQ-26 · Ein Vorbild je Bauart
 
 Ein neues Vorbild nur bei belegtem technischem oder sichtbarem Unterschied anlegen. Betreiber, Nummer, Farbe, Länderpaket und Zulassungsgeschwindigkeit an der Einheit des Artikels erfassen. Bezeichnungen anderer Bahnen als Alias am Vorbild führen. [Regel und Grenzfälle](DQ-26.md#regel)
+
+## Decoder und Sound bei Fleischmann
+
+Nummern mit 7 an dritter Stelle haben einen Decoder, aber nicht immer Sound. Maßgeblich ist das [Lautsprechersymbol im Prospekt](DQ-27.md#regeln). Widerspricht der Aufpreis zur Analogversion, bleibt der Bestand unverändert.

@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-27
+
+[DQ-27 abgeschlossen](DQ-27.md). Offen bleiben die [Restliste](DQ-27.md#restliste) mit den Startpackungen, 22 [neue Triebfahrzeuge ohne Vorbild](DQ-27.md#neue-triebfahrzeuge-ohne-vorbild), die [Widersprüche der Quellen](DQ-27.md#widersprüche-in-den-quellen) und falsch gelesene Bahnen bei Märklin H0.
+
 ## DQ-04
 
 [DQ-04 abgeschlossen](DQ-04.md). Offen bleiben die Leistungsangabe der Kastenlok und der genaue Betriebszustand der 110 439-7 bei 733811 und 733881.
@@ -123,11 +127,11 @@ Weitere Punkte:
 
 ## DQ-02
 
-**Zusammensetzung und Länge.** 168 Artikel haben nur eine Gesamtangabe ohne Einheitenliste. Bei n-minitrix:12388 und n-minitrix:16981 fehlen vier Einzellängen. Vor einer Aufteilung Herstellerunterlagen prüfen. Die Gesamtlänge darf nicht als Länge einer einzelnen Einheit übernommen werden.
+**Zusammensetzung und Länge.** 165 Artikel haben nur eine Gesamtangabe ohne Einheitenliste. Bei n-minitrix:12388 und n-minitrix:16981 fehlen vier Einzellängen. Vor einer Aufteilung Herstellerunterlagen prüfen. Die Gesamtlänge darf nicht als Länge einer einzelnen Einheit übernommen werden.
 
 ## DQ-03
 
-**Abdeckung und Klassifikation.** 1.625 Artikel ohne Verweis, darunter 23 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
+**Abdeckung und Klassifikation.** 1.757 Artikel ohne Verweis, darunter 32 Artikel der Gruppe Lokomotiven. 141 Artikel bleiben in der Gruppierung unbestimmt. Zuordnungsfähigkeit, Sonderfahrzeugkandidaten und Triebzugabgrenzung anhand von Quellen prüfen. Der [Bericht](REPORT.md) weist weitere Feldlücken aus. Kein fehlender Wert allein ist ein Integritätsfehler.
 
 ## DQ-01
 

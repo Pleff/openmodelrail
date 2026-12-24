@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-34 · 24.12.2026
+
+[Roco-Prospekte 2023](DQ-34.md). 390 Artikel aus drei Prospekten ergänzt, elf fehlende Vorbilder angelegt, alle 276 neuen Triebfahrzeuge und 86 der 115 neuen Güterwagen und Sonderfahrzeuge verknüpft. Ein Fall aus DQ-33 gelöst, sechs Artikel zurückgestellt. 5.479 Artikel, 3.246 mit Verweis, 503 Vorbilder.
+
 ## DQ-33 · 23.12.2026
 
 [Güterwagen von Roco](DQ-33.md). 91 Vorbilder im neuen Katalog `freight-cars` angelegt, 576 von 766 Wagen verknüpft. Bei 13 Wagen die Fahrzeugart angeglichen, 190 Wagen aus 99 Artikeln zurückgestellt. 5.089 Artikel, 2.920 mit Verweis, 492 Vorbilder.

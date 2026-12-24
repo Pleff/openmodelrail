@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-34 · 24.12.2026
+
+Roco Neuheiten 2023 vom 10.01.2023, Fernverkehr in Europa vom 19.04.2023 und Aktuelle Modelle Herbst vom 22.08.2023. Eine Preisliste zum Gegenprüfen liegt nicht vor. Technische Daten der [elf neuen Vorbilder](DQ-34.md#neue-vorbilder) aus Wikipedia mit fester Version, beim Laabkkmms 588 aus einer archivierten Seite von dybas.
+
 ## DQ-33 · 23.12.2026
 
 Wagenkataloge von DB Schenker (2011), Rail Cargo (2022), PKP Cargo (2019), Mercitalia, Wascosa und GATX, archivierte Seiten von dybas sowie Wikipedia mit fester Version. Die [Tabelle der 91 Vorbilder](DQ-33.md#vorbilder) nennt die Fundstelle je Bauart. Für die Z-5 der Schweizer Post liegt nur die Beschreibung eines Händlers vor.

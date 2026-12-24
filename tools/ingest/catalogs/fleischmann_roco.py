@@ -20,7 +20,7 @@ import pymupdf as fitz
 
 ERA=re.compile(r'^(I|II|III|IV|V|VI)(\s?[-–—/]\s?(I|II|III|IV|V|VI))?$')
 ART=re.compile(r'(?<![\d./-])([5-9]\d{6}|[5-9]\d{5})(?![\d./-])')
-ART5=re.compile(r'[5-7]\d{4}')   # ältere Roco-Nummern, nur in weißer Schrift
+ART5=re.compile(r'(?!4[02])[3-7]\d{4}')   # ältere Roco-Nummern, nur in weißer Schrift; 40xxx und 42xxx sind Zubehör und Gleise
 ZUB=re.compile(r'(je )?6[45]\d\d')  # Roco-Zubehör: Radsätze und Innenbeleuchtung, keine Längen
 ICON=re.compile(r'^(NEM ?\d*|LED|DCC|DC|AC|Next ?1[48]|PluX ?\d\d|MTC ?21|R\d\+?|CH|Cab|Henning|Q\d.*|\d/\d|9\d{3,5}|[A-Z]|n|HUPAC_)$',re.I)
 def isgrey(c):

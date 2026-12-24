@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-34
+
+[DQ-34 abgeschlossen](DQ-34.md). Offen bleiben die [Restliste](DQ-34.md#restliste) mit sechs Artikeln und 29 Wagen ohne Vorbild, zweite Quellen für die elf neuen Vorbilder und [einzelne Angaben](DQ-34.md#offene-angaben) wie Betriebsnummern und die Länge von drei Güterwagen-Vorbildern.
+
 ## DQ-33
 
 [DQ-33 abgeschlossen](DQ-33.md). Offen bleiben die [Restliste](DQ-33.md#restliste) mit 190 Wagen aus 99 Artikeln, die Länge von [neun Vorbildern](DQ-33.md#offene-angaben) und zweite Quellen für die Hauptmaße.

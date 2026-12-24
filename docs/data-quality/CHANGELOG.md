@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-36 · 24.12.2026
+
+[Trix H0, Produktdatenbank](DQ-36.md). 881 Artikel im neuen Katalog `h0-trix`, 83 fehlende Vorbilder angelegt, 565 der 569 Artikel mit Triebfahrzeug und 97 der 164 Güterwagen verknüpft. Die BR 92 hatte falsche Maße und ist berichtigt, die NSB Di 7 geht in der SJ T44 auf, drei Märklin-Artikel zeigen auf genauere Vorbilder. 6.732 Artikel, 4.178 mit Verweis, 619 Vorbilder.
+
 ## DQ-35 · 24.12.2026
 
 [Piko N, Kataloge 2018 bis 2026](DQ-35.md). 372 Artikel im neuen Katalog `n-piko`, 34 fehlende Vorbilder angelegt, alle 237 Artikel mit Triebfahrzeug und alle 27 Güterwagen verknüpft. Vier Märklin-Loks auf die NS 1100 ohne Vorbauten umgestellt. 5.851 Artikel, 3.510 mit Verweis, 537 Vorbilder.

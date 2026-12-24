@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.24.2",
+  "revision": "2026.12.24.4",
   "kind": "prototype-catalog",
   "id": "rail-plus",
   "name": "Baureihen aus den Fahrzeugkatalogen – Ergänzungen",
@@ -841,6 +841,72 @@
       "title": "Wikipedia – SNCF BB 25500, Version 272377157",
       "date": "2026-12-24",
       "url": "https://de.wikipedia.org/w/index.php?oldid=272377157"
+    },
+    "wp-en-usra-light-mikado": {
+      "type": "OTHER",
+      "title": "Wikipedia – USRA Light Mikado, Version 1392162153",
+      "date": "2026-12-24",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392162153"
+    },
+    "wp-nsb-el-12": {
+      "type": "OTHER",
+      "title": "Wikipedia – NSB El 12, Version 272482565",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=272482565"
+    },
+    "wp-sj-u-1926": {
+      "type": "OTHER",
+      "title": "Wikipedia – SJ U (1926), Version 225099868",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=225099868"
+    },
+    "wp-cd-baureihe-380": {
+      "type": "OTHER",
+      "title": "Wikipedia – ČD-Baureihe 380, Version 273016034",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=273016034"
+    },
+    "wp-sncf-bb-12000": {
+      "type": "OTHER",
+      "title": "Wikipedia – SNCF BB 12000, Version 261796010",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=261796010"
+    },
+    "wp-fr-tgv-pos": {
+      "type": "OTHER",
+      "title": "Wikipedia – TGV POS, Version 242636044",
+      "date": "2026-12-24",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=242636044"
+    },
+    "wp-fr-tgv-pbka": {
+      "type": "OTHER",
+      "title": "Wikipedia – TGV PBKA, Version 240273886",
+      "date": "2026-12-24",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=240273886"
+    },
+    "wp-nmbs-sncb-reihe-18-alsthom": {
+      "type": "OTHER",
+      "title": "Wikipedia – NMBS/SNCB-Reihe 18 (Alsthom), Version 269682713",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=269682713"
+    },
+    "wp-sncf-cc-40100": {
+      "type": "OTHER",
+      "title": "Wikipedia – SNCF CC 40100, Version 263056650",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=263056650"
+    },
+    "wp-en-union-pacific-4014": {
+      "type": "OTHER",
+      "title": "Wikipedia – Union Pacific 4014, Version 1392177765",
+      "date": "2026-12-24",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392177765"
+    },
+    "wp-en-union-pacific-fef-series": {
+      "type": "OTHER",
+      "title": "Wikipedia – Union Pacific FEF series, Version 1392167450",
+      "date": "2026-12-24",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1392167450"
     }
   },
   "prototypes": [
@@ -1504,7 +1570,9 @@
         "LTE",
         "SBB Cargo International",
         "METRANS",
-        "Lokomotion"
+        "Lokomotion",
+        "SNCF",
+        "HSL"
       ],
       "aliases": [
         "Re 486",
@@ -1895,7 +1963,10 @@
       "railways": [
         "DB AG",
         "SWEG",
-        "EB"
+        "EB",
+        "ČD",
+        "agilis",
+        "WEG"
       ],
       "appearance": {
         "bodyStyle": "RAILBUS",
@@ -1980,7 +2051,10 @@
             "r": 5
           }
         ]
-      }
+      },
+      "aliases": [
+        "ČD 840"
+      ]
     },
     {
       "id": "rail-plus:bb-9200",
@@ -2516,7 +2590,8 @@
         "DB AG",
         "RAILLOGIX",
         "Railexperts",
-        "RailAdventure"
+        "RailAdventure",
+        "STRUKTON RAIL"
       ]
     },
     {
@@ -2536,19 +2611,19 @@
         "wheels": [
           {
             "pos": 0.15,
-            "diameterMm": 1050
+            "diameterMm": 1000
           },
           {
             "pos": 0.3,
-            "diameterMm": 1050
+            "diameterMm": 1000
           },
           {
             "pos": 0.7,
-            "diameterMm": 1050
+            "diameterMm": 1000
           },
           {
             "pos": 0.85,
-            "diameterMm": 1050
+            "diameterMm": 1000
           }
         ],
         "bogies": [
@@ -2606,7 +2681,34 @@
             "r": 5
           }
         ]
-      }
+      },
+      "aliases": [
+        "G 2000-1 BB",
+        "G 2000-2 BB",
+        "G 2000-3 BB",
+        "SBB Am 840",
+        "BR 272",
+        "BR 273",
+        "SNCB 57"
+      ],
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SerFer",
+        "SBB Cargo",
+        "CLR",
+        "Railion Italia",
+        "SNCB",
+        "SNCF",
+        "AIXrail",
+        "RTS",
+        "Hector Rail",
+        "RRF"
+      ],
+      "powerKw": 2240,
+      "note": "Bauart G 2000-1 mit asymmetrischem (21 Lokomotiven), G 2000-2 für Italien (30) und G 2000-3 für Deutschland (48) mit symmetrischem Führerhaus, bei gleicher Länge und Leistung."
     },
     {
       "id": "rail-plus:pt-2-3",
@@ -5164,7 +5266,8 @@
         "VI"
       ],
       "railways": [
-        "SNCF"
+        "SNCF",
+        "Mikado 1244"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -5320,6 +5423,7 @@
         "II",
         "III",
         "IV",
+        "V",
         "VI"
       ],
       "railways": [
@@ -6415,7 +6519,8 @@
       ],
       "railways": [
         "LNER",
-        "BR"
+        "BR",
+        "NRM"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -7413,111 +7518,6 @@
       "src": "wp-dsb-mz"
     },
     {
-      "id": "rail-plus:nsb-di-7",
-      "code": "nsb-di-7",
-      "class": "NSB Di 7",
-      "aliases": [
-        "Di 7",
-        "SJ T44"
-      ],
-      "name": "NSB Di 7 – ehemalige SJ T44",
-      "kind": "LOCO",
-      "traction": "DIESEL",
-      "axleFormula": "Bo'Bo'",
-      "lengthMm": 15400,
-      "vmaxKmh": 100,
-      "powerKw": 1235,
-      "weightTonnes": 76,
-      "eras": [
-        "V"
-      ],
-      "railways": [
-        "NSB"
-      ],
-      "appearance": {
-        "bodyStyle": "CENTER_CAB",
-        "widthMm": 3060,
-        "heightMm": 4260,
-        "windows": [
-          [
-            0.38,
-            0.52
-          ]
-        ],
-        "louvres": [
-          [
-            0.09,
-            0.31
-          ],
-          [
-            0.61,
-            0.9
-          ]
-        ],
-        "wheels": [
-          {
-            "pos": 0.13,
-            "diameterMm": 1030
-          },
-          {
-            "pos": 0.305,
-            "diameterMm": 1030
-          },
-          {
-            "pos": 0.695,
-            "diameterMm": 1030
-          },
-          {
-            "pos": 0.87,
-            "diameterMm": 1030
-          }
-        ],
-        "bogies": [
-          [
-            0.1,
-            0.335
-          ],
-          [
-            0.665,
-            0.9
-          ]
-        ]
-      },
-      "livery": {
-        "body": "#8a2327",
-        "roof": "#7f848a",
-        "chassis": "#2b2f35",
-        "label": "NSB Di 7 · schematische Grundfarben"
-      },
-      "silhouette": {
-        "viewBox": "0 0 200 60",
-        "bodyPath": "M 26 44 L 26 30 L 96 30 L 96 15 L 132 15 L 132 30 L 174 30 L 174 44 Z",
-        "detailPaths": [
-          "M 102 20 L 126 20 L 126 29 L 102 29 Z",
-          "M 20 42 L 26 42 M 174 42 L 180 42"
-        ],
-        "wheels": [
-          {
-            "cx": 45.6,
-            "r": 4.4
-          },
-          {
-            "cx": 71.4,
-            "r": 4.4
-          },
-          {
-            "cx": 128.6,
-            "r": 4.4
-          },
-          {
-            "cx": 154.4,
-            "r": 4.4
-          }
-        ]
-      },
-      "src": "wp-sj-t44"
-    },
-    {
       "id": "rail-plus:nmbs-205",
       "code": "nmbs-205",
       "class": "SNCB 55",
@@ -8008,11 +8008,13 @@
       "eras": [
         "III",
         "IV",
-        "V"
+        "V",
+        "VI"
       ],
       "railways": [
         "NS",
-        "ACTS"
+        "ACTS",
+        "EETC"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -10693,7 +10695,8 @@
       ],
       "railways": [
         "Nordcargo",
-        "Oceanogate"
+        "Oceanogate",
+        "GTS Rail"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -10932,7 +10935,8 @@
         "VI"
       ],
       "railways": [
-        "MÁV"
+        "MÁV",
+        "Märklin Győr"
       ],
       "appearance": {
         "bodyStyle": "SHUNTER",
@@ -11142,7 +11146,9 @@
         "VI"
       ],
       "railways": [
-        "ELP"
+        "ELP",
+        "Rail Force One",
+        "LEONHARD WEISS"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -11538,7 +11544,9 @@
         "VI"
       ],
       "railways": [
-        "GTS Rail"
+        "GTS Rail",
+        "DB Schenker",
+        "FuoriMuro"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -13569,7 +13577,8 @@
       "axleFormula": "(2'C)C2' h4",
       "lengthMm": 37000,
       "eras": [
-        "III"
+        "III",
+        "VI"
       ],
       "railways": [
         "UP"
@@ -19491,6 +19500,2198 @@
       },
       "src": "wp-sncf-bb-25500",
       "note": "90 km/h in der Güterzug-, 140 km/h in der Reisezugübersetzung. Die Lokomotiven mit kurzen Führerständen sind 14,70 oder 14,94 m lang."
+    },
+    {
+      "id": "rail-plus:usra-light-mikado",
+      "code": "usra-light-mikado",
+      "class": "USRA Light Mikado",
+      "aliases": [
+        "2-8-2",
+        "B&O Q-3"
+      ],
+      "name": "USRA Light Mikado – leichte Einheitslokomotive der Achsfolge 2-8-2",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D1' h2",
+      "vmaxKmh": 105,
+      "builtFrom": 1918,
+      "builtTo": 1929,
+      "eras": [
+        "II",
+        "III"
+      ],
+      "railways": [
+        "B&O",
+        "NYC",
+        "UP",
+        "PRR"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3060,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1850,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "NONE",
+          "domes": 3,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.62
+        },
+        "wheels": [
+          {
+            "pos": 0.07,
+            "diameterMm": 838,
+            "spokes": true
+          },
+          {
+            "pos": 0.167,
+            "diameterMm": 1600,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.262,
+            "diameterMm": 1600,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.357,
+            "diameterMm": 1600,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.453,
+            "diameterMm": 1600,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.56,
+            "diameterMm": 1092,
+            "spokes": true
+          },
+          {
+            "pos": 0.68,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.73,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.88,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.93,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "USRA Light Mikado · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 23 L 94 23 L 94 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 25 23 L 25 14 L 31 14 L 31 23",
+          "M 18 23 L 18 38 L 34 38",
+          "M 50 23 A 5 5 0 0 1 60 23",
+          "M 70 23 A 5 5 0 0 1 80 23",
+          "M 98 19 L 116 19 L 116 28 L 98 28 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 17.6,
+            "r": 3.6
+          },
+          {
+            "cx": 35.8,
+            "r": 5.8
+          },
+          {
+            "cx": 53.6,
+            "r": 5.8
+          },
+          {
+            "cx": 71.5,
+            "r": 5.8
+          },
+          {
+            "cx": 89.3,
+            "r": 5.8
+          },
+          {
+            "cx": 109.4,
+            "r": 4.7
+          },
+          {
+            "cx": 131.9,
+            "r": 4.3
+          },
+          {
+            "cx": 141.2,
+            "r": 4.3
+          },
+          {
+            "cx": 169.3,
+            "r": 4.3
+          },
+          {
+            "cx": 178.7,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-en-usra-light-mikado",
+      "note": "614 Lokomotiven für die USRA und 641 Nachbauten für über 50 Bahnen. Dienstmasse der Lokomotive 292.000 lb, Raddurchmesser 63, 33 und 43 Zoll, 65 mph. Die Quelle nennt keine Länge über Kupplung."
+    },
+    {
+      "id": "rail-plus:nsb-el-12",
+      "code": "nsb-el-12",
+      "class": "NSB El 12",
+      "aliases": [
+        "El 12",
+        "2113 bis 2120"
+      ],
+      "name": "NSB El 12 – Erzlokomotive der Ofotbahn, zweiteilig",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "1'D+D1'",
+      "lengthMm": 26490,
+      "vmaxKmh": 75,
+      "builtFrom": 1954,
+      "builtTo": 1957,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "NSB"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1530
+          },
+          {
+            "pos": 0.229,
+            "diameterMm": 1530,
+            "driven": true
+          },
+          {
+            "pos": 0.303,
+            "diameterMm": 1530,
+            "driven": true
+          },
+          {
+            "pos": 0.377,
+            "diameterMm": 1530,
+            "driven": true
+          },
+          {
+            "pos": 0.45,
+            "diameterMm": 1530,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1530,
+            "driven": true
+          },
+          {
+            "pos": 0.623,
+            "diameterMm": 1530,
+            "driven": true
+          },
+          {
+            "pos": 0.697,
+            "diameterMm": 1530,
+            "driven": true
+          },
+          {
+            "pos": 0.771,
+            "diameterMm": 1530,
+            "driven": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1530
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.03,
+            0.05
+          ],
+          [
+            0.95,
+            0.97
+          ]
+        ],
+        "pantographs": [
+          0.075,
+          0.925
+        ],
+        "pantographStyle": "DIAMOND",
+        "widthMm": 3170,
+        "heightMm": 4500
+      },
+      "livery": {
+        "body": "#7a3b2a",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "NSB El 12 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M12 44 V20 H188 V44 Z",
+        "detailPaths": [
+          "M8 42 H192",
+          "M72 20 V44 M128 20 V44",
+          "M14 24 h6 v8 h-6 Z",
+          "M180 24 h6 v8 h-6 Z",
+          "M28 25 h7 v6 h-7 Z",
+          "M42 25 h7 v6 h-7 Z",
+          "M56 25 h7 v6 h-7 Z",
+          "M82 25 h7 v6 h-7 Z",
+          "M96 25 h7 v6 h-7 Z",
+          "M110 25 h7 v6 h-7 Z",
+          "M137 25 h7 v6 h-7 Z",
+          "M151 25 h7 v6 h-7 Z",
+          "M165 25 h7 v6 h-7 Z",
+          "M22 20 l-7 -5 l7 -5 l7 5 Z",
+          "M178 20 l-7 -5 l7 -5 l7 5 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 31.9,
+            "r": 6.6
+          },
+          {
+            "cx": 50.1,
+            "r": 6.6
+          },
+          {
+            "cx": 63.7,
+            "r": 6.6
+          },
+          {
+            "cx": 77.3,
+            "r": 6.6
+          },
+          {
+            "cx": 90.9,
+            "r": 6.6
+          },
+          {
+            "cx": 109.1,
+            "r": 6.6
+          },
+          {
+            "cx": 122.7,
+            "r": 6.6
+          },
+          {
+            "cx": 136.3,
+            "r": 6.6
+          },
+          {
+            "cx": 149.9,
+            "r": 6.6
+          },
+          {
+            "cx": 168.1,
+            "r": 6.6
+          }
+        ]
+      },
+      "src": "wp-nsb-el-12",
+      "note": "Acht Sektionen mit je 13.245 mm Länge, 95 t Leermasse und 2.400 kW Stundenleistung. Länge der zweiteiligen Lokomotive, dreiteilig 39.735 mm."
+    },
+    {
+      "id": "rail-plus:sj-ub",
+      "code": "sj-ub",
+      "class": "SJ Ub",
+      "aliases": [
+        "Ub",
+        "SJ U",
+        "NSB El 10",
+        "LKAB F"
+      ],
+      "name": "SJ Ub – schwedische Rangierlokomotive mit Stangenantrieb",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "C",
+      "lengthMm": 9600,
+      "vmaxKmh": 45,
+      "powerKw": 515,
+      "weightTonnes": 46.5,
+      "builtFrom": 1930,
+      "builtTo": 1954,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "SJ",
+        "TGOJ",
+        "NSB",
+        "LKAB"
+      ],
+      "appearance": {
+        "bodyStyle": "CROCODILE",
+        "widthMm": 2950,
+        "heightMm": 4500,
+        "pantographs": [
+          0.4,
+          0.6
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.67
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.25
+          ],
+          [
+            0.75,
+            0.91
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.5,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1100
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#7a3b2a",
+        "roof": "#72777d",
+        "chassis": "#2a2e34",
+        "label": "SJ Ub · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 14 34 L 62 30 L 66 19 L 134 19 L 138 30 L 186 34 L 186 44 Z",
+        "detailPaths": [
+          "M 74 19 L 84 9 L 94 19 M 79 9 L 89 9",
+          "M 106 19 L 116 9 L 126 19 M 111 9 L 121 9",
+          "M 70 24 L 84 24 L 84 30 L 70 30 Z",
+          "M 116 24 L 130 24 L 130 30 L 116 30 Z",
+          "M 8 42 L 14 42 M 186 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 31.4,
+            "r": 4.7
+          },
+          {
+            "cx": 100.0,
+            "r": 4.7
+          },
+          {
+            "cx": 168.6,
+            "r": 4.7
+          }
+        ]
+      },
+      "src": "wp-sj-u-1926",
+      "note": "Dauerleistung. Dazu gehören die baugleichen LKAB F (1930 bis 1937, 14 Lokomotiven) und NSB El 10, dort mit 47,3 t. Die ab 1987 modernisierten Lokomotiven stehen als Ue getrennt."
+    },
+    {
+      "id": "rail-plus:sj-ue",
+      "code": "sj-ue",
+      "class": "SJ Ue",
+      "aliases": [
+        "Ue"
+      ],
+      "name": "SJ Ue – modernisierte Rangierlokomotive der Reihe U",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "C",
+      "lengthMm": 9600,
+      "vmaxKmh": 45,
+      "powerKw": 920,
+      "weightTonnes": 47.4,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SJ",
+        "Green Cargo"
+      ],
+      "appearance": {
+        "bodyStyle": "CROCODILE",
+        "widthMm": 2950,
+        "heightMm": 4500,
+        "pantographs": [
+          0.4,
+          0.6
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.67
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.25
+          ],
+          [
+            0.75,
+            0.91
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.5,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1100
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#c9682b",
+        "roof": "#72777d",
+        "chassis": "#2a2e34",
+        "label": "SJ Ue · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 14 34 L 62 30 L 66 19 L 134 19 L 138 30 L 186 34 L 186 44 Z",
+        "detailPaths": [
+          "M 74 19 L 84 9 L 94 19 M 79 9 L 89 9",
+          "M 106 19 L 116 9 L 126 19 M 111 9 L 121 9",
+          "M 70 24 L 84 24 L 84 30 L 70 30 Z",
+          "M 116 24 L 130 24 L 130 30 L 116 30 Z",
+          "M 8 42 L 14 42 M 186 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 31.4,
+            "r": 4.7
+          },
+          {
+            "cx": 100.0,
+            "r": 4.7
+          },
+          {
+            "cx": 168.6,
+            "r": 4.7
+          }
+        ]
+      },
+      "src": "wp-sj-u-1926",
+      "note": "60 Umbauten von 1987 bis 1990 aus der Reihe Ub. Dauerleistung."
+    },
+    {
+      "id": "rail-plus:skoda-109-e",
+      "code": "skoda-109-e",
+      "class": "ČD 380 / Škoda 109 E",
+      "aliases": [
+        "ČD 380",
+        "ZSSK 381",
+        "BR 102"
+      ],
+      "name": "Škoda 109 E – Mehrsystemlokomotive ČD 380, ZSSK 381 und DB 102",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 18000,
+      "vmaxKmh": 200,
+      "powerKw": 6400,
+      "weightTonnes": 88.2,
+      "builtFrom": 2008,
+      "builtTo": 2011,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "ČD",
+        "ŽSSK",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.15,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.3,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.7,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.85,
+            "diameterMm": 1050
+          }
+        ],
+        "bogies": [
+          [
+            0.12,
+            0.33
+          ],
+          [
+            0.67,
+            0.88
+          ]
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#d8dadd",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "ČD 380 / Škoda 109 E · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -10 h12",
+          "M144 20 l-10 -10 h12"
+        ],
+        "wheels": [
+          {
+            "cx": 37,
+            "r": 5
+          },
+          {
+            "cx": 64,
+            "r": 5
+          },
+          {
+            "cx": 136,
+            "r": 5
+          },
+          {
+            "cx": 163,
+            "r": 5
+          }
+        ]
+      },
+      "src": "wp-cd-baureihe-380",
+      "note": "Baujahre, Geschwindigkeit und Masse der ČD 380. Die beiden ZSSK 381 fahren 160 km/h."
+    },
+    {
+      "id": "rail-plus:bb-12000",
+      "code": "bb-12000",
+      "class": "SNCF BB 12000",
+      "aliases": [
+        "BB 12001 bis 12148",
+        "CFL 3600"
+      ],
+      "name": "SNCF BB 12000 – Mittelführerstandslokomotive für 25 kV",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 15200,
+      "vmaxKmh": 120,
+      "powerKw": 2470,
+      "builtFrom": 1954,
+      "builtTo": 1961,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "SNCF",
+        "CFL"
+      ],
+      "appearance": {
+        "bodyStyle": "CROCODILE",
+        "widthMm": 2950,
+        "heightMm": 4500,
+        "pantographs": [
+          0.4,
+          0.6
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.67
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.25
+          ],
+          [
+            0.75,
+            0.91
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.308,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.692,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1250
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.338
+          ],
+          [
+            0.662,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#72777d",
+        "chassis": "#2a2e34",
+        "label": "SNCF BB 12000 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 14 34 L 62 30 L 66 19 L 134 19 L 138 30 L 186 34 L 186 44 Z",
+        "detailPaths": [
+          "M 74 19 L 84 9 L 94 19 M 79 9 L 89 9",
+          "M 106 19 L 116 9 L 126 19 M 111 9 L 121 9",
+          "M 70 24 L 84 24 L 84 30 L 70 30 Z",
+          "M 116 24 L 130 24 L 130 30 L 116 30 Z",
+          "M 8 42 L 14 42 M 186 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 31.4,
+            "r": 5.4
+          },
+          {
+            "cx": 64.3,
+            "r": 5.4
+          },
+          {
+            "cx": 135.7,
+            "r": 5.4
+          },
+          {
+            "cx": 168.6,
+            "r": 5.4
+          }
+        ]
+      },
+      "src": "wp-sncf-bb-12000",
+      "note": "148 Lokomotiven, Dauerleistung. Leermasse je nach Bauserie 83,4 bis 85,6 t. Mindestens ein Raddurchmesser der Darstellung ist ein nicht belegter Zeichenwert."
+    },
+    {
+      "id": "rail-plus:tgv-pos",
+      "code": "tgv-pos",
+      "class": "TGV POS",
+      "aliases": [
+        "4401 bis 4419"
+      ],
+      "name": "TGV POS der SNCF (Triebkopf)",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 22150,
+      "vmaxKmh": 320,
+      "builtFrom": 2006,
+      "builtTo": 2007,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "SNCF",
+        "Lyria"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "widthMm": 3020,
+        "heightMm": 3840,
+        "frontSlope": 0.18,
+        "splitHeight": 0.24,
+        "pantographs": [
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.15,
+            0.22
+          ]
+        ],
+        "louvres": [
+          [
+            0.34,
+            0.56
+          ],
+          [
+            0.62,
+            0.78
+          ]
+        ],
+        "bogies": [
+          [
+            0.18,
+            0.36
+          ],
+          [
+            0.68,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.198,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.342,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.698,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.842,
+            "diameterMm": 1040
+          }
+        ]
+      },
+      "livery": {
+        "body": "#8f959b",
+        "roof": "#8a9096",
+        "chassis": "#343940",
+        "label": "TGV POS · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 10 44 Q 24 22 60 19 L 186 19 L 186 44 Z",
+        "detailPaths": [
+          "M 136 19 L 148 10 L 156 10 L 144 19",
+          "M 30 28 L 54 24 L 64 30 L 30 30 Z",
+          "M 20 34 L 186 34"
+        ],
+        "wheels": [
+          {
+            "cx": 54,
+            "r": 4.8
+          },
+          {
+            "cx": 74,
+            "r": 4.8
+          },
+          {
+            "cx": 146,
+            "r": 4.8
+          },
+          {
+            "cx": 166,
+            "r": 4.8
+          }
+        ]
+      },
+      "src": "wp-fr-tgv-pos",
+      "note": "Länge und Achsfolge eines Triebkopfs. Der zehnteilige Zug ist 200.190 mm lang, 390 t schwer und leistet unter 25 kV auf Schnellfahrstrecken 9.280 kW. 19 Züge."
+    },
+    {
+      "id": "rail-plus:thalys-pbka",
+      "code": "thalys-pbka",
+      "class": "Thalys PBKA",
+      "aliases": [
+        "TGV PBKA",
+        "BR 409",
+        "4301 bis 4346"
+      ],
+      "name": "Thalys PBKA – Hochgeschwindigkeitszug Paris–Brüssel–Köln–Amsterdam (Triebkopf)",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "vmaxKmh": 320,
+      "builtFrom": 1996,
+      "builtTo": 1997,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "Thalys",
+        "SNCB",
+        "SNCF",
+        "NS",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "widthMm": 3020,
+        "heightMm": 3840,
+        "frontSlope": 0.18,
+        "splitHeight": 0.24,
+        "pantographs": [
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.15,
+            0.22
+          ]
+        ],
+        "louvres": [
+          [
+            0.34,
+            0.56
+          ],
+          [
+            0.62,
+            0.78
+          ]
+        ],
+        "bogies": [
+          [
+            0.18,
+            0.36
+          ],
+          [
+            0.68,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.198,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.342,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.698,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.842,
+            "diameterMm": 1040
+          }
+        ]
+      },
+      "livery": {
+        "body": "#8a2327",
+        "roof": "#8a9096",
+        "chassis": "#343940",
+        "label": "Thalys PBKA · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 10 44 Q 24 22 60 19 L 186 19 L 186 44 Z",
+        "detailPaths": [
+          "M 136 19 L 148 10 L 156 10 L 144 19",
+          "M 30 28 L 54 24 L 64 30 L 30 30 Z",
+          "M 20 34 L 186 34"
+        ],
+        "wheels": [
+          {
+            "cx": 54,
+            "r": 4.8
+          },
+          {
+            "cx": 74,
+            "r": 4.8
+          },
+          {
+            "cx": 146,
+            "r": 4.8
+          },
+          {
+            "cx": 166,
+            "r": 4.8
+          }
+        ]
+      },
+      "src": "wp-fr-tgv-pbka",
+      "note": "Achsfolge eines Triebkopfs. Der zehnteilige Zug ist 200.190 mm lang, 383 t schwer und leistet unter 25 kV auf Schnellfahrstrecken 8.800 kW. 17 Züge."
+    },
+    {
+      "id": "rail-plus:sncb-18-alsthom",
+      "code": "sncb-18-alsthom",
+      "class": "SNCB Reihe 18 (1973)",
+      "aliases": [
+        "NMBS 18",
+        "1801 bis 1806"
+      ],
+      "name": "NMBS/SNCB Reihe 18 – Viersystemlokomotive von Alsthom",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "C'C'",
+      "lengthMm": 22080,
+      "vmaxKmh": 180,
+      "weightTonnes": 113,
+      "builtFrom": 1973,
+      "builtTo": 1974,
+      "eras": [
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "SNCB"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.227,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.323,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.677,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.773,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1140
+          }
+        ],
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "bogies": [
+          [
+            0.1,
+            0.353
+          ],
+          [
+            0.647,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#e8b923",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "SNCB Reihe 18 (1973) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -10 h12",
+          "M144 20 l-10 -10 h12"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 4.9
+          },
+          {
+            "cx": 50.8,
+            "r": 4.9
+          },
+          {
+            "cx": 68.2,
+            "r": 4.9
+          },
+          {
+            "cx": 131.8,
+            "r": 4.9
+          },
+          {
+            "cx": 149.2,
+            "r": 4.9
+          },
+          {
+            "cx": 166.6,
+            "r": 4.9
+          }
+        ]
+      },
+      "src": "wp-nmbs-sncb-reihe-18-alsthom",
+      "note": "Sechs Lokomotiven, aus der CC 40100 der SNCF weiterentwickelt. Leistung nennt die Quelle nicht. Die gleich bezeichnete Reihe 18 von Siemens ist nicht gemeint."
+    },
+    {
+      "id": "rail-plus:icm-4",
+      "code": "icm-4",
+      "class": "NS ICM-4 „Koploper“",
+      "aliases": [
+        "ICM-4",
+        "4201 bis 4250"
+      ],
+      "name": "NS-Intercity-Triebzug ICM, vierteilig",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'+Bo'2'+2'2'+2'2'",
+      "lengthMm": 107100,
+      "vmaxKmh": 160,
+      "powerKw": 1890,
+      "weightTonnes": 192,
+      "builtFrom": 1990,
+      "builtTo": 1994,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "NS"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "widthMm": 2850,
+        "heightMm": 4100,
+        "frontSlope": 0.05,
+        "splitHeight": 0.18,
+        "pantographs": [
+          0.68
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.15,
+            0.89
+          ]
+        ],
+        "bogies": [
+          [
+            0.18,
+            0.32
+          ],
+          [
+            0.68,
+            0.82
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.195,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.305,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.695,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.805,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#e8b923",
+        "roof": "#8a9096",
+        "chassis": "#343940",
+        "label": "NS ICM-4 „Koploper“ · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 8 44 Q 24 23 58 20 L 186 20 L 186 44 Z",
+        "detailPaths": [
+          "M 28 29 L 54 25 L 62 31 L 28 31 Z",
+          "M 70 27 L 178 27 L 178 32 L 70 32 Z",
+          "M 18 35 L 186 35"
+        ],
+        "wheels": [
+          {
+            "cx": 52,
+            "r": 4.4
+          },
+          {
+            "cx": 70,
+            "r": 4.4
+          },
+          {
+            "cx": 148,
+            "r": 4.4
+          },
+          {
+            "cx": 166,
+            "r": 4.4
+          }
+        ]
+      },
+      "src": "wp-ns-baureihe-icm",
+      "note": "Alle Werte für den vierteiligen Zug, Stundenleistung. Der dreiteilige Zug steht als ICM-1 getrennt."
+    },
+    {
+      "id": "rail-plus:cc-40100",
+      "code": "cc-40100",
+      "class": "SNCF CC 40100",
+      "aliases": [
+        "CC 40101 bis 40110"
+      ],
+      "name": "SNCF CC 40100 – Viersystemlokomotive für den TEE-Verkehr",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "C'C'",
+      "lengthMm": 22030,
+      "vmaxKmh": 240,
+      "weightTonnes": 109.6,
+      "builtFrom": 1964,
+      "builtTo": 1970,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "SNCF"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.227,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.323,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.677,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.773,
+            "diameterMm": 1140
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1140
+          }
+        ],
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "bogies": [
+          [
+            0.1,
+            0.353
+          ],
+          [
+            0.647,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#c9cdd1",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "SNCF CC 40100 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -10 h12",
+          "M144 20 l-10 -10 h12"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 4.9
+          },
+          {
+            "cx": 50.8,
+            "r": 4.9
+          },
+          {
+            "cx": 68.2,
+            "r": 4.9
+          },
+          {
+            "cx": 131.8,
+            "r": 4.9
+          },
+          {
+            "cx": 149.2,
+            "r": 4.9
+          },
+          {
+            "cx": 166.6,
+            "r": 4.9
+          }
+        ]
+      },
+      "src": "wp-sncf-cc-40100",
+      "note": "Zehn Lokomotiven. Höchstgeschwindigkeit der 40101 bis 40104, ab 40105 sind es 220 km/h. Dauerleistung 3.670 kW, ab 40104 4.480 kW."
+    },
+    {
+      "id": "rail-plus:up-big-boy-oel",
+      "code": "up-big-boy-oel",
+      "class": "UP 4014 mit Ölfeuerung",
+      "aliases": [
+        "4014"
+      ],
+      "name": "Union Pacific „Big Boy“ 4014, auf Ölfeuerung umgebaut",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "(2'D)D2' h4",
+      "lengthMm": 40484,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "UP"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3105,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1900,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "NONE",
+          "domes": 3,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.62,
+          "fuel": "OIL"
+        },
+        "wheels": [
+          {
+            "pos": 0.07,
+            "diameterMm": 914,
+            "spokes": true
+          },
+          {
+            "pos": 0.099,
+            "diameterMm": 914,
+            "spokes": true
+          },
+          {
+            "pos": 0.145,
+            "diameterMm": 1730,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.19,
+            "diameterMm": 1730,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.236,
+            "diameterMm": 1730,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.281,
+            "diameterMm": 1730,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.342,
+            "diameterMm": 1730,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.387,
+            "diameterMm": 1730,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.432,
+            "diameterMm": 1730,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.477,
+            "diameterMm": 1730,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.526,
+            "diameterMm": 1067,
+            "spokes": true
+          },
+          {
+            "pos": 0.56,
+            "diameterMm": 1067,
+            "spokes": true
+          },
+          {
+            "pos": 0.68,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.715,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.749,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.826,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.861,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.895,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.93,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "UP 4014 mit Ölfeuerung · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 22 L 96 22 L 96 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 24 22 L 24 14 L 30 14 L 30 22",
+          "M 18 22 L 18 39 L 34 39",
+          "M 44 22 A 5 5 0 0 1 54 22",
+          "M 64 22 A 5 5 0 0 1 74 22",
+          "M 100 19 L 116 19 L 116 28 L 100 28 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 16.5,
+            "r": 3.4
+          },
+          {
+            "cx": 21.9,
+            "r": 3.4
+          },
+          {
+            "cx": 30.7,
+            "r": 3.4
+          },
+          {
+            "cx": 39.2,
+            "r": 3.4
+          },
+          {
+            "cx": 47.8,
+            "r": 3.4
+          },
+          {
+            "cx": 56.3,
+            "r": 3.4
+          },
+          {
+            "cx": 67.8,
+            "r": 3.4
+          },
+          {
+            "cx": 76.3,
+            "r": 3.4
+          },
+          {
+            "cx": 84.8,
+            "r": 3.4
+          },
+          {
+            "cx": 93.4,
+            "r": 3.4
+          },
+          {
+            "cx": 102.6,
+            "r": 3.4
+          },
+          {
+            "cx": 109.0,
+            "r": 3.4
+          },
+          {
+            "cx": 131.6,
+            "r": 3.4
+          },
+          {
+            "cx": 138.2,
+            "r": 3.4
+          },
+          {
+            "cx": 144.7,
+            "r": 3.4
+          },
+          {
+            "cx": 159.1,
+            "r": 3.4
+          },
+          {
+            "cx": 165.7,
+            "r": 3.4
+          },
+          {
+            "cx": 172.2,
+            "r": 3.4
+          },
+          {
+            "cx": 178.8,
+            "r": 3.4
+          }
+        ]
+      },
+      "src": "wp-en-union-pacific-4014",
+      "note": "Nur 4014, seit der Wiederinbetriebnahme mit Ölbrenner statt Rost. Länge über alles 132 Fuß 9 7/8 Zoll."
+    },
+    {
+      "id": "rail-plus:traxx-dc3",
+      "code": "traxx-dc3",
+      "class": "FS E.494 / TRAXX DC3",
+      "aliases": [
+        "E.494",
+        "TRAXX DC3"
+      ],
+      "name": "Bombardier TRAXX F140 DC3 – Gleichstromausführung der dritten Generation",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "vmaxKmh": 140,
+      "builtFrom": 2017,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "Mercitalia Rail",
+        "GTS Rail",
+        "Akiem",
+        "Railpool"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 2978,
+        "heightMm": 4280,
+        "frontSlope": 0.09,
+        "pantographs": [
+          0.28,
+          0.72
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.08,
+            0.14
+          ],
+          [
+            0.86,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.36
+          ],
+          [
+            0.64,
+            0.75
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c9cdd1",
+        "roof": "#7a8086",
+        "chassis": "#363b42",
+        "label": "FS E.494 / TRAXX DC3 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 L 22 20 L 178 20 L 182 44 Z",
+        "detailPaths": [
+          "M 42 20 L 54 10 L 62 10 L 50 20",
+          "M 158 20 L 146 10 L 138 10 L 150 20",
+          "M 26 24 L 44 24 L 44 31 L 26 31 Z",
+          "M 156 24 L 174 24 L 174 31 L 156 31 Z",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "wp-bombardier-traxx",
+      "note": "Für 3.000 Volt Gleichspannung in Italien. Polnische Lokomotiven fahren als F160 DC3 160 km/h."
+    },
+    {
+      "id": "rail-plus:vectron-de",
+      "code": "vectron-de",
+      "class": "BR 247 / Vectron DE",
+      "aliases": [
+        "BR 247",
+        "Vectron DE"
+      ],
+      "name": "Siemens Vectron DE – dieselelektrische Lokomotive BR 247",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 19980,
+      "vmaxKmh": 160,
+      "powerKw": 2400,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "Infraleuna",
+        "SIEMENS"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3014,
+        "heightMm": 4248,
+        "frontSlope": 0.08,
+        "splitHeight": 0.18,
+        "windows": [
+          [
+            0.09,
+            0.15
+          ],
+          [
+            0.85,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.36,
+            0.5
+          ],
+          [
+            0.57,
+            0.79
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#e4e6e8",
+        "roof": "#7a8086",
+        "chassis": "#363b42",
+        "label": "BR 247 / Vectron DE · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 24 20 Q 27 17 34 17 L 166 17 Q 173 17 176 20 L 184 44 Z",
+        "detailPaths": [
+          "M 40 17 L 54 9 L 62 9 L 50 17",
+          "M 26 22 L 46 22 L 46 29 L 26 29 Z",
+          "M 154 22 L 174 22 L 174 29 L 154 29 Z",
+          "M 11 42 L 16 42 M 184 42 L 189 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "wp-siemens-vectron",
+      "note": "Leistung am Dieselmotor, 2.000 kW am Rad. Mangels Nachfrage eingestellt."
+    },
+    {
+      "id": "rail-plus:sj-t44",
+      "code": "sj-t44",
+      "class": "SJ T44",
+      "aliases": [
+        "T44",
+        "NSB Di 7",
+        "Di 7"
+      ],
+      "name": "SJ T44 – dieselelektrische Rangier- und Güterzuglokomotive",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 15400,
+      "vmaxKmh": 100,
+      "powerKw": 1235,
+      "weightTonnes": 76,
+      "builtFrom": 1968,
+      "builtTo": 1987,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SJ",
+        "Green Cargo",
+        "TGOJ",
+        "MTAS",
+        "NSB"
+      ],
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 3060,
+        "heightMm": 4260,
+        "windows": [
+          [
+            0.38,
+            0.52
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.31
+          ],
+          [
+            0.61,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1030
+          },
+          {
+            "pos": 0.305,
+            "diameterMm": 1030
+          },
+          {
+            "pos": 0.695,
+            "diameterMm": 1030
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1030
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.335
+          ],
+          [
+            0.665,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#c9682b",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "label": "SJ T44 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 26 44 L 26 30 L 96 30 L 96 15 L 132 15 L 132 30 L 174 30 L 174 44 Z",
+        "detailPaths": [
+          "M 102 20 L 126 20 L 126 29 L 102 29 Z",
+          "M 20 42 L 26 42 M 174 42 L 180 42"
+        ],
+        "wheels": [
+          {
+            "cx": 45.6,
+            "r": 4.4
+          },
+          {
+            "cx": 71.4,
+            "r": 4.4
+          },
+          {
+            "cx": 128.6,
+            "r": 4.4
+          },
+          {
+            "cx": 154.4,
+            "r": 4.4
+          }
+        ]
+      },
+      "src": "wp-sj-t44",
+      "note": "123 Lokomotiven von NOHAB und KVAB. Leermasse. Die NSB führte übernommene Lokomotiven als Di 7."
+    },
+    {
+      "id": "rail-plus:up-fef-3",
+      "code": "up-fef-3",
+      "class": "UP Klasse 800 (FEF-3)",
+      "aliases": [
+        "4-8-4",
+        "Northern",
+        "835 bis 844",
+        "UP 844"
+      ],
+      "name": "Union Pacific FEF-3 – Schnellzuglokomotive der Achsfolge 4-8-4",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'D2' h2",
+      "lengthMm": 34814,
+      "weightTonnes": 220.6,
+      "builtFrom": 1944,
+      "builtTo": 1944,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "UP"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3105,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1900,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "NONE",
+          "domes": 3,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.62,
+          "fuel": "OIL"
+        },
+        "wheels": [
+          {
+            "pos": 0.07,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.117,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.196,
+            "diameterMm": 2032,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.275,
+            "diameterMm": 2032,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.355,
+            "diameterMm": 2032,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.434,
+            "diameterMm": 2032,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.513,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.56,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.68,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.715,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.749,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.826,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.861,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.895,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.93,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "UP Klasse 800 (FEF-3) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 22 L 96 22 L 96 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 24 22 L 24 14 L 30 14 L 30 22",
+          "M 18 22 L 18 39 L 34 39",
+          "M 44 22 A 5 5 0 0 1 54 22",
+          "M 64 22 A 5 5 0 0 1 74 22",
+          "M 100 19 L 116 19 L 116 28 L 100 28 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 16.5,
+            "r": 4.1
+          },
+          {
+            "cx": 25.4,
+            "r": 4.1
+          },
+          {
+            "cx": 40.3,
+            "r": 4.1
+          },
+          {
+            "cx": 55.3,
+            "r": 4.1
+          },
+          {
+            "cx": 70.2,
+            "r": 4.1
+          },
+          {
+            "cx": 85.2,
+            "r": 4.1
+          },
+          {
+            "cx": 100.1,
+            "r": 4.1
+          },
+          {
+            "cx": 109.0,
+            "r": 4.1
+          },
+          {
+            "cx": 131.6,
+            "r": 4.1
+          },
+          {
+            "cx": 138.2,
+            "r": 4.1
+          },
+          {
+            "cx": 144.7,
+            "r": 4.1
+          },
+          {
+            "cx": 159.1,
+            "r": 4.1
+          },
+          {
+            "cx": 165.7,
+            "r": 4.1
+          },
+          {
+            "cx": 172.2,
+            "r": 4.1
+          },
+          {
+            "cx": 178.8,
+            "r": 4.1
+          }
+        ]
+      },
+      "src": "wp-en-union-pacific-fef-series",
+      "note": "Zehn Lokomotiven, dritte Lieferung der 45 Lokomotiven der Klasse 800, seit 1946 mit Ölfeuerung. Länge und Dienstmasse aus 114 Fuß 2 5/8 Zoll und 486.340 lb umgerechnet. Die 844 wurde nie ausgemustert. Lauf- und Schleppraddurchmesser der Darstellung sind nicht belegte Zeichenwerte."
     }
   ],
   "note": "Die Darstellungen sind schematisch. Radmaße, Positionen, Proportionen und Grundfarben in appearance, silhouette und livery sind teilweise aus verwandten Bauarten abgeleitet. Technische Maße nur anhand der jeweiligen Vorbildquelle verwenden."

@@ -359,7 +359,7 @@ test("DQ-13: preserve steam profiles, tender axles, deflectors and model colors"
     const deflectors = ["br-01", "br-01-frueh"].includes(code) ? "WAGNER"
       : code === "br-01-10-stromlinie" ? "NONE" : "WITTE";
     assert.equal(visual.appearance.steam?.windDeflectors, deflectors, article.id);
-    if (code.startsWith("br-01-5-")) assert.equal(appearance.wheels[2].spokes, code.endsWith("-oel"));
+    if (code.startsWith("br-01-5-")) assert.equal(appearance.wheels[2].spokes, /-(oel|speichen)$/.test(code));
     if (code === "br-01-kurztender") assert.ok(appearance.steam.locoFraction > 0.61);
     assert.doesNotMatch(renderVehicleElevationSvg(visual), /NaN|undefined|Infinity/, article.id);
     colors.set(article.article, visual.livery.body);

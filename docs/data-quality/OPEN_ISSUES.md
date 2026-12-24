@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-36
+
+[DQ-36 abgeschlossen](DQ-36.md). Offen bleiben die [Restliste](DQ-36.md#restliste) mit 80 Artikeln, in denen Güter- oder Sonderwagen kein Vorbild haben, fünf Triebfahrzeuge ohne vollständige Zuordnung, die ungeklärten [Längen](DQ-36.md#längen-mit-abweichung) der 25350, 22403 und 25435, zweite Quellen für die 83 neuen Vorbilder und [einzelne Angaben](DQ-36.md#offene-angaben) wie Betriebsnummern.
+
 ## DQ-35
 
 [DQ-35 abgeschlossen](DQ-35.md). Offen bleiben 21 Artikel mit [widersprüchlicher Länge](DQ-35.md#längen-mit-widerspruch), die [nur im Shop geführten Modelle](DQ-35.md#restliste), zweite Quellen für die 34 neuen Vorbilder und [einzelne Angaben](DQ-35.md#offene-angaben) wie Betriebsnummern.

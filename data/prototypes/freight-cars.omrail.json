@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.24.2",
+  "revision": "2026.12.24.4",
   "kind": "prototype-catalog",
   "id": "freight-cars",
   "name": "Güterwagen",
@@ -189,6 +189,38 @@
       "title": "Eiffage Infra – Datenblatt Flachwagen für Panzer Slmmps",
       "date": "2026-12-24",
       "url": "https://eiffage-infra.de/fileadmin/user_upload/flachwagen_f%C3%BCr_panzer.pdf"
+    },
+    "wp-gueterzugbegleitwagen": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia – Güterzuggepäckwagen / Güterzugbegleitwagen, Version 270259391",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=270259391"
+    },
+    "mist4-kuehlwagen-2013": {
+      "type": "OTHER",
+      "title": "MIST4 – Vortrag Kühlwagen, 03.11.2013",
+      "date": "2013-11-03",
+      "url": "https://www.mist-4.de/archiv/2013-11-vortrag-kuehlwagen.pdf"
+    },
+    "bahnwelt-klima-844": {
+      "type": "OTHER",
+      "title": "Bahnwelt Darmstadt-Kranichstein – Klima-Schneepflug 844",
+      "date": "2026-12-24",
+      "url": "https://bahnwelt.de/das-museum/fahrzeuge/klima-schneepflug-844/"
+    },
+    "drahtkupplung-behaelter": {
+      "type": "OTHER",
+      "title": "drahtkupplung.de – Behältertragwagen, Vorbild und Modell",
+      "date": "2026-12-24",
+      "url": "https://drahtkupplung.de/gtbhb2454A.html"
+    },
+    "wp-topfwagen": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia – Topfwagen, Version 247236221",
+      "date": "2024-07-30",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=247236221"
     }
   },
   "prototypes": [
@@ -641,7 +673,8 @@
         "ŽSSK Cargo",
         "DB AG",
         "ONRAIL",
-        "DB BAHNBAU"
+        "DB BAHNBAU",
+        "PKP"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -1234,7 +1267,9 @@
         "RTS",
         "Swietelsky",
         "Stadler Rail",
-        "STRUKTON RAIL"
+        "STRUKTON RAIL",
+        "PKP Cargo",
+        "Tågåkeriet"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -1832,7 +1867,8 @@
       "code": "hbbillns-305",
       "class": "Hbbillns 305",
       "aliases": [
-        "Hbbillns 304"
+        "Hbbillns 304",
+        "Hbbills 308"
       ],
       "name": "Schiebewandwagen mit Trennwänden",
       "kind": "CAR",
@@ -1844,6 +1880,7 @@
       "weightTonnes": 16.4,
       "builtFrom": 1984,
       "eras": [
+        "IV",
         "V",
         "VI"
       ],
@@ -1854,7 +1891,8 @@
         "MAV",
         "PKP",
         "DB AG",
-        "FS"
+        "FS",
+        "DB"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -1895,7 +1933,7 @@
         ]
       },
       "src": "db-gueterwagen-2011",
-      "note": "Bauart 304 mit 120 km/h. Baujahr nach DB Cargo."
+      "note": "Bauart 304 mit 120 km/h. Baujahr nach DB Cargo. Bauart 308 von 1999 bis 2001 aus Hbbillns 305 umgebaut."
     },
     {
       "id": "freight-cars:hbbins-306",
@@ -3136,7 +3174,11 @@
       "code": "fcs-092",
       "class": "Fcs 092",
       "aliases": [
-        "Fcs"
+        "Fcs",
+        "Fc 090",
+        "Fcs 090",
+        "Otmm 70",
+        "Eds 090"
       ],
       "name": "Selbstentladewagen, zweiachsig",
       "kind": "CAR",
@@ -3147,10 +3189,17 @@
       "vmaxKmh": 120,
       "weightTonnes": 11.9,
       "eras": [
+        "III",
+        "IV",
+        "V",
         "VI"
       ],
       "railways": [
-        "CHEMOIL"
+        "CHEMOIL",
+        "DB",
+        "DB AG",
+        "DR",
+        "DBG"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -3194,7 +3243,7 @@
         ]
       },
       "src": "dybas-gueterwagen",
-      "note": "120 km/h leer, 100 km/h beladen."
+      "note": "120 km/h leer, 100 km/h beladen. Bauart Otmm 70 der DB, 1962 bis 1971. Der DR-Wagen Fcs 6450 ist ein Nachbau."
     },
     {
       "id": "freight-cars:tdgs-930",
@@ -3202,7 +3251,8 @@
       "class": "Tdgs-v 930",
       "aliases": [
         "Tds 930",
-        "Tdgs 930"
+        "Tdgs 930",
+        "Ktmmvs 69"
       ],
       "name": "Schwenkdachwagen, zweiachsig",
       "kind": "CAR",
@@ -3212,6 +3262,7 @@
       "lengthMm": 9640,
       "weightTonnes": 12.8,
       "eras": [
+        "III",
         "IV",
         "VI"
       ],
@@ -3709,7 +3760,8 @@
         "Kls 442",
         "Kls 443",
         "Kbs",
-        "Kls"
+        "Kls",
+        "Rlmms 56"
       ],
       "name": "Flachwagen mit Steckrungen, UIC-Bauart",
       "kind": "CAR",
@@ -3719,12 +3771,16 @@
       "lengthMm": 13860,
       "weightTonnes": 12.35,
       "eras": [
+        "III",
         "IV",
+        "V",
         "VI"
       ],
       "railways": [
         "STRUKTON RAIL",
-        "NS"
+        "NS",
+        "DB",
+        "DB AG"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -3794,6 +3850,7 @@
       "builtFrom": 1977,
       "eras": [
         "IV",
+        "V",
         "VI"
       ],
       "railways": [
@@ -4089,7 +4146,9 @@
         "MILLET",
         "ONRAIL",
         "NACCO",
-        "ČD Cargo"
+        "ČD Cargo",
+        "ERMEWA",
+        "KVG"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -4339,7 +4398,9 @@
       "class": "Es 025",
       "aliases": [
         "Es 026",
-        "Wagon 9W"
+        "Wagon 9W",
+        "Es 5520",
+        "Es 5235"
       ],
       "name": "Offener Güterwagen, UIC-Bauart",
       "kind": "CAR",
@@ -4360,7 +4421,8 @@
         "DB",
         "ČSD",
         "PKP",
-        "MAV"
+        "MAV",
+        "DR"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -4952,6 +5014,7 @@
       "builtFrom": 1910,
       "builtTo": 1927,
       "eras": [
+        "I",
         "III",
         "IV"
       ],
@@ -4959,7 +5022,8 @@
         "DB",
         "SNCB",
         "PKP",
-        "DR"
+        "DR",
+        "K.W.St.E."
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -5138,7 +5202,7 @@
         ]
       },
       "src": "wp-gueterwagen-geschweisste-bauart",
-      "note": "Länge mit Handbremse. Bis 1937 als Glhs „Dresden“ eingereiht."
+      "note": "Länge mit Handbremse. Bis 1937 als Glhs „Dresden“ eingereiht. Der kurze Gs „Oppeln“ (Gms 30) mit 9.100 mm steht getrennt."
     },
     {
       "id": "freight-cars:glrhs-dresden",
@@ -5443,6 +5507,7 @@
       "weightTonnes": 13.4,
       "builtFrom": 1965,
       "eras": [
+        "III",
         "IV",
         "V",
         "VI"
@@ -5452,7 +5517,8 @@
         "MAV",
         "PKP",
         "RTS",
-        "Swietelsky"
+        "Swietelsky",
+        "DB"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -5832,10 +5898,12 @@
       "builtFrom": 1951,
       "builtTo": 1967,
       "eras": [
+        "III",
         "IV"
       ],
       "railways": [
-        "SNCF"
+        "SNCF",
+        "DB"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -5968,6 +6036,7 @@
       "builtFrom": 1957,
       "builtTo": 1966,
       "eras": [
+        "III",
         "IV"
       ],
       "railways": [
@@ -7271,7 +7340,8 @@
       "railways": [
         "ÖBB",
         "BLS",
-        "DB AG"
+        "DB AG",
+        "RALPIN"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -8618,6 +8688,2558 @@
       },
       "src": "wascosa-typenblaetter",
       "note": "Typenblatt ID-133, beheizt und isoliert. Äußerer Achsabstand 11.460 mm belegt, Drehzapfenabstand mit 1.800 mm Achsstand daraus berechnet. Die Edelstahlausführung ist 16.440 mm lang."
+    },
+    {
+      "id": "freight-cars:rlmmps-650",
+      "code": "rlmmps-650",
+      "class": "Rlmmps 650",
+      "aliases": [
+        "Rlmmnps 650",
+        "SSys 55"
+      ],
+      "name": "Drehgestell-Schwerlastwagen",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 10800,
+      "vmaxKmh": 100,
+      "weightTonnes": 18.8,
+      "builtFrom": 1955,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG",
+        "Bundeswehr"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "widthMm": 3150,
+        "heightMm": 1282,
+        "bogies": [
+          [
+            0.0972,
+            0.3657
+          ],
+          [
+            0.6343,
+            0.9028
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1389,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.3241,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.6759,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8611,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "wheels": [
+          {
+            "cx": 32.11,
+            "r": 4.6
+          },
+          {
+            "cx": 66.93,
+            "r": 4.6
+          },
+          {
+            "cx": 133.07,
+            "r": 4.6
+          },
+          {
+            "cx": 167.89,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dybas-gueterwagen",
+      "note": "Ladelänge 9.560 mm, Ladegewicht 61 t."
+    },
+    {
+      "id": "freight-cars:rlmmps-651",
+      "code": "rlmmps-651",
+      "class": "Rlmmps 651",
+      "name": "Drehgestell-Schwerlastwagen, Umbau aus Rlmmp 700",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 10740,
+      "vmaxKmh": 120,
+      "weightTonnes": 16.3,
+      "builtFrom": 1988,
+      "eras": [
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "widthMm": 3150,
+        "heightMm": 1291,
+        "bogies": [
+          [
+            0.088,
+            0.3394
+          ],
+          [
+            0.6606,
+            0.912
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1299,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2975,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7025,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8701,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "wheels": [
+          {
+            "cx": 30.42,
+            "r": 4.6
+          },
+          {
+            "cx": 61.93,
+            "r": 4.6
+          },
+          {
+            "cx": 138.07,
+            "r": 4.6
+          },
+          {
+            "cx": 169.58,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dybas-gueterwagen",
+      "note": "Erster Umbau 1988, 653 Wagen in den Jahren 1988 und 1989. Drehgestelle der Bauart Y25."
+    },
+    {
+      "id": "freight-cars:roos-639",
+      "code": "roos-639",
+      "class": "Roos 639",
+      "aliases": [
+        "Roos-t 642"
+      ],
+      "name": "Drehgestell-Flachwagen für Rundholz",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 19900,
+      "weightTonnes": 27.0,
+      "builtFrom": 1994,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "widthMm": 2740,
+        "heightMm": 3960,
+        "bogies": [
+          [
+            0.0588,
+            0.1945
+          ],
+          [
+            0.8055,
+            0.9412
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.0814,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.1719,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8281,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.9186,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 9.5 15.32 L 10.5 15.32 L 10.5 42.28 L 9.5 42.28 Z",
+          "M 32 15.32 L 33 15.32 L 33 42.28 L 32 42.28 Z",
+          "M 54.5 15.32 L 55.5 15.32 L 55.5 42.28 L 54.5 42.28 Z",
+          "M 77 15.32 L 78 15.32 L 78 42.28 L 77 42.28 Z",
+          "M 99.5 15.32 L 100.5 15.32 L 100.5 42.28 L 99.5 42.28 Z",
+          "M 122 15.32 L 123 15.32 L 123 42.28 L 122 42.28 Z",
+          "M 144.5 15.32 L 145.5 15.32 L 145.5 42.28 L 144.5 42.28 Z",
+          "M 167 15.32 L 168 15.32 L 168 42.28 L 167 42.28 Z",
+          "M 189.5 15.32 L 190.5 15.32 L 190.5 42.28 L 189.5 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 21.3,
+            "r": 4.35
+          },
+          {
+            "cx": 38.31,
+            "r": 4.35
+          },
+          {
+            "cx": 161.69,
+            "r": 4.35
+          },
+          {
+            "cx": 178.7,
+            "r": 4.35
+          }
+        ]
+      },
+      "src": "db-gueterwagen-2011",
+      "note": "Maße für beide Bauarten nach dem DB-Schenker-Katalog. 1995 entstand die Serie von 150 Wagen aus Rgs, ein Prototyp schon 1994 (dybas). Der Prototyp wurde 1996 zum Roos-t 642."
+    },
+    {
+      "id": "freight-cars:snps-719",
+      "code": "snps-719",
+      "class": "Snps 719",
+      "aliases": [
+        "Sps 719"
+      ],
+      "name": "Drehgestell-Flachwagen mit Niederbindeeinrichtung",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 20840,
+      "vmaxKmh": 120,
+      "weightTonnes": 25.0,
+      "builtFrom": 1977,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG",
+        "ERR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 3280,
+        "bogies": [
+          [
+            0.0561,
+            0.1857
+          ],
+          [
+            0.8143,
+            0.9439
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.0777,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.1641,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8359,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.9223,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 9.5 21.96 L 10.5 21.96 L 10.5 42.28 L 9.5 42.28 Z",
+          "M 32 21.96 L 33 21.96 L 33 42.28 L 32 42.28 Z",
+          "M 54.5 21.96 L 55.5 21.96 L 55.5 42.28 L 54.5 42.28 Z",
+          "M 77 21.96 L 78 21.96 L 78 42.28 L 77 42.28 Z",
+          "M 99.5 21.96 L 100.5 21.96 L 100.5 42.28 L 99.5 42.28 Z",
+          "M 122 21.96 L 123 21.96 L 123 42.28 L 122 42.28 Z",
+          "M 144.5 21.96 L 145.5 21.96 L 145.5 42.28 L 144.5 42.28 Z",
+          "M 167 21.96 L 168 21.96 L 168 42.28 L 167 42.28 Z",
+          "M 189.5 21.96 L 190.5 21.96 L 190.5 42.28 L 189.5 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 20.61,
+            "r": 4.15
+          },
+          {
+            "cx": 36.85,
+            "r": 4.15
+          },
+          {
+            "cx": 163.15,
+            "r": 4.15
+          },
+          {
+            "cx": 179.39,
+            "r": 4.15
+          }
+        ]
+      },
+      "src": "dybas-gueterwagen",
+      "note": "120 km/h leer, 100 km/h beladen. Prototypen von 1977 mit 27,8 t."
+    },
+    {
+      "id": "freight-cars:lgs-580",
+      "code": "lgs-580",
+      "class": "Lgs 580",
+      "name": "Containertragwagen, zweiachsig",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 14020,
+      "vmaxKmh": 120,
+      "weightTonnes": 12.5,
+      "builtFrom": 1998,
+      "builtTo": 2000,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 1200,
+        "wheels": [
+          {
+            "pos": 0.2147,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7853,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 16 43.08 L 38 43.08 L 38 44.48 L 16 44.48 Z",
+          "M 46 43.08 L 68 43.08 L 68 44.48 L 46 44.48 Z",
+          "M 76 43.08 L 98 43.08 L 98 44.48 L 76 44.48 Z",
+          "M 106 43.08 L 128 43.08 L 128 44.48 L 106 44.48 Z",
+          "M 136 43.08 L 158 43.08 L 158 44.48 L 136 44.48 Z",
+          "M 166 43.08 L 188 43.08 L 188 44.48 L 166 44.48 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 46.36,
+            "r": 4.6
+          },
+          {
+            "cx": 153.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dybas-gueterwagen",
+      "note": "1998 bis 2000 aus Hbis 297 und 299 umgebaut. DB Schenker nennt 12,7 t."
+    },
+    {
+      "id": "freight-cars:falns-182",
+      "code": "falns-182",
+      "class": "Falns 182",
+      "aliases": [
+        "Fals 182",
+        "Falns-y 182",
+        "Falns-z 182"
+      ],
+      "name": "Großraum-Selbstentladewagen",
+      "kind": "CAR",
+      "category": "HOPPER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "builtFrom": 1981,
+      "builtTo": 1982,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0823,
+            0.2976
+          ],
+          [
+            0.7024,
+            0.9177
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1182,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2618,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7382,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8818,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6d482e",
+        "roof": "#5a3c26",
+        "chassis": "#2c3035",
+        "label": "Schüttgut-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 42.28 L 22 42.28 L 10 21.93 L 10 14.93 L 190 14.93 L 190 21.93 L 178 42.28 L 194 42.28 L 194 45.28 L 154 45.28 L 146 47.16 L 54 47.16 L 46 45.28 Z",
+        "detailPaths": [
+          "M 47.75 14.93 L 48.25 14.93 L 48.25 42.28 L 47.75 42.28 Z",
+          "M 73.75 14.93 L 74.25 14.93 L 74.25 42.28 L 73.75 42.28 Z",
+          "M 99.75 14.93 L 100.25 14.93 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 125.75 14.93 L 126.25 14.93 L 126.25 42.28 L 125.75 42.28 Z",
+          "M 151.75 14.93 L 152.25 14.93 L 152.25 42.28 L 151.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 28.23,
+            "r": 4.6
+          },
+          {
+            "cx": 55.21,
+            "r": 4.6
+          },
+          {
+            "cx": 144.79,
+            "r": 4.6
+          },
+          {
+            "cx": 171.77,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dybas-gueterwagen",
+      "note": "300 Wagen von WU Siegen und LHB, Laderaum 85 m³, 1987 in Falns umgezeichnet. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:sdgkms-707",
+      "code": "sdgkms-707",
+      "class": "Sdgkms 707",
+      "aliases": [
+        "Skss-z 707",
+        "Sks-z 707",
+        "Sdkmss 707",
+        "Sdkms 707"
+      ],
+      "name": "Taschenwagen, europäischer Einheitswagen",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 16440,
+      "vmaxKmh": 120,
+      "weightTonnes": 16.0,
+      "builtFrom": 1973,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "widthMm": 2500,
+        "heightMm": 1175,
+        "bogies": [
+          [
+            0.0773,
+            0.2415
+          ],
+          [
+            0.7585,
+            0.9227
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1046,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2141,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7859,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8954,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 150 45.28 L 146 50.78 L 54 50.78 L 50 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 16 38.28 L 22 38.28 L 22 42.28 L 16 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 25.67,
+            "r": 4.6
+          },
+          {
+            "cx": 46.25,
+            "r": 4.6
+          },
+          {
+            "cx": 153.75,
+            "r": 4.6
+          },
+          {
+            "cx": 174.33,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dybas-gueterwagen",
+      "note": "Taschenboden 338 mm über Schienenoberkante."
+    },
+    {
+      "id": "freight-cars:sammp-705",
+      "code": "sammp-705",
+      "class": "Sammp 705",
+      "aliases": [
+        "SSyms „Köln“",
+        "SSym 46",
+        "Sa 705"
+      ],
+      "name": "Schwerlastwagen, sechsachsig",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "3'3'",
+      "lengthMm": 13200,
+      "vmaxKmh": 80,
+      "weightTonnes": 24.0,
+      "builtFrom": 1942,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "DRB",
+        "DB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "widthMm": 3150,
+        "heightMm": 2395,
+        "bogies": [
+          [
+            0.0795,
+            0.375
+          ],
+          [
+            0.625,
+            0.9205
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1136,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2273,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.3409,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.6591,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7727,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8864,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 9.5 30.61 L 10.5 30.61 L 10.5 42.28 L 9.5 42.28 Z",
+          "M 32 30.61 L 33 30.61 L 33 42.28 L 32 42.28 Z",
+          "M 54.5 30.61 L 55.5 30.61 L 55.5 42.28 L 54.5 42.28 Z",
+          "M 77 30.61 L 78 30.61 L 78 42.28 L 77 42.28 Z",
+          "M 99.5 30.61 L 100.5 30.61 L 100.5 42.28 L 99.5 42.28 Z",
+          "M 122 30.61 L 123 30.61 L 123 42.28 L 122 42.28 Z",
+          "M 144.5 30.61 L 145.5 30.61 L 145.5 42.28 L 144.5 42.28 Z",
+          "M 167 30.61 L 168 30.61 L 168 42.28 L 167 42.28 Z",
+          "M 189.5 30.61 L 190.5 30.61 L 190.5 42.28 L 189.5 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 27.36,
+            "r": 4.6
+          },
+          {
+            "cx": 48.73,
+            "r": 4.6
+          },
+          {
+            "cx": 70.09,
+            "r": 4.6
+          },
+          {
+            "cx": 129.91,
+            "r": 4.6
+          },
+          {
+            "cx": 151.27,
+            "r": 4.6
+          },
+          {
+            "cx": 172.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dybas-gueterwagen",
+      "note": "Für Lasten bis 80 t, Fußboden 1.310 mm über Schienenoberkante."
+    },
+    {
+      "id": "freight-cars:sggrss-733",
+      "code": "sggrss-733",
+      "class": "Sggrss 733",
+      "aliases": [
+        "Sggrss 757",
+        "Sggrss 80′"
+      ],
+      "name": "Gelenk-Containertragwagen 80 Fuß",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'2'",
+      "lengthMm": 26700,
+      "vmaxKmh": 120,
+      "weightTonnes": 28.0,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB AG",
+        "ČD Cargo",
+        "AAE",
+        "PKP Cargo",
+        "ERMEWA"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0532,
+            0.1543
+          ],
+          [
+            0.4494,
+            0.5506
+          ],
+          [
+            0.8457,
+            0.9468
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.07,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.1375,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.4663,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.5337,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8625,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.93,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 16 43.08 L 38 43.08 L 38 44.48 L 16 44.48 Z",
+          "M 46 43.08 L 68 43.08 L 68 44.48 L 46 44.48 Z",
+          "M 76 43.08 L 98 43.08 L 98 44.48 L 76 44.48 Z",
+          "M 106 43.08 L 128 43.08 L 128 44.48 L 106 44.48 Z",
+          "M 136 43.08 L 158 43.08 L 158 44.48 L 136 44.48 Z",
+          "M 166 43.08 L 188 43.08 L 188 44.48 L 166 44.48 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 19.17,
+            "r": 3.24
+          },
+          {
+            "cx": 31.84,
+            "r": 3.24
+          },
+          {
+            "cx": 93.66,
+            "r": 3.24
+          },
+          {
+            "cx": 106.34,
+            "r": 3.24
+          },
+          {
+            "cx": 168.16,
+            "r": 3.24
+          },
+          {
+            "cx": 180.83,
+            "r": 3.24
+          }
+        ]
+      },
+      "src": "db-gueterwagen-2011",
+      "note": "Länge und Lademaß 2 × 12.250 mm nach DB Schenker. Höchstgeschwindigkeit, Leermasse und äußerer Achsstand 22.960 mm nach dem VTG-Datenblatt I71.080D, daraus die Lage der Drehgestelle."
+    },
+    {
+      "id": "freight-cars:talns-968",
+      "code": "talns-968",
+      "class": "Talns 968",
+      "aliases": [
+        "Tals 968"
+      ],
+      "name": "Schwenkdachwagen mit schlagartiger Entladung",
+      "kind": "CAR",
+      "category": "HOPPER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "vmaxKmh": 120,
+      "weightTonnes": 25.0,
+      "builtFrom": 1981,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0938,
+            0.2861
+          ],
+          [
+            0.7139,
+            0.9062
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1259,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2541,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7459,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8741,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6d482e",
+        "roof": "#5a3c26",
+        "chassis": "#2c3035",
+        "label": "Schüttgut-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 42.28 L 28 42.28 L 14 26.93 L 14 19.93 Q 100 11.93 186 19.93 L 186 26.93 L 172 42.28 L 194 42.28 L 194 45.28 L 150 45.28 L 142 47.16 L 58 47.16 L 50 45.28 Z",
+        "detailPaths": [
+          "M 14 21.93 L 186 21.93 L 186 22.53 L 14 22.53 Z",
+          "M 51.75 22.93 L 52.25 22.93 L 52.25 42.28 L 51.75 42.28 Z",
+          "M 75.75 22.93 L 76.25 22.93 L 76.25 42.28 L 75.75 42.28 Z",
+          "M 99.75 22.93 L 100.25 22.93 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 123.75 22.93 L 124.25 22.93 L 124.25 42.28 L 123.75 42.28 Z",
+          "M 147.75 22.93 L 148.25 22.93 L 148.25 42.28 L 147.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 29.67,
+            "r": 4.6
+          },
+          {
+            "cx": 53.77,
+            "r": 4.6
+          },
+          {
+            "cx": 146.23,
+            "r": 4.6
+          },
+          {
+            "cx": 170.33,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "db-cargo-gueterwagen",
+      "note": "Laderaum 71,5 m³. Baujahr der ältesten Wagen nach DB Cargo. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:pwg-pr-14",
+      "code": "pwg-pr-14",
+      "class": "Pwg Pr 14",
+      "aliases": [
+        "Pwgs Pr 14"
+      ],
+      "name": "Güterzug-Gepäckwagen, preußische Bauart",
+      "kind": "CAR",
+      "category": "BAGGAGE",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 8500,
+      "builtFrom": 1913,
+      "eras": [
+        "I",
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "K.P.E.V.",
+        "DR",
+        "DB",
+        "DRG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.2235,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7765,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 18.93 Q 100 10.93 194 18.93 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 19.93 L 114 19.93 L 114 42.28 L 86 42.28 Z",
+          "M 25.75 18.93 L 26.25 18.93 L 26.25 42.28 L 25.75 42.28 Z",
+          "M 45.75 18.93 L 46.25 18.93 L 46.25 42.28 L 45.75 42.28 Z",
+          "M 65.75 18.93 L 66.25 18.93 L 66.25 42.28 L 65.75 42.28 Z",
+          "M 133.75 18.93 L 134.25 18.93 L 134.25 42.28 L 133.75 42.28 Z",
+          "M 153.75 18.93 L 154.25 18.93 L 154.25 42.28 L 153.75 42.28 Z",
+          "M 173.75 18.93 L 174.25 18.93 L 174.25 42.28 L 173.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 48.02,
+            "r": 4.6
+          },
+          {
+            "cx": 151.98,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterzugbegleitwagen",
+      "note": "Rund 7.000 Wagen."
+    },
+    {
+      "id": "freight-cars:pwgs-41",
+      "code": "pwgs-41",
+      "class": "Pwgs 41",
+      "aliases": [
+        "Pwghs 41"
+      ],
+      "name": "Güterzug-Gepäckwagen, Kriegsbauart",
+      "kind": "CAR",
+      "category": "BAGGAGE",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 10300,
+      "builtFrom": 1941,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DRB",
+        "DB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.2087,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7913,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 18.93 Q 100 10.93 194 18.93 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 19.93 L 114 19.93 L 114 42.28 L 86 42.28 Z",
+          "M 25.75 18.93 L 26.25 18.93 L 26.25 42.28 L 25.75 42.28 Z",
+          "M 45.75 18.93 L 46.25 18.93 L 46.25 42.28 L 45.75 42.28 Z",
+          "M 65.75 18.93 L 66.25 18.93 L 66.25 42.28 L 65.75 42.28 Z",
+          "M 133.75 18.93 L 134.25 18.93 L 134.25 42.28 L 133.75 42.28 Z",
+          "M 153.75 18.93 L 154.25 18.93 L 154.25 42.28 L 153.75 42.28 Z",
+          "M 173.75 18.93 L 174.25 18.93 L 174.25 42.28 L 173.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 45.24,
+            "r": 4.6
+          },
+          {
+            "cx": 154.76,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterzugbegleitwagen",
+      "note": "700 Wagen."
+    },
+    {
+      "id": "freight-cars:sbb-db-sputnik",
+      "code": "sbb-db-sputnik",
+      "class": "SBB Db „Sputnik“",
+      "aliases": [
+        "Sputnik"
+      ],
+      "name": "Güterzug-Begleitwagen der SBB",
+      "kind": "CAR",
+      "category": "BAGGAGE",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 9240,
+      "weightTonnes": 10.0,
+      "builtFrom": 1957,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.2294,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7706,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 18.93 Q 100 10.93 194 18.93 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 19.93 L 114 19.93 L 114 42.28 L 86 42.28 Z",
+          "M 25.75 18.93 L 26.25 18.93 L 26.25 42.28 L 25.75 42.28 Z",
+          "M 45.75 18.93 L 46.25 18.93 L 46.25 42.28 L 45.75 42.28 Z",
+          "M 65.75 18.93 L 66.25 18.93 L 66.25 42.28 L 65.75 42.28 Z",
+          "M 133.75 18.93 L 134.25 18.93 L 134.25 42.28 L 133.75 42.28 Z",
+          "M 153.75 18.93 L 154.25 18.93 L 154.25 42.28 L 153.75 42.28 Z",
+          "M 173.75 18.93 L 174.25 18.93 L 174.25 42.28 L 173.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 49.13,
+            "r": 4.6
+          },
+          {
+            "cx": 150.87,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterzugbegleitwagen",
+      "note": "385 Wagen."
+    },
+    {
+      "id": "freight-cars:ibdlps-383",
+      "code": "ibdlps-383",
+      "class": "Ibdlps 383",
+      "aliases": [
+        "Tnfhs 38",
+        "Tnfs 38",
+        "Tnfhs „Berlin“"
+      ],
+      "name": "Seefisch-Kühlwagen, geschweißte Bauart",
+      "kind": "CAR",
+      "category": "BOX",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 12100,
+      "weightTonnes": 13.8,
+      "builtFrom": 1942,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DRB",
+        "DB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.22,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#a7acb0",
+        "roof": "#7b8085",
+        "chassis": "#2c3035",
+        "label": "Hellgrau · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 18.93 Q 100 10.93 194 18.93 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 19.93 L 114 19.93 L 114 42.28 L 86 42.28 Z",
+          "M 25.75 18.93 L 26.25 18.93 L 26.25 42.28 L 25.75 42.28 Z",
+          "M 45.75 18.93 L 46.25 18.93 L 46.25 42.28 L 45.75 42.28 Z",
+          "M 65.75 18.93 L 66.25 18.93 L 66.25 42.28 L 65.75 42.28 Z",
+          "M 133.75 18.93 L 134.25 18.93 L 134.25 42.28 L 133.75 42.28 Z",
+          "M 153.75 18.93 L 154.25 18.93 L 154.25 42.28 L 153.75 42.28 Z",
+          "M 173.75 18.93 L 174.25 18.93 L 174.25 42.28 L 173.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 47.36,
+            "r": 4.6
+          },
+          {
+            "cx": 152.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "mist4-kuehlwagen-2013",
+      "note": "Rund 500 Wagen, Einsatz bis 1980. Länge in der Quelle auf 0,1 m gerundet (12,1 m), Masse nach Wikipedia (Güterwagen der geschweißten Bauart). Achsstand der Darstellung ist ein Zeichenwert."
+    },
+    {
+      "id": "freight-cars:klima-schneepflug",
+      "code": "klima-schneepflug",
+      "class": "Klima-Schneepflug",
+      "aliases": [
+        "Bauart Klima"
+      ],
+      "name": "Schneepflug auf Tenderfahrgestell",
+      "kind": "CAR",
+      "category": "MAINTENANCE",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "vmaxKmh": 65,
+      "weightTonnes": 39.0,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0673,
+            0.3127
+          ],
+          [
+            0.6873,
+            0.9327
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1082,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2718,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7282,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8918,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6d482e",
+        "roof": "#5a3c26",
+        "chassis": "#2c3035",
+        "label": "Schüttgut-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 37.28 L 194 37.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 30.75 37.28 L 31.25 37.28 L 31.25 42.28 L 30.75 42.28 Z",
+          "M 53.75 37.28 L 54.25 37.28 L 54.25 42.28 L 53.75 42.28 Z",
+          "M 76.75 37.28 L 77.25 37.28 L 77.25 42.28 L 76.75 42.28 Z",
+          "M 99.75 37.28 L 100.25 37.28 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 122.75 37.28 L 123.25 37.28 L 123.25 42.28 L 122.75 42.28 Z",
+          "M 145.75 37.28 L 146.25 37.28 L 146.25 42.28 L 145.75 42.28 Z",
+          "M 168.75 37.28 L 169.25 37.28 L 169.25 42.28 L 168.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 26.34,
+            "r": 4.6
+          },
+          {
+            "cx": 57.1,
+            "r": 4.6
+          },
+          {
+            "cx": 142.9,
+            "r": 4.6
+          },
+          {
+            "cx": 173.66,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "bahnwelt-klima-844",
+      "note": "Bauart Klima, seit 1929 eingesetzt. Fahrzeug 844 mit Henschel-Aufbau von 1960 auf dem Tender einer Baureihe 39. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:k-verbandsbauart",
+      "code": "k-verbandsbauart",
+      "class": "Km A7",
+      "aliases": [
+        "K 15",
+        "K 21",
+        "Verbandsbauart A7"
+      ],
+      "name": "Klappdeckelwagen, Verbandsbauart A7",
+      "kind": "CAR",
+      "category": "HOPPER",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 6600,
+      "weightTonnes": 9.5,
+      "builtFrom": 1913,
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railways": [
+        "K.P.E.V.",
+        "DRG",
+        "DB",
+        "DR",
+        "WLE"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.2727,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7273,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 18.93 Q 100 10.93 194 18.93 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 19.93 L 114 19.93 L 114 42.28 L 86 42.28 Z",
+          "M 25.75 18.93 L 26.25 18.93 L 26.25 42.28 L 25.75 42.28 Z",
+          "M 45.75 18.93 L 46.25 18.93 L 46.25 42.28 L 45.75 42.28 Z",
+          "M 65.75 18.93 L 66.25 18.93 L 66.25 42.28 L 65.75 42.28 Z",
+          "M 133.75 18.93 L 134.25 18.93 L 134.25 42.28 L 133.75 42.28 Z",
+          "M 153.75 18.93 L 154.25 18.93 L 154.25 42.28 L 153.75 42.28 Z",
+          "M 173.75 18.93 L 174.25 18.93 L 174.25 42.28 L 173.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 57.27,
+            "r": 4.6
+          },
+          {
+            "cx": 142.73,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-verbandsbauart",
+      "note": "Mit Bremserhaus 7.300 mm, 3.300 mm Achsstand und 10,3 t. Achsstand ab 1918 3.500 mm."
+    },
+    {
+      "id": "freight-cars:oot-oldenburg",
+      "code": "oot-oldenburg",
+      "class": "OOt „Oldenburg“",
+      "aliases": [
+        "KKt „Oldenburg“",
+        "KKt 26"
+      ],
+      "name": "Großgüterwagen, Selbstentlader",
+      "kind": "CAR",
+      "category": "HOPPER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "builtFrom": 1924,
+      "eras": [
+        "II"
+      ],
+      "railways": [
+        "DRG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0726,
+            0.3074
+          ],
+          [
+            0.6926,
+            0.9274
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1117,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2683,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7317,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8883,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6d482e",
+        "roof": "#5a3c26",
+        "chassis": "#2c3035",
+        "label": "Schüttgut-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 42.28 L 22 42.28 L 10 21.93 L 10 14.93 L 190 14.93 L 190 21.93 L 178 42.28 L 194 42.28 L 194 45.28 L 154 45.28 L 146 47.16 L 54 47.16 L 46 45.28 Z",
+        "detailPaths": [
+          "M 47.75 14.93 L 48.25 14.93 L 48.25 42.28 L 47.75 42.28 Z",
+          "M 73.75 14.93 L 74.25 14.93 L 74.25 42.28 L 73.75 42.28 Z",
+          "M 99.75 14.93 L 100.25 14.93 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 125.75 14.93 L 126.25 14.93 L 126.25 42.28 L 125.75 42.28 Z",
+          "M 151.75 14.93 L 152.25 14.93 L 152.25 42.28 L 151.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 27.01,
+            "r": 4.6
+          },
+          {
+            "cx": 56.43,
+            "r": 4.6
+          },
+          {
+            "cx": 143.57,
+            "r": 4.6
+          },
+          {
+            "cx": 172.99,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-austauschbauart",
+      "note": "Verschiedene Hersteller, 9.500 bis 12.350 mm lang, 50 t Ladegewicht. Ab 1935 Gattungsbezirk Saarbrücken. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:lbgjs-598",
+      "code": "lbgjs-598",
+      "class": "Lbgjs 598",
+      "aliases": [
+        "Lgjs 598",
+        "BTmms 598",
+        "Lbs 598"
+      ],
+      "name": "Behälter- und Containertragwagen",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "builtFrom": 1966,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.22,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 8 16.88 L 99 16.88 L 99 42.28 L 8 42.28 Z",
+          "M 101 16.88 L 192 16.88 L 192 42.28 L 101 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 47.36,
+            "r": 4.6
+          },
+          {
+            "cx": 152.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "drahtkupplung-behaelter",
+      "note": "Fünf Behälterstände, auch für einen großen oder zwei kleine Container. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:om-koenigsberg",
+      "code": "om-koenigsberg",
+      "class": "Om „Königsberg“",
+      "aliases": [
+        "Om 21",
+        "Om 41"
+      ],
+      "name": "Offener Güterwagen, Austauschbauart",
+      "kind": "CAR",
+      "category": "OPEN",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 9100,
+      "builtFrom": 1927,
+      "eras": [
+        "II",
+        "III"
+      ],
+      "railways": [
+        "DRG",
+        "DB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.2527,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7473,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f3e29",
+        "roof": "#5c3423",
+        "chassis": "#2c3035",
+        "label": "O-Wagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 26.65 L 194 26.65 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 28.19 26.65 L 28.69 26.65 L 28.69 42.28 L 28.19 42.28 Z",
+          "M 48.64 26.65 L 49.14 26.65 L 49.14 42.28 L 48.64 42.28 Z",
+          "M 69.08 26.65 L 69.58 26.65 L 69.58 42.28 L 69.08 42.28 Z",
+          "M 89.53 26.65 L 90.03 26.65 L 90.03 42.28 L 89.53 42.28 Z",
+          "M 109.97 26.65 L 110.47 26.65 L 110.47 42.28 L 109.97 42.28 Z",
+          "M 130.42 26.65 L 130.92 26.65 L 130.92 42.28 L 130.42 42.28 Z",
+          "M 150.86 26.65 L 151.36 26.65 L 151.36 42.28 L 150.86 42.28 Z",
+          "M 171.31 26.65 L 171.81 26.65 L 171.81 42.28 L 171.31 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 53.52,
+            "r": 4.6
+          },
+          {
+            "cx": 146.48,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-austauschbauart",
+      "note": "Mit Handbremse 9.800 mm. Ladegewicht 20 t. Serienbau ab 1927."
+    },
+    {
+      "id": "freight-cars:gr-kassel",
+      "code": "gr-kassel",
+      "class": "Gr „Kassel“",
+      "aliases": [
+        "G 20",
+        "Gr 20"
+      ],
+      "name": "Gedeckter Güterwagen, Austauschbauart",
+      "kind": "CAR",
+      "category": "BOX",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 9100,
+      "eras": [
+        "II",
+        "III"
+      ],
+      "railways": [
+        "DRG",
+        "DB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.2527,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7473,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 18.93 Q 100 10.93 194 18.93 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 19.93 L 114 19.93 L 114 42.28 L 86 42.28 Z",
+          "M 25.75 18.93 L 26.25 18.93 L 26.25 42.28 L 25.75 42.28 Z",
+          "M 45.75 18.93 L 46.25 18.93 L 46.25 42.28 L 45.75 42.28 Z",
+          "M 65.75 18.93 L 66.25 18.93 L 66.25 42.28 L 65.75 42.28 Z",
+          "M 133.75 18.93 L 134.25 18.93 L 134.25 42.28 L 133.75 42.28 Z",
+          "M 153.75 18.93 L 154.25 18.93 L 154.25 42.28 L 153.75 42.28 Z",
+          "M 173.75 18.93 L 174.25 18.93 L 174.25 42.28 L 173.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 53.52,
+            "r": 4.6
+          },
+          {
+            "cx": 146.48,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-austauschbauart",
+      "note": "Mit Handbremse 9.800 mm. Untergestell des Om „Königsberg“."
+    },
+    {
+      "id": "freight-cars:gl-dresden",
+      "code": "gl-dresden",
+      "class": "Gl „Dresden“",
+      "aliases": [
+        "Glr „Dresden“",
+        "Gl 12",
+        "Glr 12",
+        "Gl 22",
+        "Glr 22",
+        "Glt 23"
+      ],
+      "name": "Gedeckter großräumiger Güterwagen, Austauschbauart",
+      "kind": "CAR",
+      "category": "BOX",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 12100,
+      "builtFrom": 1927,
+      "eras": [
+        "II",
+        "III"
+      ],
+      "railways": [
+        "DRG",
+        "DB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.2107,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7893,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 18.93 Q 100 10.93 194 18.93 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 19.93 L 114 19.93 L 114 42.28 L 86 42.28 Z",
+          "M 25.75 18.93 L 26.25 18.93 L 26.25 42.28 L 25.75 42.28 Z",
+          "M 45.75 18.93 L 46.25 18.93 L 46.25 42.28 L 45.75 42.28 Z",
+          "M 65.75 18.93 L 66.25 18.93 L 66.25 42.28 L 65.75 42.28 Z",
+          "M 133.75 18.93 L 134.25 18.93 L 134.25 42.28 L 133.75 42.28 Z",
+          "M 153.75 18.93 L 154.25 18.93 L 154.25 42.28 L 153.75 42.28 Z",
+          "M 173.75 18.93 L 174.25 18.93 L 174.25 42.28 L 173.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 45.62,
+            "r": 4.6
+          },
+          {
+            "cx": 154.38,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-austauschbauart",
+      "note": "Mit Handbremse 12.800 mm."
+    },
+    {
+      "id": "freight-cars:r-stuttgart",
+      "code": "r-stuttgart",
+      "class": "R „Stuttgart“",
+      "aliases": [
+        "Rr „Stuttgart“",
+        "R 20",
+        "Rr 20",
+        "R 61"
+      ],
+      "name": "Rungenwagen, Austauschbauart",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 12100,
+      "builtFrom": 1926,
+      "eras": [
+        "II",
+        "III"
+      ],
+      "railways": [
+        "DRG",
+        "DB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.2107,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7893,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 9.5 29.58 L 10.5 29.58 L 10.5 42.28 L 9.5 42.28 Z",
+          "M 32 29.58 L 33 29.58 L 33 42.28 L 32 42.28 Z",
+          "M 54.5 29.58 L 55.5 29.58 L 55.5 42.28 L 54.5 42.28 Z",
+          "M 77 29.58 L 78 29.58 L 78 42.28 L 77 42.28 Z",
+          "M 99.5 29.58 L 100.5 29.58 L 100.5 42.28 L 99.5 42.28 Z",
+          "M 122 29.58 L 123 29.58 L 123 42.28 L 122 42.28 Z",
+          "M 144.5 29.58 L 145.5 29.58 L 145.5 42.28 L 144.5 42.28 Z",
+          "M 167 29.58 L 168 29.58 L 168 42.28 L 167 42.28 Z",
+          "M 189.5 29.58 L 190.5 29.58 L 190.5 42.28 L 189.5 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 45.62,
+            "r": 4.6
+          },
+          {
+            "cx": 154.38,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-austauschbauart",
+      "note": "Untergestell des Gl „Dresden“, 22 Holzrungen. Mit Handbremse 12.800 mm."
+    },
+    {
+      "id": "freight-cars:o-nuernberg",
+      "code": "o-nuernberg",
+      "class": "O „Nürnberg“ A6",
+      "aliases": [
+        "O 11",
+        "Verbandsbauart A6"
+      ],
+      "name": "Offener Güterwagen, Verbandsbauart A6",
+      "kind": "CAR",
+      "category": "OPEN",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 6600,
+      "weightTonnes": 7.3,
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railways": [
+        "DRG",
+        "DB",
+        "K.P.E.V."
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.2727,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7273,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f3e29",
+        "roof": "#5c3423",
+        "chassis": "#2c3035",
+        "label": "O-Wagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 26.65 L 194 26.65 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 28.19 26.65 L 28.69 26.65 L 28.69 42.28 L 28.19 42.28 Z",
+          "M 48.64 26.65 L 49.14 26.65 L 49.14 42.28 L 48.64 42.28 Z",
+          "M 69.08 26.65 L 69.58 26.65 L 69.58 42.28 L 69.08 42.28 Z",
+          "M 89.53 26.65 L 90.03 26.65 L 90.03 42.28 L 89.53 42.28 Z",
+          "M 109.97 26.65 L 110.47 26.65 L 110.47 42.28 L 109.97 42.28 Z",
+          "M 130.42 26.65 L 130.92 26.65 L 130.92 42.28 L 130.42 42.28 Z",
+          "M 150.86 26.65 L 151.36 26.65 L 151.36 42.28 L 150.86 42.28 Z",
+          "M 171.31 26.65 L 171.81 26.65 L 171.81 42.28 L 171.31 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 57.27,
+            "r": 4.6
+          },
+          {
+            "cx": 142.73,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-verbandsbauart",
+      "note": "Mit Bremserhaus 7.300 mm, 3.300 mm Achsstand und 8,6 t."
+    },
+    {
+      "id": "freight-cars:ok-nuernberg",
+      "code": "ok-nuernberg",
+      "class": "Ok „Nürnberg“",
+      "aliases": [
+        "Okmm 38",
+        "F-zz 131"
+      ],
+      "name": "Kübelwagen für Koks- und Kohlekübel",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 7300,
+      "builtFrom": 1934,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DRB",
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.226,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.774,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6d482e",
+        "roof": "#5a3c26",
+        "chassis": "#2c3035",
+        "label": "Schüttgut-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 8 16.88 L 99 16.88 L 99 42.28 L 8 42.28 Z",
+          "M 101 16.88 L 192 16.88 L 192 42.28 L 101 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 48.49,
+            "r": 4.6
+          },
+          {
+            "cx": 151.51,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-geschweisste-bauart",
+      "note": "Zwei Koks- oder drei Kohlekübel, 26 t Ladegewicht."
+    },
+    {
+      "id": "freight-cars:kds-54",
+      "code": "kds-54",
+      "class": "Kds 54",
+      "aliases": [
+        "Ucs 908",
+        "Kds 56"
+      ],
+      "name": "Staubgutwagen, Druckluftentladung",
+      "kind": "CAR",
+      "category": "TANK",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 8540,
+      "vmaxKmh": 100,
+      "weightTonnes": 10.8,
+      "builtFrom": 1954,
+      "builtTo": 1964,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 4250,
+        "wheels": [
+          {
+            "pos": 0.2073,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7927,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#a7acb0",
+        "roof": "#7b8085",
+        "chassis": "#2c3035",
+        "label": "Hellgrau · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 27.4 14.49 L 172.6 14.49 A 13.4 13.4 0 0 1 172.6 41.28 L 27.4 41.28 A 13.4 13.4 0 0 1 27.4 14.49 Z M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 60 11.49 L 70 11.49 L 70 14.49 L 60 14.49 Z",
+          "M 130 11.49 L 140 11.49 L 140 14.49 L 130 14.49 Z",
+          "M 56 45.28 L 74 45.28 L 67 50.28 L 63 50.28 Z",
+          "M 126 45.28 L 144 45.28 L 137 50.28 L 133 50.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 44.96,
+            "r": 4.6
+          },
+          {
+            "cx": 155.04,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dybas-gueterwagen",
+      "note": "Mit Handbremse 9.180 mm. Leermasse 10,8 bis 12,3 t."
+    },
+    {
+      "id": "freight-cars:rens-uic",
+      "code": "rens-uic",
+      "class": "Rens",
+      "aliases": [
+        "Rens GATX 9360",
+        "Rens VTG F41.185D"
+      ],
+      "name": "Drehgestell-Flachwagen mit Klappborden und Rungen, 19,90 m",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 19900,
+      "weightTonnes": 23.6,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "AAE",
+        "GATX",
+        "VTG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0588,
+            0.1945
+          ],
+          [
+            0.8055,
+            0.9412
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.0814,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.1719,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8281,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.9186,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 38.28 L 194 38.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 9.5 14.93 L 10.5 14.93 L 10.5 38.28 L 9.5 38.28 Z",
+          "M 32 14.93 L 33 14.93 L 33 38.28 L 32 38.28 Z",
+          "M 54.5 14.93 L 55.5 14.93 L 55.5 38.28 L 54.5 38.28 Z",
+          "M 77 14.93 L 78 14.93 L 78 38.28 L 77 38.28 Z",
+          "M 99.5 14.93 L 100.5 14.93 L 100.5 38.28 L 99.5 38.28 Z",
+          "M 122 14.93 L 123 14.93 L 123 38.28 L 122 38.28 Z",
+          "M 144.5 14.93 L 145.5 14.93 L 145.5 38.28 L 144.5 38.28 Z",
+          "M 167 14.93 L 168 14.93 L 168 38.28 L 167 38.28 Z",
+          "M 189.5 14.93 L 190.5 14.93 L 190.5 38.28 L 189.5 38.28 Z",
+          "M 30.75 38.28 L 31.25 38.28 L 31.25 42.28 L 30.75 42.28 Z",
+          "M 53.75 38.28 L 54.25 38.28 L 54.25 42.28 L 53.75 42.28 Z",
+          "M 76.75 38.28 L 77.25 38.28 L 77.25 42.28 L 76.75 42.28 Z",
+          "M 99.75 38.28 L 100.25 38.28 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 122.75 38.28 L 123.25 38.28 L 123.25 42.28 L 122.75 42.28 Z",
+          "M 145.75 38.28 L 146.25 38.28 L 146.25 42.28 L 145.75 42.28 Z",
+          "M 168.75 38.28 L 169.25 38.28 L 169.25 42.28 L 168.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 21.3,
+            "r": 4.35
+          },
+          {
+            "cx": 38.31,
+            "r": 4.35
+          },
+          {
+            "cx": 161.69,
+            "r": 4.35
+          },
+          {
+            "cx": 178.7,
+            "r": 4.35
+          }
+        ]
+      },
+      "src": "gatx-wagenpark",
+      "note": "Länge, Leermasse und Ladelänge 18.500 mm nach GATX (Typ 9360). VTG nennt für den Rens F41.185D 16.660 mm äußeren Achsstand und rund 25 t."
+    },
+    {
+      "id": "freight-cars:gs-oppeln",
+      "code": "gs-oppeln",
+      "class": "Gs „Oppeln“",
+      "aliases": [
+        "Gms 30",
+        "Gs 07",
+        "Gm(rh)s 07",
+        "Hkr-t",
+        "Kurzer Oppeln"
+      ],
+      "name": "Gedeckter Güterwagen, geschweißte Bauart mit 6 m Achsstand",
+      "kind": "CAR",
+      "category": "BOX",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 9100,
+      "vmaxKmh": 90,
+      "builtFrom": 1937,
+      "builtTo": 1945,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DRG",
+        "DB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.1703,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8297,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 18.93 Q 100 10.93 194 18.93 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 19.93 L 114 19.93 L 114 42.28 L 86 42.28 Z",
+          "M 25.75 18.93 L 26.25 18.93 L 26.25 42.28 L 25.75 42.28 Z",
+          "M 45.75 18.93 L 46.25 18.93 L 46.25 42.28 L 45.75 42.28 Z",
+          "M 65.75 18.93 L 66.25 18.93 L 66.25 42.28 L 65.75 42.28 Z",
+          "M 133.75 18.93 L 134.25 18.93 L 134.25 42.28 L 133.75 42.28 Z",
+          "M 153.75 18.93 L 154.25 18.93 L 154.25 42.28 L 153.75 42.28 Z",
+          "M 173.75 18.93 L 174.25 18.93 L 174.25 42.28 L 173.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 38.02,
+            "r": 4.6
+          },
+          {
+            "cx": 161.98,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-geschweisste-bauart",
+      "note": "Rund 28.100 Wagen bis 1945, davon 6.150 mit Handbremse. Mit Heizleitung auch als Ghs „Oppeln“ bezeichnet. Der längere, bis 1937 als Glhs „Dresden“ geführte Ghs „Oppeln“ steht getrennt."
+    },
+    {
+      "id": "freight-cars:topfwagen-1928",
+      "code": "topfwagen-1928",
+      "class": "Topfwagen (1928)",
+      "aliases": [
+        "Säuretopfwagen"
+      ],
+      "name": "Topfwagen für Säuren, zwölf Steinzeuggefäße",
+      "kind": "CAR",
+      "category": "TANK",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 9500,
+      "builtFrom": 1928,
+      "eras": [
+        "II",
+        "III"
+      ],
+      "railways": [
+        "DRG",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.2632,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7368,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6d482e",
+        "roof": "#5a3c26",
+        "chassis": "#2c3035",
+        "label": "Schüttgut-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 13 20.93 Q 32 10.93 51 20.93 L 51 34.28 L 38 42.28 L 26 42.28 L 13 34.28 Z",
+          "M 58 20.93 Q 77 10.93 96 20.93 L 96 34.28 L 83 42.28 L 71 42.28 L 58 34.28 Z",
+          "M 104 20.93 Q 123 10.93 142 20.93 L 142 34.28 L 129 42.28 L 117 42.28 L 104 34.28 Z",
+          "M 149 20.93 Q 168 10.93 187 20.93 L 187 34.28 L 174 42.28 L 162 42.28 L 149 34.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 55.47,
+            "r": 4.6
+          },
+          {
+            "cx": 144.53,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-topfwagen",
+      "note": "Genietete Bauart mit Bremserhaus, 15 t Lademasse. 1928 für das Elektrochemische Werk München gebaut."
+    },
+    {
+      "id": "freight-cars:omm-37",
+      "code": "omm-37",
+      "class": "Omm 37",
+      "aliases": [
+        "E 031",
+        "Ommu „Duisburg“"
+      ],
+      "name": "Offener Güterwagen der DB",
+      "kind": "CAR",
+      "category": "OPEN",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "builtFrom": 1948,
+      "builtTo": 1952,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.22,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 26.65 L 194 26.65 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 28.19 26.65 L 28.69 26.65 L 28.69 42.28 L 28.19 42.28 Z",
+          "M 48.64 26.65 L 49.14 26.65 L 49.14 42.28 L 48.64 42.28 Z",
+          "M 69.08 26.65 L 69.58 26.65 L 69.58 42.28 L 69.08 42.28 Z",
+          "M 89.53 26.65 L 90.03 26.65 L 90.03 42.28 L 89.53 42.28 Z",
+          "M 109.97 26.65 L 110.47 26.65 L 110.47 42.28 L 109.97 42.28 Z",
+          "M 130.42 26.65 L 130.92 26.65 L 130.92 42.28 L 130.42 42.28 Z",
+          "M 150.86 26.65 L 151.36 26.65 L 151.36 42.28 L 150.86 42.28 Z",
+          "M 171.31 26.65 L 171.81 26.65 L 171.81 42.28 L 171.31 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 47.36,
+            "r": 4.6
+          },
+          {
+            "cx": 152.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-deutsche-bundesbahn",
+      "note": "Etwa 26.000 Wagen, verstärkter Nachbau des Ommu „Klagenfurt“ mit Sprengwerk. Vor 1951 trugen auch Omm 29 und Omm 39 die Bezeichnung Ommu „Duisburg“. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:omm-52",
+      "code": "omm-52",
+      "class": "Omm 52",
+      "aliases": [
+        "E 037"
+      ],
+      "name": "Offener Güterwagen der DB",
+      "kind": "CAR",
+      "category": "OPEN",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.22,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 26.65 L 194 26.65 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 28.19 26.65 L 28.69 26.65 L 28.69 42.28 L 28.19 42.28 Z",
+          "M 48.64 26.65 L 49.14 26.65 L 49.14 42.28 L 48.64 42.28 Z",
+          "M 69.08 26.65 L 69.58 26.65 L 69.58 42.28 L 69.08 42.28 Z",
+          "M 89.53 26.65 L 90.03 26.65 L 90.03 42.28 L 89.53 42.28 Z",
+          "M 109.97 26.65 L 110.47 26.65 L 110.47 42.28 L 109.97 42.28 Z",
+          "M 130.42 26.65 L 130.92 26.65 L 130.92 42.28 L 130.42 42.28 Z",
+          "M 150.86 26.65 L 151.36 26.65 L 151.36 42.28 L 150.86 42.28 Z",
+          "M 171.31 26.65 L 171.81 26.65 L 171.81 42.28 L 171.31 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 47.36,
+            "r": 4.6
+          },
+          {
+            "cx": 152.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-deutsche-bundesbahn",
+      "note": "Knapp 15.000 Wagen mit Langträgern aus Hohlprofilen, eingesetzt bis 1986. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:gmhs-53",
+      "code": "gmhs-53",
+      "class": "Gmhs 53",
+      "aliases": [
+        "Gs 204"
+      ],
+      "name": "Gedeckter Güterwagen der DB nach UIC 571-1",
+      "kind": "CAR",
+      "category": "BOX",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "builtFrom": 1953,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.22,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 18.93 Q 100 10.93 194 18.93 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 19.93 L 114 19.93 L 114 42.28 L 86 42.28 Z",
+          "M 25.75 18.93 L 26.25 18.93 L 26.25 42.28 L 25.75 42.28 Z",
+          "M 45.75 18.93 L 46.25 18.93 L 46.25 42.28 L 45.75 42.28 Z",
+          "M 65.75 18.93 L 66.25 18.93 L 66.25 42.28 L 65.75 42.28 Z",
+          "M 133.75 18.93 L 134.25 18.93 L 134.25 42.28 L 133.75 42.28 Z",
+          "M 153.75 18.93 L 154.25 18.93 L 154.25 42.28 L 153.75 42.28 Z",
+          "M 173.75 18.93 L 174.25 18.93 L 174.25 42.28 L 173.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 47.36,
+            "r": 4.6
+          },
+          {
+            "cx": 152.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-deutsche-bundesbahn",
+      "note": "Über 3.500 Wagen mit acht Lüftungsöffnungen und Aluminiumdach auf Holzverschalung. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:gmhs-55",
+      "code": "gmhs-55",
+      "class": "Gmhs 55",
+      "aliases": [
+        "Gs 206"
+      ],
+      "name": "Gedeckter Güterwagen der Eisenbahnen des Saarlandes nach UIC 571-1",
+      "kind": "CAR",
+      "category": "BOX",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.22,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 18.93 Q 100 10.93 194 18.93 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 19.93 L 114 19.93 L 114 42.28 L 86 42.28 Z",
+          "M 25.75 18.93 L 26.25 18.93 L 26.25 42.28 L 25.75 42.28 Z",
+          "M 45.75 18.93 L 46.25 18.93 L 46.25 42.28 L 45.75 42.28 Z",
+          "M 65.75 18.93 L 66.25 18.93 L 66.25 42.28 L 65.75 42.28 Z",
+          "M 133.75 18.93 L 134.25 18.93 L 134.25 42.28 L 133.75 42.28 Z",
+          "M 153.75 18.93 L 154.25 18.93 L 154.25 42.28 L 153.75 42.28 Z",
+          "M 173.75 18.93 L 174.25 18.93 L 174.25 42.28 L 173.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 47.36,
+            "r": 4.6
+          },
+          {
+            "cx": 152.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-deutsche-bundesbahn",
+      "note": "Bei der DB nach der Eingliederung des Saarlandes eingereiht. Verbretterte Wände und Stahlblechdach. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
     }
   ]
 }

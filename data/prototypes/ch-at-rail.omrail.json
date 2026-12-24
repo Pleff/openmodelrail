@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.24.2",
+  "revision": "2026.12.24.4",
   "kind": "prototype-catalog",
   "id": "ch-at-rail",
   "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
@@ -390,6 +390,36 @@
       "title": "Wikipedia – SBB RBe 4/4, Version 272825754",
       "date": "2026-12-24",
       "url": "https://de.wikipedia.org/w/index.php?oldid=272825754"
+    },
+    "wp-dr-baureihe-e-18": {
+      "type": "OTHER",
+      "title": "Wikipedia – DR-Baureihe E 18, Version 269563606",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=269563606"
+    },
+    "wp-sbb-de-6-6": {
+      "type": "OTHER",
+      "title": "Wikipedia – SBB De 6/6, Version 272933712",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=272933712"
+    },
+    "wp-oebb-2070": {
+      "type": "OTHER",
+      "title": "Wikipedia – ÖBB 2070, Version 269171323",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=269171323"
+    },
+    "wp-bboe-214": {
+      "type": "OTHER",
+      "title": "Wikipedia – BBÖ 214, Version 271316394",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271316394"
+    },
+    "wp-bls-ae-4-4": {
+      "type": "OTHER",
+      "title": "Wikipedia – BLS Ae 4/4, Version 264075602",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=264075602"
     }
   },
   "prototypes": [
@@ -957,10 +987,12 @@
         "I",
         "II",
         "III",
-        "IV"
+        "IV",
+        "VI"
       ],
       "railways": [
-        "SBB"
+        "SBB",
+        "ÖGEG"
       ],
       "appearance": {
         "bodyStyle": "CROCODILE",
@@ -4009,7 +4041,8 @@
         "I",
         "II",
         "III",
-        "IV"
+        "IV",
+        "V"
       ],
       "railways": [
         "SBB"
@@ -4270,7 +4303,8 @@
         "VI"
       ],
       "railways": [
-        "SBB"
+        "SBB",
+        "PTT"
       ],
       "appearance": {
         "bodyStyle": "CROCODILE",
@@ -10017,6 +10051,1186 @@
       },
       "src": "wp-sbb-rbe-4-4",
       "note": "Leermasse 64 t, vier Tonnen leichter als die Serie. Länge der Baureihe. Lage der Drehgestelle ist ein Zeichenwert."
+    },
+    {
+      "id": "ch-at-rail:rh-1018",
+      "code": "rh-1018",
+      "class": "ÖBB 1018 / E 18.2",
+      "aliases": [
+        "E 18.2",
+        "BBÖ 1870",
+        "1018.01 bis 08"
+      ],
+      "name": "ÖBB 1018 – österreichische Ausführung der E 18",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "1'Do1'",
+      "lengthMm": 16920,
+      "vmaxKmh": 130,
+      "powerKw": 3340,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "ÖBB",
+        "DRB"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.286,
+            "diameterMm": 1600,
+            "driven": true
+          },
+          {
+            "pos": 0.429,
+            "diameterMm": 1600,
+            "driven": true
+          },
+          {
+            "pos": 0.571,
+            "diameterMm": 1600,
+            "driven": true
+          },
+          {
+            "pos": 0.714,
+            "diameterMm": 1600,
+            "driven": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1000
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "DIAMOND"
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "ÖBB 1018 / E 18.2 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 4.3
+          },
+          {
+            "cx": 61.4,
+            "r": 6.9
+          },
+          {
+            "cx": 87.1,
+            "r": 6.9
+          },
+          {
+            "cx": 112.9,
+            "r": 6.9
+          },
+          {
+            "cx": 138.6,
+            "r": 6.9
+          },
+          {
+            "cx": 166.6,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-e-18",
+      "note": "Acht Lokomotiven von Floridsdorf, 1937 bestellt und ab 1940 geliefert. Kürzere Übersetzung, stärkere Fahrmotoren und Lüftergitter, die nicht bis zum Umlauf reichen. Länge der Baureihe E 18."
+    },
+    {
+      "id": "ch-at-rail:re-4-4-i-2",
+      "code": "re-4-4-i-2",
+      "class": "Re 4/4 I (2. Serie)",
+      "aliases": [
+        "427 bis 450",
+        "10027 bis 10050"
+      ],
+      "name": "SBB Re 4/4 I, zweite Serie",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 14900,
+      "vmaxKmh": 125,
+      "powerKw": 1900,
+      "weightTonnes": 57,
+      "builtFrom": 1949,
+      "builtTo": 1951,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.314,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.686,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1040
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "DIAMOND",
+        "bogies": [
+          [
+            0.1,
+            0.344
+          ],
+          [
+            0.656,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "Re 4/4 I (2. Serie) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 4.5
+          },
+          {
+            "cx": 66.5,
+            "r": 4.5
+          },
+          {
+            "cx": 133.5,
+            "r": 4.5
+          },
+          {
+            "cx": 166.6,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "wp-sbb-re-4-4-i",
+      "note": "Stundenleistung. Ohne elektrische Bremse und Vielfachsteuerung."
+    },
+    {
+      "id": "ch-at-rail:de-6-6",
+      "code": "de-6-6",
+      "class": "De 6/6 „Seetalkrokodil“",
+      "aliases": [
+        "Seetal-Krokodil",
+        "15301 bis 15303"
+      ],
+      "name": "SBB De 6/6 – Güterzuglokomotive der Seetalbahn",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "C'C'",
+      "lengthMm": 14000,
+      "vmaxKmh": 50,
+      "powerKw": 850,
+      "weightTonnes": 73,
+      "builtFrom": 1926,
+      "builtTo": 1926,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "VI"
+      ],
+      "railways": [
+        "SBB",
+        "OeBB"
+      ],
+      "appearance": {
+        "bodyStyle": "CROCODILE",
+        "widthMm": 2950,
+        "heightMm": 4500,
+        "pantographs": [
+          0.4,
+          0.6
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.67
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.25
+          ],
+          [
+            0.75,
+            0.91
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.269,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.409,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.591,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.731,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1040
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.439
+          ],
+          [
+            0.561,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#72777d",
+        "chassis": "#2a2e34",
+        "label": "De 6/6 „Seetalkrokodil“ · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 14 34 L 62 30 L 66 19 L 134 19 L 138 30 L 186 34 L 186 44 Z",
+        "detailPaths": [
+          "M 74 19 L 84 9 L 94 19 M 79 9 L 89 9",
+          "M 106 19 L 116 9 L 126 19 M 111 9 L 121 9",
+          "M 70 24 L 84 24 L 84 30 L 70 30 Z",
+          "M 116 24 L 130 24 L 130 30 L 116 30 Z",
+          "M 8 42 L 14 42 M 186 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 31.4,
+            "r": 4.5
+          },
+          {
+            "cx": 57.2,
+            "r": 4.5
+          },
+          {
+            "cx": 83.1,
+            "r": 4.5
+          },
+          {
+            "cx": 116.9,
+            "r": 4.5
+          },
+          {
+            "cx": 142.8,
+            "r": 4.5
+          },
+          {
+            "cx": 168.6,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "wp-sbb-de-6-6",
+      "note": "Drei Lokomotiven, Stundenleistung. Mit Stangenpuffern 14.000 mm, mit den späteren Puffern 14.060 mm lang. Mindestens ein Raddurchmesser der Darstellung ist ein nicht belegter Zeichenwert."
+    },
+    {
+      "id": "ch-at-rail:ae-8-14-11801",
+      "code": "ae-8-14-11801",
+      "class": "Ae 8/14 11801",
+      "aliases": [
+        "11801"
+      ],
+      "name": "SBB Doppellokomotive Ae 8/14 11801 mit Buchli-Antrieb",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "(1A)A1A(A1)+(1A)A1A(A1)",
+      "lengthMm": 34000,
+      "vmaxKmh": 100,
+      "powerKw": 5514,
+      "weightTonnes": 240,
+      "builtFrom": 1931,
+      "builtTo": 1931,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 3060,
+        "heightMm": 4480,
+        "frontSlope": 0.03,
+        "pantographs": [
+          0.27,
+          0.73
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.07,
+            0.12
+          ],
+          [
+            0.88,
+            0.93
+          ]
+        ],
+        "louvres": [
+          [
+            0.2,
+            0.32
+          ],
+          [
+            0.38,
+            0.5
+          ],
+          [
+            0.54,
+            0.66
+          ],
+          [
+            0.7,
+            0.8
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.182,
+            "diameterMm": 1350,
+            "driven": true
+          },
+          {
+            "pos": 0.251,
+            "diameterMm": 1350,
+            "driven": true
+          },
+          {
+            "pos": 0.303,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.355,
+            "diameterMm": 1350,
+            "driven": true
+          },
+          {
+            "pos": 0.424,
+            "diameterMm": 1350,
+            "driven": true
+          },
+          {
+            "pos": 0.476,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.524,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.576,
+            "diameterMm": 1350,
+            "driven": true
+          },
+          {
+            "pos": 0.645,
+            "diameterMm": 1350,
+            "driven": true
+          },
+          {
+            "pos": 0.697,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.749,
+            "diameterMm": 1350,
+            "driven": true
+          },
+          {
+            "pos": 0.818,
+            "diameterMm": 1350,
+            "driven": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 950
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.212
+          ],
+          [
+            0.221,
+            0.385
+          ],
+          [
+            0.394,
+            0.506
+          ],
+          [
+            0.494,
+            0.606
+          ],
+          [
+            0.615,
+            0.779
+          ],
+          [
+            0.788,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#80858a",
+        "chassis": "#2a2e34",
+        "label": "Ae 8/14 11801 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 16 21 L 184 21 L 184 44 Z",
+        "detailPaths": [
+          "M 44 21 L 56 10 L 68 21 M 50 10 L 62 10",
+          "M 132 21 L 144 10 L 156 21 M 138 10 L 150 10",
+          "M 24 26 L 40 26 L 40 32 L 24 32 Z",
+          "M 160 26 L 176 26 L 176 32 L 160 32 Z",
+          "M 52 29 L 148 29",
+          "M 10 42 L 16 42 M 184 42 L 190 42"
+        ],
+        "wheels": [
+          {
+            "cx": 39.6,
+            "r": 4.1
+          },
+          {
+            "cx": 48.2,
+            "r": 4.9
+          },
+          {
+            "cx": 59.3,
+            "r": 4.9
+          },
+          {
+            "cx": 67.9,
+            "r": 4.1
+          },
+          {
+            "cx": 76.4,
+            "r": 4.9
+          },
+          {
+            "cx": 87.5,
+            "r": 4.9
+          },
+          {
+            "cx": 96.1,
+            "r": 4.1
+          },
+          {
+            "cx": 103.9,
+            "r": 4.1
+          },
+          {
+            "cx": 112.5,
+            "r": 4.9
+          },
+          {
+            "cx": 123.6,
+            "r": 4.9
+          },
+          {
+            "cx": 132.1,
+            "r": 4.1
+          },
+          {
+            "cx": 140.7,
+            "r": 4.9
+          },
+          {
+            "cx": 151.8,
+            "r": 4.9
+          },
+          {
+            "cx": 160.4,
+            "r": 4.1
+          }
+        ]
+      },
+      "src": "wp-sbb-ae-8-14",
+      "note": "Einzelstück, Stundenleistung. Treibräder 1.610 mm, in der Darstellung stehen die Räder der 11852."
+    },
+    {
+      "id": "ch-at-rail:c-5-6-oel",
+      "code": "c-5-6-oel",
+      "class": "C 5/6 2976 (Öl)",
+      "aliases": [
+        "2976"
+      ],
+      "name": "SBB C 5/6 2976 „Elefant“ mit Ölfeuerung",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'E h4v",
+      "lengthMm": 19195,
+      "vmaxKmh": 65,
+      "powerKw": 1190,
+      "builtFrom": 1917,
+      "builtTo": 1917,
+      "eras": [
+        "III"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3105,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1900,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "NONE",
+          "domes": 3,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.62,
+          "fuel": "OIL"
+        },
+        "wheels": [
+          {
+            "pos": 0.07,
+            "diameterMm": 850,
+            "spokes": true
+          },
+          {
+            "pos": 0.176,
+            "diameterMm": 1330,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.272,
+            "diameterMm": 1330,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.368,
+            "diameterMm": 1330,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.464,
+            "diameterMm": 1330,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.56,
+            "diameterMm": 1330,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.71,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.805,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.9,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "C 5/6 2976 (Öl) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 22 L 96 22 L 96 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 24 22 L 24 14 L 30 14 L 30 22",
+          "M 18 22 L 18 39 L 34 39",
+          "M 44 22 A 5 5 0 0 1 54 22",
+          "M 64 22 A 5 5 0 0 1 74 22",
+          "M 100 19 L 116 19 L 116 28 L 100 28 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 16.5,
+            "r": 3.7
+          },
+          {
+            "cx": 36.5,
+            "r": 5.7
+          },
+          {
+            "cx": 54.6,
+            "r": 5.7
+          },
+          {
+            "cx": 72.7,
+            "r": 5.7
+          },
+          {
+            "cx": 90.8,
+            "r": 5.7
+          },
+          {
+            "cx": 109.0,
+            "r": 5.7
+          },
+          {
+            "cx": 137.3,
+            "r": 4.3
+          },
+          {
+            "cx": 155.2,
+            "r": 4.3
+          },
+          {
+            "cx": 173.1,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-sbb-c-5-6",
+      "note": "Einzelstück. Ölfeuerung ab 1953, abgestellt Ende 1962. Indizierte Leistung."
+    },
+    {
+      "id": "ch-at-rail:rh-2070",
+      "code": "rh-2070",
+      "class": "ÖBB 2070 „Hector“",
+      "aliases": [
+        "Hector",
+        "G 800 BB",
+        "2070 001 bis 090"
+      ],
+      "name": "ÖBB 2070 – dieselhydraulische Rangierlokomotive, Vossloh G 800 BB",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 14130,
+      "vmaxKmh": 100,
+      "powerKw": 745,
+      "weightTonnes": 72,
+      "builtFrom": 2000,
+      "builtTo": 2004,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 3060,
+        "heightMm": 4260,
+        "windows": [
+          [
+            0.38,
+            0.52
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.31
+          ],
+          [
+            0.61,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.321,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.679,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1000
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.351
+          ],
+          [
+            0.649,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#c4161c",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "label": "ÖBB 2070 „Hector“ · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 26 44 L 26 30 L 96 30 L 96 15 L 132 15 L 132 30 L 174 30 L 174 44 Z",
+        "detailPaths": [
+          "M 102 20 L 126 20 L 126 29 L 102 29 Z",
+          "M 20 42 L 26 42 M 174 42 L 180 42"
+        ],
+        "wheels": [
+          {
+            "cx": 45.6,
+            "r": 4.3
+          },
+          {
+            "cx": 73.7,
+            "r": 4.3
+          },
+          {
+            "cx": 126.3,
+            "r": 4.3
+          },
+          {
+            "cx": 154.4,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-oebb-2070",
+      "note": "90 Lokomotiven für die ÖBB, dazu sechs weitere für andere Betreiber."
+    },
+    {
+      "id": "ch-at-rail:bbo-214",
+      "code": "bbo-214",
+      "class": "BBÖ 214 / ÖBB 12",
+      "aliases": [
+        "BBÖ 214",
+        "DR 12.0",
+        "ÖBB 12",
+        "CFR 142"
+      ],
+      "name": "BBÖ 214, spätere ÖBB 12 – schwere Schnellzuglokomotive",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D2' h2",
+      "lengthMm": 22580,
+      "powerKw": 2162,
+      "builtFrom": 1928,
+      "builtTo": 1936,
+      "eras": [
+        "II",
+        "III"
+      ],
+      "railways": [
+        "BBÖ",
+        "DRG",
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3060,
+        "heightMm": 4550,
+        "steam": {
+          "boilerDiameterMm": 1900,
+          "boilerCenterHeightMm": 3100,
+          "windDeflectors": "WITTE",
+          "domes": 3,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.61
+        },
+        "wheels": [
+          {
+            "pos": 0.07,
+            "diameterMm": 1034,
+            "spokes": true
+          },
+          {
+            "pos": 0.157,
+            "diameterMm": 1940,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.241,
+            "diameterMm": 1940,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.325,
+            "diameterMm": 1940,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.409,
+            "diameterMm": 1940,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.496,
+            "diameterMm": 1034,
+            "spokes": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1034,
+            "spokes": true
+          },
+          {
+            "pos": 0.67,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.72,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.88,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.93,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "BBÖ 214 / ÖBB 12 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 23 L 38 23 L 38 25 L 92 25 L 92 14 L 122 14 L 122 44 Z M 126 44 L 126 22 L 184 22 L 184 44 Z",
+        "detailPaths": [
+          "M 26 23 L 26 14 L 32 14 L 32 23",
+          "M 18 23 L 20 18 H 38 V 27 H 18 Z",
+          "M 50 25 A 6 6 0 0 1 62 25",
+          "M 70 25 A 5 5 0 0 1 80 25",
+          "M 96 19 L 116 19 L 116 29 L 96 29 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 184 42 L 192 42",
+          "M 18 22 V 16 H 24 V 22"
+        ],
+        "wheels": [
+          {
+            "cx": 18.2,
+            "r": 4.4
+          },
+          {
+            "cx": 35.1,
+            "r": 6.0
+          },
+          {
+            "cx": 51.5,
+            "r": 6.0
+          },
+          {
+            "cx": 67.9,
+            "r": 6.0
+          },
+          {
+            "cx": 84.4,
+            "r": 6.0
+          },
+          {
+            "cx": 101.3,
+            "r": 4.4
+          },
+          {
+            "cx": 111.8,
+            "r": 4.4
+          },
+          {
+            "cx": 135.2,
+            "r": 4.3
+          },
+          {
+            "cx": 144.9,
+            "r": 4.3
+          },
+          {
+            "cx": 176.2,
+            "r": 4.3
+          },
+          {
+            "cx": 185.9,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-bboe-214",
+      "note": "13 Lokomotiven, indizierte Leistung. Je nach Lieferung 110 oder 120 km/h und 118 oder 123,5 t Dienstmasse. Die CFR baute 79 Lokomotiven als Reihe 142 in Lizenz."
+    },
+    {
+      "id": "ch-at-rail:bls-ae-4-4",
+      "code": "bls-ae-4-4",
+      "class": "BLS Ae 4/4 / Ae 415",
+      "aliases": [
+        "Ae 415",
+        "251 bis 258"
+      ],
+      "name": "BLS Ae 4/4 251–258, seit 1992 Ae 415",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 15600,
+      "vmaxKmh": 125,
+      "powerKw": 2940,
+      "weightTonnes": 80,
+      "builtFrom": 1944,
+      "builtTo": 1955,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "BLS"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 2950,
+        "heightMm": 4460,
+        "frontSlope": 0.04,
+        "pantographs": [
+          0.29
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.08,
+            0.15
+          ],
+          [
+            0.85,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.27,
+            0.42
+          ],
+          [
+            0.58,
+            0.73
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.303,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.697,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1250
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.333
+          ],
+          [
+            0.667,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#6b4a2f",
+        "roof": "#6e7378",
+        "chassis": "#30343a",
+        "label": "BLS Ae 4/4 / Ae 415 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 27 44 L 29 20 Q 31 18 37 18 H 163 Q 169 18 171 20 L 173 44 Z",
+        "detailPaths": [
+          "M 52 18 L 39 12 L 52 6 L 65 12 Z M 44 6 H 60",
+          "M 32 24 L 46 24 L 46 31 L 32 31 Z",
+          "M 154 24 L 168 24 L 168 31 L 154 31 Z",
+          "M 60 27 L 140 27",
+          "M 21 42 H 27 M 173 42 H 179"
+        ],
+        "wheels": [
+          {
+            "cx": 43.4,
+            "r": 5.4
+          },
+          {
+            "cx": 69.9,
+            "r": 5.4
+          },
+          {
+            "cx": 130.1,
+            "r": 5.4
+          },
+          {
+            "cx": 156.6,
+            "r": 5.4
+          }
+        ]
+      },
+      "src": "wp-bls-ae-4-4",
+      "note": "Acht Lokomotiven, Stundenleistung bei Ablieferung und Leermasse. Die 253 bis 256 wurden 1965/66 zu Doppellokomotiven Ae 8/8 umgebaut."
     }
   ]
 }

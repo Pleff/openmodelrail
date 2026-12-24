@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-36 · 24.12.2026
+
+898 Produktseiten der [Trix Produktdatenbank](https://www.trix.de/de/produkte/), jeder Artikel ist einzeln verlinkt. Technische Daten der [83 neuen Vorbilder](DQ-36.md#neue-vorbilder) aus Wikipedia mit fester Version, bei Güterwagen auch aus archivierten Seiten von dybas, dem Güterwagenkatalog von DB Schenker Rail 2011, dem Güterwagenkatalog von DB Cargo, den Seiten von GATX, einem Vortrag von MIST4, der Bahnwelt Darmstadt-Kranichstein und drahtkupplung.de.
+
 ## DQ-35 · 24.12.2026
 
 Neun Jahreskataloge PIKO N von 2018 bis 2026, Neuheiten vom 16.06.2025 und Herbstneuheiten vom 16.09.2026, [einzeln verlinkt](DQ-35.md#kataloge). Technische Daten der [34 neuen Vorbilder](DQ-35.md#neue-vorbilder) aus Wikipedia mit fester Version, beim Slmmps aus dem Datenblatt von Eiffage und beim Zacens aus dem Typenblatt von Wascosa.

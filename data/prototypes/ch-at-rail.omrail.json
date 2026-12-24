@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.24.1",
+  "revision": "2026.12.24.2",
   "kind": "prototype-catalog",
   "id": "ch-at-rail",
   "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
@@ -372,6 +372,24 @@
       "title": "Wikipedia – ÖBB 2043, Version 266620023",
       "date": "2026-12-23",
       "url": "https://de.wikipedia.org/w/index.php?oldid=266620023"
+    },
+    "wp-stadler-gtw-3-generation": {
+      "type": "OTHER",
+      "title": "Wikipedia – Stadler GTW 3. Generation, Version 264881173",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=264881173"
+    },
+    "wp-oebb-5081": {
+      "type": "OTHER",
+      "title": "Wikipedia – ÖBB 5081, Version 271983487",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271983487"
+    },
+    "wp-sbb-rbe-4-4": {
+      "type": "OTHER",
+      "title": "Wikipedia – SBB RBe 4/4, Version 272825754",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=272825754"
     }
   },
   "prototypes": [
@@ -9574,6 +9592,431 @@
       },
       "src": "wp-oebb-2043",
       "note": "Werte ab 2043.05. Die vier Vorserienlokomotiven sind 14.760 mm lang und fahren 100 km/h."
+    },
+    {
+      "id": "ch-at-rail:rabe-526-gtw3",
+      "code": "rabe-526-gtw3",
+      "class": "RABe 526 / GTW 2/6 (3. Generation)",
+      "aliases": [
+        "RABe 526"
+      ],
+      "name": "Stadler GTW 2/6 – RABe 526 von THURBO und Regionalverkehr Mittelland",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "2'Bo2'",
+      "lengthMm": 39400,
+      "vmaxKmh": 140,
+      "powerKw": 700,
+      "weightTonnes": 63,
+      "builtFrom": 2003,
+      "builtTo": 2005,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "THURBO",
+        "BLS",
+        "RM",
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0584,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.1091,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.4734,
+            "diameterMm": 860
+          },
+          {
+            "pos": 0.5266,
+            "diameterMm": 860
+          },
+          {
+            "pos": 0.8909,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.9416,
+            "diameterMm": 750
+          }
+        ],
+        "bogies": [
+          [
+            0.0431,
+            0.1244
+          ],
+          [
+            0.4581,
+            0.5419
+          ],
+          [
+            0.8756,
+            0.9569
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.084,
+            0.419
+          ],
+          [
+            0.581,
+            0.916
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.5
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#e4e6e8",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "RABe 526 / GTW 2/6 (3. Generation) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M23.5 26 H85.1 V33 H23.5 Z",
+          "M114.9 26 H176.5 V33 H114.9 Z",
+          "M89.3 20 V44 M110.7 20 V44",
+          "M96.0 20 L104.0 15 L97.0 9"
+        ],
+        "wheels": [
+          {
+            "cx": 18.7,
+            "r": 1.8
+          },
+          {
+            "cx": 28.1,
+            "r": 1.8
+          },
+          {
+            "cx": 95.1,
+            "r": 1.8
+          },
+          {
+            "cx": 104.9,
+            "r": 1.8
+          },
+          {
+            "cx": 171.9,
+            "r": 1.8
+          },
+          {
+            "cx": 181.3,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-stadler-gtw-3-generation",
+      "note": "Länge und Masse der Züge von THURBO. Die sechs Züge 526 260 bis 265 des RM, später BLS, sind 38.490 mm lang und 65 t schwer. Dauerleistung. Die dreiteiligen GTW 2/8 sind nicht gemeint. Länge des Antriebsmoduls und Lage der Drehgestelle sind Zeichenwerte."
+    },
+    {
+      "id": "ch-at-rail:rh-5081",
+      "code": "rh-5081",
+      "class": "ÖBB 5081",
+      "aliases": [
+        "5081",
+        "6581",
+        "7081"
+      ],
+      "name": "ÖBB 5081 – österreichische Ausführung des Uerdinger Schienenbusses",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "AA",
+      "lengthMm": 13950,
+      "vmaxKmh": 90,
+      "powerKw": 222,
+      "weightTonnes": 20.7,
+      "builtFrom": 1964,
+      "builtTo": 1967,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "RAILBUS",
+        "widthMm": 3000,
+        "heightMm": 3320,
+        "windows": [
+          [
+            0.08,
+            0.92
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.26,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.74,
+            "diameterMm": 900
+          }
+        ]
+      },
+      "livery": {
+        "body": "#8a2327",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "label": "ÖBB 5081 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 28 45 Q 26 24 44 21 L 156 21 Q 174 24 172 45 Z",
+        "detailPaths": [
+          "M 38 27 L 54 27 L 54 34 L 38 34 Z",
+          "M 60 27 L 76 27 L 76 34 L 60 34 Z",
+          "M 82 27 L 98 27 L 98 34 L 82 34 Z",
+          "M 104 27 L 120 27 L 120 34 L 104 34 Z",
+          "M 126 27 L 142 27 L 142 34 L 126 34 Z",
+          "M 148 27 L 162 27 L 162 34 L 148 34 Z",
+          "M 22 43 L 28 43 M 172 43 L 178 43"
+        ],
+        "wheels": [
+          {
+            "cx": 64,
+            "r": 4.5
+          },
+          {
+            "cx": 136,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "wp-oebb-5081",
+      "note": "Übersetzfenster und tiefer reichende Türen, deshalb vom VT 98 getrennt. Steuerwagen 6581, Beiwagen 7081."
+    },
+    {
+      "id": "ch-at-rail:rbe-4-4",
+      "code": "rbe-4-4",
+      "class": "SBB RBe 4/4 / RBe 540",
+      "aliases": [
+        "RBe 4/4 1407 bis 1482",
+        "RBe 540"
+      ],
+      "name": "SBB RBe 4/4 – Hochleistungstriebwagen, Serienausführung",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 23700,
+      "vmaxKmh": 125,
+      "powerKw": 1988,
+      "weightTonnes": 68,
+      "builtFrom": 1963,
+      "builtTo": 1966,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "widthMm": 2880,
+        "heightMm": 3910,
+        "frontSlope": 0.05,
+        "windows": [
+          [
+            0.06,
+            0.94
+          ]
+        ],
+        "bogies": [
+          [
+            0.12,
+            0.3
+          ],
+          [
+            0.7,
+            0.88
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.145,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.275,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.725,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.855,
+            "diameterMm": 950
+          }
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "pantographs": [
+          0.5
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#888d92",
+        "chassis": "#2c3036",
+        "label": "SBB RBe 4/4 / RBe 540 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 45 L 20 23 Q 22 20 30 20 L 170 20 Q 178 20 180 23 L 182 45 Z",
+        "detailPaths": [
+          "M 28 26 L 44 26 L 44 33 L 28 33 Z",
+          "M 52 26 L 148 26 L 148 33 L 52 33 Z",
+          "M 156 26 L 172 26 L 172 33 L 156 33 Z",
+          "M 12 43 L 18 43 M 182 43 L 188 43"
+        ],
+        "wheels": [
+          {
+            "cx": 42,
+            "r": 4.6
+          },
+          {
+            "cx": 60,
+            "r": 4.6
+          },
+          {
+            "cx": 140,
+            "r": 4.6
+          },
+          {
+            "cx": 158,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-sbb-rbe-4-4",
+      "note": "76 Serienwagen. Stundenleistung bei 80 km/h, Leermasse vor dem Umbau. Lage der Drehgestelle ist ein Zeichenwert."
+    },
+    {
+      "id": "ch-at-rail:rbe-4-4-prototyp",
+      "code": "rbe-4-4-prototyp",
+      "class": "SBB RBe 4/4 1401–1406",
+      "aliases": [
+        "RBe 4/4 1401 bis 1406"
+      ],
+      "name": "SBB RBe 4/4 – die sechs Prototypen",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 23700,
+      "vmaxKmh": 125,
+      "weightTonnes": 64,
+      "builtFrom": 1959,
+      "builtTo": 1960,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "widthMm": 2880,
+        "heightMm": 3910,
+        "frontSlope": 0.05,
+        "windows": [
+          [
+            0.06,
+            0.94
+          ]
+        ],
+        "bogies": [
+          [
+            0.12,
+            0.3
+          ],
+          [
+            0.7,
+            0.88
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.145,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.275,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.725,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.855,
+            "diameterMm": 950
+          }
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "pantographs": [
+          0.5
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#888d92",
+        "chassis": "#2c3036",
+        "label": "SBB RBe 4/4 1401–1406 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 45 L 20 23 Q 22 20 30 20 L 170 20 Q 178 20 180 23 L 182 45 Z",
+        "detailPaths": [
+          "M 28 26 L 44 26 L 44 33 L 28 33 Z",
+          "M 52 26 L 148 26 L 148 33 L 52 33 Z",
+          "M 156 26 L 172 26 L 172 33 L 156 33 Z",
+          "M 12 43 L 18 43 M 182 43 L 188 43"
+        ],
+        "wheels": [
+          {
+            "cx": 42,
+            "r": 4.6
+          },
+          {
+            "cx": 60,
+            "r": 4.6
+          },
+          {
+            "cx": 140,
+            "r": 4.6
+          },
+          {
+            "cx": 158,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-sbb-rbe-4-4",
+      "note": "Leermasse 64 t, vier Tonnen leichter als die Serie. Länge der Baureihe. Lage der Drehgestelle ist ein Zeichenwert."
     }
   ]
 }

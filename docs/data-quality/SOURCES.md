@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-35 · 24.12.2026
+
+Neun Jahreskataloge PIKO N von 2018 bis 2026, Neuheiten vom 16.06.2025 und Herbstneuheiten vom 16.09.2026, [einzeln verlinkt](DQ-35.md#kataloge). Technische Daten der [34 neuen Vorbilder](DQ-35.md#neue-vorbilder) aus Wikipedia mit fester Version, beim Slmmps aus dem Datenblatt von Eiffage und beim Zacens aus dem Typenblatt von Wascosa.
+
 ## DQ-34 · 24.12.2026
 
 Roco Neuheiten 2023 vom 10.01.2023, Fernverkehr in Europa vom 19.04.2023 und Aktuelle Modelle Herbst vom 22.08.2023. Eine Preisliste zum Gegenprüfen liegt nicht vor. Technische Daten der [elf neuen Vorbilder](DQ-34.md#neue-vorbilder) aus Wikipedia mit fester Version, beim Laabkkmms 588 aus einer archivierten Seite von dybas.

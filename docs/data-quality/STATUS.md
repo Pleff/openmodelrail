@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 24.12.2026
 
+**[DQ-35](DQ-35.md) abgeschlossen.** 372 Artikel von Piko N aus den Katalogen 2018 bis 2026. 34 Vorbilder angelegt, alle Triebfahrzeuge und Güterwagen verknüpft.
+
 **[DQ-34](DQ-34.md) abgeschlossen.** 390 Roco-Artikel aus den drei Prospekten 2023. Elf Vorbilder angelegt, alle neuen Triebfahrzeuge und drei Viertel der neuen Güterwagen verknüpft.
 
 **[DQ-33](DQ-33.md) abgeschlossen.** 91 Vorbilder für Güterwagen angelegt und 576 der 766 Güterwagen von Roco verknüpft.
@@ -20,7 +22,7 @@
 
 **[DQ-25](DQ-25.md) abgeschlossen.** Alle Vorbilder auf Dubletten geprüft, eine entfernt.
 
-**[DQ-21](DQ-21.md), [DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen.** 3.246 von 5.479 Artikeln sind mit 503 Vorbildern verknüpft. Bei den Lokomotiven sind es 2.622 von 2.634, bei Triebwagen 87 von 89 und bei Triebzügen 124 von 133. Vier Verweise bleiben ungeprüft. Alle Vorbilder haben die drei visuellen Felder. Format 0.1.0.
+**[DQ-21](DQ-21.md), [DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen.** 3.510 von 5.851 Artikeln sind mit 537 Vorbildern verknüpft. Bei den Lokomotiven sind es 2.795 von 2.807, bei Triebwagen 111 von 113 und bei Triebzügen 149 von 158. Vier Verweise bleiben ungeprüft. Alle Vorbilder haben die drei visuellen Felder. Format 0.1.0.
 
 **[DQ-DIGITAL-02](DQ-DIGITAL-02.md) abgeschlossen.** 119 Minitrix-Artikel geprüft. Von 3.619 Funktionsbelegungen haben 3.577 eine spezifische Rolle. [42 offene Belegungen](REPORT.md#digitalfunktionen) betreffen 18 Artikel.
 
@@ -32,8 +34,8 @@
 
 ## Prüfstand
 
-Validator ohne Fehler oder Warnungen. 57 Validator-, 35 Build- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33 und die elf aus DQ-34 mit dem Portalcode gerendert und angesehen.
+Validator ohne Fehler oder Warnungen. 58 Validator-, 35 Build- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34 und die 34 aus DQ-35 mit dem Portalcode gerendert und angesehen.
 
 ## Nächster Einstieg
 
-Piko N nach den [Regeln aus DQ-28](DQ-28.md#regeln) erfassen, danach Trix H0 und die Lücken bei Märklin. Die [Restliste](OPEN_ISSUES.md#dq-22-bis-dq-24) abarbeiten und für die neuen Vorbilder zweite Quellen suchen. Danach die Güterwagen der übrigen Hersteller mit den Vorbildern aus DQ-33 verknüpfen und Personenwagen nach belegten Bauarten gruppieren (Paket G). Nach jeder Datenänderung den Bericht erneut erzeugen und die Abweichung zur Baseline dokumentieren.
+Trix H0 nach den [Regeln aus DQ-28](DQ-28.md#regeln) erfassen, danach die Lücken bei Märklin. Die [Restliste](OPEN_ISSUES.md#dq-22-bis-dq-24) abarbeiten und für die neuen Vorbilder zweite Quellen suchen. Danach die Güterwagen der übrigen Hersteller mit den Vorbildern aus DQ-33 verknüpfen und Personenwagen nach belegten Bauarten gruppieren (Paket G). Nach jeder Datenänderung den Bericht erneut erzeugen und die Abweichung zur Baseline dokumentieren.

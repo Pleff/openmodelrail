@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.24.1",
+  "revision": "2026.12.24.2",
   "kind": "prototype-catalog",
   "id": "rail-plus",
   "name": "Baureihen aus den Fahrzeugkatalogen – Ergänzungen",
@@ -793,6 +793,54 @@
       "title": "Wikipedia – FS D.343, Version 267782428",
       "date": "2026-12-24",
       "url": "https://de.wikipedia.org/w/index.php?oldid=267782428"
+    },
+    "wp-stadler-gtw-4-generation": {
+      "type": "OTHER",
+      "title": "Wikipedia – Stadler GTW 4. Generation, Version 270323541",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=270323541"
+    },
+    "wp-nl-mat-54": {
+      "type": "OTHER",
+      "title": "Wikipedia – Mat '54, Version 72334720",
+      "date": "2026-12-24",
+      "url": "https://nl.wikipedia.org/w/index.php?oldid=72334720"
+    },
+    "wp-ns-baureihe-1100": {
+      "type": "OTHER",
+      "title": "Wikipedia – NS-Baureihe 1100, Version 271733761",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271733761"
+    },
+    "wp-nl-ns-2200": {
+      "type": "OTHER",
+      "title": "Wikipedia – NS 2200, Version 69703663",
+      "date": "2026-12-24",
+      "url": "https://nl.wikipedia.org/w/index.php?oldid=69703663"
+    },
+    "wp-nl-mak-de-6400": {
+      "type": "OTHER",
+      "title": "Wikipedia – MaK DE 6400, Version 71277437",
+      "date": "2026-12-24",
+      "url": "https://nl.wikipedia.org/w/index.php?oldid=71277437"
+    },
+    "wp-nl-ns-2000-diesellocomotief": {
+      "type": "OTHER",
+      "title": "Wikipedia – NS 2000 (diesellocomotief), Version 71804425",
+      "date": "2026-12-24",
+      "url": "https://nl.wikipedia.org/w/index.php?oldid=71804425"
+    },
+    "wp-fr-bb-66000": {
+      "type": "OTHER",
+      "title": "Wikipedia – BB 66000, Version 238752201",
+      "date": "2026-12-24",
+      "url": "https://fr.wikipedia.org/w/index.php?oldid=238752201"
+    },
+    "wp-sncf-bb-25500": {
+      "type": "OTHER",
+      "title": "Wikipedia – SNCF BB 25500, Version 272377157",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=272377157"
     }
   },
   "prototypes": [
@@ -1840,6 +1888,15 @@
       "lengthMm": 25500,
       "builtFrom": 1996,
       "builtTo": 2013,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB AG",
+        "SWEG",
+        "EB"
+      ],
       "appearance": {
         "bodyStyle": "RAILBUS",
         "wheels": [
@@ -2236,13 +2293,24 @@
     {
       "id": "rail-plus:ns-1100",
       "code": "ns-1100",
-      "class": "NS 1100",
+      "class": "NS 1100 (mit Vorbauten)",
       "name": "Nederlandse Spoorwegen 1100",
       "kind": "LOCO",
       "traction": "ELECTRIC",
       "axleFormula": "Bo'Bo'",
       "src": "ref-ns-1100",
       "lengthMm": 14184,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "NS"
+      ],
+      "aliases": [
+        "NS 1100"
+      ],
       "appearance": {
         "bodyStyle": "BOX",
         "wheels": [
@@ -2334,7 +2402,8 @@
             "r": 5
           }
         ]
-      }
+      },
+      "note": "Zustand nach dem Anbau der Vorbauten 1978 bis 1982. Die Ursprungsausführung mit flacher Stirn steht getrennt."
     },
     {
       "id": "rail-plus:ns-1600",
@@ -7942,7 +8011,8 @@
         "V"
       ],
       "railways": [
-        "NS"
+        "NS",
+        "ACTS"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -10388,7 +10458,21 @@
         "VI"
       ],
       "railways": [
-        "SNCF"
+        "SNCF",
+        "ACTS",
+        "STRUKTON RAIL",
+        "LANXESS",
+        "MWB",
+        "EVB",
+        "Locomotives Pool",
+        "TRAIN GROUP",
+        "MRCE",
+        "LINEAS",
+        "RBH",
+        "CAPTRAIN",
+        "IRP",
+        "Vossloh",
+        "Rail Cargo Group"
       ],
       "appearance": {
         "bodyStyle": "CENTER_CAB",
@@ -12922,11 +13006,13 @@
       "eras": [
         "III",
         "IV",
-        "V"
+        "V",
+        "VI"
       ],
       "railways": [
         "NS",
-        "SNCF"
+        "SNCF",
+        "VSM"
       ],
       "appearance": {
         "bodyStyle": "CENTER_CAB",
@@ -17855,6 +17941,1556 @@
       },
       "src": "wp-fs-d-343",
       "note": "75 Lokomotiven. Motorleistung der Fiat-Serie 1001 bis 1040, die Breda-Serie 2001 bis 2035 leistet 1.015 kW. Die Umbauten ab 2002 mit längerem Rahmen (D.449) sind nicht gemeint."
+    },
+    {
+      "id": "rail-plus:gtw4-2-6-diesel",
+      "code": "gtw4-2-6-diesel",
+      "class": "GTW 2/6 Diesel (4. Generation)",
+      "aliases": [
+        "Spurt 2/6",
+        "ODEG 646 040 bis 045"
+      ],
+      "name": "Stadler GTW 2/6 Diesel – dieselelektrischer Gelenktriebwagen der vierten Generation",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "2'Bo2'",
+      "lengthMm": 40890,
+      "vmaxKmh": 140,
+      "powerKw": 600,
+      "weightTonnes": 68,
+      "builtFrom": 2006,
+      "builtTo": 2012,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "Arriva",
+        "Veolia",
+        "ODEG"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0562,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.1052,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.4743,
+            "diameterMm": 860
+          },
+          {
+            "pos": 0.5257,
+            "diameterMm": 860
+          },
+          {
+            "pos": 0.8948,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.9438,
+            "diameterMm": 750
+          }
+        ],
+        "bogies": [
+          [
+            0.0416,
+            0.1198
+          ],
+          [
+            0.4596,
+            0.5404
+          ],
+          [
+            0.8802,
+            0.9584
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.081,
+            0.422
+          ],
+          [
+            0.578,
+            0.919
+          ]
+        ],
+        "articulated": true
+      },
+      "livery": {
+        "body": "#e8b923",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "GTW 2/6 Diesel (4. Generation) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M22.9 26 H85.6 V33 H22.9 Z",
+          "M114.4 26 H177.1 V33 H114.4 Z",
+          "M89.7 20 V44 M110.3 20 V44"
+        ],
+        "wheels": [
+          {
+            "cx": 18.3,
+            "r": 1.8
+          },
+          {
+            "cx": 27.4,
+            "r": 1.8
+          },
+          {
+            "cx": 95.3,
+            "r": 1.8
+          },
+          {
+            "cx": 104.7,
+            "r": 1.8
+          },
+          {
+            "cx": 172.6,
+            "r": 1.8
+          },
+          {
+            "cx": 181.7,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-stadler-gtw-4-generation",
+      "note": "Kurzzeitleistung. Masse der Züge von Arriva, bei Veolia 69 t. Länge des Antriebsmoduls und Lage der Drehgestelle sind Zeichenwerte."
+    },
+    {
+      "id": "rail-plus:gtw4-2-8-diesel",
+      "code": "gtw4-2-8-diesel",
+      "class": "GTW 2/8 Diesel (4. Generation)",
+      "aliases": [
+        "Spurt 2/8",
+        "Hermes 5041 bis 5049"
+      ],
+      "name": "Stadler GTW 2/8 Diesel – dieselelektrischer Gelenktriebwagen der vierten Generation",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "2'2'Bo2'",
+      "lengthMm": 55937,
+      "vmaxKmh": 140,
+      "powerKw": 600,
+      "weightTonnes": 87,
+      "builtFrom": 2006,
+      "builtTo": 2012,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "Arriva",
+        "Veolia",
+        "Breng"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0411,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.0769,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.3351,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.3709,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.6157,
+            "diameterMm": 860
+          },
+          {
+            "pos": 0.6533,
+            "diameterMm": 860
+          },
+          {
+            "pos": 0.9231,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.9589,
+            "diameterMm": 750
+          }
+        ],
+        "bogies": [
+          [
+            0.0304,
+            0.0876
+          ],
+          [
+            0.3244,
+            0.3816
+          ],
+          [
+            0.605,
+            0.664
+          ],
+          [
+            0.9124,
+            0.9696
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.059,
+            0.308
+          ],
+          [
+            0.34,
+            0.577
+          ],
+          [
+            0.692,
+            0.941
+          ]
+        ],
+        "articulated": true
+      },
+      "livery": {
+        "body": "#e8b923",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "GTW 2/8 Diesel (4. Generation) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M18.9 26 H64.7 V33 H18.9 Z",
+          "M70.6 26 H114.2 V33 H70.6 Z",
+          "M135.3 26 H181.1 V33 H135.3 Z",
+          "M67.7 20 V44 M117.2 20 V44 M132.3 20 V44"
+        ],
+        "wheels": [
+          {
+            "cx": 15.6,
+            "r": 1.8
+          },
+          {
+            "cx": 22.1,
+            "r": 1.8
+          },
+          {
+            "cx": 69.7,
+            "r": 1.8
+          },
+          {
+            "cx": 76.2,
+            "r": 1.8
+          },
+          {
+            "cx": 121.3,
+            "r": 1.8
+          },
+          {
+            "cx": 128.2,
+            "r": 1.8
+          },
+          {
+            "cx": 177.9,
+            "r": 1.8
+          },
+          {
+            "cx": 184.4,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-stadler-gtw-4-generation",
+      "note": "Kurzzeitleistung. Masse der Züge von Arriva. Die neun dreimotorigen Züge 5041 bis 5049 für „breng direct“ führt die Tabelle der Quelle bei den elektrischen, ihr Text und der niederländische Wikipedia-Artikel nennen sie dieselelektrisch. Länge des Antriebsmoduls und Lage der Drehgestelle sind Zeichenwerte."
+    },
+    {
+      "id": "rail-plus:gtw4-2-6-elektro",
+      "code": "gtw4-2-6-elektro",
+      "class": "GTW 2/6 Elektro (4. Generation)",
+      "name": "Stadler GTW 2/6 Elektro – elektrischer Gelenktriebwagen der vierten Generation",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "2'Bo2'",
+      "lengthMm": 40890,
+      "vmaxKmh": 140,
+      "powerKw": 1100,
+      "weightTonnes": 65.5,
+      "builtFrom": 2008,
+      "builtTo": 2012,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "Veolia",
+        "Arriva"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0562,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.1052,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.4743,
+            "diameterMm": 860
+          },
+          {
+            "pos": 0.5257,
+            "diameterMm": 860
+          },
+          {
+            "pos": 0.8948,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.9438,
+            "diameterMm": 750
+          }
+        ],
+        "bogies": [
+          [
+            0.0416,
+            0.1198
+          ],
+          [
+            0.4596,
+            0.5404
+          ],
+          [
+            0.8802,
+            0.9584
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.081,
+            0.422
+          ],
+          [
+            0.578,
+            0.919
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.5
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#e4e6e8",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "GTW 2/6 Elektro (4. Generation) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M22.9 26 H85.6 V33 H22.9 Z",
+          "M114.4 26 H177.1 V33 H114.4 Z",
+          "M89.7 20 V44 M110.3 20 V44",
+          "M96.0 20 L104.0 15 L97.0 9"
+        ],
+        "wheels": [
+          {
+            "cx": 18.3,
+            "r": 1.8
+          },
+          {
+            "cx": 27.4,
+            "r": 1.8
+          },
+          {
+            "cx": 95.3,
+            "r": 1.8
+          },
+          {
+            "cx": 104.7,
+            "r": 1.8
+          },
+          {
+            "cx": 172.6,
+            "r": 1.8
+          },
+          {
+            "cx": 181.7,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-stadler-gtw-4-generation",
+      "note": "Kurzzeitleistung. Masse der Züge von Veolia, bei Arriva 64 t. Länge des Antriebsmoduls und Lage der Drehgestelle sind Zeichenwerte."
+    },
+    {
+      "id": "rail-plus:gtw4-2-8-elektro",
+      "code": "gtw4-2-8-elektro",
+      "class": "GTW 2/8 Elektro (4. Generation)",
+      "aliases": [
+        "Connexxion 5037"
+      ],
+      "name": "Stadler GTW 2/8 Elektro – elektrischer Gelenktriebwagen der vierten Generation",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "2'2'Bo2'",
+      "lengthMm": 55937,
+      "vmaxKmh": 140,
+      "powerKw": 1100,
+      "weightTonnes": 82,
+      "builtFrom": 2008,
+      "builtTo": 2012,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "Arriva",
+        "Veolia",
+        "Connexxion"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0411,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.0769,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.3351,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.3709,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.6157,
+            "diameterMm": 860
+          },
+          {
+            "pos": 0.6533,
+            "diameterMm": 860
+          },
+          {
+            "pos": 0.9231,
+            "diameterMm": 750
+          },
+          {
+            "pos": 0.9589,
+            "diameterMm": 750
+          }
+        ],
+        "bogies": [
+          [
+            0.0304,
+            0.0876
+          ],
+          [
+            0.3244,
+            0.3816
+          ],
+          [
+            0.605,
+            0.664
+          ],
+          [
+            0.9124,
+            0.9696
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.059,
+            0.308
+          ],
+          [
+            0.34,
+            0.577
+          ],
+          [
+            0.692,
+            0.941
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.634
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#e4e6e8",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "GTW 2/8 Elektro (4. Generation) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M18.9 26 H64.7 V33 H18.9 Z",
+          "M70.6 26 H114.2 V33 H70.6 Z",
+          "M135.3 26 H181.1 V33 H135.3 Z",
+          "M67.7 20 V44 M117.2 20 V44 M132.3 20 V44",
+          "M120.7 20 L128.7 15 L121.7 9"
+        ],
+        "wheels": [
+          {
+            "cx": 15.6,
+            "r": 1.8
+          },
+          {
+            "cx": 22.1,
+            "r": 1.8
+          },
+          {
+            "cx": 69.7,
+            "r": 1.8
+          },
+          {
+            "cx": 76.2,
+            "r": 1.8
+          },
+          {
+            "cx": 121.3,
+            "r": 1.8
+          },
+          {
+            "cx": 128.2,
+            "r": 1.8
+          },
+          {
+            "cx": 177.9,
+            "r": 1.8
+          },
+          {
+            "cx": 184.4,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-stadler-gtw-4-generation",
+      "note": "Kurzzeitleistung. Masse der Züge von Arriva, bei Veolia 84,5 t, bei Connexxion 83 t. Länge des Antriebsmoduls und Lage der Drehgestelle sind Zeichenwerte."
+    },
+    {
+      "id": "rail-plus:ns-mat54-2",
+      "code": "ns-mat54-2",
+      "class": "NS Mat ’54, zweiteilig (ElD-2)",
+      "aliases": [
+        "Hondekop",
+        "Mat ’54",
+        "ElD-2"
+      ],
+      "name": "NS Mat ’54 „Hondekop“ – zweiteiliger Elektrotriebzug",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'2'+2'Bo'",
+      "lengthMm": 50400,
+      "vmaxKmh": 140,
+      "powerKw": 680,
+      "weightTonnes": 110,
+      "builtFrom": 1956,
+      "builtTo": 1962,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "NS"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0496,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.1091,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.3869,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.4464,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.5536,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.6131,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.8909,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.9504,
+            "diameterMm": 900
+          }
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.065,
+            0.482
+          ],
+          [
+            0.518,
+            0.935
+          ]
+        ],
+        "articulated": true,
+        "bogies": [
+          [
+            0.0377,
+            0.121
+          ],
+          [
+            0.375,
+            0.4583
+          ],
+          [
+            0.5417,
+            0.625
+          ],
+          [
+            0.879,
+            0.9623
+          ]
+        ],
+        "pantographs": [
+          0.159,
+          0.841
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "NS Mat ’54, zweiteilig (ElD-2) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M20.0 26 H96.7 V33 H20.0 Z",
+          "M103.3 26 H180.0 V33 H103.3 Z",
+          "M100.0 20 V44",
+          "M33.3 20 L41.3 15 L34.3 9",
+          "M158.7 20 L166.7 15 L159.7 9"
+        ],
+        "wheels": [
+          {
+            "cx": 17.1,
+            "r": 1.8
+          },
+          {
+            "cx": 28.1,
+            "r": 1.8
+          },
+          {
+            "cx": 79.2,
+            "r": 1.8
+          },
+          {
+            "cx": 90.1,
+            "r": 1.8
+          },
+          {
+            "cx": 109.9,
+            "r": 1.8
+          },
+          {
+            "cx": 120.8,
+            "r": 1.8
+          },
+          {
+            "cx": 171.9,
+            "r": 1.8
+          },
+          {
+            "cx": 182.9,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-nl-mat-54",
+      "note": "68 Züge der Pläne F, G, M und Q, alle Werte für den zweiteiligen Zug. Die vierteiligen Züge sind 98,6 m lang. Raddurchmesser und Lage der Drehgestelle sind Zeichenwerte."
+    },
+    {
+      "id": "rail-plus:ns-mat57",
+      "code": "ns-mat57",
+      "class": "NS/SNCB Mat ’57 „Benelux“",
+      "aliases": [
+        "Mat ’57",
+        "Benelux-Hondekop",
+        "NS 1201 bis 1208 (Benelux)"
+      ],
+      "name": "NS/SNCB Mat ’57 – Zweisystem-Triebzug Amsterdam–Brüssel",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'2'+2'Bo'",
+      "lengthMm": 50400,
+      "vmaxKmh": 140,
+      "powerKw": 680,
+      "weightTonnes": 115,
+      "builtFrom": 1957,
+      "builtTo": 1957,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "NS",
+        "SNCB"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0496,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.1091,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.3869,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.4464,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.5536,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.6131,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.8909,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.9504,
+            "diameterMm": 900
+          }
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.065,
+            0.482
+          ],
+          [
+            0.518,
+            0.935
+          ]
+        ],
+        "articulated": true,
+        "bogies": [
+          [
+            0.0377,
+            0.121
+          ],
+          [
+            0.375,
+            0.4583
+          ],
+          [
+            0.5417,
+            0.625
+          ],
+          [
+            0.879,
+            0.9623
+          ]
+        ],
+        "pantographs": [
+          0.159,
+          0.841
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#2f5d8a",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "NS/SNCB Mat ’57 „Benelux“ · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M20.0 26 H96.7 V33 H20.0 Z",
+          "M103.3 26 H180.0 V33 H103.3 Z",
+          "M100.0 20 V44",
+          "M33.3 20 L41.3 15 L34.3 9",
+          "M158.7 20 L166.7 15 L159.7 9"
+        ],
+        "wheels": [
+          {
+            "cx": 17.1,
+            "r": 1.8
+          },
+          {
+            "cx": 28.1,
+            "r": 1.8
+          },
+          {
+            "cx": 79.2,
+            "r": 1.8
+          },
+          {
+            "cx": 90.1,
+            "r": 1.8
+          },
+          {
+            "cx": 109.9,
+            "r": 1.8
+          },
+          {
+            "cx": 120.8,
+            "r": 1.8
+          },
+          {
+            "cx": 171.9,
+            "r": 1.8
+          },
+          {
+            "cx": 182.9,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-nl-mat-54",
+      "note": "Zwölf Züge für 1,5 und 3 kV, äußerlich fast gleich dem Mat ’54, technisch eigenständig. Alle Werte für den zweiteiligen Zug. Raddurchmesser und Lage der Drehgestelle sind Zeichenwerte."
+    },
+    {
+      "id": "rail-plus:ns-1100-ursprung",
+      "code": "ns-1100-ursprung",
+      "class": "NS 1100 (ohne Vorbauten)",
+      "name": "NS 1100 – Ursprungsausführung mit flacher Stirn",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 12984,
+      "vmaxKmh": 126,
+      "powerKw": 2030,
+      "weightTonnes": 80,
+      "builtFrom": 1950,
+      "builtTo": 1956,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "NS"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.338,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.662,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1250
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "DIAMOND",
+        "bogies": [
+          [
+            0.1,
+            0.368
+          ],
+          [
+            0.632,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#2f5d8a",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "NS 1100 (ohne Vorbauten) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 5.4
+          },
+          {
+            "cx": 70.8,
+            "r": 5.4
+          },
+          {
+            "cx": 129.2,
+            "r": 5.4
+          },
+          {
+            "cx": 166.6,
+            "r": 5.4
+          }
+        ]
+      },
+      "src": "wp-ns-baureihe-1100",
+      "note": "Zustand vor dem Anbau der Vorbauten ab 1978. Die Museumslokomotive 1125, zeitweise als 1122 beschildert, wurde 1989 in diesen Zustand zurückversetzt."
+    },
+    {
+      "id": "rail-plus:ns-2200",
+      "code": "ns-2200",
+      "class": "NS 2200",
+      "aliases": [
+        "2201 bis 2350",
+        "NMBS 76"
+      ],
+      "name": "NS 2200 – dieselelektrische Lokomotive nach amerikanischem Entwurf",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 14010,
+      "vmaxKmh": 100,
+      "powerKw": 662,
+      "weightTonnes": 72,
+      "builtFrom": 1955,
+      "builtTo": 1958,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "NS",
+        "NS CARGO",
+        "STRUKTON RAIL",
+        "STAR"
+      ],
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 3060,
+        "heightMm": 4260,
+        "windows": [
+          [
+            0.38,
+            0.52
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.31
+          ],
+          [
+            0.61,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.323,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.677,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 950
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.353
+          ],
+          [
+            0.647,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#7a3b2a",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "label": "NS 2200 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 26 44 L 26 30 L 96 30 L 96 15 L 132 15 L 132 30 L 174 30 L 174 44 Z",
+        "detailPaths": [
+          "M 102 20 L 126 20 L 126 29 L 102 29 Z",
+          "M 20 42 L 26 42 M 174 42 L 180 42"
+        ],
+        "wheels": [
+          {
+            "cx": 45.6,
+            "r": 4.1
+          },
+          {
+            "cx": 73.9,
+            "r": 4.1
+          },
+          {
+            "cx": 126.1,
+            "r": 4.1
+          },
+          {
+            "cx": 154.4,
+            "r": 4.1
+          }
+        ]
+      },
+      "src": "wp-nl-ns-2200",
+      "note": "150 Lokomotiven, anfangs 106 km/h."
+    },
+    {
+      "id": "rail-plus:mak-de-6400",
+      "code": "mak-de-6400",
+      "class": "NS 6400 / MaK DE 6400",
+      "aliases": [
+        "NS 6400",
+        "6401 bis 6520",
+        "BR 264"
+      ],
+      "name": "MaK DE 6400 – NS 6400",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 14400,
+      "vmaxKmh": 120,
+      "weightTonnes": 82,
+      "builtFrom": 1988,
+      "builtTo": 1995,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "NS",
+        "Railion Nederland"
+      ],
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 3060,
+        "heightMm": 4260,
+        "windows": [
+          [
+            0.38,
+            0.52
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.31
+          ],
+          [
+            0.61,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.318,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.682,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1000
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.348
+          ],
+          [
+            0.652,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#e8b923",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "label": "NS 6400 / MaK DE 6400 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 26 44 L 26 30 L 96 30 L 96 15 L 132 15 L 132 30 L 174 30 L 174 44 Z",
+        "detailPaths": [
+          "M 102 20 L 126 20 L 126 29 L 102 29 Z",
+          "M 20 42 L 26 42 M 174 42 L 180 42"
+        ],
+        "wheels": [
+          {
+            "cx": 45.6,
+            "r": 4.3
+          },
+          {
+            "cx": 73.2,
+            "r": 4.3
+          },
+          {
+            "cx": 126.8,
+            "r": 4.3
+          },
+          {
+            "cx": 154.4,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-nl-mak-de-6400",
+      "note": "120 Lokomotiven, mit Crashpuffern 14.490 mm lang. Dieselmotor MTU 12V 396, Leistung am Rad 1.000 kW."
+    },
+    {
+      "id": "rail-plus:whitcomb-65-de-19a",
+      "code": "whitcomb-65-de-19a",
+      "class": "Whitcomb 65-DE-19A",
+      "aliases": [
+        "NS 2000",
+        "NS 601 bis 620"
+      ],
+      "name": "Whitcomb 65-DE-19A – Mittelführerhauslokomotive der US-Armee, spätere NS 600/2000",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 13100,
+      "vmaxKmh": 75,
+      "weightTonnes": 63,
+      "builtFrom": 1943,
+      "builtTo": 1944,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "USATC",
+        "NS",
+        "ACL",
+        "LNE"
+      ],
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 2590,
+        "heightMm": 3860,
+        "windows": [
+          [
+            0.38,
+            0.52
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.31
+          ],
+          [
+            0.61,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.346,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.654,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1000
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.376
+          ],
+          [
+            0.624,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "label": "Whitcomb 65-DE-19A · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 26 44 L 26 30 L 96 30 L 96 15 L 132 15 L 132 30 L 174 30 L 174 44 Z",
+        "detailPaths": [
+          "M 102 20 L 126 20 L 126 29 L 102 29 Z",
+          "M 20 42 L 26 42 M 174 42 L 180 42"
+        ],
+        "wheels": [
+          {
+            "cx": 45.6,
+            "r": 4.3
+          },
+          {
+            "cx": 77.3,
+            "r": 4.3
+          },
+          {
+            "cx": 122.7,
+            "r": 4.3
+          },
+          {
+            "cx": 154.4,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-nl-ns-2000-diesellocomotief",
+      "note": "Werte der NS-Lokomotiven, Leistung dort mit 600 PS angegeben. Bauzeit nach dem englischen Wikipedia-Artikel zum Hersteller. Raddurchmesser ist ein Zeichenwert."
+    },
+    {
+      "id": "rail-plus:bb-66000",
+      "code": "bb-66000",
+      "class": "SNCF BB 66000",
+      "aliases": [
+        "040 DG",
+        "BB 66001 bis 66318"
+      ],
+      "name": "SNCF BB 66000 – dieselelektrische Mehrzwecklokomotive",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 14890,
+      "vmaxKmh": 120,
+      "powerKw": 830,
+      "weightTonnes": 68,
+      "builtFrom": 1960,
+      "builtTo": 1968,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SNCF"
+      ],
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 2980,
+        "heightMm": 4260,
+        "windows": [
+          [
+            0.38,
+            0.52
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.31
+          ],
+          [
+            0.61,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.311,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.689,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1100
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.341
+          ],
+          [
+            0.659,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#2b4a7d",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "label": "SNCF BB 66000 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 26 44 L 26 30 L 96 30 L 96 15 L 132 15 L 132 30 L 174 30 L 174 44 Z",
+        "detailPaths": [
+          "M 102 20 L 126 20 L 126 29 L 102 29 Z",
+          "M 20 42 L 26 42 M 174 42 L 180 42"
+        ],
+        "wheels": [
+          {
+            "cx": 45.6,
+            "r": 4.7
+          },
+          {
+            "cx": 72.3,
+            "r": 4.7
+          },
+          {
+            "cx": 127.7,
+            "r": 4.7
+          },
+          {
+            "cx": 154.4,
+            "r": 4.7
+          }
+        ]
+      },
+      "src": "wp-fr-bb-66000",
+      "note": "318 Lokomotiven. Die daraus entwickelten Reihen 66400, 66600, 66700, 69200 und 69400 sind nicht gemeint. Mindestens ein Raddurchmesser der Darstellung ist ein nicht belegter Zeichenwert."
+    },
+    {
+      "id": "rail-plus:bb-25500-lang",
+      "code": "bb-25500-lang",
+      "class": "SNCF BB 25500 (lange Führerstände)",
+      "aliases": [
+        "BB 25588 bis 25694"
+      ],
+      "name": "SNCF BB 25588 bis 25694 – Zweisystemlokomotive mit langen Führerständen",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "B'B'",
+      "lengthMm": 15570,
+      "vmaxKmh": 140,
+      "powerKw": 2940,
+      "weightTonnes": 80,
+      "builtTo": 1976,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SNCF"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.303,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.697,
+            "diameterMm": 1100
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1100
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "bogies": [
+          [
+            0.1,
+            0.333
+          ],
+          [
+            0.667,
+            0.9
+          ]
+        ],
+        "widthMm": 3030,
+        "heightMm": 4280
+      },
+      "livery": {
+        "body": "#7b8288",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "SNCF BB 25500 (lange Führerstände) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 4.7
+          },
+          {
+            "cx": 64.6,
+            "r": 4.7
+          },
+          {
+            "cx": 135.4,
+            "r": 4.7
+          },
+          {
+            "cx": 166.6,
+            "r": 4.7
+          }
+        ]
+      },
+      "src": "wp-sncf-bb-25500",
+      "note": "90 km/h in der Güterzug-, 140 km/h in der Reisezugübersetzung. Die Lokomotiven mit kurzen Führerständen sind 14,70 oder 14,94 m lang."
     }
   ],
   "note": "Die Darstellungen sind schematisch. Radmaße, Positionen, Proportionen und Grundfarben in appearance, silhouette und livery sind teilweise aus verwandten Bauarten abgeleitet. Technische Maße nur anhand der jeweiligen Vorbildquelle verwenden."

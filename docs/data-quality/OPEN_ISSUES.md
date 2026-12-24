@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-35
+
+[DQ-35 abgeschlossen](DQ-35.md). Offen bleiben 21 Artikel mit [widersprüchlicher Länge](DQ-35.md#längen-mit-widerspruch), die [nur im Shop geführten Modelle](DQ-35.md#restliste), zweite Quellen für die 34 neuen Vorbilder und [einzelne Angaben](DQ-35.md#offene-angaben) wie Betriebsnummern.
+
 ## DQ-34
 
 [DQ-34 abgeschlossen](DQ-34.md). Offen bleiben die [Restliste](DQ-34.md#restliste) mit sechs Artikeln und 29 Wagen ohne Vorbild, zweite Quellen für die elf neuen Vorbilder und [einzelne Angaben](DQ-34.md#offene-angaben) wie Betriebsnummern und die Länge von drei Güterwagen-Vorbildern.

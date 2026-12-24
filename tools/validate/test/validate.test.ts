@@ -3293,7 +3293,7 @@ test("DQ-28: every traction unit has a prototype unless it is a documented excep
   // Unpowered intermediate cars of ICE 1 and RAm TEE follow with the coaches
   const cars = new Set("744202 744302 744502 7760013 7760014 12123 16941 15878 15941 12338".split(" "));
   const seen = new Set<string>();
-  for (const name of ["h0-maerklin", "h0-roco", "h0-roco-ac", "n-fleischmann", "n-minitrix"]) {
+  for (const name of ["h0-maerklin", "h0-roco", "h0-roco-ac", "n-fleischmann", "n-minitrix", "n-piko"]) {
     for (const a of read("vehicles", name).articles) {
       const missing = !a.prototypeRef && (a.units ?? []).some((u: any) =>
         !u.prototypeRef && (u.kind !== "CAR") && u.traction !== "NONE");
@@ -3475,7 +3475,7 @@ test("turnout-drive and reverse-loop schema and semantic cross-checks", () => {
   assert.deepEqual(validateDocumentSchema(ajv, rlDoc, "rl.omrail.json"), []);
 });
 
-test("DQ-33: every Roco freight wagon has a prototype unless it is a documented exception", () => {
+test("DQ-33: every Roco and Piko freight wagon has a prototype unless it is a documented exception", () => {
   const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
   const prototypes = new Map<string, any>(read("prototypes", "freight-cars").prototypes.map((p: any) => [p.id, p]));
@@ -3490,10 +3490,12 @@ test("DQ-33: every Roco freight wagon has a prototype unless it is a documented 
     "6600265 6600266 6600269 6600276 6600280 6600283 6600287 6600302 6600309 6600328 6600345 " +
     "6600347 6600350 6600358 6600367 6600372 6600378 6600379 6600382 6600383 6600384 6600387 " +
     "6600392 6600395 6600420 6600422 6600423 6600428 6600433 6600438 6600465 6600467 6600469 " +
-    "6600474 6600484 6640001 6640002 6640003 6640004 6640005 6640007 6640008 6640009").split(" "));
+    "6600474 6600484 6640001 6640002 6640003 6640004 6640005 6640007 6640008 6640009 " +
+    // SBB work train made of former coaches, see DQ-35
+    "94346").split(" "));
   const seen = new Set<string>();
   const used = new Set<string>();
-  for (const name of ["h0-roco", "h0-roco-ac"]) {
+  for (const [name, scale] of [["h0-roco", 87], ["h0-roco-ac", 87], ["n-piko", 160]] as const) {
     for (const a of read("vehicles", name).articles) {
       for (const u of a.units ?? []) {
         if (u.kind !== "CAR" || !freight.has(u.category)) continue;
@@ -3507,11 +3509,50 @@ test("DQ-33: every Roco freight wagon has a prototype unless it is a documented 
         used.add(p.id);
         // Wagons with a brake platform are up to 0.7 m longer than the documented base length
         if (u.lengthMm && p.lengthMm) {
-          assert.ok(Math.abs(u.lengthMm * 87 / p.lengthMm - 1) < 0.09, `${a.article} ${u.lengthMm} mm / ${p.id}`);
+          assert.ok(Math.abs(u.lengthMm * scale / p.lengthMm - 1) < 0.09, `${a.article} ${u.lengthMm} mm / ${p.id}`);
         }
       }
     }
   }
   assert.deepEqual([...open].filter(n => !seen.has(n)), []);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
+});
+
+test("DQ-35: Piko N models match the documented size of their prototypes", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  const catalog = read("vehicles", "n-piko");
+  const byArticle = new Map<string, any>(catalog.articles.map((a: any) => [a.article, a]));
+  assert.equal(catalog.articles.length, 372);
+  const conflicting: string[] = [];
+  // Catalog lengths that differ from the prototype by 3 to 5 %, see DQ-35
+  const off = new Set("40222 40228 40235 40540 40541 40542 40543 40544 40545".split(" "));
+  for (const a of catalog.articles) {
+    // Printed lengths that contradict each other, the lettering of the model or the prototype
+    if (a.certainty === "CONFLICTING") conflicting.push(a.article);
+    else for (const [ref, length] of [[a.prototypeRef, a.setLengthMm], ...a.units.map((u: any) => [u.prototypeRef, u.lengthMm])]) {
+      const p = prototypes.get(ref);
+      if (!p?.lengthMm || !length) continue;
+      const deviation = Math.abs(length * 160 / p.lengthMm - 1);
+      assert.ok(deviation < (off.has(a.article) ? 0.05 : 0.03), `${a.article} ${length} mm / ${ref}`);
+      assert.equal(off.has(a.article), deviation >= 0.03, a.article);
+    }
+    for (const u of a.units) {
+      const p = prototypes.get(u.prototypeRef ?? a.prototypeRef);
+      if (!p) continue;
+      for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.article} ${r} / ${p.id}`);
+      for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.article} ${e} / ${p.id}`);
+    }
+  }
+  assert.deepEqual(conflicting, ("40274 40370 40371 40374 40375 40378 40379 40710 40711 40712 40713 40714 40715 " +
+    "40716 40717 40718 40719 40900 40901 40906 94147").split(" "));
+  // NS 1100 before and after the rebuild with crash noses
+  assert.equal(byArticle.get("40370").units[0].prototypeRef, "rail-plus:ns-1100-ursprung");
+  assert.equal(byArticle.get("40372").units[0].prototypeRef, "rail-plus:ns-1100");
+  const maerklin = read("vehicles", "h0-maerklin").articles;
+  for (const n of ["30130", "30131", "38110", "38111"]) {
+    assert.equal(maerklin.find((a: any) => a.article === n).units[0].prototypeRef, "rail-plus:ns-1100-ursprung", n);
+  }
 });

@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-35 · 24.12.2026
+
+[Piko N, Kataloge 2018 bis 2026](DQ-35.md). 372 Artikel im neuen Katalog `n-piko`, 34 fehlende Vorbilder angelegt, alle 237 Artikel mit Triebfahrzeug und alle 27 Güterwagen verknüpft. Vier Märklin-Loks auf die NS 1100 ohne Vorbauten umgestellt. 5.851 Artikel, 3.510 mit Verweis, 537 Vorbilder.
+
 ## DQ-34 · 24.12.2026
 
 [Roco-Prospekte 2023](DQ-34.md). 390 Artikel aus drei Prospekten ergänzt, elf fehlende Vorbilder angelegt, alle 276 neuen Triebfahrzeuge und 86 der 115 neuen Güterwagen und Sonderfahrzeuge verknüpft. Ein Fall aus DQ-33 gelöst, sechs Artikel zurückgestellt. 5.479 Artikel, 3.246 mit Verweis, 503 Vorbilder.

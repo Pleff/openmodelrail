@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.24.1",
+  "revision": "2026.12.24.2",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -824,6 +824,60 @@
       "title": "Wikipedia – DR 18 201, Version 267461160",
       "date": "2026-12-23",
       "url": "https://de.wikipedia.org/w/index.php?oldid=267461160"
+    },
+    "wp-db-baureihe-82": {
+      "type": "OTHER",
+      "title": "Wikipedia – DB-Baureihe 82, Version 261216961",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=261216961"
+    },
+    "wp-dr-baureihe-e-18": {
+      "type": "OTHER",
+      "title": "Wikipedia – DR-Baureihe E 18, Version 269563606",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=269563606"
+    },
+    "wp-dr-baureihe-e-91": {
+      "type": "OTHER",
+      "title": "Wikipedia – DR-Baureihe E 91, Version 273018464",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=273018464"
+    },
+    "wp-dr-baureihe-e-32": {
+      "type": "OTHER",
+      "title": "Wikipedia – DR-Baureihe E 32, Version 265194905",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=265194905"
+    },
+    "wp-siemens-es64f": {
+      "type": "OTHER",
+      "title": "Wikipedia – Siemens ES64F, Version 270557426",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=270557426"
+    },
+    "wp-bombardier-talent-2": {
+      "type": "OTHER",
+      "title": "Wikipedia – Bombardier Talent 2, Version 271751029",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271751029"
+    },
+    "wp-alstom-coradia-continental": {
+      "type": "OTHER",
+      "title": "Wikipedia – Alstom Coradia Continental, Version 273263228",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=273263228"
+    },
+    "wp-db-baureihe-vt-24": {
+      "type": "OTHER",
+      "title": "Wikipedia – DB-Baureihe VT 24, Version 272693764",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=272693764"
+    },
+    "wp-stadler-gtw-1-generation": {
+      "type": "OTHER",
+      "title": "Wikipedia – Stadler GTW 1. Generation, Version 270608229",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=270608229"
     }
   },
   "prototypes": [
@@ -4550,7 +4604,8 @@
       ],
       "railways": [
         "DB",
-        "DB AG"
+        "DB AG",
+        "DB Cargo"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -4903,7 +4958,9 @@
       ],
       "railways": [
         "DB",
-        "RTS"
+        "RTS",
+        "EGP",
+        "BEG"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -9239,7 +9296,8 @@
         "V"
       ],
       "railways": [
-        "DB"
+        "DB",
+        "DB AG"
       ],
       "appearance": {
         "bodyStyle": "RAILBUS",
@@ -20401,7 +20459,9 @@
         "SBB",
         "BLS",
         "BLS Cargo",
-        "SNCF"
+        "SNCF",
+        "MRCE",
+        "Alpha Trains"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -27996,6 +28056,2506 @@
       },
       "src": "wp-dr-baureihe-95",
       "note": "45 Lokomotiven. Indizierte Leistung 1.620 PS, Dienstmasse bei vollen Vorräten. Ab 1970 führte die DR die Lokomotiven mit Kohlefeuerung als 95.10. Die ab 1966 auf Ölfeuerung umgebauten Maschinen (95.00) sind getrennt erfasst."
+    },
+    {
+      "id": "de-rail:br-82",
+      "code": "br-82",
+      "class": "BR 82",
+      "aliases": [
+        "DB 82",
+        "BR 082",
+        "082"
+      ],
+      "name": "DB BR 82 – fünffach gekuppelte Neubau-Tenderlokomotive",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "E h2t",
+      "lengthMm": 14080,
+      "vmaxKmh": 70,
+      "powerKw": 949,
+      "weightTonnes": 91.8,
+      "builtFrom": 1950,
+      "builtTo": 1955,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "widthMm": 3000,
+        "heightMm": 4180,
+        "steam": {
+          "boilerDiameterMm": 1450,
+          "boilerCenterHeightMm": 2550,
+          "windDeflectors": "NONE",
+          "domes": 2,
+          "tenderStyle": "NONE",
+          "locoFraction": 1
+        },
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.315,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.5,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.685,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1400,
+            "spokes": true,
+            "driven": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "BR 82 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 44 44 L 48 25 L 114 25 L 114 15 L 148 15 L 148 44 Z",
+        "detailPaths": [
+          "M 58 25 L 58 16 L 64 16 L 64 25",
+          "M 84 25 A 5 5 0 0 1 94 25",
+          "M 120 20 L 140 20 L 140 28 L 120 28 Z",
+          "M 38 42 L 44 42 M 148 42 L 154 42"
+        ],
+        "wheels": [
+          {
+            "cx": 56.2,
+            "r": 6.0
+          },
+          {
+            "cx": 76.8,
+            "r": 6.0
+          },
+          {
+            "cx": 97.3,
+            "r": 6.0
+          },
+          {
+            "cx": 117.8,
+            "r": 6.0
+          },
+          {
+            "cx": 138.4,
+            "r": 6.0
+          }
+        ]
+      },
+      "src": "wp-db-baureihe-82",
+      "note": "41 Lokomotiven, indizierte Leistung. 82 013 bis 022 hatten einen Oberflächenvorwärmer, die übrigen erhielten einen Mischvorwärmer."
+    },
+    {
+      "id": "de-rail:e-18",
+      "code": "e-18",
+      "class": "E 18 / DB 118",
+      "aliases": [
+        "E 18",
+        "DB 118",
+        "DR 218 (ex E 18)",
+        "ÖBB 1118"
+      ],
+      "name": "Schnellzug-Elektrolokomotive E 18, spätere DB 118, DR 218 und ÖBB 1118",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "1'Do1'",
+      "lengthMm": 16920,
+      "vmaxKmh": 150,
+      "powerKw": 2840,
+      "weightTonnes": 108.5,
+      "builtFrom": 1935,
+      "builtTo": 1955,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DRG",
+        "DB",
+        "DR",
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.286,
+            "diameterMm": 1600,
+            "driven": true
+          },
+          {
+            "pos": 0.429,
+            "diameterMm": 1600,
+            "driven": true
+          },
+          {
+            "pos": 0.571,
+            "diameterMm": 1600,
+            "driven": true
+          },
+          {
+            "pos": 0.714,
+            "diameterMm": 1600,
+            "driven": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1000
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "DIAMOND"
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "E 18 / DB 118 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 4.3
+          },
+          {
+            "cx": 61.4,
+            "r": 6.9
+          },
+          {
+            "cx": 87.1,
+            "r": 6.9
+          },
+          {
+            "cx": 112.9,
+            "r": 6.9
+          },
+          {
+            "cx": 138.6,
+            "r": 6.9
+          },
+          {
+            "cx": 166.6,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-e-18",
+      "note": "53 Lokomotiven bis 1939, zwei Nachbauten 1954/55. Die E 18 42 blieb als 1118.01 bei der ÖBB. Die acht österreichischen E 18.2 (Reihe 1018) haben geänderte Umlaufbleche, Fahrmotoren und Höchstgeschwindigkeit und sind nicht gemeint."
+    },
+    {
+      "id": "de-rail:e-91-9",
+      "code": "e-91-9",
+      "class": "E 91.9 / DB 191",
+      "aliases": [
+        "E 91 95 bis 106",
+        "DB 191 097 bis 102"
+      ],
+      "name": "Schwere Güterzug-Elektrolokomotive E 91.9, Nachbau der E 91 von 1929",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "C'C'",
+      "lengthMm": 17300,
+      "vmaxKmh": 55,
+      "powerKw": 1660,
+      "weightTonnes": 116.4,
+      "builtFrom": 1929,
+      "builtTo": 1929,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DRG",
+        "DB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 3060,
+        "heightMm": 4480,
+        "frontSlope": 0.03,
+        "pantographs": [
+          0.27,
+          0.73
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.07,
+            0.12
+          ],
+          [
+            0.88,
+            0.93
+          ]
+        ],
+        "louvres": [
+          [
+            0.2,
+            0.32
+          ],
+          [
+            0.38,
+            0.5
+          ],
+          [
+            0.54,
+            0.66
+          ],
+          [
+            0.7,
+            0.8
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.243,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.355,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.645,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.757,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1250
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.385
+          ],
+          [
+            0.615,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#80858a",
+        "chassis": "#2a2e34",
+        "label": "E 91.9 / DB 191 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 16 21 L 184 21 L 184 44 Z",
+        "detailPaths": [
+          "M 44 21 L 56 10 L 68 21 M 50 10 L 62 10",
+          "M 132 21 L 144 10 L 156 21 M 138 10 L 150 10",
+          "M 24 26 L 40 26 L 40 32 L 24 32 Z",
+          "M 160 26 L 176 26 L 176 32 L 160 32 Z",
+          "M 52 29 L 148 29",
+          "M 10 42 L 16 42 M 184 42 L 190 42",
+          "M74 20 V44 M126 20 V44"
+        ],
+        "wheels": [
+          {
+            "cx": 39.6,
+            "r": 5.4
+          },
+          {
+            "cx": 58.0,
+            "r": 5.4
+          },
+          {
+            "cx": 76.4,
+            "r": 5.4
+          },
+          {
+            "cx": 123.6,
+            "r": 5.4
+          },
+          {
+            "cx": 142.0,
+            "r": 5.4
+          },
+          {
+            "cx": 160.4,
+            "r": 5.4
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-e-91",
+      "note": "Zwölf Lokomotiven mit dreiteiligem Aufbau und Schrägstangenantrieb. Die Ursprungsbauart E 91 01 bis 20 und 81 bis 94 ist 16.700 mm lang und hat unten liegende Lüftungsgitter."
+    },
+    {
+      "id": "de-rail:e-32",
+      "code": "e-32",
+      "class": "E 32 / DB 132",
+      "aliases": [
+        "EP 2",
+        "E 32",
+        "DB 132"
+      ],
+      "name": "Bayerische EP 2, spätere E 32 und DB 132",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "1'C1'",
+      "lengthMm": 13010,
+      "vmaxKmh": 75,
+      "powerKw": 1010,
+      "weightTonnes": 84.8,
+      "builtFrom": 1924,
+      "builtTo": 1926,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DRG",
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.322,
+            "diameterMm": 1400,
+            "driven": true
+          },
+          {
+            "pos": 0.5,
+            "diameterMm": 1400,
+            "driven": true
+          },
+          {
+            "pos": 0.678,
+            "diameterMm": 1400,
+            "driven": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 850
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "DIAMOND"
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "E 32 / DB 132 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 3.7
+          },
+          {
+            "cx": 68.0,
+            "r": 6.0
+          },
+          {
+            "cx": 100.0,
+            "r": 6.0
+          },
+          {
+            "cx": 132.0,
+            "r": 6.0
+          },
+          {
+            "cx": 166.6,
+            "r": 3.7
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-e-32",
+      "note": "29 Lokomotiven. Acht 1936 umgebaute E 32.1 (E 32 101 bis 108) fuhren 90 km/h."
+    },
+    {
+      "id": "de-rail:br-152",
+      "code": "br-152",
+      "class": "BR 152 / ES64F",
+      "aliases": [
+        "ES64F",
+        "152 001 bis 170"
+      ],
+      "name": "Siemens ES64F – BR 152 der DB AG",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 19580,
+      "vmaxKmh": 140,
+      "powerKw": 6400,
+      "weightTonnes": 86.7,
+      "builtFrom": 1996,
+      "builtTo": 2001,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB AG",
+        "DB Cargo"
+      ],
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "widthMm": 3000,
+        "heightMm": 4280,
+        "frontSlope": 0.07,
+        "pantographs": [
+          0.22,
+          0.78
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.08,
+            0.14
+          ],
+          [
+            0.86,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.26,
+            0.4
+          ],
+          [
+            0.6,
+            0.74
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.168,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.312,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.688,
+            "diameterMm": 1250
+          },
+          {
+            "pos": 0.832,
+            "diameterMm": 1250
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c4161c",
+        "roof": "#7a8086",
+        "chassis": "#363b42",
+        "label": "BR 152 / ES64F · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 22 20 L 178 20 L 184 44 Z",
+        "detailPaths": [
+          "M 38 20 L 50 10 L 58 10 L 46 20",
+          "M 70 20 L 82 10 L 90 10 L 78 20",
+          "M 110 20 L 122 10 L 130 10 L 118 20",
+          "M 162 20 L 150 10 L 142 10 L 154 20",
+          "M 26 24 L 44 24 L 44 30 L 26 30 Z",
+          "M 156 24 L 174 24 L 174 30 L 156 30 Z",
+          "M 10 42 L 16 42 M 184 42 L 190 42"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.2
+          },
+          {
+            "cx": 66,
+            "r": 5.2
+          },
+          {
+            "cx": 134,
+            "r": 5.2
+          },
+          {
+            "cx": 154,
+            "r": 5.2
+          }
+        ]
+      },
+      "src": "wp-siemens-es64f"
+    },
+    {
+      "id": "de-rail:talent-2-2",
+      "code": "talent-2-2",
+      "class": "Talent 2, zweiteilig / BR 442.0",
+      "aliases": [
+        "BR 442.0"
+      ],
+      "name": "Bombardier Talent 2 – zweiteiliger Elektrotriebzug",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'2'Bo'",
+      "lengthMm": 40100,
+      "vmaxKmh": 160,
+      "powerKw": 1520,
+      "builtFrom": 2008,
+      "builtTo": 2021,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0461,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.1035,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.4651,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.5349,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.8965,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.9539,
+            "diameterMm": 840
+          }
+        ],
+        "bogies": [
+          [
+            0.0312,
+            0.1185
+          ],
+          [
+            0.4501,
+            0.5499
+          ],
+          [
+            0.8815,
+            0.9688
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.082,
+            0.478
+          ],
+          [
+            0.522,
+            0.918
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.31
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#c4161c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "Talent 2, zweiteilig / BR 442.0 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M23.1 26 H96.0 V33 H23.1 Z",
+          "M104.0 26 H176.9 V33 H104.0 Z",
+          "M100.0 20 V44",
+          "M61.0 20 L69.0 15 L62.0 9"
+        ],
+        "wheels": [
+          {
+            "cx": 16.5,
+            "r": 1.8
+          },
+          {
+            "cx": 27.0,
+            "r": 1.8
+          },
+          {
+            "cx": 93.6,
+            "r": 1.8
+          },
+          {
+            "cx": 106.4,
+            "r": 1.8
+          },
+          {
+            "cx": 173.0,
+            "r": 1.8
+          },
+          {
+            "cx": 183.5,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-bombardier-talent-2",
+      "note": "Alle Werte gelten für den zweiteiligen Zug, Länge über Kupplung, Dauerleistung. Bauzeit der ganzen Familie. Die Lage der Enddrehgestelle ist ein Zeichenwert."
+    },
+    {
+      "id": "de-rail:talent-2-3",
+      "code": "talent-2-3",
+      "class": "Talent 2, dreiteilig / BR 442.1",
+      "aliases": [
+        "BR 442.1"
+      ],
+      "name": "Bombardier Talent 2 – dreiteiliger Elektrotriebzug",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'2'2'Bo'",
+      "lengthMm": 56200,
+      "vmaxKmh": 160,
+      "powerKw": 1520,
+      "weightTonnes": 114,
+      "builtFrom": 2008,
+      "builtTo": 2021,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "DB AG",
+        "Abellio",
+        "National Express",
+        "vlexx"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0329,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.0738,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.3319,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.3817,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.6183,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.6681,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.9262,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.9671,
+            "diameterMm": 840
+          }
+        ],
+        "bogies": [
+          [
+            0.0222,
+            0.0845
+          ],
+          [
+            0.3212,
+            0.3923
+          ],
+          [
+            0.6077,
+            0.6788
+          ],
+          [
+            0.9155,
+            0.9778
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.059,
+            0.341
+          ],
+          [
+            0.373,
+            0.627
+          ],
+          [
+            0.659,
+            0.941
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.221
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#c4161c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "Talent 2, dreiteilig / BR 442.1 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M18.9 26 H70.7 V33 H18.9 Z",
+          "M76.6 26 H123.4 V33 H76.6 Z",
+          "M129.3 26 H181.1 V33 H129.3 Z",
+          "M73.6 20 V44 M126.4 20 V44",
+          "M44.7 20 L52.7 15 L45.7 9"
+        ],
+        "wheels": [
+          {
+            "cx": 14.1,
+            "r": 1.8
+          },
+          {
+            "cx": 21.6,
+            "r": 1.8
+          },
+          {
+            "cx": 69.1,
+            "r": 1.8
+          },
+          {
+            "cx": 78.2,
+            "r": 1.8
+          },
+          {
+            "cx": 121.8,
+            "r": 1.8
+          },
+          {
+            "cx": 130.9,
+            "r": 1.8
+          },
+          {
+            "cx": 178.4,
+            "r": 1.8
+          },
+          {
+            "cx": 185.9,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-bombardier-talent-2",
+      "note": "Alle Werte gelten für den dreiteiligen Zug, Länge über Kupplung, Dauerleistung. Bauzeit der ganzen Familie. Die Lage der Enddrehgestelle ist ein Zeichenwert."
+    },
+    {
+      "id": "de-rail:talent-2-4",
+      "code": "talent-2-4",
+      "class": "Talent 2, vierteilig / BR 442.2",
+      "aliases": [
+        "BR 442.2"
+      ],
+      "name": "Bombardier Talent 2 – vierteiliger Elektrotriebzug",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'2'Bo'2'Bo'",
+      "lengthMm": 72300,
+      "vmaxKmh": 160,
+      "powerKw": 2280,
+      "builtFrom": 2008,
+      "builtTo": 2021,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "DB AG",
+        "SWEG"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0256,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.0574,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.258,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.2967,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.4806,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.5194,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.7033,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.742,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.9426,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.9744,
+            "diameterMm": 840
+          }
+        ],
+        "bogies": [
+          [
+            0.0173,
+            0.0657
+          ],
+          [
+            0.2497,
+            0.305
+          ],
+          [
+            0.4723,
+            0.5277
+          ],
+          [
+            0.695,
+            0.7503
+          ],
+          [
+            0.9343,
+            0.9827
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.046,
+            0.265
+          ],
+          [
+            0.29,
+            0.488
+          ],
+          [
+            0.512,
+            0.71
+          ],
+          [
+            0.735,
+            0.954
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.172
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#c4161c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "Talent 2, vierteilig / BR 442.2 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M16.5 26 H56.8 V33 H16.5 Z",
+          "M61.4 26 H97.8 V33 H61.4 Z",
+          "M102.2 26 H138.6 V33 H102.2 Z",
+          "M143.2 26 H183.5 V33 H143.2 Z",
+          "M59.0 20 V44 M100.0 20 V44 M141.0 20 V44",
+          "M35.6 20 L43.6 15 L36.6 9"
+        ],
+        "wheels": [
+          {
+            "cx": 12.7,
+            "r": 1.8
+          },
+          {
+            "cx": 18.6,
+            "r": 1.8
+          },
+          {
+            "cx": 55.5,
+            "r": 1.8
+          },
+          {
+            "cx": 62.6,
+            "r": 1.8
+          },
+          {
+            "cx": 96.4,
+            "r": 1.8
+          },
+          {
+            "cx": 103.6,
+            "r": 1.8
+          },
+          {
+            "cx": 137.4,
+            "r": 1.8
+          },
+          {
+            "cx": 144.5,
+            "r": 1.8
+          },
+          {
+            "cx": 181.4,
+            "r": 1.8
+          },
+          {
+            "cx": 187.3,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-bombardier-talent-2",
+      "note": "Alle Werte gelten für den vierteiligen Zug, Länge über Kupplung, Dauerleistung. Bauzeit der ganzen Familie. Die Quelle nennt für Vierteiler auch die Achsfolge Bo'2'2'2'Bo'. Die Lage der Enddrehgestelle ist ein Zeichenwert."
+    },
+    {
+      "id": "de-rail:talent-2-5",
+      "code": "talent-2-5",
+      "class": "Talent 2, fünfteilig / BR 442.3",
+      "aliases": [
+        "BR 442.3"
+      ],
+      "name": "Bombardier Talent 2 – fünfteiliger Elektrotriebzug",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'2'Bo'2'2'Bo'",
+      "lengthMm": 88400,
+      "vmaxKmh": 160,
+      "powerKw": 2280,
+      "weightTonnes": 173,
+      "builtFrom": 2008,
+      "builtTo": 2021,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0209,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.0469,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.211,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.2426,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.3931,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.4248,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.5752,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.6069,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.7574,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.789,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.9531,
+            "diameterMm": 840
+          },
+          {
+            "pos": 0.9791,
+            "diameterMm": 840
+          }
+        ],
+        "bogies": [
+          [
+            0.0141,
+            0.0537
+          ],
+          [
+            0.2042,
+            0.2494
+          ],
+          [
+            0.3863,
+            0.4316
+          ],
+          [
+            0.5684,
+            0.6137
+          ],
+          [
+            0.7506,
+            0.7958
+          ],
+          [
+            0.9463,
+            0.9859
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.037,
+            0.217
+          ],
+          [
+            0.237,
+            0.399
+          ],
+          [
+            0.419,
+            0.581
+          ],
+          [
+            0.601,
+            0.763
+          ],
+          [
+            0.783,
+            0.963
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.141
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#c4161c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "Talent 2, fünfteilig / BR 442.3 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M14.8 26 H47.9 V33 H14.8 Z",
+          "M51.6 26 H81.4 V33 H51.6 Z",
+          "M85.1 26 H114.9 V33 H85.1 Z",
+          "M118.6 26 H148.4 V33 H118.6 Z",
+          "M152.1 26 H185.2 V33 H152.1 Z",
+          "M49.7 20 V44 M83.2 20 V44 M116.8 20 V44 M150.3 20 V44",
+          "M29.9 20 L37.9 15 L30.9 9"
+        ],
+        "wheels": [
+          {
+            "cx": 11.8,
+            "r": 1.8
+          },
+          {
+            "cx": 16.6,
+            "r": 1.8
+          },
+          {
+            "cx": 46.8,
+            "r": 1.8
+          },
+          {
+            "cx": 52.6,
+            "r": 1.8
+          },
+          {
+            "cx": 80.3,
+            "r": 1.8
+          },
+          {
+            "cx": 86.2,
+            "r": 1.8
+          },
+          {
+            "cx": 113.8,
+            "r": 1.8
+          },
+          {
+            "cx": 119.7,
+            "r": 1.8
+          },
+          {
+            "cx": 147.4,
+            "r": 1.8
+          },
+          {
+            "cx": 153.2,
+            "r": 1.8
+          },
+          {
+            "cx": 183.4,
+            "r": 1.8
+          },
+          {
+            "cx": 188.2,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-bombardier-talent-2",
+      "note": "Alle Werte gelten für den fünfteiligen Zug, Länge über Kupplung, Dauerleistung. Bauzeit der ganzen Familie. Die Lage der Enddrehgestelle ist ein Zeichenwert."
+    },
+    {
+      "id": "de-rail:br-440-0",
+      "code": "br-440-0",
+      "class": "BR 440.0",
+      "name": "Alstom Coradia Continental BR 440.0 – vierteilig, kurze Endwagen",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'2'Bo'Bo'",
+      "lengthMm": 70900,
+      "vmaxKmh": 160,
+      "powerKw": 2000,
+      "weightTonnes": 140,
+      "builtFrom": 2008,
+      "builtTo": 2010,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0251,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.0595,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.2496,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.2877,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.481,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.519,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.7123,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.7504,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.9405,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.9749,
+            "diameterMm": 850
+          }
+        ],
+        "bogies": [
+          [
+            0.0166,
+            0.068
+          ],
+          [
+            0.2412,
+            0.2962
+          ],
+          [
+            0.4725,
+            0.5275
+          ],
+          [
+            0.7038,
+            0.7588
+          ],
+          [
+            0.932,
+            0.9834
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.047,
+            0.256
+          ],
+          [
+            0.281,
+            0.487
+          ],
+          [
+            0.513,
+            0.719
+          ],
+          [
+            0.744,
+            0.953
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.167
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#d8dadd",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "BR 440.0 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M16.6 26 H55.1 V33 H16.6 Z",
+          "M59.7 26 H97.6 V33 H59.7 Z",
+          "M102.4 26 H140.3 V33 H102.4 Z",
+          "M144.9 26 H183.4 V33 H144.9 Z",
+          "M57.4 20 V44 M100.0 20 V44 M142.6 20 V44",
+          "M34.7 20 L42.7 15 L35.7 9"
+        ],
+        "wheels": [
+          {
+            "cx": 12.6,
+            "r": 1.8
+          },
+          {
+            "cx": 18.9,
+            "r": 1.8
+          },
+          {
+            "cx": 53.9,
+            "r": 1.8
+          },
+          {
+            "cx": 60.9,
+            "r": 1.8
+          },
+          {
+            "cx": 96.5,
+            "r": 1.8
+          },
+          {
+            "cx": 103.5,
+            "r": 1.8
+          },
+          {
+            "cx": 139.1,
+            "r": 1.8
+          },
+          {
+            "cx": 146.1,
+            "r": 1.8
+          },
+          {
+            "cx": 181.1,
+            "r": 1.8
+          },
+          {
+            "cx": 187.4,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-alstom-coradia-continental",
+      "note": "Alle Werte gelten für den ganzen Zug. Leermasse. Netze Augsburg, Würzburg und Donau-Isar. Die Lage der Enddrehgestelle ist ein Zeichenwert."
+    },
+    {
+      "id": "de-rail:br-440-1",
+      "code": "br-440-1",
+      "class": "BR 440.1",
+      "name": "Alstom Coradia Continental BR 440.1 – vierteilig, lange Endwagen",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'2'Bo'Bo'",
+      "lengthMm": 74200,
+      "vmaxKmh": 160,
+      "powerKw": 2000,
+      "weightTonnes": 141,
+      "builtFrom": 2008,
+      "builtTo": 2010,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "agilis"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.024,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.0569,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.2608,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.2972,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.4818,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.5182,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.7028,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.7392,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.9431,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.976,
+            "diameterMm": 850
+          }
+        ],
+        "bogies": [
+          [
+            0.0159,
+            0.065
+          ],
+          [
+            0.2527,
+            0.3053
+          ],
+          [
+            0.4737,
+            0.5263
+          ],
+          [
+            0.6947,
+            0.7473
+          ],
+          [
+            0.935,
+            0.9841
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.044,
+            0.267
+          ],
+          [
+            0.291,
+            0.488
+          ],
+          [
+            0.512,
+            0.709
+          ],
+          [
+            0.733,
+            0.956
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.173
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#d8dadd",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "BR 440.1 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M16.1 26 H57.1 V33 H16.1 Z",
+          "M61.5 26 H97.8 V33 H61.5 Z",
+          "M102.2 26 H138.5 V33 H102.2 Z",
+          "M142.9 26 H183.9 V33 H142.9 Z",
+          "M59.3 20 V44 M100.0 20 V44 M140.7 20 V44",
+          "M35.8 20 L43.8 15 L36.8 9"
+        ],
+        "wheels": [
+          {
+            "cx": 12.4,
+            "r": 1.8
+          },
+          {
+            "cx": 18.5,
+            "r": 1.8
+          },
+          {
+            "cx": 56.0,
+            "r": 1.8
+          },
+          {
+            "cx": 62.7,
+            "r": 1.8
+          },
+          {
+            "cx": 96.7,
+            "r": 1.8
+          },
+          {
+            "cx": 103.3,
+            "r": 1.8
+          },
+          {
+            "cx": 137.3,
+            "r": 1.8
+          },
+          {
+            "cx": 144.0,
+            "r": 1.8
+          },
+          {
+            "cx": 181.5,
+            "r": 1.8
+          },
+          {
+            "cx": 187.6,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-alstom-coradia-continental",
+      "note": "Alle Werte gelten für den ganzen Zug. Leermasse, 440 101 bis 108. Die Lage der Enddrehgestelle ist ein Zeichenwert."
+    },
+    {
+      "id": "de-rail:br-440-2",
+      "code": "br-440-2",
+      "class": "BR 440.2",
+      "name": "Alstom Coradia Continental BR 440.2 – fünfteilig",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'2'2'Bo'Bo'",
+      "lengthMm": 87300,
+      "vmaxKmh": 160,
+      "powerKw": 2000,
+      "weightTonnes": 168,
+      "builtFrom": 2008,
+      "builtTo": 2010,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "DB AG",
+        "NordWestBahn"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0204,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.0483,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.2027,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.2337,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.3906,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.4215,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.5785,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.6094,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.7663,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.7973,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.9517,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.9796,
+            "diameterMm": 850
+          }
+        ],
+        "bogies": [
+          [
+            0.0135,
+            0.0552
+          ],
+          [
+            0.1959,
+            0.2405
+          ],
+          [
+            0.3837,
+            0.4284
+          ],
+          [
+            0.5716,
+            0.6163
+          ],
+          [
+            0.7595,
+            0.8041
+          ],
+          [
+            0.9448,
+            0.9865
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.038,
+            0.208
+          ],
+          [
+            0.229,
+            0.396
+          ],
+          [
+            0.416,
+            0.584
+          ],
+          [
+            0.604,
+            0.771
+          ],
+          [
+            0.792,
+            0.962
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.135
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#d8dadd",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "BR 440.2 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M15.0 26 H46.3 V33 H15.0 Z",
+          "M50.1 26 H80.9 V33 H50.1 Z",
+          "M84.5 26 H115.5 V33 H84.5 Z",
+          "M119.1 26 H149.9 V33 H119.1 Z",
+          "M153.7 26 H185.0 V33 H153.7 Z",
+          "M48.2 20 V44 M82.7 20 V44 M117.3 20 V44 M151.8 20 V44",
+          "M28.8 20 L36.8 15 L29.8 9"
+        ],
+        "wheels": [
+          {
+            "cx": 11.8,
+            "r": 1.8
+          },
+          {
+            "cx": 16.9,
+            "r": 1.8
+          },
+          {
+            "cx": 45.3,
+            "r": 1.8
+          },
+          {
+            "cx": 51.0,
+            "r": 1.8
+          },
+          {
+            "cx": 79.9,
+            "r": 1.8
+          },
+          {
+            "cx": 85.6,
+            "r": 1.8
+          },
+          {
+            "cx": 114.4,
+            "r": 1.8
+          },
+          {
+            "cx": 120.1,
+            "r": 1.8
+          },
+          {
+            "cx": 149.0,
+            "r": 1.8
+          },
+          {
+            "cx": 154.7,
+            "r": 1.8
+          },
+          {
+            "cx": 183.1,
+            "r": 1.8
+          },
+          {
+            "cx": 188.2,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-alstom-coradia-continental",
+      "note": "Alle Werte gelten für den ganzen Zug. Leermasse. Die Lage der Enddrehgestelle ist ein Zeichenwert."
+    },
+    {
+      "id": "de-rail:br-440-3-lang",
+      "code": "br-440-3-lang",
+      "class": "BR 440.3 (lange Endwagen)",
+      "name": "Alstom Coradia Continental BR 440.3 – dreiteilig, lange Endwagen",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'2'Bo'Bo'",
+      "lengthMm": 57800,
+      "vmaxKmh": 160,
+      "powerKw": 1500,
+      "weightTonnes": 112,
+      "builtFrom": 2008,
+      "builtTo": 2010,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "NordWestBahn"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0308,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.073,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.3348,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.3815,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.6185,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.6652,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.927,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.9692,
+            "diameterMm": 850
+          }
+        ],
+        "bogies": [
+          [
+            0.0204,
+            0.0834
+          ],
+          [
+            0.3244,
+            0.3919
+          ],
+          [
+            0.6081,
+            0.6756
+          ],
+          [
+            0.9166,
+            0.9796
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.057,
+            0.343
+          ],
+          [
+            0.374,
+            0.626
+          ],
+          [
+            0.657,
+            0.943
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.222
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#d8dadd",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "BR 440.3 (lange Endwagen) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M18.5 26 H71.1 V33 H18.5 Z",
+          "M76.8 26 H123.2 V33 H76.8 Z",
+          "M128.9 26 H181.5 V33 H128.9 Z",
+          "M73.9 20 V44 M126.1 20 V44",
+          "M44.8 20 L52.8 15 L45.8 9"
+        ],
+        "wheels": [
+          {
+            "cx": 13.7,
+            "r": 1.8
+          },
+          {
+            "cx": 21.4,
+            "r": 1.8
+          },
+          {
+            "cx": 69.6,
+            "r": 1.8
+          },
+          {
+            "cx": 78.2,
+            "r": 1.8
+          },
+          {
+            "cx": 121.8,
+            "r": 1.8
+          },
+          {
+            "cx": 130.4,
+            "r": 1.8
+          },
+          {
+            "cx": 178.6,
+            "r": 1.8
+          },
+          {
+            "cx": 186.3,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-alstom-coradia-continental",
+      "note": "Alle Werte gelten für den ganzen Zug. Leermasse, 440 330 bis 347. Die Züge der DB für Würzburg haben kurze Endwagen und sind 54.500 mm lang. Die Lage der Enddrehgestelle ist ein Zeichenwert."
+    },
+    {
+      "id": "de-rail:br-1440-1-breisgau",
+      "code": "br-1440-1-breisgau",
+      "class": "BR 1440.1 (Breisgau-S-Bahn)",
+      "name": "Alstom Coradia Continental BR 1440.1 – vierteilig, neuer Kopf, lange Endwagen",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'2'Bo'Bo'",
+      "lengthMm": 76600,
+      "vmaxKmh": 160,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0232,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.0551,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.2683,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.3035,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.4824,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.5176,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.6965,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.7317,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.9449,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.9768,
+            "diameterMm": 850
+          }
+        ],
+        "bogies": [
+          [
+            0.0154,
+            0.0629
+          ],
+          [
+            0.2604,
+            0.3114
+          ],
+          [
+            0.4745,
+            0.5255
+          ],
+          [
+            0.6886,
+            0.7396
+          ],
+          [
+            0.9371,
+            0.9846
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.043,
+            0.274
+          ],
+          [
+            0.298,
+            0.488
+          ],
+          [
+            0.512,
+            0.702
+          ],
+          [
+            0.726,
+            0.957
+          ]
+        ],
+        "articulated": true,
+        "pantographs": [
+          0.177
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#d8dadd",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "BR 1440.1 (Breisgau-S-Bahn) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M15.9 26 H58.4 V33 H15.9 Z",
+          "M62.8 26 H97.8 V33 H62.8 Z",
+          "M102.2 26 H137.2 V33 H102.2 Z",
+          "M141.6 26 H184.1 V33 H141.6 Z",
+          "M60.6 20 V44 M100.0 20 V44 M139.4 20 V44",
+          "M36.6 20 L44.6 15 L37.6 9"
+        ],
+        "wheels": [
+          {
+            "cx": 12.3,
+            "r": 1.8
+          },
+          {
+            "cx": 18.1,
+            "r": 1.8
+          },
+          {
+            "cx": 57.4,
+            "r": 1.8
+          },
+          {
+            "cx": 63.8,
+            "r": 1.8
+          },
+          {
+            "cx": 96.8,
+            "r": 1.8
+          },
+          {
+            "cx": 103.2,
+            "r": 1.8
+          },
+          {
+            "cx": 136.2,
+            "r": 1.8
+          },
+          {
+            "cx": 142.6,
+            "r": 1.8
+          },
+          {
+            "cx": 181.9,
+            "r": 1.8
+          },
+          {
+            "cx": 187.7,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-alstom-coradia-continental",
+      "note": "Alle Werte gelten für den ganzen Zug. Kopf nach EN 15227. Die ebenfalls als 1440.1 bezeichneten Züge für Braunschweig und Südhessen sind 73.300 mm lang. Leistung, Masse und Baujahr nennt die Quelle nicht für diese Ausführung. Die Achsfolge ist die der 440.1. Die Lage der Enddrehgestelle ist ein Zeichenwert."
+    },
+    {
+      "id": "de-rail:vt-24",
+      "code": "vt-24",
+      "class": "VT 24.6 / BR 624",
+      "aliases": [
+        "VT 24",
+        "BR 624",
+        "BR 924"
+      ],
+      "name": "DB VT 24.6, spätere BR 624 – dreiteiliger Dieseltriebzug",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "B'2'+2'2'+2'B'",
+      "lengthMm": 79460,
+      "vmaxKmh": 120,
+      "powerKw": 662,
+      "weightTonnes": 142,
+      "builtFrom": 1964,
+      "builtTo": 1968,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "DB",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0308,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.0623,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.2699,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.3014,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.3643,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.3958,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.6042,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.6357,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.6986,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.7301,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.9377,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.9692,
+            "diameterMm": 950
+          }
+        ],
+        "bogies": [
+          [
+            0.0233,
+            0.0698
+          ],
+          [
+            0.2624,
+            0.309
+          ],
+          [
+            0.3568,
+            0.4033
+          ],
+          [
+            0.5967,
+            0.6432
+          ],
+          [
+            0.691,
+            0.7376
+          ],
+          [
+            0.9302,
+            0.9767
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.042,
+            0.322
+          ],
+          [
+            0.345,
+            0.655
+          ],
+          [
+            0.678,
+            0.958
+          ]
+        ],
+        "articulated": true
+      },
+      "livery": {
+        "body": "#8a2327",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "VT 24.6 / BR 624 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M15.7 26 H67.2 V33 H15.7 Z",
+          "M71.5 26 H128.5 V33 H71.5 Z",
+          "M132.8 26 H184.3 V33 H132.8 Z",
+          "M69.3 20 V44 M130.7 20 V44"
+        ],
+        "wheels": [
+          {
+            "cx": 13.7,
+            "r": 1.8
+          },
+          {
+            "cx": 19.5,
+            "r": 1.8
+          },
+          {
+            "cx": 57.7,
+            "r": 1.8
+          },
+          {
+            "cx": 63.5,
+            "r": 1.8
+          },
+          {
+            "cx": 75.0,
+            "r": 1.8
+          },
+          {
+            "cx": 80.8,
+            "r": 1.8
+          },
+          {
+            "cx": 119.2,
+            "r": 1.8
+          },
+          {
+            "cx": 125.0,
+            "r": 1.8
+          },
+          {
+            "cx": 136.5,
+            "r": 1.8
+          },
+          {
+            "cx": 142.3,
+            "r": 1.8
+          },
+          {
+            "cx": 180.5,
+            "r": 1.8
+          },
+          {
+            "cx": 186.3,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-db-baureihe-vt-24",
+      "note": "Serienausführung, Werte für den dreiteiligen Zug, zwei Motoren mit je 331 kW. Die luftgefederten Züge der BR 634 fahren 140 km/h. Wagenlängen und Drehgestelllagen sind Zeichenwerte."
+    },
+    {
+      "id": "de-rail:br-646",
+      "code": "br-646",
+      "class": "BR 646 / GTW 2/6 (1. Generation)",
+      "aliases": [
+        "BR 646"
+      ],
+      "name": "Stadler GTW 2/6 – BR 646, dieselelektrischer Gelenktriebwagen der ersten Generation",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "2'Bo2'",
+      "lengthMm": 38660,
+      "vmaxKmh": 120,
+      "powerKw": 420,
+      "weightTonnes": 54,
+      "builtFrom": 1999,
+      "builtTo": 2002,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB AG",
+        "HLB"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0595,
+            "diameterMm": 680
+          },
+          {
+            "pos": 0.1112,
+            "diameterMm": 680
+          },
+          {
+            "pos": 0.4728,
+            "diameterMm": 860
+          },
+          {
+            "pos": 0.5272,
+            "diameterMm": 860
+          },
+          {
+            "pos": 0.8888,
+            "diameterMm": 680
+          },
+          {
+            "pos": 0.9405,
+            "diameterMm": 680
+          }
+        ],
+        "bogies": [
+          [
+            0.044,
+            0.1267
+          ],
+          [
+            0.4573,
+            0.5427
+          ],
+          [
+            0.8733,
+            0.956
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.085,
+            0.417
+          ],
+          [
+            0.583,
+            0.915
+          ]
+        ],
+        "articulated": true
+      },
+      "livery": {
+        "body": "#c4161c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "BR 646 / GTW 2/6 (1. Generation) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M23.6 26 H84.7 V33 H23.6 Z",
+          "M115.3 26 H176.4 V33 H115.3 Z",
+          "M89.1 20 V44 M110.9 20 V44"
+        ],
+        "wheels": [
+          {
+            "cx": 18.9,
+            "r": 1.8
+          },
+          {
+            "cx": 28.5,
+            "r": 1.8
+          },
+          {
+            "cx": 95.0,
+            "r": 1.8
+          },
+          {
+            "cx": 105.0,
+            "r": 1.8
+          },
+          {
+            "cx": 171.5,
+            "r": 1.8
+          },
+          {
+            "cx": 181.1,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-stadler-gtw-1-generation",
+      "note": "Lizenzbau von Bombardier und Adtranz für DB Regio, Usedomer Bäderbahn und Hessische Landesbahn. Dauerleistung, Dienstmasse der Züge von DB und UBB, bei der HLB 52 t. Länge des Antriebsmoduls und Lage der Drehgestelle sind Zeichenwerte."
     }
   ]
 }

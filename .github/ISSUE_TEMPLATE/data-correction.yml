@@ -17,6 +17,7 @@ body:
         - track
         - vehicle
         - prototype
+        - signal
         - digital
         - compatibility
     validations:
@@ -42,10 +43,10 @@ body:
     id: field
     attributes:
       label: Field path / Feld
-      description: "Field path to correct (e.g. units[0].lengthMm, units[0].digital.interface, parametric.radiusMm, lengthMm)."
+      description: "Field path to correct (e.g. units[0].lengthMm, units[0].digital.interface, parametric.radiusMm, lengthMm). Optional for general notes."
       placeholder: "units[0].lengthMm"
     validations:
-      required: true
+      required: false
 
   - type: input
     id: current_value
@@ -57,14 +58,14 @@ body:
     id: proposed_value
     attributes:
       label: Proposed value / Vorgeschlagener Wert
-      placeholder: "e.g. 112.6"
+      placeholder: "e.g. 112.6 (optional for general notes)"
     validations:
-      required: true
+      required: false
 
   - type: dropdown
     id: source_type
     attributes:
-      label: Source type / Quellenart
+      label: Source type / Quellenart (optional)
       options:
         - MANUFACTURER
         - COMMUNITY_MEASURED
@@ -72,15 +73,15 @@ body:
         - DEALER
         - OTHER
     validations:
-      required: true
+      required: false
 
   - type: input
     id: source_title
     attributes:
-      label: Source title / Beleg
+      label: Source title / Beleg (optional, recommended)
       placeholder: "e.g. Manual p. 4, or caliper measurement of my own model"
     validations:
-      required: true
+      required: false
 
   - type: input
     id: source_url

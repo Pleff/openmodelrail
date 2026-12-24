@@ -6,7 +6,7 @@ import {
   resolveGaugeKeys,
 } from "./gauge-filter.js";
 import { applyStaticTranslations, getLang, setLang, t } from "./i18n.js";
-import { initReportModal, openReportModal, type ReportFieldOption } from "./report.js";
+import { initReportModal, openReportModal, type DigitalSubtype } from "./report.js";
 import { renderSignalSvg, type SignalAspectInput } from "./signal-svg.js";
 import {
   renderLayoutSvg,
@@ -425,28 +425,38 @@ function formatLighting(l?: LightingSpec): string {
   return parts.join(" · ");
 }
 
-function buildPrototypeReportFields(p: PrototypeItem): ReportFieldOption[] {
-  return [
-    { path: "class", label: "Class", current: p.class ?? "" },
-    { path: "aliases", label: "Aliases", current: (p.aliases ?? []).join(", ") },
-    { path: "name", label: "Name", current: p.name ?? "" },
-    { path: "kind", label: "Kind", current: p.kind ?? "" },
-    { path: "category", label: "Category", current: p.category ?? "" },
-    { path: "traction", label: "Traction", current: p.traction ?? "" },
-    { path: "axleFormula", label: "Axle formula", current: p.axleFormula ?? "" },
-    { path: "lengthMm", label: "Length over buffers 1:1 (mm)", current: p.lengthMm !== undefined ? String(p.lengthMm) : "" },
-    { path: "vmaxKmh", label: "Vmax (km/h)", current: p.vmaxKmh !== undefined ? String(p.vmaxKmh) : "" },
-    { path: "powerKw", label: "Power (kW)", current: p.powerKw !== undefined ? String(p.powerKw) : "" },
-    { path: "weightTonnes", label: "Weight (t)", current: p.weightTonnes !== undefined ? String(p.weightTonnes) : "" },
-    { path: "builtFrom", label: "Built from (year)", current: p.builtFrom !== undefined ? String(p.builtFrom) : "" },
-    { path: "builtTo", label: "Built to (year)", current: p.builtTo !== undefined ? String(p.builtTo) : "" },
-    { path: "eras", label: "Eras", current: (p.eras ?? []).join(", ") },
-    { path: "railways", label: "Railways", current: (p.railways ?? []).join(", ") },
-    { path: "wikidataId", label: "Wikidata ID", current: p.wikidataId ?? "" },
-    { path: "appearance", label: "Appearance (2D/3D)", current: p.appearance?.bodyStyle ?? "" },
-    { path: "livery", label: "Livery", current: p.livery?.label ?? p.livery?.body ?? "" },
-    { path: "note", label: "Note", current: p.note ?? "" },
-  ];
+function extractDigitalValues(_domain: string, it: Record<string, unknown>): Record<string, string> {
+  const arr = (v: unknown) => (Array.isArray(v) ? v.map(String).join(", ") : "");
+  const vr = it.voltageRangeV as { min: number; max: number } | undefined;
+  return {
+    maker: String(it.maker ?? ""),
+    name: String(it.name ?? ""),
+    trackProtocols: arr(it.trackProtocols),
+    feedbackBuses: arr(it.feedbackBuses),
+    hostProtocols: arr(it.hostProtocols),
+    maxCurrentMa: it.maxCurrentMa !== undefined ? String(it.maxCurrentMa) : "",
+    boosterBus: String(it.boosterBus ?? ""),
+    voltageRange: vr ? `${vr.min}–${vr.max}` : "",
+    bus: String(it.bus ?? ""),
+    detectionMethod: String(it.detectionMethod ?? ""),
+    channels: it.channels !== undefined ? String(it.channels) : "",
+    powerSystem: String(it.powerSystem ?? ""),
+    driveType: String(it.driveType ?? ""),
+    mounting: String(it.mounting ?? ""),
+    hand: String(it.hand ?? ""),
+    frogPolarization: typeof it.frogPolarization === "boolean" ? String(it.frogPolarization) : "",
+    compatibleTrackSystems: arr(it.compatibleTrackSystems),
+    recommendedDecoderRef: String(it.recommendedDecoderRef ?? ""),
+    railComCompatible: typeof it.railComCompatible === "boolean" ? String(it.railComCompatible) : "",
+    category: String(it.category ?? ""),
+    interface: String(it.interface ?? ""),
+    protocols: arr(it.protocols),
+    maxMotorCurrentMa: it.maxMotorCurrentMa !== undefined ? String(it.maxMotorCurrentMa) : "",
+    auxOutputs: it.auxOutputs !== undefined ? String(it.auxOutputs) : "",
+    nmraManufacturerId: it.nmraManufacturerId !== undefined ? String(it.nmraManufacturerId) : "",
+    productUrl: String(it.productUrl ?? ""),
+    manualUrl: String(it.manualUrl ?? ""),
+  };
 }
 
 function getActiveTab(): string {
@@ -757,45 +767,28 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       item.electric?.drive !== undefined ||
       item.electric?.driveAddresses !== undefined;
 
-    const fields: ReportFieldOption[] = [
-      { path: "name", label: "Name", current: item.name },
-      { path: "kind", label: "Kind", current: item.kind },
-      ...(isBranching || item.hand ? [{ path: "hand", label: "Hand", current: item.hand ?? "" }] : []),
-      ...(showMirror ? [{ path: "mirrorRef", label: "Mirror counterpart", current: item.mirrorRef ?? "" }] : []),
-      { path: "note", label: "Note", current: item.note ?? "" },
-      ...Object.entries(item.parametric ?? {}).map(([k, v]) => ({
-        path: `parametric.${k}`,
-        label: `Param: ${k}`,
-        current: String(v),
-      })),
-      ...(isBranching || item.electric?.frogType
-        ? [{ path: "electric.frogType", label: "Frog type", current: String(item.electric?.frogType ?? "") }]
-        : []),
-      ...(hasDriveContext
-        ? [
-            { path: "electric.drive", label: "Drive", current: String(item.electric?.drive ?? "") },
-            { path: "electric.driveAddresses", label: "Drive addresses", current: item.electric?.driveAddresses !== undefined ? String(item.electric.driveAddresses) : "" },
-          ]
-        : []),
-      { path: "electric.function", label: "Function", current: String(item.electric?.function ?? "") },
-      ...Object.entries(item.flex ?? {}).map(([k, v]) => ({ path: `flex.${k}`, label: `Flex: ${k}`, current: String(v) })),
-      ...Object.entries(item.adjustable ?? {}).map(([k, v]) => ({ path: `adjustable.${k}`, label: `Adjustable: ${k}`, current: String(v) })),
-      ...Object.entries(item.turntable ?? {}).map(([k, v]) => ({ path: `turntable.${k}`, label: `Turntable: ${k}`, current: Array.isArray(v) ? v.join(", ") : String(v) })),
-      ...Object.entries(item.transferTable ?? {}).map(([k, v]) => ({ path: `transferTable.${k}`, label: `Transfer table: ${k}`, current: Array.isArray(v) ? v.join(", ") : String(v) })),
-      ...Object.entries(item.bedCut ?? {}).map(([k, v]) => ({ path: `bedCut.${k}`, label: `Ballast cut: ${k}`, current: String(v) })),
-      ...Object.entries(item.structure ?? {}).map(([k, v]) => ({ path: `structure.${k}`, label: `Structure: ${k}`, current: String(v) })),
-      { path: "geometry", label: "Geometry (ports/paths)", current: `${item.geometry.ports.length} ports / ${item.geometry.paths.length} paths` },
-    ];
-
-    const openTrackReport = (initialField?: string) =>
+    const openTrackReport = () =>
       openReportModal({
         mode: "correction",
         domain: "track",
         catalog: doc.id,
         article: item.article,
+        itemId: item.id,
         itemName: item.name,
-        fields,
-        initialField,
+        values: {
+          name: item.name,
+          kind: item.kind,
+          hand: item.hand ?? "",
+          lengthMm: item.parametric?.lengthMm !== undefined ? String(item.parametric.lengthMm) : "",
+          radiusMm: item.parametric?.radiusMm !== undefined ? String(item.parametric.radiusMm) : "",
+          angleDeg: item.parametric?.angleDeg !== undefined ? String(item.parametric.angleDeg) : "",
+          frogType: String(item.electric?.frogType ?? ""),
+          drive: String(item.electric?.drive ?? ""),
+          buildHeightMm: doc.buildHeightMm !== undefined ? String(doc.buildHeightMm) : "",
+          railCode: doc.railCode !== undefined ? String(doc.railCode) : "",
+          productUrl: item.productUrl ?? "",
+          manualUrl: item.manualUrl ?? "",
+        },
       });
 
     const gaugeLabel = [doc.gaugeMm, ...(doc.additionalGaugesMm ?? [])].join(" / ");
@@ -1204,7 +1197,6 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
     });
 
     document.getElementById("btn-report-track")?.addEventListener("click", () => openTrackReport());
-    wireFieldReportButtons(pane, openTrackReport);
     pane.querySelectorAll<HTMLButtonElement>("[data-jump-track]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const ref = btn.dataset.jumpTrack!;
@@ -1312,14 +1304,11 @@ function kvRow(
   monoVal = false,
   domain?: FieldDomain
 ): string {
-  const btn = fieldPath
-    ? `<button type="button" class="btn-field-report" data-report-field="${esc(fieldPath)}" title="${esc(t("reportThisField"))}">✎</button>`
-    : "";
   const desc = lookupFieldDesc(domain, fieldPath ?? label) ?? lookupFieldDesc(domain, label);
   const info = fieldInfoBadge(desc);
   return `<tr>
     <th>${esc(label)}${fieldPath ? ` <span class="mono" style="font-weight:400;font-size:11px;opacity:0.75">(${esc(fieldPath)})</span>` : ""}${info}</th>
-    <td><div class="kv-val-wrap"><span class="${monoVal ? "mono" : ""}">${displayHtml}</span>${btn}</div></td>
+    <td><div class="kv-val-wrap"><span class="${monoVal ? "mono" : ""}">${displayHtml}</span></div></td>
   </tr>`;
 }
 
@@ -1333,17 +1322,6 @@ function rawJsonBlock(obj: unknown): string {
     <summary>${esc(t("allRawJson"))}</summary>
     <pre class="code-block">${esc(JSON.stringify(obj, null, 2))}</pre>
   </details>`;
-}
-
-function wireFieldReportButtons(
-  container: HTMLElement,
-  openFn: (fieldPath: string) => void
-): void {
-  container.querySelectorAll<HTMLButtonElement>("[data-report-field]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      openFn(btn.dataset.reportField!);
-    });
-  });
 }
 
 async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<void> {
@@ -1369,72 +1347,39 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     });
     destroyActive3d();
 
-    const fields: ReportFieldOption[] = isUnsplit
-      ? [
-          { path: "name", label: "Name", current: v.name },
-          { path: "ean", label: "EAN / GTIN", current: v.ean ?? "" },
-          { path: "family", label: "Model family", current: v.family ?? "" },
-          { path: "setLengthMm", label: "Total set length (mm)", current: v.setLengthMm !== undefined ? String(v.setLengthMm) : "" },
-          { path: "unitCount", label: "Unit count", current: v.unitCount !== undefined ? String(v.unitCount) : "" },
-          { path: "category", label: "Category", current: v.category ?? "" },
-          { path: "railways", label: "Railways", current: (v.railways ?? []).join(", ") },
-          { path: "eras", label: "Eras", current: (v.eras ?? []).join(", ") },
-          { path: "coupler", label: "Coupler", current: v.coupler ?? "" },
-          { path: "lighting", label: "Lighting", current: formatLighting(v.lighting) },
-          { path: "lighting.headlights", label: "Headlights", current: v.lighting?.headlights ?? "" },
-          { path: "lighting.rearLights", label: "Rear lights", current: v.lighting?.rearLights ?? "" },
-          { path: "lighting.cab", label: "Cab lighting", current: v.lighting?.cab ?? "" },
-          { path: "lighting.interior", label: "Interior lighting", current: v.lighting?.interior ?? "" },
-          { path: "units", label: "Split into individual units", current: "unknown units" },
-        ]
-      : [
-          { path: "name", label: "Name", current: v.name },
-          { path: "ean", label: "EAN / GTIN", current: v.ean ?? "" },
-          { path: "family", label: "Model family", current: v.family ?? "" },
-          { path: "setLengthMm", label: "Set length override (mm)", current: v.setLengthMm !== undefined ? String(v.setLengthMm) : "" },
-          { path: "fixedConsist", label: "Fixed consist", current: v.fixedConsist !== undefined ? String(v.fixedConsist) : "" },
-          { path: "complements", label: "Complements", current: (v.complements ?? []).join(", ") },
-          { path: "units[0].id", label: "Unit 1 ID", current: u0.id ?? "" },
-          { path: "units[0].runningNumber", label: "Unit 1 running number", current: u0.runningNumber ?? "" },
-          { path: "units[0].kind", label: "Unit 1 kind", current: u0.kind ?? "" },
-          { path: "units[0].prototypeRef", label: "Prototype reference", current: activeProtoRef ?? "" },
-          { path: "units[0].category", label: "Unit 1 category", current: u0.category ?? "" },
-          { path: "units[0].traction", label: "Unit 1 traction", current: u0.traction ?? "" },
-          { path: "units[0].powered", label: "Unit 1 motorized", current: u0.powered !== undefined ? String(u0.powered) : "" },
-          { path: "units[0].railways", label: "Railways", current: (u0.railways ?? []).join(", ") },
-          { path: "units[0].eras", label: "Eras", current: (u0.eras ?? []).join(", ") },
-          { path: "units[0].lengthMm", label: "Length over buffers (mm)", current: u0.lengthMm !== undefined ? String(u0.lengthMm) : "" },
-          { path: "units[0].vmaxKmh", label: "Vmax (km/h)", current: u0.vmaxKmh !== undefined ? String(u0.vmaxKmh) : "" },
-          { path: "units[0].minRadiusMm", label: "Min. radius (mm)", current: u0.minRadiusMm !== undefined ? String(u0.minRadiusMm) : "" },
-          { path: "units[0].coupler", label: "Coupler", current: u0.coupler ?? "" },
-          { path: "units[0].lighting", label: "Lighting", current: formatLighting(u0.lighting) },
-          { path: "units[0].lighting.technology", label: "Lighting technology", current: u0.lighting?.technology ?? "" },
-          { path: "units[0].lighting.headlights", label: "Headlights", current: u0.lighting?.headlights ?? "" },
-          { path: "units[0].lighting.rearLights", label: "Rear lights", current: u0.lighting?.rearLights ?? "" },
-          { path: "units[0].lighting.directional", label: "Directional lighting", current: u0.lighting?.directional !== undefined ? String(u0.lighting.directional) : "" },
-          { path: "units[0].lighting.cab", label: "Cab lighting", current: u0.lighting?.cab ?? "" },
-          { path: "units[0].lighting.interior", label: "Interior lighting", current: u0.lighting?.interior ?? "" },
-          { path: "units[0].contents", label: "Set contents", current: (u0.contents ?? []).join("; ") },
-          { path: "units[0].digital.decoder", label: "Decoder equipment", current: u0.digital?.decoder ?? "" },
-          { path: "units[0].digital.interface", label: "Decoder interface", current: u0.digital?.interface ?? "" },
-          { path: "units[0].digital.protocols", label: "Digital protocols", current: (u0.digital?.protocols ?? []).join(", ") },
-          { path: "units[0].digital.sound", label: "Sound equipment", current: u0.digital?.sound ?? "" },
-          { path: "units[0].digital.functions", label: "Function keys (F0..F68)", current: `${(u0.digital?.functions ?? []).length} functions` },
-          { path: "units[0].physics.weightGrams", label: "Weight (g)", current: String(u0.physics?.weightGrams ?? "") },
-          { path: "units[0].axleFormula", label: "Axle formula", current: String(u0.axleFormula ?? "") },
-          { path: "units[0].physics.bogieSpacingMm", label: "Bogie spacing (mm)", current: String(u0.physics?.bogieSpacingMm ?? "") },
-          { path: "units[0].physics.overhangMm", label: "Overhang (mm)", current: String(u0.physics?.overhangMm ?? "") },
-        ];
-
-    const openVehicleReport = (initialField?: string) =>
+    const openVehicleReport = () =>
       openReportModal({
         mode: "correction",
         domain: "vehicle",
         catalog: doc.id,
         article: v.article,
+        itemId: v.id,
         itemName: v.name,
-        fields,
-        initialField,
+        values: {
+          name: v.name,
+          ean: v.ean ?? "",
+          runningNumber: u0.runningNumber ?? "",
+          railways: (u0.railways ?? v.railways ?? []).join(", "),
+          eras: (u0.eras ?? v.eras ?? []).join(", "),
+          lengthMm:
+            u0.lengthMm !== undefined
+              ? String(u0.lengthMm)
+              : v.setLengthMm !== undefined
+                ? String(v.setLengthMm)
+                : "",
+          minRadiusMm: u0.minRadiusMm !== undefined ? String(u0.minRadiusMm) : "",
+          prototypeRef: activeProtoRef ?? "",
+          decoder: u0.digital?.decoder ?? "",
+          interface: u0.digital?.interface ?? "",
+          sound: u0.digital?.sound ?? "",
+          productUrl: v.productUrl ?? "",
+          manualUrl: v.manualUrl ?? "",
+        },
+        functions: (u0.digital?.functions ?? []).map((f) => ({
+          key: f.key,
+          label: f.label,
+          ...(f.role ? { role: f.role } : {}),
+        })),
       });
 
     const unitRows = units
@@ -1634,15 +1579,12 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
         proto
           ? (() => {
               const pRow = (label: string, valHtml: string, fieldPath?: string, monoVal = false) => {
-                const btn = fieldPath
-                  ? `<button type="button" class="btn-field-report" data-proto-report-field="${esc(fieldPath)}" title="${esc(t("reportThisField"))}">✎</button>`
-                  : "";
                 const info = fieldInfoBadge(
                   lookupFieldDesc("prototype", label) ?? lookupFieldDesc("prototype", fieldPath ?? "")
                 );
                 return `<tr>
                   <th>${esc(label)}${fieldPath ? ` <span class="mono" style="font-weight:400;font-size:11px;opacity:0.75">(${esc(fieldPath)})</span>` : ""}${info}</th>
-                  <td><div class="kv-val-wrap"><span class="${monoVal ? "mono" : ""}">${valHtml}</span>${btn}</div></td>
+                  <td><div class="kv-val-wrap"><span class="${monoVal ? "mono" : ""}">${valHtml}</span></div></td>
                 </tr>`;
               };
               return `<div class="section-block">
@@ -1650,7 +1592,6 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
                   <h3 style="margin:0">${esc(t("prototypeSection"))} <span class="pill pill-mono">${esc(proto.id)}</span></h3>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
                     <button type="button" class="btn btn-sm" id="btn-open-proto-catalog">${esc(t("openInPrototypeCatalog"))}</button>
-                    <button type="button" class="btn btn-sm" id="btn-report-vehicle-proto">${esc(t("reportPrototypeError"))}</button>
                   </div>
                 </div>
                 <p style="font-size:12px;color:var(--muted);margin:0 0 6px">${esc(t("prototypeOverrideNote"))}</p>
@@ -1785,24 +1726,8 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       btn.addEventListener("click", () => void jumpToDigitalItem(btn.dataset.jumpDigital!));
     });
     if (proto) {
-      const protoCatId = proto.id.split(":")[0];
-      const openProtoReport = (initialField?: string) =>
-        openReportModal({
-          mode: "correction",
-          domain: "prototype",
-          catalog: protoCatId,
-          article: proto.code,
-          itemName: `${proto.class} – ${proto.name}`,
-          fields: buildPrototypeReportFields(proto),
-          initialField,
-        });
-      document.getElementById("btn-report-vehicle-proto")?.addEventListener("click", () => openProtoReport());
       document.getElementById("btn-open-proto-catalog")?.addEventListener("click", () => jumpToPrototype(proto.id));
-      pane.querySelectorAll<HTMLButtonElement>("[data-proto-report-field]").forEach((btn) => {
-        btn.addEventListener("click", () => openProtoReport(btn.dataset.protoReportField));
-      });
     }
-    wireFieldReportButtons(pane, openVehicleReport);
   } catch (e) {
     setStatus((e as Error).message);
   }
@@ -2203,10 +2128,17 @@ function showSignalDetail(): void {
     document.getElementById("btn-report-signal-proto")?.addEventListener("click", () => {
       openReportModal({
         mode: "correction",
-        domain: "digital",
+        domain: "signal",
         catalog: row.catalogId,
         article: row.systemId,
-        fields: [{ path: "items[].signalTypes", label: "Signal aspects", current: row.typeCode }],
+        itemId: row.systemId,
+        itemName: `${row.systemName} · ${row.typeName}`,
+        values: {
+          signalSystemRef: row.systemId,
+          signalTypeCode: row.typeCode,
+          name: row.typeName,
+          supportedAspects: row.aspects.map((a) => a.code).join(", "),
+        },
       });
     });
   } else {
@@ -2356,14 +2288,27 @@ function showSignalDetail(): void {
     document.getElementById("btn-report-signal-art")?.addEventListener("click", () => {
       openReportModal({
         mode: "correction",
-        domain: "digital",
+        domain: "signal",
         catalog: art.catalogId,
-        article: art.id,
-        fields: [
-          { path: "name", label: "Name", current: art.name },
-          { path: "supportedAspects", label: "Supported aspects", current: art.supportedAspects.join(", ") },
-          { path: "heightMm", label: "Height (mm)", current: String(art.heightMm ?? "") },
-        ],
+        article: art.article,
+        itemId: art.id,
+        itemName: art.name,
+        values: {
+          maker: art.maker ?? "",
+          scale: art.scale ?? "",
+          article: art.article,
+          name: art.name,
+          signalSystemRef: art.signalSystemRef,
+          signalTypeCode: art.signalTypeCode,
+          supportedAspects: art.supportedAspects.join(", "),
+          construction: art.construction ?? "",
+          mastType: art.mastType ?? "",
+          controlMethod: art.controlMethod ?? "",
+          heightMm: art.heightMm !== undefined ? String(art.heightMm) : "",
+          recommendedDecoderRef: art.recommendedDecoderRef ?? "",
+          productUrl: art.productUrl ?? "",
+          manualUrl: art.manualUrl ?? "",
+        },
       });
     });
   }
@@ -2526,10 +2471,9 @@ function renderDigitalTab(): void {
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
             <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
-            <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           <table class="data-table">
-            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Track Protocols</th><th>Feedback Buses</th><th>Host Protocols</th><th>Max Current</th><th>Links</th><th>Certainty</th></tr></thead>
+            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Track Protocols</th><th>Feedback Buses</th><th>Host Protocols</th><th>Max Current</th><th>Links</th><th>Certainty</th><th></th></tr></thead>
             <tbody>
               ${items
                 .map((it) => {
@@ -2547,6 +2491,7 @@ function renderDigitalTab(): void {
                     <td class="mono">${esc(cur)}</td>
                     <td style="white-space:nowrap">${renderDigitalLinks(it)}</td>
                     <td>${certaintyBadge(it.certainty as string | undefined)}</td>
+                    <td style="white-space:nowrap"><button type="button" class="btn btn-xs" data-report-digital-item="${esc(doc.id)}|${esc(it.id)}">${esc(t("reportRowShort"))}</button></td>
                   </tr>`;
                 })
                 .join("")}
@@ -2560,10 +2505,9 @@ function renderDigitalTab(): void {
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
             <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
-            <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           <table class="data-table">
-            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Bus</th><th>Track Protocols</th><th>Max Current</th><th>RailCom</th><th>Voltage</th><th>Links</th><th>Certainty</th></tr></thead>
+            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Bus</th><th>Track Protocols</th><th>Max Current</th><th>RailCom</th><th>Voltage</th><th>Links</th><th>Certainty</th><th></th></tr></thead>
             <tbody>
               ${items
                 .map((it) => {
@@ -2583,6 +2527,7 @@ function renderDigitalTab(): void {
                     <td class="mono">${esc(vStr)}</td>
                     <td style="white-space:nowrap">${renderDigitalLinks(it)}</td>
                     <td>${certaintyBadge(it.certainty as string | undefined)}</td>
+                    <td style="white-space:nowrap"><button type="button" class="btn btn-xs" data-report-digital-item="${esc(doc.id)}|${esc(it.id)}">${esc(t("reportRowShort"))}</button></td>
                   </tr>`;
                 })
                 .join("")}
@@ -2598,12 +2543,11 @@ function renderDigitalTab(): void {
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
             <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
-            <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           ${
             items.length > 1 || singleCvs.length === 0
               ? `<table class="data-table" style="margin-bottom:12px">
-                  <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Category</th><th>Interface</th><th>Protocols</th><th>Max I</th><th>Outputs</th><th>CVs</th><th>Links</th><th>Certainty</th></tr></thead>
+                  <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Category</th><th>Interface</th><th>Protocols</th><th>Max I</th><th>Outputs</th><th>CVs</th><th>Links</th><th>Certainty</th><th></th></tr></thead>
                   <tbody>
                     ${items
                       .map((it) => {
@@ -2627,12 +2571,13 @@ function renderDigitalTab(): void {
                           <td>${cvToggle}</td>
                           <td style="white-space:nowrap">${renderDigitalLinks(it)}</td>
                           <td>${certaintyBadge(it.certainty as string | undefined)}</td>
+                          <td style="white-space:nowrap"><button type="button" class="btn btn-xs" data-report-digital-item="${esc(doc.id)}|${esc(it.id)}">${esc(t("reportRowShort"))}</button></td>
                         </tr>`;
                       })
                       .join("")}
                   </tbody>
                 </table>`
-              : ""
+              : `<div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" class="btn btn-xs" data-report-digital-item="${esc(doc.id)}|${esc(dec.id)}">${esc(t("reportRowShort"))}</button></div>`
           }
           ${singleCvs.length > 0 && items.length === 1 ? renderCvTable(singleCvs) : ""}
           ${rawJsonBlock(doc)}
@@ -2643,10 +2588,9 @@ function renderDigitalTab(): void {
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
             <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
-            <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           <table class="data-table">
-            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Type</th><th>Mounting</th><th>Frog / End</th><th>Compatible Systems</th><th>Decoder</th><th>Links</th><th>Certainty</th></tr></thead>
+            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Type</th><th>Mounting</th><th>Frog / End</th><th>Compatible Systems</th><th>Decoder</th><th>Links</th><th>Certainty</th><th></th></tr></thead>
             <tbody>
               ${items
                 .map((it) => {
@@ -2680,6 +2624,7 @@ function renderDigitalTab(): void {
                     <td>${decHtml}</td>
                     <td style="white-space:nowrap">${renderDigitalLinks(it)}</td>
                     <td>${certaintyBadge(it.certainty as string | undefined)}</td>
+                    <td style="white-space:nowrap"><button type="button" class="btn btn-xs" data-report-digital-item="${esc(doc.id)}|${esc(it.id)}">${esc(t("reportRowShort"))}</button></td>
                   </tr>`;
                 })
                 .join("")}
@@ -2693,10 +2638,9 @@ function renderDigitalTab(): void {
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
             <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
-            <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           <table class="data-table">
-            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Detection</th><th>Max Current</th><th>RailCom</th><th>Power</th><th>Links</th><th>Certainty</th></tr></thead>
+            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Detection</th><th>Max Current</th><th>RailCom</th><th>Power</th><th>Links</th><th>Certainty</th><th></th></tr></thead>
             <tbody>
               ${items
                 .map((it) => {
@@ -2712,6 +2656,7 @@ function renderDigitalTab(): void {
                     <td class="mono">${esc(it.powerSystem ?? "—")}</td>
                     <td style="white-space:nowrap">${renderDigitalLinks(it)}</td>
                     <td>${certaintyBadge(it.certainty as string | undefined)}</td>
+                    <td style="white-space:nowrap"><button type="button" class="btn btn-xs" data-report-digital-item="${esc(doc.id)}|${esc(it.id)}">${esc(t("reportRowShort"))}</button></td>
                   </tr>`;
                 })
                 .join("")}
@@ -2725,10 +2670,9 @@ function renderDigitalTab(): void {
         <div class="card">
           <div class="detail-header" style="margin-bottom:10px">
             <div><span class="pill pill-mono pill-accent">${esc(doc.id)}</span><h2>${esc(doc.name)}</h2></div>
-            <button type="button" class="btn btn-sm" data-report-digital="${esc(doc.id)}">${esc(t("reportError"))}</button>
           </div>
           <table class="data-table">
-            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Bus</th><th>Detection</th><th>Channels</th><th>Power</th><th>Links</th><th>Certainty</th></tr></thead>
+            <thead><tr><th>ID</th><th>Maker</th><th>Name</th><th>Bus</th><th>Detection</th><th>Channels</th><th>Power</th><th>Links</th><th>Certainty</th><th></th></tr></thead>
             <tbody>
               ${items
                 .map(
@@ -2742,6 +2686,7 @@ function renderDigitalTab(): void {
                     <td class="mono">${esc(it.powerSystem ?? "—")}</td>
                     <td style="white-space:nowrap">${renderDigitalLinks(it)}</td>
                     <td>${certaintyBadge(it.certainty as string | undefined)}</td>
+                    <td style="white-space:nowrap"><button type="button" class="btn btn-xs" data-report-digital-item="${esc(doc.id)}|${esc(it.id)}">${esc(t("reportRowShort"))}</button></td>
                   </tr>`
                 )
                 .join("")}
@@ -2776,17 +2721,22 @@ function renderDigitalTab(): void {
       }
     });
   });
-  host.querySelectorAll<HTMLButtonElement>("[data-report-digital]").forEach((btn) => {
+  host.querySelectorAll<HTMLButtonElement>("[data-report-digital-item]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const catId = btn.dataset.reportDigital!;
-      const fields: ReportFieldOption[] = [
-        { path: "name", label: "Name", current: "" },
-        { path: "items[].cvs", label: "CV definition", current: "" },
-        { path: "items[].bus", label: "Bus protocol", current: "" },
-        { path: "items[].channels", label: "Channel count", current: "" },
-        { path: "items[].detectionMethod", label: "Detection method", current: "" },
-      ];
-      openReportModal({ mode: "correction", domain: "digital", catalog: catId, article: "", fields });
+      const [catId, itemId] = btn.dataset.reportDigitalItem!.split("|");
+      const doc = digitalDocsCache.find((d) => d.id === catId);
+      const it = doc?.items.find((x) => String(x.id) === itemId);
+      if (!doc || !it) return;
+      openReportModal({
+        mode: "correction",
+        domain: "digital",
+        subtype: doc.domain as DigitalSubtype,
+        catalog: doc.id,
+        article: String(it.article ?? it.id),
+        itemId: String(it.id),
+        itemName: String(it.name ?? ""),
+        values: extractDigitalValues(doc.domain, it),
+      });
     });
   });
 }
@@ -3121,16 +3071,30 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
     const visual = resolveVehicleVisual({ prototype: p, scaleRatio: 160 });
     destroyActive3d();
 
-    const fields = buildPrototypeReportFields(p);
-    const openProtoReport = (initialField?: string) =>
+    const openProtoReport = () =>
       openReportModal({
         mode: "correction",
         domain: "prototype",
         catalog: pDoc.id,
         article: p.code,
+        itemId: p.id,
         itemName: `${p.class} – ${p.name}`,
-        fields,
-        initialField,
+        values: {
+          class: p.class ?? "",
+          name: p.name ?? "",
+          kind: p.kind ?? "",
+          traction: p.traction ?? "",
+          axleFormula: p.axleFormula ?? "",
+          lengthMm: p.lengthMm !== undefined ? String(p.lengthMm) : "",
+          vmaxKmh: p.vmaxKmh !== undefined ? String(p.vmaxKmh) : "",
+          powerKw: p.powerKw !== undefined ? String(p.powerKw) : "",
+          weightTonnes: p.weightTonnes !== undefined ? String(p.weightTonnes) : "",
+          builtFrom: p.builtFrom !== undefined ? String(p.builtFrom) : "",
+          builtTo: p.builtTo !== undefined ? String(p.builtTo) : "",
+          railways: (p.railways ?? []).join(", "),
+          eras: (p.eras ?? []).join(", "),
+          wikidataId: p.wikidataId ?? "",
+        },
       });
 
     const linked = searchIndex.vehicles.filter((v) => v.prototypeRef === p.id);
@@ -3299,7 +3263,6 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
     });
 
     document.getElementById("btn-report-prototype")?.addEventListener("click", () => openProtoReport());
-    wireFieldReportButtons(pane, (fieldPath) => openProtoReport(fieldPath));
 
     pane.querySelectorAll<HTMLTableRowElement>("[data-jump-vehicle]").forEach((row) => {
       row.addEventListener("click", () => {
@@ -3511,8 +3474,13 @@ function showBacklogDetail(itemId: string): void {
       catalog: item.catalogId,
       article: item.article,
       itemName: item.name,
-      scale: item.scale,
-      maker: item.maker ?? existingCat?.maker,
+      values: {
+        catalog: item.catalogId,
+        article: item.article,
+        name: item.name,
+        scale: item.scale,
+        maker: item.maker ?? existingCat?.maker ?? "",
+      },
       initialComment: `Backlog (${item.reason}): ${item.neededInfo}`,
     });
   });
@@ -3833,9 +3801,11 @@ async function init(): Promise<void> {
         ? "prototype"
         : tab === "vehicles"
           ? "vehicle"
-          : tab === "digital" || tab === "signals"
-            ? "digital"
-            : "track";
+          : tab === "signals"
+            ? "signal"
+            : tab === "digital"
+              ? "digital"
+              : "track";
     openReportModal({ mode: "missing", domain });
   });
 

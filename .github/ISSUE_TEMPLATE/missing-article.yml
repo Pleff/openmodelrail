@@ -16,6 +16,7 @@ body:
         - track
         - vehicle
         - prototype
+        - signal
         - digital
         - compatibility
     validations:
@@ -70,22 +71,22 @@ body:
   - type: textarea
     id: specs
     attributes:
-      label: Known specifications / Bekannte Daten
-      description: "Dimensions (mm, deg), era, railway, EAN, decoder interface, protocols, CV list, etc."
+      label: Known specifications / Bekannte Daten (optional)
+      description: "Dimensions (mm, deg), era, railway, EAN, decoder interface, protocols, CV list, function keys (F0–F68), etc."
       placeholder: |
         lengthMm: ...
         radiusMm: ...
         ean: ...
     validations:
-      required: true
+      required: false
 
   - type: input
     id: source_title
     attributes:
-      label: Source title / Beleg
+      label: Source title / Beleg (optional, recommended)
       placeholder: "e.g. Manufacturer catalog 2026 or own measurement"
     validations:
-      required: true
+      required: false
 
   - type: input
     id: source_url

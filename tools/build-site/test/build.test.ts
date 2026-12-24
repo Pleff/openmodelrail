@@ -9,6 +9,15 @@ import { renderTrackSvg, renderVehicleElevationSvg } from "../../../portal/src/s
 import { renderSignalSvg } from "../../../portal/src/signal-svg.js";
 import { OpenModelRailClient } from "../../../examples/typescript-consumer/omrail-client.js";
 import {
+  buildGithubIssueUrl,
+  buildIssueMarkdown,
+  computeFieldChanges,
+  functionsEqual,
+  getEntityFieldDefs,
+  parseFunctionLines,
+  validateReportInput,
+} from "../../../portal/src/report.js";
+import {
   buildCompatibilityOverrideMap,
   listCompatibleSystemsForCatalog,
   type CompatibilityOverride,
@@ -1032,4 +1041,66 @@ test("TypeScript consumer client and enriched llms.txt work end-to-end against d
   const veh = await client.resolveVehicleWithPrototype("h0-maerklin", "39322");
   assert.equal(veh?.prototype?.id, "de-rail:v-320");
   assert.ok(veh?.effective.axleFormula);
+});
+
+test("unified reporting pure helpers compute diffs, parse F-keys, validate, and build issues", () => {
+  const trackDefs = getEntityFieldDefs("track", undefined, "correction");
+  const changes = computeFieldChanges(
+    trackDefs,
+    { name: "Gerade 104,2", lengthMm: "104.2", radiusMm: "" },
+    { name: "Gerade 104,2", lengthMm: "104.5", radiusMm: "" },
+    "de"
+  );
+  assert.equal(changes.length, 1);
+  assert.equal(changes[0].field, "lengthMm");
+  assert.equal(changes[0].before, "104.2");
+  assert.equal(changes[0].after, "104.5");
+
+  const parsedFns = parseFunctionLines("F0: Spitzenlicht\n1 Sound ein\nF2 - Horn\ninvalid\nF99: Out of range");
+  assert.deepEqual(parsedFns, [
+    { key: 0, label: "Spitzenlicht" },
+    { key: 1, label: "Sound ein" },
+    { key: 2, label: "Horn" },
+  ]);
+  assert.equal(functionsEqual(parsedFns, [...parsedFns]), true);
+  assert.equal(functionsEqual(parsedFns, parsedFns.slice(0, 2)), false);
+
+  assert.equal(
+    validateReportInput({ omrailReport: "0.2", mode: "correction", domain: "track", changes: [], created: "2026-12-24T00:00:00Z" }).ok,
+    false
+  );
+  assert.equal(
+    validateReportInput({ omrailReport: "0.2", mode: "correction", domain: "vehicle", functionsChanged: true, created: "2026-12-24T00:00:00Z" }).ok,
+    true
+  );
+  assert.equal(
+    validateReportInput({ omrailReport: "0.2", mode: "missing", domain: "signal", data: {}, created: "2026-12-24T00:00:00Z" }).ok,
+    false
+  );
+  assert.equal(
+    validateReportInput({ omrailReport: "0.2", mode: "missing", domain: "signal", data: { article: "4509" }, created: "2026-12-24T00:00:00Z" }).ok,
+    true
+  );
+
+  const payload = {
+    omrailReport: "0.2" as const,
+    mode: "correction" as const,
+    domain: "vehicle" as const,
+    target: { catalog: "n-minitrix", article: "16233", itemId: "n-minitrix:16233", itemName: "BR 218" },
+    changes,
+    functions: parsedFns,
+    functionsChanged: true,
+    comment: "Testkommentar",
+    created: "2026-12-24T08:00:00Z",
+    _hp: "should-be-stripped",
+  };
+  const md = buildIssueMarkdown(payload);
+  assert.match(md, /104\.5/);
+  assert.match(md, /\*\*F0\*\* \| Spitzenlicht/);
+  assert.doesNotMatch(md, /should-be-stripped/);
+
+  const ghUrl = buildGithubIssueUrl(payload);
+  assert.ok(ghUrl.startsWith("https://github.com/Pleff/openmodelrail/issues/new?"));
+  assert.ok(ghUrl.includes("labels=data-correction"));
+  assert.ok(fs.existsSync(path.join(DIST, "config.js")), "dist/config.js copied");
 });

@@ -540,6 +540,7 @@ function build(): void {
   // 4. Copy portal static assets & compile portal TypeScript
   copyFileEnsureDir(path.join(PORTAL_DIR, "index.html"), path.join(DIST_DIR, "index.html"));
   copyFileEnsureDir(path.join(PORTAL_DIR, "styles.css"), path.join(DIST_DIR, "styles.css"));
+  copyFileEnsureDir(path.join(PORTAL_DIR, "config.js"), path.join(DIST_DIR, "config.js"));
   fs.writeFileSync(path.join(DIST_DIR, ".nojekyll"), "", "utf8");
 
   const tscBin = path.join(REPO_ROOT, "tools", "build-site", "node_modules", "typescript", "bin", "tsc");

@@ -1,0 +1,14 @@
+name = "omrail-report-worker"
+main = "src/worker.mjs"
+compatibility_date = "2025-01-01"
+
+[vars]
+GITHUB_OWNER = "Pleff"
+GITHUB_REPO = "openmodelrail"
+ALLOWED_ORIGINS = "https://pleff.github.io"
+
+# Required secret (set via CLI, never commit!):
+#   npx wrangler secret put GITHUB_TOKEN
+#
+# Optional secret for Cloudflare Turnstile bot protection:
+#   npx wrangler secret put TURNSTILE_SECRET_KEY

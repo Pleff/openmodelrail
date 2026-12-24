@@ -24,7 +24,7 @@
           <select id="global-gauge-filter" class="global-gauge-select" aria-label="Spurweite"></select>
           <button type="button" id="global-gauge-reset" class="global-gauge-reset" hidden aria-label="Reset gauge filter">×</button>
         </div>
-        <button type="button" class="btn btn-primary" id="btn-report-missing" data-i18n="reportMissing">Fehlenden Artikel vorschlagen</button>
+        <button type="button" class="btn btn-primary" id="btn-report-missing" data-i18n="reportMissing">Fehlenden Artikel erfassen</button>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="de">DE</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -179,106 +179,98 @@
     </div>
   </footer>
 
-  <!-- Reporting Modal -->
-  <dialog id="report-dialog" class="modal" aria-labelledby="report-dialog-title">
-    <form method="dialog" id="report-form" class="modal-form">
+  <!-- Unified Reporting Modal -->
+  <dialog id="report-dialog" class="modal modal-wide" aria-labelledby="report-dialog-title">
+    <form method="dialog" id="report-form" class="modal-form" novalidate>
       <div class="modal-header">
-        <h2 id="report-dialog-title" data-i18n="reportTitle">Datenmeldung erstellen</h2>
+        <h2 id="report-dialog-title" data-i18n="reportTitle">Korrektur melden</h2>
         <button type="button" class="btn-icon" id="report-close" aria-label="Close">×</button>
       </div>
-      <p class="modal-hint" data-i18n="reportHint">Nur Fakten und Maße mit Beleg (keine Handelspreise, keine kopierten Werbetexte). Alle Daten stehen unter CC0 1.0.</p>
-      <input type="hidden" id="rep-mode" value="correction" />
+      <p class="modal-hint" data-i18n="reportHint">Ändere einfach die gewünschten Felder und/oder nutze das Freitextfeld. Bitte nur Fakten und Maße ohne Handelspreise (CC0 1.0).</p>
+      <input type="text" id="rep-honeypot" name="_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" aria-hidden="true" />
       <div id="rep-context-banner" class="report-context-banner" hidden></div>
-      <div class="form-grid">
-        <label id="rep-domain-wrap">
-          <span data-i18n="repDomain">Bereich</span>
-          <select id="rep-domain" required>
-            <option value="track">track</option>
-            <option value="vehicle">vehicle</option>
-            <option value="prototype">prototype</option>
-            <option value="digital">digital</option>
-            <option value="compatibility">compatibility</option>
+      <div class="form-grid" id="rep-type-row">
+        <label id="rep-domain-wrap" hidden>
+          <span data-i18n="repDomain">Was fehlt?</span>
+          <select id="rep-domain">
+            <option value="track">Gleis / Track</option>
+            <option value="vehicle">Fahrzeug / Vehicle</option>
+            <option value="prototype">Vorbild-Baureihe / Prototype</option>
+            <option value="signal">Signal / Signal hardware</option>
+            <option value="digital">Digital-Hardware</option>
           </select>
         </label>
-        <label id="rep-catalog-wrap">
-          <span data-i18n="repCatalog">Katalog</span>
-          <input id="rep-catalog" type="text" required placeholder="n-minitrix" />
-        </label>
-        <label id="rep-article-wrap">
-          <span data-i18n="repArticle">Artikelnummer / ID</span>
-          <input id="rep-article" type="text" required placeholder="14954" />
-        </label>
-        <label id="rep-scale-wrap" hidden>
-          <span data-i18n="repScale">Spurweite</span>
-          <select id="rep-scale">
-            <option value="N">N</option>
-            <option value="H0">H0</option>
-            <option value="TT">TT</option>
-            <option value="Z">Z</option>
-            <option value="0">0</option>
-            <option value="1">1</option>
-            <option value="G">G</option>
-            <option value="OTHER">OTHER</option>
+        <label id="rep-subtype-wrap" hidden>
+          <span data-i18n="repSubtype">Digital-Kategorie</span>
+          <select id="rep-subtype">
+            <option value="COMMAND_STATION">Zentrale / Command Station</option>
+            <option value="BOOSTER">Booster</option>
+            <option value="FEEDBACK">Rückmelder / Feedback</option>
+            <option value="DECODER">Lok-/Sound-/Funktionsdecoder</option>
+            <option value="ACCESSORY_DECODER">Zubehör-/Signaldecoder</option>
+            <option value="TURNOUT_DRIVE">Weichenantrieb / Turnout Drive</option>
+            <option value="REVERSE_LOOP">Kehrschleifenmodul / Reverse Loop</option>
           </select>
-        </label>
-        <label id="rep-maker-wrap" hidden>
-          <span data-i18n="repMaker">Hersteller</span>
-          <input id="rep-maker" type="text" placeholder="Minitrix" />
-        </label>
-        <label id="rep-name-wrap" hidden>
-          <span data-i18n="repName">Bezeichnung</span>
-          <input id="rep-name" type="text" />
-        </label>
-        <label id="rep-field-wrap">
-          <span data-i18n="repFieldSelect">Feld auswählen</span>
-          <select id="rep-field-select"></select>
-        </label>
-        <label id="rep-current-wrap">
-          <span data-i18n="repCurrent">Aktueller Wert</span>
-          <input id="rep-current" type="text" readonly />
-        </label>
-        <label id="rep-field-custom-wrap" class="span-2" hidden>
-          <span data-i18n="repFieldCustom">Eigener Feldpfad</span>
-          <input id="rep-field-custom" type="text" placeholder="z. B. electric.frogType" />
-        </label>
-        <label class="span-2">
-          <span id="rep-proposed-label" data-i18n="repProposed">Vorgeschlagener Wert / Daten</span>
-          <textarea id="rep-proposed" rows="2" required></textarea>
-        </label>
-        <label>
-          <span data-i18n="repSourceType">Quellenart</span>
-          <select id="rep-source-type" required>
-            <option value="MANUFACTURER">MANUFACTURER</option>
-            <option value="COMMUNITY_MEASURED">COMMUNITY_MEASURED</option>
-            <option value="COMMUNITY_REPORT">COMMUNITY_REPORT</option>
-            <option value="DEALER">DEALER</option>
-            <option value="OTHER">OTHER</option>
-          </select>
-        </label>
-        <label>
-          <span data-i18n="repSourceTitle">Beleg / Quelle</span>
-          <input id="rep-source-title" type="text" required placeholder="Anleitung S. 4 / eigene Messung" />
-        </label>
-        <label class="span-2">
-          <span data-i18n="repSourceUrl">Quellen-URL (optional)</span>
-          <input id="rep-source-url" type="url" placeholder="https://..." />
-        </label>
-        <label class="span-2">
-          <span data-i18n="repComment">Bemerkung (optional)</span>
-          <textarea id="rep-comment" rows="2"></textarea>
         </label>
       </div>
+      <div class="form-grid" id="rep-dynamic-fields" style="margin-top:8px"></div>
+
+      <div id="rep-functions-section" class="rep-fn-section" hidden>
+        <div class="rep-fn-header">
+          <strong data-i18n="repFnTitle">Funktionstasten (F0–F68)</strong>
+          <button type="button" class="btn btn-sm" id="rep-fn-add" data-i18n="repFnAdd">+ Taste hinzufügen</button>
+        </div>
+        <div id="rep-fn-list"></div>
+        <details class="rep-fn-bulk-details">
+          <summary data-i18n="repFnBulkSummary">Schnelleingabe (mehrere Tasten einfügen)</summary>
+          <textarea id="rep-fn-bulk" rows="3" placeholder="F0: Spitzenlicht&#10;F1: Motorgeräusch&#10;F2: Horn"></textarea>
+          <button type="button" class="btn btn-sm" id="rep-fn-bulk-apply" data-i18n="repFnBulkApply" style="margin-top:6px">Übernehmen</button>
+        </details>
+      </div>
+
+      <div class="form-grid" style="margin-top:10px">
+        <label class="span-2">
+          <span data-i18n="repComment">Freitext / Bemerkung (immer möglich)</span>
+          <textarea id="rep-comment" rows="3" placeholder="Weitere Infos, Korrekturen, Hinweise oder Besonderheiten…"></textarea>
+        </label>
+      </div>
+
+      <details class="rep-source-details" style="margin-top:10px">
+        <summary data-i18n="repSourceOptional">Quelle / Beleg (optional, empfohlen)</summary>
+        <div class="form-grid" style="margin-top:8px">
+          <label>
+            <span data-i18n="repSourceType">Quellenart</span>
+            <select id="rep-source-type">
+              <option value="MANUFACTURER">MANUFACTURER</option>
+              <option value="COMMUNITY_MEASURED">COMMUNITY_MEASURED</option>
+              <option value="COMMUNITY_REPORT">COMMUNITY_REPORT</option>
+              <option value="DEALER">DEALER</option>
+              <option value="OTHER">OTHER</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="repSourceTitle">Beleg / Quelle</span>
+            <input id="rep-source-title" type="text" placeholder="Anleitung S. 4 / eigene Messung" />
+          </label>
+          <label class="span-2">
+            <span data-i18n="repSourceUrl">Quellen-URL (optional)</span>
+            <input id="rep-source-url" type="url" placeholder="https://..." />
+          </label>
+        </div>
+      </details>
+
       <div class="modal-actions">
-        <button type="button" class="btn btn-primary" id="rep-open-issue" data-i18n="openGithubIssue">GitHub-Issue öffnen</button>
-        <button type="button" class="btn" id="rep-send-endpoint" hidden data-i18n="sendToServer">An Server senden</button>
+        <button type="button" class="btn btn-primary" id="rep-send-endpoint" hidden data-i18n="sendDirect">Direkt absenden (ohne Account)</button>
+        <button type="button" class="btn btn-primary" id="rep-open-issue" data-i18n="openGithubIssue">Mit GitHub-Account öffnen</button>
         <button type="button" class="btn" id="rep-copy-json" data-i18n="copyReportJson">JSON kopieren</button>
         <button type="button" class="btn" id="rep-download-json" data-i18n="downloadReportJson">JSON speichern</button>
       </div>
-      <p class="modal-action-note" id="rep-action-note" data-i18n="repActionNote">Öffnet ein vorausgefülltes Formular auf GitHub (oder kopiere/speichere die Meldung als JSON).</p>
+      <p class="modal-action-note" id="rep-action-note" data-i18n="repActionNote">Öffnet ein vorausgefülltes GitHub-Issue (oder kopiere/speichere die Meldung als JSON).</p>
       <p id="rep-feedback" class="rep-feedback" hidden></p>
     </form>
   </dialog>
 
+  <script src="./config.js"></script>
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>

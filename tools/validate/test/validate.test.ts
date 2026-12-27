@@ -3952,7 +3952,20 @@ test("DQ-42: freight wagon prototypes carry the values of their own type", () =>
     assert.equal(/Länge nicht belegt/.test(x.note ?? ""), x.lengthMm === undefined, x.code);
 });
 
-test("Fleischmann N function keys: uniform mute label, switching direction and roles", () => {
+test("the mute function has the same label in all vehicle catalogs", () => {
+  const dir = path.join(REPO_ROOT, "data", "vehicles");
+  let count = 0;
+  for (const file of fs.readdirSync(dir).filter(f => f.endsWith(".omrail.json"))) {
+    for (const a of JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")).articles ?? [])
+      for (const u of a.units ?? []) for (const f of u.digital?.functions ?? []) {
+        assert.equal(f.label === "Lautlos", f.role === "SOUND_FADE", `${a.id} F${f.key}`);
+        if (f.role === "SOUND_FADE") count++;
+      }
+  }
+  assert.ok(count >= 303);
+});
+
+test("Fleischmann N function keys: switching direction and roles", () => {
   const doc = JSON.parse(fs.readFileSync(
     path.join(REPO_ROOT, "data", "vehicles", "n-fleischmann.omrail.json"), "utf8"));
   const keys = (n: string) => new Map<number, any>(doc.articles.find((a: any) => a.article === n)
@@ -3962,7 +3975,6 @@ test("Fleischmann N function keys: uniform mute label, switching direction and r
     assert.equal(new Set(functions.map(f => f.key)).size, functions.length, a.id);
     for (const f of functions) {
       assert.ok(f.role, `${a.id} F${f.key}`);
-      assert.equal(f.label === "Lautlos", f.role === "SOUND_FADE", `${a.id} F${f.key}`);
     }
   }
   // "aus/ein" on the sheet: the key switches the light of this cab off. Other sheets say "ein/aus" or nothing.

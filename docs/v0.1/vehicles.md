@@ -28,7 +28,7 @@ For CC0 1.0 hygiene and longevity, **commercial/ephemeral fields (`price`, `stat
 * **`unit.traction`:** `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE` (prototype/unit propulsion type; use `powered: false` for unmotorized dummy locomotives or trailers).
 * **`unit.eras`:** Array of NEM 800 era codes, e.g. `["III"]`, `["IVa"]`, `["V", "VI"]` (unique entries, at least one when present)
 * **`equipmentState` (`digital.decoder`, `digital.sound`, `lighting.interior`, `lighting.cab`):** Unified enum `NONE`, `PREPARED`, `INSTALLED` defined in `common.schema.json` (`NONE` = not present/unprepared; `PREPARED` = socket/enclosure/wiring prepared for retrofit; `INSTALLED` = factory-installed).
-* **`digital.functions[].role`** gives a function key a language-neutral meaning. Keep the original label even when the role is known.
+* **`digital.functions[].role`** gives a function key a language-neutral meaning. Keep the original label even when the role is known. One exception: the bundled catalogs label every `SOUND_FADE` key “Lautlos”.
 
 ### Decoder function roles
 

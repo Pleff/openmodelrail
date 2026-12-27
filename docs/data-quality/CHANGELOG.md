@@ -2,7 +2,7 @@
 
 ## Funktionstasten Fleischmann N · 27.12.2026
 
-[Tasten geprüft und korrigiert](FLEISCHMANN-FUNKTIONSTASTEN.md). 3.520 Tasten mit den Funktionsblättern verglichen, keine falsche Tastennummer. Schaltrichtung bei 42 Tasten für das Spitzenlicht ergänzt, „Lautlos“ einheitlich benannt, 966 fehlende Rollen eingetragen, sechs Tasten ergänzt und zwei Beschriftungen berichtigt.
+[Tasten geprüft und korrigiert](FLEISCHMANN-FUNKTIONSTASTEN.md). 3.520 Tasten mit den Funktionsblättern verglichen, keine falsche Tastennummer. Schaltrichtung bei 42 Tasten für das Spitzenlicht ergänzt, „Lautlos“ einheitlich benannt (auch 147 Tasten bei Märklin, Trix und Minitrix), 966 fehlende Rollen eingetragen, sechs Tasten ergänzt und zwei Beschriftungen berichtigt.
 
 ## DQ-42 · 27.12.2026
 

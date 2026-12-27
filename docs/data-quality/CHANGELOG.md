@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-46 · 27.12.2026
+
+[Reisezugsets von Märklin H0 und Trix H0](DQ-46.md). 406 Wagen aus 169 Artikeln verknüpft, 35 fehlende Vorbilder angelegt, darunter die Mittelwagen von TGV, Giruno, ICE 1, ICE 2, VT 10.5 und VT 11.5. 10.270 Artikel, 8.952 mit Verweis, 1.074 Vorbilder.
+
 ## DQ-45 · 27.12.2026
 
 [Wagensets von Fleischmann N, Roco H0 und Piko N](DQ-45.md). 314 Wagen aus 147 Artikeln verknüpft, 19 fehlende Vorbilder angelegt, 13 falsche Verweise bei Roco berichtigt. Das Portal zeichnet jetzt alle Wagen eines Sets und verlinkt Einzelartikel zum gleichen Vorbild. 10.270 Artikel, 8.836 mit Verweis, 1.039 Vorbilder.

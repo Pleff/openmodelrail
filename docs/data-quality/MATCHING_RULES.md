@@ -111,6 +111,8 @@ Druckt der Katalog bei einem Wagen keine Länge, darf die Länge eines Wagens de
 
 Bei Sets jeden Wagen einzeln zuordnen und danach die Setlänge mit der Summe der Vorbilder vergleichen. Eine gedruckte Gesamtlänge gehört als `setLengthMm` an den Artikel und nicht als Mittelwert an die Wagen ([DQ-45](DQ-45.md#berichtigungen)).
 
+Mittel-, End- und Steuerwagen eines Triebzugs bekommen ein eigenes Vorbild, eines je Bauart und nicht je Wagenklasse. Der Triebkopf behält seines ([DQ-46](DQ-46.md#neue-vorbilder)).
+
 Eine Beleuchtung nur erfassen, wenn der Prospekt sie als Licht nennt. „Nachbildung des Maschinenraums“ ist keine Maschinenraumbeleuchtung. Fehlt eine Nummer im Verzeichnis und in der Preisliste, kommt sie in die [Restliste](DQ-29.md#restliste).
 
 ## Fehlende Vorbilder

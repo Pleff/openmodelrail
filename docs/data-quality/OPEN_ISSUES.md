@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-46
+
+[DQ-46 abgeschlossen](DQ-46.md). Offen bleiben die [Restliste](DQ-46.md#restliste) mit 16 ganz und 20 teilweise offenen Sets, 14 neue Vorbilder ohne belegte Länge und zweite Quellen für alle 35.
+
 ## DQ-45
 
 [DQ-45 abgeschlossen](DQ-45.md). Offen bleiben die [Restliste](DQ-45.md#restliste) mit 60 ganz und 46 teilweise offenen Sets, die Setlängen von Roco 6600253 und 6600267, fünf neue Vorbilder ohne belegte Länge und zweite Quellen für alle 19.

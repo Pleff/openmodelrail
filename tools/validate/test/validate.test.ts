@@ -3299,8 +3299,8 @@ test("DQ-28: every traction unit has a prototype unless it is a documented excep
     // Undecided classes, a loco with unproven origin and generic steam locos, see DQ-43
     "21760 21797 21798 21799 22010 22011 22012 50500 50501 51724 51725 51726 " +
     "52333 52334 52335 52550").split(" "));
-  // Unpowered intermediate cars of ICE 1 and RAm TEE follow with the coaches
-  const cars = new Set("744202 744302 744502 7760013 7760014 12123 16941 15878 15941 12338 22784".split(" "));
+  // Unpowered intermediate cars of RAm TEE, those of ICE 1 and ICE 3 are linked since DQ-46
+  const cars = new Set(["12338"]);
   const seen = new Set<string>();
   for (const name of ["h0-maerklin", "h0-piko", "h0-piko-ac", "h0-roco", "h0-roco-ac", "h0-trix",
     "n-fleischmann", "n-minitrix", "n-piko"]) {
@@ -3840,7 +3840,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
   const catalog = read("prototypes", "passenger-cars");
   const prototypes = new Map<string, any>(catalog.prototypes.map((p: any) => [p.id, p]));
-  assert.equal(prototypes.size, 271);
+  assert.equal(prototypes.size, 306);
   for (const p of prototypes.values()) {
     assert.ok(catalog.sources[p.src], p.id);
     // No documented length: the drawing says so instead of showing a guess as a fact
@@ -3857,7 +3857,9 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
     "n-minitrix:15880 n-minitrix:15887 n-piko:40660 n-piko:40661 n-piko:40663 n-piko:40672 " +
     "n-piko:40664 n-piko:40665 n-piko:40666 n-piko:40667 n-piko:40669 n-piko:40670 n-piko:40671").split(" "));
   // Maerklin and Trix shorten their coaches to these lengths
-  const shortened = new Set([240, 260, 264, 265, 265.3, 267, 268, 270, 282, 282.5, 283, 285, 286, 301]);
+  const shortened = new Set([220, 230, 240, 260, 264, 265, 265.3, 267, 268, 270, 271, 282, 282.5, 283, 285, 286, 301]);
+  // Roco shortens its ICE 1 coaches as well, see DQ-46
+  const short = new Set(["h0-roco:54273", "h0-roco:54274"]);
   const seen = new Set<string>(), used = new Set<string>();
   let links = 0;
   for (const [name, c] of catalogs) {
@@ -3875,6 +3877,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
         if (Math.abs(d) < 0.03) continue;
         if (name === "h0-trix" || name === "h0-maerklin") assert.ok(d < 0 && shortened.has(u.lengthMm), `${a.id} ${u.lengthMm} mm / ${p.id}`);
         else if (name.startsWith("h0-piko")) assert.equal(a.certainty, "CONFLICTING", a.id);
+        else if (short.has(a.id)) assert.equal(u.lengthMm, 264, a.id);
         else { assert.ok(off.has(a.id) && Math.abs(d) < 0.05, `${a.id} ${u.lengthMm} mm / ${p.id}`); seen.add(a.id); }
       }
     }
@@ -4106,6 +4109,46 @@ test("DQ-45: sets of Fleischmann N, Roco H0 and Piko N name the type of every ca
   // AC and DC versions of the same set share their types
   for (const n of ["0144", "0148", "0248", "0250", "0320"])
     assert.deepEqual(refs("h0-roco", "621" + n), refs("h0-roco-ac", "622" + n), n);
+});
+
+test("DQ-46: coach sets of Maerklin H0 and Trix H0 name the type of every car they can prove", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const names = ["h0-maerklin", "h0-trix", "h0-roco", "n-fleischmann", "n-minitrix"];
+  const catalogs = new Map<string, any>(names.map(n => [n, new Map(read("vehicles", n).articles.map((a: any) => [a.article, a]))]));
+  const refs = (c: string, n: string) => {
+    const a = catalogs.get(c).get(n);
+    return (a.units ?? [a]).map((u: any) => u.prototypeRef?.split(":")[1]);
+  };
+  const passenger = new Map<string, any>(read("prototypes", "passenger-cars").prototypes.map((p: any) => [p.code, p]));
+
+  // Trailers of train sets have their own prototype, the power cars keep theirs
+  assert.deepEqual(refs("h0-maerklin", "37790"), ["tgv-pos", "tgv-reseau-endwagen", "tgv-reseau-endwagen", "tgv-pos"]);
+  assert.deepEqual(refs("h0-trix", "22381"), ["tgv-duplex", "tgv-duplex-endwagen", "tgv-duplex-endwagen", "tgv-duplex"]);
+  assert.deepEqual(refs("h0-maerklin", "36712"), ["ice-2", "ice-2-mittelwagen", "ice-2-mittelwagen", "ice-2-steuerwagen"]);
+  assert.deepEqual(refs("n-fleischmann", "7760014"), Array(3).fill("ice-1-mittelwagen"));
+
+  // One prototype per construction: renamed coaches of DB and DR share it
+  assert.deepEqual(refs("h0-trix", "23321"), ["ci-28", "ci-28", "d-21"]);
+  assert.deepEqual(refs("h0-trix", "23307"), ["bc-21"]);
+  assert.deepEqual(refs("n-minitrix", "18724"), ["bc-21", "d-21", "d-21", "pwi-30"]);
+  assert.deepEqual(refs("h0-maerklin", "42259").filter((c: string) => c === "ccue-bay-08").length, 2);
+  // Class 2 and 3 of the Prussian three-axle coaches: DB renamed B3 to A3 and C3 to B3 in 1956
+  assert.deepEqual(refs("h0-maerklin", "42046"), ["c3-pr", "b3-pr", "c3-pr", "c3-pr"]);
+  assert.deepEqual(refs("h0-maerklin", "26195").slice(1), ["b3-pr", "c3-pr", "c3-pr"]);
+
+  // Same set in both catalogs, same types
+  for (const [m, t] of [["43320", "24609"], ["42795", "24793"], ["41101", "24809"], ["26360", "21360"], ["43385", "23133"]])
+    assert.deepEqual(refs("h0-maerklin", m), refs("h0-trix", t), `${m} / ${t}`);
+
+  // Shared bogies: the middle car sits on the bogies of its neighbours
+  for (const c of ["tgv-reseau-mittelwagen", "tgv-duplex-mittelwagen", "giruno-mittelwagen", "vt-10-5-mittelwagen"])
+    assert.equal(passenger.get(c).appearance.wheels.length, 2, c);
+
+  // Type not proven: the car is listed, the link stays open
+  for (const [c, n] of [["h0-maerklin", "42470"], ["h0-maerklin", "42981"], ["h0-maerklin", "42980"],
+    ["h0-maerklin", "43476"], ["h0-trix", "23394"], ["h0-roco", "6200254"]])
+    assert.ok(refs(c, n).includes(undefined), `${c}:${n}`);
 });
 
 test("Fleischmann N function keys: switching direction and roles", () => {

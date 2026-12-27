@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-46 · 27.12.2026
+
+Wagen der Sets aus den Produktdatenbanken von Märklin und Trix, Text und Bild. Technische Daten der [35 neuen Vorbilder](DQ-46.md#neue-vorbilder) aus 13 Artikeln von Wikipedia in fester Version, zwei Wagenverzeichnissen von jernbanen.dk und sechs Objektseiten von museum-digital, je Vorbild verlinkt.
+
 ## DQ-45 · 27.12.2026
 
 Wagen der Sets aus den schon erfassten Prospekten von Fleischmann, Roco und Piko. Technische Daten der [19 neuen Vorbilder](DQ-45.md#neue-vorbilder) aus elf Artikeln von Wikipedia in fester Version, je Vorbild verlinkt.

@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-40
+
+[DQ-40 abgeschlossen](DQ-40.md). Offen bleiben die [Restliste](DQ-40.md#restliste) mit 1.432 Reisezugwagen ohne Vorbild, 85 Sets von Minitrix ohne Liste ihrer Wagen, 49 Vorbilder ohne belegte Länge und zweite Quellen für die 207 neuen Vorbilder.
+
 ## DQ-39
 
 [DQ-39 abgeschlossen](DQ-39.md). Offen bleiben die [Restliste](DQ-39.md#restliste) mit 413 Wagen von Minitrix und Fleischmann N ohne Vorbild, die ungeklärten [Längen](DQ-39.md#längen-mit-abweichung) der Laabkkmms 588, 15544 und 881804, sechs Vorbilder ohne belegte Länge, zweite Quellen für die 23 neuen Vorbilder und [einzelne Angaben](DQ-39.md#offene-angaben).

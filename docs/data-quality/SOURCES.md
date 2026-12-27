@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-40 · 27.12.2026
+
+Name, Länge und Vorbildtext der Modelle aus den schon erfassten Prospekten und Produktseiten. Technische Daten der [neuen Vorbilder](DQ-40.md#neue-vorbilder) aus 58 Artikeln von Wikipedia in fester Version, je Vorbild verlinkt.
+
 ## DQ-39 · 27.12.2026
 
 Gattung, Länge und Vorbildtext der Modelle aus den schon erfassten Prospekten von Fleischmann und den Produktseiten von trix.de. Technische Daten der [23 neuen Vorbilder](DQ-39.md#neue-vorbilder) aus archivierten Seiten von dybas, aus Wikipedia mit fester Version, von Wascosa, vom Deutschen Dampflokomotiv-Museum und aus einer Betriebsanleitung von Brawa.

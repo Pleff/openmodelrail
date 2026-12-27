@@ -8,24 +8,24 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 
 | Gruppe | Artikel | Einheiten | Mehrteilig | Ohne Einheiten | Teilweise | Verknüpft | Ohne Ref. | Nur ungültig | Ohne Quelle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gesamt | 8051 | 12373 | 1879 | 110 | 847 | 5738 | 2313 | 0 | 0 |
-| h0-maerklin | 2042 | 3727 | 602 | 0 | 333 | 1300 | 742 | 0 | 0 |
-| h0-roco-ac | 477 | 630 | 57 | 0 | 47 | 436 | 41 | 0 | 0 |
-| h0-roco | 1911 | 2870 | 510 | 3 | 214 | 1440 | 471 | 0 | 0 |
-| h0-trix | 881 | 1395 | 181 | 0 | 155 | 672 | 209 | 0 | 0 |
-| n-fleischmann | 1561 | 2139 | 317 | 0 | 28 | 1140 | 421 | 0 | 0 |
-| n-minitrix | 807 | 1105 | 122 | 107 | 31 | 486 | 321 | 0 | 0 |
-| n-piko | 372 | 507 | 90 | 0 | 39 | 264 | 108 | 0 | 0 |
+| Gesamt | 8051 | 12373 | 1879 | 110 | 847 | 6651 | 1400 | 0 | 0 |
+| h0-maerklin | 2042 | 3727 | 602 | 0 | 333 | 1595 | 447 | 0 | 0 |
+| h0-roco-ac | 477 | 630 | 57 | 0 | 47 | 471 | 6 | 0 | 0 |
+| h0-roco | 1911 | 2870 | 510 | 3 | 214 | 1665 | 246 | 0 | 0 |
+| h0-trix | 881 | 1395 | 181 | 0 | 155 | 768 | 113 | 0 | 0 |
+| n-fleischmann | 1561 | 2139 | 317 | 0 | 28 | 1207 | 354 | 0 | 0 |
+| n-minitrix | 807 | 1105 | 122 | 107 | 31 | 605 | 202 | 0 | 0 |
+| n-piko | 372 | 507 | 90 | 0 | 39 | 340 | 32 | 0 | 0 |
 | Lokomotiven | 3859 | 3904 | 43 | 0 | 26 | 3833 | 26 | 0 | 0 |
 | Triebwagen | 189 | 215 | 26 | 0 | 26 | 187 | 2 | 0 | 0 |
 | Triebzüge | 218 | 692 | 171 | 0 | 126 | 209 | 9 | 0 | 0 |
-| Personenwagen | 1586 | 2769 | 591 | 99 | 336 | 14 | 1572 | 0 | 0 |
+| Personenwagen | 1586 | 2769 | 591 | 99 | 336 | 924 | 662 | 0 | 0 |
 | Güterwagen | 1948 | 3916 | 854 | 10 | 180 | 1326 | 622 | 0 | 0 |
 | Sonderfahrzeuge | 42 | 61 | 12 | 1 | 7 | 21 | 21 | 0 | 0 |
 | Unbestimmt | 41 | 62 | 14 | 0 | 2 | 2 | 39 | 0 | 0 |
-| Gemischt | 168 | 754 | 168 | 0 | 144 | 146 | 22 | 0 | 0 |
+| Gemischt | 168 | 754 | 168 | 0 | 144 | 149 | 19 | 0 | 0 |
 
-Gültige Verweise: 7093. Ungültige Verweise: 0. Dublettengruppen: 0.
+Gültige Verweise: 8800. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Fahrzeugfelder
 
@@ -241,25 +241,25 @@ Gültige Verweise: 7093. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Vorbilder
 
-681 Baureihen, davon 1 ohne Modell. Potenzielle Dublettengruppen: 0.
+888 Baureihen, davon 1 ohne Modell. Potenzielle Dublettengruppen: 0.
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| aliases | 681 | 589 | 92 |
-| axleFormula | 681 | 681 | 0 |
-| lengthMm | 681 | 597 | 84 |
-| weightTonnes | 681 | 464 | 217 |
-| vmaxKmh | 681 | 544 | 137 |
-| builtFrom | 681 | 517 | 164 |
-| builtTo | 681 | 406 | 275 |
-| eras | 681 | 654 | 27 |
-| railways | 681 | 657 | 24 |
-| silhouette | 681 | 681 | 0 |
-| widthMm | 681 | 392 | 289 |
-| heightMm | 681 | 471 | 210 |
+| aliases | 888 | 787 | 101 |
+| axleFormula | 888 | 888 | 0 |
+| lengthMm | 888 | 755 | 133 |
+| weightTonnes | 888 | 482 | 406 |
+| vmaxKmh | 888 | 621 | 267 |
+| builtFrom | 888 | 687 | 201 |
+| builtTo | 888 | 509 | 379 |
+| eras | 888 | 861 | 27 |
+| railways | 888 | 864 | 24 |
+| silhouette | 888 | 888 | 0 |
+| widthMm | 888 | 482 | 406 |
+| heightMm | 888 | 543 | 345 |
 | powerKw | 504 | 337 | 167 |
 | traction | 504 | 504 | 0 |
-| src | 681 | 681 | 0 |
+| src | 888 | 888 | 0 |
 
 ## Prüfhinweise
 
@@ -698,7 +698,9 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:omu-reko | 1 |
 | freight-cars:oot-oldenburg | 2 |
 | freight-cars:pwg-pr-14 | 8 |
-| freight-cars:pwgs-41 | 11 |
+| freight-cars:pwghs-54 | 1 |
+| freight-cars:pwgs-41 | 14 |
+| freight-cars:pwgs-88 | 6 |
 | freight-cars:r-stuttgart | 8 |
 | freight-cars:remms-665 | 5 |
 | freight-cars:rens-uic | 3 |
@@ -782,6 +784,211 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:zacens-75 | 5 |
 | freight-cars:zags-110 | 21 |
 | freight-cars:zans-95 | 32 |
+| passenger-cars:a2-sj | 3 |
+| passenger-cars:a4ue-hecht | 2 |
+| passenger-cars:ab3-sj | 4 |
+| passenger-cars:ab3yg | 9 |
+| passenger-cars:ab4ue-23 | 8 |
+| passenger-cars:ab4ue-28 | 11 |
+| passenger-cars:ab4ue-38 | 4 |
+| passenger-cars:ab4ue-bay-02 | 2 |
+| passenger-cars:ab4yg | 4 |
+| passenger-cars:abc4ue-29 | 6 |
+| passenger-cars:abc4ue-35 | 1 |
+| passenger-cars:abc4ue-39 | 4 |
+| passenger-cars:abge-modern | 1 |
+| passenger-cars:abm-225 | 18 |
+| passenger-cars:abme-y | 7 |
+| passenger-cars:abmpz-l | 1 |
+| passenger-cars:abn-703 | 30 |
+| passenger-cars:abom-222 | 3 |
+| passenger-cars:abx-791 | 1 |
+| passenger-cars:abylb-411 | 10 |
+| passenger-cars:admh-101 | 9 |
+| passenger-cars:age-modern | 1 |
+| passenger-cars:aimz-260 | 6 |
+| passenger-cars:am-201 | 4 |
+| passenger-cars:am-203 | 11 |
+| passenger-cars:ame-y | 7 |
+| passenger-cars:ampz-18-91 | 2 |
+| passenger-cars:apm-61-pano | 13 |
+| passenger-cars:apmbzf-116 | 1 |
+| passenger-cars:apmz-116 | 1 |
+| passenger-cars:apmz-121 | 25 |
+| passenger-cars:apmz-122 | 5 |
+| passenger-cars:apmz-123 | 4 |
+| passenger-cars:ardmh-105 | 3 |
+| passenger-cars:arkimbz-262 | 14 |
+| passenger-cars:armh-217 | 2 |
+| passenger-cars:armz-211 | 2 |
+| passenger-cars:avmz-111 | 39 |
+| passenger-cars:b1-sj | 3 |
+| passenger-cars:b3yg | 20 |
+| passenger-cars:b4ue-22 | 1 |
+| passenger-cars:b4yg | 12 |
+| passenger-cars:b5-sj | 4 |
+| passenger-cars:bc4uep-42a | 6 |
+| passenger-cars:bci-28 | 10 |
+| passenger-cars:bcl-bay-09 | 1 |
+| passenger-cars:bcm-241 | 1 |
+| passenger-cars:bcme-y | 2 |
+| passenger-cars:bd3yg | 5 |
+| passenger-cars:bd4yg | 4 |
+| passenger-cars:bdms-273 | 6 |
+| passenger-cars:bdmse-y | 8 |
+| passenger-cars:bdnf-738 | 3 |
+| passenger-cars:bdnrzf-740 | 11 |
+| passenger-cars:bdomsb-274 | 2 |
+| passenger-cars:bdylf-457 | 10 |
+| passenger-cars:bge-modern | 1 |
+| passenger-cars:bi-29 | 1 |
+| passenger-cars:bimdz-268 | 6 |
+| passenger-cars:bimdzf-269 | 8 |
+| passenger-cars:bimz-259 | 1 |
+| passenger-cars:bimz-264 | 18 |
+| passenger-cars:bimz-546 | 1 |
+| passenger-cars:bm-232 | 1 |
+| passenger-cars:bm-234 | 39 |
+| passenger-cars:bme-y | 15 |
+| passenger-cars:bmh-halberstadt | 4 |
+| passenger-cars:bmpz-20-94 | 1 |
+| passenger-cars:bmpz-29-91 | 2 |
+| passenger-cars:bmpz-l | 6 |
+| passenger-cars:bmz-21-70 | 2 |
+| passenger-cars:bn-719 | 44 |
+| passenger-cars:bnrdzf-480 | 14 |
+| passenger-cars:bnrkz-493 | 1 |
+| passenger-cars:bom-280 | 8 |
+| passenger-cars:bpmbzf-297 | 9 |
+| passenger-cars:bpmz-291 | 50 |
+| passenger-cars:bpostl-bay-01 | 1 |
+| passenger-cars:brbumh-282 | 3 |
+| passenger-cars:bt-ic | 11 |
+| passenger-cars:bvmz-185 | 15 |
+| passenger-cars:bx-794 | 2 |
+| passenger-cars:bxf-796 | 1 |
+| passenger-cars:bylb-421 | 11 |
+| passenger-cars:bylf-436 | 2 |
+| passenger-cars:c4i-30 | 1 |
+| passenger-cars:c4ue-23 | 11 |
+| passenger-cars:c4ue-28 | 18 |
+| passenger-cars:c4ue-35 | 2 |
+| passenger-cars:c4ue-38 | 5 |
+| passenger-cars:c4uep-42a | 6 |
+| passenger-cars:ccue-bay-08 | 2 |
+| passenger-cars:centoporte | 3 |
+| passenger-cars:ci-28 | 12 |
+| passenger-cars:cl-bay-11 | 1 |
+| passenger-cars:corail-vtu | 4 |
+| passenger-cars:corail-vu | 4 |
+| passenger-cars:dabza-756 | 7 |
+| passenger-cars:dapza-687 | 4 |
+| passenger-cars:dbbzfa-761 | 5 |
+| passenger-cars:dbpbzfa-668 | 5 |
+| passenger-cars:dbpbzfa-763 | 24 |
+| passenger-cars:dbpza-682 | 14 |
+| passenger-cars:dbpza-780 | 49 |
+| passenger-cars:dbza-751 | 7 |
+| passenger-cars:ddm-2-abv | 5 |
+| passenger-cars:ddm-2-bv | 5 |
+| passenger-cars:ddm-2-bvk | 5 |
+| passenger-cars:dev-ao-kurz | 5 |
+| passenger-cars:diho | 3 |
+| passenger-cars:dms-902 | 6 |
+| passenger-cars:dms-903 | 4 |
+| passenger-cars:dms-905 | 7 |
+| passenger-cars:ec-apm | 9 |
+| passenger-cars:ec-bpm | 12 |
+| passenger-cars:eurofima-1kl | 29 |
+| passenger-cars:eurofima-2kl | 21 |
+| passenger-cars:ew-i-a | 10 |
+| passenger-cars:ew-i-ab | 2 |
+| passenger-cars:ew-i-b | 14 |
+| passenger-cars:ew-i-bdt | 4 |
+| passenger-cars:ew-i-wr | 6 |
+| passenger-cars:ew-ii-ab | 1 |
+| passenger-cars:ew-ii-b | 3 |
+| passenger-cars:ew-ii-bdt | 4 |
+| passenger-cars:ew-ii-z | 1 |
+| passenger-cars:ew-iii-a | 2 |
+| passenger-cars:ew-iii-ad | 2 |
+| passenger-cars:ew-iii-b | 4 |
+| passenger-cars:ew-iii-wr | 3 |
+| passenger-cars:ew-iv-a | 16 |
+| passenger-cars:ew-iv-b | 18 |
+| passenger-cars:ew-iv-wr | 4 |
+| passenger-cars:hw-endwagen | 3 |
+| passenger-cars:hw-mittelwagen | 3 |
+| passenger-cars:i3-bc | 1 |
+| passenger-cars:ic2000-a | 2 |
+| passenger-cars:ic2000-b | 2 |
+| passenger-cars:ic2000-bt | 4 |
+| passenger-cars:ic2000-wr | 1 |
+| passenger-cars:ick-a | 2 |
+| passenger-cars:icr-a | 2 |
+| passenger-cars:icr-b | 3 |
+| passenger-cars:ls-a | 5 |
+| passenger-cars:ls-abt | 1 |
+| passenger-cars:ls-b | 4 |
+| passenger-cars:ls-b-mitte | 2 |
+| passenger-cars:ls-d | 5 |
+| passenger-cars:ls-wr | 2 |
+| passenger-cars:m2-a | 2 |
+| passenger-cars:m2-ab | 9 |
+| passenger-cars:m2-b | 7 |
+| passenger-cars:m2-bd | 4 |
+| passenger-cars:m2-bds | 3 |
+| passenger-cars:m6 | 1 |
+| passenger-cars:mdyg-986 | 8 |
+| passenger-cars:nj2-abbmpvz | 6 |
+| passenger-cars:nj2-bcmz | 6 |
+| passenger-cars:nj2-bfmpz | 6 |
+| passenger-cars:nj2-wlamz | 6 |
+| passenger-cars:post-mr-a | 3 |
+| passenger-cars:post4ue-22 | 1 |
+| passenger-cars:ppue-bay-06 | 3 |
+| passenger-cars:pw4ue-23 | 9 |
+| passenger-cars:pw4ue-28 | 9 |
+| passenger-cars:pw4ue-36 | 2 |
+| passenger-cars:pwi-30 | 3 |
+| passenger-cars:pwpost4ue-28 | 4 |
+| passenger-cars:pwpostl-bay-00 | 1 |
+| passenger-cars:reko-2-3-achsig | 4 |
+| passenger-cars:reko-dag | 2 |
+| passenger-cars:rj-afmpz | 9 |
+| passenger-cars:rj-ampz | 6 |
+| passenger-cars:rj-arbmpz | 9 |
+| passenger-cars:rj-bmpvz | 9 |
+| passenger-cars:rj-bmpz | 15 |
+| passenger-cars:rj2-ampz | 3 |
+| passenger-cars:rj2-bbmpvz | 3 |
+| passenger-cars:rj2-bfmpz | 3 |
+| passenger-cars:rj2-bmpz | 6 |
+| passenger-cars:sa4ue-28 | 6 |
+| passenger-cars:sb4ue-28 | 6 |
+| passenger-cars:schlieren-abp | 3 |
+| passenger-cars:schlieren-ap | 2 |
+| passenger-cars:schlieren-bdp | 2 |
+| passenger-cars:schlieren-bp | 7 |
+| passenger-cars:spanten-2a | 3 |
+| passenger-cars:spw4ue-28 | 5 |
+| passenger-cars:uic-x-fs | 3 |
+| passenger-cars:vb-98 | 8 |
+| passenger-cars:vs-98 | 8 |
+| passenger-cars:wgmh-824 | 4 |
+| passenger-cars:wgmh-854 | 4 |
+| passenger-cars:wlab4ue-39 | 5 |
+| passenger-cars:wlabme-y | 3 |
+| passenger-cars:wlabmh-174 | 2 |
+| passenger-cars:wlabmz-72-90 | 1 |
+| passenger-cars:wr4ue-28 | 9 |
+| passenger-cars:wr4ue-39 | 3 |
+| passenger-cars:wrm-130 | 1 |
+| passenger-cars:wrmh-131 | 6 |
+| passenger-cars:wrmh-132 | 15 |
+| passenger-cars:wrmz-135 | 5 |
+| passenger-cars:wrmz-137 | 2 |
+| passenger-cars:wrtmh-134 | 1 |
 | rail-plus:150-x | 5 |
 | rail-plus:a1aa1a-68000 | 3 |
 | rail-plus:a1aa1a-68500 | 3 |

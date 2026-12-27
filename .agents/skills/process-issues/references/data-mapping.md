@@ -11,7 +11,7 @@ repository files and JSON Schema paths (`spec/v0.1/`).
 | `track` (missing, no geometry) | — | `data/tracks/missing-tracks.omrail.json` | `spec/v0.1/track-backlog.schema.json` |
 | `track` (compatibility) | — | `data/tracks/compatibility.omrail.json` | `spec/v0.1/compatibility.schema.json` |
 | `vehicle` | — | `data/vehicles/<catalog-id>.omrail.json` | `spec/v0.1/vehicle-catalog.schema.json` |
-| `prototype` | — | `data/prototypes/{de-rail,ch-at-rail,rail-plus,freight-cars}.omrail.json` | `spec/v0.1/prototype-catalog.schema.json` |
+| `prototype` | — | `data/prototypes/{de-rail,ch-at-rail,rail-plus,freight-cars,passenger-cars}.omrail.json` | `spec/v0.1/prototype-catalog.schema.json` |
 | `signal` (system / aspects) | — | `data/digital/signals/{at-oebb,ch-sbb-l,ch-sbb-n,de-hl,de-hv,de-ks,fr-sncf,gb-br,nl-ns}.omrail.json` | `spec/v0.1/digital-hardware.schema.json` |
 | `signal` (hardware articles) | — | `data/digital/signals/{hl-signals,krois-oebb,maerklin,sbb-signals,viessmann}.omrail.json` | `spec/v0.1/digital-hardware.schema.json` |
 | `digital` | `COMMAND_STATION` | `data/digital/command-stations/command-stations.omrail.json` | `spec/v0.1/digital-hardware.schema.json` |

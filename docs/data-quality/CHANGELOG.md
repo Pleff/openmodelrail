@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-40 · 27.12.2026
+
+[Vorbilder für Reisezugwagen](DQ-40.md). Neuer Vorbildkatalog `passenger-cars` mit 205 Bauarten, dazu zwei Güterzuggepäckwagen. 1.729 von 3.161 Reisezugwagen aller sieben Kataloge haben ein Vorbild, vorher waren es 22. Wagengattung bei 15 Artikeln berichtigt. 8.051 Artikel, 6.651 mit Verweis, 888 Vorbilder.
+
 ## DQ-39 · 27.12.2026
 
 [Güterwagen von Minitrix und Fleischmann N](DQ-39.md). 23 fehlende Vorbilder angelegt, 931 von 1.344 Güterwagen dieser beiden Kataloge und 36 weitere von Märklin und Trix H0 verknüpft. 58 Sets haben jetzt eine Liste ihrer Wagen, 18 gemischte Sets die Länge des einzelnen Wagens statt des Durchschnitts. 8.051 Artikel, 5.738 mit Verweis, 681 Vorbilder.

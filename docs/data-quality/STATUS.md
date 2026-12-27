@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 27.12.2026
 
+**[DQ-40](DQ-40.md) abgeschlossen.** Reisezugwagen aller Kataloge. 207 Vorbilder angelegt, 1.729 von 3.161 Wagen verknüpft.
+
 **[DQ-39](DQ-39.md) abgeschlossen.** Güterwagen von Minitrix und Fleischmann N. 23 Vorbilder angelegt, 931 von 1.344 Wagen verknüpft.
 
 **[DQ-38](DQ-38.md) abgeschlossen.** 890 ältere Märklin-Artikel aus der Produktdatenbank. 20 Vorbilder angelegt, bis auf sechs alle neuen Artikel mit Triebfahrzeug verknüpft.
@@ -30,7 +32,7 @@
 
 **[DQ-25](DQ-25.md) abgeschlossen.** Alle Vorbilder auf Dubletten geprüft, eine entfernt.
 
-**[DQ-21](DQ-21.md), [DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen.** 5.738 von 8.051 Artikeln sind mit 681 Vorbildern verknüpft. Bei den Lokomotiven sind es 3.833 von 3.859, bei Triebwagen 187 von 189 und bei Triebzügen 209 von 218. Vier Verweise bleiben ungeprüft. Alle Vorbilder haben die drei visuellen Felder. Format 0.1.0.
+**[DQ-21](DQ-21.md), [DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen.** 6.651 von 8.051 Artikeln sind mit 888 Vorbildern verknüpft. Bei den Lokomotiven sind es 3.833 von 3.859, bei Triebwagen 187 von 189 und bei Triebzügen 209 von 218. Vier Verweise bleiben ungeprüft. Alle Vorbilder haben die drei visuellen Felder. Format 0.1.0.
 
 **[DQ-DIGITAL-02](DQ-DIGITAL-02.md) abgeschlossen.** 119 Minitrix-Artikel geprüft. Von 3.619 Funktionsbelegungen haben 3.577 eine spezifische Rolle. [42 offene Belegungen](REPORT.md#digitalfunktionen) betreffen 18 Artikel.
 
@@ -42,8 +44,8 @@
 
 ## Prüfstand
 
-Validator ohne Fehler oder Warnungen. 63 Validator-, 36 Build- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38 und die 23 aus DQ-39 mit dem Portalcode gerendert und angesehen.
+Validator ohne Fehler oder Warnungen. 64 Validator-, 36 Build- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38, die 23 aus DQ-39 und die 205 aus DQ-40 mit dem Portalcode gerendert und angesehen.
 
 ## Nächster Einstieg
 
-Die [Restliste](OPEN_ISSUES.md#dq-22-bis-dq-24) abarbeiten und für die neuen Vorbilder zweite Quellen suchen. Danach Personenwagen nach belegten Bauarten gruppieren (Paket G). Nach jeder Datenänderung den Bericht erneut erzeugen und die Abweichung zur Baseline dokumentieren.
+Die [Restliste](OPEN_ISSUES.md#dq-22-bis-dq-24) abarbeiten und für die neuen Vorbilder zweite Quellen suchen. Danach die 85 Sets von Minitrix in einzelne Wagen aufteilen und verknüpfen (Paket G). Nach jeder Datenänderung den Bericht erneut erzeugen und die Abweichung zur Baseline dokumentieren.

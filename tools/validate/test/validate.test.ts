@@ -3258,7 +3258,7 @@ test("track-backlog schema and semantic cross-checks", () => {
 test("DQ-26: one prototype per construction, operator liveries stay on the models", () => {
   const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
-  const prototypes = ["de-rail", "ch-at-rail", "rail-plus", "freight-cars"].flatMap(n => read("prototypes", n).prototypes);
+  const prototypes = ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"].flatMap(n => read("prototypes", n).prototypes);
   const names = new Map<string, string>();
   for (const p of prototypes) {
     for (const name of new Set<string>([p.class, ...(p.aliases ?? [])].map((s: string) => s.toLowerCase()))) {
@@ -3744,7 +3744,7 @@ test("DQ-38: older Maerklin H0 articles keep the facts that were checked by hand
   // Wuerttemberg T 3 is a type of its own, not the Prussian T 3
   assert.equal(unit("36140").prototypeRef, "de-rail:t-3-wue");
   // A former Bavarian milk van called Geh 20 is not the interchangeable G 20
-  assert.equal(unit("48816").prototypeRef, undefined);
+  assert.deepEqual([2, 3].map(i => unit("48816", i).prototypeRef), [undefined, undefined]);
   // The type number contradicts the cover shown on the model, see DQ-37
   assert.equal(unit("47200").prototypeRef, undefined);
   assert.equal(unit("47039", 1).prototypeRef, undefined);
@@ -3796,7 +3796,7 @@ test("DQ-39: N scale freight wagons keep the facts that were checked by hand", (
     assert.ok(fleischmann.get(n).units.every((u: any) => !u.prototypeRef), n);
   }
   // Model lengths that differ from the prototype by 3 % or more, see DQ-39
-  const off = new Set(("15150 15283 15364 15366 15410 15411 15544 15567 18021 18224 18722 823302 823303 823304 " +
+  const off = new Set(("15150 15270 15283 15364 15366 15410 15411 15544 15567 18021 18224 18722 823302 823303 823304 " +
     "823306 823307 827008 827112 881804 881914 6660046 6660106").split(" "));
   const seen = new Set<string>();
   for (const a of [...minitrix.values(), ...fleischmann.values()]) {
@@ -3812,4 +3812,70 @@ test("DQ-39: N scale freight wagons keep the facts that were checked by hand", (
   for (const id of ["kkt-57", "es-045", "gllmghs-37", "ibblps-8256", "ddm-915", "dampfschneeschleuder-henschel"]) {
     assert.equal(prototypes.get("freight-cars:" + id).lengthMm, undefined, id);
   }
+});
+
+test("DQ-40: coaches are linked to one prototype per type with documented dimensions", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const catalog = read("prototypes", "passenger-cars");
+  const prototypes = new Map<string, any>(catalog.prototypes.map((p: any) => [p.id, p]));
+  assert.equal(prototypes.size, 205);
+  for (const p of prototypes.values()) {
+    assert.ok(catalog.sources[p.src], p.id);
+    // No documented length: the drawing says so instead of showing a guess as a fact
+    assert.equal(!p.lengthMm, /Länge nicht belegt/.test(p.note ?? ""), p.id);
+  }
+  const names = ["h0-roco", "h0-roco-ac", "h0-trix", "h0-maerklin", "n-minitrix", "n-fleischmann", "n-piko"];
+  const catalogs = new Map<string, any>(names.map(n => [n, read("vehicles", n)]));
+  const unit = (c: string, n: string, i = 0) => {
+    const a = catalogs.get(c).articles.find((x: any) => x.article === n);
+    return a.units?.[i] ?? a;
+  };
+  // Exact scale models that differ from the prototype by 3 % or more, see DQ-40
+  const off = new Set(("h0-roco:6200274 n-minitrix:11628 n-minitrix:18474 n-piko:40660 n-piko:40661 n-piko:40663 " +
+    "n-piko:40664 n-piko:40665 n-piko:40666 n-piko:40667 n-piko:40669 n-piko:40670 n-piko:40671").split(" "));
+  // Maerklin and Trix shorten their coaches to these lengths
+  const shortened = new Set([240, 260, 264, 265, 265.3, 267, 268, 270, 282, 282.5, 283, 285, 286]);
+  const seen = new Set<string>(), used = new Set<string>();
+  let links = 0;
+  for (const [name, c] of catalogs) {
+    const scale = name.startsWith("n-") ? 160 : 87;
+    for (const a of c.articles) {
+      for (const u of a.units?.length ? a.units : [a]) {
+        const p = prototypes.get(u.prototypeRef);
+        if (!p) continue;
+        links++;
+        used.add(p.id);
+        for (const r of u.railways ?? []) if (r !== "Privat") assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+        for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
+        if (!p.lengthMm || !u.lengthMm) continue;
+        const d = u.lengthMm * scale / p.lengthMm - 1;
+        if (Math.abs(d) < 0.03) continue;
+        if (name === "h0-trix" || name === "h0-maerklin") assert.ok(d < 0 && shortened.has(u.lengthMm), `${a.id} ${u.lengthMm} mm / ${p.id}`);
+        else { assert.ok(off.has(a.id) && Math.abs(d) < 0.05, `${a.id} ${u.lengthMm} mm / ${p.id}`); seen.add(a.id); }
+      }
+    }
+  }
+  assert.ok(links >= 1650, String(links));
+  assert.deepEqual([...off].filter(n => !seen.has(n)), []);
+  assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
+  // UIC-Y and its revision Y/B 70 share body and dimensions: one prototype per class, not two
+  assert.deepEqual([0, 1, 3].map(i => unit("h0-maerklin", "42980", i).prototypeRef),
+    ["passenger-cars:bdmse-y", "passenger-cars:bme-y", "passenger-cars:abme-y"]);
+  assert.ok(![...prototypes.values()].some(p => /Y\/B/.test(p.class)));
+  // The type is named in the text about the prototype only
+  assert.equal(unit("h0-maerklin", "42652").prototypeRef, "passenger-cars:icr-a");
+  assert.equal(unit("h0-maerklin", "43510").prototypeRef, "passenger-cars:eurofima-1kl");
+  assert.equal(unit("n-minitrix", "15085").prototypeRef, "passenger-cars:ec-bpm");
+  // Same body, other name: DB renumberings, class changes of 1956 and sister cars of other railways
+  assert.equal(unit("h0-maerklin", "42500").prototypeRef, "passenger-cars:ab4ue-28");
+  assert.equal(unit("n-fleischmann", "864707").prototypeRef, "passenger-cars:wlabmh-174");
+  // The second Railjet generation is a different construction
+  assert.ok(prototypes.has("passenger-cars:rj-bmpz") && prototypes.has("passenger-cars:rj2-bmpz"));
+  // 23.7 m fits EW I and EW II alike: no guess
+  for (const n of ["6200279", "6200281"]) assert.equal(unit("h0-roco", n).prototypeRef, undefined, n);
+  // CD Apmz 143 on the body of a DB Bpmz: the text about the model is no evidence for the prototype
+  assert.equal(unit("h0-maerklin", "43762").prototypeRef, undefined);
+  // Sets without a list of their cars get no prototype from the running text
+  for (const n of ["15425", "15426"]) assert.equal(unit("n-minitrix", n).prototypeRef, undefined, n);
 });

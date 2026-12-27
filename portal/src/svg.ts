@@ -795,17 +795,20 @@ function fmt(n: number): string {
   return Number.isFinite(n) ? n.toFixed(1) : "0.0";
 }
 
-function drawTrackBed(x0: number, x1: number, railY: number): string {
+function drawTrackBed(bodies: Array<[number, number]>, railY: number, width = 280): string {
   const sleepers: string[] = [];
-  for (let x = 8; x <= 272; x += 9) {
+  for (let x = 8; x <= width - 8; x += 9) {
     sleepers.push(`<rect x="${x}" y="${railY + 2}" width="4" height="3" rx="0.5" fill="#6b5e51" opacity="0.75"/>`);
   }
   return [
-    `<polygon points="2,${railY + 10} 10,${railY + 2.5} 270,${railY + 2.5} 278,${railY + 10}" fill="#cbd5e1" opacity="0.65"/>`,
+    `<polygon points="2,${railY + 10} 10,${railY + 2.5} ${width - 10},${railY + 2.5} ${width - 2},${railY + 10}" fill="#cbd5e1" opacity="0.65"/>`,
     sleepers.join(""),
-    `<rect x="2" y="${railY}" width="276" height="2.4" rx="0.6" fill="#475569"/>`,
-    `<line x1="2" y1="${railY + 0.4}" x2="278" y2="${railY + 0.4}" stroke="#cbd5e1" stroke-width="0.7"/>`,
-    `<ellipse cx="${fmt((x0 + x1) / 2)}" cy="${railY + 0.6}" rx="${fmt((x1 - x0) * 0.48)}" ry="1.8" fill="#0f172a" opacity="0.2"/>`,
+    `<rect x="2" y="${railY}" width="${width - 4}" height="2.4" rx="0.6" fill="#475569"/>`,
+    `<line x1="2" y1="${railY + 0.4}" x2="${width - 2}" y2="${railY + 0.4}" stroke="#cbd5e1" stroke-width="0.7"/>`,
+    ...bodies.map(
+      ([x0, x1]) =>
+        `<ellipse cx="${fmt((x0 + x1) / 2)}" cy="${railY + 0.6}" rx="${fmt((x1 - x0) * 0.48)}" ry="1.8" fill="#0f172a" opacity="0.2"/>`
+    ),
   ].join("");
 }
 
@@ -911,10 +914,18 @@ function drawLouvre(x: number, y: number, w: number, h: number, baseColor: strin
   return parts.join("");
 }
 
-export function renderVehicleElevationSvg(
-  visual: ResolvedVehicleVisual,
-  opts?: { label?: string; fallbackSilhouette?: PrototypeSilhouette }
-): string {
+const ELEVATION_RAIL_Y = 73;
+
+interface VehicleElevation {
+  defs: string;
+  body: string;
+  x0: number;
+  x1: number;
+  pxPerMm: number;
+}
+
+/** Draws one vehicle without track, centred on x = 140 and standing on ELEVATION_RAIL_Y. */
+function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): VehicleElevation {
   const uid = `omr-ev-${++elevUid}`;
   const glassGrad = `${uid}-g`;
   const boilerGrad = `${uid}-b`;
@@ -924,12 +935,12 @@ export function renderVehicleElevationSvg(
 
   const app = visual.appearance;
   const liv = visual.livery;
-  const railY = 73;
+  const railY = ELEVATION_RAIL_Y;
 
   // Map real-world length/height into viewBox (0 0 280 86) with realistic aspect clamping
   const targetH = Math.min(54, Math.max(26, visual.heightMm * 0.0112));
   const rawW = (visual.lengthMm / Math.max(1800, visual.heightMm)) * targetH;
-  const bodyW = Math.min(238, Math.max(115, rawW));
+  const bodyW = Math.min(maxBodyW, Math.max(115, rawW));
   const x0 = (280 - bodyW) / 2;
   const x1 = x0 + bodyW;
   const pxPerMm = bodyW / Math.max(1000, visual.lengthMm);
@@ -964,7 +975,7 @@ export function renderVehicleElevationSvg(
     </linearGradient>
   </defs>`;
 
-  const parts: string[] = [drawTrackBed(x0, x1, railY)];
+  const parts: string[] = [];
   const wheels: AppearanceWheel[] = app.wheels ?? [];
 
   if (app.bodyStyle === "STEAM_TENDER" || app.bodyStyle === "STEAM_TANK") {
@@ -1403,8 +1414,8 @@ export function renderVehicleElevationSvg(
       parts.push(drawWheel(mapX(wh.pos), wheelRad(wh.diameterMm), railY, liv.wheels, Boolean(wh.spokes)));
     }
     // Pantographs (raise rear pantograph for realism on 2-panto locos)
-    if (app.articulated) {
-      parts.push(`<rect data-part="joint" x="${mapX(0.5) - 2}" y="${roofY}" width="4" height="${bodyBotY - roofY}" fill="#252931" stroke="#525762"/>`);
+    for (const pos of visual.joints ?? (app.articulated ? [0.5] : [])) {
+      parts.push(`<rect data-part="joint" x="${mapX(pos) - 2}" y="${roofY}" width="4" height="${bodyBotY - roofY}" fill="#252931" stroke="#525762"/>`);
     }
     if (app.roofAC) {
       parts.push(`<rect data-part="roof-ac" x="${mapX(0.14)}" y="${roofY - 3.5}" width="13" height="4" rx=".8" fill="${liv.roof}" stroke="#262932" stroke-width=".6"/>`);
@@ -1433,9 +1444,62 @@ export function renderVehicleElevationSvg(
     parts.push(drawBuffers(x0, x1, bodyBotY + 1, liv.chassis));
   }
 
+  return { defs, body: parts.join("\n    "), x0, x1, pxPerMm };
+}
+
+export function renderVehicleElevationSvg(
+  visual: ResolvedVehicleVisual,
+  opts?: { label?: string; fallbackSilhouette?: PrototypeSilhouette }
+): string {
+  const { defs, body, x0, x1 } = drawVehicleElevation(visual, 238);
   return `<svg viewBox="0 0 280 86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttr(opts?.label ?? "Vehicle elevation")}" style="width:100%;max-height:150px">
     ${defs}
-    ${parts.join("\n    ")}
+    ${drawTrackBed([[x0, x1]], ELEVATION_RAIL_Y)}
+    ${body}
+  </svg>`;
+}
+
+/** Overhang of the drawn buffers beyond each body end, in elevation units. */
+const BUFFER_OVERHANG = 6.6;
+const TRAIN_PX_PER_MM = 0.0095;
+
+/**
+ * Draws several coupled vehicles at one common scale, first vehicle on the left.
+ * Each vehicle is a `<g data-train-part="index">`; the number below it is `badge`.
+ */
+export function renderTrainElevationSvg(
+  vehicles: Array<{ visual: ResolvedVehicleVisual; badge?: string; label?: string }>,
+  opts?: { label?: string }
+): string {
+  const railY = ELEVATION_RAIL_Y;
+  let x = 12;
+  const defs: string[] = [];
+  const groups: string[] = [];
+  const bodies: Array<[number, number]> = [];
+  vehicles.forEach(({ visual, badge, label }, i) => {
+    const e = drawVehicleElevation(visual, Infinity);
+    const k = TRAIN_PX_PER_MM / e.pxPerMm;
+    const start = x;
+    const w = (e.x1 - e.x0) * k;
+    const overhang = BUFFER_OVERHANG * k;
+    x += w + 2 * overhang;
+    bodies.push([start + overhang, start + overhang + w]);
+    defs.push(e.defs);
+    const cx = (start + x) / 2;
+    groups.push(`<g class="train-part" data-train-part="${i}">
+      ${label ? `<title>${escapeAttr(label)}</title>` : ""}
+      <rect class="train-part-hit" x="${fmt(start)}" y="4" width="${fmt(x - start)}" height="98" fill="transparent"/>
+      <g transform="translate(${fmt(start + overhang - e.x0 * k)} ${fmt(railY * (1 - k))}) scale(${k.toFixed(4)})">
+    ${e.body}
+      </g>
+      ${badge ? `<text x="${fmt(cx)}" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">${escapeAttr(badge)}</text>` : ""}
+    </g>`);
+  });
+  const width = Math.ceil(x + 12);
+  return `<svg viewBox="0 0 ${width} 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttr(opts?.label ?? "Train elevation")}" style="width:100%;min-width:${Math.round(width * 0.55)}px;max-width:${width}px">
+    ${defs.join("\n    ")}
+    ${drawTrackBed(bodies, railY, width)}
+    ${groups.join("\n    ")}
   </svg>`;
 }
 

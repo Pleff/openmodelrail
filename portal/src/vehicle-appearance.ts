@@ -97,6 +97,8 @@ export interface ResolvedVehicleVisual {
   isPrototypeSpecific: boolean;
   hasInferredLivery: boolean;
   prototypeClass?: string;
+  /** Relative positions of car joints when this body stands for several coupled cars of a set. */
+  joints?: number[];
 }
 
 export interface ResolveVisualInput {

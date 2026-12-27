@@ -1,11 +1,12 @@
-import { buildVehicleMesh } from "../../../portal/src/vehicle3d.js";
+import { buildTrainMesh, buildVehicleMesh } from "../../../portal/src/vehicle3d.js";
+import { findSingleArticles, resolveVehicleSet } from "../../../portal/src/vehicle-set.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { resolveVehicleVisual } from "../../../portal/src/vehicle-appearance.js";
-import { renderTrackSvg, renderVehicleElevationSvg } from "../../../portal/src/svg.js";
+import { renderTrackSvg, renderTrainElevationSvg, renderVehicleElevationSvg } from "../../../portal/src/svg.js";
 import { renderSignalSvg } from "../../../portal/src/signal-svg.js";
 import { OpenModelRailClient } from "../../../examples/typescript-consumer/omrail-client.js";
 import {
@@ -775,6 +776,72 @@ test("DQ-VISUAL-01: every catalog prototype resolves to finite SVG and mesh geom
       assert.ok(values.every(Number.isFinite), p.id);
     }
   }
+});
+
+test("sets are drawn with every unit exactly once", () => {
+  const prototypes = new Map(catalogs("prototypes").flatMap(c => c.prototypes).map(p => [p.id, p]));
+  let sets = 0;
+  for (const c of catalogs("vehicles")) {
+    for (const a of c.articles.filter((a: any) => (a.units?.length ?? 0) > 1)) {
+      const parts = resolveVehicleSet(a, c.scaleRatio, id => prototypes.get(id));
+      const units = parts.flatMap(p => Array.from({ length: p.lastUnit - p.firstUnit + 1 }, (_, i) => p.firstUnit + i));
+      assert.deepEqual(units, a.units.map((_: unknown, i: number) => i), a.id);
+      const svg = renderTrainElevationSvg(parts.map((p, i) => ({ visual: p.visual, badge: String(i + 1) })));
+      assert.doesNotMatch(svg, /NaN|undefined|Infinity|(?:width|height|r)="-/, a.id);
+      assert.equal(svg.match(/data-train-part=/g)?.length, parts.length, a.id);
+      sets++;
+    }
+  }
+  assert.ok(sets > 2000);
+});
+
+test("a trainset prototype is drawn once for all its cars, other units stay separate", () => {
+  const prototypes = new Map(catalogs("prototypes").flatMap(c => c.prototypes).map(p => [p.id, p]));
+  const cases: [string, number, string][] = [
+    ["h0-maerklin", 6, "46094"],  // six different freight wagons
+    ["h0-maerklin", 13, "26800"], // three-part Dm3 and twelve ore wagons
+    ["h0-maerklin", 2, "37719"],  // two complete LINT 41 in multiple
+    ["h0-maerklin", 1, "37546"],  // six-car RABe with the prototype on the motor car only
+    ["h0-piko-ac", 1, "52289"],     // two-part Desiro
+    ["h0-roco", 4, "7700017"],    // four of the eight cars of an ICE 3neo
+  ];
+  for (const [catalog, bodies, number] of cases) {
+    const c = catalogs("vehicles").find(c => c.id === catalog);
+    const a = c.articles.find((a: { article: string }) => a.article === number);
+    assert.ok(a, number);
+    const parts = resolveVehicleSet(a, c.scaleRatio, id => prototypes.get(id));
+    assert.equal(parts.length, bodies, number);
+    const metres = parts.reduce((sum, p) => sum + p.visual.lengthMm, 0) / 1000;
+    const { mesh, length } = buildTrainMesh(parts.map(p => p.visual));
+    assert.ok(Math.abs(length - metres) < 0.01, number);
+    assert.equal(mesh.pos.length, mesh.spec.length * 3, number);
+    assert.ok(mesh.pos.every(Number.isFinite), number);
+  }
+});
+
+test("single articles of a set unit share its prototype and never contradict railway or era", () => {
+  const overlap = (a?: string[], b?: string[]) => !a?.length || !b?.length || a.some(x => b.includes(x));
+  let units = 0;
+  for (const c of catalogs("vehicles")) {
+    for (const a of c.articles.filter((a: any) => (a.units?.length ?? 0) > 1)) {
+      for (const u of a.units) {
+        const matches = findSingleArticles(c.articles as any[], a, u);
+        if (matches.length) units++;
+        for (const { article: s } of matches) {
+          assert.equal(s.units.length, 1, a.id);
+          assert.equal(s.units[0].prototypeRef ?? s.prototypeRef, u.prototypeRef, a.id);
+          assert.ok(overlap(u.railways ?? a.railways, s.units[0].railways ?? s.railways), a.id);
+          assert.ok(overlap(u.eras ?? a.eras, s.units[0].eras ?? s.eras), a.id);
+        }
+      }
+    }
+  }
+  assert.ok(units > 900);
+  const maerklin = catalogs("vehicles").find(c => c.id === "h0-maerklin");
+  const museum = maerklin.articles.find((a: { article: string }) => a.article === "26141");
+  const [first] = findSingleArticles(maerklin.articles as any[], museum, museum.units[0]);
+  assert.equal(first.article.article, "38141");
+  assert.ok(first.sameRunningNumber);
 });
 
 test("DQ-VISUAL-01: removing a variant feature changes the drawing and the mesh", () => {

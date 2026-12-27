@@ -17,12 +17,13 @@ node --test packages/render/test/render.test.mjs
 ## Subpath Exports
 
 - `@openmodelrail/render` — full barrel export
-- `@openmodelrail/render/svg` — `renderTrackSvg`, `renderVehicleElevationSvg`, `renderLayoutSvg`
+- `@openmodelrail/render/svg` — `renderTrackSvg`, `renderVehicleElevationSvg`, `renderTrainElevationSvg`, `renderLayoutSvg`
 - `@openmodelrail/render/signals` — `renderSignalSvg`
 - `@openmodelrail/render/track-profile` — `resolveTrackProfile`, `resolveClearanceEnvelope`, `renderTrackCrossSectionSvg`
 - `@openmodelrail/render/vehicle-appearance` — `resolveVehicleVisual`
+- `@openmodelrail/render/vehicle-set` — `resolveVehicleSet`, `findSingleArticles`
 - `@openmodelrail/render/track3d` — `buildTrackMesh`, `mountTrack3D`
-- `@openmodelrail/render/vehicle3d` — `buildVehicleMesh`, `mountVehicle3D`
+- `@openmodelrail/render/vehicle3d` — `buildVehicleMesh`, `buildTrainMesh`, `mountVehicle3D`
 - `@openmodelrail/render/compatibility` — `resolveTrackCompatibility`, `listCompatibleSystemsForCatalog`
 
 ## Usage Examples
@@ -73,6 +74,16 @@ import {
 const visual = resolveVehicleVisual({ prototype, unit, article });
 const elevationSvg = renderVehicleElevationSvg(visual);
 const { mesh } = buildVehicleMesh(visual); // triangle positions, normals, colors (number[])
+```
+
+Sets with several units are drawn as one train at a common scale:
+
+```ts
+import { resolveVehicleSet, renderTrainElevationSvg, buildTrainMesh } from "@openmodelrail/render";
+
+const parts = resolveVehicleSet(article, catalog.scaleRatio, (id) => prototypesById.get(id));
+const trainSvg = renderTrainElevationSvg(parts.map((p) => ({ visual: p.visual, badge: `${p.firstUnit + 1}` })));
+const train = buildTrainMesh(parts.map((p) => p.visual));
 ```
 
 ### 4. Track Compatibility Check

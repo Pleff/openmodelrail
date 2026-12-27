@@ -14,6 +14,7 @@ const MODULES = [
   "signal-svg.ts",
   "track-profile.ts",
   "vehicle-appearance.ts",
+  "vehicle-set.ts",
   "track3d.ts",
   "vehicle3d.ts",
   "track-compatibility.ts",

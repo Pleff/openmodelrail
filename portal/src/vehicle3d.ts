@@ -53,6 +53,14 @@ class MeshBuilder {
     this.spec.push(s);
   }
 
+  /** Copies another mesh into this one, moved along the track. */
+  append(other: MeshBuilder, dx: number): void {
+    for (let i = 0; i < other.pos.length; i += 3) this.pos.push(other.pos[i] + dx, other.pos[i + 1], other.pos[i + 2]);
+    for (const v of other.nrm) this.nrm.push(v);
+    for (const v of other.col) this.col.push(v);
+    for (const v of other.spec) this.spec.push(v);
+  }
+
   face(pts: P3[], c: RGB, inner: P3, s = 0.22): void {
     if (pts.length < 3) return;
     let nx = 0, ny = 0, nz = 0;
@@ -343,7 +351,10 @@ function addSideLouvre(m: MeshBuilder, x0: number, x1: number, hw: number, z0: n
   }
 }
 
-export function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBuilder; length: number } {
+export function buildVehicleMesh(
+  visual: ResolvedVehicleVisual,
+  opts: { track?: boolean } = {}
+): { mesh: MeshBuilder; length: number } {
   const m = new MeshBuilder();
   const app = visual.appearance;
   const liv = visual.livery;
@@ -362,7 +373,7 @@ export function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBui
   // Note: appearance pos=0 is front (+X), pos=1 is rear (-X)
   const mapX = (pos01: number): number => xBody - pos01 * bodyLen;
 
-  addTrackPlinth(m, L);
+  if (opts.track !== false) addTrackPlinth(m, L);
 
   const wheels: AppearanceWheel[] = app.wheels ?? [];
 
@@ -758,8 +769,8 @@ export function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBui
     // Bogies & wheels
     for (const bg of app.bogies ?? []) addBogieFrame(m, mapX(bg[1]), mapX(bg[0]), hw, chassis);
     for (const wh of wheels) addAxle(m, mapX(wh.pos), (wh.diameterMm / 1000) / 2, wheelCol, Boolean(wh.spokes));
-    if (app.articulated) {
-      m.box(-0.2, 0.2, -hw - 0.06, hw + 0.06, zBot, zTop + rise + 0.02, MAT.frame);
+    for (const pos of visual.joints ?? (app.articulated ? [0.5] : [])) {
+      m.box(mapX(pos) - 0.2, mapX(pos) + 0.2, -hw - 0.06, hw + 0.06, zBot, zTop + rise + 0.02, MAT.frame);
     }
     if (app.roofAC) {
       m.box(mapX(0.195), mapX(0.14), -0.75, 0.75, zTop + rise - 0.16, zTop + rise + 0.31, roof);
@@ -792,6 +803,20 @@ export function buildVehicleMesh(visual: ResolvedVehicleVisual): { mesh: MeshBui
   }
 
   return { mesh: m, length: L };
+}
+
+/** Coupled vehicles on one track, first vehicle in front (+X). */
+export function buildTrainMesh(visuals: ResolvedVehicleVisual[]): { mesh: MeshBuilder; length: number } {
+  const m = new MeshBuilder();
+  const vehicles = visuals.map((v) => buildVehicleMesh(v, { track: false }));
+  const length = vehicles.reduce((sum, v) => sum + v.length, 0);
+  addTrackPlinth(m, length);
+  let front = length / 2;
+  for (const v of vehicles) {
+    m.append(v.mesh, front - v.length / 2);
+    front -= v.length;
+  }
+  return { mesh: m, length };
 }
 
 function perspectiveMatrix(fovRad: number, aspect: number, near: number, far: number): Float32Array {
@@ -896,7 +921,7 @@ export interface Vehicle3DHandle {
 
 export function mountVehicle3D(
   container: HTMLElement,
-  visual: ResolvedVehicleVisual,
+  visual: ResolvedVehicleVisual | ResolvedVehicleVisual[],
   labels: Vehicle3DLabels
 ): Vehicle3DHandle {
   container.innerHTML = "";
@@ -950,7 +975,8 @@ export function mountVehicle3D(
   gl.linkProgram(prog);
   gl.useProgram(prog);
 
-  const { mesh, length } = buildVehicleMesh(visual);
+  const isTrain = Array.isArray(visual);
+  const { mesh, length } = isTrain ? buildTrainMesh(visual) : buildVehicleMesh(visual);
   const makeBuf = (arr: number[]): WebGLBuffer => {
     const b = gl.createBuffer()!;
     gl.bindBuffer(gl.ARRAY_BUFFER, b);
@@ -981,11 +1007,17 @@ export function mountVehicle3D(
   gl.disable(gl.CULL_FACE);
   gl.clearColor(0.933, 0.949, 0.969, 1.0); // #eef2f7 studio backdrop
 
-  const defaultDist = Math.max(12, length * 1.02);
-  let yaw = 0.62;
-  let pitch = 0.28;
+  // A train is shown from the side and standing still, far enough away that both ends are in view.
+  const defaultYaw = isTrain ? 1.35 : 0.62;
+  const halfWidthPerDist = Math.tan((19 * Math.PI) / 180) * (Math.max(100, canvas.clientWidth) / Math.max(100, canvas.clientHeight));
+  const trainDist = (length / 2 + 2) * (Math.sin(defaultYaw) / halfWidthPerDist + Math.cos(defaultYaw));
+  const defaultDist = Math.max(12, isTrain ? trainDist : length * 1.02);
+  const defaultPitch = isTrain ? 0.2 : 0.28;
+  const maxDist = defaultDist * 2.4;
+  let yaw = defaultYaw;
+  let pitch = defaultPitch;
   let dist = defaultDist;
-  let autoRotate = true;
+  let autoRotate = !isTrain;
   let dragging = false;
   let lastX = 0, lastY = 0;
   let rafId = 0;
@@ -1002,8 +1034,8 @@ export function mountVehicle3D(
     updateAutoBtn();
   };
   const onResetClick = () => {
-    yaw = 0.62;
-    pitch = 0.28;
+    yaw = defaultYaw;
+    pitch = defaultPitch;
     dist = defaultDist;
   };
   const onPointerDown = (e: PointerEvent) => {
@@ -1026,7 +1058,7 @@ export function mountVehicle3D(
   };
   const onWheel = (e: WheelEvent) => {
     e.preventDefault();
-    dist = Math.max(5.5, Math.min(defaultDist * 2.4, dist * (1 + e.deltaY * 0.001)));
+    dist = Math.max(5.5, Math.min(maxDist, dist * (1 + e.deltaY * 0.001)));
   };
 
   btnAuto.addEventListener("click", onAutoClick);
@@ -1059,7 +1091,7 @@ export function mountVehicle3D(
       target[1] + dist * Math.cos(pitch) * Math.sin(yaw),
       target[2] + dist * Math.sin(pitch),
     ];
-    const proj = perspectiveMatrix((38 * Math.PI) / 180, w / h, 0.2, 200);
+    const proj = perspectiveMatrix((38 * Math.PI) / 180, w / h, 0.2, Math.max(200, maxDist + length));
     const view = lookAtMatrix(eye, target, [0, 0, 1]);
     const mvp = mulMat4(proj, view);
     gl.uniformMatrix4fv(uMvp, false, mvp);

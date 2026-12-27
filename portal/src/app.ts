@@ -11,6 +11,7 @@ import { renderSignalSvg, type SignalAspectInput } from "./signal-svg.js";
 import {
   renderLayoutSvg,
   renderTrackSvg,
+  renderTrainElevationSvg,
   renderVehicleElevationSvg,
   type LayoutDoc,
   type PrototypeSilhouette,
@@ -38,6 +39,7 @@ import {
   type VehicleAppearance,
   type VehicleLivery,
 } from "./vehicle-appearance.js";
+import { findSingleArticles, resolveVehicleSet } from "./vehicle-set.js";
 import { mountVehicle3D } from "./vehicle3d.js";
 
 interface ApiIndexEntry {
@@ -1345,6 +1347,14 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       article: v,
       scaleRatio: doc.scaleRatio,
     });
+    const setParts = units.length > 1 ? resolveVehicleSet(v, doc.scaleRatio, (id) => prototypeMap.get(id)) : [];
+    const isTrain = setParts.length > 1;
+    const partNumber = (p: (typeof setParts)[number]) =>
+      p.firstUnit === p.lastUnit ? `${p.firstUnit + 1}` : `${p.firstUnit + 1}–${p.lastUnit + 1}`;
+    const partName = (p: (typeof setParts)[number]) => {
+      const u = units[p.firstUnit];
+      return u.name ?? p.prototype?.class ?? [u.kind, u.category].filter(Boolean).join(" / ");
+    };
     destroyActive3d();
 
     const openVehicleReport = () =>
@@ -1382,10 +1392,30 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
         })),
       });
 
+    const singleArticlesHtml = (u: (typeof units)[number]): string => {
+      if (units.length < 2) return "";
+      const matches = findSingleArticles(doc.articles, v, u);
+      if (matches.length === 0) return "";
+      const link = ({ article, sameRunningNumber }: (typeof matches)[number]) =>
+        `<button type="button" class="btn-link mono" data-jump-article="${esc(article.id)}" title="${esc(article.name)}">${esc(article.article)}</button>${
+          sameRunningNumber ? ` (${esc(t("sameRunningNumber"))})` : ""
+        }`;
+      const shown = 3;
+      const rest = matches.slice(shown);
+      return `<div class="unit-singles"><span title="${esc(t("singleArticlesHint"))}">${esc(t("singleArticles"))}:</span> ${matches
+        .slice(0, shown)
+        .map(link)
+        .join(", ")}${
+        rest.length
+          ? ` <details><summary>${esc(t("moreCount", { n: rest.length }))}</summary>${rest.map(link).join(", ")}</details>`
+          : ""
+      }</div>`;
+    };
+
     const unitRows = units
       .map(
         (u, idx) => `<tr>
-          <td class="mono">${esc(u.id ?? `#${idx + 1}`)}</td>
+          <td class="mono">${idx + 1}${u.id ? `<div style="font-size:11px;color:var(--muted)">${esc(u.id)}</div>` : ""}</td>
           <td>${esc(u.name ?? v.name)}${u.runningNumber ? `<div class="mono" style="font-size:11.5px;color:var(--muted)">${esc(u.runningNumber)}</div>` : ""}${
             u.prototypeRef && units.length > 1
               ? `<div class="mono" style="font-size:11px">${
@@ -1394,7 +1424,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
                     : esc(u.prototypeRef)
                 }</div>`
               : ""
-          }${u.contents?.length ? `<div style="font-size:11.5px;color:var(--muted)">${esc(u.contents.join("; "))}</div>` : ""}</td>
+          }${singleArticlesHtml(u)}${u.contents?.length ? `<div style="font-size:11.5px;color:var(--muted)">${esc(u.contents.join("; "))}</div>` : ""}</td>
           <td class="mono">${esc([u.kind, u.category].filter(Boolean).join(" / "))}${u.traction ? `<div style="font-size:11px;color:var(--muted)">${esc(u.traction)}${u.powered === false ? " · unpowered" : u.powered === true ? " · powered" : ""}</div>` : ""}</td>
           <td class="mono">${u.lengthMm !== undefined ? `${esc(u.lengthMm)} mm` : "—"}</td>
           <td>${esc((u.railways ?? []).join(" / "))} ${u.eras?.length ? `(${esc(u.eras.join(", "))})` : ""}</td>
@@ -1553,21 +1583,28 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
 
       <div class="svg-box vehicle-preview-box">
         <div class="vehicle-preview-bar">
-          <div class="pill-row">
-            <span class="pill ${visual.isPrototypeSpecific ? "pill-accent" : ""}">${esc(
-              visual.isPrototypeSpecific
-                ? `${t("prototypeProfileBadge")}: ${proto?.class ?? ""}`
-                : t("genericProfileBadge")
-            )}</span>
-            ${proto ? `<span class="pill pill-mono">${esc(proto.axleFormula)}</span>` : ""}
-            <span class="pill"><span class="livery-dot" style="background:${esc(visual.livery.body)}"></span>${esc(visual.livery.label ?? visual.livery.body)}</span>
-          </div>
+          <div class="pill-row" id="vehicle-preview-pills"></div>
           <div class="view-toggle" role="group" aria-label="2D / 3D">
             <button type="button" class="view-toggle-btn ${vehiclePreviewMode === "2d" ? "active" : ""}" data-preview-mode="2d">${esc(t("view2dElevation"))}</button>
             <button type="button" class="view-toggle-btn ${vehiclePreviewMode === "3d" ? "active" : ""}" data-preview-mode="3d">${esc(t("view3dModel"))}</button>
           </div>
         </div>
         <div id="vehicle-preview-viewport"></div>
+        ${
+          isTrain
+            ? `<div class="set-nav" role="group" aria-label="${esc(t("setNavLabel"))}">
+                <button type="button" class="set-chip" data-set-part="all">${esc(t("wholeSet"))}</button>
+                ${setParts
+                  .map(
+                    (p, i) =>
+                      `<button type="button" class="set-chip" data-set-part="${i}" title="${esc(partName(p))}"><strong>${partNumber(p)}</strong>${
+                        i > 0 && partName(setParts[i - 1]) === partName(p) ? "" : ` ${esc(partName(p))}`
+                      }</button>`
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
       </div>
 
       <div class="section-block">
@@ -1670,26 +1707,73 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       ${rawJsonBlock(v)}
     `;
 
+    // null shows the whole set, a number one of its vehicles
+    let shownPart: number | null = isTrain ? null : 0;
+
+    const previewPills = (vis: typeof visual, p: typeof proto) => `
+      <span class="pill ${vis.isPrototypeSpecific ? "pill-accent" : ""}">${esc(
+        vis.isPrototypeSpecific ? `${t("prototypeProfileBadge")}: ${p?.class ?? ""}` : t("genericProfileBadge")
+      )}</span>
+      ${p ? `<span class="pill pill-mono">${esc(p.axleFormula)}</span>` : ""}
+      <span class="pill"><span class="livery-dot" style="background:${esc(vis.livery.body)}"></span>${esc(vis.livery.label ?? vis.livery.body)}</span>`;
+
+    const setPills = () => {
+      const covered = (list: typeof setParts) => list.reduce((n, p) => n + p.lastUnit - p.firstUnit + 1, 0);
+      const specific = covered(setParts.filter((p) => p.visual.isPrototypeSpecific));
+      return `
+        <span class="pill">${esc(t("unitCountLabel", { n: units.length }))}</span>
+        <span class="pill ${specific === units.length ? "pill-accent" : ""}">${esc(
+          t("prototypeProfileCount", { n: specific, total: units.length })
+        )}</span>`;
+    };
+
     const mountPreview = () => {
       destroyActive3d();
       const vp = document.getElementById("vehicle-preview-viewport");
-      if (!vp) return;
+      const pills = document.getElementById("vehicle-preview-pills");
+      if (!vp || !pills) return;
+      const part = isTrain && shownPart !== null ? setParts[shownPart] : undefined;
+      const shownVisual = part?.visual ?? visual;
+      const shownProto = part ? part.prototype : proto;
+      const showTrain = isTrain && !part;
+      pills.innerHTML = showTrain ? setPills() : previewPills(shownVisual, shownProto);
+      pane.querySelectorAll<HTMLButtonElement>("[data-set-part]").forEach((b) => {
+        const active = b.dataset.setPart === (shownPart === null ? "all" : String(shownPart));
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
       if (vehiclePreviewMode === "3d") {
-        const handle = mountVehicle3D(vp, visual, {
+        const handle = mountVehicle3D(vp, showTrain ? setParts.map((p) => p.visual) : shownVisual, {
           autoRotate: t("autoRotate3d"),
           resetView: t("resetView3d"),
           dragHint: t("dragHint3d"),
           webglFallback: t("webglFallback"),
         });
         activeVehicle3dDestroy = handle.destroy;
+      } else if (showTrain) {
+        vp.innerHTML = `<div class="train-scroll">${renderTrainElevationSvg(
+          setParts.map((p) => ({ visual: p.visual, badge: partNumber(p), label: `${partNumber(p)}: ${partName(p)}` })),
+          { label: v.name }
+        )}</div>`;
+        vp.querySelectorAll<SVGGElement>("[data-train-part]").forEach((g) => {
+          g.addEventListener("click", () => showPart(Number(g.dataset.trainPart)));
+        });
       } else {
-        vp.innerHTML = renderVehicleElevationSvg(visual, {
-          label: proto ? `${proto.class} — ${v.name}` : v.name,
-          fallbackSilhouette: proto?.silhouette,
+        vp.innerHTML = renderVehicleElevationSvg(shownVisual, {
+          label: shownProto ? `${shownProto.class} — ${v.name}` : v.name,
+          fallbackSilhouette: shownProto?.silhouette,
         });
       }
     };
+    const showPart = (index: number | null) => {
+      shownPart = index;
+      mountPreview();
+    };
     mountPreview();
+
+    pane.querySelectorAll<HTMLButtonElement>("[data-set-part]").forEach((btn) => {
+      btn.addEventListener("click", () => showPart(btn.dataset.setPart === "all" ? null : Number(btn.dataset.setPart)));
+    });
 
     pane.querySelectorAll<HTMLButtonElement>("[data-preview-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1721,6 +1805,13 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     };
     pane.querySelectorAll<HTMLButtonElement>("[data-jump-proto]").forEach((btn) => {
       btn.addEventListener("click", () => jumpToPrototype(btn.dataset.jumpProto!));
+    });
+    pane.querySelectorAll<HTMLButtonElement>("[data-jump-article]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedVehicleId = btn.dataset.jumpArticle!;
+        renderVehicleList();
+        void showVehicleDetail(catalogId, selectedVehicleId).then(() => pane.scrollIntoView());
+      });
     });
     pane.querySelectorAll<HTMLButtonElement>("[data-jump-digital]").forEach((btn) => {
       btn.addEventListener("click", () => void jumpToDigitalItem(btn.dataset.jumpDigital!));

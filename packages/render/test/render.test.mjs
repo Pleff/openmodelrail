@@ -6,13 +6,16 @@ import { fileURLToPath } from "node:url";
 
 import {
   buildTrackMesh,
+  buildTrainMesh,
   buildVehicleMesh,
   renderSignalSvg,
   renderTrackCrossSectionSvg,
   renderTrackSvg,
+  renderTrainElevationSvg,
   renderVehicleElevationSvg,
   resolveTrackCompatibility,
   resolveTrackProfile,
+  resolveVehicleSet,
   resolveVehicleVisual,
 } from "../dist/index.js";
 
@@ -24,13 +27,14 @@ function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(REPO_ROOT, relPath), "utf8"));
 }
 
-test("dist contains index and all 7 module JS + .d.ts files", () => {
+test("dist contains index and all 8 module JS + .d.ts files", () => {
   const modules = [
     "index",
     "svg",
     "signal-svg",
     "track-profile",
     "vehicle-appearance",
+    "vehicle-set",
     "track3d",
     "vehicle3d",
     "track-compatibility",
@@ -98,6 +102,19 @@ test("renders vehicle elevation SVG and 3D mesh from real catalog data", () => {
   const { mesh } = buildVehicleMesh(visual);
   assert.ok(Array.isArray(mesh.pos) && mesh.pos.length > 0);
   assert.ok(mesh.pos.every((n) => Number.isFinite(n)));
+});
+
+test("renders every unit of a set as one train", () => {
+  const catalog = readJson("data/vehicles/h0-maerklin.omrail.json");
+  const byId = new Map(readJson("data/prototypes/freight-cars.omrail.json").prototypes.map((p) => [p.id, p]));
+  const article = catalog.articles.find((a) => a.article === "46094");
+  assert.ok(article, "expected h0-maerklin:46094");
+  const parts = resolveVehicleSet(article, catalog.scaleRatio, (id) => byId.get(id));
+  assert.equal(parts.length, article.units.length);
+  const svg = renderTrainElevationSvg(parts.map((p) => ({ visual: p.visual, badge: `${p.firstUnit + 1}` })));
+  assert.equal(svg.match(/data-train-part=/g).length, article.units.length);
+  assert.doesNotMatch(svg, /NaN|undefined|Infinity/);
+  assert.ok(buildTrainMesh(parts.map((p) => p.visual)).mesh.pos.every((n) => Number.isFinite(n)));
 });
 
 test("resolves track compatibility between h0-maerklin-c and h0-trix-c", () => {

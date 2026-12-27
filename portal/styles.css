@@ -389,6 +389,7 @@ code, pre, .mono {
   border-radius: var(--radius);
   padding: 18px 20px;
   min-height: 360px;
+  scroll-margin-top: 150px;
 }
 
 .detail-header {
@@ -1117,6 +1118,68 @@ code, pre, .mono {
 
 #vehicle-preview-viewport {
   width: 100%;
+}
+
+/* Zero width with full minimum width keeps a long train from widening the page. */
+.train-scroll {
+  width: 0;
+  min-width: 100%;
+  overflow-x: auto;
+}
+
+.svg-box .train-scroll svg {
+  max-height: none;
+  margin: 0 auto;
+}
+
+.train-part {
+  cursor: pointer;
+}
+
+.train-part:hover .train-part-hit {
+  fill: rgba(37, 99, 235, 0.08);
+}
+
+.set-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.set-chip {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.set-chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.unit-singles {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.unit-singles details {
+  display: inline;
+}
+
+.unit-singles summary {
+  display: inline;
+  cursor: pointer;
 }
 
 .vehicle-3d-wrap {

@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-45 · 27.12.2026
+
+[Wagensets von Fleischmann N, Roco H0 und Piko N](DQ-45.md). 314 Wagen aus 147 Artikeln verknüpft, 19 fehlende Vorbilder angelegt, 13 falsche Verweise bei Roco berichtigt. Das Portal zeichnet jetzt alle Wagen eines Sets und verlinkt Einzelartikel zum gleichen Vorbild. 10.270 Artikel, 8.836 mit Verweis, 1.039 Vorbilder.
+
 ## DQ-44 · 27.12.2026
 
 [Wagen von Piko H0, Katalog 2026/2027](DQ-44.md). 762 Wagenartikel in `h0-piko` und `h0-piko-ac`, 534 mit Vorbild. 35 fehlende Vorbilder angelegt. Mittelwagen der ICE 3, ICE 4 und Railjets sowie Doppelstockwagen in älteren Sets verknüpft. 10.270 Artikel, 8.726 mit Verweis, 1.021 Vorbilder.

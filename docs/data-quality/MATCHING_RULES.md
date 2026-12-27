@@ -109,6 +109,8 @@ Stromsystem, Decoder und Sound stehen im Prospekt in der Zeile der Artikelnummer
 
 Druckt der Katalog bei einem Wagen keine Länge, darf die Länge eines Wagens derselben Modellreihe übernommen werden. Der Artikel bekommt dann `certainty: "ASSUMED"`, der Bericht nennt die Herkunft ([DQ-44](DQ-44.md#angenommene-längen)). Vor dem Verknüpfen das Bild ansehen: Gattung und Länge allein genügen nicht, wenn der Aufbau anders aussieht.
 
+Bei Sets jeden Wagen einzeln zuordnen und danach die Setlänge mit der Summe der Vorbilder vergleichen. Eine gedruckte Gesamtlänge gehört als `setLengthMm` an den Artikel und nicht als Mittelwert an die Wagen ([DQ-45](DQ-45.md#berichtigungen)).
+
 Eine Beleuchtung nur erfassen, wenn der Prospekt sie als Licht nennt. „Nachbildung des Maschinenraums“ ist keine Maschinenraumbeleuchtung. Fehlt eine Nummer im Verzeichnis und in der Preisliste, kommt sie in die [Restliste](DQ-29.md#restliste).
 
 ## Fehlende Vorbilder

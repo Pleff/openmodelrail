@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-45
+
+[DQ-45 abgeschlossen](DQ-45.md). Offen bleiben die [Restliste](DQ-45.md#restliste) mit 60 ganz und 46 teilweise offenen Sets, die Setlängen von Roco 6600253 und 6600267, fünf neue Vorbilder ohne belegte Länge und zweite Quellen für alle 19.
+
 ## DQ-44
 
 [DQ-44 abgeschlossen](DQ-44.md). Offen bleiben die [Restliste](DQ-44.md#restliste) mit acht nicht übernommenen und 228 Artikeln ohne Vorbild, 24 [Längen mit Widerspruch](DQ-44.md#längen-mit-widerspruch), 23 [angenommene Längen](DQ-44.md#angenommene-längen), elf neue Vorbilder ohne belegte Länge und zweite Quellen für alle 35. Die Kataloge 2022 bis 2025 sind noch nicht erfasst.

@@ -3951,3 +3951,32 @@ test("DQ-42: freight wagon prototypes carry the values of their own type", () =>
   for (const x of doc.prototypes)
     assert.equal(/Länge nicht belegt/.test(x.note ?? ""), x.lengthMm === undefined, x.code);
 });
+
+test("Fleischmann N function keys: uniform mute label, switching direction and roles", () => {
+  const doc = JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", "vehicles", "n-fleischmann.omrail.json"), "utf8"));
+  const keys = (n: string) => new Map<number, any>(doc.articles.find((a: any) => a.article === n)
+    .units.flatMap((u: any) => u.digital?.functions ?? []).map((f: any) => [f.key, f]));
+  for (const a of doc.articles) for (const u of a.units) {
+    const functions: any[] = u.digital?.functions ?? [];
+    assert.equal(new Set(functions.map(f => f.key)).size, functions.length, a.id);
+    for (const f of functions) {
+      assert.ok(f.role, `${a.id} F${f.key}`);
+      assert.equal(f.label === "Lautlos", f.role === "SOUND_FADE", `${a.id} F${f.key}`);
+    }
+  }
+  // "aus/ein" on the sheet: the key switches the light of this cab off. Other sheets say "ein/aus" or nothing.
+  const lights = (n: string) => [...keys(n).values()].map(f => f.label)
+    .filter(l => /^Spitzenlicht Führerstand [12]( aus)?$/.test(l)).sort();
+  for (const n of ["721371", "721471", "721472", "721473", "724289", "724290", "724298", "733074", "733675", "733890",
+    "734094", "737294", "738975", "739376", "739390", "739391", "739393", "739394", "739397", "739399", "781971"])
+    assert.deepEqual(lights(n), ["Spitzenlicht Führerstand 1 aus", "Spitzenlicht Führerstand 2 aus"], n);
+  for (const n of ["731398", "731399", "731471", "731571", "733172"])
+    assert.deepEqual(lights(n), ["Spitzenlicht Führerstand 1", "Spitzenlicht Führerstand 2"], n);
+  for (const n of ["721371", "721471", "721472"]) {
+    assert.deepEqual([keys(n).get(6).role, keys(n).get(21).role], ["HORN", "DIRECT_CONTROL"], n);
+    assert.equal(keys(n).size, 25, n);
+  }
+  assert.equal(keys("737294").get(5).label, "Führerstandstür schließen");
+  assert.equal(keys("7570055").get(22).label, "Kompressor Stromabnehmer");
+});

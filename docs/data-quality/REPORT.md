@@ -59,7 +59,7 @@ Gültige Verweise: 9058. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Digitalfunktionen
 
-33471 Funktionsbelegungen, davon 1607 mit OTHER und 966 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
+33477 Funktionsbelegungen, davon 2407 mit OTHER und 0 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
 
 | Offene Beschriftung | Anzahl |
 | --- | --- |
@@ -71,8 +71,6 @@ Gültige Verweise: 9058. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Bahnübergang | 85 |
 | Fahrpultbeleuchtung | 73 |
 | Fenster | 67 |
-| Licht an Führerstand 1 abschalten | 61 |
-| Licht an Führerstand 2 abschalten | 61 |
 | Umgebungsgeräusch Bahnhof | 60 |
 | Hilfsbläser | 44 |
 | Türe öffnen/schließen | 35 |
@@ -139,7 +137,6 @@ Gültige Verweise: 9058. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Schaltwerk-Klacken | 6 |
 | Tachometer | 6 |
 | Tierstimme | 6 |
-| Vorwärmer | 6 |
 | Zwangsbremsung | 6 |
 | Bezahlen | 5 |
 | Dampfmaschine | 5 |
@@ -161,8 +158,6 @@ Gültige Verweise: 9058. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Arbeitsbühne nach links drehen | 4 |
 | Arbeitsbühne nach rechts drehen | 4 |
 | Arbeitsbühne senken | 4 |
-| Bremse anlegen | 4 |
-| Bremse anlegen/lösen | 4 |
 | Brückenfahrt (nur mit F1 und in Fahrt) | 4 |
 | Drittes Spitzenlicht rot blinkend | 4 |
 | Fangesang | 4 |
@@ -186,16 +181,11 @@ Gültige Verweise: 9058. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Traktionstest | 4 |
 | Umschalten Fahr-/Kranbetrieb | 4 |
 | Umschalten Fahrbetrieb und Arbeitsbühne | 4 |
-| Webasto-Heizung | 4 |
 | Weichenquietschen | 4 |
-| Zugbremse fixieren | 4 |
-| Zugbremse lösen | 4 |
 | Zwangsbremsung (F1, während der Fahrt) | 4 |
 | Zweiten Motor starten (mit F1) | 4 |
 | Alternativer Motorsound für Lokfahrt | 3 |
 | Aufbau wenden | 3 |
-| Brandmeldewecker | 3 |
-| Bremse lösen | 3 |
 | Elektrische Bremse mit Schaltwerkabschaltung (F1, während der Fahrt) | 3 |
 | Elektrokarre | 3 |
 | Fahrtenschreiber (nur mit F1 und bei Fahrt) | 3 |
@@ -271,7 +261,6 @@ Gültige Verweise: 9058. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Vorbeifahrender Zug | 2 |
 | Vorbeifahrt Zug | 2 |
 | Vorheriges Lied | 2 |
-| Warnlicht | 2 |
 | Wechsel 25 kV AC / 1,5 kV DC (F10 vor F1) | 2 |
 | Wechsel 25 kV AC / 1,5 kV DC (mit F1) | 2 |
 | Wechsel Arbeitsscheinwerfer und Signallampen | 2 |
@@ -281,7 +270,6 @@ Gültige Verweise: 9058. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Zirkustier Pferd | 2 |
 | Zischen | 2 |
 | Zugbeeinflussung | 2 |
-| Zugheizung | 2 |
 | Zugunterstützung | 2 |
 | Zylinder wärmen | 2 |
 | 2. Soundset für Einzelfahrt (nur mit F1) | 1 |
@@ -289,19 +277,16 @@ Gültige Verweise: 9058. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Abfahrtsequenz | 1 |
 | Abladegeräusch | 1 |
 | Alarmmelder | 1 |
-| Alle Lichter aus (mit F0) | 1 |
 | Anstoßen | 1 |
 | Arbeitsgeräusche | 1 |
 | Arbeitsmodus | 1 |
 | Baggergeräusch | 1 |
 | Batterie ein | 1 |
 | Baustellengeräusch | 1 |
-| Bremse fixieren | 1 |
 | Bremslichter | 1 |
 | Dateneingabe | 1 |
 | Dateneingabe im Führerstand | 1 |
 | Drehtür | 1 |
-| Dreilicht-Spitzensignal und zwei Schlusslichter (mit F0) | 1 |
 | Druckluft Prüfung | 1 |
 | Einfüllstutzen öffnen und schließen | 1 |
 | Elektrische Bremse | 1 |
@@ -313,7 +298,6 @@ Gültige Verweise: 9058. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Fehlstart | 1 |
 | Fenster auf/zu (Ton) | 1 |
 | Fernsteuerungswarnlicht | 1 |
-| Feststellbremse anlegen/lösen | 1 |
 | Führerstand und Fahrtrichtung wechseln | 1 |
 | Funkspruch Einsatzalarm | 1 |
 | Gähnen | 1 |
@@ -326,11 +310,9 @@ Gültige Verweise: 9058. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Heizspannungsumschalter | 1 |
 | Italienische Startsequenz (F9 vor F1) | 1 |
 | Knistern Fahrleitung | 1 |
-| Kühlwasser Vorwärmer | 1 |
 | Kupplung anlegen/lösen | 1 |
 | Ladegeräusch mit Panne | 1 |
 | Leerlauf (nur mit F1 und bei Fahrt) | 1 |
-| Lokbremse | 1 |
 | Motorraumtüren | 1 |
 | Musik (Walkürenritt) | 1 |
 | Nothalt (nicht in Kombination mit F4, nur mit F1) | 1 |
@@ -356,10 +338,8 @@ Gültige Verweise: 9058. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Systemtests bei Inbetriebnahme | 1 |
 | Tacho (Ton) | 1 |
 | Tierstimmen | 1 |
-| Ton vor Signal | 1 |
 | Tür | 1 |
 | Türenschließen mit Schaffnerpfiff | 1 |
-| Türschließgeräusch | 1 |
 | Umgebungsgeräusch Baustelle | 1 |
 | Umgebungsgeräusch Rangierbahnhof | 1 |
 | Umgebungsgeräusch Verladung | 1 |

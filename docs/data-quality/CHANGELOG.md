@@ -1,5 +1,9 @@
 # Fortschritt
 
+## Funktionstasten Fleischmann N · 27.12.2026
+
+[Tasten geprüft und korrigiert](FLEISCHMANN-FUNKTIONSTASTEN.md). 3.520 Tasten mit den Funktionsblättern verglichen, keine falsche Tastennummer. Schaltrichtung bei 42 Tasten für das Spitzenlicht ergänzt, „Lautlos“ einheitlich benannt, 966 fehlende Rollen eingetragen, sechs Tasten ergänzt und zwei Beschriftungen berichtigt.
+
 ## DQ-42 · 27.12.2026
 
 [Nachprüfung der Güterwagen-Vorbilder](DQ-42.md). Alle 178 Vorbilder gegen ihre Quellen geprüft. Bei zehn falsche Werte berichtigt oder gestrichen, bei zwei die Lage der Achsen. Vier fehlende Längen und fünf weitere Vorbilder mit Werten ergänzt. 8.051 Artikel, 6.744 mit Verweis, 910 Vorbilder.

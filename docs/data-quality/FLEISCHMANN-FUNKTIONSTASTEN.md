@@ -1,6 +1,6 @@
 # Werkseitige Funktionstasten bei Fleischmann N
 
-Von 343 Lok-Einheiten mit eingebautem Decoder haben jetzt 171 mindestens eine belegte Taste. Die 170 Artikel umfassen 3.594 Tastenzuordnungen, gezählt je Lok. Für 172 Lok-Einheiten aus 171 Artikeln fehlt die Belegung vollständig. Weitere Lücken sind separat aufgeführt.
+Von 343 Lok-Einheiten mit eingebautem Decoder haben jetzt 171 mindestens eine belegte Taste. Die 170 Artikel umfassen 3.600 Tastenzuordnungen, gezählt je Lok. Für 172 Lok-Einheiten aus 171 Artikeln fehlt die Belegung vollständig. Weitere Lücken sind separat aufgeführt.
 
 ## Noch ohne Belegung
 
@@ -190,11 +190,21 @@ Die übrigen belegten Tasten dieser Artikel sind erfasst. Bei Widersprüchen ble
 | 714476 | F23–F24 | Wort und Vorzeichen für die Lautstärke widersprechen sich. | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80714476940.pdf#page=1) |
 | 7170040 | Sound | Der Katalog führt Sound. Das Blatt nennt nur Licht und Rangierfunktionen auf F0 und F6. | [S. 2](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/7170040940.pdf#page=2) |
 | 718083 | Licht | Der Text nennt F5 und F6, aber keine Tastennummer für das Licht. | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80718083940.pdf#page=1) |
-| 721371 | F6, F21 | F6 steht beim Horn und im Erläuterungstext der Fahrverzögerung unter F21. | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80721371940.pdf#page=1) |
-| 721471 | F6, F21 | F6 steht beim Horn und im Erläuterungstext der Fahrverzögerung unter F21. | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80721471940.pdf#page=1) |
-| 721472 | F6, F21 | F6 steht beim Horn und im Erläuterungstext der Fahrverzögerung unter F21. | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80721472940.pdf#page=1) |
 | 724290 | F20–F21 | Wort und Vorzeichen für die Lautstärke widersprechen sich. | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80724290940.pdf#page=1) |
 | 724298 | F26–F27 | Wort und Vorzeichen für die Lautstärke widersprechen sich. | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80724298940.pdf#page=1) |
+
+## Prüfung und Korrekturen vom 27.12.2026
+
+3.520 Tasten aus 166 Artikeln sind mit dem Funktionsblatt verglichen. Tastennummern und Funktionen stimmen überein. Nicht verglichen sind 74 Tasten der Artikel 7370001, 7370020, 7370021 und 7570007. Danach geändert:
+
+- **Spitzenlicht je Führerstand.** Bei 21 Loks steht auf dem Blatt „aus/ein“, die Taste schaltet das Licht also aus. Die 42 Tasten heißen jetzt „Spitzenlicht Führerstand 1 aus“ und „Spitzenlicht Führerstand 2 aus“. Betroffen sind 721371, 721471, 721472, 721473, 724289, 724290, 724298, 733074, 733675, 733890, 734094, 737294, 738975, 739376, 739390, 739391, 739393, 739394, 739397, 739399 und 781971. Elf weitere Loks bleiben ohne „aus“: Bei 731398, 731399, 731471 und 731571 schreibt das Blatt „ein/aus“, bei 733172, 739347, 7370042, 7570082, 7570088, 7570093 und 7570094 nennt es keine Schaltrichtung.
+- **Lautlos.** Die Blätter schreiben „Lautlos“ oder „Stumm“. Im Katalog heißt die Funktion einheitlich „Lautlos“, das betrifft 156 Tasten.
+- **Rollen.** 966 Tasten hatten keine Rolle. 166 haben jetzt eine passende, 800 haben `OTHER`. `OTHER` steht auch bei „An-/Abkuppeln“ und „Pantograph heben/senken“, weil die Blätter offen lassen, ob die Lok nur ein Geräusch abspielt. Für die Lautstärke gibt es keine Rolle.
+- **721371, 721471 und 721472.** F6 „Horn gemischt“ und F21 für die Anfahr- und Bremsverzögerung sind ergänzt. Die Tabelle nennt beide Tasten eindeutig. Das „F6“ im Erläuterungstext zu F21 gilt als Druckfehler, denn laut Fußnote schaltet F5 die Taste F21 ab.
+- **737294, F5.** Die Führerstandstür schließt nur.
+- **7570055, F22.** Der Kompressor gehört zum Stromabnehmer.
+
+Offen bleibt F14 bei 725079 und F8 bei 725080. Das Blatt schreibt „Motor 2 aus/ein“, im Katalog steht „Dieselmotor 2“ ohne Schaltrichtung.
 
 ## Nachweise und Abgrenzung
 
@@ -213,7 +223,7 @@ Berücksichtigt sind Einheiten vom Typ `LOCO` mit werkseitig eingebautem Decoder
 
 ### Ergänzte Funktionsblätter
 
-167 Artikel mit 168 Lok-Einheiten und 3.537 zusätzlichen Tastenzuordnungen. Die Tastenbereiche gelten je Lok.
+167 Artikel mit 168 Lok-Einheiten und 3.543 zusätzlichen Tastenzuordnungen. Die Tastenbereiche gelten je Lok.
 
 | Artikel | Modell | Loks | Erfasste Tasten | Herstellerblatt |
 | --- | --- | ---: | --- | --- |
@@ -257,9 +267,9 @@ Berücksichtigt sind Einheiten vom Typ `LOCO` mit werkseitig eingebautem Decoder
 | 721280 | Diesellokomotive 211 236-5 | 1 | F0–F20 | [S. 2](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/8721280940.pdf#page=2) |
 | 721281 | Diesellokomotive 212 055-8 | 1 | F0–F22 | [S. 2](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/8721281940.pdf#page=2) |
 | 721283 | Diesellokomotive V 100.53 | 1 | F0–F24 | [S. 2](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/8721283940.pdf#page=2) |
-| 721371 | Diesellokomotive BR 118 | 1 | F0–F5, F7–F20, F22–F24 | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80721371940.pdf#page=1) |
-| 721471 | Diesellokomotive BR 118 | 1 | F0–F5, F7–F20, F22–F24 | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80721471940.pdf#page=1) |
-| 721472 | Diesellokomotive BR 228 | 1 | F0–F5, F7–F20, F22–F24 | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80721472940.pdf#page=1) |
+| 721371 | Diesellokomotive BR 118 | 1 | F0–F24 | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80721371940.pdf#page=1) |
+| 721471 | Diesellokomotive BR 118 | 1 | F0–F24 | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80721471940.pdf#page=1) |
+| 721472 | Diesellokomotive BR 228 | 1 | F0–F24 | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80721472940.pdf#page=1) |
 | 721473 | Diesellokomotive V 180 227 | 1 | F0–F24 | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80721473940.pdf#page=1) |
 | 722096 | Diesellokomotive BR 106 | 1 | F0, F5–F6 | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80722096940.pdf#page=1) |
 | 722481 | Diesellokomotive BR 260 | 1 | F0, F2–F3 | [S. 2](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80722481940.pdf#page=2) |

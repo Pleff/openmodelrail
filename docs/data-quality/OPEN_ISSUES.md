@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-47
+
+[DQ-47 abgeschlossen](DQ-47.md). Offen bleiben die [Restliste](DQ-47.md#restliste) mit 120 ganz und 26 teilweise offenen Güterwagensets, zwei Setlängen aus der Produktdatenbank und zweite Quellen für alle 14 neuen Vorbilder.
+
 ## DQ-46
 
 [DQ-46 abgeschlossen](DQ-46.md). Offen bleiben die [Restliste](DQ-46.md#restliste) mit 16 ganz und 20 teilweise offenen Sets, 14 neue Vorbilder ohne belegte Länge und zweite Quellen für alle 35.

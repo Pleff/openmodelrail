@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-47 · 27.12.2026
+
+[Güterwagensets von Märklin H0](DQ-47.md). 250 Wagen aus 79 Artikeln verknüpft, 14 fehlende Vorbilder angelegt. Die seit DQ-33 vertauschten Coilwagen Shimmns 708 und 718 in 73 Artikeln berichtigt. 10.270 Artikel, 9.018 mit Verweis, 1.088 Vorbilder.
+
 ## DQ-46 · 27.12.2026
 
 [Reisezugsets von Märklin H0 und Trix H0](DQ-46.md). 406 Wagen aus 169 Artikeln verknüpft, 35 fehlende Vorbilder angelegt, darunter die Mittelwagen von TGV, Giruno, ICE 1, ICE 2, VT 10.5 und VT 11.5. 10.270 Artikel, 8.952 mit Verweis, 1.074 Vorbilder.

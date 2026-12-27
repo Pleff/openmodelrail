@@ -3507,25 +3507,25 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
     "94346 " +
     // Trix H0, see DQ-36
     "21344 21348 21833 22867 22973 23057 23457 23540 23567 24022 24046 24075 24088 24091 " +
-    "24092 24093 24094 24104 24112 24113 24114 24116 24120 24121 24122 24126 24129 24134 24135 " +
-    "24137 24148 24150 24161 24162 24169 24170 24173 24178 24205 24212 24213 24221 24243 " +
-    "24244 24316 24364 24367 24428 24429 24431 24547 24554 24555 24570 24575 24713 24714 24715 " +
-    "24720 24721 24722 24726 24813 24814 24816 24819 24821 24822 24826 24903 24911 24914 " +
+    "24092 24093 24094 24104 24113 24114 24116 24126 24134 24135 " +
+    "24137 24148 24161 24162 24169 24170 24173 24178 24205 24213 24221 24243 " +
+    "24316 24364 24367 24428 24429 24431 24547 24554 24555 24570 24575 24713 24714 24715 " +
+    "24720 24721 24726 24814 24816 24819 24821 24822 24826 24903 24911 24914 " +
     "24915 24922 24966 24991 " +
     // Maerklin H0, see DQ-37
     "26077 26614 26621 26833 37869 39935 39973 44126 44218 44219 44221 44222 44223 44224 44225 " +
     "44226 44227 44234 44251 44252 44253 44254 44292 44293 44295 44296 44297 44404 44506 44752 " +
     "44825 44827 44828 44829 44830 44831 44832 44952 45028 45029 45030 45031 45033 45040 45041 " +
     "45080 45600 45665 45666 45667 45707 45712 45713 45900 45901 45902 45903 45904 45905 45906 " +
-    "45907 45908 45909 45910 46015 46018 46067 46102 46146 46173 46210 46213 46221 46230 " +
-    "46231 46268 46269 46270 46278 46279 46306 46309 46336 46345 46346 46350 46351 46358 46394 " +
-    "46398 46405 46407 46432 46456 46463 46464 46465 46467 46468 46469 46472 46479 46485 46486 " +
+    "45907 45908 45909 45910 46015 46018 46067 46102 46146 46173 " +
+    "46268 46269 46270 46278 46279 46336 46345 46346 46351 46358 46394 " +
+    "46432 46463 46464 46465 46467 46468 46469 46472 46479 46485 46486 " +
     "46491 46502 46530 46537 46539 46545 46564 46567 46568 46575 46628 46632 46719 46720 " +
-    "46755 46805 46876 46890 46915 46930 47111 47119 47120 47159 47162 47226 47327 47349 47365 " +
-    "47370 47401 47407 47409 47430 47431 47432 47438 47439 47461 47568 47569 47621 47623 47624 " +
-    "47625 47626 47680 47690 47918 47946 48055 48063 48065 48122 48126 48165 48166 48170 48171 " +
-    "48174 48176 48263 48264 48344 48422 48425 48426 48433 48458 48459 48460 48480 48487 " +
-    "48518 48519 48520 48523 48526 48659 48818 48834 48837 48842 48880 48882 48883 48884 48900 " +
+    "46755 46805 46890 46930 47111 47120 47349 47365 " +
+    "47370 47401 47430 47431 47432 47438 47439 47568 47569 47621 47623 47624 " +
+    "47625 47626 47680 47690 47918 47946 48055 48063 48065 48126 48165 48166 48170 48171 " +
+    "48174 48176 48263 48264 48344 48422 48433 48458 48459 48460 48480 48487 " +
+    "48518 48519 48834 48837 48842 48880 48882 48883 48884 48900 " +
     "48939 48955 49570 49571 49954 49966 49970 " +
     // Maerklin H0 (older articles), see DQ-38
     "26553 26562 26565 26569 26571 26578 26579 26591 26602 26603 26731 44083 44139 44140 " +
@@ -3533,21 +3533,21 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
     "44310 44420 44452 44504 44592 44600 44700 44735 44810 44812 44813 44814 45089 45090 45097 " +
     "45250 45251 45252 45260 45642 45644 45645 45649 45653 45654 45655 45656 45657 45658 45659 " +
     "45660 45661 45662 45805 45806 46024 46056 46068 46069 46080 46082 46084 46085 46086 46088 " +
-    "46094 46095 46096 46097 46098 46099 46142 46143 46144 46145 46160 46190 46199 46206 " +
-    "46263 46265 46266 46287 46331 46341 46342 46343 46344 46426 46436 46455 46457 46458 46461 " +
-    "46462 46533 46541 46542 46543 46544 46548 46565 46626 46775 46779 46803 46806 47027 47039 " +
-    "47075 47200 47212 47217 47321 47367 47404 47458 47562 47566 47723 47724 47733 47873 " +
-    "48056 48058 48110 48112 48114 48159 48164 48273 48274 48294 48370 48410 48411 " +
+    "46095 46097 46098 46099 46142 46143 46144 46145 46160 46190 46199 46206 " +
+    "46263 46265 46266 46331 46341 46342 46343 46344 46426 46436 46455 46457 46458 46461 " +
+    "46533 46541 46542 46543 46544 46548 46565 46626 46775 46779 46806 " +
+    "47075 47367 47404 47458 47562 47566 47723 47724 47873 " +
+    "48056 48058 48110 48112 48114 48159 48164 48273 48274 48294 48410 48411 " +
     "48412 48415 48416 48431 48432 48434 48457 48486 48505 48507 48508 48510 48516 48613 48615 " +
-    "48616 48617 48640 48771 48772 48773 48774 48778 48779 48800 48811 48814 48816 48817 " +
-    "48948 49955 49967 49968 " +
+    "48616 48617 48640 48771 48772 48773 48774 48778 48779 48800 48811 48814 " +
+    "48948 49955 49967 " +
     // Minitrix, see DQ-39
-    "11617 11631 11632 11636 15000 15001 15002 15013 15061 15070 15074 15094 15179 15220 15223 " +
-    "15280 15285 15286 15300 15301 15302 15303 15304 15307 15363 15365 15367 15401 15415 15416 " +
-    "15417 15418 15419 15421 15443 15447 15448 15449 15457 15463 15464 15476 15516 15538 15550 " +
+    "11617 11631 11632 11636 15000 15001 15002 15061 15070 15074 15094 15179 15220 15223 " +
+    "15280 15285 15286 15300 15301 15302 15303 15304 15307 15363 15365 15367 15401 15416 " +
+    "15418 15419 15421 15443 15447 15448 15457 15463 15464 15476 15516 15550 " +
     "15553 15555 15564 15610 15638 15649 15651 15659 15666 15667 15668 15678 15706 15715 15732 " +
     "15798 15821 15925 15926 15927 15954 15956 15959 15994 18081 18084 18085 18098 18226 18266 " +
-    "18267 18290 18291 18297 18430 18703 18718 18722 18723 18726 18922 18923 18924 18926 18953 " +
+    "18267 18290 18291 18297 18430 18703 18718 18722 18723 18726 18922 18923 18924 18926 " +
     "18971 18979 18991 18994 " +
     // Covered wagon of an unnamed "Dresden" type in a Minitrix coach set, see DQ-41
     "15681 " +
@@ -3556,9 +3556,9 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
     "825736 825746 825747 825810 825811 825812 825813 825814 825816 825817 825818 825819 825820 " +
     "826002 826003 826205 826304 826708 828506 828507 830310 830311 830312 830352 830353 830356 " +
     "830359 830604 830605 830606 831313 831407 832601 833408 834802 835705 836304 837706 838101 " +
-    "838312 838313 838321 841010 841402 841601 842003 842615 843716 845605 845707 845708 845709 " +
+    "838312 838313 838321 841010 841402 841601 842003 842615 845605 845707 845708 845709 " +
     "845710 845711 845712 846007 848027 848028 848029 851502 852502 859902 880904 880905 880906 " +
-    "880907 880909 881222 881224 881810 881906 881907 6260032 6260125 6270124 6660012 6660015 " +
+    "880907 880909 881222 881224 881810 881907 6260032 6260125 6270124 6660012 6660015 " +
     "6660018 6660021 6660031 6660032 6660033 6660034 6660042 6660043 6660044 6660057 6660058 " +
     "6660061 6660068 6660071 6660073 6660077 6660096 6660107 6660120 6660123 6660127 6660128 " +
     "6660145 6660148 6660152 6660154 6660156 6660157 6660158 6660159 6660167 6660170 6660171 " +
@@ -3703,7 +3703,7 @@ test("DQ-37: Maerklin H0 models match the documented size, railways and eras of 
     "37671 37676 37677 37777 44113 45098 45099 46049 46372 47405 47417 47419 47952 48111 48113 48115 48160 " +
     "48162 48509 48513 48759").split(" "));
   // Fictional liveries that name a railway the type never belonged to
-  const fictional = new Set("36025 36647 37149 37217 39904 47811 48345 48423 48424".split(" "));
+  const fictional = new Set("36025 36647 37149 37217 39904 47811 48345 48423 48424 48425 48426".split(" "));
   // Museum and advertising wagons without a named owner, some of them in a later era than the type
   const museum = new Set("45023 47323 48190 48509 48511 48512 48513".split(" "));
   const seen = new Set<string>();
@@ -3765,10 +3765,7 @@ test("DQ-38: older Maerklin H0 articles keep the facts that were checked by hand
   // Wuerttemberg T 3 is a type of its own, not the Prussian T 3
   assert.equal(unit("36140").prototypeRef, "de-rail:t-3-wue");
   // A former Bavarian milk van called Geh 20 is not the interchangeable G 20
-  assert.deepEqual([2, 3].map(i => unit("48816", i).prototypeRef), [undefined, undefined]);
-  // The type number contradicts the cover shown on the model, see DQ-37
-  assert.equal(unit("47200").prototypeRef, undefined);
-  assert.equal(unit("47039", 1).prototypeRef, undefined);
+  assert.deepEqual([2, 3].map(i => unit("48816", i).prototypeRef), Array(2).fill("freight-cars:gk-bay-372"));
   // Permanently coupled pairs are one unit with the length over both wagons
   assert.deepEqual(["48009", "48854"].map(n => [byArticle.get(n).units.length, unit(n).lengthMm]), [[1, 266], [1, 266]]);
   // Keys with gaps: the manual lists f0 and f4 only, the sound wagon starts at f1
@@ -4149,6 +4146,51 @@ test("DQ-46: coach sets of Maerklin H0 and Trix H0 name the type of every car th
   for (const [c, n] of [["h0-maerklin", "42470"], ["h0-maerklin", "42981"], ["h0-maerklin", "42980"],
     ["h0-maerklin", "43476"], ["h0-trix", "23394"], ["h0-roco", "6200254"]])
     assert.ok(refs(c, n).includes(undefined), `${c}:${n}`);
+});
+
+test("DQ-47: freight sets of Maerklin H0 keep the facts that were checked by hand", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const catalogs = new Map<string, any>();
+  const refs = (c: string, n: string) => {
+    if (!catalogs.has(c)) catalogs.set(c, new Map(read("vehicles", c).articles.map((a: any) => [a.article, a])));
+    return catalogs.get(c).get(n).units.map((u: any) => u.prototypeRef?.split(":")[1]);
+  };
+  const freight = new Map<string, any>(read("prototypes", "freight-cars").prototypes.map((p: any) => [p.code, p]));
+
+  // Shimmns 708 has telescopic hoods, Shimmns 718 a tarpaulin. Both were swapped from DQ-33 to DQ-46
+  assert.match(freight.get("shimmns-708").name, /Teleskophauben/);
+  assert.match(freight.get("shimmns-718").name, /Schiebeplane/);
+  for (const c of ["h0-maerklin", "h0-trix", "h0-roco", "h0-piko", "n-fleischmann"]) {
+    for (const a of read("vehicles", c).articles) for (const u of a.units ?? [a]) {
+      const code = u.prototypeRef?.split(":")[1], name = `${a.name} ${u.name ?? ""}`;
+      if (!code?.startsWith("shimmns-7")) continue;
+      if (/hauben/i.test(name)) assert.equal(code, "shimmns-708", `${c}:${a.article}`);
+      if (/plane/i.test(name)) assert.equal(code, "shimmns-718", `${c}:${a.article}`);
+    }
+  }
+  assert.deepEqual([refs("h0-maerklin", "47200"), refs("h0-maerklin", "47039")[1]], [["shimmns-718"], "shimmns-708"]);
+
+  // Ore wagons "Saarbruecken": the height of the body decides, IIId is the highest and Id the lowest
+  for (const [c, n, code] of [["h0-maerklin", "46210", "ootz-41"], ["h0-trix", "24129", "ootz-41"],
+    ["h0-maerklin", "46230", "ootz-43"], ["h0-trix", "24122", "ootz-43"], ["n-minitrix", "15013", "ootz-43"],
+    ["h0-maerklin", "46221", "ootz-44"], ["h0-trix", "24120", "ootz-44"]])
+    assert.deepEqual([...new Set(refs(c, n))], [code], `${c}:${n}`);
+
+  // The road numbers on the models are in the lists of jernbanen.dk; the pressure gas wagon has no documented length
+  assert.deepEqual(refs("h0-maerklin", "48834"), ["gs-oppeln", "ial-dsb", "o-nuernberg", "tf-dsb", undefined]);
+  // Bavarian wagons by the sheets of the official list
+  assert.deepEqual(refs("h0-maerklin", "46085"),
+    [undefined, undefined, "gefluegelwagen-bay-433", undefined, undefined, "nml-bay-281", "g-kassel"]);
+  assert.deepEqual(refs("h0-maerklin", "45250"), ["bierwagen-bay-422", "bierwagen-bay-422", undefined]);
+  // Two different wagons, the average of the set length is not the length of either
+  for (const n of ["46405", "46407"]) {
+    assert.deepEqual(refs("h0-maerklin", n), ["ks-446", "res-687"], n);
+    assert.ok(catalogs.get("h0-maerklin").get(n).units.every((u: any) => u.lengthMm === undefined), n);
+  }
+  // Type not proven: the wagon is listed, the link stays open
+  for (const n of ["46067", "46457", "46533", "47370", "48273", "48431", "48480", "48811", "48842"])
+    assert.ok(refs("h0-maerklin", n).includes(undefined), n);
 });
 
 test("Fleischmann N function keys: switching direction and roles", () => {

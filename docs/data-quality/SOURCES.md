@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-47 · 27.12.2026
+
+Wagen der Sets aus der Produktdatenbank von Märklin, Text und Bild. Technische Daten der [14 neuen Vorbilder](DQ-47.md#neue-vorbilder) aus fünf Artikeln des DM-Toys Blogs, der Liste bayerischer Güterwagen von Wikipedia, zwei Wagenverzeichnissen von jernbanen.dk und dem Güterwagenverzeichnis der SJ von 1971. Abdeckung der Shimmns 708 und 718 nach den Datenblättern von dybas.
+
 ## DQ-46 · 27.12.2026
 
 Wagen der Sets aus den Produktdatenbanken von Märklin und Trix, Text und Bild. Technische Daten der [35 neuen Vorbilder](DQ-46.md#neue-vorbilder) aus 13 Artikeln von Wikipedia in fester Version, zwei Wagenverzeichnissen von jernbanen.dk und sechs Objektseiten von museum-digital, je Vorbild verlinkt.

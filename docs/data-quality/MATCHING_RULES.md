@@ -113,6 +113,8 @@ Bei Sets jeden Wagen einzeln zuordnen und danach die Setlänge mit der Summe der
 
 Mittel-, End- und Steuerwagen eines Triebzugs bekommen ein eigenes Vorbild, eines je Bauart und nicht je Wagenklasse. Der Triebkopf behält seines ([DQ-46](DQ-46.md#neue-vorbilder)).
 
+Bei Coilwagen entscheidet die Abdeckung: Shimmns 708 hat Teleskophauben, Shimmns 718 eine Schiebeplane ([DQ-47](DQ-47.md#berichtigung-shimmns-708-und-718)). Bei den Erzwagen „Saarbrücken“ entscheidet die Kastenhöhe: Erz IIId gehört zum OOtz 41, Erz IId zum OOtz 43 und Erz Id zum OOtz 44.
+
 Eine Beleuchtung nur erfassen, wenn der Prospekt sie als Licht nennt. „Nachbildung des Maschinenraums“ ist keine Maschinenraumbeleuchtung. Fehlt eine Nummer im Verzeichnis und in der Preisliste, kommt sie in die [Restliste](DQ-29.md#restliste).
 
 ## Fehlende Vorbilder

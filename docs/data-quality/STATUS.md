@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 27.12.2026
 
+**[DQ-47](DQ-47.md) abgeschlossen.** Güterwagensets von Märklin H0. 250 Wagen verknüpft, 14 Vorbilder angelegt, Shimmns 708 und 718 berichtigt.
+
 **[DQ-46](DQ-46.md) abgeschlossen.** Reisezugsets von Märklin H0 und Trix H0. 406 Wagen verknüpft, 35 Vorbilder angelegt.
 
 **[DQ-45](DQ-45.md) abgeschlossen.** Wagensets von Fleischmann N, Roco H0 und Piko N. 314 Wagen verknüpft, 19 Vorbilder angelegt, 13 falsche Verweise berichtigt.
@@ -44,7 +46,7 @@
 
 **[DQ-25](DQ-25.md) abgeschlossen.** Alle Vorbilder auf Dubletten geprüft, eine entfernt.
 
-**[DQ-21](DQ-21.md), [DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen.** 8.952 von 10.270 Artikeln sind mit 1.074 Vorbildern verknüpft. Bei den Lokomotiven sind es 5.101 von 5.143, bei Triebwagen 200 von 202 und bei Triebzügen 334 von 336. Vier Verweise bleiben ungeprüft. Alle Vorbilder haben die drei visuellen Felder. Format 0.1.0.
+**[DQ-21](DQ-21.md), [DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen.** 9.018 von 10.270 Artikeln sind mit 1.088 Vorbildern verknüpft. Bei den Lokomotiven sind es 5.101 von 5.143, bei Triebwagen 200 von 202 und bei Triebzügen 334 von 336. Vier Verweise bleiben ungeprüft. Alle Vorbilder haben die drei visuellen Felder. Format 0.1.0.
 
 **[DQ-DIGITAL-02](DQ-DIGITAL-02.md) abgeschlossen.** 119 Minitrix-Artikel geprüft. Von 3.619 Funktionsbelegungen haben 3.577 eine spezifische Rolle. [42 offene Belegungen](REPORT.md#digitalfunktionen) betreffen 18 Artikel.
 
@@ -56,8 +58,8 @@
 
 ## Prüfstand
 
-Validator ohne Fehler oder Warnungen. 72 Validator-, 39 Build-, sechs Zeichen- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38, die 23 aus DQ-39, die 205 aus DQ-40, die 22 aus DQ-41, die sieben geänderten aus DQ-42, die 76 aus DQ-43, die 35 aus DQ-44, die 19 aus DQ-45 und die 35 aus DQ-46 mit dem Portalcode gerendert und angesehen.
+Validator ohne Fehler oder Warnungen. 73 Validator-, 39 Build-, sechs Zeichen- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38, die 23 aus DQ-39, die 205 aus DQ-40, die 22 aus DQ-41, die sieben geänderten aus DQ-42, die 76 aus DQ-43, die 35 aus DQ-44, die 19 aus DQ-45, die 35 aus DQ-46 und die 16 aus DQ-47 mit dem Portalcode gerendert und angesehen.
 
 ## Nächster Einstieg
 
-Die [Restliste](OPEN_ISSUES.md#dq-22-bis-dq-24) abarbeiten und für die neuen Vorbilder zweite Quellen suchen. Bei Piko H0 folgen die Kataloge 2022 bis 2025, dazu die [Restliste der Wagen](DQ-44.md#restliste). Offene Sets von Fleischmann, Piko N und Roco stehen in der [Restliste von DQ-45](DQ-45.md#restliste), die von Märklin und Trix in der [von DQ-46](DQ-46.md#restliste). Nach jeder Datenänderung den Bericht erneut erzeugen und die Abweichung zur Baseline dokumentieren.
+Die [Restliste](OPEN_ISSUES.md#dq-22-bis-dq-24) abarbeiten und für die neuen Vorbilder zweite Quellen suchen. Bei Piko H0 folgen die Kataloge 2022 bis 2025, dazu die [Restliste der Wagen](DQ-44.md#restliste). Offene Sets von Fleischmann, Piko N und Roco stehen in der [Restliste von DQ-45](DQ-45.md#restliste), die Reisezugsets von Märklin und Trix in der [von DQ-46](DQ-46.md#restliste) und die Güterwagensets von Märklin in der [von DQ-47](DQ-47.md#restliste). Nach jeder Datenänderung den Bericht erneut erzeugen und die Abweichung zur Baseline dokumentieren.

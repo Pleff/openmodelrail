@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.27.4",
+  "revision": "2026.12.27.5",
   "kind": "prototype-catalog",
   "id": "freight-cars",
   "name": "Güterwagen",
@@ -255,6 +255,34 @@
       "title": "Deutsches Dampflokomotiv-Museum – Schneeschleuder 730 033 DRE",
       "date": "2026-12-27",
       "url": "https://www.dampflokmuseum.de/en/the-museum/exponate/snow-blower-730-033-dre"
+    },
+    "bsk-isdr-g": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Beskidzka Strona Kolejowa – Güterwagen der PKP, Reihe G",
+      "date": "2026-12-27",
+      "url": "https://www.bsk.isdr.pl/wagony_g.php"
+    },
+    "bsk-isdr-e": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Beskidzka Strona Kolejowa – Güterwagen der PKP, Reihe E",
+      "date": "2026-12-27",
+      "url": "https://www.bsk.isdr.pl/wagony_e.php"
+    },
+    "bsk-isdr-z": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Beskidzka Strona Kolejowa – Güterwagen der PKP, Reihe Z",
+      "date": "2026-12-27",
+      "url": "https://www.bsk.isdr.pl/wagony_z.php"
+    },
+    "bsk-isdr-f": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Beskidzka Strona Kolejowa – Güterwagen der PKP, Reihe F",
+      "date": "2026-12-27",
+      "url": "https://www.bsk.isdr.pl/wagony_f.php"
     }
   },
   "prototypes": [
@@ -287,7 +315,10 @@
         "DB",
         "NS",
         "RENFE",
-        "ÖBB"
+        "ÖBB",
+        "FS",
+        "DB Cargo",
+        "SNCF"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -410,7 +441,9 @@
         "DB AG",
         "FS",
         "TRAMESA",
-        "ÖBB"
+        "ÖBB",
+        "VKS",
+        "NS"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -1367,7 +1400,10 @@
         "ERR",
         "HUPAC",
         "MFD RAIL",
-        "RRL"
+        "RRL",
+        "NS",
+        "ČD",
+        "WASCOSA"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -1878,7 +1914,8 @@
         "VTG",
         "CEMAT",
         "MFD RAIL",
-        "ERMEWA"
+        "ERMEWA",
+        "DB Schenker"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -2506,6 +2543,7 @@
       "lengthMm": 14040,
       "weightTonnes": 21.69,
       "eras": [
+        "III",
         "IV",
         "V",
         "VI"
@@ -2524,7 +2562,15 @@
         "CTL",
         "DR",
         "ECCO RAIL",
-        "PKP Cargo"
+        "PKP Cargo",
+        "RCW",
+        "AXBENET",
+        "FS",
+        "DB Schenker",
+        "RAIL POLSKA",
+        "MAV",
+        "RCA",
+        "ČD Cargo"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -2629,7 +2675,9 @@
         "MAV",
         "CHEMOIL",
         "DR",
-        "GYSEV"
+        "GYSEV",
+        "DB AG",
+        "PKP"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -5060,6 +5108,7 @@
       "lengthMm": 9040,
       "builtFrom": 1961,
       "eras": [
+        "III",
         "IV"
       ],
       "railways": [
@@ -5746,7 +5795,15 @@
         "NS",
         "SNCB",
         "DR",
-        "DB AG"
+        "DB AG",
+        "BLS",
+        "SBB",
+        "ČD Cargo",
+        "ČSD",
+        "DSB",
+        "ŽSR",
+        "PKP PLK",
+        "SNCF"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -5913,7 +5970,8 @@
         "NS",
         "DB",
         "DB AG",
-        "ÖBB"
+        "ÖBB",
+        "RCA"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -9150,7 +9208,9 @@
         "VI"
       ],
       "railways": [
-        "DB AG"
+        "DB AG",
+        "DB Cargo",
+        "RSBG"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -9343,11 +9403,21 @@
       "builtFrom": 1998,
       "builtTo": 2000,
       "eras": [
+        "IV",
         "V",
         "VI"
       ],
       "railways": [
-        "DB AG"
+        "DB AG",
+        "FS",
+        "AAE",
+        "DB Cargo",
+        "DR",
+        "NS",
+        "ČD",
+        "RENFE",
+        "ÖBB",
+        "DSB"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -10980,7 +11050,10 @@
       "railways": [
         "DB",
         "DB AG",
-        "RAR"
+        "RAR",
+        "FS",
+        "SNCB",
+        "MEG"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -11222,7 +11295,8 @@
       "builtFrom": 1928,
       "eras": [
         "II",
-        "III"
+        "III",
+        "IV"
       ],
       "railways": [
         "DRG",
@@ -11230,7 +11304,9 @@
         "DB",
         "DRB",
         "SBB",
-        "ÖBB"
+        "ÖBB",
+        "PKP",
+        "DSB"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -11840,7 +11916,8 @@
       ],
       "railways": [
         "DB AG",
-        "VTG"
+        "VTG",
+        "NS"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -11918,7 +11995,9 @@
       "code": "taoos-894",
       "class": "Taoos-y 894",
       "aliases": [
-        "Taoos-z 894"
+        "Taoos-z 894",
+        "Uaoos-y 948",
+        "Uaoos 9331"
       ],
       "name": "Schüttgutwagen mit Schwenkdach und schlagartiger Mittenentladung",
       "kind": "CAR",
@@ -11930,12 +12009,15 @@
       "weightTonnes": 24.5,
       "builtFrom": 1995,
       "eras": [
+        "IV",
         "V",
         "VI"
       ],
       "railways": [
         "DB AG",
-        "VTG"
+        "VTG",
+        "DB Cargo",
+        "DR"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -13459,7 +13541,12 @@
       ],
       "railways": [
         "DB",
-        "DB BAHNBAU"
+        "DB BAHNBAU",
+        "SNCF",
+        "ÖBB",
+        "DSB",
+        "PRESS",
+        "SNCB"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -13529,11 +13616,14 @@
       "eras": [
         "III",
         "IV",
-        "V"
+        "V",
+        "VI"
       ],
       "railways": [
         "DB",
-        "DB AG"
+        "DB AG",
+        "ČD Cargo",
+        "DR"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -15640,6 +15730,801 @@
       },
       "src": "wp-gueterzugbegleitwagen",
       "note": "Rund 480 Wagen. Später als Daa 93-26 in Personenzügen eingesetzt."
+    },
+    {
+      "id": "freight-cars:pkp-401ka",
+      "code": "pkp-401ka",
+      "class": "401Ka",
+      "aliases": [
+        "Gags-t 401Ka",
+        "401K"
+      ],
+      "name": "Großräumiger gedeckter Drehgestellwagen für Getreide",
+      "kind": "CAR",
+      "category": "BOX",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 16520,
+      "vmaxKmh": 100,
+      "weightTonnes": 23.0,
+      "builtFrom": 1966,
+      "builtTo": 1979,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "PKP"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 4158,
+        "bogies": [
+          [
+            0.1005,
+            0.2639
+          ],
+          [
+            0.7361,
+            0.8995
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1277,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2367,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7633,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8723,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 17.39 Q 100 9.39 194 17.39 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 18.39 L 114 18.39 L 114 42.28 L 86 42.28 Z",
+          "M 25.75 17.39 L 26.25 17.39 L 26.25 42.28 L 25.75 42.28 Z",
+          "M 45.75 17.39 L 46.25 17.39 L 46.25 42.28 L 45.75 42.28 Z",
+          "M 65.75 17.39 L 66.25 17.39 L 66.25 42.28 L 65.75 42.28 Z",
+          "M 133.75 17.39 L 134.25 17.39 L 134.25 42.28 L 133.75 42.28 Z",
+          "M 153.75 17.39 L 154.25 17.39 L 154.25 42.28 L 153.75 42.28 Z",
+          "M 173.75 17.39 L 174.25 17.39 L 174.25 42.28 L 173.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 30.01,
+            "r": 4.6
+          },
+          {
+            "cx": 50.5,
+            "r": 4.6
+          },
+          {
+            "cx": 149.5,
+            "r": 4.6
+          },
+          {
+            "cx": 169.99,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "bsk-isdr-g",
+      "note": "102,4 m³ Laderaum, vier Ladeluken im Dach."
+    },
+    {
+      "id": "freight-cars:pkp-401z",
+      "code": "pkp-401z",
+      "class": "401Z",
+      "aliases": [
+        "401Zb",
+        "401Zk",
+        "Eamos 401Z"
+      ],
+      "name": "Niederbord-Drehgestellwagen für schwere Schüttgüter",
+      "kind": "CAR",
+      "category": "OPEN",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 12240,
+      "vmaxKmh": 100,
+      "weightTonnes": 20.0,
+      "builtFrom": 1961,
+      "builtTo": 1973,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "PKP",
+        "DOLWR",
+        "PKP PLK",
+        "PKP Cargo"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 2243,
+        "bogies": [
+          [
+            0.1038,
+            0.3243
+          ],
+          [
+            0.6757,
+            0.8962
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1405,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2876,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7124,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8595,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f3e29",
+        "roof": "#5c3423",
+        "chassis": "#2c3035",
+        "label": "O-Wagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 37.28 L 194 37.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 30.75 37.28 L 31.25 37.28 L 31.25 42.28 L 30.75 42.28 Z",
+          "M 53.75 37.28 L 54.25 37.28 L 54.25 42.28 L 53.75 42.28 Z",
+          "M 76.75 37.28 L 77.25 37.28 L 77.25 42.28 L 76.75 42.28 Z",
+          "M 99.75 37.28 L 100.25 37.28 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 122.75 37.28 L 123.25 37.28 L 123.25 42.28 L 122.75 42.28 Z",
+          "M 145.75 37.28 L 146.25 37.28 L 146.25 42.28 L 145.75 42.28 Z",
+          "M 168.75 37.28 L 169.25 37.28 L 169.25 42.28 L 168.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 32.42,
+            "r": 4.6
+          },
+          {
+            "cx": 60.07,
+            "r": 4.6
+          },
+          {
+            "cx": 139.93,
+            "r": 4.6
+          },
+          {
+            "cx": 167.58,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "bsk-isdr-e",
+      "note": "Entwurf von 1960, ohne Bordwände als Flachwagen nutzbar, ab 1968 auch mit Rungen geliefert. Der 401Zk ist ein Umbau mit hohen Wänden, 3.190 mm hoch und 21,6 t schwer."
+    },
+    {
+      "id": "freight-cars:pkp-406r",
+      "code": "pkp-406r",
+      "class": "406Ra",
+      "aliases": [
+        "406Rb",
+        "406R",
+        "Zaes 406Ra"
+      ],
+      "name": "Kesselwagen für Mineralölprodukte, 61 m³",
+      "kind": "CAR",
+      "category": "TANK",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 12340,
+      "vmaxKmh": 100,
+      "weightTonnes": 22.8,
+      "builtFrom": 1964,
+      "builtTo": 1981,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "PKP",
+        "PKP PLK",
+        "CTL",
+        "DB Schenker",
+        "TM",
+        "PCC"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 4270,
+        "bogies": [
+          [
+            0.1151,
+            0.3339
+          ],
+          [
+            0.6661,
+            0.8849
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1515,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2974,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7026,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8485,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#454a50",
+        "roof": "#5c6268",
+        "chassis": "#2c3035",
+        "label": "Kessel-Grau · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 27.49 14.29 L 172.51 14.29 A 13.49 13.49 0 0 1 172.51 41.28 L 27.49 41.28 A 13.49 13.49 0 0 1 27.49 14.29 Z M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 94 11.29 L 106 11.29 L 106 14.29 L 94 14.29 Z",
+          "M 87.6 12.29 L 88.4 12.29 L 88.4 42.28 L 87.6 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 34.49,
+            "r": 4.6
+          },
+          {
+            "cx": 61.91,
+            "r": 4.6
+          },
+          {
+            "cx": 138.09,
+            "r": 4.6
+          },
+          {
+            "cx": 165.51,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "bsk-isdr-z",
+      "note": "61,2 m³. Kessel auf Sätteln, mit Stahlbändern befestigt."
+    },
+    {
+      "id": "freight-cars:falns-441v",
+      "code": "falns-441v",
+      "class": "Falns 441V",
+      "aliases": [
+        "441V",
+        "Falns GATX 8585",
+        "Falns GATX 8586A",
+        "Falns GATX 8586B"
+      ],
+      "name": "Sattel-Selbstentladewagen 86 m³",
+      "kind": "CAR",
+      "category": "HOPPER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 13500,
+      "vmaxKmh": 120,
+      "weightTonnes": 25.6,
+      "builtFrom": 2005,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "PKP Cargo",
+        "PKP",
+        "RBH",
+        "VTG",
+        "CTL",
+        "SNCB",
+        "GATX"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 4000,
+        "bogies": [
+          [
+            0.0978,
+            0.2978
+          ],
+          [
+            0.7022,
+            0.9022
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1311,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2644,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7356,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8689,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6d482e",
+        "roof": "#5a3c26",
+        "chassis": "#2c3035",
+        "label": "Schüttgut-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 42.28 L 22 42.28 L 10 21.93 L 10 14.93 L 190 14.93 L 190 21.93 L 178 42.28 L 194 42.28 L 194 45.28 L 154 45.28 L 146 47.16 L 54 47.16 L 46 45.28 Z",
+        "detailPaths": [
+          "M 47.75 14.93 L 48.25 14.93 L 48.25 42.28 L 47.75 42.28 Z",
+          "M 73.75 14.93 L 74.25 14.93 L 74.25 42.28 L 73.75 42.28 Z",
+          "M 99.75 14.93 L 100.25 14.93 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 125.75 14.93 L 126.25 14.93 L 126.25 42.28 L 125.75 42.28 Z",
+          "M 151.75 14.93 L 152.25 14.93 L 152.25 42.28 L 151.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 30.65,
+            "r": 4.6
+          },
+          {
+            "cx": 55.72,
+            "r": 4.6
+          },
+          {
+            "cx": 144.28,
+            "r": 4.6
+          },
+          {
+            "cx": 169.35,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "bsk-isdr-f",
+      "note": "Laderaum 86 m³. GATX führt mit den Typen 8585, 8586A und 8586B Wagen gleicher Länge und 24,7 bis 26,0 t."
+    },
+    {
+      "id": "freight-cars:uacns-82",
+      "code": "uacns-82",
+      "class": "Uacns 82 m³",
+      "aliases": [
+        "Uacns GATX 8082"
+      ],
+      "name": "Staubsilowagen 82 m³",
+      "kind": "CAR",
+      "category": "HOPPER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 16240,
+      "weightTonnes": 17.6,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "GATX",
+        "VTG",
+        "SNCF",
+        "DYCKERHOFF"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0569,
+            0.2231
+          ],
+          [
+            0.7769,
+            0.9431
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.0846,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.1954,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8046,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.9154,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c3c8cc",
+        "roof": "#8a9096",
+        "chassis": "#2c3035",
+        "label": "Aluminium · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 26.17 16.93 L 173.83 16.93 A 12.17 12.17 0 0 1 173.83 41.28 L 26.17 41.28 A 12.17 12.17 0 0 1 26.17 16.93 Z M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 60 13.93 L 70 13.93 L 70 16.93 L 60 16.93 Z",
+          "M 130 13.93 L 140 13.93 L 140 16.93 L 130 16.93 Z",
+          "M 56 45.28 L 74 45.28 L 67 50.28 L 63 50.28 Z",
+          "M 126 45.28 L 144 45.28 L 137 50.28 L 133 50.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 21.9,
+            "r": 4.6
+          },
+          {
+            "cx": 42.74,
+            "r": 4.6
+          },
+          {
+            "cx": 157.26,
+            "r": 4.6
+          },
+          {
+            "cx": 178.1,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "gatx-wagenpark",
+      "note": "Silo aus Aluminium. VTG führt mit dem Typ P81.082D einen Wagen gleicher Größe, 17,7 t schwer."
+    },
+    {
+      "id": "freight-cars:zags-120",
+      "code": "zags-120",
+      "class": "Zags 120 m³",
+      "aliases": [
+        "Zags GATX 7599"
+      ],
+      "name": "Druckgaskesselwagen 120 m³",
+      "kind": "CAR",
+      "category": "TANK",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 19400,
+      "weightTonnes": 34.8,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "GATX",
+        "DB AG",
+        "DSB",
+        "WASCOSA"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0825,
+            0.2216
+          ],
+          [
+            0.7784,
+            0.9175
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1057,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.1985,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8015,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8943,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c3c8cc",
+        "roof": "#8a9096",
+        "chassis": "#2c3035",
+        "label": "Aluminium · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 26.17 16.93 L 173.83 16.93 A 12.17 12.17 0 0 1 173.83 41.28 L 26.17 41.28 A 12.17 12.17 0 0 1 26.17 16.93 Z M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 94 13.93 L 106 13.93 L 106 16.93 L 94 16.93 Z",
+          "M 87.6 14.93 L 88.4 14.93 L 88.4 42.28 L 87.6 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 25.87,
+            "r": 4.46
+          },
+          {
+            "cx": 43.31,
+            "r": 4.46
+          },
+          {
+            "cx": 156.69,
+            "r": 4.46
+          },
+          {
+            "cx": 174.13,
+            "r": 4.46
+          }
+        ]
+      },
+      "src": "gatx-wagenpark",
+      "note": "Drehzapfenabstand aus dem äußeren Achsstand berechnet."
+    },
+    {
+      "id": "freight-cars:rmms-ulm",
+      "code": "rmms-ulm",
+      "class": "Rmms „Ulm“",
+      "aliases": [
+        "Rmms 33",
+        "Rmms 62",
+        "Ulm"
+      ],
+      "name": "Rungenwagen der Kriegsbauart",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 12000,
+      "weightTonnes": 9.5,
+      "builtFrom": 1942,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "DRB",
+        "DB",
+        "DR",
+        "PKP",
+        "ÖBB",
+        "DSB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.1667,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8333,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 38.28 L 194 38.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 9.5 14.93 L 10.5 14.93 L 10.5 38.28 L 9.5 38.28 Z",
+          "M 32 14.93 L 33 14.93 L 33 38.28 L 32 38.28 Z",
+          "M 54.5 14.93 L 55.5 14.93 L 55.5 38.28 L 54.5 38.28 Z",
+          "M 77 14.93 L 78 14.93 L 78 38.28 L 77 38.28 Z",
+          "M 99.5 14.93 L 100.5 14.93 L 100.5 38.28 L 99.5 38.28 Z",
+          "M 122 14.93 L 123 14.93 L 123 38.28 L 122 38.28 Z",
+          "M 144.5 14.93 L 145.5 14.93 L 145.5 38.28 L 144.5 38.28 Z",
+          "M 167 14.93 L 168 14.93 L 168 38.28 L 167 38.28 Z",
+          "M 189.5 14.93 L 190.5 14.93 L 190.5 38.28 L 189.5 38.28 Z",
+          "M 30.75 38.28 L 31.25 38.28 L 31.25 42.28 L 30.75 42.28 Z",
+          "M 53.75 38.28 L 54.25 38.28 L 54.25 42.28 L 53.75 42.28 Z",
+          "M 76.75 38.28 L 77.25 38.28 L 77.25 42.28 L 76.75 42.28 Z",
+          "M 99.75 38.28 L 100.25 38.28 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 122.75 38.28 L 123.25 38.28 L 123.25 42.28 L 122.75 42.28 Z",
+          "M 145.75 38.28 L 146.25 38.28 L 146.25 42.28 L 145.75 42.28 Z",
+          "M 168.75 38.28 L 169.25 38.28 L 169.25 42.28 L 168.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 37.33,
+            "r": 4.6
+          },
+          {
+            "cx": 162.67,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-kriegsbauart",
+      "note": "22 Rungen, umklappbare Seiten- und Stirnwände. Länge ohne Handbremse."
+    },
+    {
+      "id": "freight-cars:omm-39",
+      "code": "omm-39",
+      "class": "Omm 39",
+      "name": "Offener Güterwagen mit Stahlwänden, tschechoslowakische Bauart",
+      "kind": "CAR",
+      "category": "OPEN",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DB",
+        "ČSD"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.22,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6f3e29",
+        "roof": "#5c3423",
+        "chassis": "#2c3035",
+        "label": "O-Wagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 26.65 L 194 26.65 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 28.19 26.65 L 28.69 26.65 L 28.69 42.28 L 28.19 42.28 Z",
+          "M 48.64 26.65 L 49.14 26.65 L 49.14 42.28 L 48.64 42.28 Z",
+          "M 69.08 26.65 L 69.58 26.65 L 69.58 42.28 L 69.08 42.28 Z",
+          "M 89.53 26.65 L 90.03 26.65 L 90.03 42.28 L 89.53 42.28 Z",
+          "M 109.97 26.65 L 110.47 26.65 L 110.47 42.28 L 109.97 42.28 Z",
+          "M 130.42 26.65 L 130.92 26.65 L 130.92 42.28 L 130.42 42.28 Z",
+          "M 150.86 26.65 L 151.36 26.65 L 151.36 42.28 L 150.86 42.28 Z",
+          "M 171.31 26.65 L 171.81 26.65 L 171.81 42.28 L 171.31 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 47.36,
+            "r": 4.6
+          },
+          {
+            "cx": 152.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-deutsche-bundesbahn",
+      "note": "1.150 Wagen, vor 1951 als Ommu „Duisburg“ bezeichnet. Bis 1959 erhielten die Wagen der DB einen UIC-Stahlaufbau und hießen danach Omm 49. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:uces-9120",
+      "code": "uces-9120",
+      "class": "Uces 9120",
+      "aliases": [
+        "Uc(s)-v 9120",
+        "Uces (DR)"
+      ],
+      "name": "Zementbehälterwagen mit zwei Behältern, Typ IVe",
+      "kind": "CAR",
+      "category": "TANK",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "builtFrom": 1970,
+      "builtTo": 1980,
+      "eras": [
+        "IV"
+      ],
+      "railways": [
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.22,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#454a50",
+        "roof": "#5c6268",
+        "chassis": "#2c3035",
+        "label": "Kessel-Grau · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 13 20.93 Q 32 10.93 51 20.93 L 51 34.28 L 38 42.28 L 26 42.28 L 13 34.28 Z",
+          "M 58 20.93 Q 77 10.93 96 20.93 L 96 34.28 L 83 42.28 L 71 42.28 L 58 34.28 Z",
+          "M 104 20.93 Q 123 10.93 142 20.93 L 142 34.28 L 129 42.28 L 117 42.28 L 104 34.28 Z",
+          "M 149 20.93 Q 168 10.93 187 20.93 L 187 34.28 L 174 42.28 L 162 42.28 L 149 34.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 47.36,
+            "r": 4.6
+          },
+          {
+            "cx": 152.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-gueterwagen-dr-1945-1993",
+      "note": "Zwei Behälter mit je 12,5 m³, rund 27 t Lademasse. Lieferungen von Arbel und Turnu Severin, ab 1980 Uc(s)-v. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
     }
   ]
 }

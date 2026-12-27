@@ -3524,7 +3524,7 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
     "46755 46805 46876 46890 46915 46930 47111 47119 47120 47159 47162 47226 47327 47349 47365 " +
     "47370 47401 47407 47409 47430 47431 47432 47438 47439 47461 47568 47569 47621 47623 47624 " +
     "47625 47626 47680 47690 47918 47946 48055 48063 48065 48122 48126 48165 48166 48170 48171 " +
-    "48174 48176 48190 48263 48264 48344 48422 48425 48426 48433 48458 48459 48460 48480 48487 " +
+    "48174 48176 48263 48264 48344 48422 48425 48426 48433 48458 48459 48460 48480 48487 " +
     "48518 48519 48520 48523 48526 48659 48818 48834 48837 48842 48880 48882 48883 48884 48900 " +
     "48939 48955 49570 49571 49954 49966 49970 " +
     // Maerklin H0 (older articles), see DQ-38
@@ -3564,7 +3564,20 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
     "6660145 6660148 6660152 6660154 6660156 6660157 6660158 6660159 6660167 6660170 6660171 " +
     "6660172 6660184 6660200 6660219 " +
     // Goods wagons of the Leipzig-Dresden railway in the Saxonia set, see DQ-43
-    "58105 58205").split(" "));
+    "58105 58205 " +
+    // Piko H0 wagons, see DQ-44
+    "24502 24503 24505 24506 24508 24509 24512 24514 24515 24518 24520 24522 24523 24524 " +
+    "24526 24529 24530 24531 24532 24535 24537 24538 24540 24541 24542 24544 24546 24549 " +
+    "24551 24554 24555 24557 24561 24563 24565 24603 24612 24613 24627 24628 24629 24630 " +
+    "24633 24642 27702 27708 27711 27712 27713 27714 27715 27716 27723 27725 27729 27730 " +
+    "27731 27732 27734 27735 27736 27737 27752 27753 27754 28301 28309 28316 28327 28328 " +
+    "28329 28330 28331 28332 28347 53139 54179 54189 54191 54194 54196 54278 54304 54305 " +
+    "54308 54314 54315 54318 54320 54345 54346 54424 54443 54450 54451 54457 54495 54497 " +
+    "54503 54519 54531 54538 54539 54598 54599 54620 54626 54698 54759 54909 54912 54988 " +
+    "57639 57701 57702 57703 57705 57708 57709 57715 57716 57717 57719 57754 57782 58228 " +
+    "58398 58405 58493 58726 58741 58777 58926 58962 58968 58970 58983 58984 58993 58997 " +
+    "95354 95355 95356 95357 95359 95362 95755 95756 96637 96638 97124 97136 97155 97156 " +
+    "97157 97163 97306").split(" "));
   const seen = new Set<string>();
   const used = new Set<string>();
   for (const [name, scale] of [["h0-roco", 87], ["h0-roco-ac", 87], ["n-piko", 160], ["h0-trix", 87], ["h0-maerklin", 87],
@@ -3692,7 +3705,7 @@ test("DQ-37: Maerklin H0 models match the documented size, railways and eras of 
   // Fictional liveries that name a railway the type never belonged to
   const fictional = new Set("36025 36647 37149 37217 39904 47811 48345 48423 48424".split(" "));
   // Museum and advertising wagons without a named owner, some of them in a later era than the type
-  const museum = new Set("45023 47323 48509 48511 48512 48513".split(" "));
+  const museum = new Set("45023 47323 48190 48509 48511 48512 48513".split(" "));
   const seen = new Set<string>();
   for (const a of catalog.articles) {
     for (const u of a.units) {
@@ -3827,13 +3840,13 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
   const catalog = read("prototypes", "passenger-cars");
   const prototypes = new Map<string, any>(catalog.prototypes.map((p: any) => [p.id, p]));
-  assert.equal(prototypes.size, 227);
+  assert.equal(prototypes.size, 253);
   for (const p of prototypes.values()) {
     assert.ok(catalog.sources[p.src], p.id);
     // No documented length: the drawing says so instead of showing a guess as a fact
     assert.equal(!p.lengthMm, /Länge nicht belegt/.test(p.note ?? ""), p.id);
   }
-  const names = ["h0-roco", "h0-roco-ac", "h0-trix", "h0-maerklin", "n-minitrix", "n-fleischmann", "n-piko"];
+  const names = ["h0-roco", "h0-roco-ac", "h0-trix", "h0-maerklin", "n-minitrix", "n-fleischmann", "n-piko", "h0-piko", "h0-piko-ac"];
   const catalogs = new Map<string, any>(names.map(n => [n, read("vehicles", n)]));
   const unit = (c: string, n: string, i = 0) => {
     const a = catalogs.get(c).articles.find((x: any) => x.article === n);
@@ -3844,7 +3857,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
     "n-minitrix:15880 n-minitrix:15887 n-piko:40660 n-piko:40661 n-piko:40663 " +
     "n-piko:40664 n-piko:40665 n-piko:40666 n-piko:40667 n-piko:40669 n-piko:40670 n-piko:40671").split(" "));
   // Maerklin and Trix shorten their coaches to these lengths
-  const shortened = new Set([240, 260, 264, 265, 265.3, 267, 268, 270, 282, 282.5, 283, 285, 286]);
+  const shortened = new Set([240, 260, 264, 265, 265.3, 267, 268, 270, 282, 282.5, 283, 285, 286, 301]);
   const seen = new Set<string>(), used = new Set<string>();
   let links = 0;
   for (const [name, c] of catalogs) {
@@ -3861,6 +3874,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
         const d = u.lengthMm * scale / p.lengthMm - 1;
         if (Math.abs(d) < 0.03) continue;
         if (name === "h0-trix" || name === "h0-maerklin") assert.ok(d < 0 && shortened.has(u.lengthMm), `${a.id} ${u.lengthMm} mm / ${p.id}`);
+        else if (name.startsWith("h0-piko")) assert.equal(a.certainty, "CONFLICTING", a.id);
         else { assert.ok(off.has(a.id) && Math.abs(d) < 0.05, `${a.id} ${u.lengthMm} mm / ${p.id}`); seen.add(a.id); }
       }
     }
@@ -3977,11 +3991,11 @@ test("DQ-43: Piko H0 models match the documented size, railways and eras of thei
   const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]
     .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
   const dc = read("vehicles", "h0-piko").articles, ac = read("vehicles", "h0-piko-ac").articles;
-  assert.deepEqual([dc.length, ac.length], [1047, 410]);
+  assert.deepEqual([dc.length, ac.length], [1782, 437]);
   const byArticle = new Map<string, any>([...dc, ...ac].map((a: any) => [a.article, a]));
-  assert.equal(byArticle.size, 1457, "an article number belongs to one power system");
-  // Four-part sets of longer trains, the ICE 3 is described by its end car, and the shortened Railjet
-  const partial = new Set("51400 51401 51402 51403 51404 51406 57305 58131 58132 96720 96724".split(" "));
+  assert.equal(byArticle.size, 2219, "an article number belongs to one power system");
+  // Four-part sets of longer trains, the ICE 3 is described by its end car
+  const partial = new Set("51400 51401 51402 51403 51404 51406 57305 96720 96724".split(" "));
   // Eras as printed in the catalog that the prototype did not reach, see DQ-43
   const printed = new Set("52896 52897 52898 96724".split(" "));
   const seen = new Set<string>(), seenEra = new Set<string>();
@@ -4007,7 +4021,7 @@ test("DQ-43: Piko H0 models match the documented size, railways and eras of thei
       }
     }
   }
-  assert.equal(conflicting, 82);
+  assert.equal(conflicting, 108);
   assert.deepEqual([seen.size, seenEra.size], [partial.size, printed.size]);
   // Classes that look alike or share a number
   for (const [n, id] of [["51470", "de-rail:e-94-5"], ["52924", "rail-plus:pkp-st44"], ["51364", "rail-plus:ns-1100-ursprung"],
@@ -4018,6 +4032,37 @@ test("DQ-43: Piko H0 models match the documented size, railways and eras of thei
     ["de-rail:br-141", "passenger-cars:bn-719", "passenger-cars:abn-703", "passenger-cars:bdnrzf-740"]);
   // Motor car, intermediate and control trailer of the "Blauer Blitz"
   assert.deepEqual(byArticle.get("52070").units.map((u: any) => u.traction), ["DIESEL", "NONE", "NONE"]);
+});
+
+test("DQ-44: Piko H0 wagons keep to the printed data and to documented types", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const articles: any[] = ["h0-piko", "h0-piko-ac"].flatMap(n => read("vehicles", n).articles);
+  const byArticle = new Map<string, any>(articles.map(a => [a.article, a]));
+  const wagons = articles.filter(a => a.units.every((u: any) => u.kind === "CAR"));
+  assert.equal(wagons.length, 762);
+  // No length printed: taken over from the identical body of another Piko article and marked as such
+  const assumed = new Set(("23603 28325 57650 57651 57652 57653 57654 57655 57667 57668 57669 58250 58395 58481 97302 " +
+    "97303 97607 97622 97623 97625 97626 97627 97628").split(" "));
+  assert.deepEqual(wagons.filter(a => a.certainty === "ASSUMED").map(a => a.article).sort(), [...assumed].sort());
+  for (const a of wagons) {
+    assert.ok(a.setLengthMm || a.units.every((u: any) => u.lengthMm), a.id);
+    // A set is as long as its wagons
+    const sum = a.units.reduce((n: number, u: any) => n + (u.lengthMm ?? NaN), 0);
+    if (a.units.length > 1 && a.setLengthMm && sum) assert.ok(Math.abs(a.setLengthMm / sum - 1) < 0.02, a.id);
+  }
+  // Neither the catalog nor the shop gives a length
+  for (const n of ["28334", "53235", "54409", "55054", "55055", "55060", "97307", "97311"]) assert.ok(!byArticle.has(n), n);
+  const refs = (n: string) => byArticle.get(n).units.map((u: any) => u.prototypeRef?.split(":")[1]);
+  // The compositions of these sets are read from the pictures
+  assert.deepEqual(refs("28319"), ["abme-y", "bme-y", "bcme-y"]);
+  assert.deepEqual(refs("97310"), ["corail-vu", "corail-b6du"]);
+  assert.deepEqual(refs("58131"), ["es64u4", "rj-ampz", "rj-bmpz", "rj-afmpz"]);
+  // Straight sides and 12.9 m: not the Polish Wap with its flared body
+  for (const n of ["24526", "28329", "28332"]) assert.ok(refs(n).every((x: any) => x === undefined), n);
+  assert.deepEqual(refs("58291"), ["fals-wap", "fals-wap"]);
+  // The kitchen car of the Intercityrijtuig is a type of its own
+  assert.ok(!read("prototypes", "passenger-cars").prototypes.find((p: any) => p.code === "icr-b").aliases.includes("ICR BKD"));
 });
 
 test("Fleischmann N function keys: switching direction and roles", () => {

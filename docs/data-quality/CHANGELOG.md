@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-44 · 27.12.2026
+
+[Wagen von Piko H0, Katalog 2026/2027](DQ-44.md). 762 Wagenartikel in `h0-piko` und `h0-piko-ac`, 534 mit Vorbild. 35 fehlende Vorbilder angelegt. Mittelwagen der ICE 3, ICE 4 und Railjets sowie Doppelstockwagen in älteren Sets verknüpft. 10.270 Artikel, 8.726 mit Verweis, 1.021 Vorbilder.
+
 ## DQ-43 · 27.12.2026
 
 [Piko H0, Katalog 2026/2027](DQ-43.md). 1.457 Artikel in den neuen Katalogen `h0-piko` und `h0-piko-ac`: Lokomotiven, Triebwagen und Zugsets. 76 fehlende Vorbilder angelegt, bis auf 16 alle Artikel verknüpft. 9.508 Artikel, 8.185 mit Verweis, 986 Vorbilder.

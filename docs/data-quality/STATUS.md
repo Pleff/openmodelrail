@@ -1,6 +1,8 @@
 # Stand der Datenqualität am 27.12.2026
 
-**[DQ-43](DQ-43.md) abgeschlossen.** 1.457 Artikel von Piko H0 aus dem Katalog 2026/2027. 76 Vorbilder angelegt, bis auf 16 alle Artikel verknüpft. Wagen und ältere Jahrgänge fehlen noch.
+**[DQ-44](DQ-44.md) abgeschlossen.** 762 Wagen von Piko H0 aus dem Katalog 2026/2027. 35 Vorbilder angelegt, 534 Artikel verknüpft. Die Jahrgänge 2022 bis 2025 fehlen noch.
+
+**[DQ-43](DQ-43.md) abgeschlossen.** 1.457 Artikel von Piko H0 aus dem Katalog 2026/2027. 76 Vorbilder angelegt, bis auf 16 alle Artikel verknüpft.
 
 **[DQ-42](DQ-42.md) abgeschlossen.** Alle 178 Vorbilder für Güterwagen gegen ihre Quellen geprüft. Zwölf berichtigt, vier fehlende Längen belegt.
 
@@ -38,7 +40,7 @@
 
 **[DQ-25](DQ-25.md) abgeschlossen.** Alle Vorbilder auf Dubletten geprüft, eine entfernt.
 
-**[DQ-21](DQ-21.md), [DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen.** 8.185 von 9.508 Artikeln sind mit 986 Vorbildern verknüpft. Bei den Lokomotiven sind es 5.101 von 5.143, bei Triebwagen 200 von 202 und bei Triebzügen 327 von 336. Vier Verweise bleiben ungeprüft. Alle Vorbilder haben die drei visuellen Felder. Format 0.1.0.
+**[DQ-21](DQ-21.md), [DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen.** 8.726 von 10.270 Artikeln sind mit 1.021 Vorbildern verknüpft. Bei den Lokomotiven sind es 5.101 von 5.143, bei Triebwagen 200 von 202 und bei Triebzügen 327 von 336. Vier Verweise bleiben ungeprüft. Alle Vorbilder haben die drei visuellen Felder. Format 0.1.0.
 
 **[DQ-DIGITAL-02](DQ-DIGITAL-02.md) abgeschlossen.** 119 Minitrix-Artikel geprüft. Von 3.619 Funktionsbelegungen haben 3.577 eine spezifische Rolle. [42 offene Belegungen](REPORT.md#digitalfunktionen) betreffen 18 Artikel.
 
@@ -50,8 +52,8 @@
 
 ## Prüfstand
 
-Validator ohne Fehler oder Warnungen. 69 Validator-, 36 Build- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38, die 23 aus DQ-39, die 205 aus DQ-40, die 22 aus DQ-41, die sieben geänderten aus DQ-42 und die 76 aus DQ-43 mit dem Portalcode gerendert und angesehen.
+Validator ohne Fehler oder Warnungen. 70 Validator-, 36 Build- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38, die 23 aus DQ-39, die 205 aus DQ-40, die 22 aus DQ-41, die sieben geänderten aus DQ-42, die 76 aus DQ-43 und die 35 aus DQ-44 mit dem Portalcode gerendert und angesehen.
 
 ## Nächster Einstieg
 
-Die [Restliste](OPEN_ISSUES.md#dq-22-bis-dq-24) abarbeiten und für die neuen Vorbilder zweite Quellen suchen. Bei Piko H0 folgen die Wagen und die Kataloge 2022 bis 2025 ([DQ-43](DQ-43.md#restliste)). Danach die Sets von Fleischmann, Piko und Roco in einzelne Wagen aufteilen und verknüpfen (Paket G). Nach jeder Datenänderung den Bericht erneut erzeugen und die Abweichung zur Baseline dokumentieren.
+Die [Restliste](OPEN_ISSUES.md#dq-22-bis-dq-24) abarbeiten und für die neuen Vorbilder zweite Quellen suchen. Bei Piko H0 folgen die Kataloge 2022 bis 2025, dazu die [Restliste der Wagen](DQ-44.md#restliste). Danach die Sets von Fleischmann, Piko und Roco in einzelne Wagen aufteilen und verknüpfen (Paket G). Nach jeder Datenänderung den Bericht erneut erzeugen und die Abweichung zur Baseline dokumentieren.

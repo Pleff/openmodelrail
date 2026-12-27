@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.27.1",
+  "revision": "2026.12.27.2",
   "kind": "vehicle-catalog",
   "id": "h0-piko-ac",
   "name": "H0 – PIKO Fahrzeuge für Wechselstrom",
@@ -12,7 +12,7 @@
   "scaleRatio": 87,
   "gaugeMm": 16.5,
   "powerSystem": "3L-AC",
-  "note": "Lokomotiven, Triebwagen und Zugsets des H0-Katalogs 2026/2027. Wechselstrom-Ausführungen (Mittelleiter). Die Gleichstrom-Ausführungen stehen im Katalog h0-piko. Längen über Puffer, Mindestradius, Licht, Schnittstelle und Ausstattung nach den Symbolen des Katalogs, die Set-Länge der „Saxonia“ nach dem Webshop. Die eingebauten Decoder verstehen laut Katalog (S. 410) DCC mit RailCom Plus, Motorola und mfx. mfx steht nur bei Artikeln, die der Katalog mit dem mfx-Symbol zeigt. Ohne Handelspreise (CC0-1.0).",
+  "note": "Lokomotiven, Triebwagen, Zugsets und Wagen des H0-Katalogs 2026/2027. Wechselstrom-Ausführungen (Mittelleiter). Die Gleichstrom-Ausführungen stehen im Katalog h0-piko. Längen über Puffer, Mindestradius, Licht, Schnittstelle und Ausstattung nach den Symbolen des Katalogs, die Set-Länge der „Saxonia“ nach dem Webshop. Die eingebauten Decoder verstehen laut Katalog (S. 410) DCC mit RailCom Plus, Motorola und mfx. mfx steht nur bei Artikeln, die der Katalog mit dem mfx-Symbol zeigt. Ohne Handelspreise (CC0-1.0).",
   "sources": {
     "piko-h0-2026": {
       "type": "MANUFACTURER",
@@ -13684,7 +13684,7 @@
           "minRadiusMm": 358
         },
         {
-          "name": "Personenwagen",
+          "name": "Personenwagen, 1. Klasse",
           "kind": "CAR",
           "category": "PASSENGER",
           "traction": "NONE",
@@ -13695,10 +13695,11 @@
             "VI"
           ],
           "lengthMm": 264,
-          "minRadiusMm": 358
+          "minRadiusMm": 358,
+          "prototypeRef": "passenger-cars:rj-ampz"
         },
         {
-          "name": "Personenwagen",
+          "name": "Personenwagen, 2. Klasse",
           "kind": "CAR",
           "category": "PASSENGER",
           "traction": "NONE",
@@ -13709,7 +13710,8 @@
             "VI"
           ],
           "lengthMm": 264,
-          "minRadiusMm": 358
+          "minRadiusMm": 358,
+          "prototypeRef": "passenger-cars:rj-bmpz"
         },
         {
           "name": "Steuerwagen",
@@ -13731,7 +13733,8 @@
           "minRadiusMm": 358
         }
       ],
-      "src": "piko-h0-2026"
+      "src": "piko-h0-2026",
+      "certainty": "CONFLICTING"
     },
     {
       "id": "h0-piko-ac:58145",
@@ -13851,7 +13854,15 @@
             "IV"
           ],
           "lengthMm": 308,
-          "minRadiusMm": 358
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#d9772b",
+            "secondary": "#e4e6e8",
+            "roof": "#d9772b",
+            "chassis": "#30343a",
+            "label": "DR Orange/Kieselgrau"
+          },
+          "prototypeRef": "passenger-cars:dbmu-1974"
         },
         {
           "name": "Doppelstockwagen",
@@ -13865,7 +13876,15 @@
             "IV"
           ],
           "lengthMm": 308,
-          "minRadiusMm": 358
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#d9772b",
+            "secondary": "#e4e6e8",
+            "roof": "#d9772b",
+            "chassis": "#30343a",
+            "label": "DR Orange/Kieselgrau"
+          },
+          "prototypeRef": "passenger-cars:dbmu-1974"
         },
         {
           "name": "Abteilwagen 2. Klasse",
@@ -17067,6 +17086,1401 @@
             "sound": "INSTALLED"
           },
           "minRadiusMm": 358
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:55919",
+      "article": "55919",
+      "name": "Wohn- und Werkstattwagen Bauart 3yg, Bahnbau, Set mit 2 Wagen, mit Sound",
+      "family": "piko-55918",
+      "setLengthMm": 306,
+      "units": [
+        {
+          "name": "Werkstattwagen Bauart 3yg",
+          "kind": "CAR",
+          "category": "MAINTENANCE",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "MM"
+            ],
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#fdbd29",
+            "roof": "#e0e0dc",
+            "chassis": "#30343a",
+            "label": "Bahnbau Gelb"
+          },
+          "prototypeRef": "passenger-cars:b3yg"
+        },
+        {
+          "name": "Wohnwagen Bauart 3yg",
+          "kind": "CAR",
+          "category": "MAINTENANCE",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#fdbd29",
+            "roof": "#e0e0dc",
+            "chassis": "#30343a",
+            "label": "Bahnbau Gelb"
+          },
+          "prototypeRef": "passenger-cars:b3yg"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:55921",
+      "article": "55921",
+      "name": "Speisewagen WRm 61, Mitropa, mit Sound",
+      "family": "piko-55920",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "DINING",
+          "traction": "NONE",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 282,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "MM"
+            ],
+            "sound": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#8a2327",
+            "roof": "#9ca5b1",
+            "chassis": "#30343a",
+            "label": "Mitropa Rot"
+          },
+          "prototypeRef": "passenger-cars:wrg-y"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:97651",
+      "article": "97651",
+      "name": "Steuerwagen ICR, 2. Klasse, „Fyra“",
+      "family": "piko-97650",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "NS"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 303,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#d8232a",
+            "secondary": "#e4e6e8",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "Fyra Rot/Weiß/Violett"
+          },
+          "prototypeRef": "passenger-cars:icr-bs"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:97653",
+      "article": "97653",
+      "name": "Steuerwagen ICR, 2. Klasse, Benelux",
+      "family": "piko-97652",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "NS",
+            "SNCB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 303,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#7a1f2b",
+            "secondary": "#f5b81c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "Benelux Weinrot/Gelb"
+          },
+          "prototypeRef": "passenger-cars:icr-bs"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:97655",
+      "article": "97655",
+      "name": "Steuerwagen ICR, 2. Klasse",
+      "family": "piko-97654",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "NS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 303,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#23407f",
+            "secondary": "#f5b81c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "NS Blau/Gelb"
+          },
+          "prototypeRef": "passenger-cars:icr-bs"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:58871",
+      "article": "58871",
+      "name": "IC-Steuerwagen Bpmmbdzf 286, 2. Klasse",
+      "family": "piko-58870",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 303,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#e8e9ea",
+            "secondary": "#c4161c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "Weiß mit rotem Streifen"
+          },
+          "prototypeRef": "passenger-cars:bpmbzf-297"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:58591",
+      "article": "58591",
+      "name": "Ergänzungswagen zum ICE 4, Set mit 2 Wagen",
+      "family": "piko-58590",
+      "setLengthMm": 642,
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 321,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 421,
+          "livery": {
+            "body": "#e8e9ea",
+            "secondary": "#c4161c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "ICE Lichtgrau mit rotem Streifen"
+          },
+          "prototypeRef": "passenger-cars:ice-4-mittelwagen"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 321,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 421,
+          "livery": {
+            "body": "#e8e9ea",
+            "secondary": "#c4161c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "ICE Lichtgrau mit rotem Streifen"
+          },
+          "prototypeRef": "passenger-cars:ice-4-mittelwagen"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:58581",
+      "article": "58581",
+      "name": "Ergänzungswagen zum ICE 4 „Klimaschützer“, Set mit 2 Wagen",
+      "family": "piko-58580",
+      "setLengthMm": 642,
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 321,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 421,
+          "livery": {
+            "body": "#e8e9ea",
+            "secondary": "#c4161c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "ICE Lichtgrau mit rotem und grünem Streifen"
+          },
+          "prototypeRef": "passenger-cars:ice-4-mittelwagen"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 321,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 421,
+          "livery": {
+            "body": "#e8e9ea",
+            "secondary": "#c4161c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "ICE Lichtgrau mit rotem und grünem Streifen"
+          },
+          "prototypeRef": "passenger-cars:ice-4-mittelwagen"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:58593",
+      "article": "58593",
+      "name": "Ergänzungswagen zum ICE 4, mit Stromabnehmer",
+      "family": "piko-58592",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 321,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 421,
+          "livery": {
+            "body": "#e8e9ea",
+            "secondary": "#c4161c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "ICE Lichtgrau mit rotem Streifen"
+          },
+          "prototypeRef": "passenger-cars:ice-4-mittelwagen"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:58583",
+      "article": "58583",
+      "name": "Ergänzungswagen zum ICE 4 „Klimaschützer“, mit Stromabnehmer",
+      "family": "piko-58582",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 321,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 421,
+          "livery": {
+            "body": "#e8e9ea",
+            "secondary": "#c4161c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "ICE Lichtgrau mit rotem und grünem Streifen"
+          },
+          "prototypeRef": "passenger-cars:ice-4-mittelwagen"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:58595",
+      "article": "58595",
+      "name": "Ergänzungswagen zum ICE 4, Set mit 2 Wagen",
+      "setLengthMm": 642,
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 321,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 421,
+          "livery": {
+            "body": "#e8e9ea",
+            "secondary": "#c4161c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "ICE Lichtgrau mit rotem Streifen"
+          },
+          "prototypeRef": "passenger-cars:ice-4-mittelwagen"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 321,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 421,
+          "livery": {
+            "body": "#e8e9ea",
+            "secondary": "#c4161c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "ICE Lichtgrau mit rotem Streifen"
+          },
+          "prototypeRef": "passenger-cars:ice-4-mittelwagen"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:58597",
+      "article": "58597",
+      "name": "Ergänzungswagen zum ICE 4, Set mit 3 Wagen",
+      "setLengthMm": 963,
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 321,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 421,
+          "livery": {
+            "body": "#e8e9ea",
+            "secondary": "#c4161c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "ICE Lichtgrau mit rotem Streifen"
+          },
+          "prototypeRef": "passenger-cars:ice-4-mittelwagen"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 321,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 421,
+          "livery": {
+            "body": "#e8e9ea",
+            "secondary": "#c4161c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "ICE Lichtgrau mit rotem Streifen"
+          },
+          "prototypeRef": "passenger-cars:ice-4-mittelwagen"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 321,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 421,
+          "livery": {
+            "body": "#e8e9ea",
+            "secondary": "#c4161c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "ICE Lichtgrau mit rotem Streifen"
+          },
+          "prototypeRef": "passenger-cars:ice-4-mittelwagen"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:58503",
+      "article": "58503",
+      "name": "S-Bahn-Steuerwagen Bxf, 2. Klasse, orange/kieselgrau",
+      "family": "piko-58501",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 290,
+          "lighting": {
+            "technology": "LED",
+            "directional": true,
+            "interior": "PREPARED"
+          },
+          "digital": {
+            "decoder": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#d6552b",
+            "secondary": "#d9d5c8",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "S-Bahn Orange/Kieselgrau"
+          },
+          "prototypeRef": "passenger-cars:bxf-796"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:28021",
+      "article": "28021",
+      "name": "Steuerwagen Bybdzf 482.1, 2. Klasse, Wittenberger Kopf, verkehrsrot",
+      "family": "piko-28020",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 303,
+          "lighting": {
+            "technology": "LED",
+            "directional": true,
+            "interior": "PREPARED"
+          },
+          "digital": {
+            "decoder": "PREPARED",
+            "interface": "PluX16"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#c4161c",
+            "secondary": "#e4e6e8",
+            "roof": "#7a8086",
+            "chassis": "#30343a",
+            "label": "Verkehrsrot"
+          },
+          "prototypeRef": "passenger-cars:bybdzf-482"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:28023",
+      "article": "28023",
+      "name": "Steuerwagen Bybdzf 482.1, 2. Klasse, Wittenberger Kopf, Mitteldeutsche Regiobahn",
+      "family": "piko-28022",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "MRB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 303,
+          "lighting": {
+            "technology": "LED",
+            "directional": true,
+            "interior": "PREPARED"
+          },
+          "digital": {
+            "decoder": "PREPARED",
+            "interface": "PluX16"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#aeb3b8",
+            "secondary": "#2b4f9c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "MRB Silbergrau/Blau"
+          },
+          "prototypeRef": "passenger-cars:bybdzf-482"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:28025",
+      "article": "28025",
+      "name": "Halberstädter Mitteleinstiegs-Steuerwagen, 2. Klasse, mintgrün",
+      "family": "piko-28024",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 303,
+          "lighting": {
+            "technology": "LED",
+            "directional": true,
+            "interior": "PREPARED"
+          },
+          "digital": {
+            "decoder": "PREPARED",
+            "interface": "PluX16"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#dfe3e2",
+            "secondary": "#4f9f9d",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "DB Mintgrün/Weiß"
+          },
+          "prototypeRef": "passenger-cars:bybdzf-482"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:58529",
+      "article": "58529",
+      "name": "Nahverkehrs-Steuerwagen Bauart Wittenberg, 2. Klasse, „Maas-Wupper-Express“",
+      "family": "piko-58528",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "GfF"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 303,
+          "lighting": {
+            "technology": "LED",
+            "directional": true,
+            "interior": "PREPARED"
+          },
+          "digital": {
+            "decoder": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#c3c8cc",
+            "secondary": "#2f7fb5",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "Silbergrau/Blau"
+          },
+          "prototypeRef": "passenger-cars:bnrdzf-480"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:58521",
+      "article": "58521",
+      "name": "Nahverkehrs-Steuerwagen Bauart Wittenberg, 2. Klasse, verkehrsrot",
+      "family": "piko-58520",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 303,
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#c4161c",
+            "secondary": "#e4e6e8",
+            "roof": "#7a8086",
+            "chassis": "#30343a",
+            "label": "Verkehrsrot"
+          },
+          "prototypeRef": "passenger-cars:bnrdzf-480"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:58527",
+      "article": "58527",
+      "name": "Nahverkehrs-Steuerwagen Bauart Wittenberg, 2. Klasse",
+      "family": "piko-58526",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "GfF"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 303,
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#c3c8cc",
+            "secondary": "#2f7fb5",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "Silbergrau/Blau"
+          },
+          "prototypeRef": "passenger-cars:bnrdzf-480"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:96786AC",
+      "article": "96786AC",
+      "name": "Personenwagen EW I, 2. Klasse, Set mit 2 Wagen",
+      "setLengthMm": 544,
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#214737",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "SBB Tannengrün"
+          },
+          "prototypeRef": "passenger-cars:ew-i-b"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#214737",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "SBB Tannengrün"
+          },
+          "prototypeRef": "passenger-cars:ew-i-b"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:96753",
+      "article": "96753",
+      "name": "Steuerwagen BDt EW II, alte Beschriftung",
+      "family": "piko-96752",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 282,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#214737",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "SBB Tannengrün"
+          },
+          "prototypeRef": "passenger-cars:ew-ii-bdt"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:96776",
+      "article": "96776",
+      "name": "Personenwagen EW I, 2. Klasse, Set mit 3 Wagen",
+      "family": "piko-96775",
+      "setLengthMm": 816,
+      "units": [
+        {
+          "runningNumber": "827-7",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "SOB"
+          ],
+          "eras": [
+            "IV",
+            "V"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#e8dcc0",
+            "secondary": "#2f4a3c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "SOB Beige/Grün"
+          },
+          "prototypeRef": "passenger-cars:ew-i-b"
+        },
+        {
+          "runningNumber": "824-4",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "SOB"
+          ],
+          "eras": [
+            "IV",
+            "V"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#e8dcc0",
+            "secondary": "#2f4a3c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "SOB Beige/Grün"
+          },
+          "prototypeRef": "passenger-cars:ew-i-b"
+        },
+        {
+          "runningNumber": "820-6",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "SOB"
+          ],
+          "eras": [
+            "IV",
+            "V"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#e8dcc0",
+            "secondary": "#2f4a3c",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "SOB Beige/Grün"
+          },
+          "prototypeRef": "passenger-cars:ew-i-b"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:96797AC",
+      "article": "96797AC",
+      "name": "Personenwagen EW I „Micky Maus“, 1. Klasse, Set mit 2 Wagen",
+      "family": "piko-96797",
+      "setLengthMm": 544,
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#2a9a92",
+            "secondary": "#214737",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "Micky Maus Türkis/Dunkelgrün"
+          },
+          "prototypeRef": "passenger-cars:ew-i-a"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#2a9a92",
+            "secondary": "#214737",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "Micky Maus Türkis/Dunkelgrün"
+          },
+          "prototypeRef": "passenger-cars:ew-i-a"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:96795AC",
+      "article": "96795AC",
+      "name": "Personenwagen EW I „GoldenPass“, Set mit 5 Wagen",
+      "family": "piko-96795",
+      "setLengthMm": 1360,
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#e09a2b",
+            "secondary": "#3f4447",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "GoldenPass Dunkelgrau/Gelb/Weiß"
+          }
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#e09a2b",
+            "secondary": "#3f4447",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "GoldenPass Dunkelgrau/Gelb/Weiß"
+          }
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#e09a2b",
+            "secondary": "#3f4447",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "GoldenPass Dunkelgrau/Gelb/Weiß"
+          }
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#e09a2b",
+            "secondary": "#3f4447",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "GoldenPass Dunkelgrau/Gelb/Weiß"
+          }
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#e09a2b",
+            "secondary": "#3f4447",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "GoldenPass Dunkelgrau/Gelb/Weiß"
+          }
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:96092",
+      "article": "96092",
+      "name": "Personenwagen EW I „Train Bleu“, 1. und 2. Klasse, Set mit 3 Wagen",
+      "family": "piko-96091",
+      "setLengthMm": 816,
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#24448c",
+            "secondary": "#e8dcc0",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "BLS Blau/Beige"
+          },
+          "prototypeRef": "passenger-cars:ew-i-b"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#24448c",
+            "secondary": "#e8dcc0",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "BLS Blau/Beige"
+          },
+          "prototypeRef": "passenger-cars:ew-i-b"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#24448c",
+            "secondary": "#e8dcc0",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "BLS Blau/Beige"
+          },
+          "prototypeRef": "passenger-cars:ew-i-b"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:96095",
+      "article": "96095",
+      "name": "Personenwagen EW I, 1. Klasse, 1./2. Klasse und 2. Klasse, Set mit 3 Wagen",
+      "family": "piko-96094",
+      "setLengthMm": 816,
+      "units": [
+        {
+          "name": "Personenwagen EW I, 1. Klasse",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#24448c",
+            "secondary": "#e8dcc0",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "BLS Blau/Beige"
+          },
+          "prototypeRef": "passenger-cars:ew-i-a"
+        },
+        {
+          "name": "Personenwagen EW I, 1./2. Klasse",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#24448c",
+            "secondary": "#e8dcc0",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "BLS Blau/Beige"
+          },
+          "prototypeRef": "passenger-cars:ew-i-ab"
+        },
+        {
+          "name": "Personenwagen EW I, 2. Klasse",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#24448c",
+            "secondary": "#e8dcc0",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "BLS Blau/Beige"
+          },
+          "prototypeRef": "passenger-cars:ew-i-b"
+        }
+      ],
+      "src": "piko-h0-2026"
+    },
+    {
+      "id": "h0-piko-ac:96097",
+      "article": "96097",
+      "name": "Personenwagen EW I, 2. Klasse, Set mit 2 Wagen",
+      "family": "piko-96096",
+      "setLengthMm": 544,
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#24448c",
+            "secondary": "#e8dcc0",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "BLS Blau/Beige"
+          },
+          "prototypeRef": "passenger-cars:ew-i-b"
+        },
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 272,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "minRadiusMm": 358,
+          "livery": {
+            "body": "#24448c",
+            "secondary": "#e8dcc0",
+            "roof": "#6e7378",
+            "chassis": "#30343a",
+            "label": "BLS Blau/Beige"
+          },
+          "prototypeRef": "passenger-cars:ew-i-b"
         }
       ],
       "src": "piko-h0-2026"

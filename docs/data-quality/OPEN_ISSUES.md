@@ -1,8 +1,12 @@
 # Offene Befunde
 
+## DQ-44
+
+[DQ-44 abgeschlossen](DQ-44.md). Offen bleiben die [Restliste](DQ-44.md#restliste) mit acht nicht übernommenen und 228 Artikeln ohne Vorbild, 24 [Längen mit Widerspruch](DQ-44.md#längen-mit-widerspruch), 23 [angenommene Längen](DQ-44.md#angenommene-längen), elf neue Vorbilder ohne belegte Länge und zweite Quellen für alle 35. Die Kataloge 2022 bis 2025 sind noch nicht erfasst.
+
 ## DQ-43
 
-[DQ-43 abgeschlossen](DQ-43.md). Offen bleiben die [Restliste](DQ-43.md#restliste) mit neun Giruno-Sets ohne Länge, 16 Triebfahrzeugen ohne Vorbild und 37 Wagen in Sets, 82 [Längen mit Widerspruch](DQ-43.md#längen-mit-widerspruch), zweite Quellen für die 76 neuen Vorbilder und [einzelne Angaben](DQ-43.md#offene-angaben). Wagen und ältere Jahrgänge von Piko H0 sind noch nicht erfasst.
+[DQ-43 abgeschlossen](DQ-43.md). Offen bleiben die [Restliste](DQ-43.md#restliste) mit neun Giruno-Sets ohne Länge, 16 Triebfahrzeugen ohne Vorbild und 27 Wagen in Sets, 84 [Längen mit Widerspruch](DQ-43.md#längen-mit-widerspruch), zweite Quellen für die 76 neuen Vorbilder und [einzelne Angaben](DQ-43.md#offene-angaben). Die Wagen sind mit [DQ-44](DQ-44.md) erfasst.
 
 ## DQ-42
 

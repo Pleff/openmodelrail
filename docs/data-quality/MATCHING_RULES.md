@@ -107,6 +107,8 @@ Ein neues Vorbild nur bei belegtem technischem oder sichtbarem Unterschied anleg
 
 Stromsystem, Decoder und Sound stehen im Prospekt in der Zeile der Artikelnummer. Wechselstrom gehört in `h0-roco-ac`, alles andere in `h0-roco`. Bei Piko gilt dasselbe mit `h0-piko-ac` und `h0-piko`. Bei Vectron-Loks die Stromabnehmer zählen: vier bedeuten Mehrsystem, zwei eine Lok für ein Stromsystem. Welches, muss der Prospekt oder die Nummerngruppe belegen. [Regeln](DQ-28.md#regeln)
 
+Druckt der Katalog bei einem Wagen keine Länge, darf die Länge eines Wagens derselben Modellreihe übernommen werden. Der Artikel bekommt dann `certainty: "ASSUMED"`, der Bericht nennt die Herkunft ([DQ-44](DQ-44.md#angenommene-längen)). Vor dem Verknüpfen das Bild ansehen: Gattung und Länge allein genügen nicht, wenn der Aufbau anders aussieht.
+
 Eine Beleuchtung nur erfassen, wenn der Prospekt sie als Licht nennt. „Nachbildung des Maschinenraums“ ist keine Maschinenraumbeleuchtung. Fehlt eine Nummer im Verzeichnis und in der Preisliste, kommt sie in die [Restliste](DQ-29.md#restliste).
 
 ## Fehlende Vorbilder

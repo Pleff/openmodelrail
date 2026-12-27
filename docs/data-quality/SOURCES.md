@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-44 · 27.12.2026
+
+[PIKO H0 Katalog 2026/2027](https://www.piko.de/KAT_PDF/2026/99506.pdf) vom 19.12.2025. Technische Daten der [35 neuen Vorbilder](DQ-44.md#neue-vorbilder) aus Wikipedia mit fester Version, für Güterwagen auch von der [Beskidzka Strona Kolejowa](https://www.bsk.isdr.pl/wagony_g.php), [GATX](https://www.gatx.eu/railcar/uacns-gatx-type-8082/) und [VTG](https://www.vtg.com/solutions/fleet/staubgutwagen/powder-wagon_uacns_p81082d). Die Beskidzka Strona Kolejowa untersagt die Nutzung ihrer Texte und Bilder ohne Zustimmung, übernommen sind nur Zahlen.
+
 ## DQ-43 · 27.12.2026
 
 [PIKO H0 Katalog 2026/2027](https://www.piko.de/KAT_PDF/2026/99506.pdf) vom 19.12.2025, dazu zwei Seiten im Webshop von Piko für fehlende Längen. Technische Daten der [76 neuen Vorbilder](DQ-43.md#neue-vorbilder) aus Wikipedia mit fester Version, je Vorbild verlinkt.

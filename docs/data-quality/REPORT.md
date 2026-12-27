@@ -8,54 +8,54 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 
 | Gruppe | Artikel | Einheiten | Mehrteilig | Ohne Einheiten | Teilweise | Verknüpft | Ohne Ref. | Nur ungültig | Ohne Quelle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gesamt | 8051 | 12138 | 1822 | 168 | 821 | 5192 | 2859 | 0 | 0 |
-| h0-maerklin | 2042 | 3727 | 602 | 0 | 333 | 1293 | 749 | 0 | 0 |
+| Gesamt | 8051 | 12373 | 1879 | 110 | 847 | 5738 | 2313 | 0 | 0 |
+| h0-maerklin | 2042 | 3727 | 602 | 0 | 333 | 1300 | 742 | 0 | 0 |
 | h0-roco-ac | 477 | 630 | 57 | 0 | 47 | 436 | 41 | 0 | 0 |
 | h0-roco | 1911 | 2870 | 510 | 3 | 214 | 1440 | 471 | 0 | 0 |
-| h0-trix | 881 | 1395 | 181 | 0 | 155 | 669 | 212 | 0 | 0 |
-| n-fleischmann | 1561 | 2141 | 319 | 0 | 16 | 749 | 812 | 0 | 0 |
-| n-minitrix | 807 | 868 | 63 | 165 | 17 | 341 | 466 | 0 | 0 |
+| h0-trix | 881 | 1395 | 181 | 0 | 155 | 672 | 209 | 0 | 0 |
+| n-fleischmann | 1561 | 2139 | 317 | 0 | 28 | 1140 | 421 | 0 | 0 |
+| n-minitrix | 807 | 1105 | 122 | 107 | 31 | 486 | 321 | 0 | 0 |
 | n-piko | 372 | 507 | 90 | 0 | 39 | 264 | 108 | 0 | 0 |
 | Lokomotiven | 3859 | 3904 | 43 | 0 | 26 | 3833 | 26 | 0 | 0 |
 | Triebwagen | 189 | 215 | 26 | 0 | 26 | 187 | 2 | 0 | 0 |
 | Triebzüge | 218 | 692 | 171 | 0 | 126 | 209 | 9 | 0 | 0 |
-| Personenwagen | 1579 | 2751 | 587 | 99 | 336 | 14 | 1565 | 0 | 0 |
-| Güterwagen | 1913 | 3607 | 772 | 68 | 157 | 788 | 1125 | 0 | 0 |
-| Sonderfahrzeuge | 40 | 59 | 12 | 1 | 6 | 19 | 21 | 0 | 0 |
-| Unbestimmt | 91 | 180 | 49 | 0 | 2 | 2 | 89 | 0 | 0 |
-| Gemischt | 162 | 730 | 162 | 0 | 142 | 140 | 22 | 0 | 0 |
+| Personenwagen | 1586 | 2769 | 591 | 99 | 336 | 14 | 1572 | 0 | 0 |
+| Güterwagen | 1948 | 3916 | 854 | 10 | 180 | 1326 | 622 | 0 | 0 |
+| Sonderfahrzeuge | 42 | 61 | 12 | 1 | 7 | 21 | 21 | 0 | 0 |
+| Unbestimmt | 41 | 62 | 14 | 0 | 2 | 2 | 39 | 0 | 0 |
+| Gemischt | 168 | 754 | 168 | 0 | 144 | 146 | 22 | 0 | 0 |
 
-Gültige Verweise: 6124. Ungültige Verweise: 0. Dublettengruppen: 0.
+Gültige Verweise: 7093. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Fahrzeugfelder
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| lengthMm | 12138 | 9136 | 3002 |
-| runningNumber | 12138 | 3208 | 8930 |
-| minRadiusMm | 12138 | 3607 | 8531 |
-| eras | 12306 | 12196 | 110 |
-| railways | 12306 | 12078 | 228 |
+| lengthMm | 12373 | 9265 | 3108 |
+| runningNumber | 12373 | 3208 | 9165 |
+| minRadiusMm | 12373 | 3607 | 8766 |
+| eras | 12483 | 12373 | 110 |
+| railways | 12483 | 12233 | 250 |
 | traction | 4952 | 4937 | 15 |
 | powered | 4845 | 2277 | 2568 |
 | decoder | 4667 | 4620 | 47 |
 | functions | 3351 | 1730 | 1621 |
-| setLengthMm | 168 | 168 | 0 |
+| setLengthMm | 110 | 110 | 0 |
 
 ### Fehlend / anwendbar nach Artikelgruppe
 
 | Feld | Lokomotiven | Triebwagen | Triebzüge | Personenwagen | Güterwagen | Sonderfahrzeuge | Unbestimmt | Gemischt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| lengthMm | 54/3904 | 52/215 | 477/692 | 1153/2751 | 577/3607 | 16/59 | 5/180 | 668/730 |
-| runningNumber | 935/3904 | 118/215 | 607/692 | 2746/2751 | 3606/3607 | 57/59 | 180/180 | 681/730 |
-| minRadiusMm | 1413/3904 | 116/215 | 536/692 | 2043/2751 | 3574/3607 | 38/59 | 180/180 | 631/730 |
-| eras | 19/3904 | 0/215 | 0/692 | 4/2850 | 78/3675 | 0/60 | 6/180 | 3/730 |
-| railways | 35/3904 | 1/215 | 1/692 | 25/2850 | 137/3675 | 2/60 | 7/180 | 20/730 |
+| lengthMm | 54/3904 | 52/215 | 477/692 | 1153/2769 | 670/3916 | 20/61 | 5/62 | 677/754 |
+| runningNumber | 935/3904 | 118/215 | 607/692 | 2764/2769 | 3915/3916 | 59/61 | 62/62 | 705/754 |
+| minRadiusMm | 1413/3904 | 116/215 | 536/692 | 2061/2769 | 3883/3916 | 40/61 | 62/62 | 655/754 |
+| eras | 19/3904 | 0/215 | 0/692 | 4/2868 | 78/3926 | 0/62 | 6/62 | 3/754 |
+| railways | 35/3904 | 1/215 | 1/692 | 26/2868 | 154/3926 | 2/62 | 6/62 | 25/754 |
 | traction | 0/3904 | 0/215 | 15/692 | – | – | 0/6 | – | 0/135 |
 | powered | 1847/3904 | 135/189 | 505/601 | – | – | 1/17 | – | 80/134 |
 | decoder | 10/3901 | 2/192 | 31/258 | 1/139 | 0/5 | 0/21 | 0/8 | 3/143 |
 | functions | 1373/2788 | 45/140 | 64/151 | 91/127 | 4/5 | 16/20 | 0/8 | 28/112 |
-| setLengthMm | – | – | – | 0/99 | 0/68 | 0/1 | – | – |
+| setLengthMm | – | – | – | 0/99 | 0/10 | 0/1 | – | – |
 
 ## Digitalfunktionen
 
@@ -241,25 +241,25 @@ Gültige Verweise: 6124. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Vorbilder
 
-658 Baureihen, davon 1 ohne Modell. Potenzielle Dublettengruppen: 0.
+681 Baureihen, davon 1 ohne Modell. Potenzielle Dublettengruppen: 0.
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| aliases | 658 | 568 | 90 |
-| axleFormula | 658 | 658 | 0 |
-| lengthMm | 658 | 580 | 78 |
-| weightTonnes | 658 | 450 | 208 |
-| vmaxKmh | 658 | 531 | 127 |
-| builtFrom | 658 | 497 | 161 |
-| builtTo | 658 | 399 | 259 |
-| eras | 658 | 631 | 27 |
-| railways | 658 | 633 | 25 |
-| silhouette | 658 | 658 | 0 |
-| widthMm | 658 | 392 | 266 |
-| heightMm | 658 | 458 | 200 |
+| aliases | 681 | 589 | 92 |
+| axleFormula | 681 | 681 | 0 |
+| lengthMm | 681 | 597 | 84 |
+| weightTonnes | 681 | 464 | 217 |
+| vmaxKmh | 681 | 544 | 137 |
+| builtFrom | 681 | 517 | 164 |
+| builtTo | 681 | 406 | 275 |
+| eras | 681 | 654 | 27 |
+| railways | 681 | 657 | 24 |
+| silhouette | 681 | 681 | 0 |
+| widthMm | 681 | 392 | 289 |
+| heightMm | 681 | 471 | 210 |
 | powerKw | 504 | 337 | 167 |
 | traction | 504 | 504 | 0 |
-| src | 658 | 658 | 0 |
+| src | 681 | 681 | 0 |
 
 ## Prüfhinweise
 
@@ -606,149 +606,172 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:vt-95 | 11 |
 | de-rail:vt-98 | 14 |
 | de-rail:wr-360-c14 | 9 |
-| freight-cars:ddm-9880 | 2 |
+| freight-cars:dampfschneeschleuder-henschel | 2 |
+| freight-cars:ddm-915 | 1 |
+| freight-cars:ddm-9880 | 3 |
 | freight-cars:ealos-t-058 | 2 |
-| freight-cars:eanos-052 | 12 |
-| freight-cars:eaos-106 | 25 |
-| freight-cars:eas-066 | 8 |
-| freight-cars:eas-069 | 1 |
+| freight-cars:eanos-052 | 29 |
+| freight-cars:eaos-106 | 28 |
+| freight-cars:eas-066 | 10 |
+| freight-cars:eas-069 | 4 |
 | freight-cars:el-u-061 | 2 |
-| freight-cars:es-025 | 13 |
-| freight-cars:f-z-120 | 16 |
-| freight-cars:faals-150 | 2 |
+| freight-cars:es-025 | 19 |
+| freight-cars:es-045 | 1 |
+| freight-cars:es-050 | 4 |
+| freight-cars:f-z-120 | 18 |
+| freight-cars:faals-150 | 13 |
 | freight-cars:faals-151 | 2 |
 | freight-cars:facns-133 | 2 |
 | freight-cars:fakks-127 | 1 |
+| freight-cars:fal-167 | 6 |
 | freight-cars:falns-182 | 2 |
-| freight-cars:falns-183 | 19 |
+| freight-cars:falns-183 | 24 |
 | freight-cars:falrrs-152 | 2 |
 | freight-cars:fals-176 | 2 |
 | freight-cars:fals-wap | 8 |
 | freight-cars:fammoorr-050 | 2 |
-| freight-cars:fans-128 | 1 |
+| freight-cars:fans-128 | 2 |
 | freight-cars:fas-126 | 2 |
-| freight-cars:fccpps-085 | 2 |
-| freight-cars:fcs-092 | 12 |
-| freight-cars:g-kassel | 17 |
+| freight-cars:fc-086 | 4 |
+| freight-cars:fccpps-085 | 3 |
+| freight-cars:fcs-092 | 16 |
+| freight-cars:g-kassel | 21 |
 | freight-cars:gabs-uic | 9 |
-| freight-cars:gbs-252 | 12 |
+| freight-cars:gbs-252 | 23 |
 | freight-cars:ghs-oppeln | 3 |
 | freight-cars:gkks-1k | 3 |
 | freight-cars:gl-dresden | 25 |
+| freight-cars:gl-dresden-a9 | 1 |
+| freight-cars:gllmghs-37 | 6 |
+| freight-cars:glmhs-leipzig | 4 |
 | freight-cars:glrhs-dresden | 4 |
-| freight-cars:gmhs-53 | 2 |
+| freight-cars:gmhs-53 | 6 |
 | freight-cars:gmhs-55 | 2 |
 | freight-cars:gos-245 | 6 |
-| freight-cars:gr-kassel | 5 |
-| freight-cars:gs-210 | 11 |
+| freight-cars:gr-kassel | 6 |
+| freight-cars:gs-210 | 16 |
 | freight-cars:gs-oppeln | 15 |
-| freight-cars:habbiins-2739 | 4 |
-| freight-cars:habbillns-351 | 8 |
-| freight-cars:habbins-350 | 5 |
-| freight-cars:habins-347 | 1 |
-| freight-cars:hbbillns-305 | 16 |
-| freight-cars:hbbins-306 | 2 |
+| freight-cars:habbiillnss | 5 |
+| freight-cars:habbiins-2739 | 10 |
+| freight-cars:habbillns-351 | 13 |
+| freight-cars:habbins-350 | 8 |
+| freight-cars:habins-347 | 5 |
+| freight-cars:hbbillns-305 | 28 |
+| freight-cars:hbbins-306 | 5 |
 | freight-cars:hbcs-300 | 2 |
 | freight-cars:hbils-297 | 1 |
-| freight-cars:hbis-299 | 5 |
-| freight-cars:hccrrs-332 | 2 |
+| freight-cars:hbis-299 | 8 |
+| freight-cars:hccrrs-332 | 4 |
 | freight-cars:hes-358 | 1 |
 | freight-cars:himrrs-h27 | 2 |
-| freight-cars:hirrs-tt-325 | 1 |
+| freight-cars:hirrs-tt-325 | 2 |
 | freight-cars:ibblps-379 | 5 |
+| freight-cars:ibblps-8256 | 3 |
 | freight-cars:ibdlps-383 | 4 |
-| freight-cars:k-verbandsbauart | 4 |
+| freight-cars:k-verbandsbauart | 7 |
 | freight-cars:k-wuppertal | 4 |
-| freight-cars:kbs-442 | 25 |
-| freight-cars:kds-54 | 3 |
+| freight-cars:kbs-442 | 42 |
+| freight-cars:kds-54 | 9 |
+| freight-cars:kkt-57 | 1 |
 | freight-cars:klima-schneepflug | 2 |
-| freight-cars:ks-446 | 13 |
-| freight-cars:laabkkmms-588 | 2 |
+| freight-cars:ks-446 | 28 |
+| freight-cars:laabkkmms-588 | 9 |
 | freight-cars:laae-540 | 3 |
 | freight-cars:laaekms-541 | 9 |
-| freight-cars:laaeks-553 | 2 |
+| freight-cars:laaeks-553 | 4 |
 | freight-cars:laaers-560 | 2 |
 | freight-cars:laaprs-4395 | 2 |
 | freight-cars:laekks-543 | 1 |
-| freight-cars:lbgjs-598 | 3 |
+| freight-cars:lbgjs-598 | 8 |
+| freight-cars:leichtbaukesselwagen-uerdingen | 10 |
 | freight-cars:lgs-580 | 3 |
 | freight-cars:o-halle | 3 |
-| freight-cars:o-nuernberg | 5 |
+| freight-cars:o-nuernberg | 7 |
 | freight-cars:ok-nuernberg | 2 |
-| freight-cars:om-breslau | 15 |
+| freight-cars:om-breslau | 16 |
 | freight-cars:om-koenigsberg | 6 |
 | freight-cars:omm-37 | 5 |
-| freight-cars:omm-52 | 3 |
+| freight-cars:omm-52 | 4 |
 | freight-cars:omm-linz | 3 |
 | freight-cars:ommu-klagenfurt | 5 |
 | freight-cars:ommu-villach | 11 |
 | freight-cars:omu-reko | 1 |
 | freight-cars:oot-oldenburg | 2 |
-| freight-cars:pwg-pr-14 | 7 |
-| freight-cars:pwgs-41 | 10 |
+| freight-cars:pwg-pr-14 | 8 |
+| freight-cars:pwgs-41 | 11 |
 | freight-cars:r-stuttgart | 8 |
-| freight-cars:rens-uic | 2 |
-| freight-cars:res-687 | 28 |
+| freight-cars:remms-665 | 5 |
+| freight-cars:rens-uic | 3 |
+| freight-cars:res-687 | 48 |
 | freight-cars:res-x-679 | 1 |
-| freight-cars:rilns-654 | 8 |
+| freight-cars:rilns-654 | 17 |
 | freight-cars:rils-3541 | 1 |
-| freight-cars:rils-652 | 9 |
+| freight-cars:rils-652 | 26 |
 | freight-cars:rkmp | 1 |
 | freight-cars:rlmmps-650 | 16 |
-| freight-cars:rlmmps-651 | 1 |
-| freight-cars:rm-stuttgart | 1 |
-| freight-cars:rnoos-644 | 2 |
+| freight-cars:rlmmps-651 | 2 |
+| freight-cars:rm-stuttgart | 3 |
+| freight-cars:rmms-663 | 5 |
+| freight-cars:rnoos-644 | 3 |
 | freight-cars:rnoos-uz-3523 | 1 |
-| freight-cars:rns-3505 | 1 |
-| freight-cars:roos-639 | 3 |
+| freight-cars:rns-3505 | 2 |
+| freight-cars:roos-639 | 5 |
 | freight-cars:rs-412za | 1 |
 | freight-cars:rs-680 | 3 |
 | freight-cars:rs-683 | 1 |
-| freight-cars:rs-684 | 20 |
-| freight-cars:rs-stuttgart | 11 |
-| freight-cars:saadkms-690 | 13 |
-| freight-cars:sammp-705 | 8 |
-| freight-cars:samms-709 | 12 |
+| freight-cars:rs-684 | 31 |
+| freight-cars:rs-stuttgart | 18 |
+| freight-cars:saadkms-690 | 24 |
+| freight-cars:sahimms-900 | 2 |
+| freight-cars:sammp-705 | 15 |
+| freight-cars:samms-709 | 18 |
 | freight-cars:samms-710 | 1 |
 | freight-cars:sbb-db-sputnik | 3 |
-| freight-cars:sdggmrs-738 | 42 |
-| freight-cars:sdggmrs-t2000 | 9 |
-| freight-cars:sdgkms-707 | 5 |
-| freight-cars:sdgmns-743 | 5 |
-| freight-cars:sdgnss-t5 | 12 |
-| freight-cars:sggmrs-715 | 1 |
+| freight-cars:sdggmrs-738 | 55 |
+| freight-cars:sdggmrs-t2000 | 30 |
+| freight-cars:sdgkms-707 | 15 |
+| freight-cars:sdgmns-743 | 24 |
+| freight-cars:sdgnss-t5 | 19 |
+| freight-cars:sggmrs-715 | 4 |
 | freight-cars:sggrss-733 | 10 |
-| freight-cars:sgns-691 | 58 |
-| freight-cars:sgns-694 | 1 |
-| freight-cars:sgs-693 | 2 |
-| freight-cars:shimmns-708 | 23 |
-| freight-cars:shimmns-718 | 7 |
+| freight-cars:sgns-691 | 110 |
+| freight-cars:sgns-694 | 2 |
+| freight-cars:sgs-693 | 3 |
+| freight-cars:shimmns-708 | 40 |
+| freight-cars:shimmns-718 | 13 |
 | freight-cars:shmmns-s12 | 4 |
 | freight-cars:slmmps | 9 |
-| freight-cars:sm-augsburg | 2 |
-| freight-cars:snps-719 | 10 |
+| freight-cars:sm-augsburg | 3 |
+| freight-cars:snps-719 | 11 |
 | freight-cars:ss-koeln | 1 |
-| freight-cars:ssy-koeln | 4 |
-| freight-cars:tadgs-959 | 2 |
+| freight-cars:ssw-koeln | 6 |
+| freight-cars:ssy-koeln | 15 |
+| freight-cars:tadgs-959 | 10 |
 | freight-cars:tads-958 | 1 |
-| freight-cars:taems-889 | 1 |
+| freight-cars:taems-888 | 2 |
+| freight-cars:taems-889 | 3 |
+| freight-cars:taems-890 | 1 |
+| freight-cars:tal-963 | 3 |
 | freight-cars:talns-968 | 1 |
+| freight-cars:tamns-886 | 3 |
+| freight-cars:tamns-893 | 3 |
 | freight-cars:tanoos-896 | 2 |
-| freight-cars:taoos-894 | 1 |
+| freight-cars:taoos-894 | 3 |
 | freight-cars:tbis-869 | 3 |
 | freight-cars:tbis-870 | 4 |
 | freight-cars:tbis-871 | 3 |
 | freight-cars:tcs-850 | 3 |
-| freight-cars:tdgs-930 | 11 |
+| freight-cars:td-928 | 5 |
+| freight-cars:tdgs-930 | 16 |
 | freight-cars:tdns-0130 | 2 |
 | freight-cars:tdrrs-0884 | 2 |
-| freight-cars:tehs-50 | 4 |
-| freight-cars:tims-858 | 6 |
+| freight-cars:tehs-50 | 6 |
+| freight-cars:tims-858 | 7 |
 | freight-cars:tms-851 | 8 |
 | freight-cars:topfwagen-1928 | 8 |
-| freight-cars:uacns-70 | 4 |
-| freight-cars:uacs-4511 | 7 |
-| freight-cars:uacs-8090 | 2 |
+| freight-cars:uacns-70 | 10 |
+| freight-cars:uacs-4511 | 9 |
+| freight-cars:uacs-8090 | 16 |
 | freight-cars:ud-mas | 10 |
 | freight-cars:uh-1r | 2 |
 | freight-cars:v-altona | 1 |
@@ -757,8 +780,8 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:x-erfurt | 5 |
 | freight-cars:z-5 | 6 |
 | freight-cars:zacens-75 | 5 |
-| freight-cars:zags-110 | 3 |
-| freight-cars:zans-95 | 30 |
+| freight-cars:zags-110 | 21 |
+| freight-cars:zans-95 | 32 |
 | rail-plus:150-x | 5 |
 | rail-plus:a1aa1a-68000 | 3 |
 | rail-plus:a1aa1a-68500 | 3 |

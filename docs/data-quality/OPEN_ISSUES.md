@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-39
+
+[DQ-39 abgeschlossen](DQ-39.md). Offen bleiben die [Restliste](DQ-39.md#restliste) mit 413 Wagen von Minitrix und Fleischmann N ohne Vorbild, die ungeklärten [Längen](DQ-39.md#längen-mit-abweichung) der Laabkkmms 588, 15544 und 881804, sechs Vorbilder ohne belegte Länge, zweite Quellen für die 23 neuen Vorbilder und [einzelne Angaben](DQ-39.md#offene-angaben).
+
 ## DQ-38
 
 [DQ-38 abgeschlossen](DQ-38.md). Offen bleiben die [Restliste](DQ-38.md#restliste) mit 525 Güter- und Bahndienstwagen ohne Vorbild, sechs Artikel mit Triebfahrzeug ohne Vorbild, die ungeklärten [Längen](DQ-38.md#längen-mit-abweichung) der 36140, 37204, 37205, 37260, 37268 und 37269, zweite Quellen für die 20 neuen Vorbilder und [einzelne Angaben](DQ-38.md#offene-angaben).

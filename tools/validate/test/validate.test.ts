@@ -3481,7 +3481,7 @@ test("turnout-drive and reverse-loop schema and semantic cross-checks", () => {
   assert.deepEqual(validateDocumentSchema(ajv, rlDoc, "rl.omrail.json"), []);
 });
 
-test("DQ-33: every freight wagon of Roco, Piko, Trix and Maerklin has a prototype unless it is a documented exception", () => {
+test("DQ-33: every freight wagon has a prototype unless it is a documented exception", () => {
   const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
   const prototypes = new Map<string, any>(read("prototypes", "freight-cars").prototypes.map((p: any) => [p.id, p]));
@@ -3497,24 +3497,26 @@ test("DQ-33: every freight wagon of Roco, Piko, Trix and Maerklin has a prototyp
     "6600347 6600350 6600358 6600367 6600372 6600378 6600379 6600382 6600383 6600384 6600387 " +
     "6600392 6600395 6600420 6600422 6600423 6600428 6600433 6600438 6600465 6600467 6600469 " +
     "6600474 6600484 6640001 6640002 6640003 6640004 6640005 6640007 6640008 6640009 " +
+    // Set without a list of its wagons, see DQ-28
+    "6200134 " +
     // SBB work train made of former coaches, see DQ-35
     "94346 " +
     // Trix H0, see DQ-36
-    "21344 21348 21833 22867 22973 23057 23457 23540 23567 24022 24046 24075 24087 24088 24091 " +
+    "21344 21348 21833 22867 22973 23057 23457 23540 23567 24022 24046 24075 24088 24091 " +
     "24092 24093 24094 24104 24112 24113 24114 24116 24120 24121 24122 24126 24129 24134 24135 " +
-    "24137 24145 24148 24150 24161 24162 24169 24170 24173 24178 24205 24212 24213 24221 24243 " +
+    "24137 24148 24150 24161 24162 24169 24170 24173 24178 24205 24212 24213 24221 24243 " +
     "24244 24316 24364 24367 24428 24429 24431 24547 24554 24555 24570 24575 24713 24714 24715 " +
-    "24718 24720 24721 24722 24726 24813 24814 24816 24819 24821 24822 24826 24903 24911 24914 " +
+    "24720 24721 24722 24726 24813 24814 24816 24819 24821 24822 24826 24903 24911 24914 " +
     "24915 24922 24966 24991 " +
     // Maerklin H0, see DQ-37
     "26077 26614 26621 26833 37869 39935 39973 44126 44218 44219 44221 44222 44223 44224 44225 " +
     "44226 44227 44234 44251 44252 44253 44254 44292 44293 44295 44296 44297 44404 44506 44752 " +
     "44825 44827 44828 44829 44830 44831 44832 44952 45028 45029 45030 45031 45033 45040 45041 " +
     "45080 45600 45665 45666 45667 45707 45712 45713 45900 45901 45902 45903 45904 45905 45906 " +
-    "45907 45908 45909 45910 46015 46018 46058 46067 46102 46146 46173 46210 46213 46221 46230 " +
+    "45907 45908 45909 45910 46015 46018 46067 46102 46146 46173 46210 46213 46221 46230 " +
     "46231 46268 46269 46270 46278 46279 46306 46309 46336 46345 46346 46350 46351 46358 46394 " +
     "46398 46405 46407 46432 46456 46463 46464 46465 46467 46468 46469 46472 46479 46485 46486 " +
-    "46491 46502 46530 46537 46538 46539 46545 46564 46567 46568 46575 46628 46632 46719 46720 " +
+    "46491 46502 46530 46537 46539 46545 46564 46567 46568 46575 46628 46632 46719 46720 " +
     "46755 46805 46876 46890 46915 46930 47111 47119 47120 47159 47162 47226 47327 47349 47365 " +
     "47370 47401 47407 47409 47430 47431 47432 47438 47439 47461 47568 47569 47621 47623 47624 " +
     "47625 47626 47680 47690 47918 47946 48055 48063 48065 48122 48126 48165 48166 48170 48171 " +
@@ -3522,24 +3524,46 @@ test("DQ-33: every freight wagon of Roco, Piko, Trix and Maerklin has a prototyp
     "48518 48519 48520 48523 48526 48659 48818 48834 48837 48842 48880 48882 48883 48884 48900 " +
     "48939 48955 49570 49571 49954 49966 49970 " +
     // Maerklin H0 (older articles), see DQ-38
-    "26553 26562 26565 26569 26571 26578 26579 26591 26593 26602 26603 26731 44083 44139 44140 " +
+    "26553 26562 26565 26569 26571 26578 26579 26591 26602 26603 26731 44083 44139 44140 " +
     "44198 44199 44200 44201 44202 44205 44206 44207 44208 44209 44210 44212 44213 44220 44231 " +
     "44310 44420 44452 44504 44592 44600 44700 44735 44810 44812 44813 44814 45089 45090 45097 " +
     "45250 45251 45252 45260 45642 45644 45645 45649 45653 45654 45655 45656 45657 45658 45659 " +
     "45660 45661 45662 45805 45806 46024 46056 46068 46069 46080 46082 46084 46085 46086 46088 " +
-    "46094 46095 46096 46097 46098 46099 46142 46143 46144 46145 46160 46190 46199 46206 46260 " +
+    "46094 46095 46096 46097 46098 46099 46142 46143 46144 46145 46160 46190 46199 46206 " +
     "46263 46265 46266 46287 46331 46341 46342 46343 46344 46426 46436 46455 46457 46458 46461 " +
     "46462 46533 46541 46542 46543 46544 46548 46565 46626 46775 46779 46803 46806 47027 47039 " +
-    "47075 47200 47212 47217 47321 47367 47404 47458 47562 47566 47723 47724 47733 47873 48009 " +
-    "48056 48058 48059 48110 48112 48114 48116 48159 48164 48273 48274 48294 48370 48410 48411 " +
+    "47075 47200 47212 47217 47321 47367 47404 47458 47562 47566 47723 47724 47733 47873 " +
+    "48056 48058 48110 48112 48114 48159 48164 48273 48274 48294 48370 48410 48411 " +
     "48412 48415 48416 48431 48432 48434 48457 48486 48505 48507 48508 48510 48516 48613 48615 " +
-    "48616 48617 48640 48771 48772 48773 48774 48778 48779 48800 48811 48814 48816 48817 48854 " +
-    "48948 49955 49967 49968").split(" "));
+    "48616 48617 48640 48771 48772 48773 48774 48778 48779 48800 48811 48814 48816 48817 " +
+    "48948 49955 49967 49968 " +
+    // Minitrix, see DQ-39
+    "11617 11631 11632 11636 15000 15001 15002 15013 15061 15070 15074 15094 15179 15220 15223 " +
+    "15280 15285 15286 15300 15301 15302 15303 15304 15307 15363 15365 15367 15401 15415 15416 " +
+    "15417 15418 15419 15421 15443 15447 15448 15449 15457 15463 15464 15476 15516 15538 15550 " +
+    "15553 15555 15564 15610 15638 15649 15651 15659 15666 15667 15668 15678 15706 15715 15732 " +
+    "15798 15821 15925 15926 15927 15954 15956 15959 15994 18081 18084 18085 18098 18226 18266 " +
+    "18267 18290 18291 18297 18430 18703 18718 18722 18723 18726 18922 18923 18924 18926 18953 " +
+    "18971 18979 18991 18994 " +
+    // Fleischmann N, see DQ-39
+    "781210 781290 809005 820532 820802 820803 822301 822706 822914 822920 823305 823606 823702 " +
+    "825736 825746 825747 825810 825811 825812 825813 825814 825816 825817 825818 825819 825820 " +
+    "826002 826003 826205 826304 826708 828506 828507 830310 830311 830312 830352 830353 830356 " +
+    "830359 830604 830605 830606 831313 831407 832601 833408 834802 835705 836304 837706 838101 " +
+    "838312 838313 838321 841010 841402 841601 842003 842615 843716 845605 845707 845708 845709 " +
+    "845710 845711 845712 846007 848027 848028 848029 851502 852502 859902 880904 880905 880906 " +
+    "880907 880909 881222 881224 881810 881906 881907 6260032 6260125 6270124 6660012 6660015 " +
+    "6660018 6660021 6660031 6660032 6660033 6660034 6660042 6660043 6660044 6660057 6660058 " +
+    "6660061 6660068 6660071 6660073 6660077 6660096 6660107 6660120 6660123 6660127 6660128 " +
+    "6660145 6660148 6660152 6660154 6660156 6660157 6660158 6660159 6660167 6660170 6660171 " +
+    "6660172 6660184 6660200 6660219").split(" "));
   const seen = new Set<string>();
   const used = new Set<string>();
-  for (const [name, scale] of [["h0-roco", 87], ["h0-roco-ac", 87], ["n-piko", 160], ["h0-trix", 87], ["h0-maerklin", 87]] as const) {
+  for (const [name, scale] of [["h0-roco", 87], ["h0-roco-ac", 87], ["n-piko", 160], ["h0-trix", 87], ["h0-maerklin", 87],
+    ["n-minitrix", 160], ["n-fleischmann", 160]] as const) {
     for (const a of read("vehicles", name).articles) {
-      for (const u of a.units ?? []) {
+      // Sets without a list of their wagons carry the category themselves
+      for (const u of a.units ?? [{ kind: "CAR", ...a }]) {
         // Goods train brake vans count as baggage cars
         if (u.prototypeRef) used.add(u.prototypeRef);
         if (u.kind !== "CAR" || !freight.has(u.category)) continue;
@@ -3553,7 +3577,9 @@ test("DQ-33: every freight wagon of Roco, Piko, Trix and Maerklin has a prototyp
         used.add(p.id);
         // Wagons with a brake platform are up to 0.7 m longer than the documented base length
         if (u.lengthMm && p.lengthMm) {
-          assert.ok(Math.abs(u.lengthMm * scale / p.lengthMm - 1) < 0.09, `${a.article} ${u.lengthMm} mm / ${p.id}`);
+          // Minitrix 15150 has the brakeman's cab, that version of the type is 7.3 m long, see DQ-39
+          const limit = a.id === "n-minitrix:15150" ? 0.12 : 0.09;
+          assert.ok(Math.abs(u.lengthMm * scale / p.lengthMm - 1) < limit, `${a.article} ${u.lengthMm} mm / ${p.id}`);
         }
       }
     }
@@ -3739,4 +3765,51 @@ test("DQ-38: older Maerklin H0 articles keep the facts that were checked by hand
     "rail-plus:sj-dm", "rail-plus:mak-de-1002", "rail-plus:alco-pa", "freight-cars:fas-126", "freight-cars:hbils-297",
     "freight-cars:rs-683", "freight-cars:x-erfurt", "freight-cars:sm-augsburg", "freight-cars:v-hamburg",
     "freight-cars:laae-540"]) assert.ok(used.has(id), id);
+});
+
+test("DQ-39: N scale freight wagons keep the facts that were checked by hand", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(read("prototypes", "freight-cars").prototypes.map((p: any) => [p.id, p]));
+  const articles = (name: string) => new Map<string, any>(read("vehicles", name).articles.map((a: any) => [a.article, a]));
+  const minitrix = articles("n-minitrix");
+  const fleischmann = articles("n-fleischmann");
+  const lengths = (a: any) => a.units.map((u: any) => u.lengthMm);
+  // Mixed sets used to carry the average on every wagon, now the wagons add up to the printed total
+  for (const [catalog, n] of [[minitrix, "15286"], [minitrix, "18722"], [fleischmann, "6660013"], [fleischmann, "6660044"],
+    [fleischmann, "6660096"], [fleischmann, "6660119"], [fleischmann, "880908"], [fleischmann, "880909"]] as const) {
+    const a = catalog.get(n);
+    assert.equal(lengths(a).reduce((x: number, y: number) => x + y, 0), a.setLengthMm, n);
+    assert.ok(new Set(lengths(a)).size > 1, n);
+  }
+  // The printed total of 162 mm does not fit four silo wagons, so there is no length per wagon
+  assert.deepEqual([minitrix.get("15087").setLengthMm, minitrix.get("15087").certainty, lengths(minitrix.get("15087"))],
+    [162, "CONFLICTING", [undefined, undefined, undefined, undefined]]);
+  // The printed length is that of one wagon here and that of the coupled pair there
+  assert.deepEqual([lengths(fleischmann.get("831514")), lengths(fleischmann.get("833507"))], [[88, 88], [88, 88]]);
+  // Two container wagons coupled with a rod are one unit, as in the other articles with this model
+  for (const n of ["823302", "823303", "823304", "823306", "823307"]) {
+    assert.deepEqual(fleischmann.get(n).units.map((u: any) => [u.lengthMm, u.prototypeRef]), [[110, "freight-cars:laabkkmms-588"]], n);
+  }
+  // Several types fit these models, or the only type found has other dimensions
+  for (const n of ["6660107", "825813", "830356", "828507", "6660154"]) {
+    assert.ok(fleischmann.get(n).units.every((u: any) => !u.prototypeRef), n);
+  }
+  // Model lengths that differ from the prototype by 3 % or more, see DQ-39
+  const off = new Set(("15150 15283 15364 15366 15410 15411 15544 15567 18021 18224 18722 823302 823303 823304 " +
+    "823306 823307 827008 827112 881804 881914 6660046 6660106").split(" "));
+  const seen = new Set<string>();
+  for (const a of [...minitrix.values(), ...fleischmann.values()]) {
+    for (const u of a.units ?? []) {
+      const p = prototypes.get(u.prototypeRef);
+      if (!p?.lengthMm || !u.lengthMm || Math.abs(u.lengthMm * 160 / p.lengthMm - 1) < 0.03) continue;
+      assert.ok(off.has(a.article), `${a.article} ${u.lengthMm} mm / ${p.id}`);
+      seen.add(a.article);
+    }
+  }
+  assert.deepEqual([...off].filter(n => !seen.has(n)), []);
+  // Types without a documented length have none, instead of the length of a model
+  for (const id of ["kkt-57", "es-045", "gllmghs-37", "ibblps-8256", "ddm-915", "dampfschneeschleuder-henschel"]) {
+    assert.equal(prototypes.get("freight-cars:" + id).lengthMm, undefined, id);
+  }
 });

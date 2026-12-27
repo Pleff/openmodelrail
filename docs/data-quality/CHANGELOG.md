@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-39 · 27.12.2026
+
+[Güterwagen von Minitrix und Fleischmann N](DQ-39.md). 23 fehlende Vorbilder angelegt, 931 von 1.344 Güterwagen dieser beiden Kataloge und 36 weitere von Märklin und Trix H0 verknüpft. 58 Sets haben jetzt eine Liste ihrer Wagen, 18 gemischte Sets die Länge des einzelnen Wagens statt des Durchschnitts. 8.051 Artikel, 5.738 mit Verweis, 681 Vorbilder.
+
 ## DQ-38 · 27.12.2026
 
 [Märklin H0, ältere Artikel](DQ-38.md). 890 Artikel im Katalog `h0-maerklin` ergänzt, 20 fehlende Vorbilder angelegt, 410 der 416 neuen Artikel mit Triebfahrzeug und 330 der 855 neuen Güter- und Bahndienstwagen verknüpft. 8.051 Artikel, 5.192 mit Verweis, 658 Vorbilder.

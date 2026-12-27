@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-38
+
+[DQ-38 abgeschlossen](DQ-38.md). Offen bleiben die [Restliste](DQ-38.md#restliste) mit 525 Güter- und Bahndienstwagen ohne Vorbild, sechs Artikel mit Triebfahrzeug ohne Vorbild, die ungeklärten [Längen](DQ-38.md#längen-mit-abweichung) der 36140, 37204, 37205, 37260, 37268 und 37269, zweite Quellen für die 20 neuen Vorbilder und [einzelne Angaben](DQ-38.md#offene-angaben).
+
 ## DQ-37
 
 [DQ-37 abgeschlossen](DQ-37.md). Offen bleiben die [Restliste](DQ-37.md#restliste) mit 418 Güter- und Bahndienstwagen ohne Vorbild, neun Triebfahrzeuge ohne Vorbild, die ungeklärten [Längen](DQ-37.md#längen-mit-abweichung) der 30111, 30130, 30131, 38350, 39435, 39436, 39438 und 46027, sieben [nicht prüfbare Tastenlisten](DQ-37.md#berichtigung-der-funktionstasten) bei Minitrix, zweite Quellen für die 19 neuen Vorbilder und [einzelne Angaben](DQ-37.md#offene-angaben).

@@ -3293,7 +3293,9 @@ test("DQ-28: every traction unit has a prototype unless it is a documented excep
     // Design study, fictional liveries and an unreadable number, see DQ-36
     "22061 22235 22380 25492 " +
     // Unbuilt design, fictional locomotives and a toy without a road number, see DQ-37
-    "36161 36218 36702 37020").split(" "));
+    "36161 36218 36702 37020 " +
+    // Types without a usable source, an unbuilt design and unreadable numbers, see DQ-38
+    "36829 37023 37259 37596 39185 39192").split(" "));
   // Unpowered intermediate cars of ICE 1 and RAm TEE follow with the coaches
   const cars = new Set("744202 744302 744502 7760013 7760014 12123 16941 15878 15941 12338 22784".split(" "));
   const seen = new Set<string>();
@@ -3518,7 +3520,21 @@ test("DQ-33: every freight wagon of Roco, Piko, Trix and Maerklin has a prototyp
     "47625 47626 47680 47690 47918 47946 48055 48063 48065 48122 48126 48165 48166 48170 48171 " +
     "48174 48176 48190 48263 48264 48344 48422 48425 48426 48433 48458 48459 48460 48480 48487 " +
     "48518 48519 48520 48523 48526 48659 48818 48834 48837 48842 48880 48882 48883 48884 48900 " +
-    "48939 48955 49570 49571 49954 49966 49970").split(" "));
+    "48939 48955 49570 49571 49954 49966 49970 " +
+    // Maerklin H0 (older articles), see DQ-38
+    "26553 26562 26565 26569 26571 26578 26579 26591 26593 26602 26603 26731 44083 44139 44140 " +
+    "44198 44199 44200 44201 44202 44205 44206 44207 44208 44209 44210 44212 44213 44220 44231 " +
+    "44310 44420 44452 44504 44592 44600 44700 44735 44810 44812 44813 44814 45089 45090 45097 " +
+    "45250 45251 45252 45260 45642 45644 45645 45649 45653 45654 45655 45656 45657 45658 45659 " +
+    "45660 45661 45662 45805 45806 46024 46056 46068 46069 46080 46082 46084 46085 46086 46088 " +
+    "46094 46095 46096 46097 46098 46099 46142 46143 46144 46145 46160 46190 46199 46206 46260 " +
+    "46263 46265 46266 46287 46331 46341 46342 46343 46344 46426 46436 46455 46457 46458 46461 " +
+    "46462 46533 46541 46542 46543 46544 46548 46565 46626 46775 46779 46803 46806 47027 47039 " +
+    "47075 47200 47212 47217 47321 47367 47404 47458 47562 47566 47723 47724 47733 47873 48009 " +
+    "48056 48058 48059 48110 48112 48114 48116 48159 48164 48273 48274 48294 48370 48410 48411 " +
+    "48412 48415 48416 48431 48432 48434 48457 48486 48505 48507 48508 48510 48516 48613 48615 " +
+    "48616 48617 48640 48771 48772 48773 48774 48778 48779 48800 48811 48814 48816 48817 48854 " +
+    "48948 49955 49967 49968").split(" "));
   const seen = new Set<string>();
   const used = new Set<string>();
   for (const [name, scale] of [["h0-roco", 87], ["h0-roco-ac", 87], ["n-piko", 160], ["h0-trix", 87], ["h0-maerklin", 87]] as const) {
@@ -3630,14 +3646,19 @@ test("DQ-37: Maerklin H0 models match the documented size, railways and eras of 
     .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
   const catalog = read("vehicles", "h0-maerklin");
   const byArticle = new Map<string, any>(catalog.articles.map((a: any) => [a.article, a]));
-  assert.equal(catalog.articles.length, 1152);
-  // Shortened trains and model lengths that differ by 3 % or more, see DQ-37
+  assert.equal(catalog.articles.length, 2042);
+  // Shortened trains and model lengths that differ by 3 % or more, see DQ-37 and DQ-38
   const off = new Set(("30111 30130 30131 36340 36348 37015 37016 37018 37117 37119 37300 37304 37340 37347 37351 " +
     "37423 37754 37775 37776 37875 38015 38350 38462 38463 39030 39082 39101 39435 39436 39438 " +
     "39705 39714 39716 39718 39810 39811 39812 44500 46027 46238 46239 46370 46371 46373 47302 " +
-    "47412 48423 48424").split(" "));
+    "47412 48423 48424 " +
+    "36140 36341 36342 36640 36641 37116 37204 37205 37260 37268 37269 37348 37349 37356 37359 " +
+    "37671 37676 37677 37777 44113 46049 46372 47405 47417 47419 47952 48111 48113 48115 48160 " +
+    "48162 48509 48513 48759").split(" "));
   // Fictional liveries that name a railway the type never belonged to
   const fictional = new Set("36025 36647 37149 37217 39904 47811 48345 48423 48424".split(" "));
+  // Museum and advertising wagons without a named owner, some of them in a later era than the type
+  const museum = new Set("45023 47323 48509 48511 48512 48513".split(" "));
   const seen = new Set<string>();
   for (const a of catalog.articles) {
     for (const u of a.units) {
@@ -3649,13 +3670,15 @@ test("DQ-37: Maerklin H0 models match the documented size, railways and eras of 
       }
       for (const r of u.railways ?? []) {
         if (!p.railways || p.railways.includes(r)) continue;
-        assert.ok(fictional.has(a.article), `${a.article} ${r} / ${p.id}`);
+        assert.ok(fictional.has(a.article) || museum.has(a.article), `${a.article} ${r} / ${p.id}`);
         seen.add(a.article);
       }
-      if (p.eras) for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.article} ${e} / ${p.id}`);
+      if (p.eras && !museum.has(a.article)) {
+        for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.article} ${e} / ${p.id}`);
+      }
     }
   }
-  assert.deepEqual([...off, ...fictional].filter(n => !seen.has(n)), []);
+  assert.deepEqual([...off, ...fictional, ...museum].filter(n => !seen.has(n)), []);
   // These sets hold twice as many wagons as their Trix counterparts
   assert.deepEqual(["46210", "46230"].map(n => byArticle.get(n).units.length), [24, 12]);
   // Double traction set: only one of the two locomotives has a decoder
@@ -3683,4 +3706,37 @@ test("DQ-37: function keys follow the manual, not the row of the product page", 
   assert.deepEqual(keys("h0-trix", "22176"), [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
   assert.deepEqual(keys("n-minitrix", "16297"), [0, 1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15]);
   assert.deepEqual(keys("h0-maerklin", "36353"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15]);
+});
+
+test("DQ-38: older Maerklin H0 articles keep the facts that were checked by hand", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const byArticle = new Map<string, any>(read("vehicles", "h0-maerklin").articles.map((a: any) => [a.article, a]));
+  const unit = (n: string, i = 0) => byArticle.get(n).units[i];
+  // The road number decides the electrical system: MRCE 193 874 to 879 are AC locomotives
+  assert.equal(unit("36194").prototypeRef, "de-rail:br-193-ac");
+  // Wuerttemberg T 3 is a type of its own, not the Prussian T 3
+  assert.equal(unit("36140").prototypeRef, "de-rail:t-3-wue");
+  // A former Bavarian milk van called Geh 20 is not the interchangeable G 20
+  assert.equal(unit("48816").prototypeRef, undefined);
+  // The type number contradicts the cover shown on the model, see DQ-37
+  assert.equal(unit("47200").prototypeRef, undefined);
+  assert.equal(unit("47039", 1).prototypeRef, undefined);
+  // Permanently coupled pairs are one unit with the length over both wagons
+  assert.deepEqual(["48009", "48854"].map(n => [byArticle.get(n).units.length, unit(n).lengthMm]), [[1, 266], [1, 266]]);
+  // Keys with gaps: the manual lists f0 and f4 only, the sound wagon starts at f1
+  assert.deepEqual(unit("36501").digital.functions.map((f: any) => f.key), [0, 4]);
+  assert.deepEqual(unit("44083", 2).digital.functions.map((f: any) => f.key), [1, 2, 3, 4]);
+  // Without a readable manual there is no function list
+  for (const n of ["37225", "37320", "37323", "37417", "37756", "37862", "37912"]) {
+    assert.ok(byArticle.get(n).units.some((u: any) => u.digital?.decoder === "INSTALLED"), n);
+    assert.ok(byArticle.get(n).units.every((u: any) => !u.digital?.functions), n);
+  }
+  // The prototypes added for these articles are in use
+  const used = new Set([...byArticle.values()].flatMap((a: any) => a.units.map((u: any) => u.prototypeRef)));
+  for (const id of ["de-rail:br-81", "de-rail:br-628-2", "de-rail:e-69-02", "de-rail:t-3-wue", "ch-at-rail:rh-1012",
+    "ch-at-rail:rae-tee-ii", "ch-at-rail:snb-d-1-3", "rail-plus:sncb-25", "rail-plus:sj-rc2", "rail-plus:sj-rc3",
+    "rail-plus:sj-dm", "rail-plus:mak-de-1002", "rail-plus:alco-pa", "freight-cars:fas-126", "freight-cars:hbils-297",
+    "freight-cars:rs-683", "freight-cars:x-erfurt", "freight-cars:sm-augsburg", "freight-cars:v-hamburg",
+    "freight-cars:laae-540"]) assert.ok(used.has(id), id);
 });

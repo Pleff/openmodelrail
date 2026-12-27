@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-38 · 27.12.2026
+
+Produktseiten der [Märklin Produktdatenbank](https://www.maerklin.de/de/produkte/) und die dort verlinkten Betriebsanleitungen, beides an jedem Artikel einzeln verlinkt. Technische Daten der [20 neuen Vorbilder](DQ-38.md#neue-vorbilder) aus Wikipedia mit fester Version und aus archivierten Seiten von dybas.
+
 ## DQ-37 · 24.12.2026
 
 Produktseiten der [Märklin Produktdatenbank](https://www.maerklin.de/de/produkte/) und die dort verlinkten Betriebsanleitungen, beides an jedem Artikel einzeln verlinkt. Für die Tasten von Trix H0 und Minitrix die Betriebsanleitungen von trix.de. Technische Daten der [19 neuen Vorbilder](DQ-37.md#neue-vorbilder) aus Wikipedia mit fester Version, aus archivierten Seiten von dybas und aus dem Güterwagenkatalog von DB Schenker Rail 2011.

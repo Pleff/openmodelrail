@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.27.1",
+  "revision": "2026.12.27.2",
   "kind": "prototype-catalog",
   "id": "ch-at-rail",
   "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
@@ -438,6 +438,48 @@
       "title": "Wikipedia – SNB D 1/3, Version 260706775",
       "date": "2026-12-27",
       "url": "https://de.wikipedia.org/w/index.php?oldid=260706775"
+    },
+    "wp-kkstb-270": {
+      "type": "OTHER",
+      "title": "Wikipedia – KkStB 270, Version 271469096",
+      "date": "2026-12-27",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271469096"
+    },
+    "wp-obb-1010": {
+      "type": "OTHER",
+      "title": "Wikipedia – ÖBB 1010, Version 265722504",
+      "date": "2026-12-27",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=265722504"
+    },
+    "wp-obb-1067": {
+      "type": "OTHER",
+      "title": "Wikipedia – ÖBB 1067, Version 258531145",
+      "date": "2026-12-27",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=258531145"
+    },
+    "wp-sbb-ee-3-3-ii": {
+      "type": "OTHER",
+      "title": "Wikipedia – SBB Ee 3/3 II, Version 267629497",
+      "date": "2026-12-27",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=267629497"
+    },
+    "wp-sbb-ae-4-7": {
+      "type": "OTHER",
+      "title": "Wikipedia – SBB Ae 4/7, Version 267661325",
+      "date": "2026-12-27",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=267661325"
+    },
+    "wp-sbb-rabde-12-12": {
+      "type": "OTHER",
+      "title": "Wikipedia – SBB RABDe 12/12, Version 267670719",
+      "date": "2026-12-27",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=267670719"
+    },
+    "wp-obb-5045-5145": {
+      "type": "OTHER",
+      "title": "Wikipedia – ÖBB 5045/5145, Version 268909760",
+      "date": "2026-12-27",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=268909760"
     }
   },
   "prototypes": [
@@ -11647,6 +11689,970 @@
       },
       "src": "wp-snb-d-1-3",
       "note": "Zwei Lokomotiven der Norris-Bauart. 1947 entstand ein Nachbau der „Limmat“. Lauf- und Tenderräder sind Zeichenwerte."
+    },
+    {
+      "id": "ch-at-rail:kkstb-270",
+      "code": "kkstb-270",
+      "class": "kkStB 270",
+      "aliases": [
+        "ČSD 434.1",
+        "PKP Tr12",
+        "BBÖ 270"
+      ],
+      "name": "kkStB 270 – Güterzug-Dampflokomotive, bei der ČSD 434.1 und bei der PKP Tr12",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D h2",
+      "lengthMm": 17443,
+      "vmaxKmh": 60,
+      "weightTonnes": 68,
+      "builtFrom": 1917,
+      "builtTo": 1930,
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railways": [
+        "kkStB",
+        "BBÖ",
+        "ČSD",
+        "PKP",
+        "ÖBB",
+        "CFR",
+        "FS"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "steam": {
+          "windDeflectors": "NONE",
+          "tenderStyle": "BOX",
+          "locoFraction": 0.63,
+          "tenderFrame": "RIGID"
+        },
+        "wheels": [
+          {
+            "pos": 0.07,
+            "diameterMm": 830,
+            "spokes": true
+          },
+          {
+            "pos": 0.205,
+            "diameterMm": 1258,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.327,
+            "diameterMm": 1258,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.448,
+            "diameterMm": 1258,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.57,
+            "diameterMm": 1258,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.72,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.81,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.9,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ],
+        "widthMm": 2900,
+        "heightMm": 4310
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "kkStB 270 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M10 42 v-17 h9 v-10 h6 v10 H93 V14 H124 V42 Z M128 42 V25 H190 V42 Z",
+        "detailPaths": [
+          "M97 18 h12 v10 h-12 Z",
+          "M34 25 v-4 h7 v4 m9 0 v-4 h7 v4",
+          "M6 42 H194"
+        ],
+        "wheels": [
+          {
+            "cx": 22.6,
+            "r": 3.6
+          },
+          {
+            "cx": 47.0,
+            "r": 5.4
+          },
+          {
+            "cx": 68.8,
+            "r": 5.4
+          },
+          {
+            "cx": 90.7,
+            "r": 5.4
+          },
+          {
+            "cx": 112.6,
+            "r": 5.4
+          },
+          {
+            "cx": 139.6,
+            "r": 4.3
+          },
+          {
+            "cx": 155.8,
+            "r": 4.3
+          },
+          {
+            "cx": 172.0,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-kkstb-270",
+      "note": "Gebaut auch für die CFR, die FS und die SHS."
+    },
+    {
+      "id": "ch-at-rail:rh-1010",
+      "code": "rh-1010",
+      "class": "ÖBB 1010",
+      "aliases": [
+        "1010.01 bis 20"
+      ],
+      "name": "ÖBB 1010 – Schnellzug-Elektrolokomotive",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Co'Co'",
+      "lengthMm": 17860,
+      "vmaxKmh": 130,
+      "powerKw": 4000,
+      "weightTonnes": 109.8,
+      "builtFrom": 1955,
+      "builtTo": 1958,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 3060,
+        "heightMm": 4480,
+        "frontSlope": 0.03,
+        "pantographs": [
+          0.27,
+          0.73
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.07,
+            0.12
+          ],
+          [
+            0.88,
+            0.93
+          ]
+        ],
+        "louvres": [
+          [
+            0.2,
+            0.32
+          ],
+          [
+            0.38,
+            0.5
+          ],
+          [
+            0.54,
+            0.66
+          ],
+          [
+            0.7,
+            0.8
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1300
+          },
+          {
+            "pos": 0.239,
+            "diameterMm": 1300
+          },
+          {
+            "pos": 0.348,
+            "diameterMm": 1300
+          },
+          {
+            "pos": 0.652,
+            "diameterMm": 1300
+          },
+          {
+            "pos": 0.761,
+            "diameterMm": 1300
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1300
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.378
+          ],
+          [
+            0.622,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#80858a",
+        "chassis": "#2a2e34",
+        "label": "ÖBB 1010 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 16 21 L 184 21 L 184 44 Z",
+        "detailPaths": [
+          "M 44 21 L 56 10 L 68 21 M 50 10 L 62 10",
+          "M 132 21 L 144 10 L 156 21 M 138 10 L 150 10",
+          "M 24 26 L 40 26 L 40 32 L 24 32 Z",
+          "M 160 26 L 176 26 L 176 32 L 160 32 Z",
+          "M 52 29 L 148 29",
+          "M 10 42 L 16 42 M 184 42 L 190 42"
+        ],
+        "wheels": [
+          {
+            "cx": 39.6,
+            "r": 5.6
+          },
+          {
+            "cx": 57.4,
+            "r": 5.6
+          },
+          {
+            "cx": 75.3,
+            "r": 5.6
+          },
+          {
+            "cx": 124.7,
+            "r": 5.6
+          },
+          {
+            "cx": 142.6,
+            "r": 5.6
+          },
+          {
+            "cx": 160.4,
+            "r": 5.6
+          }
+        ]
+      },
+      "src": "wp-obb-1010",
+      "note": "Die für Bergstrecken übersetzte 1110 ist getrennt erfasst."
+    },
+    {
+      "id": "ch-at-rail:rh-1067",
+      "code": "rh-1067",
+      "class": "ÖBB 1067",
+      "aliases": [
+        "1067"
+      ],
+      "name": "ÖBB 1067 – Verschub-Elektrolokomotive mit Stangenantrieb",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "C",
+      "lengthMm": 10500,
+      "vmaxKmh": 70,
+      "powerKw": 465,
+      "weightTonnes": 52.8,
+      "builtFrom": 1961,
+      "builtTo": 1965,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "CROCODILE",
+        "widthMm": 2950,
+        "heightMm": 4500,
+        "pantographs": [
+          0.4,
+          0.6
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.67
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.25
+          ],
+          [
+            0.75,
+            0.91
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.24,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.5,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.76,
+            "diameterMm": 1040
+          }
+        ],
+        "bogies": [
+          [
+            0.21,
+            0.79
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#c8401f",
+        "roof": "#777b7a",
+        "chassis": "#25282c",
+        "label": "ÖBB 1067 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 14 34 L 62 30 L 66 19 L 134 19 L 138 30 L 186 34 L 186 44 Z",
+        "detailPaths": [
+          "M 74 19 L 84 9 L 94 19 M 79 9 L 89 9",
+          "M 106 19 L 116 9 L 126 19 M 111 9 L 121 9",
+          "M 70 24 L 84 24 L 84 30 L 70 30 Z",
+          "M 116 24 L 130 24 L 130 30 L 116 30 Z",
+          "M 8 42 L 14 42 M 186 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 53.3,
+            "r": 4.5
+          },
+          {
+            "cx": 100.0,
+            "r": 4.5
+          },
+          {
+            "cx": 146.7,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "wp-obb-1067"
+    },
+    {
+      "id": "ch-at-rail:ee-3-3-ii",
+      "code": "ee-3-3-ii",
+      "class": "SBB Ee 3/3 II",
+      "aliases": [
+        "Ee 3/3 II"
+      ],
+      "name": "SBB Ee 3/3 II – Zweistrom-Rangierlokomotive",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "C",
+      "lengthMm": 9420,
+      "vmaxKmh": 45,
+      "powerKw": 506,
+      "weightTonnes": 45,
+      "builtFrom": 1957,
+      "builtTo": 1963,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "CROCODILE",
+        "widthMm": 2950,
+        "heightMm": 4500,
+        "pantographs": [
+          0.4,
+          0.6
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.33,
+            0.4
+          ],
+          [
+            0.6,
+            0.67
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.25
+          ],
+          [
+            0.75,
+            0.91
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.24,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.5,
+            "diameterMm": 1040
+          },
+          {
+            "pos": 0.76,
+            "diameterMm": 1040
+          }
+        ],
+        "bogies": [
+          [
+            0.21,
+            0.79
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#7a3a2c",
+        "roof": "#777b7a",
+        "chassis": "#25282c",
+        "label": "SBB Ee 3/3 II · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 14 34 L 62 30 L 66 19 L 134 19 L 138 30 L 186 34 L 186 44 Z",
+        "detailPaths": [
+          "M 74 19 L 84 9 L 94 19 M 79 9 L 89 9",
+          "M 106 19 L 116 9 L 126 19 M 111 9 L 121 9",
+          "M 70 24 L 84 24 L 84 30 L 70 30 Z",
+          "M 116 24 L 130 24 L 130 30 L 116 30 Z",
+          "M 8 42 L 14 42 M 186 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 53.3,
+            "r": 4.5
+          },
+          {
+            "cx": 100.0,
+            "r": 4.5
+          },
+          {
+            "cx": 146.7,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "wp-sbb-ee-3-3-ii",
+      "note": "Werte der ersten Bauserie. Die zweite Serie ist 9.510 mm lang."
+    },
+    {
+      "id": "ch-at-rail:ae-4-7",
+      "code": "ae-4-7",
+      "class": "SBB Ae 4/7",
+      "aliases": [
+        "Ae 4/7 10901 bis 11027"
+      ],
+      "name": "SBB Ae 4/7 – Schnellzuglokomotive mit Buchli-Antrieb",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "2'Do1'",
+      "lengthMm": 16760,
+      "vmaxKmh": 100,
+      "powerKw": 2300,
+      "weightTonnes": 118,
+      "builtFrom": 1927,
+      "builtTo": 1934,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.22,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.355,
+            "diameterMm": 1610,
+            "driven": true
+          },
+          {
+            "pos": 0.482,
+            "diameterMm": 1610,
+            "driven": true
+          },
+          {
+            "pos": 0.608,
+            "diameterMm": 1610,
+            "driven": true
+          },
+          {
+            "pos": 0.735,
+            "diameterMm": 1610,
+            "driven": true
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 950
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "DIAMOND"
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "SBB Ae 4/7 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.4,
+            "r": 4.1
+          },
+          {
+            "cx": 49.6,
+            "r": 4.1
+          },
+          {
+            "cx": 73.9,
+            "r": 6.9
+          },
+          {
+            "cx": 96.7,
+            "r": 6.9
+          },
+          {
+            "cx": 119.5,
+            "r": 6.9
+          },
+          {
+            "cx": 142.3,
+            "r": 6.9
+          },
+          {
+            "cx": 166.6,
+            "r": 4.1
+          }
+        ]
+      },
+      "src": "wp-sbb-ae-4-7",
+      "note": "127 Lokomotiven, je nach Bauserie 118 bis 123 t. Mindestens ein Raddurchmesser der Darstellung ist ein nicht belegter Zeichenwert."
+    },
+    {
+      "id": "ch-at-rail:rabde-12-12",
+      "code": "rabde-12-12",
+      "class": "SBB RABDe 12/12",
+      "aliases": [
+        "RABDe 510",
+        "Mirage"
+      ],
+      "name": "SBB RABDe 12/12 „Mirage“ – dreiteiliger Vorortstriebzug",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'+Bo'Bo'+Bo'Bo'",
+      "lengthMm": 73300,
+      "vmaxKmh": 125,
+      "powerKw": 2444,
+      "weightTonnes": 170,
+      "builtFrom": 1965,
+      "builtTo": 1967,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "widthMm": 2880,
+        "heightMm": 3910,
+        "frontSlope": 0.05,
+        "windows": [
+          [
+            0.049,
+            0.332
+          ],
+          [
+            0.359,
+            0.641
+          ],
+          [
+            0.668,
+            0.951
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.0364,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.0734,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.2812,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.3182,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.3731,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.4102,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.5898,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.6269,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.6818,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.7188,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.9266,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.9636,
+            "diameterMm": 850
+          }
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "pantographs": [
+          0.445
+        ],
+        "bogies": [
+          [
+            0.0274,
+            0.0823
+          ],
+          [
+            0.2723,
+            0.3272
+          ],
+          [
+            0.3642,
+            0.4191
+          ],
+          [
+            0.5809,
+            0.6358
+          ],
+          [
+            0.6728,
+            0.7277
+          ],
+          [
+            0.9177,
+            0.9726
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#8a2327",
+        "roof": "#888d92",
+        "chassis": "#2c3036",
+        "label": "SBB RABDe 12/12 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 45 L 20 23 Q 22 20 30 20 L 170 20 Q 178 20 180 23 L 182 45 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M17.0 26 H69.1 V33 H17.0 Z",
+          "M74.1 26 H125.9 V33 H74.1 Z",
+          "M130.9 26 H183.0 V33 H130.9 Z",
+          "M71.6 20 V44 M128.4 20 V44",
+          "M85.9 20 L93.9 15 L86.9 9"
+        ],
+        "wheels": [
+          {
+            "cx": 14.7,
+            "r": 1.8
+          },
+          {
+            "cx": 21.5,
+            "r": 1.8
+          },
+          {
+            "cx": 59.7,
+            "r": 1.8
+          },
+          {
+            "cx": 66.5,
+            "r": 1.8
+          },
+          {
+            "cx": 76.7,
+            "r": 1.8
+          },
+          {
+            "cx": 83.5,
+            "r": 1.8
+          },
+          {
+            "cx": 116.5,
+            "r": 1.8
+          },
+          {
+            "cx": 123.3,
+            "r": 1.8
+          },
+          {
+            "cx": 133.5,
+            "r": 1.8
+          },
+          {
+            "cx": 140.3,
+            "r": 1.8
+          },
+          {
+            "cx": 178.5,
+            "r": 1.8
+          },
+          {
+            "cx": 185.3,
+            "r": 1.8
+          }
+        ]
+      },
+      "src": "wp-sbb-rabde-12-12",
+      "note": "20 Züge, Leermasse und Stundenleistung."
+    },
+    {
+      "id": "ch-at-rail:rh-5045",
+      "code": "rh-5045",
+      "class": "ÖBB 5045 / 5145",
+      "aliases": [
+        "5145",
+        "Blauer Blitz"
+      ],
+      "name": "ÖBB 5045 und 5145 „Blauer Blitz“ – Schnelltriebwagen",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "B'2'",
+      "lengthMm": 21853,
+      "vmaxKmh": 115,
+      "powerKw": 397,
+      "weightTonnes": 47.3,
+      "builtFrom": 1952,
+      "builtTo": 1957,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "widthMm": 3008,
+        "heightMm": 4230,
+        "frontSlope": 0.21,
+        "splitHeight": 0.42,
+        "windows": [
+          [
+            0.16,
+            0.24
+          ],
+          [
+            0.29,
+            0.38
+          ],
+          [
+            0.42,
+            0.52
+          ]
+        ],
+        "louvres": [
+          [
+            0.58,
+            0.74
+          ],
+          [
+            0.78,
+            0.92
+          ]
+        ],
+        "bogies": [
+          [
+            0.16,
+            0.36
+          ],
+          [
+            0.7,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.188,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.332,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.728,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.872,
+            "diameterMm": 950
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2b3f66",
+        "roof": "#8c9298",
+        "chassis": "#2b2f36",
+        "label": "ÖBB 5045 / 5145 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 Q 16 25 46 21 L 184 21 L 184 44 Z",
+        "detailPaths": [
+          "M 36 27 Q 42 25 56 25 L 62 31 L 36 31 Z",
+          "M 76 28 L 172 28",
+          "M 11 42 L 16 42"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 4.5
+          },
+          {
+            "cx": 66,
+            "r": 4.5
+          },
+          {
+            "cx": 146,
+            "r": 4.5
+          },
+          {
+            "cx": 164,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "wp-obb-5045-5145",
+      "note": "Alle Werte gelten für den einzelnen Triebkopf."
     }
   ]
 }

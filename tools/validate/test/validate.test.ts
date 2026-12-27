@@ -3295,11 +3295,15 @@ test("DQ-28: every traction unit has a prototype unless it is a documented excep
     // Unbuilt design, fictional locomotives and a toy without a road number, see DQ-37
     "36161 36218 36702 37020 " +
     // Types without a usable source, an unbuilt design and unreadable numbers, see DQ-38
-    "36829 37023 37259 37596 39185 39192").split(" "));
+    "36829 37023 37259 37596 39185 39192 " +
+    // Undecided classes, a loco with unproven origin and generic steam locos, see DQ-43
+    "21760 21797 21798 21799 22010 22011 22012 50500 50501 51724 51725 51726 " +
+    "52333 52334 52335 52550").split(" "));
   // Unpowered intermediate cars of ICE 1 and RAm TEE follow with the coaches
   const cars = new Set("744202 744302 744502 7760013 7760014 12123 16941 15878 15941 12338 22784".split(" "));
   const seen = new Set<string>();
-  for (const name of ["h0-maerklin", "h0-roco", "h0-roco-ac", "h0-trix", "n-fleischmann", "n-minitrix", "n-piko"]) {
+  for (const name of ["h0-maerklin", "h0-piko", "h0-piko-ac", "h0-roco", "h0-roco-ac", "h0-trix",
+    "n-fleischmann", "n-minitrix", "n-piko"]) {
     for (const a of read("vehicles", name).articles) {
       const missing = !a.prototypeRef && (a.units ?? []).some((u: any) =>
         !u.prototypeRef && (u.kind !== "CAR") && u.traction !== "NONE");
@@ -3558,11 +3562,13 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
     "6660018 6660021 6660031 6660032 6660033 6660034 6660042 6660043 6660044 6660057 6660058 " +
     "6660061 6660068 6660071 6660073 6660077 6660096 6660107 6660120 6660123 6660127 6660128 " +
     "6660145 6660148 6660152 6660154 6660156 6660157 6660158 6660159 6660167 6660170 6660171 " +
-    "6660172 6660184 6660200 6660219").split(" "));
+    "6660172 6660184 6660200 6660219 " +
+    // Goods wagons of the Leipzig-Dresden railway in the Saxonia set, see DQ-43
+    "58105 58205").split(" "));
   const seen = new Set<string>();
   const used = new Set<string>();
   for (const [name, scale] of [["h0-roco", 87], ["h0-roco-ac", 87], ["n-piko", 160], ["h0-trix", 87], ["h0-maerklin", 87],
-    ["n-minitrix", 160], ["n-fleischmann", 160]] as const) {
+    ["h0-piko", 87], ["h0-piko-ac", 87], ["n-minitrix", 160], ["n-fleischmann", 160]] as const) {
     for (const a of read("vehicles", name).articles) {
       // Sets without a list of their wagons carry the category themselves
       for (const u of a.units ?? [{ kind: "CAR", ...a }]) {
@@ -3963,6 +3969,55 @@ test("the mute function has the same label in all vehicle catalogs", () => {
       }
   }
   assert.ok(count >= 303);
+});
+
+test("DQ-43: Piko H0 models match the documented size, railways and eras of their prototypes", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  const dc = read("vehicles", "h0-piko").articles, ac = read("vehicles", "h0-piko-ac").articles;
+  assert.deepEqual([dc.length, ac.length], [1047, 410]);
+  const byArticle = new Map<string, any>([...dc, ...ac].map((a: any) => [a.article, a]));
+  assert.equal(byArticle.size, 1457, "an article number belongs to one power system");
+  // Four-part sets of longer trains, the ICE 3 is described by its end car, and the shortened Railjet
+  const partial = new Set("51400 51401 51402 51403 51404 51406 57305 58131 58132 96720 96724".split(" "));
+  // Eras as printed in the catalog that the prototype did not reach, see DQ-43
+  const printed = new Set("52896 52897 52898 96724".split(" "));
+  const seen = new Set<string>(), seenEra = new Set<string>();
+  let conflicting = 0;
+  for (const a of byArticle.values()) {
+    let off = false;
+    const flagged = a.certainty === "CONFLICTING" || a.units.some((u: any) => u.certainty === "CONFLICTING");
+    for (const [ref, length] of [[a.prototypeRef, a.setLengthMm], ...a.units.map((u: any) => [u.prototypeRef, u.lengthMm])]) {
+      const p = prototypes.get(ref);
+      if (p?.lengthMm && length && Math.abs(length * 87 / p.lengthMm - 1) >= 0.03) off = true;
+    }
+    if (flagged) conflicting++;
+    if (partial.has(a.article)) seen.add(a.article);
+    // A printed length that contradicts the prototype is marked, and nothing else is
+    assert.equal(off, flagged || partial.has(a.article), a.id);
+    for (const u of a.units) {
+      const p = prototypes.get(u.prototypeRef ?? (u.kind === "CAR" ? undefined : a.prototypeRef));
+      if (!p) continue;
+      if (p.railways) for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+      if (p.eras) for (const e of u.eras ?? []) {
+        if (printed.has(a.article)) { assert.ok(!p.eras.includes(e), a.id); seenEra.add(a.article); }
+        else assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
+      }
+    }
+  }
+  assert.equal(conflicting, 82);
+  assert.deepEqual([seen.size, seenEra.size], [partial.size, printed.size]);
+  // Classes that look alike or share a number
+  for (const [n, id] of [["51470", "de-rail:e-94-5"], ["52924", "rail-plus:pkp-st44"], ["51364", "rail-plus:ns-1100-ursprung"],
+    ["96551", "rail-plus:sncb-28"], ["97500", "rail-plus:ns-1000"], ["97416", "rail-plus:bdz-44"], ["52584", "de-rail:v-180"]]) {
+    assert.equal(byArticle.get(n).units[0].prototypeRef, id, n);
+  }
+  assert.deepEqual(byArticle.get("58113").units.map((u: any) => u.prototypeRef),
+    ["de-rail:br-141", "passenger-cars:bn-719", "passenger-cars:abn-703", "passenger-cars:bdnrzf-740"]);
+  // Motor car, intermediate and control trailer of the "Blauer Blitz"
+  assert.deepEqual(byArticle.get("52070").units.map((u: any) => u.traction), ["DIESEL", "NONE", "NONE"]);
 });
 
 test("Fleischmann N function keys: switching direction and roles", () => {

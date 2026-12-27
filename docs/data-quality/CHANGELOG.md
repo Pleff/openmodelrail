@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-43 · 27.12.2026
+
+[Piko H0, Katalog 2026/2027](DQ-43.md). 1.457 Artikel in den neuen Katalogen `h0-piko` und `h0-piko-ac`: Lokomotiven, Triebwagen und Zugsets. 76 fehlende Vorbilder angelegt, bis auf 16 alle Artikel verknüpft. 9.508 Artikel, 8.185 mit Verweis, 986 Vorbilder.
+
 ## Funktionstasten Fleischmann N · 27.12.2026
 
 [Tasten geprüft und korrigiert](FLEISCHMANN-FUNKTIONSTASTEN.md). 3.520 Tasten mit den Funktionsblättern verglichen, keine falsche Tastennummer. Schaltrichtung bei 42 Tasten für das Spitzenlicht und zwei für den zweiten Dieselmotor ergänzt, „Lautlos“ einheitlich benannt (auch 147 Tasten bei Märklin, Trix und Minitrix), 966 fehlende Rollen eingetragen, sechs Tasten ergänzt und zwei Beschriftungen berichtigt.

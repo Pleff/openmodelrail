@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-43
+
+[DQ-43 abgeschlossen](DQ-43.md). Offen bleiben die [Restliste](DQ-43.md#restliste) mit neun Giruno-Sets ohne Länge, 16 Triebfahrzeugen ohne Vorbild und 37 Wagen in Sets, 82 [Längen mit Widerspruch](DQ-43.md#längen-mit-widerspruch), zweite Quellen für die 76 neuen Vorbilder und [einzelne Angaben](DQ-43.md#offene-angaben). Wagen und ältere Jahrgänge von Piko H0 sind noch nicht erfasst.
+
 ## DQ-42
 
 [DQ-42 abgeschlossen](DQ-42.md). Offen bleiben 30 Güterwagen-Vorbilder ohne belegte Länge, die Breite von fünf Flach- und Taschenwagen, der Drehzapfenabstand des Zacens 75 m³ und die [übrigen offenen Angaben](DQ-42.md#offene-angaben).

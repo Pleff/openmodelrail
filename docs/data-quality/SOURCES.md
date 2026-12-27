@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-43 · 27.12.2026
+
+[PIKO H0 Katalog 2026/2027](https://www.piko.de/KAT_PDF/2026/99506.pdf) vom 19.12.2025, dazu zwei Seiten im Webshop von Piko für fehlende Längen. Technische Daten der [76 neuen Vorbilder](DQ-43.md#neue-vorbilder) aus Wikipedia mit fester Version, je Vorbild verlinkt.
+
 ## DQ-42 · 27.12.2026
 
 Keine neuen Quellen. Die 36 Quellen in `freight-cars` sind erneut gelesen, nur die Händlerseite zum Z-5 war nicht abrufbar. Falns 182 und Talns 968 verweisen jetzt auf den Güterwagenkatalog 2011 von DB Schenker Rail, weil er die Maße enthält.

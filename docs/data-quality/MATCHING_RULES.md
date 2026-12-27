@@ -105,7 +105,7 @@ Ein neues Vorbild nur bei belegtem technischem oder sichtbarem Unterschied anleg
 
 ## DQ-28 · Roco H0
 
-Stromsystem, Decoder und Sound stehen im Prospekt in der Zeile der Artikelnummer. Wechselstrom gehört in `h0-roco-ac`, alles andere in `h0-roco`. Bei Vectron-Loks die Stromabnehmer zählen: vier bedeuten Mehrsystem, zwei eine Lok für ein Stromsystem. Welches, muss der Prospekt oder die Nummerngruppe belegen. [Regeln](DQ-28.md#regeln)
+Stromsystem, Decoder und Sound stehen im Prospekt in der Zeile der Artikelnummer. Wechselstrom gehört in `h0-roco-ac`, alles andere in `h0-roco`. Bei Piko gilt dasselbe mit `h0-piko-ac` und `h0-piko`. Bei Vectron-Loks die Stromabnehmer zählen: vier bedeuten Mehrsystem, zwei eine Lok für ein Stromsystem. Welches, muss der Prospekt oder die Nummerngruppe belegen. [Regeln](DQ-28.md#regeln)
 
 Eine Beleuchtung nur erfassen, wenn der Prospekt sie als Licht nennt. „Nachbildung des Maschinenraums“ ist keine Maschinenraumbeleuchtung. Fehlt eine Nummer im Verzeichnis und in der Preisliste, kommt sie in die [Restliste](DQ-29.md#restliste).
 

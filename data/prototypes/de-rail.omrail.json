@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.24.4",
+  "revision": "2026.12.24.5",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -1010,6 +1010,18 @@
       "title": "Wikipedia – Preußische T 13 (Bauart Union), Version 254054080",
       "date": "2026-12-24",
       "url": "https://de.wikipedia.org/w/index.php?oldid=254054080"
+    },
+    "wp-dr-baureihe-e-75": {
+      "type": "OTHER",
+      "title": "Wikipedia – DR-Baureihe E 75, Version 269394129",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=269394129"
+    },
+    "wp-schienenzeppelin": {
+      "type": "OTHER",
+      "title": "Wikipedia – Schienenzeppelin, Version 271884156",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271884156"
     }
   },
   "prototypes": [
@@ -3647,7 +3659,8 @@
       ],
       "railways": [
         "DB",
-        "DB AG"
+        "DB AG",
+        "Widmer Rail Services"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -3918,7 +3931,7 @@
         "Lokomotion",
         "RegioJet",
         "Siemens",
-        "Rail Force One",
+        "RAIL FORCE ONE",
         "Raillogix",
         "SBB Cargo International",
         "Mercitalia Rail",
@@ -5332,7 +5345,8 @@
         "DB",
         "DB AG",
         "NSB",
-        "Max Bögl"
+        "Max Bögl",
+        "SGL"
       ],
       "appearance": {
         "bodyStyle": "CENTER_CAB",
@@ -9353,7 +9367,8 @@
         "DB",
         "DR",
         "DB AG",
-        "ÖBB"
+        "ÖBB",
+        "CFL"
       ],
       "appearance": {
         "bodyStyle": "SHUNTER",
@@ -15354,7 +15369,8 @@
         "II"
       ],
       "railways": [
-        "DRG"
+        "DRG",
+        "DRB"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -15718,7 +15734,8 @@
       "eras": [
         "II",
         "III",
-        "IV"
+        "IV",
+        "VI"
       ],
       "railways": [
         "DRG",
@@ -21333,7 +21350,8 @@
       "railways": [
         "DB",
         "DB AG",
-        "DB Cargo"
+        "DB Cargo",
+        "DB BAHNBAU"
       ],
       "appearance": {
         "bodyStyle": "SHUNTER",
@@ -32334,7 +32352,8 @@
       "railways": [
         "DRG",
         "DB",
-        "DB Museum"
+        "DB Museum",
+        "DRB"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -34287,6 +34306,226 @@
       },
       "src": "wp-dr-v-140-001",
       "note": "Einzelstück von Krauss-Maffei, Antrieb über Blindwelle und Treibstangen. 1953 ausgemustert, steht in der Lokwelt Freilassing."
+    },
+    {
+      "id": "de-rail:e-75",
+      "code": "e-75",
+      "class": "E 75 / BR 175",
+      "aliases": [
+        "E 75 01 bis 12",
+        "E 75 51 bis 69",
+        "BR 175 (DB)"
+      ],
+      "name": "Elektrolokomotive E 75 für den gemischten Dienst, spätere DB 175",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "1'BB1'",
+      "lengthMm": 15380,
+      "vmaxKmh": 70,
+      "powerKw": 1880,
+      "weightTonnes": 106.2,
+      "builtFrom": 1927,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "VI"
+      ],
+      "railways": [
+        "DRG",
+        "DRB",
+        "DB",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "widthMm": 3050,
+        "heightMm": 3950,
+        "frontSlope": 0.03,
+        "pantographs": [
+          0.27,
+          0.73
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.07,
+            0.12
+          ],
+          [
+            0.88,
+            0.93
+          ]
+        ],
+        "louvres": [
+          [
+            0.2,
+            0.32
+          ],
+          [
+            0.38,
+            0.5
+          ],
+          [
+            0.54,
+            0.66
+          ],
+          [
+            0.7,
+            0.8
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1359,
+            "diameterMm": 1000
+          },
+          {
+            "driven": true,
+            "pos": 0.2809,
+            "diameterMm": 1400
+          },
+          {
+            "driven": true,
+            "pos": 0.4122,
+            "diameterMm": 1400
+          },
+          {
+            "driven": true,
+            "pos": 0.5878,
+            "diameterMm": 1400
+          },
+          {
+            "driven": true,
+            "pos": 0.7191,
+            "diameterMm": 1400
+          },
+          {
+            "pos": 0.8641,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f4a3c",
+        "roof": "#80858a",
+        "chassis": "#2a2e34",
+        "label": "E 75 / BR 175 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 16 21 L 184 21 L 184 44 Z",
+        "detailPaths": [
+          "M 44 21 L 56 10 L 68 21 M 50 10 L 62 10",
+          "M 132 21 L 144 10 L 156 21 M 138 10 L 150 10",
+          "M 24 26 L 40 26 L 40 32 L 24 32 Z",
+          "M 160 26 L 176 26 L 176 32 L 160 32 Z",
+          "M 52 29 L 148 29",
+          "M 10 42 L 16 42 M 184 42 L 190 42"
+        ],
+        "wheels": [
+          {
+            "cx": 33.0,
+            "r": 4.3
+          },
+          {
+            "cx": 59.7,
+            "r": 6.0
+          },
+          {
+            "cx": 83.8,
+            "r": 6.0
+          },
+          {
+            "cx": 116.2,
+            "r": 6.0
+          },
+          {
+            "cx": 140.3,
+            "r": 6.0
+          },
+          {
+            "cx": 167.0,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-e-75",
+      "note": "31 Lokomotiven, Stundenleistung. Einteiliger Rahmen, elektrisch weitgehend gleich mit der E 77. Die E 75 59 steht mit der Nummer E 75 09 im DB Museum. Die Lage der Treibräder ist ein Zeichenwert."
+    },
+    {
+      "id": "de-rail:schienenzeppelin",
+      "code": "schienenzeppelin",
+      "class": "Schienenzeppelin",
+      "aliases": [
+        "Flugbahn-Wagen"
+      ],
+      "name": "Schienenzeppelin – Propellertriebwagen von Franz Kruckenberg",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "1'1'a",
+      "lengthMm": 25850,
+      "vmaxKmh": 230,
+      "powerKw": 368,
+      "weightTonnes": 20.3,
+      "builtFrom": 1930,
+      "builtTo": 1930,
+      "eras": [
+        "II"
+      ],
+      "railways": [
+        "DRG"
+      ],
+      "appearance": {
+        "bodyStyle": "RAILBUS",
+        "windows": [
+          [
+            0.08,
+            0.92
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1209,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8791,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c9cdd1",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "label": "Schienenzeppelin · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 28 45 Q 26 24 44 21 L 156 21 Q 174 24 172 45 Z",
+        "detailPaths": [
+          "M 38 27 L 54 27 L 54 34 L 38 34 Z",
+          "M 60 27 L 76 27 L 76 34 L 60 34 Z",
+          "M 82 27 L 98 27 L 98 34 L 82 34 Z",
+          "M 104 27 L 120 27 L 120 34 L 104 34 Z",
+          "M 126 27 L 142 27 L 142 34 L 126 34 Z",
+          "M 148 27 L 162 27 L 162 34 L 148 34 Z",
+          "M 22 43 L 28 43 M 172 43 L 178 43"
+        ],
+        "wheels": [
+          {
+            "cx": 30.2,
+            "r": 2.9
+          },
+          {
+            "cx": 169.8,
+            "r": 2.9
+          }
+        ]
+      },
+      "src": "wp-schienenzeppelin",
+      "note": "Einzelstück mit Heckpropeller und Flugmotor, Achsstand 19.600 mm, Leermasse. Das Format kennt für Verbrennungsmotoren nur die Angabe Diesel. 1932 auf Achsantrieb mit vorderem Drehgestell umgebaut, 1934 mit Dieselmotor. Der Propeller ist in der schematischen Darstellung nicht ausgebildet."
     }
   ]
 }

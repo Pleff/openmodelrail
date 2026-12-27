@@ -1,6 +1,7 @@
 """Liest gespeicherte deutsche Produktseiten von trix.de samt Tabelle der Digitalfunktionen.
 
-Die Reihenfolge der Tabellenzeilen entspricht den Tasten ab F0. Seiten vorher einzeln und mit
+Die Tabelle nennt keine Tastennummern und lässt Lücken weg. Die Nummern stehen nur in der
+Betriebsanleitung (siehe DQ-37). Seiten vorher einzeln und mit
 mindestens zwei Sekunden Abstand laden (robots.txt), Dateiname <Artikelnummer>.html.
 
 Aufruf: python trix_de.py <Ordner mit HTML-Seiten> <Ausgabe.json>

@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.24.4",
+  "revision": "2026.12.24.5",
   "kind": "prototype-catalog",
   "id": "rail-plus",
   "name": "Baureihen aus den Fahrzeugkatalogen – Ergänzungen",
@@ -907,6 +907,12 @@
       "title": "Wikipedia – Union Pacific FEF series, Version 1392167450",
       "date": "2026-12-24",
       "url": "https://en.wikipedia.org/w/index.php?oldid=1392167450"
+    },
+    "wp-vossloh-de-18": {
+      "type": "OTHER",
+      "title": "Wikipedia – Vossloh DE 18, Version 270597133",
+      "date": "2026-12-24",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=270597133"
     }
   },
   "prototypes": [
@@ -2586,7 +2592,7 @@
       "note": "180 km/h technisch, im Betrieb 140 km/h.",
       "railways": [
         "NS",
-        "Rail Force One",
+        "RAIL FORCE ONE",
         "DB AG",
         "RAILLOGIX",
         "Railexperts",
@@ -5725,7 +5731,8 @@
         "VI"
       ],
       "railways": [
-        "ČSD"
+        "ČSD",
+        "ŽSR"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -8158,7 +8165,7 @@
       ],
       "railways": [
         "NS",
-        "Rail Force One",
+        "RAIL FORCE ONE",
         "VolkerRail"
       ],
       "appearance": {
@@ -11015,7 +11022,7 @@
         "III"
       ],
       "railways": [
-        "Western Maryland"
+        "WM"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -11147,7 +11154,7 @@
       ],
       "railways": [
         "ELP",
-        "Rail Force One",
+        "RAIL FORCE ONE",
         "LEONHARD WEISS"
       ],
       "appearance": {
@@ -19524,7 +19531,8 @@
         "B&O",
         "NYC",
         "UP",
-        "PRR"
+        "PRR",
+        "ATSF"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -21692,6 +21700,116 @@
       },
       "src": "wp-en-union-pacific-fef-series",
       "note": "Zehn Lokomotiven, dritte Lieferung der 45 Lokomotiven der Klasse 800, seit 1946 mit Ölfeuerung. Länge und Dienstmasse aus 114 Fuß 2 5/8 Zoll und 486.340 lb umgerechnet. Die 844 wurde nie ausgemustert. Lauf- und Schleppraddurchmesser der Darstellung sind nicht belegte Zeichenwerte."
+    },
+    {
+      "id": "rail-plus:de-18",
+      "code": "de-18",
+      "class": "Vossloh DE 18",
+      "aliases": [
+        "DE 18",
+        "BR 4185"
+      ],
+      "name": "Vossloh DE 18 – dieselelektrische Mittelführerstandslokomotive",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 17000,
+      "vmaxKmh": 120,
+      "powerKw": 1800,
+      "builtFrom": 2010,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "CFL Cargo",
+        "WLE",
+        "Akiem",
+        "Europorte",
+        "LEONHARD WEISS"
+      ],
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 3080,
+        "heightMm": 4310,
+        "windows": [
+          [
+            0.38,
+            0.52
+          ]
+        ],
+        "louvres": [
+          [
+            0.09,
+            0.31
+          ],
+          [
+            0.61,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1912,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3324,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.6676,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.8088,
+            "diameterMm": 1000
+          }
+        ],
+        "bogies": [
+          [
+            0.1559,
+            0.3676
+          ],
+          [
+            0.6324,
+            0.8441
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#c9a227",
+        "roof": "#7f848a",
+        "chassis": "#2b2f35",
+        "label": "Vossloh DE 18 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 26 44 L 26 30 L 96 30 L 96 15 L 132 15 L 132 30 L 174 30 L 174 44 Z",
+        "detailPaths": [
+          "M 102 20 L 126 20 L 126 29 L 102 29 Z",
+          "M 20 42 L 26 42 M 174 42 L 180 42"
+        ],
+        "wheels": [
+          {
+            "cx": 43.2,
+            "r": 4.3
+          },
+          {
+            "cx": 69.2,
+            "r": 4.3
+          },
+          {
+            "cx": 130.8,
+            "r": 4.3
+          },
+          {
+            "cx": 156.8,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-vossloh-de-18",
+      "note": "Je nach Ausrüstung 80 oder 90 t. Leistung am Dieselmotor. Die dieselhydraulische G 18 ist nicht gemeint."
     }
   ],
   "note": "Die Darstellungen sind schematisch. Radmaße, Positionen, Proportionen und Grundfarben in appearance, silhouette und livery sind teilweise aus verwandten Bauarten abgeleitet. Technische Maße nur anhand der jeweiligen Vorbildquelle verwenden."

@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-37
+
+[DQ-37 abgeschlossen](DQ-37.md). Offen bleiben die [Restliste](DQ-37.md#restliste) mit 418 Güter- und Bahndienstwagen ohne Vorbild, neun Triebfahrzeuge ohne Vorbild, die ungeklärten [Längen](DQ-37.md#längen-mit-abweichung) der 30111, 30130, 30131, 38350, 39435, 39436, 39438 und 46027, sieben [nicht prüfbare Tastenlisten](DQ-37.md#berichtigung-der-funktionstasten) bei Minitrix, zweite Quellen für die 19 neuen Vorbilder und [einzelne Angaben](DQ-37.md#offene-angaben).
+
 ## DQ-36
 
 [DQ-36 abgeschlossen](DQ-36.md). Offen bleiben die [Restliste](DQ-36.md#restliste) mit 80 Artikeln, in denen Güter- oder Sonderwagen kein Vorbild haben, fünf Triebfahrzeuge ohne vollständige Zuordnung, die ungeklärten [Längen](DQ-36.md#längen-mit-abweichung) der 25350, 22403 und 25435, zweite Quellen für die 83 neuen Vorbilder und [einzelne Angaben](DQ-36.md#offene-angaben) wie Betriebsnummern.
@@ -132,7 +136,7 @@ Mehrere Bahnen stehen im Bestand in zwei Schreibweisen: Raillogix, RegioJet, Vol
 
 Weitere Punkte:
 
-- **37602.** Der Artikel ist eine Doppeltraktion mit zwei Loks der Reihe 55, enthält aber nur eine Einheit.
+- **37602.** In [DQ-37](DQ-37.md#änderungen-am-bestand) erledigt, der Artikel enthält jetzt beide Loks.
 - **7160017 und 7170017.** Die Nummer 055 635-7 deutet auf eine G 8, der Katalogtext beschreibt die G 8.1. Der Verweis folgt dem Katalog.
 - **12471.** Die Achsfolge der G 1206 lautet in der Vorbildquelle B'B', im Trix-Text Bo'Bo'.
 - **7160035 und 7170035.** Die 60 km/h stammen aus der Quelle vmax-baureihe und sind für die T 13 nicht belegt.

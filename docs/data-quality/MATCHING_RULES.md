@@ -67,6 +67,10 @@ Nur eindeutige Gesamtbezeichnungen zuordnen. Geräusche von mechanischen Funktio
 
 Die Artikelnummer am Titelblatt und die Protokollspalte prüfen. Unbelegte Zeilen überspringen, spätere Tasten nicht nach vorne verschieben. Bereiche auflösen und Kombinationen als Bedingungen behandeln. Bei mehreren Decodern die betroffene Einheit anhand der Anleitung kennzeichnen. [Beispiele und Ausnahmen](DQ-DIGITAL-02.md)
 
+## DQ-37 · Tasten nur aus der Betriebsanleitung
+
+Die Funktionstabelle auf den Produktseiten von Märklin und Trix hat keine Tastennummern und lässt Lücken weg. Ihre Zeilen nie als F0, F1, F2 zählen. Ohne lesbare Anleitung bleibt die Tastenliste leer. Bezeichnung und Rolle folgen der Anleitung, die Produktseite ergänzt nur gleichbedeutende Angaben wie die Traktionsart beim Fahrgeräusch. [Berichtigung](DQ-37.md#berichtigung-der-funktionstasten)
+
 ## DQ-15 · Baureihe 44
 
 Bei DB 043 und 044 die führende Null erhalten. 043 bezeichnet die ölgefeuerte 44, 044 die Kohleausführung. 44.0 bei der DR getrennt behandeln. Vor der Umzeichnung die Feuerung am konkreten Betriebszustand prüfen. Tenderform und Windleitbleche können auch beim selben Betreiber abweichen. [Artikelbeispiele](DQ-15.md#artikelbelege)

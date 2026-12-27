@@ -3291,7 +3291,9 @@ test("DQ-28: every traction unit has a prototype unless it is a documented excep
   const open = new Set(("7500075 7510075 5560001 5570001 737110 737190 36873 39966 37809 39544 39546 " +
     "721015 796804 796805 796884 796885 7370020 7370021 7370040 740004 740074 " +
     // Design study, fictional liveries and an unreadable number, see DQ-36
-    "22061 22235 22380 25492").split(" "));
+    "22061 22235 22380 25492 " +
+    // Unbuilt design, fictional locomotives and a toy without a road number, see DQ-37
+    "36161 36218 36702 37020").split(" "));
   // Unpowered intermediate cars of ICE 1 and RAm TEE follow with the coaches
   const cars = new Set("744202 744302 744502 7760013 7760014 12123 16941 15878 15941 12338 22784".split(" "));
   const seen = new Set<string>();
@@ -3477,7 +3479,7 @@ test("turnout-drive and reverse-loop schema and semantic cross-checks", () => {
   assert.deepEqual(validateDocumentSchema(ajv, rlDoc, "rl.omrail.json"), []);
 });
 
-test("DQ-33: every Roco, Piko and Trix freight wagon has a prototype unless it is a documented exception", () => {
+test("DQ-33: every freight wagon of Roco, Piko, Trix and Maerklin has a prototype unless it is a documented exception", () => {
   const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
   const prototypes = new Map<string, any>(read("prototypes", "freight-cars").prototypes.map((p: any) => [p.id, p]));
@@ -3500,11 +3502,26 @@ test("DQ-33: every Roco, Piko and Trix freight wagon has a prototype unless it i
     "24092 24093 24094 24104 24112 24113 24114 24116 24120 24121 24122 24126 24129 24134 24135 " +
     "24137 24145 24148 24150 24161 24162 24169 24170 24173 24178 24205 24212 24213 24221 24243 " +
     "24244 24316 24364 24367 24428 24429 24431 24547 24554 24555 24570 24575 24713 24714 24715 " +
-    "24718 24720 24721 24722 24723 24726 24813 24814 24816 24819 24821 24822 24826 24903 24911 " +
-    "24914 24915 24922 24966 24991").split(" "));
+    "24718 24720 24721 24722 24726 24813 24814 24816 24819 24821 24822 24826 24903 24911 24914 " +
+    "24915 24922 24966 24991 " +
+    // Maerklin H0, see DQ-37
+    "26077 26614 26621 26833 37869 39935 39973 44126 44218 44219 44221 44222 44223 44224 44225 " +
+    "44226 44227 44234 44251 44252 44253 44254 44292 44293 44295 44296 44297 44404 44506 44752 " +
+    "44825 44827 44828 44829 44830 44831 44832 44952 45028 45029 45030 45031 45033 45040 45041 " +
+    "45080 45600 45665 45666 45667 45707 45712 45713 45900 45901 45902 45903 45904 45905 45906 " +
+    "45907 45908 45909 45910 46015 46018 46058 46067 46102 46146 46173 46210 46213 46221 46230 " +
+    "46231 46268 46269 46270 46278 46279 46306 46309 46336 46345 46346 46350 46351 46358 46394 " +
+    "46398 46405 46407 46432 46456 46463 46464 46465 46467 46468 46469 46472 46479 46485 46486 " +
+    "46491 46502 46530 46537 46538 46539 46545 46564 46567 46568 46575 46628 46632 46719 46720 " +
+    "46755 46805 46876 46890 46915 46930 47111 47119 47120 47159 47162 47226 47327 47349 47365 " +
+    "47370 47401 47407 47409 47430 47431 47432 47438 47439 47461 47568 47569 47621 47623 47624 " +
+    "47625 47626 47680 47690 47918 47946 48055 48063 48065 48122 48126 48165 48166 48170 48171 " +
+    "48174 48176 48190 48263 48264 48344 48422 48425 48426 48433 48458 48459 48460 48480 48487 " +
+    "48518 48519 48520 48523 48526 48659 48818 48834 48837 48842 48880 48882 48883 48884 48900 " +
+    "48939 48955 49570 49571 49954 49966 49970").split(" "));
   const seen = new Set<string>();
   const used = new Set<string>();
-  for (const [name, scale] of [["h0-roco", 87], ["h0-roco-ac", 87], ["n-piko", 160], ["h0-trix", 87]] as const) {
+  for (const [name, scale] of [["h0-roco", 87], ["h0-roco-ac", 87], ["n-piko", 160], ["h0-trix", 87], ["h0-maerklin", 87]] as const) {
     for (const a of read("vehicles", name).articles) {
       for (const u of a.units ?? []) {
         // Goods train brake vans count as baggage cars
@@ -3604,4 +3621,66 @@ test("DQ-36: Trix H0 models match the documented size, railways and eras of thei
   for (const [n, id] of [["37946", "rail-plus:sj-t44"], ["39913", "rail-plus:up-challenger-oel"], ["39958", "de-rail:br-724-003"]]) {
     assert.equal(maerklin.find((a: any) => a.article === n).units[0].prototypeRef, id, n);
   }
+});
+
+test("DQ-37: Maerklin H0 models match the documented size, railways and eras of their prototypes", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  const catalog = read("vehicles", "h0-maerklin");
+  const byArticle = new Map<string, any>(catalog.articles.map((a: any) => [a.article, a]));
+  assert.equal(catalog.articles.length, 1152);
+  // Shortened trains and model lengths that differ by 3 % or more, see DQ-37
+  const off = new Set(("30111 30130 30131 36340 36348 37015 37016 37018 37117 37119 37300 37304 37340 37347 37351 " +
+    "37423 37754 37775 37776 37875 38015 38350 38462 38463 39030 39082 39101 39435 39436 39438 " +
+    "39705 39714 39716 39718 39810 39811 39812 44500 46027 46238 46239 46370 46371 46373 47302 " +
+    "47412 48423 48424").split(" "));
+  // Fictional liveries that name a railway the type never belonged to
+  const fictional = new Set("36025 36647 37149 37217 39904 47811 48345 48423 48424".split(" "));
+  const seen = new Set<string>();
+  for (const a of catalog.articles) {
+    for (const u of a.units) {
+      const p = prototypes.get(u.prototypeRef);
+      if (!p) continue;
+      if (u.lengthMm && p.lengthMm && Math.abs(u.lengthMm * 87 / p.lengthMm - 1) >= 0.03) {
+        assert.ok(off.has(a.article), `${a.article} ${u.lengthMm} mm / ${p.id}`);
+        seen.add(a.article);
+      }
+      for (const r of u.railways ?? []) {
+        if (!p.railways || p.railways.includes(r)) continue;
+        assert.ok(fictional.has(a.article), `${a.article} ${r} / ${p.id}`);
+        seen.add(a.article);
+      }
+      if (p.eras) for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.article} ${e} / ${p.id}`);
+    }
+  }
+  assert.deepEqual([...off, ...fictional].filter(n => !seen.has(n)), []);
+  // These sets hold twice as many wagons as their Trix counterparts
+  assert.deepEqual(["46210", "46230"].map(n => byArticle.get(n).units.length), [24, 12]);
+  // Double traction set: only one of the two locomotives has a decoder
+  const pair = byArticle.get("37602");
+  assert.equal(pair.setLengthMm, 450);
+  assert.deepEqual(pair.units.map((u: any) => [u.lengthMm, u.digital?.decoder]), [[225, "INSTALLED"], [225, undefined]]);
+});
+
+test("DQ-37: function keys follow the manual, not the row of the product page", () => {
+  const read = (name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", "vehicles", name + ".omrail.json"), "utf8")).articles;
+  for (const name of ["h0-maerklin", "h0-trix"]) {
+    for (const a of read(name)) {
+      for (const u of a.units ?? []) {
+        const functions: { key: number }[] | undefined = u.digital?.functions;
+        if (!functions) continue;
+        assert.ok(a.manualUrl, `${a.id} has function keys without a manual`);
+        const keys = functions.map(f => f.key);
+        assert.equal(new Set(keys).size, keys.length, `${a.id} assigns a key twice`);
+      }
+    }
+  }
+  const keys = (name: string, article: string) => read(name).find((a: any) => a.article === article)
+    .units.find((u: any) => u.digital?.functions).digital.functions.map((f: any) => f.key);
+  assert.deepEqual(keys("h0-trix", "22176"), [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+  assert.deepEqual(keys("n-minitrix", "16297"), [0, 1, 2, 3, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15]);
+  assert.deepEqual(keys("h0-maerklin", "36353"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15]);
 });

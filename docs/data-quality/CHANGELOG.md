@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-37 · 24.12.2026
+
+[Märklin H0, Neuheiten 2021 bis 2026](DQ-37.md). 429 Artikel im Katalog `h0-maerklin` ergänzt, 19 fehlende Vorbilder angelegt, 552 der 561 Artikel mit Triebfahrzeug und 397 der 815 Güter- und Bahndienstwagen von Märklin verknüpft. Funktionstasten bei Trix H0 und Minitrix nach den Betriebsanleitungen berichtigt, sie waren in DQ-27 und DQ-36 falsch gezählt. 7.161 Artikel, 4.648 mit Verweis, 638 Vorbilder.
+
 ## DQ-36 · 24.12.2026
 
 [Trix H0, Produktdatenbank](DQ-36.md). 881 Artikel im neuen Katalog `h0-trix`, 83 fehlende Vorbilder angelegt, 565 der 569 Artikel mit Triebfahrzeug und 97 der 164 Güterwagen verknüpft. Die BR 92 hatte falsche Maße und ist berichtigt, die NSB Di 7 geht in der SJ T44 auf, drei Märklin-Artikel zeigen auf genauere Vorbilder. 6.732 Artikel, 4.178 mit Verweis, 619 Vorbilder.

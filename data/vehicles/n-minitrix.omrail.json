@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.23.5",
+  "revision": "2026.12.24.1",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -498,13 +498,13 @@
               },
               {
                 "key": 3,
-                "label": "Glocke",
-                "role": "BELL"
+                "label": "Wasserpumpe",
+                "role": "OTHER"
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -535,6 +535,11 @@
                 "key": 10,
                 "label": "Rost rütteln",
                 "role": "GRATE_SHAKING"
+              },
+              {
+                "key": 11,
+                "label": "Injektor",
+                "role": "INJECTOR"
               }
             ]
           }
@@ -580,8 +585,13 @@
               },
               {
                 "key": 1,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Rangierlicht Doppel A",
+                "role": "SHUNTING_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               }
             ]
           },
@@ -777,8 +787,23 @@
               },
               {
                 "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
                 "label": "Rangierpfiff",
                 "role": "WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Kuppelgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 8,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           }
@@ -854,7 +879,7 @@
               },
               {
                 "key": 1,
-                "label": "Fahrgeräusch",
+                "label": "Betriebsgeräusch",
                 "role": "SOUND_MASTER"
               },
               {
@@ -868,8 +893,8 @@
                 "role": "AIR_PUMP"
               },
               {
-                "key": 4,
-                "label": "Lokpfiff",
+                "key": 5,
+                "label": "Rangierpfiff",
                 "role": "WHISTLE"
               }
             ]
@@ -961,8 +986,8 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -970,42 +995,42 @@
                 "role": "BRAKE_SQUEAL"
               },
               {
-                "key": 6,
+                "key": 8,
                 "label": "Rangierpfiff",
                 "role": "WHISTLE"
               },
               {
-                "key": 7,
+                "key": 9,
                 "label": "Luftpumpe",
                 "role": "AIR_PUMP"
               },
               {
-                "key": 8,
-                "label": "Dampf/Druckluft ablassen",
-                "role": "PRESSURE_RELEASE"
+                "key": 10,
+                "label": "Dampf ablassen",
+                "role": "STEAM_RELEASE"
               },
               {
-                "key": 9,
+                "key": 11,
                 "label": "Kohleschaufeln",
                 "role": "COAL_SHOVELING"
               },
               {
-                "key": 10,
+                "key": 12,
                 "label": "Rost rütteln",
                 "role": "GRATE_SHAKING"
               },
               {
-                "key": 11,
+                "key": 13,
                 "label": "Bahnhofsansage",
                 "role": "STATION_ANNOUNCEMENT"
               },
               {
-                "key": 12,
+                "key": 14,
                 "label": "Schaffnerpfiff",
                 "role": "CONDUCTOR_WHISTLE"
               },
               {
-                "key": 13,
+                "key": 15,
                 "label": "Türenschließen",
                 "role": "DOOR_CLOSE"
               }
@@ -1840,24 +1865,24 @@
                 "role": "HEADLIGHT"
               },
               {
-                "key": 1,
+                "key": 2,
                 "label": "Fahrgeräusch Dampflok",
                 "role": "SOUND_MASTER"
               },
               {
-                "key": 2,
+                "key": 3,
                 "label": "Lokpfiff",
                 "role": "WHISTLE"
               },
               {
-                "key": 3,
+                "key": 4,
                 "label": "Luftpumpe",
                 "role": "AIR_PUMP"
               },
               {
-                "key": 4,
-                "label": "Lokpfiff",
-                "role": "WHISTLE"
+                "key": 5,
+                "label": "Kohleschaufeln",
+                "role": "COAL_SHOVELING"
               }
             ]
           },
@@ -2183,8 +2208,8 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -2215,6 +2240,11 @@
                 "key": 10,
                 "label": "Rost rütteln",
                 "role": "GRATE_SHAKING"
+              },
+              {
+                "key": 11,
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
               }
             ]
           }
@@ -2384,6 +2414,16 @@
                 "key": 4,
                 "label": "Rangierpfiff",
                 "role": "WHISTLE"
+              },
+              {
+                "key": 5,
+                "label": "Kuppelgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 8,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           }
@@ -2458,8 +2498,8 @@
               },
               {
                 "key": 1,
-                "label": "Rangierlicht (Doppel-A)",
-                "role": "SHUNTING_LIGHT"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 2,
@@ -2473,17 +2513,17 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Lokpfiff",
+                "role": "WHISTLE"
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -2493,13 +2533,18 @@
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 9,
                 "label": "Bremsenquietschen aus",
                 "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "Ankuppelgeräusch",
+                "role": "COUPLING_SOUND"
               }
             ]
           }
@@ -2586,8 +2631,8 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -2621,13 +2666,13 @@
               },
               {
                 "key": 11,
-                "label": "Kohleschaufeln",
+                "label": "Kohleschaufeln mit Feuerschein",
                 "role": "COAL_SHOVELING"
               },
               {
                 "key": 12,
-                "label": "Rost rütteln",
-                "role": "GRATE_SHAKING"
+                "label": "Türenschließen",
+                "role": "DOOR_CLOSE"
               },
               {
                 "key": 13,
@@ -2641,8 +2686,8 @@
               },
               {
                 "key": 15,
-                "label": "Türenschließen",
-                "role": "DOOR_CLOSE"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -2897,8 +2942,8 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -2922,13 +2967,13 @@
               },
               {
                 "key": 9,
-                "label": "Luftpumpe",
-                "role": "AIR_PUMP"
+                "label": "Kompressor",
+                "role": "COMPRESSOR"
               },
               {
                 "key": 10,
-                "label": "Dampf/Druckluft ablassen",
-                "role": "PRESSURE_RELEASE"
+                "label": "Dampf ablassen",
+                "role": "STEAM_RELEASE"
               },
               {
                 "key": 11,
@@ -2937,8 +2982,8 @@
               },
               {
                 "key": 12,
-                "label": "Rost rütteln",
-                "role": "GRATE_SHAKING"
+                "label": "Türenschließen",
+                "role": "DOOR_CLOSE"
               },
               {
                 "key": 13,
@@ -2952,8 +2997,8 @@
               },
               {
                 "key": 15,
-                "label": "Türenschließen",
-                "role": "DOOR_CLOSE"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -3932,38 +3977,63 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
-                "label": "Bremsenquietschen aus",
-                "role": "BRAKE_SQUEAL"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 6,
-                "label": "Dampf ablassen",
-                "role": "STEAM_RELEASE"
-              },
-              {
-                "key": 7,
                 "label": "Feuerbüchsenflackern",
                 "role": "FIREBOX_FLICKER"
               },
               {
+                "key": 7,
+                "label": "Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
                 "key": 8,
-                "label": "Kohleschaufeln",
-                "role": "COAL_SHOVELING"
+                "label": "Luftpumpe",
+                "role": "AIR_PUMP"
               },
               {
                 "key": 9,
+                "label": "Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 10,
+                "label": "Kohleschaufeln mit Feuerschein",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 11,
                 "label": "Rost rütteln",
                 "role": "GRATE_SHAKING"
               },
               {
-                "key": 10,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "key": 12,
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 13,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 14,
+                "label": "Türenschließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 15,
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
               }
             ]
           },
@@ -4046,8 +4116,8 @@
               },
               {
                 "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Signalhorn",
+                "role": "HORN"
               },
               {
                 "key": 2,
@@ -4056,13 +4126,13 @@
               },
               {
                 "key": 3,
-                "label": "Signalhorn hoch",
+                "label": "Signalhorn kurz",
                 "role": "HORN"
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -4071,33 +4141,53 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Signalhorn tief",
-                "role": "HORN"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 9,
-                "label": "Heizdiesel",
-                "role": "HEATING_DIESEL"
+                "label": "Druckluft ablassen",
+                "role": "AIR_RELEASE"
               },
               {
                 "key": 10,
-                "label": "Kompressor",
-                "role": "COMPRESSOR"
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
               },
               {
                 "key": 11,
-                "label": "Schaffnerpfiff",
-                "role": "CONDUCTOR_WHISTLE"
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 12,
+                "label": "Türenschließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 13,
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 14,
+                "label": "Zugfunk",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 15,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -4518,19 +4608,29 @@
                 "role": "CAB_LIGHT"
               },
               {
-                "key": 2,
-                "label": "Spitzenlicht hinten aus",
-                "role": "HEADLIGHT"
-              },
-              {
-                "key": 3,
-                "label": "Spitzenlicht vorn aus",
-                "role": "HEADLIGHT"
-              },
-              {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Telex-Kupplung hinten",
+                "role": "COUPLER"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Telex-Kupplung vorne",
+                "role": "COUPLER"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
+                "role": "HEADLIGHT"
               }
             ]
           }
@@ -5613,8 +5713,8 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -6278,13 +6378,23 @@
               },
               {
                 "key": 1,
-                "label": "Spitzenlicht",
-                "role": "HEADLIGHT"
+                "label": "Rangierlicht",
+                "role": "SHUNTING_LIGHT"
               },
               {
                 "key": 2,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Spitzenlicht hinten aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Spitzenlicht vorn aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               }
             ]
           }
@@ -6344,8 +6454,8 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               }
             ]
           }
@@ -6906,13 +7016,13 @@
               },
               {
                 "key": 3,
-                "label": "Signalhorn hoch",
+                "label": "Signalhorn",
                 "role": "HORN"
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -6921,17 +7031,17 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Signalhorn tief",
+                "label": "Signalhorn",
                 "role": "HORN"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -7046,13 +7156,13 @@
               },
               {
                 "key": 3,
-                "label": "Signalhorn hoch",
+                "label": "Signalhorn",
                 "role": "HORN"
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -7061,17 +7171,17 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Signalhorn tief",
+                "label": "Signalhorn",
                 "role": "HORN"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -7976,23 +8086,23 @@
               },
               {
                 "key": 1,
-                "label": "Signalhorn hoch",
+                "label": "Signalhorn",
                 "role": "HORN"
               },
               {
                 "key": 2,
-                "label": "Spitzenlicht hinten aus",
-                "role": "HEADLIGHT"
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Spitzenlicht vorn aus",
-                "role": "HEADLIGHT"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -8006,8 +8116,8 @@
               },
               {
                 "key": 7,
-                "label": "Signalhorn tief",
-                "role": "HORN"
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
               },
               {
                 "key": 8,
@@ -8021,13 +8131,33 @@
               },
               {
                 "key": 10,
-                "label": "Schienenstöße",
-                "role": "RAIL_JOINT_SOUND"
+                "label": "Sanden",
+                "role": "SANDING"
               },
               {
                 "key": 11,
-                "label": "Schaffnerpfiff",
-                "role": "CONDUCTOR_WHISTLE"
+                "label": "Signalhorn kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 12,
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 13,
+                "label": "Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 14,
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 15,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -9088,23 +9218,23 @@
               },
               {
                 "key": 1,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
-              },
-              {
-                "key": 2,
-                "label": "Spitzenlicht hinten aus",
-                "role": "HEADLIGHT"
-              },
-              {
-                "key": 3,
-                "label": "Spitzenlicht vorn aus",
-                "role": "HEADLIGHT"
+                "label": "Fahrpultbeleuchtung",
+                "role": "OTHER"
               },
               {
                 "key": 4,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
+                "role": "HEADLIGHT"
               }
             ]
           },
@@ -9528,7 +9658,7 @@
               },
               {
                 "key": 8,
-                "label": "Kabinenfunk",
+                "label": "Zugfunk",
                 "role": "TRAIN_RADIO"
               },
               {
@@ -9543,7 +9673,7 @@
               },
               {
                 "key": 11,
-                "label": "Zugdurchsage",
+                "label": "Zugansage",
                 "role": "TRAIN_ANNOUNCEMENT"
               },
               {
@@ -9573,12 +9703,12 @@
               },
               {
                 "key": 17,
-                "label": "Diesel nachtanken",
+                "label": "Treibstoff nachfüllen",
                 "role": "REFUELING"
               },
               {
                 "key": 18,
-                "label": "Türen schließen",
+                "label": "Türenschließen",
                 "role": "DOOR_CLOSE"
               },
               {
@@ -9635,11 +9765,6 @@
                 "role": "HEADLIGHT"
               },
               {
-                "key": 1,
-                "label": "Signalhorn hoch",
-                "role": "HORN"
-              },
-              {
                 "key": 2,
                 "label": "Fahrgeräusch Diesellok",
                 "role": "SOUND_MASTER"
@@ -9651,17 +9776,17 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
-                "label": "Bremsenquietschen aus",
-                "role": "BRAKE_SQUEAL"
+                "label": "Signalhorn",
+                "role": "HORN"
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -9671,7 +9796,7 @@
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -9693,6 +9818,11 @@
                 "key": 12,
                 "label": "Türenschließen",
                 "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 15,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -10237,19 +10367,19 @@
                 "role": "CAB_LIGHT"
               },
               {
-                "key": 2,
-                "label": "Spitzenlicht hinten aus",
-                "role": "HEADLIGHT"
-              },
-              {
-                "key": 3,
-                "label": "Spitzenlicht vorn aus",
-                "role": "HEADLIGHT"
-              },
-              {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
+                "role": "HEADLIGHT"
               }
             ]
           }
@@ -11037,8 +11167,8 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -11057,8 +11187,8 @@
               },
               {
                 "key": 8,
-                "label": "Dampf ablassen",
-                "role": "STEAM_RELEASE"
+                "label": "Druckluft ablassen",
+                "role": "AIR_RELEASE"
               },
               {
                 "key": 9,
@@ -11069,6 +11199,16 @@
                 "key": 10,
                 "label": "Rost rütteln",
                 "role": "GRATE_SHAKING"
+              },
+              {
+                "key": 11,
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 12,
+                "label": "Druckluft ablassen",
+                "role": "AIR_RELEASE"
               }
             ]
           },
@@ -11481,11 +11621,6 @@
                 "role": "HEADLIGHT"
               },
               {
-                "key": 1,
-                "label": "Lokpfiff",
-                "role": "WHISTLE"
-              },
-              {
                 "key": 2,
                 "label": "Fahrgeräusch Dampflok",
                 "role": "SOUND_MASTER"
@@ -11497,13 +11632,13 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
-                "label": "Bremsenquietschen aus",
-                "role": "BRAKE_SQUEAL"
+                "label": "Lokpfiff",
+                "role": "WHISTLE"
               },
               {
                 "key": 6,
@@ -11527,8 +11662,8 @@
               },
               {
                 "key": 10,
-                "label": "Dampf/Druckluft ablassen",
-                "role": "PRESSURE_RELEASE"
+                "label": "Dampf ablassen",
+                "role": "STEAM_RELEASE"
               },
               {
                 "key": 11,
@@ -11598,11 +11733,6 @@
                 "role": "HEADLIGHT"
               },
               {
-                "key": 1,
-                "label": "Lokpfiff",
-                "role": "WHISTLE"
-              },
-              {
                 "key": 2,
                 "label": "Fahrgeräusch Dampflok",
                 "role": "SOUND_MASTER"
@@ -11614,13 +11744,13 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
-                "label": "Bremsenquietschen aus",
-                "role": "BRAKE_SQUEAL"
+                "label": "Lokpfiff",
+                "role": "WHISTLE"
               },
               {
                 "key": 6,
@@ -11644,18 +11774,18 @@
               },
               {
                 "key": 10,
-                "label": "Dampf/Druckluft ablassen",
-                "role": "PRESSURE_RELEASE"
+                "label": "Dampf ablassen",
+                "role": "STEAM_RELEASE"
               },
               {
                 "key": 11,
-                "label": "Injektor",
-                "role": "INJECTOR"
+                "label": "Kohleschaufeln",
+                "role": "COAL_SHOVELING"
               },
               {
                 "key": 12,
-                "label": "Rost rütteln",
-                "role": "GRATE_SHAKING"
+                "label": "Türenschließen",
+                "role": "DOOR_CLOSE"
               },
               {
                 "key": 13,
@@ -11669,8 +11799,8 @@
               },
               {
                 "key": 15,
-                "label": "Türenschließen",
-                "role": "DOOR_CLOSE"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -12087,9 +12217,9 @@
                 "role": "HEADLIGHT"
               },
               {
-                "key": 1,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               }
             ]
           },
@@ -13409,23 +13539,23 @@
               },
               {
                 "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Signalhorn lang",
+                "role": "HORN"
               },
               {
                 "key": 2,
-                "label": "Fahrgeräusch Diesellok",
+                "label": "Betriebsgeräusch",
                 "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Signalhorn",
-                "role": "HORN"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -13434,17 +13564,17 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzenlicht vorn aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Signalhorn",
+                "label": "Signalhorn kurz",
                 "role": "HORN"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzenlicht hinten aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -13454,13 +13584,13 @@
               },
               {
                 "key": 10,
-                "label": "Schaffnerpfiff",
-                "role": "CONDUCTOR_WHISTLE"
+                "label": "Signalhorn",
+                "role": "HORN"
               },
               {
                 "key": 11,
-                "label": "Dampf ablassen",
-                "role": "STEAM_RELEASE"
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
               },
               {
                 "key": 12,
@@ -13474,8 +13604,13 @@
               },
               {
                 "key": 14,
-                "label": "Sicherheitsventil",
-                "role": "SAFETY_VALVE"
+                "label": "Kuppelgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 15,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -14920,23 +15055,23 @@
               },
               {
                 "key": 1,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Spitzensignal Führerstand 1 aus",
+                "role": "HEADLIGHT"
               },
               {
                 "key": 2,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 3,
-                "label": "Spitzenlicht vorn aus",
-                "role": "HEADLIGHT"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 4,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               }
             ]
           },
@@ -15165,8 +15300,8 @@
               },
               {
                 "key": 1,
-                "label": "Rangierlicht (Doppel-A)",
-                "role": "SHUNTING_LIGHT"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 2,
@@ -15180,33 +15315,38 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Lokpfiff",
+                "role": "WHISTLE"
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Rangierpfiff",
-                "role": "WHISTLE"
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 9,
                 "label": "Bremsenquietschen aus",
                 "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "Ankuppelgeräusch",
+                "role": "COUPLING_SOUND"
               }
             ]
           }
@@ -15898,59 +16038,74 @@
                 "role": "HEADLIGHT"
               },
               {
-                "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
-              },
-              {
                 "key": 2,
                 "label": "Fahrgeräusch Diesellok",
                 "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Signalhorn hoch",
-                "role": "HORN"
-              },
-              {
-                "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
-              },
-              {
-                "key": 5,
-                "label": "Bremsenquietschen aus",
-                "role": "BRAKE_SQUEAL"
-              },
-              {
-                "key": 6,
-                "label": "Spitzenlicht hinten aus",
-                "role": "HEADLIGHT"
-              },
-              {
-                "key": 7,
                 "label": "Signalhorn tief",
                 "role": "HORN"
               },
               {
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Signalhorn hoch",
+                "role": "HORN"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 9,
-                "label": "Heizdiesel",
-                "role": "HEATING_DIESEL"
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
               },
               {
                 "key": 10,
-                "label": "Kompressor",
-                "role": "COMPRESSOR"
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
               },
               {
                 "key": 11,
-                "label": "Schaffnerpfiff",
-                "role": "CONDUCTOR_WHISTLE"
+                "label": "Türenschließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 12,
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 13,
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 14,
+                "label": "Schienenstöße",
+                "role": "RAIL_JOINT_SOUND"
+              },
+              {
+                "key": 15,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -16006,24 +16161,24 @@
                 "role": "HEADLIGHT"
               },
               {
-                "key": 1,
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
                 "label": "Führerstandsbeleuchtung",
                 "role": "CAB_LIGHT"
               },
               {
-                "key": 2,
-                "label": "Spitzenlicht hinten aus",
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 3,
-                "label": "Spitzenlicht vorn aus",
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
-              },
-              {
-                "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
               }
             ]
           },
@@ -16080,24 +16235,24 @@
                 "role": "HEADLIGHT"
               },
               {
-                "key": 1,
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
                 "label": "Führerstandsbeleuchtung",
                 "role": "CAB_LIGHT"
               },
               {
-                "key": 2,
-                "label": "Spitzenlicht hinten aus",
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 3,
-                "label": "Spitzenlicht vorn aus",
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
-              },
-              {
-                "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
               }
             ]
           },
@@ -17106,23 +17261,23 @@
               },
               {
                 "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Signalhorn lang",
+                "role": "HORN"
               },
               {
                 "key": 2,
-                "label": "Fahrgeräusch Diesellok",
+                "label": "Betriebsgeräusch",
                 "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Signalhorn",
-                "role": "HORN"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -17131,17 +17286,17 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzenlicht vorn aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Signalhorn",
+                "label": "Signalhorn kurz",
                 "role": "HORN"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzenlicht hinten aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -17151,18 +17306,33 @@
               },
               {
                 "key": 10,
+                "label": "Doppelhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 11,
                 "label": "Schaffnerpfiff",
                 "role": "CONDUCTOR_WHISTLE"
               },
               {
-                "key": 11,
+                "key": 12,
                 "label": "Lüftergeräusch",
                 "role": "FAN_SOUND"
               },
               {
-                "key": 12,
+                "key": 13,
                 "label": "Sanden",
                 "role": "SANDING"
+              },
+              {
+                "key": 14,
+                "label": "Kuppelgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 15,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -17209,23 +17379,23 @@
               },
               {
                 "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Signalhorn lang",
+                "role": "HORN"
               },
               {
                 "key": 2,
-                "label": "Fahrgeräusch Diesellok",
+                "label": "Betriebsgeräusch",
                 "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Signalhorn",
-                "role": "HORN"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -17234,17 +17404,17 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzenlicht vorn aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Signalhorn",
+                "label": "Signalhorn kurz",
                 "role": "HORN"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzenlicht hinten aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -17254,13 +17424,13 @@
               },
               {
                 "key": 10,
-                "label": "Schaffnerpfiff",
-                "role": "CONDUCTOR_WHISTLE"
+                "label": "Doppelhorn",
+                "role": "HORN"
               },
               {
                 "key": 11,
-                "label": "Dampf ablassen",
-                "role": "STEAM_RELEASE"
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
               },
               {
                 "key": 12,
@@ -17274,8 +17444,13 @@
               },
               {
                 "key": 14,
-                "label": "Sicherheitsventil",
-                "role": "SAFETY_VALVE"
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 15,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -17322,17 +17497,22 @@
               },
               {
                 "key": 1,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
-                "key": 2,
-                "label": "Spitzenlicht hinten aus",
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Spitzenlicht vorn aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 3,
-                "label": "Spitzenlicht vorn aus",
+                "key": 8,
+                "label": "Spitzenlicht hinten aus",
                 "role": "HEADLIGHT"
               }
             ]
@@ -17379,23 +17559,23 @@
               },
               {
                 "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Signalhorn lang",
+                "role": "HORN"
               },
               {
                 "key": 2,
-                "label": "Fahrgeräusch Diesellok",
+                "label": "Betriebsgeräusch",
                 "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Signalhorn",
-                "role": "HORN"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -17409,7 +17589,7 @@
               },
               {
                 "key": 7,
-                "label": "Signalhorn",
+                "label": "Signalhorn kurz",
                 "role": "HORN"
               },
               {
@@ -17424,18 +17604,38 @@
               },
               {
                 "key": 10,
+                "label": "Doppelhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 11,
                 "label": "Schaffnerpfiff",
                 "role": "CONDUCTOR_WHISTLE"
               },
               {
-                "key": 11,
+                "key": 12,
                 "label": "Lüftergeräusch",
                 "role": "FAN_SOUND"
               },
               {
-                "key": 12,
+                "key": 13,
                 "label": "Sanden",
                 "role": "SANDING"
+              },
+              {
+                "key": 14,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 15,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 16,
+                "label": "Ankuppelgeräusch",
+                "role": "COUPLING_SOUND"
               }
             ]
           },
@@ -18337,18 +18537,18 @@
                 "role": "CAB_LIGHT"
               },
               {
-                "key": 2,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
-                "key": 3,
-                "label": "Spitzenlicht hinten aus",
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 4,
-                "label": "Spitzenlicht vorn aus",
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               }
             ]
@@ -18499,19 +18699,19 @@
                 "role": "HEADLIGHT"
               },
               {
-                "key": 1,
-                "label": "Spitzenlicht hinten aus",
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 2,
-                "label": "Spitzenlicht vorn aus",
+                "key": 8,
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
-              },
-              {
-                "key": 3,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
               }
             ]
           },
@@ -18794,8 +18994,8 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -18829,13 +19029,13 @@
               },
               {
                 "key": 11,
-                "label": "Kohleschaufeln",
+                "label": "Kohleschaufeln mit Feuerschein",
                 "role": "COAL_SHOVELING"
               },
               {
                 "key": 12,
-                "label": "Rost rütteln",
-                "role": "GRATE_SHAKING"
+                "label": "Türenschließen",
+                "role": "DOOR_CLOSE"
               },
               {
                 "key": 13,
@@ -18849,8 +19049,8 @@
               },
               {
                 "key": 15,
-                "label": "Türenschließen",
-                "role": "DOOR_CLOSE"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -20493,8 +20693,8 @@
               },
               {
                 "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Signalhorn",
+                "role": "HORN"
               },
               {
                 "key": 2,
@@ -20503,13 +20703,13 @@
               },
               {
                 "key": 3,
-                "label": "Signalhorn hoch",
+                "label": "Signalhorn kurz",
                 "role": "HORN"
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -20518,33 +20718,53 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Signalhorn tief",
-                "role": "HORN"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 9,
-                "label": "Heizdiesel",
-                "role": "HEATING_DIESEL"
+                "label": "Druckluft ablassen",
+                "role": "AIR_RELEASE"
               },
               {
                 "key": 10,
-                "label": "Kompressor",
-                "role": "COMPRESSOR"
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
               },
               {
                 "key": 11,
-                "label": "Schaffnerpfiff",
-                "role": "CONDUCTOR_WHISTLE"
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 12,
+                "label": "Türenschließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 13,
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 14,
+                "label": "Zugfunk",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 15,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
               }
             ]
           },
@@ -21206,7 +21426,7 @@
               },
               {
                 "key": 1,
-                "label": "Signalhorn hoch",
+                "label": "Signalhorn",
                 "role": "HORN"
               },
               {
@@ -21221,8 +21441,8 @@
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -21231,7 +21451,7 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -21241,18 +21461,33 @@
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 9,
+                "label": "Zugfunk",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 10,
                 "label": "Kompressor",
                 "role": "COMPRESSOR"
               },
               {
-                "key": 10,
+                "key": 11,
                 "label": "Schaffnerpfiff",
                 "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 12,
+                "label": "Kuppelgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 15,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -21308,9 +21543,9 @@
                 "role": "HEADLIGHT"
               },
               {
-                "key": 1,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               }
             ]
           }
@@ -21538,23 +21773,23 @@
               },
               {
                 "key": 1,
-                "label": "Signalhorn hoch",
-                "role": "HORN"
-              },
-              {
-                "key": 2,
-                "label": "Fahrgeräusch Diesellok",
-                "role": "SOUND_MASTER"
-              },
-              {
-                "key": 3,
                 "label": "Führerstandsbeleuchtung",
                 "role": "CAB_LIGHT"
               },
               {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Signalhorn hoch",
+                "role": "HORN"
+              },
+              {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -21563,7 +21798,7 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -21573,7 +21808,7 @@
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -22412,19 +22647,19 @@
                 "role": "CAB_LIGHT"
               },
               {
-                "key": 2,
-                "label": "Spitzenlicht hinten aus",
-                "role": "HEADLIGHT"
-              },
-              {
-                "key": 3,
-                "label": "Spitzenlicht vorn aus",
-                "role": "HEADLIGHT"
-              },
-              {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
+                "role": "HEADLIGHT"
               }
             ]
           }
@@ -22470,68 +22705,78 @@
               },
               {
                 "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Signalhorn",
+                "role": "HORN"
               },
               {
                 "key": 2,
-                "label": "Fahrgeräusch E-Lok",
+                "label": "Betriebsgeräusch",
                 "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Lokpfiff",
-                "role": "WHISTLE"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
-                "label": "Spitzenlicht hinten aus",
-                "role": "HEADLIGHT"
+                "label": "Signalhorn lang",
+                "role": "HORN"
               },
               {
                 "key": 6,
-                "label": "Rangierpfiff",
-                "role": "WHISTLE"
-              },
-              {
-                "key": 7,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
+                "key": 7,
+                "label": "Signalhorn kurz",
+                "role": "HORN"
+              },
+              {
                 "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 9,
                 "label": "Bremsenquietschen aus",
                 "role": "BRAKE_SQUEAL"
               },
               {
-                "key": 9,
+                "key": 10,
                 "label": "Kompressor",
                 "role": "COMPRESSOR"
               },
               {
-                "key": 10,
-                "label": "Bremskompressor",
-                "role": "BRAKE_COMPRESSOR"
+                "key": 11,
+                "label": "Druckluft ablassen",
+                "role": "AIR_RELEASE"
               },
               {
-                "key": 11,
+                "key": 12,
                 "label": "Zugfunk",
                 "role": "TRAIN_RADIO"
               },
               {
-                "key": 12,
-                "label": "Kupplungsgeräusch",
+                "key": 13,
+                "label": "Kuppelgeräusch",
                 "role": "COUPLING_SOUND"
               },
               {
-                "key": 13,
+                "key": 14,
                 "label": "Bahnhofsansage",
                 "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 15,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           }
@@ -22578,23 +22823,23 @@
               },
               {
                 "key": 2,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
                 "label": "Spitzenlicht hinten aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 3,
+                "key": 8,
                 "label": "Spitzenlicht vorn aus",
                 "role": "HEADLIGHT"
-              },
-              {
-                "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
-              },
-              {
-                "key": 5,
-                "label": "Fernlicht",
-                "role": "HIGH_BEAM"
               }
             ]
           },
@@ -23485,23 +23730,23 @@
               },
               {
                 "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Signalhorn lang",
+                "role": "HORN"
               },
               {
                 "key": 2,
-                "label": "Fahrgeräusch Diesellok",
+                "label": "Betriebsgeräusch",
                 "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Signalhorn",
-                "role": "HORN"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -23510,17 +23755,17 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzenlicht vorn aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Signalhorn",
+                "label": "Signalhorn kurz",
                 "role": "HORN"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzenlicht hinten aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -23530,18 +23775,33 @@
               },
               {
                 "key": 10,
+                "label": "Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 11,
                 "label": "Schaffnerpfiff",
                 "role": "CONDUCTOR_WHISTLE"
               },
               {
-                "key": 11,
+                "key": 12,
                 "label": "Lüftergeräusch",
                 "role": "FAN_SOUND"
               },
               {
-                "key": 12,
+                "key": 13,
                 "label": "Sanden",
                 "role": "SANDING"
+              },
+              {
+                "key": 14,
+                "label": "Kuppelgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 15,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -23584,23 +23844,23 @@
               },
               {
                 "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Signalhorn lang",
+                "role": "HORN"
               },
               {
                 "key": 2,
-                "label": "Fahrgeräusch Diesellok",
+                "label": "Betriebsgeräusch",
                 "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Signalhorn",
-                "role": "HORN"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
@@ -23609,17 +23869,17 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzenlicht vorn aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Signalhorn",
+                "label": "Signalhorn kurz",
                 "role": "HORN"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzenlicht hinten aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -23629,18 +23889,33 @@
               },
               {
                 "key": 10,
+                "label": "Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 11,
                 "label": "Schaffnerpfiff",
                 "role": "CONDUCTOR_WHISTLE"
               },
               {
-                "key": 11,
+                "key": 12,
                 "label": "Lüftergeräusch",
                 "role": "FAN_SOUND"
               },
               {
-                "key": 12,
+                "key": 13,
                 "label": "Sanden",
                 "role": "SANDING"
+              },
+              {
+                "key": 14,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 15,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -26771,23 +27046,23 @@
               },
               {
                 "key": 2,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
                 "label": "Spitzenlicht hinten aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 3,
+                "key": 8,
                 "label": "Spitzenlicht vorn aus",
                 "role": "HEADLIGHT"
-              },
-              {
-                "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
-              },
-              {
-                "key": 5,
-                "label": "Fernlicht",
-                "role": "HIGH_BEAM"
               }
             ]
           }
@@ -26834,23 +27109,23 @@
               },
               {
                 "key": 2,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
                 "label": "Spitzenlicht hinten aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 3,
+                "key": 8,
                 "label": "Spitzenlicht vorn aus",
                 "role": "HEADLIGHT"
-              },
-              {
-                "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
-              },
-              {
-                "key": 5,
-                "label": "Fernlicht",
-                "role": "HIGH_BEAM"
               }
             ]
           },
@@ -26900,23 +27175,23 @@
               },
               {
                 "key": 2,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
                 "label": "Spitzenlicht hinten aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 3,
+                "key": 8,
                 "label": "Spitzenlicht vorn aus",
                 "role": "HEADLIGHT"
-              },
-              {
-                "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
-              },
-              {
-                "key": 5,
-                "label": "Fernlicht",
-                "role": "HIGH_BEAM"
               }
             ]
           }
@@ -28332,47 +28607,47 @@
               },
               {
                 "key": 1,
-                "label": "Innenbeleuchtung",
-                "role": "INTERIOR_LIGHT"
-              },
-              {
-                "key": 2,
-                "label": "Fahrgeräusch",
-                "role": "SOUND_MASTER"
-              },
-              {
-                "key": 3,
                 "label": "Signalhorn",
                 "role": "HORN"
               },
               {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Innenbeleuchtung",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
                 "key": 4,
-                "label": "Rangiergang (direkte Steuerung)",
-                "role": "SHUNTING_MODE"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
-                "label": "Bahnhofsansage",
-                "role": "STATION_ANNOUNCEMENT"
+                "label": "Bremsenquietschen",
+                "role": "BRAKE_SQUEAL"
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Bremsenquietschen aus",
-                "role": "BRAKE_SQUEAL"
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 9,
-                "label": "Signalhorn 1",
+                "label": "Signalhorn kurz",
                 "role": "HORN"
               },
               {
@@ -28402,8 +28677,8 @@
               },
               {
                 "key": 15,
-                "label": "Vorschmierpumpe",
-                "role": "PRELUBE_PUMP"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -28639,28 +28914,33 @@
               },
               {
                 "key": 1,
-                "label": "Innenbeleuchtung",
-                "role": "INTERIOR_LIGHT"
-              },
-              {
-                "key": 2,
                 "label": "Fahrgeräusch Diesellok",
                 "role": "SOUND_MASTER"
               },
               {
-                "key": 3,
+                "key": 2,
                 "label": "Signalhorn",
                 "role": "HORN"
               },
               {
+                "key": 3,
+                "label": "Türenschließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
                 "key": 4,
-                "label": "Bahnhofsansage",
-                "role": "STATION_ANNOUNCEMENT"
+                "label": "Direktsteuerung (ABV aus)",
+                "role": "DIRECT_CONTROL"
               },
               {
                 "key": 5,
-                "label": "Türenschließen",
-                "role": "DOOR_CLOSE"
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 6,
+                "label": "Innenbeleuchtung",
+                "role": "INTERIOR_LIGHT"
               }
             ]
           },
@@ -38159,17 +38439,22 @@
               },
               {
                 "key": 1,
+                "label": "Spitzenlicht umschalten",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 4,
                 "label": "Direktsteuerung (ABV aus)",
                 "role": "DIRECT_CONTROL"
               },
               {
-                "key": 2,
-                "label": "Spitzenlicht hinten aus",
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 3,
-                "label": "Spitzenlicht vorn aus",
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               }
             ]
@@ -38228,7 +38513,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/11627"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/11627",
+      "manualUrl": "https://static.maerklin.de/damcontent/e7/45/e74545efaac9a4f0880b39b4f15f585b1503038388.pdf"
     },
     {
       "id": "n-minitrix:11628",
@@ -38271,19 +38557,9 @@
                 "role": "HEADLIGHT"
               },
               {
-                "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
-              },
-              {
                 "key": 2,
-                "label": "Lichtfunktion",
-                "role": "OTHER"
-              },
-              {
-                "key": 3,
-                "label": "Fernlicht",
-                "role": "HIGH_BEAM"
+                "label": "Maschinenraumbeleuchtung",
+                "role": "ENGINE_ROOM_LIGHT"
               },
               {
                 "key": 4,
@@ -38292,12 +38568,17 @@
               },
               {
                 "key": 5,
-                "label": "Spitzenlicht hinten aus",
-                "role": "HEADLIGHT"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               }
             ]
@@ -38356,7 +38637,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/11628"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/11628",
+      "manualUrl": "https://static.maerklin.de/damcontent/50/df/50df52eaa4185faf6128c3bbbe0a26311531287089.pdf"
     },
     {
       "id": "n-minitrix:11629",
@@ -38404,23 +38686,73 @@
               },
               {
                 "key": 2,
-                "label": "Fernlicht",
-                "role": "HIGH_BEAM"
+                "label": "Lichtfunktion Warnsignal Schweiz",
+                "role": "WARNING_LIGHT"
               },
               {
                 "key": 3,
+                "label": "Schlusslicht umschalten",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 4,
                 "label": "Direktsteuerung (ABV aus)",
                 "role": "DIRECT_CONTROL"
               },
               {
-                "key": 4,
+                "key": 5,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 6,
+                "label": "Spitzenlicht hinten aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Gegengleislicht Schweiz",
+                "role": "WRONG_LINE_LIGHT"
+              },
+              {
+                "key": 8,
                 "label": "Spitzenlicht vorn aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 5,
-                "label": "Spitzenlicht hinten aus",
+                "key": 9,
+                "label": "Spitzenlicht Italien",
                 "role": "HEADLIGHT"
+              },
+              {
+                "key": 10,
+                "label": "Gegengleislicht Italien",
+                "role": "WRONG_LINE_LIGHT"
+              },
+              {
+                "key": 11,
+                "label": "Rangierlicht Frankreich",
+                "role": "SHUNTING_LIGHT"
+              },
+              {
+                "key": 12,
+                "label": "Warnsignal Frankreich",
+                "role": "WARNING_LIGHT"
+              },
+              {
+                "key": 13,
+                "label": "Warnsignal",
+                "role": "WARNING_LIGHT"
+              },
+              {
+                "key": 14,
+                "label": "Warnsignal",
+                "role": "WARNING_LIGHT"
+              },
+              {
+                "key": 15,
+                "label": "Gegengleislicht Dänemark",
+                "role": "WRONG_LINE_LIGHT"
               }
             ]
           },
@@ -38474,7 +38806,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/11629"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/11629",
+      "manualUrl": "https://static.maerklin.de/damcontent/35/e9/35e96fae2d57c2aea2660ff0b32f2a7d1464792108.pdf"
     },
     {
       "id": "n-minitrix:11630",
@@ -38589,7 +38922,7 @@
                 "role": "HEADLIGHT"
               },
               {
-                "key": 1,
+                "key": 4,
                 "label": "Direktsteuerung (ABV aus)",
                 "role": "DIRECT_CONTROL"
               }
@@ -38633,7 +38966,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/11631"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/11631",
+      "manualUrl": "https://static.maerklin.de/damcontent/b6/cf/b6cf1ad46533082d3b37acadde3aa2181526632479.pdf"
     },
     {
       "id": "n-minitrix:11632",
@@ -38670,7 +39004,7 @@
                 "role": "HEADLIGHT"
               },
               {
-                "key": 1,
+                "key": 4,
                 "label": "Direktsteuerung (ABV aus)",
                 "role": "DIRECT_CONTROL"
               }
@@ -38724,7 +39058,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/11632"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/11632",
+      "manualUrl": "https://static.maerklin.de/damcontent/50/3b/503bbbb1ef2cde87469679ae54e2067b1516952207.pdf"
     },
     {
       "id": "n-minitrix:11635",
@@ -38763,17 +39098,22 @@
               },
               {
                 "key": 1,
+                "label": "Spitzenlicht umschalten",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 4,
                 "label": "Direktsteuerung (ABV aus)",
                 "role": "DIRECT_CONTROL"
               },
               {
-                "key": 2,
-                "label": "Spitzenlicht hinten aus",
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 3,
-                "label": "Spitzenlicht vorn aus",
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               }
             ]
@@ -38832,7 +39172,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/11635"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/11635",
+      "manualUrl": "https://static.maerklin.de/damcontent/57/dd/57dd4d75dc357191f75983f5673d5ac81512380806.pdf"
     },
     {
       "id": "n-minitrix:11636",
@@ -38974,18 +39315,18 @@
               },
               {
                 "key": 1,
-                "label": "Signalhorn",
-                "role": "HORN"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 2,
-                "label": "Fahrgeräusch E-Lok",
+                "label": "Betriebsgeräusch",
                 "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Signalhorn",
+                "role": "HORN"
               },
               {
                 "key": 4,
@@ -38999,7 +39340,7 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -39009,13 +39350,13 @@
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 9,
-                "label": "Lichtfunktion",
-                "role": "OTHER"
+                "label": "Schweizer Lichtwechsel",
+                "role": "SWISS_LIGHTING"
               },
               {
                 "key": 10,
@@ -39039,16 +39380,21 @@
               },
               {
                 "key": 14,
-                "label": "Signalhorn",
+                "label": "Signalhorn hoch-tief-hoch",
                 "role": "HORN"
               },
               {
                 "key": 15,
-                "label": "Sonderfunktion",
-                "role": "OTHER"
+                "label": "Signalhorn tief",
+                "role": "HORN"
               },
               {
                 "key": 16,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 17,
                 "label": "Lüftergeräusch",
                 "role": "FAN_SOUND"
               }
@@ -39084,7 +39430,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/11638"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/11638",
+      "manualUrl": "https://static.maerklin.de/damcontent/ac/9b/ac9b5bda899f52c2c89af125da8a12431510754848.pdf"
     },
     {
       "id": "n-minitrix:12102",
@@ -39284,13 +39631,13 @@
               },
               {
                 "key": 5,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht Führerstand 2",
-                "role": "HEADLIGHT"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 7,
@@ -39299,48 +39646,53 @@
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht Führerstand 1",
-                "role": "HEADLIGHT"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 9,
-                "label": "Bremsenquietschen aus",
-                "role": "BRAKE_SQUEAL"
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
               },
               {
                 "key": 10,
-                "label": "Bahnhofsansage",
-                "role": "STATION_ANNOUNCEMENT"
-              },
-              {
-                "key": 11,
                 "label": "Schaffnerpfiff",
                 "role": "CONDUCTOR_WHISTLE"
               },
               {
-                "key": 12,
+                "key": 11,
                 "label": "Türwarnton",
                 "role": "DOOR_WARNING"
               },
               {
+                "key": 12,
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
                 "key": 13,
-                "label": "Bahnhofsansage",
-                "role": "STATION_ANNOUNCEMENT"
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
               },
               {
                 "key": 14,
-                "label": "Zugansage",
-                "role": "TRAIN_ANNOUNCEMENT"
-              },
-              {
-                "key": 15,
                 "label": "Lüftergeräusch",
                 "role": "FAN_SOUND"
               },
               {
+                "key": 15,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
+              },
+              {
                 "key": 16,
-                "label": "Schaltfunktion",
-                "role": "OTHER"
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 17,
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
               }
             ]
           },
@@ -39419,7 +39771,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16941"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16941",
+      "manualUrl": "https://static.maerklin.de/damcontent/62/20/62205d30d022351a73de69baee644e4b1531979977.pdf"
     },
     {
       "id": "n-minitrix:15878",
@@ -39571,7 +39924,7 @@
               },
               {
                 "key": 2,
-                "label": "Signalhorn",
+                "label": "Signalhorn lang",
                 "role": "HORN"
               },
               {
@@ -39581,8 +39934,18 @@
               },
               {
                 "key": 4,
+                "label": "Signalhorn kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 5,
                 "label": "Türenschließen",
                 "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 8,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -39633,7 +39996,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/12338"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/12338",
+      "manualUrl": "https://static.maerklin.de/damcontent/fc/24/fc24dc7c48b40a604670c46d86cac7361464789500.pdf"
     },
     {
       "id": "n-minitrix:12362",
@@ -39707,18 +40071,18 @@
               },
               {
                 "key": 2,
-                "label": "Lokpfiff",
-                "role": "WHISTLE"
+                "label": "Signalhorn lang",
+                "role": "HORN"
               },
               {
                 "key": 3,
-                "label": "Rangierpfiff",
-                "role": "WHISTLE"
+                "label": "Kuppelgeräusch",
+                "role": "COUPLING_SOUND"
               },
               {
                 "key": 4,
-                "label": "Ankuppelgeräusch",
-                "role": "COUPLING_SOUND"
+                "label": "Signalhorn kurz",
+                "role": "HORN"
               }
             ]
           },
@@ -39727,7 +40091,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/12466"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/12466",
+      "manualUrl": "https://static.maerklin.de/damcontent/26/17/26171850ac511a38cf0fe721dbfcc1681434535678.pdf"
     },
     {
       "id": "n-minitrix:12467",
@@ -39783,9 +40148,14 @@
                 "role": "HORN"
               },
               {
-                "key": 4,
+                "key": 5,
                 "label": "Glocke",
                 "role": "BELL"
+              },
+              {
+                "key": 6,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -39827,7 +40197,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/12467"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/12467",
+      "manualUrl": "https://static.maerklin.de/damcontent/78/96/7896d197848ef1070657f47935428f0b1434535759.pdf"
     },
     {
       "id": "n-minitrix:12490",
@@ -39931,18 +40302,18 @@
               },
               {
                 "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Signalhorn tief",
+                "role": "HORN"
               },
               {
                 "key": 2,
-                "label": "Fahrgeräusch E-Lok",
+                "label": "Betriebsgeräusch",
                 "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Fernlicht",
-                "role": "HIGH_BEAM"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 4,
@@ -39956,7 +40327,7 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht Führerstand 2",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -39966,13 +40337,13 @@
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht Führerstand 1",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 9,
-                "label": "Bahnhofsansage",
-                "role": "STATION_ANNOUNCEMENT"
+                "label": "Ansage und Türenschließen",
+                "role": "ANNOUNCEMENT"
               },
               {
                 "key": 10,
@@ -39996,13 +40367,13 @@
               },
               {
                 "key": 14,
-                "label": "Signalhorn tief",
-                "role": "HORN"
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
               },
               {
                 "key": 15,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               },
               {
                 "key": 16,
@@ -40011,13 +40382,13 @@
               },
               {
                 "key": 17,
-                "label": "Lichtfunktion",
-                "role": "OTHER"
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
               },
               {
                 "key": 18,
-                "label": "Bahnhofsansage",
-                "role": "STATION_ANNOUNCEMENT"
+                "label": "Spitzenlicht ohne Schlusslicht",
+                "role": "HEADLIGHT"
               },
               {
                 "key": 19,
@@ -40037,7 +40408,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16087"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16087",
+      "manualUrl": "https://static.maerklin.de/damcontent/47/de/47de0d3fea1da1587cefa8a97926459f1647521251.pdf"
     },
     {
       "id": "n-minitrix:16103",
@@ -40119,8 +40491,8 @@
               },
               {
                 "key": 9,
-                "label": "Bahnhofsansage",
-                "role": "STATION_ANNOUNCEMENT"
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
               },
               {
                 "key": 10,
@@ -40139,7 +40511,7 @@
               },
               {
                 "key": 13,
-                "label": "Kabinenfunk",
+                "label": "Zugfunk",
                 "role": "TRAIN_RADIO"
               },
               {
@@ -40151,6 +40523,11 @@
                 "key": 15,
                 "label": "Türenschließen",
                 "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 16,
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               }
             ]
           },
@@ -40160,7 +40537,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16103"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16103",
+      "manualUrl": "https://static.maerklin.de/damcontent/1b/ca/1bca4f979c176a578b3e2dfb86ea1b301493375058.pdf"
     },
     {
       "id": "n-minitrix:16121",
@@ -40200,18 +40578,18 @@
               },
               {
                 "key": 1,
-                "label": "Signalhorn hoch",
-                "role": "HORN"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 2,
-                "label": "Fahrgeräusch Diesellok",
+                "label": "Betriebsgeräusch",
                 "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Signalhorn",
+                "role": "HORN"
               },
               {
                 "key": 4,
@@ -40225,17 +40603,17 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Signalhorn tief",
-                "role": "HORN"
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -40245,13 +40623,13 @@
               },
               {
                 "key": 10,
-                "label": "Schienenstöße",
-                "role": "RAIL_JOINT_SOUND"
+                "label": "Sanden",
+                "role": "SANDING"
               },
               {
                 "key": 11,
-                "label": "Schaffnerpfiff",
-                "role": "CONDUCTOR_WHISTLE"
+                "label": "Rangierhorn",
+                "role": "HORN"
               }
             ]
           },
@@ -40260,7 +40638,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16121"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16121",
+      "manualUrl": "https://static.maerklin.de/damcontent/60/43/604369d0c4f3705f89f9ce520fa93ded1434535667.pdf"
     },
     {
       "id": "n-minitrix:16141",
@@ -40300,18 +40679,18 @@
               },
               {
                 "key": 1,
-                "label": "Lokpfiff",
-                "role": "WHISTLE"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 2,
-                "label": "Fahrgeräusch E-Lok",
+                "label": "Betriebsgeräusch",
                 "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Lokpfiff",
+                "role": "WHISTLE"
               },
               {
                 "key": 4,
@@ -40325,7 +40704,7 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -40335,7 +40714,7 @@
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -40365,13 +40744,13 @@
               },
               {
                 "key": 14,
-                "label": "Lichtfunktion",
-                "role": "OTHER"
+                "label": "Schlusslicht aus",
+                "role": "REAR_LIGHT"
               },
               {
                 "key": 15,
-                "label": "Sonderfunktion",
-                "role": "OTHER"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               },
               {
                 "key": 16,
@@ -40405,8 +40784,8 @@
               },
               {
                 "key": 22,
-                "label": "Ablauffunktion",
-                "role": "OTHER"
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
               },
               {
                 "key": 23,
@@ -40415,11 +40794,26 @@
               },
               {
                 "key": 24,
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 25,
+                "label": "Schaffnerdurchsage",
+                "role": "CONDUCTOR_ANNOUNCEMENT"
+              },
+              {
+                "key": 26,
+                "label": "Sifa-Warnton",
+                "role": "SIFA_WARNING"
+              },
+              {
+                "key": 27,
                 "label": "Schienenstöße",
                 "role": "RAIL_JOINT_SOUND"
               },
               {
-                "key": 25,
+                "key": 28,
                 "label": "Ankuppelgeräusch",
                 "role": "COUPLING_SOUND"
               }
@@ -40431,7 +40825,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16141"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16141",
+      "manualUrl": "https://static.maerklin.de/damcontent/32/d9/32d9af41f24dbefb6aa3bf9daba159291594281329.pdf"
     },
     {
       "id": "n-minitrix:16183",
@@ -40471,8 +40866,8 @@
               },
               {
                 "key": 1,
-                "label": "Gegenzuglicht",
-                "role": "ONCOMING_TRAIN_LIGHT"
+                "label": "Drittes Spitzenlicht",
+                "role": "HEADLIGHT"
               },
               {
                 "key": 2,
@@ -40496,8 +40891,8 @@
               },
               {
                 "key": 6,
-                "label": "Betriebsstoff nachfüllen",
-                "role": "REFUELING"
+                "label": "Kohle nachfüllen",
+                "role": "COAL_REFILL"
               },
               {
                 "key": 7,
@@ -40506,8 +40901,8 @@
               },
               {
                 "key": 8,
-                "label": "Türenschließen",
-                "role": "DOOR_CLOSE"
+                "label": "Drehtür",
+                "role": "OTHER"
               },
               {
                 "key": 9,
@@ -40521,8 +40916,8 @@
               },
               {
                 "key": 11,
-                "label": "Betriebsstoff nachfüllen",
-                "role": "REFUELING"
+                "label": "Wasser nachfüllen",
+                "role": "WATER_REFILL"
               },
               {
                 "key": 12,
@@ -40541,18 +40936,18 @@
               },
               {
                 "key": 15,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               },
               {
                 "key": 16,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Rohrblasen",
+                "role": "TUBE_BLOWING"
               },
               {
                 "key": 17,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Gestänge abklopfen",
+                "role": "ROD_INSPECTION"
               },
               {
                 "key": 18,
@@ -40567,7 +40962,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16183"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16183",
+      "manualUrl": "https://static.maerklin.de/damcontent/43/e7/43e7e339c7daa32d0d6ab4d946119d761556169400.pdf"
     },
     {
       "id": "n-minitrix:16254",
@@ -40606,8 +41002,8 @@
               },
               {
                 "key": 1,
-                "label": "Signalhorn hoch",
-                "role": "HORN"
+                "label": "Signalton hoch",
+                "role": "SIGNAL_SOUND"
               },
               {
                 "key": 2,
@@ -40631,17 +41027,17 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Signalhorn tief",
-                "role": "HORN"
+                "label": "Signalton tief",
+                "role": "SIGNAL_SOUND"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -40671,13 +41067,13 @@
               },
               {
                 "key": 14,
-                "label": "Signalhorn",
+                "label": "Doppelhorn",
                 "role": "HORN"
               },
               {
                 "key": 15,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               },
               {
                 "key": 16,
@@ -40691,8 +41087,8 @@
               },
               {
                 "key": 18,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Schmierpumpe",
+                "role": "LUBRICATION_PUMP"
               },
               {
                 "key": 19,
@@ -40716,18 +41112,33 @@
               },
               {
                 "key": 23,
-                "label": "Bahnhofsansage",
-                "role": "STATION_ANNOUNCEMENT"
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
               },
               {
                 "key": 24,
-                "label": "Zugansage",
-                "role": "TRAIN_ANNOUNCEMENT"
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
               },
               {
                 "key": 25,
-                "label": "Zugansage",
-                "role": "TRAIN_ANNOUNCEMENT"
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 26,
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 27,
+                "label": "Kuppelgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 28,
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
               }
             ]
           },
@@ -40737,7 +41148,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16254"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16254",
+      "manualUrl": "https://static.maerklin.de/damcontent/66/67/6667db7d906afdb754aefe6ff92b8e3e1736935461.pdf"
     },
     {
       "id": "n-minitrix:16280",
@@ -40776,18 +41188,18 @@
               },
               {
                 "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Spitzenlicht nur vorn",
+                "role": "HEADLIGHT"
               },
               {
                 "key": 2,
-                "label": "Fahrgeräusch Diesellok",
+                "label": "Betriebsgeräusch",
                 "role": "SOUND_MASTER"
               },
               {
                 "key": 3,
-                "label": "Spitzenlicht",
-                "role": "HEADLIGHT"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 4,
@@ -40801,7 +41213,7 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -40811,7 +41223,7 @@
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -40836,8 +41248,8 @@
               },
               {
                 "key": 13,
-                "label": "Dampf/Druckluft ablassen",
-                "role": "PRESSURE_RELEASE"
+                "label": "Druckluft ablassen",
+                "role": "AIR_RELEASE"
               },
               {
                 "key": 14,
@@ -40846,12 +41258,12 @@
               },
               {
                 "key": 15,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               },
               {
                 "key": 16,
-                "label": "Signalhorn",
+                "label": "Doppelhorn",
                 "role": "HORN"
               },
               {
@@ -40861,8 +41273,8 @@
               },
               {
                 "key": 18,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Schmierpumpe",
+                "role": "LUBRICATION_PUMP"
               },
               {
                 "key": 19,
@@ -40871,13 +41283,13 @@
               },
               {
                 "key": 20,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Zugbeeinflussung Warnton",
+                "role": "TRAIN_PROTECTION_WARNING"
               },
               {
                 "key": 21,
-                "label": "Zugansage",
-                "role": "TRAIN_ANNOUNCEMENT"
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
               }
             ]
           },
@@ -40887,7 +41299,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16280"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16280",
+      "manualUrl": "https://static.maerklin.de/damcontent/6b/22/6b22f3a710a2c9f6dac322e1081d92f61562159161.pdf"
     },
     {
       "id": "n-minitrix:16289",
@@ -40927,7 +41340,7 @@
               },
               {
                 "key": 1,
-                "label": "Spitzenlicht",
+                "label": "Spitzenlicht nur vorn",
                 "role": "HEADLIGHT"
               },
               {
@@ -40937,8 +41350,8 @@
               },
               {
                 "key": 3,
-                "label": "Signalhorn hoch",
-                "role": "HORN"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 4,
@@ -40952,53 +41365,93 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Signalhorn hoch",
+                "role": "HORN"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 9,
-                "label": "Signalhorn tief",
-                "role": "HORN"
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
               },
               {
                 "key": 10,
-                "label": "Kompressor",
-                "role": "COMPRESSOR"
-              },
-              {
-                "key": 11,
-                "label": "Heizdiesel",
-                "role": "HEATING_DIESEL"
-              },
-              {
-                "key": 12,
                 "label": "Schaffnerpfiff",
                 "role": "CONDUCTOR_WHISTLE"
               },
               {
+                "key": 11,
+                "label": "Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 12,
+                "label": "Lüftergeräusch",
+                "role": "FAN_SOUND"
+              },
+              {
                 "key": 13,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Druckluft ablassen",
+                "role": "AIR_RELEASE"
               },
               {
                 "key": 14,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Signalhorn tief",
+                "role": "HORN"
               },
               {
                 "key": 15,
-                "label": "Geräuschfunktion",
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 16,
+                "label": "Doppelhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 17,
+                "label": "Fehlstart",
                 "role": "OTHER"
+              },
+              {
+                "key": 18,
+                "label": "Schmierpumpe",
+                "role": "LUBRICATION_PUMP"
+              },
+              {
+                "key": 19,
+                "label": "Treibstoff nachfüllen",
+                "role": "REFUELING"
+              },
+              {
+                "key": 20,
+                "label": "Zugbeeinflussung Warnton",
+                "role": "TRAIN_PROTECTION_WARNING"
+              },
+              {
+                "key": 21,
+                "label": "Sifa-Warnton",
+                "role": "SIFA_WARNING"
+              },
+              {
+                "key": 22,
+                "label": "Schienenstöße",
+                "role": "RAIL_JOINT_SOUND"
+              },
+              {
+                "key": 23,
+                "label": "Sanden",
+                "role": "SANDING"
               }
             ]
           },
@@ -41008,7 +41461,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16289"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16289",
+      "manualUrl": "https://static.maerklin.de/damcontent/86/36/8636d5fb71b47e3032df9bbaaedc34281539853303.pdf"
     },
     {
       "id": "n-minitrix:16371",
@@ -41111,7 +41565,7 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -41121,7 +41575,7 @@
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -41156,8 +41610,8 @@
               },
               {
                 "key": 15,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               },
               {
                 "key": 16,
@@ -41166,7 +41620,7 @@
               },
               {
                 "key": 17,
-                "label": "Spitzenlicht",
+                "label": "Spitzenlicht ohne Schlusslicht",
                 "role": "HEADLIGHT"
               },
               {
@@ -41216,13 +41670,18 @@
               },
               {
                 "key": 27,
-                "label": "Ankuppelgeräusch",
+                "label": "Kuppelgeräusch",
                 "role": "COUPLING_SOUND"
               },
               {
                 "key": 28,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 29,
+                "label": "Schienenstöße",
+                "role": "RAIL_JOINT_SOUND"
               }
             ]
           },
@@ -41232,7 +41691,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16406"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16406",
+      "manualUrl": "https://static.maerklin.de/damcontent/60/78/60786af919271ba540a42eda969690d21689247867.pdf"
     },
     {
       "id": "n-minitrix:16441",
@@ -41299,8 +41759,8 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht",
-                "role": "HEADLIGHT"
+                "label": "Rangierlicht Doppel A",
+                "role": "SHUNTING_LIGHT"
               },
               {
                 "key": 7,
@@ -41314,8 +41774,8 @@
               },
               {
                 "key": 9,
-                "label": "Luftpumpe",
-                "role": "AIR_PUMP"
+                "label": "Kompressor",
+                "role": "COMPRESSOR"
               },
               {
                 "key": 10,
@@ -41344,8 +41804,8 @@
               },
               {
                 "key": 15,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               },
               {
                 "key": 16,
@@ -41354,8 +41814,8 @@
               },
               {
                 "key": 17,
-                "label": "Dialog",
-                "role": "DIALOGUE"
+                "label": "Schaffnerdurchsage",
+                "role": "CONDUCTOR_ANNOUNCEMENT"
               },
               {
                 "key": 18,
@@ -41384,13 +41844,13 @@
               },
               {
                 "key": 23,
-                "label": "Betriebsgeräusch 1",
-                "role": "SOUND_MASTER"
+                "label": "Rauchkammer reinigen",
+                "role": "SMOKEBOX_CLEANING"
               },
               {
                 "key": 24,
-                "label": "Betriebsgeräusch 2",
-                "role": "SOUND_MASTER"
+                "label": "Gestänge abklopfen",
+                "role": "ROD_INSPECTION"
               },
               {
                 "key": 25,
@@ -41404,7 +41864,7 @@
               },
               {
                 "key": 27,
-                "label": "Kuppelgeräusch",
+                "label": "Ankuppelgeräusch",
                 "role": "COUPLING_SOUND"
               },
               {
@@ -41420,7 +41880,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16441"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16441",
+      "manualUrl": "https://static.maerklin.de/damcontent/66/99/669973253c582209589656ccd929141c1637591991.pdf"
     },
     {
       "id": "n-minitrix:16489",
@@ -41493,8 +41954,8 @@
               },
               {
                 "key": 8,
-                "label": "Nummerntafelbeleuchtung",
-                "role": "OTHER"
+                "label": "Lokpfiff",
+                "role": "WHISTLE"
               },
               {
                 "key": 9,
@@ -41503,8 +41964,8 @@
               },
               {
                 "key": 10,
-                "label": "Betriebsgeräusch",
-                "role": "SOUND_MASTER"
+                "label": "Pfeifsignal vor Bahnübergang",
+                "role": "WHISTLE"
               },
               {
                 "key": 11,
@@ -41528,12 +41989,12 @@
               },
               {
                 "key": 15,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               },
               {
                 "key": 16,
-                "label": "Kabinenfunk",
+                "label": "Zugfunk",
                 "role": "TRAIN_RADIO"
               },
               {
@@ -41548,13 +42009,13 @@
               },
               {
                 "key": 19,
-                "label": "Betriebsstoff nachfüllen",
-                "role": "REFUELING"
+                "label": "Wasser nachfüllen",
+                "role": "WATER_REFILL"
               },
               {
                 "key": 20,
-                "label": "Betriebsstoff nachfüllen",
-                "role": "REFUELING"
+                "label": "Sand nachfüllen",
+                "role": "SAND_REFILL"
               },
               {
                 "key": 21,
@@ -41575,11 +42036,6 @@
                 "key": 24,
                 "label": "Lokpfiff",
                 "role": "WHISTLE"
-              },
-              {
-                "key": 25,
-                "label": "Lokpfiff",
-                "role": "WHISTLE"
               }
             ]
           },
@@ -41590,7 +42046,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16489"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16489",
+      "manualUrl": "https://static.maerklin.de/damcontent/20/0f/200f1d9a0a86292f1830362632414dc71776166457.pdf"
     },
     {
       "id": "n-minitrix:16495",
@@ -41630,8 +42087,8 @@
               },
               {
                 "key": 1,
-                "label": "Lokpfiff",
-                "role": "WHISTLE"
+                "label": "Signalhorn",
+                "role": "HORN"
               },
               {
                 "key": 2,
@@ -41650,58 +42107,58 @@
               },
               {
                 "key": 5,
-                "label": "Spitzenlicht hinten aus",
-                "role": "HEADLIGHT"
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
               },
               {
                 "key": 6,
-                "label": "Rangierpfiff",
-                "role": "WHISTLE"
-              },
-              {
-                "key": 7,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
+                "key": 7,
+                "label": "Signalhorn kurz",
+                "role": "HORN"
+              },
+              {
                 "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 9,
                 "label": "Sanden",
                 "role": "SANDING"
               },
               {
-                "key": 9,
+                "key": 10,
                 "label": "Bahnhofsansage",
                 "role": "STATION_ANNOUNCEMENT"
               },
               {
-                "key": 10,
+                "key": 11,
                 "label": "Schaffnerpfiff",
                 "role": "CONDUCTOR_WHISTLE"
               },
               {
-                "key": 11,
+                "key": 12,
                 "label": "Türenschließen",
                 "role": "DOOR_CLOSE"
               },
               {
-                "key": 12,
+                "key": 13,
                 "label": "Zugansage",
                 "role": "TRAIN_ANNOUNCEMENT"
               },
               {
-                "key": 13,
+                "key": 14,
                 "label": "Bahnhofsansage",
                 "role": "STATION_ANNOUNCEMENT"
               },
               {
-                "key": 14,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
-              },
-              {
                 "key": 15,
-                "label": "Kompressor",
-                "role": "COMPRESSOR"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               },
               {
                 "key": 16,
@@ -41710,12 +42167,17 @@
               },
               {
                 "key": 17,
-                "label": "Kabinenfunk",
-                "role": "TRAIN_RADIO"
+                "label": "Druckluft ablassen",
+                "role": "AIR_RELEASE"
               },
               {
                 "key": 18,
-                "label": "Ankuppelgeräusch",
+                "label": "Zugfunk",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 19,
+                "label": "Kuppelgeräusch",
                 "role": "COUPLING_SOUND"
               }
             ]
@@ -41726,7 +42188,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16495"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16495",
+      "manualUrl": "https://static.maerklin.de/damcontent/2e/b4/2eb43f80e9de3df766df5f05b23a35de1498457596.pdf"
     },
     {
       "id": "n-minitrix:16531",
@@ -41797,8 +42260,8 @@
               },
               {
                 "key": 1,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
+                "label": "Lokpfiff",
+                "role": "WHISTLE"
               },
               {
                 "key": 2,
@@ -41807,7 +42270,7 @@
               },
               {
                 "key": 3,
-                "label": "Lokpfiff",
+                "label": "Rangierpfiff",
                 "role": "WHISTLE"
               },
               {
@@ -41822,17 +42285,17 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Rangierpfiff",
-                "role": "WHISTLE"
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -41847,8 +42310,8 @@
               },
               {
                 "key": 11,
-                "label": "Schaffnerpfiff",
-                "role": "CONDUCTOR_WHISTLE"
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
               },
               {
                 "key": 12,
@@ -41878,7 +42341,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16662"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16662",
+      "manualUrl": "https://static.maerklin.de/damcontent/e7/34/e73438ca843f4956da22086f9af520821594281383.pdf"
     },
     {
       "id": "n-minitrix:16722",
@@ -41917,7 +42381,7 @@
               },
               {
                 "key": 1,
-                "label": "Signalhorn",
+                "label": "Signalhorn lang",
                 "role": "HORN"
               },
               {
@@ -41942,17 +42406,17 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Lichtfunktion",
-                "role": "OTHER"
+                "label": "Maschinenraumbeleuchtung",
+                "role": "ENGINE_ROOM_LIGHT"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -41982,13 +42446,13 @@
               },
               {
                 "key": 14,
-                "label": "Signalhorn",
-                "role": "HORN"
+                "label": "Rangiersignal",
+                "role": "SHUNTING_LIGHT"
               },
               {
                 "key": 15,
-                "label": "Sonderfunktion",
-                "role": "OTHER"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               },
               {
                 "key": 16,
@@ -42022,8 +42486,8 @@
               },
               {
                 "key": 22,
-                "label": "Bahnhofsansage",
-                "role": "STATION_ANNOUNCEMENT"
+                "label": "Ansage und Türenschließen",
+                "role": "ANNOUNCEMENT"
               },
               {
                 "key": 23,
@@ -42047,13 +42511,13 @@
               },
               {
                 "key": 27,
-                "label": "Abkuppelgeräusch",
-                "role": "UNCOUPLING_SOUND"
+                "label": "Kuppelgeräusch",
+                "role": "COUPLING_SOUND"
               },
               {
                 "key": 28,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
               }
             ]
           },
@@ -42063,7 +42527,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16722"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16722",
+      "manualUrl": "https://static.maerklin.de/damcontent/2b/2e/2b2eb0ecff25646773bd8b6b666f79fb1730701882.pdf"
     },
     {
       "id": "n-minitrix:16823",
@@ -42102,8 +42567,8 @@
               },
               {
                 "key": 1,
-                "label": "Signalhorn hoch",
-                "role": "HORN"
+                "label": "Signalton hoch",
+                "role": "SIGNAL_SOUND"
               },
               {
                 "key": 2,
@@ -42127,17 +42592,17 @@
               },
               {
                 "key": 6,
-                "label": "Spitzenlicht hinten aus",
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
                 "key": 7,
-                "label": "Signalhorn tief",
-                "role": "HORN"
+                "label": "Signalton tief",
+                "role": "SIGNAL_SOUND"
               },
               {
                 "key": 8,
-                "label": "Spitzenlicht vorn aus",
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
               },
               {
@@ -42167,13 +42632,13 @@
               },
               {
                 "key": 14,
-                "label": "Signalhorn",
+                "label": "Doppelhorn",
                 "role": "HORN"
               },
               {
                 "key": 15,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               },
               {
                 "key": 16,
@@ -42187,8 +42652,8 @@
               },
               {
                 "key": 18,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Schmierpumpe",
+                "role": "LUBRICATION_PUMP"
               },
               {
                 "key": 19,
@@ -42224,6 +42689,26 @@
                 "key": 25,
                 "label": "Zugansage",
                 "role": "TRAIN_ANNOUNCEMENT"
+              },
+              {
+                "key": 26,
+                "label": "Zugansage",
+                "role": "TRAIN_ANNOUNCEMENT"
+              },
+              {
+                "key": 27,
+                "label": "Zugansage",
+                "role": "TRAIN_ANNOUNCEMENT"
+              },
+              {
+                "key": 28,
+                "label": "Ankuppelgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 29,
+                "label": "Spitzenlicht ohne Schlusslicht",
+                "role": "HEADLIGHT"
               }
             ]
           },
@@ -42233,7 +42718,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16823"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16823",
+      "manualUrl": "https://static.maerklin.de/damcontent/cb/a4/cba49d4c1dcc332d1e89f2108bc868511646130926.pdf"
     },
     {
       "id": "n-minitrix:16837",
@@ -42266,149 +42752,7 @@
               "DCC",
               "mfx"
             ],
-            "sound": "INSTALLED",
-            "functions": [
-              {
-                "key": 0,
-                "label": "Spitzenlicht",
-                "role": "HEADLIGHT"
-              },
-              {
-                "key": 1,
-                "label": "Fahrgeräusch E-Lok",
-                "role": "SOUND_MASTER"
-              },
-              {
-                "key": 2,
-                "label": "Signalhorn tief",
-                "role": "HORN"
-              },
-              {
-                "key": 3,
-                "label": "Signalhorn hoch",
-                "role": "HORN"
-              },
-              {
-                "key": 4,
-                "label": "Direktsteuerung (ABV aus)",
-                "role": "DIRECT_CONTROL"
-              },
-              {
-                "key": 5,
-                "label": "Bremsenquietschen aus",
-                "role": "BRAKE_SQUEAL"
-              },
-              {
-                "key": 6,
-                "label": "Spitzenlicht Führerstand 2",
-                "role": "HEADLIGHT"
-              },
-              {
-                "key": 7,
-                "label": "Fernlicht",
-                "role": "HIGH_BEAM"
-              },
-              {
-                "key": 8,
-                "label": "Spitzenlicht Führerstand 1",
-                "role": "HEADLIGHT"
-              },
-              {
-                "key": 9,
-                "label": "Bahnhofsansage",
-                "role": "STATION_ANNOUNCEMENT"
-              },
-              {
-                "key": 10,
-                "label": "Schaffnerpfiff",
-                "role": "CONDUCTOR_WHISTLE"
-              },
-              {
-                "key": 11,
-                "label": "Kompressor",
-                "role": "COMPRESSOR"
-              },
-              {
-                "key": 12,
-                "label": "Lüftergeräusch",
-                "role": "FAN_SOUND"
-              },
-              {
-                "key": 13,
-                "label": "Druckluft ablassen",
-                "role": "AIR_RELEASE"
-              },
-              {
-                "key": 14,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
-              },
-              {
-                "key": 15,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
-              },
-              {
-                "key": 16,
-                "label": "Signalhorn",
-                "role": "HORN"
-              },
-              {
-                "key": 17,
-                "label": "Türenschließen",
-                "role": "DOOR_CLOSE"
-              },
-              {
-                "key": 18,
-                "label": "Betriebsgeräusch",
-                "role": "SOUND_MASTER"
-              },
-              {
-                "key": 19,
-                "label": "Zugbeeinflussung Warnton",
-                "role": "TRAIN_PROTECTION_WARNING"
-              },
-              {
-                "key": 20,
-                "label": "Sifa-Warnton",
-                "role": "SIFA_WARNING"
-              },
-              {
-                "key": 21,
-                "label": "Sanden",
-                "role": "SANDING"
-              },
-              {
-                "key": 22,
-                "label": "Warnansage",
-                "role": "WARNING_ANNOUNCEMENT"
-              },
-              {
-                "key": 23,
-                "label": "Sifa-Warnton",
-                "role": "SIFA_WARNING"
-              },
-              {
-                "key": 24,
-                "label": "Rangierlicht Schweiz",
-                "role": "SHUNTING_LIGHT"
-              },
-              {
-                "key": 25,
-                "label": "Gegengleislicht Schweiz",
-                "role": "WRONG_LINE_LIGHT"
-              },
-              {
-                "key": 26,
-                "label": "Lichttest",
-                "role": "LIGHT_TEST"
-              },
-              {
-                "key": 27,
-                "label": "Abkuppelgeräusch",
-                "role": "UNCOUPLING_SOUND"
-              }
-            ]
+            "sound": "INSTALLED"
           },
           "powered": true,
           "prototypeRef": "de-rail:br-193"
@@ -42498,13 +42842,13 @@
               },
               {
                 "key": 10,
-                "label": "Betriebsgeräusch",
-                "role": "SOUND_MASTER"
+                "label": "Pfeifsignal vor Bahnübergang",
+                "role": "WHISTLE"
               },
               {
                 "key": 11,
-                "label": "Luftpumpe",
-                "role": "AIR_PUMP"
+                "label": "Kompressor",
+                "role": "COMPRESSOR"
               },
               {
                 "key": 12,
@@ -42523,12 +42867,12 @@
               },
               {
                 "key": 15,
-                "label": "Geräuschfunktion",
-                "role": "OTHER"
+                "label": "Sound ein- und ausblenden",
+                "role": "SOUND_FADE"
               },
               {
                 "key": 16,
-                "label": "Kabinenfunk",
+                "label": "Zugfunk",
                 "role": "TRAIN_RADIO"
               },
               {
@@ -42543,13 +42887,13 @@
               },
               {
                 "key": 19,
-                "label": "Betriebsstoff nachfüllen",
-                "role": "REFUELING"
+                "label": "Wasser nachfüllen",
+                "role": "WATER_REFILL"
               },
               {
                 "key": 20,
-                "label": "Betriebsstoff nachfüllen",
-                "role": "REFUELING"
+                "label": "Sand nachfüllen",
+                "role": "SAND_REFILL"
               },
               {
                 "key": 21,
@@ -42580,7 +42924,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16990"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16990",
+      "manualUrl": "https://static.maerklin.de/damcontent/0d/e6/0de65c1f5c6dbb2fe65f9e6927b693f41713789685.pdf"
     },
     {
       "id": "n-minitrix:16661",
@@ -42620,23 +42965,23 @@
               },
               {
                 "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 4,
                 "label": "Direktsteuerung (ABV aus)",
                 "role": "DIRECT_CONTROL"
               },
               {
-                "key": 2,
-                "label": "Spitzenlicht Führerstand 2",
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 3,
-                "label": "Spitzenlicht vorn aus",
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
-              },
-              {
-                "key": 4,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
               }
             ]
           },
@@ -42677,23 +43022,23 @@
               },
               {
                 "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 4,
                 "label": "Direktsteuerung (ABV aus)",
                 "role": "DIRECT_CONTROL"
               },
               {
-                "key": 2,
-                "label": "Spitzenlicht Führerstand 2",
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
                 "role": "HEADLIGHT"
               },
               {
-                "key": 3,
-                "label": "Spitzenlicht vorn aus",
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
                 "role": "HEADLIGHT"
-              },
-              {
-                "key": 4,
-                "label": "Führerstandsbeleuchtung",
-                "role": "CAB_LIGHT"
               }
             ]
           },
@@ -42703,7 +43048,8 @@
         }
       ],
       "src": "trix-produktdatenbank",
-      "productUrl": "https://www.trix.de/de/produkte/details/article/16661"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/16661",
+      "manualUrl": "https://static.maerklin.de/damcontent/43/73/43730e302182d81aa1a68523c1467f871464794864.pdf"
     },
     {
       "id": "n-minitrix:15081",

@@ -8,10 +8,10 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 
 | Gruppe | Artikel | Einheiten | Mehrteilig | Ohne Einheiten | Teilweise | Verknüpft | Ohne Ref. | Nur ungültig | Ohne Quelle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gesamt | 10270 | 15321 | 2256 | 20 | 1001 | 8726 | 1544 | 0 | 0 |
+| Gesamt | 10270 | 15321 | 2256 | 20 | 1004 | 8726 | 1544 | 0 | 0 |
 | h0-maerklin | 2042 | 3727 | 602 | 0 | 333 | 1600 | 442 | 0 | 0 |
 | h0-piko-ac | 437 | 537 | 52 | 0 | 36 | 432 | 5 | 0 | 0 |
-| h0-piko | 1782 | 2129 | 235 | 0 | 106 | 1543 | 239 | 0 | 0 |
+| h0-piko | 1782 | 2129 | 235 | 0 | 109 | 1543 | 239 | 0 | 0 |
 | h0-roco-ac | 477 | 630 | 57 | 0 | 47 | 471 | 6 | 0 | 0 |
 | h0-roco | 1911 | 2870 | 510 | 3 | 214 | 1666 | 245 | 0 | 0 |
 | h0-trix | 881 | 1395 | 181 | 0 | 155 | 773 | 108 | 0 | 0 |
@@ -21,7 +21,7 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 | Lokomotiven | 5143 | 5188 | 43 | 0 | 26 | 5101 | 42 | 0 | 0 |
 | Triebwagen | 202 | 228 | 26 | 0 | 26 | 200 | 2 | 0 | 0 |
 | Triebzüge | 336 | 1007 | 289 | 0 | 244 | 327 | 9 | 0 | 0 |
-| Personenwagen | 1990 | 3540 | 742 | 9 | 346 | 1357 | 633 | 0 | 0 |
+| Personenwagen | 1990 | 3540 | 742 | 9 | 349 | 1357 | 633 | 0 | 0 |
 | Güterwagen | 2292 | 4329 | 917 | 10 | 181 | 1516 | 776 | 0 | 0 |
 | Sonderfahrzeuge | 55 | 76 | 14 | 1 | 7 | 32 | 23 | 0 | 0 |
 | Unbestimmt | 43 | 70 | 16 | 0 | 2 | 4 | 39 | 0 | 0 |
@@ -33,7 +33,7 @@ Gültige Verweise: 11238. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| lengthMm | 15321 | 11803 | 3518 |
+| lengthMm | 15321 | 11800 | 3521 |
 | runningNumber | 15321 | 3494 | 11827 |
 | minRadiusMm | 15321 | 6076 | 9245 |
 | eras | 15341 | 15170 | 171 |
@@ -48,7 +48,7 @@ Gültige Verweise: 11238. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 | Feld | Lokomotiven | Triebwagen | Triebzüge | Personenwagen | Güterwagen | Sonderfahrzeuge | Unbestimmt | Gemischt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| lengthMm | 54/5188 | 52/228 | 792/1007 | 1184/3540 | 672/4329 | 20/76 | 5/70 | 739/883 |
+| lengthMm | 54/5188 | 52/228 | 792/1007 | 1187/3540 | 672/4329 | 20/76 | 5/70 | 739/883 |
 | runningNumber | 1973/5188 | 126/228 | 902/1007 | 3529/3540 | 4327/4329 | 74/76 | 70/70 | 826/883 |
 | minRadiusMm | 1413/5188 | 116/228 | 733/1007 | 2329/3540 | 3888/4329 | 40/76 | 62/70 | 664/883 |
 | eras | 68/5188 | 0/228 | 0/1007 | 8/3549 | 86/4339 | 0/77 | 6/70 | 3/883 |

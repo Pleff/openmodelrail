@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-41 · 27.12.2026
+
+[Wagenlisten der Minitrix-Sets](DQ-41.md). 90 Sets in 282 Wagen aufgeteilt, 236 davon verknüpft, dazu 29 Wagen aus anderen Artikeln. 22 Vorbilder angelegt. Sechs falsch belegte Längen aus DQ-40 gestrichen, Bvmkz 856 neu zugeordnet, 17 Setnamen berichtigt. 8.051 Artikel, 6.744 mit Verweis, 910 Vorbilder.
+
 ## DQ-40 · 27.12.2026
 
 [Vorbilder für Reisezugwagen](DQ-40.md). Neuer Vorbildkatalog `passenger-cars` mit 205 Bauarten, dazu zwei Güterzuggepäckwagen. 1.729 von 3.161 Reisezugwagen aller sieben Kataloge haben ein Vorbild, vorher waren es 22. Wagengattung bei 15 Artikeln berichtigt. 8.051 Artikel, 6.651 mit Verweis, 888 Vorbilder.

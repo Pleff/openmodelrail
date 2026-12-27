@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 27.12.2026
 
+**[DQ-41](DQ-41.md) abgeschlossen.** 90 Sets von Minitrix in 282 Wagen aufgeteilt. 22 Vorbilder angelegt, 1.981 von 3.346 Reisezugwagen verknüpft, sechs falsch belegte Längen gestrichen.
+
 **[DQ-40](DQ-40.md) abgeschlossen.** Reisezugwagen aller Kataloge. 207 Vorbilder angelegt, 1.729 von 3.161 Wagen verknüpft.
 
 **[DQ-39](DQ-39.md) abgeschlossen.** Güterwagen von Minitrix und Fleischmann N. 23 Vorbilder angelegt, 931 von 1.344 Wagen verknüpft.
@@ -32,7 +34,7 @@
 
 **[DQ-25](DQ-25.md) abgeschlossen.** Alle Vorbilder auf Dubletten geprüft, eine entfernt.
 
-**[DQ-21](DQ-21.md), [DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen.** 6.651 von 8.051 Artikeln sind mit 888 Vorbildern verknüpft. Bei den Lokomotiven sind es 3.833 von 3.859, bei Triebwagen 187 von 189 und bei Triebzügen 209 von 218. Vier Verweise bleiben ungeprüft. Alle Vorbilder haben die drei visuellen Felder. Format 0.1.0.
+**[DQ-21](DQ-21.md), [DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen.** 6.744 von 8.051 Artikeln sind mit 910 Vorbildern verknüpft. Bei den Lokomotiven sind es 3.833 von 3.859, bei Triebwagen 187 von 189 und bei Triebzügen 209 von 218. Vier Verweise bleiben ungeprüft. Alle Vorbilder haben die drei visuellen Felder. Format 0.1.0.
 
 **[DQ-DIGITAL-02](DQ-DIGITAL-02.md) abgeschlossen.** 119 Minitrix-Artikel geprüft. Von 3.619 Funktionsbelegungen haben 3.577 eine spezifische Rolle. [42 offene Belegungen](REPORT.md#digitalfunktionen) betreffen 18 Artikel.
 
@@ -44,7 +46,7 @@
 
 ## Prüfstand
 
-Validator ohne Fehler oder Warnungen. 64 Validator-, 36 Build- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38, die 23 aus DQ-39 und die 205 aus DQ-40 mit dem Portalcode gerendert und angesehen.
+Validator ohne Fehler oder Warnungen. 65 Validator-, 36 Build- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38, die 23 aus DQ-39, die 205 aus DQ-40 und die 22 aus DQ-41 mit dem Portalcode gerendert und angesehen.
 
 ## Nächster Einstieg
 

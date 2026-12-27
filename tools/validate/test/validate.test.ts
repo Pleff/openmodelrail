@@ -3545,6 +3545,8 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
     "15798 15821 15925 15926 15927 15954 15956 15959 15994 18081 18084 18085 18098 18226 18266 " +
     "18267 18290 18291 18297 18430 18703 18718 18722 18723 18726 18922 18923 18924 18926 18953 " +
     "18971 18979 18991 18994 " +
+    // Covered wagon of an unnamed "Dresden" type in a Minitrix coach set, see DQ-41
+    "15681 " +
     // Fleischmann N, see DQ-39
     "781210 781290 809005 820532 820802 820803 822301 822706 822914 822920 823305 823606 823702 " +
     "825736 825746 825747 825810 825811 825812 825813 825814 825816 825817 825818 825819 825820 " +
@@ -3819,7 +3821,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
   const catalog = read("prototypes", "passenger-cars");
   const prototypes = new Map<string, any>(catalog.prototypes.map((p: any) => [p.id, p]));
-  assert.equal(prototypes.size, 205);
+  assert.equal(prototypes.size, 227);
   for (const p of prototypes.values()) {
     assert.ok(catalog.sources[p.src], p.id);
     // No documented length: the drawing says so instead of showing a guess as a fact
@@ -3831,8 +3833,9 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
     const a = catalogs.get(c).articles.find((x: any) => x.article === n);
     return a.units?.[i] ?? a;
   };
-  // Exact scale models that differ from the prototype by 3 % or more, see DQ-40
-  const off = new Set(("h0-roco:6200274 n-minitrix:11628 n-minitrix:18474 n-piko:40660 n-piko:40661 n-piko:40663 " +
+  // Exact scale models that differ from the prototype by 3 % or more, see DQ-40 and DQ-41
+  const off = new Set(("h0-roco:6200274 n-minitrix:11628 n-minitrix:18474 n-minitrix:15377 n-minitrix:15459 " +
+    "n-minitrix:15880 n-minitrix:15887 n-piko:40660 n-piko:40661 n-piko:40663 " +
     "n-piko:40664 n-piko:40665 n-piko:40666 n-piko:40667 n-piko:40669 n-piko:40670 n-piko:40671").split(" "));
   // Maerklin and Trix shorten their coaches to these lengths
   const shortened = new Set([240, 260, 264, 265, 265.3, 267, 268, 270, 282, 282.5, 283, 285, 286]);
@@ -3876,6 +3879,45 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
   for (const n of ["6200279", "6200281"]) assert.equal(unit("h0-roco", n).prototypeRef, undefined, n);
   // CD Apmz 143 on the body of a DB Bpmz: the text about the model is no evidence for the prototype
   assert.equal(unit("h0-maerklin", "43762").prototypeRef, undefined);
-  // Sets without a list of their cars get no prototype from the running text
-  for (const n of ["15425", "15426"]) assert.equal(unit("n-minitrix", n).prototypeRef, undefined, n);
+});
+
+test("DQ-41: Minitrix coach sets list every car with its own type", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const articles = new Map<string, any>(read("vehicles", "n-minitrix").articles.map((a: any) => [a.article, a]));
+  const prototypes = new Map<string, any>(read("prototypes", "passenger-cars").prototypes.map((p: any) => [p.id, p]));
+  const refs = (n: string) => articles.get(n).units.map((u: any) => u.prototypeRef?.split(":")[1]);
+  const coach = new Set(["PASSENGER", "DINING", "SLEEPING", "BAGGAGE", "CONTROL_TRAILER"]);
+  // Car lengths add up to the printed length of the set wherever all of them are known
+  let sets = 0;
+  for (const a of articles.values()) {
+    if (!a.setLengthMm || !(a.units?.length > 1)) continue;
+    if (!a.units.some((u: any) => coach.has(u.category)) || a.units.some((u: any) => u.kind !== "CAR")) continue;
+    // The set data live on the cars, not twice
+    for (const k of ["category", "railways", "eras", "lighting", "prototypeRef"]) assert.equal(a[k], undefined, `${a.id} ${k}`);
+    if (a.units.some((u: any) => !u.lengthMm)) continue;
+    sets++;
+    const sum = a.units.reduce((n: number, u: any) => n + u.lengthMm, 0);
+    assert.ok(Math.abs(sum - a.setLengthMm) <= 1, `${a.id} ${sum} / ${a.setLengthMm}`);
+  }
+  assert.ok(sets >= 77, String(sets));
+  // Mixed sets used to be linked by their first car only
+  assert.deepEqual(refs("18219"), ["sncf-uic-a9", "sncf-vru", "sncf-uic-b10"]);
+  assert.deepEqual(refs("18298"), ["dbpza-753", "dabpza-758"]);
+  // No independent source for the type: the car is listed, the link stays open
+  assert.deepEqual(refs("15426"), ["eurofima-1kl", "bpmz-291", "bpmz-291", "wrmz-137", undefined]);
+  // Bvmkz 856 was rebuilt from the first class Eurofima coach, not from Bvmz 185
+  for (const [c, n] of [["h0-trix", "23060"], ["h0-maerklin", "43660"]]) {
+    const a = read("vehicles", c).articles.find((x: any) => x.article === n);
+    const u = (a.units ?? [a]).map((x: any) => x.prototypeRef);
+    assert.ok(u.includes("passenger-cars:eurofima-1kl") && !u.includes("passenger-cars:bvmz-185"), a.id);
+  }
+  // The source gives 26.8 m for other double-deck cars, 24.7 m for the second class EW II only
+  for (const id of ["dbza-751", "dabza-756", "dbpza-780", "dbpza-682", "dapza-687", "ew-ii-ab"])
+    assert.equal(prototypes.get("passenger-cars:" + id).lengthMm, undefined, id);
+  // 781 has high entrances, 780 low ones
+  assert.ok(!prototypes.get("passenger-cars:dbpza-780").aliases.includes("DBpza 781"));
+  // One name, one prototype
+  const names = [...prototypes.values()].flatMap((p: any) => [p.class, ...(p.aliases ?? [])]);
+  assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), []);
 });

@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.27.2",
+  "revision": "2026.12.27.3",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -32445,7 +32445,8 @@
           "lighting": {
             "technology": "LED",
             "interior": "PREPARED"
-          }
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-b10"
         }
       ],
       "src": "minitrix-neuheiten-2022",
@@ -34080,7 +34081,8 @@
             "features": [
               "DESTINATION_DISPLAY"
             ]
-          }
+          },
+          "prototypeRef": "passenger-cars:dabpza-785"
         }
       ],
       "src": "minitrix-neuheiten-2013",
@@ -34179,7 +34181,8 @@
             "features": [
               "DESTINATION_DISPLAY"
             ]
-          }
+          },
+          "prototypeRef": "passenger-cars:dabpza-785"
         }
       ],
       "src": "minitrix-neuheiten-2017"
@@ -35561,17 +35564,99 @@
       "id": "n-minitrix:15539",
       "article": "15539",
       "name": "Schnellzugwagen-Set „Rheingold“",
-      "category": "PASSENGER",
-      "railways": [
-        "DRG"
-      ],
-      "eras": [
-        "II"
-      ],
-      "lighting": {
-        "interior": "INSTALLED"
-      },
       "setLengthMm": 832,
+      "units": [
+        {
+          "name": "SPw4ü-28",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 122,
+          "prototypeRef": "passenger-cars:spw4ue-28"
+        },
+        {
+          "name": "SB4ük-28",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 147,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:sb4ue-28"
+        },
+        {
+          "name": "SA4ü-28",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 147,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:sa4ue-28"
+        },
+        {
+          "name": "SA4ük-28",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 147,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:sa4ue-28"
+        },
+        {
+          "name": "SB4ü-28",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 147,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:sb4ue-28"
+        },
+        {
+          "name": "SPw4ü-28",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 122,
+          "prototypeRef": "passenger-cars:spw4ue-28"
+        }
+      ],
       "src": "minitrix-neuheiten-2018",
       "productUrl": "https://www.trix.de/en/products/details/article/15539/",
       "manualUrl": "https://static.maerklin.de/damcontent/ff/ef/ffef54d59e4ed7d5e9105405a97244831552568703.pdf"
@@ -35579,33 +35664,116 @@
     {
       "id": "n-minitrix:15681",
       "article": "15681",
-      "name": "Wagenset „Schnellzug“ Bauart und 1",
-      "category": "PASSENGER",
-      "railways": [
-        "DRG"
-      ],
-      "eras": [
-        "II"
-      ],
+      "name": "Wagenset „Schnellzug“",
       "setLengthMm": 510,
+      "units": [
+        {
+          "name": "AB3ü",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ]
+        },
+        {
+          "name": "C3ü",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ]
+        },
+        {
+          "name": "C3ü",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ]
+        },
+        {
+          "name": "C3ü",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ]
+        },
+        {
+          "name": "Pwü",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ]
+        },
+        {
+          "name": "Güterwagen „Dresden“",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ]
+        }
+      ],
       "src": "minitrix-neuheiten-2010"
     },
     {
       "id": "n-minitrix:15801",
       "article": "15801",
       "name": "Schnellzugwagen-Set „Berlin – Hamburg“",
-      "category": "PASSENGER",
-      "railways": [
-        "DRB"
-      ],
-      "eras": [
-        "II"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 300,
+      "units": [
+        {
+          "name": "WR4ü",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DRB"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "Pw4ü-37",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DRB"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:pw4ue-36"
+        }
+      ],
       "src": "minitrix-neuheiten-2017",
       "productUrl": "https://www.trix.de/en/products/details/article/15801/"
     },
@@ -35613,18 +35781,40 @@
       "id": "n-minitrix:15802",
       "article": "15802",
       "name": "Schnellzugwagen-Set „Berlin – Hamburg“",
-      "category": "PASSENGER",
-      "railways": [
-        "DRB"
-      ],
-      "eras": [
-        "II"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 266,
+      "units": [
+        {
+          "name": "AB4ü-39",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRB"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "BC4ü-39",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRB"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abc4ue-39"
+        }
+      ],
       "src": "minitrix-neuheiten-2017",
       "productUrl": "https://www.trix.de/en/products/details/article/15802/"
     },
@@ -35652,43 +35842,184 @@
       "id": "n-minitrix:15859",
       "article": "15859",
       "name": "Schnellzug-Wagenset „D119“",
-      "category": "PASSENGER",
-      "railways": [
-        "DRG"
-      ],
-      "eras": [
-        "II"
-      ],
       "setLengthMm": 748,
+      "units": [
+        {
+          "name": "AB4ü Bay 02",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 119,
+          "prototypeRef": "passenger-cars:ab4ue-bay-02"
+        },
+        {
+          "name": "C4ü-28",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 136,
+          "prototypeRef": "passenger-cars:c4ue-28"
+        },
+        {
+          "name": "WR4ü",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 147
+        },
+        {
+          "name": "C4ü Bay 08",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 119,
+          "prototypeRef": "passenger-cars:ccue-bay-08"
+        },
+        {
+          "name": "AB4ü Bay 02",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 119,
+          "prototypeRef": "passenger-cars:ab4ue-bay-02"
+        },
+        {
+          "name": "Pw4ü Bay 06",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 108,
+          "prototypeRef": "passenger-cars:ppue-bay-06"
+        }
+      ],
       "src": "minitrix-neuheiten-2010"
     },
     {
       "id": "n-minitrix:15966",
       "article": "15966",
       "name": "Wagen-Set „Bayerischer Schnellzug um 1925“",
-      "category": "PASSENGER",
-      "eras": [
-        "II"
-      ],
-      "lighting": {
-        "interior": "PREPARED"
-      },
       "setLengthMm": 357,
+      "units": [
+        {
+          "name": "AB4ü Bay 02",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 119,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ab4ue-bay-02"
+        },
+        {
+          "name": "C4ü Bay 08",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 119,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ccue-bay-08"
+        },
+        {
+          "name": "C4ü Bay 08",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 119,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ccue-bay-08"
+        }
+      ],
       "src": "minitrix-neuheiten-2013",
       "productUrl": "https://www.trix.de/en/products/details/article/15966/"
     },
     {
       "id": "n-minitrix:15967",
       "article": "15967",
-      "name": "Ergänzungs-Wagen-Set „Bayerischer Schnellzug Speisewagen WR 6ü",
-      "category": "PASSENGER",
-      "eras": [
-        "II"
-      ],
-      "lighting": {
-        "interior": "PREPARED"
-      },
+      "name": "Ergänzungs-Wagen-Set „Bayerischer Schnellzug um 1925“",
       "setLengthMm": 240,
+      "units": [
+        {
+          "name": "WR6ü",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 132,
+          "lighting": {
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "Pw4ü Bay 06",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 108,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ppue-bay-06"
+        }
+      ],
       "src": "minitrix-neuheiten-2013",
       "productUrl": "https://www.trix.de/en/products/details/article/15967/"
     },
@@ -36160,40 +36491,183 @@
     {
       "id": "n-minitrix:15548",
       "article": "15548",
-      "name": "Schnellzug-Wagen-Set Bauart AB4üm-63",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "III"
-      ],
-      "lighting": {
-        "rearLights": "GENERIC",
-        "interior": "PREPARED"
-      },
+      "name": "Schnellzug-Wagen-Set",
       "setLengthMm": 825,
+      "units": [
+        {
+          "name": "AB4üm-63",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "rearLights": "GENERIC",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abm-225"
+        },
+        {
+          "name": "A4üm-54",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:am-202"
+        },
+        {
+          "name": "B4üm-54",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bm-232"
+        },
+        {
+          "name": "B4üm-63",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bm-234"
+        },
+        {
+          "name": "BD4üm-61",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bdms-273"
+        }
+      ],
       "src": "minitrix-neuheiten-2016",
-      "productUrl": "https://www.trix.de/en/products/details/article/15548/",
-      "prototypeRef": "passenger-cars:abm-225"
+      "productUrl": "https://www.trix.de/en/products/details/article/15548/"
     },
     {
       "id": "n-minitrix:15870",
       "article": "15870",
       "name": "Schnellzugwagen-Set „Rheingold ’62“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "III"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "rearLights": "DUAL_RED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 825,
+      "units": [
+        {
+          "name": "AD4üm-62",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:admh-101"
+        },
+        {
+          "name": "Av4üm-62",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "rearLights": "DUAL_RED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:avmz-111"
+        },
+        {
+          "name": "Av4üm-62",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:avmz-111"
+        },
+        {
+          "name": "WR4üm-62",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:wrmh-131"
+        },
+        {
+          "name": "Ap4üm-62",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:apmz-121"
+        }
+      ],
       "src": "minitrix-herbstneuheiten-2018",
       "productUrl": "https://www.trix.de/en/products/details/article/15870/",
       "manualUrl": "https://static.maerklin.de/damcontent/5c/2a/5c2a2679a6d82d4b89bd0450c323642c1594727137.pdf"
@@ -36247,18 +36721,59 @@
       "id": "n-minitrix:18259",
       "article": "18259",
       "name": "Schnellzugwagen-Set „F 41 Senator“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "III"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 419,
+      "units": [
+        {
+          "name": "A4üe",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 136,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ab4ue-38"
+        },
+        {
+          "name": "A4üe",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 136,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ab4ue-38"
+        },
+        {
+          "name": "WR4ü[e]",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 147,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        }
+      ],
       "src": "minitrix-neuheiten-2022",
       "productUrl": "https://www.trix.de/en/products/details/article/18259/"
     },
@@ -36410,32 +36925,85 @@
       "id": "n-minitrix:18277",
       "article": "18277",
       "name": "Wagen-Set „Nahverkehr der DR“",
-      "category": "PASSENGER",
-      "railways": [
-        "DR"
-      ],
-      "eras": [
-        "III"
-      ],
       "setLengthMm": 258,
+      "units": [
+        {
+          "name": "B 541",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 86
+        },
+        {
+          "name": "B 541",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 86
+        },
+        {
+          "name": "Btr 541",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 86
+        }
+      ],
       "src": "minitrix-neuheiten-2025"
     },
     {
       "id": "n-minitrix:18286",
       "article": "18286",
       "name": "Schnellzugwagen-Set 1 „D 96“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "III"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 300,
+      "units": [
+        {
+          "name": "WR4ü",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "Pw4ü-37",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:pw4ue-36"
+        }
+      ],
       "src": "minitrix-neuheiten-2023",
       "productUrl": "https://www.trix.de/en/products/details/article/18286/"
     },
@@ -36443,18 +37011,41 @@
       "id": "n-minitrix:18287",
       "article": "18287",
       "name": "Schnellzugwagen-Set 2 „D 96“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "III"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 266,
+      "units": [
+        {
+          "name": "AB4ü-38",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ab4ue-38"
+        },
+        {
+          "name": "BC4ü-39",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abc4ue-39"
+        }
+      ],
       "src": "minitrix-neuheiten-2023",
       "productUrl": "https://www.trix.de/en/products/details/article/18287/"
     },
@@ -36502,14 +37093,54 @@
       "id": "n-minitrix:18724",
       "article": "18724",
       "name": "Wagenset „Nahverkehr um Hamburg“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "III"
-      ],
       "setLengthMm": 350,
+      "units": [
+        {
+          "name": "AB-21",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ]
+        },
+        {
+          "name": "Bd-21b",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ]
+        },
+        {
+          "name": "Bd-21b",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ]
+        },
+        {
+          "name": "Pwi-23",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "prototypeRef": "passenger-cars:pwi-30"
+        }
+      ],
       "src": "minitrix-neuheiten-2024"
     },
     {
@@ -36655,17 +37286,54 @@
       "id": "n-minitrix:15095",
       "article": "15095",
       "name": "Schnellzug-Wagen-Set „MIMARA“",
-      "category": "PASSENGER",
-      "railways": [
-        "HŽ"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "interior": "PREPARED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Beelmt",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "HŽ"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "Beelmt",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "HŽ"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "Aeelmt",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "HŽ"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          }
+        }
+      ],
       "src": "minitrix-neuheiten-2013",
       "productUrl": "https://www.trix.de/en/products/details/article/15095/"
     },
@@ -36691,19 +37359,95 @@
       "id": "n-minitrix:15219",
       "article": "15219",
       "name": "Schnellzug-Wagen-Set „D 360“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "rearLights": "GENERIC",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 825,
+      "units": [
+        {
+          "name": "Büm 234",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "rearLights": "GENERIC",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bm-234"
+        },
+        {
+          "name": "Büm 234",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bm-234"
+        },
+        {
+          "name": "ABüm 225",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abm-225"
+        },
+        {
+          "name": "ABüm 225",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abm-225"
+        },
+        {
+          "name": "Düms 905",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:dms-905"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15219/",
       "manualUrl": "https://static.maerklin.de/damcontent/a5/e5/a5e53f0efce72ec722be9dea6bcdd9151594727161.pdf"
@@ -36779,18 +37523,41 @@
       "id": "n-minitrix:15311",
       "article": "15311",
       "name": "Wagen-Set „Gex“",
-      "category": "BAGGAGE",
-      "railways": [
-        "DR"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 330,
+      "units": [
+        {
+          "name": "Poste-c/26",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "Poste-c/26",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15311/"
     },
@@ -36798,15 +37565,43 @@
       "id": "n-minitrix:15371",
       "article": "15371",
       "name": "Schnellzugwagen-Set „Orient-Express“",
-      "category": "PASSENGER",
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 306,
+      "units": [
+        {
+          "name": "Y/B, 2. Klasse",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "CFR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bme-y"
+        },
+        {
+          "name": "Y/B, 2. Klasse",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "MAV"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bme-y"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15371/"
     },
@@ -36814,18 +37609,60 @@
       "id": "n-minitrix:15372",
       "article": "15372",
       "name": "Schnellzugwagen-Set „Orient-Express“",
-      "category": "PASSENGER",
-      "railways": [
-        "SNCF"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 459,
+      "units": [
+        {
+          "name": "A9",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-a9"
+        },
+        {
+          "name": "B10",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-b10"
+        },
+        {
+          "name": "B7D",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-a7d"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15372/"
     },
@@ -36833,18 +37670,43 @@
       "id": "n-minitrix:15373",
       "article": "15373",
       "name": "Schnellzugwagen-Set „Orient-Express“",
-      "category": "PASSENGER",
-      "railways": [
-        "SNCF"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 306,
+      "units": [
+        {
+          "name": "B9c9x, hohes Dach",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-b9c9x"
+        },
+        {
+          "name": "B9c9x, niedriges Dach",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-b9c9x"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15373/"
     },
@@ -36897,19 +37759,61 @@
       "id": "n-minitrix:15459",
       "article": "15459",
       "name": "Schnellzug-Wagen-Set „IC 611 Gutenberg“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "rearLights": "GENERIC",
-        "interior": "INSTALLED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Apmz 122",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:apmz-122"
+        },
+        {
+          "name": "ARmz 211.0",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:armz-211"
+        },
+        {
+          "name": "Bm 235",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "rearLights": "GENERIC",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:bm-234"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15459/",
       "manualUrl": "https://static.maerklin.de/damcontent/2d/4c/2d4c59ac992906f1fe29f42b09e268741594727272.pdf"
@@ -36918,18 +37822,60 @@
       "id": "n-minitrix:15460",
       "article": "15460",
       "name": "Schnellzug-Wagen-Set „IC 611 Gutenberg“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "INSTALLED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Avmz 111.1",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:avmz-111"
+        },
+        {
+          "name": "Bm 235",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:bm-234"
+        },
+        {
+          "name": "Bpmz 291.3",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:bpmz-291"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15460/",
       "manualUrl": "https://static.maerklin.de/damcontent/c6/84/c6842b548c5b6e3bce99d01e28e244211568286484.pdf"
@@ -36938,19 +37884,95 @@
       "id": "n-minitrix:15473",
       "article": "15473",
       "name": "Schnellzugwagen-Set „D 730“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "rearLights": "GENERIC",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 825,
+      "units": [
+        {
+          "name": "Büm 234",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bm-234"
+        },
+        {
+          "name": "Aüm 203",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:am-203"
+        },
+        {
+          "name": "Bcüm 243",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bcm-243"
+        },
+        {
+          "name": "WLABümh 174",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:wlabmh-174"
+        },
+        {
+          "name": "Düm 902",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "rearLights": "GENERIC",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:dms-902"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15473/",
       "manualUrl": "https://static.maerklin.de/damcontent/68/60/6860a140caf37f078e52898f8269d52f1594727182.pdf"
@@ -36959,21 +37981,62 @@
       "id": "n-minitrix:15474",
       "article": "15474",
       "name": "Wagen-Set „City-Bahn“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "headlights": "TRIPLE",
-        "rearLights": "DUAL_RED",
-        "directional": true,
-        "interior": "PREPARED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "ABnrzb 772.1",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abn-703"
+        },
+        {
+          "name": "ABnrzb 772.1",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abn-703"
+        },
+        {
+          "name": "BDnrzf 784",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true
+          },
+          "prototypeRef": "passenger-cars:bdnrzf-740"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15474/",
       "manualUrl": "https://static.maerklin.de/damcontent/14/9f/149fc5f50cce94a94400ad6db9da894e1560956289.pdf"
@@ -36982,18 +38045,60 @@
       "id": "n-minitrix:15502",
       "article": "15502",
       "name": "Schnellzugwagen-Set Nizza – Paris",
-      "category": "PASSENGER",
-      "railways": [
-        "SNCF"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 459,
+      "units": [
+        {
+          "name": "B10",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-b10"
+        },
+        {
+          "name": "B10",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-b10"
+        },
+        {
+          "name": "A7Dd",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-a7d"
+        }
+      ],
       "src": "minitrix-neuheiten-2018",
       "productUrl": "https://www.trix.de/en/products/details/article/15502/"
     },
@@ -37106,18 +38211,43 @@
       "id": "n-minitrix:15540",
       "article": "15540",
       "name": "Wagen-Set „Deutsche Bundespost“",
-      "category": "BAGGAGE",
-      "railways": [
-        "DBP"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 330,
+      "units": [
+        {
+          "name": "Post mr-a",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DBP"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:post-mr-a"
+        },
+        {
+          "name": "Post mr-a",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DBP"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:post-mr-a"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15540/"
     },
@@ -37125,17 +38255,64 @@
       "id": "n-minitrix:15545",
       "article": "15545",
       "name": "Wagen-Set „IC 180 Albrecht Dürer“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "rearLights": "GENERIC"
-      },
       "setLengthMm": 667,
+      "units": [
+        {
+          "name": "Avümz 111",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "rearLights": "GENERIC"
+          },
+          "prototypeRef": "passenger-cars:avmz-111"
+        },
+        {
+          "name": "Avümz 111",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:avmz-111"
+        },
+        {
+          "name": "Apümz 121",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:apmz-121"
+        },
+        {
+          "name": "ARümh 217",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 172,
+          "prototypeRef": "passenger-cars:armh-217"
+        }
+      ],
       "src": "minitrix-neuheiten-2015",
       "manualUrl": "https://static.maerklin.de/damcontent/a6/fc/a6fc1916a4305738b3c527b73837aaa51594727029.pdf"
     },
@@ -37188,18 +38365,57 @@
       "id": "n-minitrix:15639",
       "article": "15639",
       "name": "Personenwagen-Set „D796“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "ABm",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "Bm",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "Bm",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        }
+      ],
       "src": "minitrix-neuheiten-2016",
       "productUrl": "https://www.trix.de/en/products/details/article/15639/"
     },
@@ -37207,18 +38423,43 @@
       "id": "n-minitrix:15691",
       "article": "15691",
       "name": "Wagen-Set „TEE CAPITOLE“",
-      "category": "PASSENGER",
-      "railways": [
-        "SNCF"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 318,
+      "units": [
+        {
+          "name": "Großraumwagen 1. Klasse",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 159,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:grand-confort-a8tu"
+        },
+        {
+          "name": "Großraumwagen 1. Klasse",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 159,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:grand-confort-a8tu"
+        }
+      ],
       "src": "minitrix-sommerneuheiten-2016",
       "productUrl": "https://www.trix.de/en/products/details/article/15691/"
     },
@@ -37226,18 +38467,43 @@
       "id": "n-minitrix:15692",
       "article": "15692",
       "name": "Wagen-Set „TEE CAPITOLE“",
-      "category": "BAGGAGE",
-      "railways": [
-        "SNCF"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 318,
+      "units": [
+        {
+          "name": "Großraumwagen 1. Klasse mit Gepäckabteil",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 159,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:grand-confort-a4dtux"
+        },
+        {
+          "name": "Speisewagen",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 159,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:grand-confort-vru"
+        }
+      ],
       "src": "minitrix-sommerneuheiten-2016",
       "productUrl": "https://www.trix.de/en/products/details/article/15692/"
     },
@@ -37280,19 +38546,81 @@
       "id": "n-minitrix:15806",
       "article": "15806",
       "name": "Personenwagen-Set „Neue Farben“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV",
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 660,
+      "units": [
+        {
+          "name": "ABm 241",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV",
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bcm-241"
+        },
+        {
+          "name": "ABm 241",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV",
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bcm-241"
+        },
+        {
+          "name": "Bnb 719",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV",
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bn-719"
+        },
+        {
+          "name": "Bnb 719",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV",
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bn-719"
+        }
+      ],
       "src": "minitrix-neuheiten-2018",
       "productUrl": "https://www.trix.de/en/products/details/article/15806/"
     },
@@ -37348,17 +38676,89 @@
       "id": "n-minitrix:15879",
       "article": "15879",
       "name": "Schnellzug-Wagenset",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "interior": "PREPARED"
-      },
       "setLengthMm": 825,
+      "units": [
+        {
+          "name": "Dms 902",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:dms-902"
+        },
+        {
+          "name": "Am 202",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:am-202"
+        },
+        {
+          "name": "ABm 225",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abm-225"
+        },
+        {
+          "name": "Bm 232",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bm-232"
+        },
+        {
+          "name": "Bm 232",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bm-232"
+        }
+      ],
       "src": "minitrix-neuheiten-2011",
       "productUrl": "https://www.trix.de/en/products/details/article/15879/"
     },
@@ -37366,17 +38766,57 @@
       "id": "n-minitrix:15880",
       "article": "15880",
       "name": "Ergänzung zum Schnellzug-Wagenset",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "interior": "PREPARED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "BDms 273",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bdms-273"
+        },
+        {
+          "name": "Bcm 243",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bcm-243"
+        },
+        {
+          "name": "WRmh 132",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:wrmh-132"
+        }
+      ],
       "src": "minitrix-neuheiten-2011",
       "productUrl": "https://www.trix.de/en/products/details/article/15880/"
     },
@@ -37384,14 +38824,53 @@
       "id": "n-minitrix:15882",
       "article": "15882",
       "name": "Doppelstockwagen-Set",
-      "category": "PASSENGER",
-      "railways": [
-        "DR"
-      ],
-      "eras": [
-        "IV"
-      ],
       "setLengthMm": 451,
+      "units": [
+        {
+          "name": "DBv",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ]
+        },
+        {
+          "name": "DBv",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ]
+        },
+        {
+          "name": "DBv",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ]
+        },
+        {
+          "name": "DBv",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ]
+        }
+      ],
       "src": "minitrix-neuheiten-2011",
       "manualUrl": "https://static.maerklin.de/damcontent/1e/42/1e4242069cd27649ce5f92a83b4d770b1434535654.pdf"
     },
@@ -37399,39 +38878,104 @@
       "id": "n-minitrix:15888",
       "article": "15888",
       "name": "Wagen-Set „Müngstener Brücke“",
-      "category": "BAGGAGE",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "headlights": "TRIPLE",
-        "rearLights": "DUAL_RED",
-        "directional": true,
-        "interior": "PREPARED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "BDnf 735",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true,
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bdnf-738"
+        },
+        {
+          "name": "ABnb 703",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abn-703"
+        },
+        {
+          "name": "Bnb 719",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bn-719"
+        }
+      ],
       "src": "minitrix-neuheiten-2012",
       "productUrl": "https://www.trix.de/en/products/details/article/15888/"
     },
     {
       "id": "n-minitrix:15889",
       "article": "15889",
-      "name": "Ergänzung zum Wagen-Set „Müngstener",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "rearLights": "PREPARED",
-        "interior": "PREPARED"
-      },
+      "name": "Ergänzung zum Wagen-Set „Müngstener Brücke“",
       "setLengthMm": 330,
+      "units": [
+        {
+          "name": "Bnb 719",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "rearLights": "PREPARED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bn-719"
+        },
+        {
+          "name": "Bnb 719",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "rearLights": "PREPARED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bn-719"
+        }
+      ],
       "src": "minitrix-neuheiten-2012",
       "productUrl": "https://www.trix.de/en/products/details/article/15889/"
     },
@@ -37439,17 +38983,60 @@
       "id": "n-minitrix:15948",
       "article": "15948",
       "name": "Personenwagen-Set „30 Jahre InterRegio“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "interior": "INSTALLED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Aim 260",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:aimz-260"
+        },
+        {
+          "name": "ARbuimz 262",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:arkimbz-262"
+        },
+        {
+          "name": "Bim 263",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:bimz-264"
+        }
+      ],
       "src": "minitrix-neuheiten-2018"
     },
     {
@@ -37504,18 +39091,60 @@
       "id": "n-minitrix:15995",
       "article": "15995",
       "name": "Schnellzugwagen-Set „Balt-Orient-Express“ Bauart UIC-Y",
-      "category": "PASSENGER",
-      "railways": [
-        "DR"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 459,
+      "units": [
+        {
+          "name": "2. Klasse, UIC-Y",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bme-y"
+        },
+        {
+          "name": "2. Klasse, UIC-Y",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bme-y"
+        },
+        {
+          "name": "1. Klasse, UIC-Y",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ame-y"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15995/"
     },
@@ -37523,15 +39152,60 @@
       "id": "n-minitrix:15996",
       "article": "15996",
       "name": "Schnellzugwagen-Set „Balt-Orient-Express“",
-      "category": "PASSENGER",
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 459,
+      "units": [
+        {
+          "name": "WLAB",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:wlabme-y"
+        },
+        {
+          "name": "WLAB",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "CFR"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:wlabme-y"
+        },
+        {
+          "name": "WLAB",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "MAV"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:wlabme-y"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15996/"
     },
@@ -37539,15 +39213,60 @@
       "id": "n-minitrix:15997",
       "article": "15997",
       "name": "Schnellzugwagen-Set „Balt-Orient-Express“ Bauart UIC-Y",
-      "category": "PASSENGER",
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 459,
+      "units": [
+        {
+          "name": "2. Klasse, UIC-Y",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "ČSD"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bme-y"
+        },
+        {
+          "name": "2. Klasse, UIC-Y",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "ČSD"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bme-y"
+        },
+        {
+          "name": "Liegewagen, UIC-Y",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "ČSD"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bcme-y"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15997/"
     },
@@ -37555,18 +39274,60 @@
       "id": "n-minitrix:18219",
       "article": "18219",
       "name": "Schnellzugwagen-Set „Nizza – Paris“",
-      "category": "PASSENGER",
-      "railways": [
-        "SNCF"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 459,
+      "units": [
+        {
+          "name": "A9",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-a9"
+        },
+        {
+          "name": "Vru",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:sncf-vru"
+        },
+        {
+          "name": "B10",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-b10"
+        }
+      ],
       "src": "minitrix-neuheiten-2022",
       "productUrl": "https://www.trix.de/en/products/details/article/18219/"
     },
@@ -37574,18 +39335,53 @@
       "id": "n-minitrix:18264",
       "article": "18264",
       "name": "Wagen-Set „Kunst-Silberlinge“",
-      "category": "PASSENGER",
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "headlights": "TRIPLE",
-        "rearLights": "DUAL_RED",
-        "directional": true,
-        "interior": "PREPARED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Nahverkehrswagen 2. Klasse",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bn-719"
+        },
+        {
+          "name": "Nahverkehrswagen 1./2. Klasse",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abn-703"
+        },
+        {
+          "name": "Nahverkehrs-Steuerwagen",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true,
+            "interior": "PREPARED"
+          }
+        }
+      ],
       "src": "minitrix-neuheiten-2026",
       "productUrl": "https://www.trix.de/en/products/details/article/18264/"
     },
@@ -37723,18 +39519,60 @@
       "id": "n-minitrix:18295",
       "article": "18295",
       "name": "Personenwagen-Set Teil 1",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 409,
+      "units": [
+        {
+          "name": "Byg 514",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 122,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:b4yg"
+        },
+        {
+          "name": "Byg 514",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 122,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:b4yg"
+        },
+        {
+          "name": "ABnb 703",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abn-703"
+        }
+      ],
       "src": "minitrix-sommerneuheiten-2024",
       "productUrl": "https://www.trix.de/en/products/details/article/18295/"
     },
@@ -37742,17 +39580,51 @@
       "id": "n-minitrix:18296",
       "article": "18296",
       "name": "Personenwagen-Set Teil 2",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "interior": "INSTALLED"
-      },
       "setLengthMm": 307,
+      "units": [
+        {
+          "name": "D2ie (Pwi-23)",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "prototypeRef": "passenger-cars:pwi-30"
+        },
+        {
+          "name": "Gs 210",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "prototypeRef": "freight-cars:gs-210"
+        },
+        {
+          "name": "MDyg 986",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 144,
+          "lighting": {
+            "technology": "LED",
+            "rearLights": "GENERIC",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:mdyg-986"
+        }
+      ],
       "src": "minitrix-sommerneuheiten-2024",
       "manualUrl": "https://static.maerklin.de/damcontent/e9/ca/e9ca823225c2f40a7f55324de9a143d41723464615.pdf"
     },
@@ -37807,35 +39679,142 @@
     {
       "id": "n-minitrix:18709",
       "article": "18709",
-      "name": "Personenwagen-Set „Nahverkehr“ Bauart Bye 670",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "interior": "INSTALLED"
-      },
+      "name": "Personenwagen-Set „Nahverkehr“",
       "setLengthMm": 534,
+      "units": [
+        {
+          "name": "Bye 670",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:c4i-43"
+        },
+        {
+          "name": "Bye 670",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:c4i-43"
+        },
+        {
+          "name": "AByse 617",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lighting": {
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "name": "Düe 938",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:pw4ue-36"
+        }
+      ],
       "src": "minitrix-herbstneuheiten-2021"
     },
     {
       "id": "n-minitrix:18720",
       "article": "18720",
       "name": "Schnellzugwagen-Set „Swiss Express“ Teil 1",
-      "category": "PASSENGER",
-      "railways": [
-        "SBB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "interior": "PREPARED"
-      },
       "setLengthMm": 616,
+      "units": [
+        {
+          "name": "AD",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 154,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-ad"
+        },
+        {
+          "name": "WR",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 154,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-wr"
+        },
+        {
+          "name": "B",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 154,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-b"
+        },
+        {
+          "name": "B",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 154,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-b"
+        }
+      ],
       "src": "minitrix-neuheiten-2024",
       "productUrl": "https://www.trix.de/en/products/details/article/18720/"
     },
@@ -37843,17 +39822,41 @@
       "id": "n-minitrix:18721",
       "article": "18721",
       "name": "Schnellzugwagen-Set „Swiss Express“ Teil 2",
-      "category": "PASSENGER",
-      "railways": [
-        "SBB"
-      ],
-      "eras": [
-        "IV"
-      ],
-      "lighting": {
-        "interior": "PREPARED"
-      },
       "setLengthMm": 308,
+      "units": [
+        {
+          "name": "A",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 154,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-a"
+        },
+        {
+          "name": "B",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 154,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-b"
+        }
+      ],
       "src": "minitrix-neuheiten-2024",
       "productUrl": "https://www.trix.de/en/products/details/article/18721/"
     },
@@ -37954,18 +39957,98 @@
       "id": "n-minitrix:15160",
       "article": "15160",
       "name": "Wagen-Set „METROPOLITAN“ Teil 1",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "cab": "INSTALLED",
-        "interior": "INSTALLED"
-      },
       "setLengthMm": 825,
+      "units": [
+        {
+          "name": "Apmz 116.0",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:apmz-116"
+        },
+        {
+          "name": "Apmz 116.2",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:apmz-116"
+        },
+        {
+          "name": "Apmkz 116.6",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:apmz-116"
+        },
+        {
+          "name": "Apmz 116.4",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:apmz-116"
+        },
+        {
+          "name": "Apmbzf 116.8",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true,
+            "cab": "INSTALLED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:apmbzf-116"
+        }
+      ],
       "src": "minitrix-neuheiten-2023",
       "manualUrl": "https://static.maerklin.de/damcontent/50/06/5006e294b16349ce1801c229f3b0d1a11765258469.pdf"
     },
@@ -37973,17 +40056,43 @@
       "id": "n-minitrix:15161",
       "article": "15161",
       "name": "Wagen-Set „METROPOLITAN“ Teil 2",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "interior": "INSTALLED"
-      },
       "setLengthMm": 330,
+      "units": [
+        {
+          "name": "Apmz 116.4",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:apmz-116"
+        },
+        {
+          "name": "Apmkz 116.2",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:apmz-116"
+        }
+      ],
       "src": "minitrix-neuheiten-2023"
     },
     {
@@ -38035,17 +40144,79 @@
       "id": "n-minitrix:15305",
       "article": "15305",
       "name": "Doppelstockwagen-Set der CFL",
-      "category": "PASSENGER",
-      "railways": [
-        "CFL"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "interior": "INSTALLED"
-      },
       "setLengthMm": 668,
+      "units": [
+        {
+          "name": "Doppelstockwagen 2. Klasse",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "CFL"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 167,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:dbpza-780"
+        },
+        {
+          "name": "Doppelstockwagen 2. Klasse",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "CFL"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 167,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:dbpza-780"
+        },
+        {
+          "name": "Doppelstockwagen 1./2. Klasse",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "CFL"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 167,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "name": "Doppelstock-Steuerwagen",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "CFL"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 167,
+          "lighting": {
+            "technology": "LED",
+            "headlights": "GENERIC",
+            "rearLights": "GENERIC",
+            "directional": true,
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:dbpbzfa-763"
+        }
+      ],
       "src": "minitrix-neuheiten-2015"
     },
     {
@@ -38207,21 +40378,62 @@
       "id": "n-minitrix:15392",
       "article": "15392",
       "name": "Wagen-Set „Regional-Express“",
-      "category": "BAGGAGE",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "headlights": "TRIPLE",
-        "rearLights": "DUAL_RED",
-        "directional": true,
-        "interior": "PREPARED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "BDnrzf",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true,
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "ABn",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abn-703"
+        },
+        {
+          "name": "Bn",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bn-719"
+        }
+      ],
       "src": "minitrix-neuheiten-2014",
       "productUrl": "https://www.trix.de/en/products/details/article/15392/",
       "manualUrl": "https://static.maerklin.de/damcontent/15/85/1585fbac6631faa5c1e5c7cd0dabdd631434535851.pdf"
@@ -38229,19 +40441,44 @@
     {
       "id": "n-minitrix:15393",
       "article": "15393",
-      "name": "Ergänzungswagen-Set„ Regional-Express“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
+      "name": "Ergänzungswagen-Set „Regional-Express“",
       "setLengthMm": 330,
+      "units": [
+        {
+          "name": "Bn",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bn-719"
+        },
+        {
+          "name": "Bn",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bn-719"
+        }
+      ],
       "src": "minitrix-neuheiten-2014",
       "productUrl": "https://www.trix.de/en/products/details/article/15393/"
     },
@@ -38330,18 +40567,78 @@
     {
       "id": "n-minitrix:15425",
       "article": "15425",
-      "name": "Wagen-Set „Touristik-Zug“ Bauart Bpmz 857",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "rearLights": "GENERIC"
-      },
+      "name": "Wagen-Set „Touristik-Zug“",
       "setLengthMm": 832,
+      "units": [
+        {
+          "name": "Bvmkz 856",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "rearLights": "GENERIC"
+          },
+          "prototypeRef": "passenger-cars:eurofima-1kl"
+        },
+        {
+          "name": "Bvmkz 856",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:eurofima-1kl"
+        },
+        {
+          "name": "Bpmz 857",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bpmz-291"
+        },
+        {
+          "name": "Bpmz 857",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bpmz-291"
+        },
+        {
+          "name": "WRkmz 858.1",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 172,
+          "prototypeRef": "passenger-cars:wrmz-137"
+        }
+      ],
       "src": "minitrix-herbstneuheiten-2013",
       "productUrl": "https://www.trix.de/en/products/details/article/15425/",
       "manualUrl": "https://static.maerklin.de/damcontent/97/95/9795430734f332125c927ed4115447d31594727090.pdf"
@@ -38349,18 +40646,74 @@
     {
       "id": "n-minitrix:15426",
       "article": "15426",
-      "name": "Wagen-Set „Touristik-Zug“ Bauart Bpmz 857",
-      "category": "BAGGAGE",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "rearLights": "GENERIC"
-      },
+      "name": "Wagen-Set „Touristik-Zug“",
       "setLengthMm": 832,
+      "units": [
+        {
+          "name": "Bvmkz 856",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:eurofima-1kl"
+        },
+        {
+          "name": "Bpmz 857",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bpmz-291"
+        },
+        {
+          "name": "Bpmz 857",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bpmz-291"
+        },
+        {
+          "name": "WRkmz 858.1",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 172,
+          "prototypeRef": "passenger-cars:wrmz-137"
+        },
+        {
+          "name": "Dmsdz 959",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165
+        }
+      ],
       "src": "minitrix-herbstneuheiten-2013",
       "productUrl": "https://www.trix.de/en/products/details/article/15426/"
     },
@@ -38382,21 +40735,45 @@
       "id": "n-minitrix:15467",
       "article": "15467",
       "name": "Personenwagen-Set",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "headlights": "TRIPLE",
-        "rearLights": "DUAL_RED",
-        "directional": true,
-        "interior": "PREPARED"
-      },
       "setLengthMm": 330,
+      "units": [
+        {
+          "name": "BDnrzf 784.2",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true
+          },
+          "prototypeRef": "passenger-cars:bdnrzf-740"
+        },
+        {
+          "name": "ABnrzb 772.3",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abn-703"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15467/",
       "manualUrl": "https://static.maerklin.de/damcontent/71/cd/71cd94c2be674d41d600001887d5b1601557292377.pdf"
@@ -38418,24 +40795,48 @@
       },
       "setLengthMm": 165,
       "src": "minitrix-neuheiten-2019",
-      "productUrl": "https://www.trix.de/en/products/details/article/15468/"
+      "productUrl": "https://www.trix.de/en/products/details/article/15468/",
+      "prototypeRef": "passenger-cars:bn-719"
     },
     {
       "id": "n-minitrix:15480",
       "article": "15480",
       "name": "Liegewagen-Set",
-      "category": "PASSENGER",
-      "railways": [
-        "DSB"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 330,
+      "units": [
+        {
+          "name": "Bcm",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "DSB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "Bcm",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "DSB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        }
+      ],
       "src": "minitrix-neuheiten-2014",
       "productUrl": "https://www.trix.de/en/products/details/article/15480/"
     },
@@ -38656,38 +41057,123 @@
     {
       "id": "n-minitrix:15673",
       "article": "15673",
-      "name": "Wagen-Set „Lufthansa Airport-Express“ Bauart Avmz 106",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "rearLights": "GENERIC"
-      },
+      "name": "Wagen-Set „Lufthansa Airport-Express“",
       "setLengthMm": 495,
-      "src": "minitrix-herbstneuheiten-2016",
-      "prototypeRef": "passenger-cars:eurofima-1kl"
+      "units": [
+        {
+          "name": "Avmz 106",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:eurofima-1kl"
+        },
+        {
+          "name": "Bpmz 296",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "rearLights": "GENERIC",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:bpmz-291"
+        },
+        {
+          "name": "Bpmz 296",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:bpmz-291"
+        }
+      ],
+      "src": "minitrix-herbstneuheiten-2016"
     },
     {
       "id": "n-minitrix:15682",
       "article": "15682",
-      "name": "Personenwagen-Set „EC 40 Molière“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "rearLights": "GENERIC",
-        "interior": "PREPARED"
-      },
+      "name": "Personenwagen-Set „EC 41 Molière“",
       "setLengthMm": 502,
+      "units": [
+        {
+          "name": "Avmz 111.1",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "rearLights": "GENERIC",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:avmz-111"
+        },
+        {
+          "name": "ARmh 217",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 172,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:armh-217"
+        },
+        {
+          "name": "Bpmz 291.3",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bpmz-291"
+        }
+      ],
       "src": "minitrix-neuheiten-2017",
       "productUrl": "https://www.trix.de/en/products/details/article/15682/",
       "manualUrl": "https://static.maerklin.de/damcontent/e4/e0/e4e02d7c7375ca834f643feb016be4011594727353.pdf"
@@ -38696,18 +41182,43 @@
       "id": "n-minitrix:15695",
       "article": "15695",
       "name": "Schnellzugwagen-Set Bauart Y",
-      "category": "PASSENGER",
-      "railways": [
-        "ČD"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 306,
+      "units": [
+        {
+          "name": "Y/B 70, 2. Klasse mit Gepäckabteil",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "ČD"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bdmse-y"
+        },
+        {
+          "name": "Schnellzugwagen 1. Klasse",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "ČD"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ame-y"
+        }
+      ],
       "src": "minitrix-sommerneuheiten-2016",
       "productUrl": "https://www.trix.de/en/products/details/article/15695/"
     },
@@ -38715,37 +41226,121 @@
       "id": "n-minitrix:15698",
       "article": "15698",
       "name": "Wagen-Set „EC 41 Molière“",
-      "category": "PASSENGER",
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 459,
+      "units": [
+        {
+          "name": "WLAB",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "DR"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:wlabme-y"
+        },
+        {
+          "name": "WLABu",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "PKP"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "WLAB 52",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "SŽD"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        }
+      ],
       "src": "minitrix-neuheiten-2017",
       "productUrl": "https://www.trix.de/en/products/details/article/15698/"
     },
     {
       "id": "n-minitrix:15708",
       "article": "15708",
-      "name": "Personenwagen-Set „S-Bahn”",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "headlights": "TRIPLE",
-        "rearLights": "DUAL_RED",
-        "directional": true,
-        "interior": "PREPARED"
-      },
+      "name": "Personenwagen-Set „S-Bahn“",
       "setLengthMm": 464,
+      "units": [
+        {
+          "name": "Bxf 796.1",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 158,
+          "lighting": {
+            "technology": "LED",
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true
+          },
+          "prototypeRef": "passenger-cars:bxf-796"
+        },
+        {
+          "name": "ABx 791.1",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abx-791"
+        },
+        {
+          "name": "Bx 794.1",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bx-794"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15708/",
       "manualUrl": "https://static.maerklin.de/damcontent/a2/e2/a2e22124bd2da9acc53af7318598d7f11575611974.pdf"
@@ -38781,20 +41376,87 @@
       "id": "n-minitrix:15872",
       "article": "15872",
       "name": "Schnellzugwagen-Set Typ EW III",
-      "category": "PASSENGER",
-      "railways": [
-        "SBB"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "headlights": "TRIPLE",
-        "rearLights": "DUAL_RED",
-        "directional": true,
-        "interior": "PREPARED"
-      },
       "setLengthMm": 784,
+      "units": [
+        {
+          "name": "AD",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-ad"
+        },
+        {
+          "name": "A",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-a"
+        },
+        {
+          "name": "B",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-b"
+        },
+        {
+          "name": "B",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-b"
+        },
+        {
+          "name": "Bt",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lighting": {
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true,
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-bt"
+        }
+      ],
       "src": "minitrix-neuheiten-2011",
       "productUrl": "https://www.trix.de/en/products/details/article/15872/"
     },
@@ -38802,20 +41464,75 @@
       "id": "n-minitrix:15881",
       "article": "15881",
       "name": "Wagen-Set „Rotlinge“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "headlights": "TRIPLE",
-        "rearLights": "DUAL_RED",
-        "directional": true,
-        "interior": "PREPARED"
-      },
       "setLengthMm": 660,
+      "units": [
+        {
+          "name": "BDnrzf",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true,
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "ABn",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abn-703"
+        },
+        {
+          "name": "Bn",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bn-719"
+        },
+        {
+          "name": "Bn",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bn-719"
+        }
+      ],
       "src": "minitrix-neuheiten-2012",
       "productUrl": "https://www.trix.de/en/products/details/article/15881/"
     },
@@ -38859,21 +41576,63 @@
       "id": "n-minitrix:18263",
       "article": "18263",
       "name": "Wagen-Set „Silberlinge“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "headlights": "TRIPLE",
-        "rearLights": "DUAL_RED",
-        "directional": true,
-        "interior": "PREPARED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Bn 719",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bn-719"
+        },
+        {
+          "name": "ABn 703",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abn-703"
+        },
+        {
+          "name": "BDnrzf 740",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true,
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bdnrzf-740"
+        }
+      ],
       "src": "minitrix-herbstneuheiten-2022",
       "productUrl": "https://www.trix.de/en/products/details/article/18263/",
       "manualUrl": "https://static.maerklin.de/damcontent/1e/e4/1ee471db9966b6602e7778d17ed6e4041678696221.pdf"
@@ -38927,58 +41686,167 @@
     {
       "id": "n-minitrix:18274",
       "article": "18274",
-      "name": "Schnellzugwagen-Set 1 „FD 1922 Berchtes",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
+      "name": "Schnellzugwagen-Set 1 „FD 1922 Berchtesgadener Land“",
       "setLengthMm": 502,
+      "units": [
+        {
+          "name": "Avmz 111.1",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:avmz-111"
+        },
+        {
+          "name": "WRtmh 136",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 172,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:wrtmh-134"
+        },
+        {
+          "name": "Bm 234",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bm-234"
+        }
+      ],
       "src": "minitrix-neuheiten-2023",
       "productUrl": "https://www.trix.de/en/products/details/article/18274/"
     },
     {
       "id": "n-minitrix:18275",
       "article": "18275",
-      "name": "Schnellzugwagen-Set 2 „FD 1922 Berchtes",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "rearLights": "GENERIC",
-        "interior": "PREPARED"
-      },
+      "name": "Schnellzugwagen-Set 2 „FD 1922 Berchtesgadener Land“",
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Dms 905.1",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:dms-905"
+        },
+        {
+          "name": "Bm 234",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "rearLights": "GENERIC",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bm-234"
+        },
+        {
+          "name": "Avmz 111.0",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:avmz-111"
+        }
+      ],
       "src": "minitrix-neuheiten-2023",
       "productUrl": "https://www.trix.de/en/products/details/article/18275/"
     },
     {
       "id": "n-minitrix:18276",
       "article": "18276",
-      "name": "Schnellzugwagen-Set 3 „FD 1922 Berchtes",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
+      "name": "Schnellzugwagen-Set 3 „FD 1922 Berchtesgadener Land“",
       "setLengthMm": 330,
+      "units": [
+        {
+          "name": "Bm 234",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bm-234"
+        },
+        {
+          "name": "Bm 234",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bm-234"
+        }
+      ],
       "src": "minitrix-neuheiten-2023",
       "productUrl": "https://www.trix.de/en/products/details/article/18276/"
     },
@@ -38986,37 +41854,100 @@
       "id": "n-minitrix:18712",
       "article": "18712",
       "name": "Panoramawagen-Set „Sonder-TEE“",
-      "category": "PASSENGER",
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "interior": "INSTALLED"
-      },
       "setLengthMm": 330,
+      "units": [
+        {
+          "name": "WGm",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:admh-101"
+        },
+        {
+          "name": "WGm",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:admh-101"
+        }
+      ],
       "src": "minitrix-neuheiten-2022",
       "productUrl": "https://www.trix.de/en/products/details/article/18712/"
     },
     {
       "id": "n-minitrix:18715",
       "article": "18715",
-      "name": "Schnellzugwagen-Set „Sonder-TEE“ Bauart Apmz 121.2",
-      "category": "PASSENGER",
-      "railways": [
-        "DB"
-      ],
-      "eras": [
-        "V"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "rearLights": "GENERIC",
-        "interior": "PREPARED"
-      },
+      "name": "Schnellzugwagen-Set „Sonder-TEE“",
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Apmz 121.2",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:apmz-121"
+        },
+        {
+          "name": "Apmz 122",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "rearLights": "GENERIC",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:apmz-122"
+        },
+        {
+          "name": "WGmh",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "Privat"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        }
+      ],
       "src": "minitrix-neuheiten-2022",
-      "productUrl": "https://www.trix.de/en/products/details/article/18715/",
-      "prototypeRef": "passenger-cars:apmz-121"
+      "productUrl": "https://www.trix.de/en/products/details/article/18715/"
     },
     {
       "id": "n-minitrix:15071",
@@ -39178,19 +42109,53 @@
       "id": "n-minitrix:15306",
       "article": "15306",
       "name": "Personenwagen-Set „Regional-Express“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "headlights": "TRIPLE",
-        "rearLights": "DUAL_RED",
-        "directional": true
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Bnrdzf 477",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true
+          },
+          "prototypeRef": "passenger-cars:bdnrzf-740"
+        },
+        {
+          "name": "ABn",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:abn-703"
+        },
+        {
+          "name": "Bn",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bn-719"
+        }
+      ],
       "src": "minitrix-neuheiten-2017",
       "productUrl": "https://www.trix.de/en/products/details/article/15306/",
       "manualUrl": "https://static.maerklin.de/damcontent/db/a9/dba9ea98a6906f69e25f30ec023675301495447427.pdf"
@@ -39199,17 +42164,57 @@
       "id": "n-minitrix:15376",
       "article": "15376",
       "name": "Schnellzug-Wagen-Set „Historischer IC 2410“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "interior": "PREPARED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Aimz 261.5",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:aimz-260"
+        },
+        {
+          "name": "Bm 235",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bm-234"
+        },
+        {
+          "name": "Avmz 111.0",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:avmz-111"
+        }
+      ],
       "src": "minitrix-neuheiten-2013",
       "productUrl": "https://www.trix.de/en/products/details/article/15376/"
     },
@@ -39217,17 +42222,57 @@
       "id": "n-minitrix:15377",
       "article": "15377",
       "name": "Schnellzug-Wagen-Set „Historischer IC 2410“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "interior": "PREPARED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Aimz 261.5",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:aimz-260"
+        },
+        {
+          "name": "Bimz 264.7",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bimz-264"
+        },
+        {
+          "name": "WRmh 132.1",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:wrmh-132"
+        }
+      ],
       "src": "minitrix-neuheiten-2013",
       "productUrl": "https://www.trix.de/en/products/details/article/15377/"
     },
@@ -39235,28 +42280,130 @@
       "id": "n-minitrix:15390",
       "article": "15390",
       "name": "Personenwagen-Set „ALEX“",
-      "category": "PASSENGER",
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "interior": "INSTALLED"
-      },
       "setLengthMm": 670,
+      "units": [
+        {
+          "name": "DBpz",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "alex"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:dbpza-780"
+        },
+        {
+          "name": "Bm",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "alex"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          }
+        },
+        {
+          "name": "BRmz",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "alex"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:armz-211"
+        },
+        {
+          "name": "ABvmdz",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "alex"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          }
+        }
+      ],
       "src": "minitrix-neuheiten-2014"
     },
     {
       "id": "n-minitrix:15399",
       "article": "15399",
       "name": "Wagen-Set „Kombinierter Verkehr“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "VI"
-      ],
       "setLengthMm": 552,
+      "units": [
+        {
+          "name": "Sdgmss",
+          "kind": "CAR",
+          "category": "FLAT",
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 102,
+          "prototypeRef": "freight-cars:sdgkms-707"
+        },
+        {
+          "name": "Sdgmss",
+          "kind": "CAR",
+          "category": "FLAT",
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 102,
+          "prototypeRef": "freight-cars:sdgkms-707"
+        },
+        {
+          "name": "Sdgmss",
+          "kind": "CAR",
+          "category": "FLAT",
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 102,
+          "prototypeRef": "freight-cars:sdgkms-707"
+        },
+        {
+          "name": "Sgns",
+          "kind": "CAR",
+          "category": "FLAT",
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 123,
+          "prototypeRef": "freight-cars:sgns-691"
+        },
+        {
+          "name": "Sgns",
+          "kind": "CAR",
+          "category": "FLAT",
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 123,
+          "prototypeRef": "freight-cars:sgns-691"
+        }
+      ],
       "src": "minitrix-herbstneuheiten-2013"
     },
     {
@@ -39535,18 +42682,43 @@
       "id": "n-minitrix:15541",
       "article": "15541",
       "name": "Liegewagen-Set Bauart UIC-X",
-      "category": "PASSENGER",
-      "railways": [
-        "FS"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 330,
+      "units": [
+        {
+          "name": "Bcm UIC-X",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "FS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:uic-x-fs"
+        },
+        {
+          "name": "Bcm UIC-X",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "FS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:uic-x-fs"
+        }
+      ],
       "src": "minitrix-neuheiten-2018",
       "productUrl": "https://www.trix.de/en/products/details/article/15541/"
     },
@@ -39554,17 +42726,57 @@
       "id": "n-minitrix:15547",
       "article": "15547",
       "name": "Schnellzug-Wagen-Set „ICL“",
-      "category": "PASSENGER",
-      "railways": [
-        "NS"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "interior": "PREPARED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Aimz",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "NS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:aimz-260"
+        },
+        {
+          "name": "Bimz",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "NS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bimz-264"
+        },
+        {
+          "name": "Bimz",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "NS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bimz-264"
+        }
+      ],
       "src": "minitrix-neuheiten-2017",
       "productUrl": "https://www.trix.de/en/products/details/article/15547/"
     },
@@ -39684,33 +42896,108 @@
       "id": "n-minitrix:15674",
       "article": "15674",
       "name": "Personenwagen-Set Gotthard-PanoramaExpress (GoPEx)",
-      "category": "PASSENGER",
-      "railways": [
-        "SBB"
-      ],
-      "eras": [
-        "VI"
-      ],
       "setLengthMm": 495,
-      "src": "minitrix-neuheiten-2018",
-      "prototypeRef": "passenger-cars:apm-61-pano"
+      "units": [
+        {
+          "name": "Apm",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:apm-61-pano"
+        },
+        {
+          "name": "Apm",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:apm-61-pano"
+        },
+        {
+          "name": "Apm",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:apm-61-pano"
+        }
+      ],
+      "src": "minitrix-neuheiten-2018"
     },
     {
       "id": "n-minitrix:15711",
       "article": "15711",
-      "name": "Schnellzug-Wagen-Set „Berlin – Hamburg66616 LED-Innenbeleuchtung",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
+      "name": "Schnellzug-Wagen-Set „Berlin-Hamburg-Express“",
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Bimz 546.8",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bimz-546"
+        },
+        {
+          "name": "Bimz 546.8",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bimz-546"
+        },
+        {
+          "name": "Bimz 546.8",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bimz-546"
+        }
+      ],
       "src": "minitrix-neuheiten-2016",
       "productUrl": "https://www.trix.de/en/products/details/article/15711/"
     },
@@ -39718,18 +43005,60 @@
       "id": "n-minitrix:15737",
       "article": "15737",
       "name": "Schlafwagen-Set der ČD",
-      "category": "PASSENGER",
-      "railways": [
-        "ČD"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 459,
+      "units": [
+        {
+          "name": "WLAB 824",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "ČD"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:wlabme-y"
+        },
+        {
+          "name": "WLAB 822",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "ČD"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:wlabme-y"
+        },
+        {
+          "name": "Liegewagen Y/B 70",
+          "kind": "CAR",
+          "category": "SLEEPING",
+          "railways": [
+            "ČD"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bcme-y"
+        }
+      ],
       "src": "minitrix-neuheiten-2017",
       "productUrl": "https://www.trix.de/en/products/details/article/15737/"
     },
@@ -39737,17 +43066,52 @@
       "id": "n-minitrix:15776",
       "article": "15776",
       "name": "Doppelstockwagen-Set „Hanse-Express“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "interior": "INSTALLED"
-      },
       "setLengthMm": 334,
+      "units": [
+        {
+          "name": "DABpza 785.1",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 167,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED",
+            "features": [
+              "DESTINATION_DISPLAY"
+            ]
+          },
+          "prototypeRef": "passenger-cars:dabpza-785"
+        },
+        {
+          "name": "DBpbzfa 766.1",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 167,
+          "lighting": {
+            "technology": "LED",
+            "headlights": "GENERIC",
+            "rearLights": "GENERIC",
+            "directional": true,
+            "interior": "INSTALLED",
+            "features": [
+              "DESTINATION_DISPLAY"
+            ]
+          },
+          "prototypeRef": "passenger-cars:dbpbzfa-763"
+        }
+      ],
       "src": "minitrix-neuheiten-2017",
       "manualUrl": "https://static.maerklin.de/damcontent/e0/c7/e0c766c34d83b62d79eb1e8f80b17b681518179631.pdf"
     },
@@ -39851,18 +43215,60 @@
       "id": "n-minitrix:15887",
       "article": "15887",
       "name": "Personenwagen-Set",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 495,
+      "units": [
+        {
+          "name": "Bimz 264",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bimz-264"
+        },
+        {
+          "name": "Bimz 256",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bimz-259"
+        },
+        {
+          "name": "WRmz 135",
+          "kind": "CAR",
+          "category": "DINING",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:wrmz-135"
+        }
+      ],
       "src": "minitrix-neuheiten-2018",
       "productUrl": "https://www.trix.de/en/products/details/article/15887/"
     },
@@ -39870,21 +43276,46 @@
       "id": "n-minitrix:15890",
       "article": "15890",
       "name": "Personenwagen-Set „S-Bahn“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "headlights": "TRIPLE",
-        "rearLights": "DUAL_RED",
-        "directional": true,
-        "interior": "PREPARED"
-      },
       "setLengthMm": 311,
+      "units": [
+        {
+          "name": "Bxf 796.1",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 158,
+          "lighting": {
+            "technology": "LED",
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true,
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bxf-796"
+        },
+        {
+          "name": "ABx 791.1",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abx-791"
+        }
+      ],
       "src": "minitrix-neuheiten-2018",
       "productUrl": "https://www.trix.de/en/products/details/article/15890/",
       "manualUrl": "https://static.maerklin.de/damcontent/05/11/0511b3d20511293b5be002b3b48b01701544432826.pdf"
@@ -39893,18 +43324,60 @@
       "id": "n-minitrix:15935",
       "article": "15935",
       "name": "Schnellzugwagen-Set Bauart UIC-Y",
-      "category": "PASSENGER",
-      "railways": [
-        "ČD"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 459,
+      "units": [
+        {
+          "name": "B 249",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "ČD"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bme-y"
+        },
+        {
+          "name": "A 149",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "ČD"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ame-y"
+        },
+        {
+          "name": "BDs 450",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "ČD"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 153,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bdmse-y"
+        }
+      ],
       "src": "minitrix-neuheiten-2019",
       "productUrl": "https://www.trix.de/en/products/details/article/15935/"
     },
@@ -40060,17 +43533,41 @@
       "id": "n-minitrix:18258",
       "article": "18258",
       "name": "Personenwagen-Set Bauart Bduu 497.2",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "interior": "PREPARED"
-      },
       "setLengthMm": 330,
+      "units": [
+        {
+          "name": "Bduu 497.2",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bdms-272"
+        },
+        {
+          "name": "Bduu 497.2",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:bdms-272"
+        }
+      ],
       "src": "minitrix-neuheiten-2025",
       "productUrl": "https://www.trix.de/en/products/details/article/18258/"
     },
@@ -40078,21 +43575,49 @@
       "id": "n-minitrix:18262",
       "article": "18262",
       "name": "Wagen-Set „Blaulinge“",
-      "category": "PASSENGER",
-      "railways": [
-        "GfF"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "headlights": "TRIPLE",
-        "rearLights": "DUAL_RED",
-        "directional": true,
-        "interior": "PREPARED"
-      },
       "setLengthMm": 330,
+      "units": [
+        {
+          "name": "ABnrz",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "GfF"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:abn-703"
+        },
+        {
+          "name": "Bnrbdzf 480.1",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "GfF"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true,
+            "interior": "PREPARED",
+            "features": [
+              "DESTINATION_DISPLAY"
+            ]
+          },
+          "prototypeRef": "passenger-cars:bnrdzf-480"
+        }
+      ],
       "src": "minitrix-neuheiten-2022",
       "productUrl": "https://www.trix.de/en/products/details/article/18262/",
       "manualUrl": "https://static.maerklin.de/damcontent/24/19/2419740aa39329f1a3ce1db529d78aa11666260555.pdf"
@@ -40241,21 +43766,80 @@
       "id": "n-minitrix:18293",
       "article": "18293",
       "name": "Schnellzugwagen-Set „GOLDENPASSLINE“",
-      "category": "PASSENGER",
-      "railways": [
-        "BLS"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "headlights": "TRIPLE",
-        "rearLights": "SINGLE_WHITE",
-        "directional": true,
-        "interior": "PREPARED"
-      },
       "setLengthMm": 619,
+      "units": [
+        {
+          "name": "AD",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 154,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-ad"
+        },
+        {
+          "name": "A",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 154,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-a"
+        },
+        {
+          "name": "B",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 154,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-b"
+        },
+        {
+          "name": "Bt",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 157,
+          "lighting": {
+            "technology": "LED",
+            "headlights": "TRIPLE",
+            "rearLights": "SINGLE_WHITE",
+            "directional": true,
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-bt"
+        }
+      ],
       "src": "minitrix-neuheiten-2025",
       "productUrl": "https://www.trix.de/en/products/details/article/18293/",
       "manualUrl": "https://static.maerklin.de/damcontent/23/54/23546d51a87ebf98949fda2812eb57e41773997218.pdf"
@@ -40264,18 +43848,41 @@
       "id": "n-minitrix:18294",
       "article": "18294",
       "name": "Schnellzugwagen-Set „GOLDENPASSLINE“",
-      "category": "PASSENGER",
-      "railways": [
-        "BLS"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "interior": "PREPARED"
-      },
       "setLengthMm": 330,
+      "units": [
+        {
+          "name": "A",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-a"
+        },
+        {
+          "name": "B",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "BLS"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:ew-iii-b"
+        }
+      ],
       "src": "minitrix-neuheiten-2025",
       "productUrl": "https://www.trix.de/en/products/details/article/18294/",
       "manualUrl": "https://static.maerklin.de/damcontent/6e/76/6e766a88e2b661c1355e98d7652bc22e1773997238.pdf"
@@ -40284,34 +43891,92 @@
       "id": "n-minitrix:18298",
       "article": "18298",
       "name": "Doppelstockwagen-Set 1 „Touristik“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "interior": "INSTALLED"
-      },
       "setLengthMm": 334,
+      "units": [
+        {
+          "name": "DBpza 753.5",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 167,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:dbpza-753"
+        },
+        {
+          "name": "DABpza 758.5",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 167,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:dabpza-758"
+        }
+      ],
       "src": "minitrix-neuheiten-2026"
     },
     {
       "id": "n-minitrix:18299",
       "article": "18299",
       "name": "Doppelstockwagen-Set 2 „Touristik“",
-      "category": "PASSENGER",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "interior": "INSTALLED"
-      },
       "setLengthMm": 334,
+      "units": [
+        {
+          "name": "DBpza 753.5",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 167,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "prototypeRef": "passenger-cars:dbpza-753"
+        },
+        {
+          "name": "DBpbzfa 765.6",
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 167,
+          "lighting": {
+            "technology": "LED",
+            "headlights": "GENERIC",
+            "rearLights": "GENERIC",
+            "directional": true,
+            "interior": "INSTALLED",
+            "features": [
+              "DESTINATION_DISPLAY"
+            ]
+          },
+          "prototypeRef": "passenger-cars:dbpbzfa-763"
+        }
+      ],
       "src": "minitrix-neuheiten-2026"
     },
     {
@@ -40399,7 +44064,8 @@
       },
       "setLengthMm": 165,
       "src": "minitrix-neuheiten-2024",
-      "productUrl": "https://www.trix.de/en/products/details/article/18488/"
+      "productUrl": "https://www.trix.de/en/products/details/article/18488/",
+      "prototypeRef": "passenger-cars:bdms-272"
     },
     {
       "id": "n-minitrix:18551",
@@ -40417,7 +44083,8 @@
       },
       "setLengthMm": 165,
       "src": "minitrix-neuheiten-2025",
-      "productUrl": "https://www.trix.de/en/products/details/article/18551/"
+      "productUrl": "https://www.trix.de/en/products/details/article/18551/",
+      "prototypeRef": "passenger-cars:bdms-272"
     },
     {
       "id": "n-minitrix:18703",
@@ -40519,24 +44186,79 @@
     {
       "id": "n-minitrix:18714",
       "article": "18714",
-      "name": "Museums-Wagen-Set „BEM“ Bauart MDyg 986",
-      "category": "BAGGAGE",
-      "railways": [
-        "BEM"
-      ],
-      "eras": [
-        "VI"
-      ],
-      "lighting": {
-        "technology": "LED",
-        "rearLights": "GENERIC",
-        "interior": "PREPARED"
-      },
+      "name": "Museums-Wagen-Set „BEM“",
       "setLengthMm": 605,
+      "units": [
+        {
+          "name": "Büm",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "BEM"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "rearLights": "GENERIC",
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "Büm",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "BEM"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 165,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "Bye",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "railways": [
+            "BEM"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 131,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          }
+        },
+        {
+          "name": "MDyg 986",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "railways": [
+            "BEM"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 144,
+          "lighting": {
+            "technology": "LED",
+            "interior": "PREPARED"
+          },
+          "prototypeRef": "passenger-cars:mdyg-986"
+        }
+      ],
       "src": "minitrix-neuheiten-2022",
       "productUrl": "https://www.trix.de/en/products/details/article/18714/",
-      "manualUrl": "https://static.maerklin.de/damcontent/bf/46/bf4672710eb3e75afcb78cf875ac17e21677562457.pdf",
-      "prototypeRef": "passenger-cars:mdyg-986"
+      "manualUrl": "https://static.maerklin.de/damcontent/bf/46/bf4672710eb3e75afcb78cf875ac17e21677562457.pdf"
     },
     {
       "id": "n-minitrix:18718",
@@ -46308,7 +50030,8 @@
           "lighting": {
             "technology": "LED",
             "interior": "PREPARED"
-          }
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-a7d"
         }
       ],
       "src": "trix-produktdatenbank",
@@ -46332,7 +50055,8 @@
           "lighting": {
             "technology": "LED",
             "interior": "PREPARED"
-          }
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-a9"
         }
       ],
       "src": "trix-produktdatenbank",
@@ -46356,7 +50080,8 @@
           "lighting": {
             "technology": "LED",
             "interior": "PREPARED"
-          }
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-b10"
         }
       ],
       "src": "trix-produktdatenbank",
@@ -47148,7 +50873,8 @@
           "lighting": {
             "technology": "LED",
             "interior": "PREPARED"
-          }
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-a9"
         },
         {
           "name": "A9",
@@ -47164,7 +50890,8 @@
           "lighting": {
             "technology": "LED",
             "interior": "PREPARED"
-          }
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-a9"
         },
         {
           "name": "A7Dd",
@@ -47180,7 +50907,8 @@
           "lighting": {
             "technology": "LED",
             "interior": "PREPARED"
-          }
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-a7d"
         }
       ],
       "src": "trix-produktdatenbank",
@@ -47205,7 +50933,8 @@
           "lighting": {
             "technology": "LED",
             "interior": "PREPARED"
-          }
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-a9"
         },
         {
           "name": "A9",
@@ -47221,7 +50950,8 @@
           "lighting": {
             "technology": "LED",
             "interior": "PREPARED"
-          }
+          },
+          "prototypeRef": "passenger-cars:sncf-uic-a9"
         }
       ],
       "src": "trix-produktdatenbank",

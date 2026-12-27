@@ -1,8 +1,12 @@
 # Offene Befunde
 
+## DQ-41
+
+[DQ-41 abgeschlossen](DQ-41.md). Offen bleiben die [Restliste](DQ-41.md#restliste) mit 46 Wagen aus 24 Sets, die Einstiegshöhe von 82 Doppelstockwagen ohne Bauartnummer, 60 Reisezugwagen-Vorbilder ohne belegte Länge und die Nachprüfung der Güterwagen-Vorbilder aus DQ-33 bis DQ-39.
+
 ## DQ-40
 
-[DQ-40 abgeschlossen](DQ-40.md). Offen bleiben die [Restliste](DQ-40.md#restliste) mit 1.432 Reisezugwagen ohne Vorbild, 85 Sets von Minitrix ohne Liste ihrer Wagen, 49 Vorbilder ohne belegte Länge und zweite Quellen für die 207 neuen Vorbilder.
+[DQ-40 abgeschlossen](DQ-40.md). Offen bleiben die [Restliste](DQ-40.md#restliste) mit 1.432 Reisezugwagen ohne Vorbild (nach DQ-41 noch 1.365) und zweite Quellen für die 207 neuen Vorbilder.
 
 ## DQ-39
 

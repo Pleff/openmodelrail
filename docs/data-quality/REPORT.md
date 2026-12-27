@@ -39,7 +39,7 @@ Gültige Verweise: 8800. Ungültige Verweise: 0. Dublettengruppen: 0.
 | traction | 4952 | 4937 | 15 |
 | powered | 4845 | 2277 | 2568 |
 | decoder | 4667 | 4620 | 47 |
-| functions | 3351 | 1730 | 1621 |
+| functions | 3351 | 1901 | 1450 |
 | setLengthMm | 110 | 110 | 0 |
 
 ### Fehlend / anwendbar nach Artikelgruppe
@@ -54,33 +54,41 @@ Gültige Verweise: 8800. Ungültige Verweise: 0. Dublettengruppen: 0.
 | traction | 0/3904 | 0/215 | 15/692 | – | – | 0/6 | – | 0/135 |
 | powered | 1847/3904 | 135/189 | 505/601 | – | – | 1/17 | – | 80/134 |
 | decoder | 10/3901 | 2/192 | 31/258 | 1/139 | 0/5 | 0/21 | 0/8 | 3/143 |
-| functions | 1373/2788 | 45/140 | 64/151 | 91/127 | 4/5 | 16/20 | 0/8 | 28/112 |
+| functions | 1207/2788 | 45/140 | 64/151 | 91/127 | 4/5 | 13/20 | 0/8 | 26/112 |
 | setLengthMm | – | – | – | 0/99 | 0/10 | 0/1 | – | – |
 
 ## Digitalfunktionen
 
-29877 Funktionsbelegungen, davon 1589 mit OTHER und 0 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
+33471 Funktionsbelegungen, davon 1607 mit OTHER und 966 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
 
 | Offene Beschriftung | Anzahl |
 | --- | --- |
-| Wasserpumpe | 222 |
+| Wasserpumpe | 225 |
+| Lautstärke erhöhen | 143 |
+| Lautstärke senken | 143 |
 | Kipprost | 121 |
+| An-/Abkuppeln | 104 |
 | Bahnübergang | 85 |
 | Fahrpultbeleuchtung | 73 |
 | Fenster | 67 |
+| Licht an Führerstand 1 abschalten | 61 |
+| Licht an Führerstand 2 abschalten | 61 |
 | Umgebungsgeräusch Bahnhof | 60 |
+| Hilfsbläser | 44 |
+| Türe öffnen/schließen | 35 |
 | Ölpumpe | 32 |
 | Strom führende Kupplung | 32 |
+| Abschlammen | 30 |
 | Nummerntafelbeleuchtung | 29 |
 | Untere Spitzenlichter blinkend | 29 |
 | Blinklicht | 27 |
-| Hilfsbläser | 24 |
+| Hilfsdiesel | 26 |
+| Leerlauf (nur mit F1 und in Fahrt) | 24 |
 | Öl nachfüllen | 23 |
 | Geräuschfunktion | 22 |
 | Lichtfunktion | 21 |
 | Öl in den Brennraum | 21 |
 | Ventil öffnen und schließen | 21 |
-| Hilfsdiesel | 19 |
 | Ablauffunktion | 18 |
 | Anfahrlicht | 17 |
 | Hämmern | 17 |
@@ -88,20 +96,24 @@ Gültige Verweise: 8800. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Bestellung | 14 |
 | Musik | 14 |
 | Schritte im Maschinenraum | 14 |
+| Türen öffnen | 14 |
 | Jubel | 13 |
 | Küchengeräusch | 13 |
 | Tischlampen | 13 |
-| Türen öffnen | 13 |
+| Güterzug fährt durch | 12 |
 | Elektroschweißen | 11 |
+| Notlicht | 11 |
 | Schleifbock | 11 |
+| Tür öffnen/schließen | 11 |
 | Lichtfunktion Parkstellung | 10 |
 | Toilettenspülung | 10 |
 | Verladegeräusch | 10 |
-| Abschlammen | 9 |
+| Zwangsbremsung mit Ansagen | 10 |
 | Bohren | 9 |
+| Elektrische Bremse (nur mit F1 und bei Verzögerung) | 9 |
 | Marslight | 9 |
-| Notlicht | 9 |
 | Winkelschleifer | 9 |
+| Betriebstest | 8 |
 | E-Gitarre | 8 |
 | Kranausleger drehen | 8 |
 | Kranausleger heben/senken | 8 |
@@ -109,25 +121,38 @@ Gültige Verweise: 8800. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Laderaumtür | 8 |
 | Markierungslicht | 8 |
 | Nummerntafel- und Positionslichter | 8 |
+| Ölbrenner | 8 |
 | Tür öffnen und schließen | 8 |
 | Arbeitsscheinwerfer | 7 |
+| Ausschlacken | 7 |
 | Beifall | 7 |
 | Betriebsgeräusch Kran | 7 |
 | Metallsäge | 7 |
 | Sonderlicht | 7 |
+| Umlaufbeleuchtung | 7 |
 | Weihnachtsmusik | 7 |
 | Fahrkarte bitte | 6 |
 | Fahrkartenkontrolle | 6 |
 | Flasche öffnen | 6 |
+| Leerlauf (mit F1) | 6 |
+| Notventil | 6 |
 | Schaltwerk-Klacken | 6 |
 | Tachometer | 6 |
 | Tierstimme | 6 |
+| Vorwärmer | 6 |
+| Zwangsbremsung | 6 |
 | Bezahlen | 5 |
 | Dampfmaschine | 5 |
 | Drahtbürste | 5 |
+| Elektrische Bremse (nur mit F1 und bei Fahrt) | 5 |
+| Elektrische Bremse mit Schaltwerkabschaltung | 5 |
+| Federspeicherbremse (nur mit F1 und im Stillstand) | 5 |
+| Kleinumformermotor | 5 |
+| Leerlauf (nur mit F1) | 5 |
 | Rangiergeräusch | 5 |
 | Rülpser | 5 |
 | Schneeschleuder | 5 |
+| Sifa | 5 |
 | Anfahrgeräusch | 4 |
 | Arbeitsbühne 90° nach links drehen | 4 |
 | Arbeitsbühne 90° nach rechts drehen | 4 |
@@ -136,9 +161,15 @@ Gültige Verweise: 8800. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Arbeitsbühne nach links drehen | 4 |
 | Arbeitsbühne nach rechts drehen | 4 |
 | Arbeitsbühne senken | 4 |
+| Bremse anlegen | 4 |
+| Bremse anlegen/lösen | 4 |
+| Brückenfahrt (nur mit F1 und in Fahrt) | 4 |
 | Drittes Spitzenlicht rot blinkend | 4 |
 | Fangesang | 4 |
+| Geschwindigkeit halten | 4 |
 | Guten Appetit | 4 |
+| Güterzug fährt ein | 4 |
+| Handpumpe | 4 |
 | Kettenzug | 4 |
 | Konzertgeräusch | 4 |
 | Kranrückführung in Nullstellung | 4 |
@@ -146,28 +177,65 @@ Gültige Verweise: 8800. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Lüftungsklappe | 4 |
 | Lüftungsklappe öffnen | 4 |
 | Markierungslicht hinten | 4 |
-| Ölbrenner | 4 |
+| Pantograph heben/senken | 4 |
+| Parklicht | 4 |
 | Servicefunktion | 4 |
+| Sound für Lokfahrt | 4 |
+| Soundset für Lok-Einzelfahrt (nur mit F1 und in Fahrt) | 4 |
+| Spurkranzschmierung (mit F1 und in Fahrt) | 4 |
+| Traktionstest | 4 |
 | Umschalten Fahr-/Kranbetrieb | 4 |
 | Umschalten Fahrbetrieb und Arbeitsbühne | 4 |
+| Webasto-Heizung | 4 |
 | Weichenquietschen | 4 |
+| Zugbremse fixieren | 4 |
+| Zugbremse lösen | 4 |
+| Zwangsbremsung (F1, während der Fahrt) | 4 |
+| Zweiten Motor starten (mit F1) | 4 |
+| Alternativer Motorsound für Lokfahrt | 3 |
+| Aufbau wenden | 3 |
+| Brandmeldewecker | 3 |
+| Bremse lösen | 3 |
+| Elektrische Bremse mit Schaltwerkabschaltung (F1, während der Fahrt) | 3 |
 | Elektrokarre | 3 |
+| Fahrtenschreiber (nur mit F1 und bei Fahrt) | 3 |
+| Fenster öffnen/schließen | 3 |
 | Feuer schüren | 3 |
+| Führerstand und Fahrtrichtung wechseln (F1, Stillstand) | 3 |
 | Geräusch fahrender Güterzug | 3 |
+| Klapptritt am Puffer bewegen | 3 |
 | Kohlenladung heben und senken | 3 |
+| Kuppeln / Entkuppeln | 3 |
+| Leerlauf (F1, während der Fahrt) | 3 |
 | Nummerntafel- und Markierungslicht vorne | 3 |
+| Parklicht (mit F0) | 3 |
+| Ruhe-Modus (nur mit F1 und im Stillstand) | 3 |
 | Schaffner (Ton) | 3 |
 | Schieberkastengeräusch | 3 |
+| Schienenknarren (F1, langsame Fahrt) | 3 |
 | Schnarchen | 3 |
+| Schneefräse betätigen | 3 |
 | Scratchen | 3 |
+| Sound für Einzelfahrt (F1, während der Fahrt) | 3 |
+| Tacho (nur mit F1) | 3 |
+| Tür öffnen oder schließen | 3 |
+| Türe | 3 |
+| Umformer | 3 |
 | Umgebungsgeräusch | 3 |
+| Weichenrattern (F1, langsame Fahrt) | 3 |
+| Zugbremsventil | 3 |
+| Zwangsbremsung während der Fahrt | 3 |
+| Abkuppeln | 2 |
 | Ablaufberg | 2 |
+| Ankuppeln | 2 |
 | Beleuchtung Teufelshörner | 2 |
 | Betten machen | 2 |
 | Brennergeräusch | 2 |
 | Dampfturbine | 2 |
+| Dieselmotor 2 | 2 |
 | Druckluft aufbauen | 2 |
 | Druckluftdüsen | 2 |
+| Federspeicherbremse | 2 |
 | Gläserklingen | 2 |
 | Glocke Bahnübergang | 2 |
 | Gong | 2 |
@@ -177,67 +245,136 @@ Gültige Verweise: 8800. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Kellner | 2 |
 | Klassifizierungslichter Motorwagen | 2 |
 | Klassifizierungslichter Steuerwagen | 2 |
+| Kupplungsunterstützung | 2 |
+| Leerlauf (mit F1 und in Fahrt) | 2 |
 | Lichtfunktion Halt CZ, SK | 2 |
+| Maschinenraumtüren | 2 |
+| Motor 2 (nur wenn F1 ein) | 2 |
 | Motorwagen: Innenlicht mit WC-Geräusch | 2 |
 | Musik anhalten | 2 |
 | Musik lauter | 2 |
 | Musik leiser | 2 |
 | Nächstes Lied | 2 |
+| Nothalt (Lok hält automatisch, nur mit F1) | 2 |
 | Öleinfüllstutzen öffnen | 2 |
+| Rostauskratzen | 2 |
 | Schaltschütz | 2 |
 | Steuerstrom einschalten | 2 |
 | Steuerwagen: Innenlicht mit WC-Geräusch | 2 |
+| Test KVB Kabine | 2 |
+| Traktionsversuch | 2 |
 | Türbetätigung (Ton) | 2 |
 | Türen öffnen und schließen | 2 |
 | Türenbeleuchtung gedimmt | 2 |
+| Türgeräusch beim Öffnen und Schließen | 2 |
+| Ventil | 2 |
+| Vorbeifahrender Zug | 2 |
+| Vorbeifahrt Zug | 2 |
 | Vorheriges Lied | 2 |
+| Warnlicht | 2 |
+| Wechsel 25 kV AC / 1,5 kV DC (F10 vor F1) | 2 |
+| Wechsel 25 kV AC / 1,5 kV DC (mit F1) | 2 |
 | Wechsel Arbeitsscheinwerfer und Signallampen | 2 |
 | Weihnachtsbaumbeleuchtung | 2 |
+| Zirkustier Elefant | 2 |
+| Zirkustier Löwe | 2 |
+| Zirkustier Pferd | 2 |
+| Zischen | 2 |
+| Zugbeeinflussung | 2 |
+| Zugheizung | 2 |
+| Zugunterstützung | 2 |
+| Zylinder wärmen | 2 |
+| 2. Soundset für Einzelfahrt (nur mit F1) | 1 |
+| Abfahrt mit Ansage, Türschließen und Pfiff | 1 |
 | Abfahrtsequenz | 1 |
 | Abladegeräusch | 1 |
 | Alarmmelder | 1 |
+| Alle Lichter aus (mit F0) | 1 |
 | Anstoßen | 1 |
 | Arbeitsgeräusche | 1 |
 | Arbeitsmodus | 1 |
 | Baggergeräusch | 1 |
+| Batterie ein | 1 |
 | Baustellengeräusch | 1 |
+| Bremse fixieren | 1 |
 | Bremslichter | 1 |
+| Dateneingabe | 1 |
+| Dateneingabe im Führerstand | 1 |
 | Drehtür | 1 |
+| Dreilicht-Spitzensignal und zwei Schlusslichter (mit F0) | 1 |
+| Druckluft Prüfung | 1 |
 | Einfüllstutzen öffnen und schließen | 1 |
+| Elektrische Bremse | 1 |
 | Entfroster | 1 |
 | Fahrberechtigungssignal | 1 |
+| Fahrt unter hoher Last | 1 |
+| Federspeicherbremse mit Anfahrsperre (F1, Stillstand) | 1 |
+| Federung (nur mit F1 und in Fahrt) | 1 |
 | Fehlstart | 1 |
 | Fenster auf/zu (Ton) | 1 |
 | Fernsteuerungswarnlicht | 1 |
+| Feststellbremse anlegen/lösen | 1 |
+| Führerstand und Fahrtrichtung wechseln | 1 |
 | Funkspruch Einsatzalarm | 1 |
 | Gähnen | 1 |
+| Gasturbine (F1, Fahrt mit Geschwindigkeit über 50) | 1 |
+| Gasturbine (F1, während der Fahrt) | 1 |
 | Gasturbine (Ton) | 1 |
 | Gurgeln | 1 |
 | Hämmern und Schweißen | 1 |
 | Hände waschen | 1 |
 | Heizspannungsumschalter | 1 |
+| Italienische Startsequenz (F9 vor F1) | 1 |
+| Knistern Fahrleitung | 1 |
+| Kühlwasser Vorwärmer | 1 |
+| Kupplung anlegen/lösen | 1 |
 | Ladegeräusch mit Panne | 1 |
+| Leerlauf (nur mit F1 und bei Fahrt) | 1 |
+| Lokbremse | 1 |
 | Motorraumtüren | 1 |
 | Musik (Walkürenritt) | 1 |
+| Nothalt (nicht in Kombination mit F4, nur mit F1) | 1 |
+| Nothalt (Nur mit F1 und in Fahrt) | 1 |
 | Nummerntafelbeleuchtung und Markierungslicht vorn | 1 |
+| Nur Motor 2 (nur mit F1 und im Stillstand) | 1 |
 | Presslufthammer | 1 |
 | Propeller | 1 |
 | Propeller (bei Vorwärtsfahrt) | 1 |
+| PZB | 1 |
+| PZB Prüfung | 1 |
+| Radkranzschmierung | 1 |
+| Radkranzschmierung (nur mit F1 und in Fahrt) | 1 |
 | Schaffner in Bewegung | 1 |
 | Schaufelgeräusch | 1 |
 | Schlitten nach hinten | 1 |
 | Schlitten nach vorne | 1 |
 | Sektkorken | 1 |
+| Soundset für Lok-Einzelfahrt (mit F1 und in Fahrt) | 1 |
+| Steuerstrom ein (eingeschaltet lassen) | 1 |
 | Stopfen | 1 |
+| Stromabnehmer heben | 1 |
+| Systemtests bei Inbetriebnahme | 1 |
 | Tacho (Ton) | 1 |
 | Tierstimmen | 1 |
+| Ton vor Signal | 1 |
+| Tür | 1 |
 | Türenschließen mit Schaffnerpfiff | 1 |
+| Türschließgeräusch | 1 |
 | Umgebungsgeräusch Baustelle | 1 |
 | Umgebungsgeräusch Rangierbahnhof | 1 |
 | Umgebungsgeräusch Verladung | 1 |
+| Ventilgeräusch | 1 |
+| Wagentüren | 1 |
+| Warnsignal bei zu schneller Fahrt | 1 |
 | Wasserrauschen | 1 |
 | Wecker | 1 |
 | Zähneputzen | 1 |
+| Zischen am Ventil | 1 |
+| Zugsicherung starten | 1 |
+| Zwangsbremsung mit Ansagen (F1, während der Fahrt) | 1 |
+| Zweites Soundset für Alleinfahrt (mit F1) | 1 |
+| Zweites Soundset für Verzögerung | 1 |
+| Zweites Soundset für Verzögerung (mit F1) | 1 |
 
 ## Vorbilder
 

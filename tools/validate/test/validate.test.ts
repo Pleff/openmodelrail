@@ -3991,4 +3991,5 @@ test("Fleischmann N function keys: switching direction and roles", () => {
   }
   assert.equal(keys("737294").get(5).label, "Führerstandstür schließen");
   assert.equal(keys("7570055").get(22).label, "Kompressor Stromabnehmer");
+  assert.deepEqual([keys("725079").get(14).label, keys("725080").get(8).label], ["Dieselmotor 2 aus", "Dieselmotor 2 aus"]);
 });

@@ -222,7 +222,7 @@ Gültige Verweise: 9058. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Betten machen | 2 |
 | Brennergeräusch | 2 |
 | Dampfturbine | 2 |
-| Dieselmotor 2 | 2 |
+| Dieselmotor 2 aus | 2 |
 | Druckluft aufbauen | 2 |
 | Druckluftdüsen | 2 |
 | Federspeicherbremse | 2 |

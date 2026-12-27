@@ -203,8 +203,7 @@ Die übrigen belegten Tasten dieser Artikel sind erfasst. Bei Widersprüchen ble
 - **721371, 721471 und 721472.** F6 „Horn gemischt“ und F21 für die Anfahr- und Bremsverzögerung sind ergänzt. Die Tabelle nennt beide Tasten eindeutig. Das „F6“ im Erläuterungstext zu F21 gilt als Druckfehler, denn laut Fußnote schaltet F5 die Taste F21 ab.
 - **737294, F5.** Die Führerstandstür schließt nur.
 - **7570055, F22.** Der Kompressor gehört zum Stromabnehmer.
-
-Offen bleibt F14 bei 725079 und F8 bei 725080. Das Blatt schreibt „Motor 2 aus/ein“, im Katalog steht „Dieselmotor 2“ ohne Schaltrichtung.
+- **725079, F14 und 725080, F8.** F1 startet beide Motoren, diese Taste schaltet Motor 2 ab. Das Blatt schreibt „Motor 2 aus/ein“, die Tasten heißen jetzt „Dieselmotor 2 aus“.
 
 ## Nachweise und Abgrenzung
 

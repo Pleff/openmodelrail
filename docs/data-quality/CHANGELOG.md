@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-42 · 27.12.2026
+
+[Nachprüfung der Güterwagen-Vorbilder](DQ-42.md). Alle 178 Vorbilder gegen ihre Quellen geprüft. Bei zehn falsche Werte berichtigt oder gestrichen, bei zwei die Lage der Achsen. Vier fehlende Längen und fünf weitere Vorbilder mit Werten ergänzt. 8.051 Artikel, 6.744 mit Verweis, 910 Vorbilder.
+
 ## DQ-41 · 27.12.2026
 
 [Wagenlisten der Minitrix-Sets](DQ-41.md). 90 Sets in 282 Wagen aufgeteilt, 236 davon verknüpft, dazu 29 Wagen aus anderen Artikeln. 22 Vorbilder angelegt. Sechs falsch belegte Längen aus DQ-40 gestrichen, Bvmkz 856 neu zugeordnet, 17 Setnamen berichtigt. 8.051 Artikel, 6.744 mit Verweis, 910 Vorbilder.

@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | A · Bestand | Erledigt | Bericht nach Änderungen wiederholen |
 | C/D · Bestehende Verweise | Vier Verweise offen | [DQ-24](DQ-24.md#offene-befunde) klären (721402, 721472, 746102, 7760004) |
-| B · Vorbilder | 910 Vorbilder, Ziel 250 erreicht | Güterwagen auf richtig zugeordnete Maße prüfen ([DQ-41](DQ-41.md#offene-angaben)), fehlende Werte ergänzen und eine zweite Quelle je Vorbild suchen |
+| B · Vorbilder | 910 Vorbilder, Ziel 250 erreicht | Güterwagen und Reisezugwagen sind auf richtig zugeordnete Werte geprüft ([DQ-41](DQ-41.md#berichtigungen-an-dq-40), [DQ-42](DQ-42.md)). Fehlende Werte ergänzen und eine zweite Quelle je Vorbild suchen |
 | D · Zuordnung | Triebfahrzeuge weitgehend erledigt | [Restliste](DQ-28.md#weiter-ohne-vorbild) mit neuen Belegen abarbeiten |
 | E · Artikelrecherche | [Fleischmann N und Minitrix](DQ-27.md) ergänzt, Roco [2023](DQ-34.md), [2024](DQ-32.md), 2025 ([Neuheiten](DQ-28.md), [übrige Prospekte](DQ-29.md)), [2026](DQ-30.md) und [2027](DQ-31.md) sowie [Piko N](DQ-35.md) und [Trix H0](DQ-36.md) erfasst, Märklin H0 ([ab 2021](DQ-37.md), [ältere Artikel](DQ-38.md)) | Restlisten der einzelnen Pakete |
 | F · Sets | Offen | DQ-02 aufarbeiten und weitere Sets über Namen ermitteln |

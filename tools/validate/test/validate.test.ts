@@ -3675,13 +3675,13 @@ test("DQ-37: Maerklin H0 models match the documented size, railways and eras of 
   const catalog = read("vehicles", "h0-maerklin");
   const byArticle = new Map<string, any>(catalog.articles.map((a: any) => [a.article, a]));
   assert.equal(catalog.articles.length, 2042);
-  // Shortened trains and model lengths that differ by 3 % or more, see DQ-37 and DQ-38
+  // Shortened trains and model lengths that differ by 3 % or more, see DQ-37, DQ-38 and DQ-42
   const off = new Set(("30111 30130 30131 36340 36348 37015 37016 37018 37117 37119 37300 37304 37340 37347 37351 " +
     "37423 37754 37775 37776 37875 38015 38350 38462 38463 39030 39082 39101 39435 39436 39438 " +
     "39705 39714 39716 39718 39810 39811 39812 44500 46027 46238 46239 46370 46371 46373 47302 " +
     "47412 48423 48424 " +
     "36140 36341 36342 36640 36641 37116 37204 37205 37260 37268 37269 37348 37349 37356 37359 " +
-    "37671 37676 37677 37777 44113 46049 46372 47405 47417 47419 47952 48111 48113 48115 48160 " +
+    "37671 37676 37677 37777 44113 45098 45099 46049 46372 47405 47417 47419 47952 48111 48113 48115 48160 " +
     "48162 48509 48513 48759").split(" "));
   // Fictional liveries that name a railway the type never belonged to
   const fictional = new Set("36025 36647 37149 37217 39904 47811 48345 48423 48424".split(" "));
@@ -3920,4 +3920,34 @@ test("DQ-41: Minitrix coach sets list every car with its own type", () => {
   // One name, one prototype
   const names = [...prototypes.values()].flatMap((p: any) => [p.class, ...(p.aliases ?? [])]);
   assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), []);
+});
+
+test("DQ-42: freight wagon prototypes carry the values of their own type", () => {
+  const doc = JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", "prototypes", "freight-cars.omrail.json"), "utf8"));
+  const p = new Map<string, any>(doc.prototypes.map((x: any) => [x.code, x]));
+  const axles = (c: string) => p.get(c).appearance.wheels.map((w: any) => w.pos * p.get(c).lengthMm);
+  const near = (value: number, expected: number, c: string) => assert.ok(Math.abs(value - expected) <= 5, `${c} ${value}`);
+  // The sources give the loading width of these wagons, not the width of the body
+  for (const c of ["rlmmps-650", "rlmmps-651", "sdgkms-707", "sammp-705", "roos-639"])
+    assert.equal(p.get(c).appearance.widthMm, undefined, c);
+  // 4,400 mm is the tipping position; 23.6 t and 1976 belong to R(p)s 689; 80 km/h is the loaded speed
+  assert.equal(p.get("fans-128").appearance.heightMm, 3512);
+  assert.deepEqual([p.get("rs-684").weightTonnes, p.get("rs-684").builtFrom], [25.7, 1970]);
+  assert.equal(p.get("f-z-120").vmaxKmh, 100);
+  // Values that the source gives for another type or for all types together
+  assert.equal(p.get("ibdlps-383").weightTonnes, undefined);
+  assert.equal(p.get("ddm-9880").vmaxKmh, undefined);
+  // Lengths that were marked as undocumented, with their axle distances
+  for (const [c, length, outer] of [["falns-182", 12540, 9300], ["talns-968", 12540, 9300],
+    ["sm-augsburg", 14400, 8000], ["v-hamburg", 9100, 4500], ["laaers-560", 31000, 25160]] as [string, number, number][]) {
+    assert.equal(p.get(c).lengthMm, length, c);
+    near(axles(c).at(-1) - axles(c)[0], outer, c);
+  }
+  near(axles("laaprs-4395")[1] - axles("laaprs-4395")[0], 9000, "laaprs-4395");
+  // Same type number, other wagon: the 22,240 mm of the former DR Rs-u 679 are not the length of Res-x 679
+  assert.equal(p.get("res-x-679").lengthMm, undefined);
+  // A missing length is always named, and never claimed where a length is given
+  for (const x of doc.prototypes)
+    assert.equal(/Länge nicht belegt/.test(x.note ?? ""), x.lengthMm === undefined, x.code);
 });

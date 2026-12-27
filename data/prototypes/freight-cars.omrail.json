@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.27.3",
+  "revision": "2026.12.27.4",
   "kind": "prototype-catalog",
   "id": "freight-cars",
   "name": "Güterwagen",
@@ -597,8 +597,8 @@
       "axleFormula": "2'2'",
       "lengthMm": 19900,
       "vmaxKmh": 120,
-      "weightTonnes": 23.6,
-      "builtFrom": 1976,
+      "weightTonnes": 25.7,
+      "builtFrom": 1970,
       "eras": [
         "IV",
         "V",
@@ -692,7 +692,7 @@
         ]
       },
       "src": "db-gueterwagen-2011",
-      "note": "120 km/h leer und Baujahr nach DB Cargo für die Bauart 689."
+      "note": "Baujahr nach dybas. Bauart 685 wiegt 22,8 t, R(p)s 689 23,6 t."
     },
     {
       "id": "freight-cars:res-687",
@@ -1316,7 +1316,8 @@
           }
         ]
       },
-      "src": "rcg-gueterwagen-2022"
+      "src": "rcg-gueterwagen-2022",
+      "note": "Höhe nach dem Datenblatt Rnoos-uz von Rail Cargo, Stand 2024."
     },
     {
       "id": "freight-cars:sgns-691",
@@ -2307,6 +2308,9 @@
       "id": "freight-cars:habins-347",
       "code": "habins-347",
       "class": "Habins 347",
+      "aliases": [
+        "Habins-y"
+      ],
       "name": "Großraum-Schiebewandwagen",
       "kind": "CAR",
       "category": "BOX",
@@ -2392,10 +2396,7 @@
         ]
       },
       "src": "db-gueterwagen-2011",
-      "note": "Baujahr nach DB Cargo.",
-      "aliases": [
-        "Habins-y"
-      ]
+      "note": "Baujahr nach DB Cargo."
     },
     {
       "id": "freight-cars:habbiins-2739",
@@ -2410,6 +2411,7 @@
       "traction": "NONE",
       "axleFormula": "2'2'",
       "lengthMm": 23200,
+      "weightTonnes": 26.5,
       "eras": [
         "V",
         "VI"
@@ -3037,7 +3039,7 @@
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
-        "heightMm": 4400,
+        "heightMm": 3512,
         "bogies": [
           [
             0.1009,
@@ -3075,14 +3077,14 @@
       },
       "silhouette": {
         "viewBox": "0 0 200 60",
-        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z M 20 41.28 L 16 11.02 L 184 11.02 L 180 41.28 Z",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z M 20 41.28 L 16 19.7 L 184 19.7 L 180 41.28 Z",
         "detailPaths": [
-          "M 42.61 11.02 L 43.11 11.02 L 43.11 41.28 L 42.61 41.28 Z",
-          "M 65.46 11.02 L 65.96 11.02 L 65.96 41.28 L 65.46 41.28 Z",
-          "M 88.32 11.02 L 88.82 11.02 L 88.82 41.28 L 88.32 41.28 Z",
-          "M 111.18 11.02 L 111.68 11.02 L 111.68 41.28 L 111.18 41.28 Z",
-          "M 134.04 11.02 L 134.54 11.02 L 134.54 41.28 L 134.04 41.28 Z",
-          "M 156.89 11.02 L 157.39 11.02 L 157.39 41.28 L 156.89 41.28 Z"
+          "M 42.61 19.7 L 43.11 19.7 L 43.11 41.28 L 42.61 41.28 Z",
+          "M 65.46 19.7 L 65.96 19.7 L 65.96 41.28 L 65.46 41.28 Z",
+          "M 88.32 19.7 L 88.82 19.7 L 88.82 41.28 L 88.32 41.28 Z",
+          "M 111.18 19.7 L 111.68 19.7 L 111.68 41.28 L 111.18 41.28 Z",
+          "M 134.04 19.7 L 134.54 19.7 L 134.54 41.28 L 134.04 41.28 Z",
+          "M 156.89 19.7 L 157.39 19.7 L 157.39 41.28 L 156.89 41.28 Z"
         ],
         "wheels": [
           {
@@ -3103,7 +3105,8 @@
           }
         ]
       },
-      "src": "db-gueterwagen-2011"
+      "src": "db-gueterwagen-2011",
+      "note": "Höhe in Transportstellung, beim Entladen 4.400 mm."
     },
     {
       "id": "freight-cars:faals-151",
@@ -3744,6 +3747,12 @@
       "id": "freight-cars:taems-889",
       "code": "taems-889",
       "class": "Taems 889",
+      "aliases": [
+        "Taes 889",
+        "Taehms 889",
+        "Taems 892",
+        "Taes 892"
+      ],
       "name": "Rolldachwagen, vierachsig",
       "kind": "CAR",
       "category": "BOX",
@@ -3831,12 +3840,6 @@
         ]
       },
       "src": "db-gueterwagen-2011",
-      "aliases": [
-        "Taes 889",
-        "Taehms 889",
-        "Taems 892",
-        "Taes 892"
-      ],
       "note": "Nachfolgebauart 892 ab 1976 mit gleichen Hauptmaßen, verstärkter Türöffnung und ohne selbsttätige Lastabbremsung (dybas)."
     },
     {
@@ -3928,7 +3931,7 @@
         ]
       },
       "src": "db-gueterwagen-2011",
-      "note": "Baujahr nach DB Cargo."
+      "note": "Baujahr nach DB Cargo. Höhe mit den ursprünglich hohen Stirnrungen, nach deren Kürzung 2.535 mm (dybas)."
     },
     {
       "id": "freight-cars:kbs-442",
@@ -4165,19 +4168,19 @@
         "heightMm": 3578,
         "wheels": [
           {
-            "pos": 0.095,
+            "pos": 0.0942,
             "diameterMm": 920
           },
           {
-            "pos": 0.405,
+            "pos": 0.4058,
             "diameterMm": 920
           },
           {
-            "pos": 0.595,
+            "pos": 0.5942,
             "diameterMm": 920
           },
           {
-            "pos": 0.905,
+            "pos": 0.9058,
             "diameterMm": 920
           }
         ]
@@ -4203,25 +4206,25 @@
         ],
         "wheels": [
           {
-            "cx": 23.86,
+            "cx": 23.71,
             "r": 2.79
           },
           {
-            "cx": 82.14,
+            "cx": 82.29,
             "r": 2.79
           },
           {
-            "cx": 117.86,
+            "cx": 117.71,
             "r": 2.79
           },
           {
-            "cx": 176.14,
+            "cx": 176.29,
             "r": 2.79
           }
         ]
       },
       "src": "db-gueterwagen-2011",
-      "note": "Zwei kurzgekuppelte zweiachsige Hälften, äußerer Achsstand 25.160 mm. Zweites Ladedeck bis 30.550 mm nutzbar. Baujahr nach DB Cargo."
+      "note": "Zwei kurzgekuppelte zweiachsige Hälften, äußerer Achsstand 25.160 mm, die inneren Achsen sind symmetrisch gezeichnet. Zweites Ladedeck bis 30.550 mm nutzbar. Baujahr nach DB Cargo."
     },
     {
       "id": "freight-cars:laaprs-4395",
@@ -4247,19 +4250,19 @@
         "bodyStyle": "FREIGHT",
         "wheels": [
           {
-            "pos": 0.095,
+            "pos": 0.0978,
             "diameterMm": 920
           },
           {
-            "pos": 0.405,
+            "pos": 0.4022,
             "diameterMm": 920
           },
           {
-            "pos": 0.595,
+            "pos": 0.5978,
             "diameterMm": 920
           },
           {
-            "pos": 0.905,
+            "pos": 0.9022,
             "diameterMm": 920
           }
         ]
@@ -4286,24 +4289,25 @@
         ],
         "wheels": [
           {
-            "cx": 23.86,
+            "cx": 24.39,
             "r": 2.92
           },
           {
-            "cx": 82.14,
+            "cx": 81.61,
             "r": 2.92
           },
           {
-            "cx": 117.86,
+            "cx": 118.39,
             "r": 2.92
           },
           {
-            "cx": 176.14,
+            "cx": 175.61,
             "r": 2.92
           }
         ]
       },
-      "src": "rcg-gueterwagen-2022"
+      "src": "rcg-gueterwagen-2022",
+      "note": "Zwei Wagenhälften mit je 9.000 mm Achsstand."
     },
     {
       "id": "freight-cars:zans-95",
@@ -5105,7 +5109,7 @@
         ]
       },
       "src": "wp-gueterwagen-dr-1945-1993",
-      "note": "Neuer Wagenkasten und neues Untergestell auf dem Fahrwerk der Verbandsbauart A10, nur ohne Handbremse."
+      "note": "Neuer Wagenkasten und neues Untergestell auf dem Fahrwerk der Verbandsbauart A10, nur ohne Handbremse. Achsstand der Darstellung ist ein Zeichenwert."
     },
     {
       "id": "freight-cars:eas-069",
@@ -5484,7 +5488,7 @@
         ]
       },
       "src": "wp-gueterwagen-geschweisste-bauart",
-      "note": "Mit Handbremse 12.800 mm. Ausführung mit Stirnwandtüren: Gltrhs."
+      "note": "Mit Handbremse 12.800 mm. Ausführung mit Stirnwandtüren: Gltrhs. Hauptmaße wie beim genieteten Gl „Dresden“ (Wikipedia, Güterwagen der Deutschen Reichsbahn)."
     },
     {
       "id": "freight-cars:gkks-1k",
@@ -6028,7 +6032,7 @@
         ]
       },
       "src": "mercitalia-schede-carri-2020",
-      "note": "Zwei kurzgekuppelte zweiachsige Hälften."
+      "note": "Zwei kurzgekuppelte zweiachsige Hälften. Die Lage der Achsen ist ein Zeichenwert."
     },
     {
       "id": "freight-cars:hccrrs-332",
@@ -6107,7 +6111,7 @@
         ]
       },
       "src": "db-cargo-gueterwagen",
-      "note": "Zwei kurzgekuppelte zweiachsige Hälften."
+      "note": "Zwei kurzgekuppelte zweiachsige Hälften. Die Lage der Achsen ist ein Zeichenwert."
     },
     {
       "id": "freight-cars:tms-851",
@@ -6456,7 +6460,7 @@
       "traction": "NONE",
       "axleFormula": "2",
       "lengthMm": 9000,
-      "vmaxKmh": 80,
+      "vmaxKmh": 100,
       "weightTonnes": 12.8,
       "builtFrom": 1953,
       "eras": [
@@ -6510,7 +6514,8 @@
           }
         ]
       },
-      "src": "dybas-gueterwagen"
+      "src": "dybas-gueterwagen",
+      "note": "100 km/h leer, 80 km/h beladen."
     },
     {
       "id": "freight-cars:fccpps-085",
@@ -7180,7 +7185,8 @@
           }
         ]
       },
-      "src": "wp-cfl-rkmp"
+      "src": "wp-cfl-rkmp",
+      "note": "Die Lage der Drehgestelle ist ein Zeichenwert."
     },
     {
       "id": "freight-cars:rs-412za",
@@ -7195,6 +7201,7 @@
       "traction": "NONE",
       "axleFormula": "2'2'",
       "lengthMm": 19900,
+      "vmaxKmh": 100,
       "weightTonnes": 23.5,
       "eras": [
         "IV"
@@ -7371,7 +7378,7 @@
         ]
       },
       "src": "db-cargo-gueterwagen",
-      "note": "Länge nicht belegt, die Darstellung nutzt die Modelllänge."
+      "note": "Länge nicht belegt, die Darstellung nutzt die Modelllänge. Der frühere Rs-u 679 der DR mit 22.240 mm ist eine andere Bauart."
     },
     {
       "id": "freight-cars:rils-3541",
@@ -7768,7 +7775,6 @@
       "category": "FLAT",
       "traction": "NONE",
       "axleFormula": "2'2'",
-      "vmaxKmh": 160,
       "builtFrom": 1971,
       "builtTo": 1990,
       "eras": [
@@ -8022,6 +8028,7 @@
       "traction": "NONE",
       "axleFormula": "2",
       "lengthMm": 8800,
+      "vmaxKmh": 80,
       "weightTonnes": 9.15,
       "builtFrom": 1946,
       "builtTo": 1947,
@@ -8163,7 +8170,8 @@
           }
         ]
       },
-      "src": "gatx-wagenpark"
+      "src": "gatx-wagenpark",
+      "note": "Die Lage der Drehgestelle ist ein Zeichenwert."
     },
     {
       "id": "freight-cars:uacs-4511",
@@ -8977,7 +8985,6 @@
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
-        "widthMm": 3150,
         "heightMm": 1282,
         "bogies": [
           [
@@ -9062,7 +9069,6 @@
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
-        "widthMm": 3150,
         "heightMm": 1291,
         "bogies": [
           [
@@ -9148,7 +9154,6 @@
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
-        "widthMm": 2740,
         "heightMm": 3960,
         "bogies": [
           [
@@ -9403,6 +9408,9 @@
       "category": "HOPPER",
       "traction": "NONE",
       "axleFormula": "2'2'",
+      "lengthMm": 12540,
+      "vmaxKmh": 120,
+      "weightTonnes": 24.45,
       "builtFrom": 1981,
       "builtTo": 1982,
       "eras": [
@@ -9416,31 +9424,32 @@
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
+        "heightMm": 4300,
         "bogies": [
           [
-            0.0823,
-            0.2976
+            0.0933,
+            0.3086
           ],
           [
-            0.7024,
-            0.9177
+            0.6914,
+            0.9067
           ]
         ],
         "wheels": [
           {
-            "pos": 0.1182,
+            "pos": 0.1292,
             "diameterMm": 920
           },
           {
-            "pos": 0.2618,
+            "pos": 0.2727,
             "diameterMm": 920
           },
           {
-            "pos": 0.7382,
+            "pos": 0.7273,
             "diameterMm": 920
           },
           {
-            "pos": 0.8818,
+            "pos": 0.8708,
             "diameterMm": 920
           }
         ]
@@ -9453,35 +9462,35 @@
       },
       "silhouette": {
         "viewBox": "0 0 200 60",
-        "bodyPath": "M 6 45.28 L 6 42.28 L 22 42.28 L 10 21.93 L 10 14.93 L 190 14.93 L 190 21.93 L 178 42.28 L 194 42.28 L 194 45.28 L 154 45.28 L 146 47.16 L 54 47.16 L 46 45.28 Z",
+        "bodyPath": "M 6 45.28 L 6 42.28 L 22 42.28 L 10 19 L 10 12 L 190 12 L 190 19 L 178 42.28 L 194 42.28 L 194 45.28 L 154 45.28 L 146 47.16 L 54 47.16 L 46 45.28 Z",
         "detailPaths": [
-          "M 47.75 14.93 L 48.25 14.93 L 48.25 42.28 L 47.75 42.28 Z",
-          "M 73.75 14.93 L 74.25 14.93 L 74.25 42.28 L 73.75 42.28 Z",
-          "M 99.75 14.93 L 100.25 14.93 L 100.25 42.28 L 99.75 42.28 Z",
-          "M 125.75 14.93 L 126.25 14.93 L 126.25 42.28 L 125.75 42.28 Z",
-          "M 151.75 14.93 L 152.25 14.93 L 152.25 42.28 L 151.75 42.28 Z"
+          "M 47.75 12 L 48.25 12 L 48.25 42.28 L 47.75 42.28 Z",
+          "M 73.75 12 L 74.25 12 L 74.25 42.28 L 73.75 42.28 Z",
+          "M 99.75 12 L 100.25 12 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 125.75 12 L 126.25 12 L 126.25 42.28 L 125.75 42.28 Z",
+          "M 151.75 12 L 152.25 12 L 152.25 42.28 L 151.75 42.28 Z"
         ],
         "wheels": [
           {
-            "cx": 28.23,
+            "cx": 30.29,
             "r": 4.6
           },
           {
-            "cx": 55.21,
+            "cx": 57.27,
             "r": 4.6
           },
           {
-            "cx": 144.79,
+            "cx": 142.73,
             "r": 4.6
           },
           {
-            "cx": 171.77,
+            "cx": 169.71,
             "r": 4.6
           }
         ]
       },
-      "src": "dybas-gueterwagen",
-      "note": "300 Wagen von WU Siegen und LHB, Laderaum 85 m³, 1987 in Falns umgezeichnet. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+      "src": "db-gueterwagen-2011",
+      "note": "300 Wagen von WU Siegen und LHB, 1987 in Falns umgezeichnet, Laderaum 85 m³ (dybas). Höchstgeschwindigkeit nach DB Cargo."
     },
     {
       "id": "freight-cars:sdgkms-707",
@@ -9516,7 +9525,6 @@
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
-        "widthMm": 2500,
         "heightMm": 1175,
         "bogies": [
           [
@@ -9612,7 +9620,6 @@
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
-        "widthMm": 3150,
         "heightMm": 2395,
         "bogies": [
           [
@@ -9833,8 +9840,9 @@
       "category": "HOPPER",
       "traction": "NONE",
       "axleFormula": "2'2'",
+      "lengthMm": 12540,
       "vmaxKmh": 120,
-      "weightTonnes": 25.0,
+      "weightTonnes": 25.3,
       "builtFrom": 1981,
       "eras": [
         "IV",
@@ -9847,31 +9855,32 @@
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
+        "heightMm": 4248,
         "bogies": [
           [
-            0.0938,
-            0.2861
+            0.0933,
+            0.3086
           ],
           [
-            0.7139,
-            0.9062
+            0.6914,
+            0.9067
           ]
         ],
         "wheels": [
           {
-            "pos": 0.1259,
+            "pos": 0.1292,
             "diameterMm": 920
           },
           {
-            "pos": 0.2541,
+            "pos": 0.2727,
             "diameterMm": 920
           },
           {
-            "pos": 0.7459,
+            "pos": 0.7273,
             "diameterMm": 920
           },
           {
-            "pos": 0.8741,
+            "pos": 0.8708,
             "diameterMm": 920
           }
         ]
@@ -9884,36 +9893,36 @@
       },
       "silhouette": {
         "viewBox": "0 0 200 60",
-        "bodyPath": "M 6 45.28 L 6 42.28 L 28 42.28 L 14 26.93 L 14 19.93 Q 100 11.93 186 19.93 L 186 26.93 L 172 42.28 L 194 42.28 L 194 45.28 L 150 45.28 L 142 47.16 L 58 47.16 L 50 45.28 Z",
+        "bodyPath": "M 6 45.28 L 6 42.28 L 28 42.28 L 14 24.51 L 14 17.51 Q 100 9.51 186 17.51 L 186 24.51 L 172 42.28 L 194 42.28 L 194 45.28 L 150 45.28 L 142 47.16 L 58 47.16 L 50 45.28 Z",
         "detailPaths": [
-          "M 14 21.93 L 186 21.93 L 186 22.53 L 14 22.53 Z",
-          "M 51.75 22.93 L 52.25 22.93 L 52.25 42.28 L 51.75 42.28 Z",
-          "M 75.75 22.93 L 76.25 22.93 L 76.25 42.28 L 75.75 42.28 Z",
-          "M 99.75 22.93 L 100.25 22.93 L 100.25 42.28 L 99.75 42.28 Z",
-          "M 123.75 22.93 L 124.25 22.93 L 124.25 42.28 L 123.75 42.28 Z",
-          "M 147.75 22.93 L 148.25 22.93 L 148.25 42.28 L 147.75 42.28 Z"
+          "M 14 19.51 L 186 19.51 L 186 20.11 L 14 20.11 Z",
+          "M 51.75 20.51 L 52.25 20.51 L 52.25 42.28 L 51.75 42.28 Z",
+          "M 75.75 20.51 L 76.25 20.51 L 76.25 42.28 L 75.75 42.28 Z",
+          "M 99.75 20.51 L 100.25 20.51 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 123.75 20.51 L 124.25 20.51 L 124.25 42.28 L 123.75 42.28 Z",
+          "M 147.75 20.51 L 148.25 20.51 L 148.25 42.28 L 147.75 42.28 Z"
         ],
         "wheels": [
           {
-            "cx": 29.67,
+            "cx": 30.29,
             "r": 4.6
           },
           {
-            "cx": 53.77,
+            "cx": 57.27,
             "r": 4.6
           },
           {
-            "cx": 146.23,
+            "cx": 142.73,
             "r": 4.6
           },
           {
-            "cx": 170.33,
+            "cx": 169.71,
             "r": 4.6
           }
         ]
       },
-      "src": "db-cargo-gueterwagen",
-      "note": "Laderaum 71,5 m³. Baujahr der ältesten Wagen nach DB Cargo. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+      "src": "db-gueterwagen-2011",
+      "note": "Laderaum 71,5 m³. Höchstgeschwindigkeit und Baujahr der ältesten Wagen nach DB Cargo."
     },
     {
       "id": "freight-cars:pwg-pr-14",
@@ -9928,7 +9937,10 @@
       "traction": "NONE",
       "axleFormula": "2",
       "lengthMm": 8500,
+      "vmaxKmh": 65,
+      "weightTonnes": 10.8,
       "builtFrom": 1913,
+      "builtTo": 1925,
       "eras": [
         "I",
         "II",
@@ -9984,7 +9996,7 @@
         ]
       },
       "src": "wp-gueterzugbegleitwagen",
-      "note": "Rund 7.000 Wagen."
+      "note": "Stückzahl in der Quelle widersprüchlich: 9.752 Wagen im Text, rund 7.000 in der Tabelle."
     },
     {
       "id": "freight-cars:pwgs-41",
@@ -10140,7 +10152,6 @@
       "traction": "NONE",
       "axleFormula": "2",
       "lengthMm": 12100,
-      "weightTonnes": 13.8,
       "builtFrom": 1942,
       "eras": [
         "II",
@@ -10195,7 +10206,7 @@
         ]
       },
       "src": "mist4-kuehlwagen-2013",
-      "note": "Rund 500 Wagen, Einsatz bis 1980. Länge in der Quelle auf 0,1 m gerundet (12,1 m), Masse nach Wikipedia (Güterwagen der geschweißten Bauart). Achsstand der Darstellung ist ein Zeichenwert."
+      "note": "Rund 500 Wagen, Einsatz bis 1980. Länge in der Quelle auf 0,1 m gerundet (12,1 m). Achsstand der Darstellung ist ein Zeichenwert."
     },
     {
       "id": "freight-cars:klima-schneepflug",
@@ -10820,6 +10831,7 @@
       "axleFormula": "2",
       "lengthMm": 6600,
       "weightTonnes": 7.3,
+      "builtFrom": 1913,
       "eras": [
         "I",
         "II",
@@ -13206,6 +13218,7 @@
       "category": "FLAT",
       "traction": "NONE",
       "axleFormula": "2",
+      "lengthMm": 14400,
       "builtFrom": 1927,
       "eras": [
         "II",
@@ -13220,11 +13233,11 @@
         "bodyStyle": "FREIGHT",
         "wheels": [
           {
-            "pos": 0.22,
+            "pos": 0.2222,
             "diameterMm": 920
           },
           {
-            "pos": 0.78,
+            "pos": 0.7778,
             "diameterMm": 920
           }
         ]
@@ -13251,17 +13264,17 @@
         ],
         "wheels": [
           {
-            "cx": 47.36,
+            "cx": 47.78,
             "r": 4.6
           },
           {
-            "cx": 152.64,
+            "cx": 152.22,
             "r": 4.6
           }
         ]
       },
       "src": "wp-gueterwagen-austauschbauart",
-      "note": "Ladegewicht 20 t. Sm 24 bei der DB, Sm 64 bei der DR. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+      "note": "Ladegewicht 20 t, nur ohne Handbremse gebaut. Sm 24 bei der DB, Sm 64 bei der DR."
     },
     {
       "id": "freight-cars:v-hamburg",
@@ -13275,6 +13288,7 @@
       "category": "BOX",
       "traction": "NONE",
       "axleFormula": "2",
+      "lengthMm": 9100,
       "builtFrom": 1927,
       "eras": [
         "II",
@@ -13328,7 +13342,7 @@
         ]
       },
       "src": "wp-gueterwagen-austauschbauart",
-      "note": "Tonnendach, bis 1937 im Gattungsbezirk Altona. Die geschweißte Bauart V 33 heißt bei der DR ebenfalls V 23 und ist nicht gemeint. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+      "note": "Hauptmaße laut Quelle wie Gr „Kassel“. Tonnendach, bis 1937 im Gattungsbezirk Altona. Die geschweißte Bauart V 33 heißt bei der DR ebenfalls V 23 und ist nicht gemeint."
     },
     {
       "id": "freight-cars:laae-540",

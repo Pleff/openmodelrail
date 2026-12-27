@@ -1,8 +1,12 @@
 # Offene Befunde
 
+## DQ-42
+
+[DQ-42 abgeschlossen](DQ-42.md). Offen bleiben 30 Güterwagen-Vorbilder ohne belegte Länge, die Breite von fünf Flach- und Taschenwagen, der Drehzapfenabstand des Zacens 75 m³ und die [übrigen offenen Angaben](DQ-42.md#offene-angaben).
+
 ## DQ-41
 
-[DQ-41 abgeschlossen](DQ-41.md). Offen bleiben die [Restliste](DQ-41.md#restliste) mit 46 Wagen aus 24 Sets, die Einstiegshöhe von 82 Doppelstockwagen ohne Bauartnummer, 60 Reisezugwagen-Vorbilder ohne belegte Länge und die Nachprüfung der Güterwagen-Vorbilder aus DQ-33 bis DQ-39.
+[DQ-41 abgeschlossen](DQ-41.md). Offen bleiben die [Restliste](DQ-41.md#restliste) mit 46 Wagen aus 24 Sets, die Einstiegshöhe von 82 Doppelstockwagen ohne Bauartnummer und 60 Reisezugwagen-Vorbilder ohne belegte Länge.
 
 ## DQ-40
 

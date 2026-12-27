@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-42 · 27.12.2026
+
+Keine neuen Quellen. Die 36 Quellen in `freight-cars` sind erneut gelesen, nur die Händlerseite zum Z-5 war nicht abrufbar. Falns 182 und Talns 968 verweisen jetzt auf den Güterwagenkatalog 2011 von DB Schenker Rail, weil er die Maße enthält.
+
 ## DQ-41 · 27.12.2026
 
 Wagenlisten aus den schon erfassten Prospekten und Produktseiten von Minitrix. Technische Daten der [22 neuen Vorbilder](DQ-41.md#neue-vorbilder) aus acht Artikeln von Wikipedia in fester Version, je Vorbild verlinkt. Fünf weitere Artikel belegen einzelne [Zuordnungen](DQ-41.md#zuordnungen-mit-begründung).

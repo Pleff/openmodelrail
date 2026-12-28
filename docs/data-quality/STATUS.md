@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 28.12.2026
 
+**[DQ-60](DQ-60.md) abgeschlossen.** TILLIG in vier Katalogen aufgenommen (`tt-tillig`: 3.241 / 322 verknüpft; `h0-tillig`: 849; `h0m-tillig`: 137 / 10 verknüpft; `h0e-tillig`: 110 / 2 verknüpft; gesamt 4.337 Artikel, 213 ohne Länge ausgelassen); fünf neue Vorbilder angelegt (`br-252`, `br-84`, `e-77`, `br-99-23-24`, `ckd-t448-0`).
+
 **[DQ-59](DQ-59.md) abgeschlossen.** ESU Fahrzeugkataloge (`h0-esu`: 93 Artikel, 66 verknüpft; `h0-esu-ac`: 10 Artikel, 10 verknüpft; `g-esu`: 25 verkürzte Pullman-Modelle, 0 verknüpft; neues Vorbild `de-rail:voith-gravita-10-bb`) und VELMO Spur-Z-Decoderkatalog (`velmo-decoders`: 54 Decoder, 49 mit Platinenmaßen, `DCC`/`SX1`/`SX2`, CV8=97) aufgenommen.
 
 **[DQ-56c](DQ-56.md#dq-56c--fleischmann-n-archiverweiterung-n-fleischmann) abgeschlossen.** `n-fleischmann` um 1.326 neue Archiv-Artikel erweitert (`2.887` gesamt; `1.561` Bestandsartikel unverändert, `249` verknüpft `< 3 %`, `82` Funktionstabellen, `1.326/1.326` EAN & `productUrl`, `344` ohne Länge ausgelassen).

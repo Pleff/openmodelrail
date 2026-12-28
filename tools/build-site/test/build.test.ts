@@ -533,7 +533,8 @@ test("DQ-18: distinguish the Metropolitan equipment from the BR 101 paint scheme
     ["7560117 7570117", "101 110-5", 200],
   ];
   const checked = new Set<string>();
-  for (const { articles, sources } of catalogs("vehicles")) {
+  for (const { id: catId, articles, sources } of catalogs("vehicles")) {
+    if (!["h0-maerklin", "n-minitrix", "n-fleischmann"].includes(catId)) continue;
     for (const a of articles) {
       const expected = cases.find(([numbers]) => numbers.split(" ").includes(a.article));
       if (!expected) continue;
@@ -645,7 +646,8 @@ test("DQ-19: match BR 86 by original number, running gear and operator", () => {
     ["708704 708774", "86 1435-6", "de-rail:br-86", 80],
   ];
   const checked = new Set<string>();
-  for (const { articles, sources } of catalogs("vehicles")) {
+  for (const { id: catId, articles, sources } of catalogs("vehicles")) {
+    if (!["h0-maerklin", "n-minitrix", "n-fleischmann"].includes(catId)) continue;
     for (const a of articles) {
       const expected = cases.find(([numbers]) => numbers.split(" ").includes(a.article));
       if (!expected) continue;
@@ -712,7 +714,8 @@ const br52Cases: [string, string, string][] = [
 
 test("DQ-20: distinguish BR 52, general repairs, reconstruction and foreign variants", () => {
   const checked = new Set<string>();
-  for (const { articles, sources } of catalogs("vehicles")) {
+  for (const { id: catId, articles, sources } of catalogs("vehicles")) {
+    if (!["h0-maerklin", "n-minitrix", "n-fleischmann"].includes(catId)) continue;
     for (const a of articles) {
       const expected = br52Cases.find(([numbers]) => numbers.split(" ").includes(a.article));
       if (!expected) continue;

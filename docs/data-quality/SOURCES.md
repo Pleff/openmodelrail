@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-60 · 28.12.2026
+
+Abgeschlossenes Herstellerarchiv `TILLIG_2026-12-28` (4.337 Artikel mit gedruckter LüP in `tt-tillig`, `h0-tillig`, `h0m-tillig`, `h0e-tillig`). Fünf neue Vorbilder aus der deutschen Wikipedia in fester Version ([Tabelle](DQ-60.md#neue-vorbilder-5)).
+
 ## DQ-59 · 28.12.2026
 
 Abgeschlossene Herstellerarchive `ESU_2026-12-28` (128 Modelle mit gedruckter LüP in `h0-esu`, `h0-esu-ac`, `g-esu`) und `VELMO_2026-12-28` (54 Spur-Z-Decoder und 45 originale Bedienungsanleitungen in `velmo-decoders`). Neues Vorbild `de-rail:voith-gravita-10-bb` aus Wikipedia in fester Version ([oldid=270444719](https://de.wikipedia.org/w/index.php?oldid=270444719)).

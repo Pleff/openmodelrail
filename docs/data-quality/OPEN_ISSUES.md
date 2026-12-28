@@ -1,5 +1,12 @@
 # Offene Befunde
 
+## DQ-60
+
+[DQ-60 abgeschlossen](DQ-60.md). Offen bleiben:
+
+- 4.003 Artikel in `tt-tillig` (2.919), `h0-tillig` (849), `h0m-tillig` (127) und `h0e-tillig` (108) ohne Vorbildverweis (überwiegend Wagen und Mehrteil-Sets); 213 TILLIG-Artikel ohne gedruckte Länge nicht übernommen.
+- Für die fünf neuen Vorbilder (`br-252`, `br-84`, `e-77`, `br-99-23-24`, `ckd-t448-0`) fehlt eine zweite unabhängige Quelle.
+
 ## DQ-59
 
 [DQ-59 abgeschlossen](DQ-59.md). Offen bleiben:

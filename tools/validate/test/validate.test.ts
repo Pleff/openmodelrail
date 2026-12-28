@@ -3609,7 +3609,7 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
     }
   }
   // Narrow gauge, gauge 0, Roco N/H0e/TT and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a, DQ-57b, DQ-57c and DQ-58a
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu"])
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu", "tt-tillig", "h0-tillig", "h0m-tillig", "h0e-tillig"])
     for (const a of read("vehicles", name).articles) for (const u of a.units) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...open].filter(n => !seen.has(n)), []);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
@@ -3888,7 +3888,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
   assert.ok(links >= 1650, String(links));
   assert.deepEqual([...off].filter(n => !seen.has(n)), []);
   // Narrow gauge, gauge 0, Roco N/H0e/TT and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a, DQ-57b, DQ-57c and DQ-58a
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu"])
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu", "tt-tillig", "h0-tillig", "h0m-tillig", "h0e-tillig"])
     for (const a of read("vehicles", name).articles) for (const u of a.units) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
   // UIC-Y and its revision Y/B 70 share body and dimensions: one prototype per class, not two
@@ -5034,4 +5034,42 @@ test("DQ-59: ESU H0/G catalogs and VELMO Spur Z decoder catalog validate cleanly
     assert.equal(it.nmraManufacturerId, 97, it.id);
   }
   assert.ok(velmo.items.filter((it: any) => it.dimensionsMm).length >= 45);
+});
+
+test("DQ-60: TILLIG TT/H0/H0m/H0e catalogs and five new prototypes validate cleanly", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  for (const id of ["de-rail:br-252", "de-rail:br-84", "de-rail:e-77", "de-rail:br-99-23-24", "rail-plus:ckd-t448-0"]) {
+    assert.ok(prototypes.has(id), `missing prototype ${id}`);
+  }
+  const specs: [string, string, number, number, number][] = [
+    ["tt-tillig", "TT", 120, 12, 3241],
+    ["h0-tillig", "H0", 87, 16.5, 849],
+    ["h0m-tillig", "H0", 87, 12, 137],
+    ["h0e-tillig", "H0", 87, 9, 110],
+  ];
+  let totalLinked = 0;
+  for (const [name, scale, denom, gauge, count] of specs) {
+    const doc = read("vehicles", name);
+    assert.equal(doc.scale, scale, name);
+    assert.equal(doc.scaleRatio, denom, name);
+    assert.equal(doc.gaugeMm, gauge, name);
+    assert.equal(doc.powerSystem, "2L-DC", name);
+    assert.equal(doc.articles.length, count, name);
+    for (const a of doc.articles) {
+      assert.ok(a.productUrl, `${a.id} missing productUrl`);
+      for (const u of a.units) {
+        if (!u.prototypeRef) continue;
+        totalLinked++;
+        const p = prototypes.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+        if (p.lengthMm && u.lengthMm) {
+          assert.ok(Math.abs(u.lengthMm * denom / p.lengthMm - 1) < 0.03, `${a.id} ${u.lengthMm} / ${p.id}`);
+        }
+      }
+    }
+  }
+  assert.ok(totalLinked >= 330, `totalLinked=${totalLinked}`);
 });

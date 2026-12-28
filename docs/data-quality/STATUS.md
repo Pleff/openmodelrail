@@ -1,6 +1,6 @@
 # Stand der Datenqualität am 28.12.2026
 
-**[DQ-57a](DQ-57.md) abgeschlossen.** Roco Spur N aufgenommen: 96 Artikel im neuen Katalog `n-roco`, 56 mit Vorbild, 40 ohne Vorbild, sechs ohne Längenangabe nicht übernommen.
+**[DQ-57a](DQ-57.md) abgeschlossen.** Roco Spur N aufgenommen: 96 Artikel im neuen Katalog `n-roco`, 67 mit Vorbild, drei neue Vorbilder angelegt (`et-90`, `eta-180`, `es-85`), 29 ohne Vorbild, sechs ohne Längenangabe nicht übernommen.
 
 **[DQ-56a](DQ-56.md) abgeschlossen.** Fleischmann N aus dem Herstellerarchiv angereichert (1.543 übereinstimmende Artikel): 133 Funktionstabellen (+2.783 Tasten), 1.476 EANs, 1.164 Produktlinks, 148 Anleitungslinks, 24 Mindestradien, 46 Schnittstellen und 341 Antriebsmarkierungen ergänzt. Neun leere oder unpassende Funktionsblätter bleiben offen.
 

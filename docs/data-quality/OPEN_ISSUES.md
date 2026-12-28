@@ -4,8 +4,9 @@
 
 [DQ-57a abgeschlossen](DQ-57.md). Offen bleiben:
 
-- 40 Artikel in `n-roco` ohne Vorbild und sechs ohne Längenangabe nicht übernommen ([Restliste](DQ-57.md#restliste)).
+- 29 Artikel in `n-roco` ohne Vorbild und sechs ohne Längenangabe nicht übernommen ([Restliste](DQ-57.md#restliste)).
 - `23386` und `23387` (ET 85 / BR 485 mit Beiwagen): Roco nennt 127 mm (Länge eines Einzelwagens) für das zweiteilige Set (`CONFLICTING`).
+- `25129` (MPw4yge-57 → `passenger-cars:mdyg-986`): Roco nennt 165 mm (= 26,4 m), das Vorbild ist rund 23 m lang (Länge am Vorbild nicht als Zahl belegt).
 
 ## DQ-56a
 

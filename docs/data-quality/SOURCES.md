@@ -2,7 +2,7 @@
 
 ## DQ-57a · 28.12.2026
 
-Abgeschlossenes Herstellerarchiv `Roco_2026-12-27` (102 Produktseiten und Artikeldatenblätter Spur N, abgerufen am 27./28.12.2026). Im Katalog `n-roco` als gemeinsame Quelle `roco-produktdaten-2026-12-27` geführt; Produktseiten-URLs stehen direkt am Artikel.
+Abgeschlossenes Herstellerarchiv `Roco_2026-12-27` (102 Produktseiten und Artikeldatenblätter Spur N, abgerufen am 27./28.12.2026). Im Katalog `n-roco` als gemeinsame Quelle `roco-produktdaten-2026-12-27` geführt; Produktseiten-URLs stehen direkt am Artikel. Neue Vorbilder aus Artikeln der deutschen Wikipedia in fester Version ([Tabelle](DQ-57.md#neue-vorbilder-3)).
 
 ## DQ-56a · 28.12.2026
 

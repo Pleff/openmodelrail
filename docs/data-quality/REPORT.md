@@ -8,7 +8,7 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 
 | Gruppe | Artikel | Einheiten | Mehrteilig | Ohne Einheiten | Teilweise | Verknüpft | Ohne Ref. | Nur ungültig | Ohne Quelle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gesamt | 11843 | 17107 | 2353 | 10 | 1077 | 10671 | 1172 | 0 | 0 |
+| Gesamt | 11843 | 17107 | 2353 | 10 | 1077 | 10682 | 1161 | 0 | 0 |
 | 0-lenz | 642 | 727 | 47 | 0 | 8 | 599 | 43 | 0 | 0 |
 | 0m-bemo | 58 | 58 | 0 | 0 | 0 | 55 | 3 | 0 | 0 |
 | h0-bemo-ac | 73 | 85 | 4 | 0 | 4 | 73 | 0 | 0 | 0 |
@@ -24,17 +24,17 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 | n-fleischmann | 1561 | 2140 | 317 | 0 | 52 | 1427 | 134 | 0 | 0 |
 | n-minitrix | 807 | 1423 | 222 | 7 | 53 | 716 | 91 | 0 | 0 |
 | n-piko | 372 | 507 | 90 | 0 | 39 | 344 | 28 | 0 | 0 |
-| n-roco | 96 | 121 | 16 | 0 | 4 | 56 | 40 | 0 | 0 |
+| n-roco | 96 | 121 | 16 | 0 | 4 | 67 | 29 | 0 | 0 |
 | Lokomotiven | 5657 | 5706 | 47 | 0 | 26 | 5614 | 43 | 0 | 0 |
-| Triebwagen | 262 | 288 | 26 | 0 | 26 | 259 | 3 | 0 | 0 |
+| Triebwagen | 262 | 288 | 26 | 0 | 26 | 260 | 2 | 0 | 0 |
 | Triebzüge | 358 | 1089 | 311 | 0 | 274 | 356 | 2 | 0 | 0 |
-| Personenwagen | 2522 | 4090 | 748 | 9 | 368 | 2224 | 298 | 0 | 0 |
-| Güterwagen | 2665 | 4762 | 946 | 0 | 198 | 1922 | 743 | 0 | 0 |
+| Personenwagen | 2522 | 4090 | 748 | 9 | 368 | 2231 | 291 | 0 | 0 |
+| Güterwagen | 2665 | 4762 | 946 | 0 | 198 | 1923 | 742 | 0 | 0 |
 | Sonderfahrzeuge | 97 | 124 | 20 | 1 | 8 | 65 | 32 | 0 | 0 |
 | Unbestimmt | 43 | 70 | 16 | 0 | 3 | 6 | 37 | 0 | 0 |
-| Gemischt | 239 | 978 | 239 | 0 | 174 | 225 | 14 | 0 | 0 |
+| Gemischt | 239 | 978 | 239 | 0 | 174 | 227 | 12 | 0 | 0 |
 
-Gültige Verweise: 14080. Ungültige Verweise: 0. Dublettengruppen: 0.
+Gültige Verweise: 14094. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Fahrzeugfelder
 
@@ -430,25 +430,25 @@ Gültige Verweise: 14080. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Vorbilder
 
-1273 Baureihen, davon 1 ohne Modell. Potenzielle Dublettengruppen: 0.
+1276 Baureihen, davon 1 ohne Modell. Potenzielle Dublettengruppen: 0.
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| aliases | 1273 | 1128 | 145 |
-| axleFormula | 1273 | 1273 | 0 |
-| lengthMm | 1273 | 1024 | 249 |
-| weightTonnes | 1273 | 611 | 662 |
-| vmaxKmh | 1273 | 786 | 487 |
-| builtFrom | 1273 | 984 | 289 |
-| builtTo | 1273 | 703 | 570 |
-| eras | 1273 | 1247 | 26 |
-| railways | 1273 | 1250 | 23 |
-| silhouette | 1273 | 1273 | 0 |
-| widthMm | 1273 | 472 | 801 |
-| heightMm | 1273 | 578 | 695 |
-| powerKw | 626 | 431 | 195 |
-| traction | 626 | 626 | 0 |
-| src | 1273 | 1273 | 0 |
+| aliases | 1276 | 1131 | 145 |
+| axleFormula | 1276 | 1276 | 0 |
+| lengthMm | 1276 | 1025 | 251 |
+| weightTonnes | 1276 | 612 | 664 |
+| vmaxKmh | 1276 | 789 | 487 |
+| builtFrom | 1276 | 987 | 289 |
+| builtTo | 1276 | 706 | 570 |
+| eras | 1276 | 1250 | 26 |
+| railways | 1276 | 1253 | 23 |
+| silhouette | 1276 | 1276 | 0 |
+| widthMm | 1276 | 474 | 802 |
+| heightMm | 1276 | 580 | 696 |
+| powerKw | 628 | 432 | 196 |
+| traction | 628 | 628 | 0 |
+| src | 1276 | 1276 | 0 |
 
 ## Prüfhinweise
 
@@ -801,7 +801,9 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:es64p | 1 |
 | de-rail:et-85 | 6 |
 | de-rail:et-87 | 4 |
+| de-rail:et-90 | 1 |
 | de-rail:et-91 | 7 |
+| de-rail:eta-180 | 2 |
 | de-rail:g-1700-2-bb | 6 |
 | de-rail:g-5-5 | 9 |
 | de-rail:g-7-1 | 20 |
@@ -1060,7 +1062,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:sgns-691 | 115 |
 | freight-cars:sgns-694 | 2 |
 | freight-cars:sgs-693 | 3 |
-| freight-cars:shimmns-708 | 25 |
+| freight-cars:shimmns-708 | 26 |
 | freight-cars:shimmns-718 | 68 |
 | freight-cars:shmmns-s12 | 4 |
 | freight-cars:slmmps | 13 |
@@ -1180,7 +1182,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:bc-21 | 5 |
 | passenger-cars:bc3-pr-03 | 2 |
 | passenger-cars:bc4-pr-04 | 3 |
-| passenger-cars:bc4i-37 | 3 |
+| passenger-cars:bc4i-37 | 4 |
 | passenger-cars:bc4i-pr-langenschwalbach | 2 |
 | passenger-cars:bc4ue-pr-11 | 1 |
 | passenger-cars:bc4uep-42a | 8 |
@@ -1214,7 +1216,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:bimz-264 | 27 |
 | passenger-cars:bimz-546 | 2 |
 | passenger-cars:bm-232 | 12 |
-| passenger-cars:bm-234 | 62 |
+| passenger-cars:bm-234 | 65 |
 | passenger-cars:bme-y | 36 |
 | passenger-cars:bmh-halberstadt | 12 |
 | passenger-cars:bmpz-20-94 | 2 |
@@ -1246,7 +1248,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:c3ue-bay-99 | 2 |
 | passenger-cars:c4-pr-04 | 4 |
 | passenger-cars:c4i-30 | 10 |
-| passenger-cars:c4i-36 | 14 |
+| passenger-cars:c4i-36 | 16 |
 | passenger-cars:c4i-43 | 1 |
 | passenger-cars:c4i-pr-langenschwalbach | 3 |
 | passenger-cars:c4itr-pr-langenschwalbach | 2 |
@@ -1303,6 +1305,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:dms-905 | 10 |
 | passenger-cars:ec-apm | 9 |
 | passenger-cars:ec-bpm | 13 |
+| passenger-cars:es-85 | 2 |
 | passenger-cars:eurofima-1kl | 57 |
 | passenger-cars:eurofima-2kl | 52 |
 | passenger-cars:ew-i-a | 20 |
@@ -1379,7 +1382,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:mat-24-ab | 1 |
 | passenger-cars:mat-24-b | 1 |
 | passenger-cars:mci-43 | 11 |
-| passenger-cars:mdyg-986 | 9 |
+| passenger-cars:mdyg-986 | 10 |
 | passenger-cars:mitropa-dr4ue-13 | 4 |
 | passenger-cars:mob-bs-231 | 12 |
 | passenger-cars:mob-panorama-ars | 2 |

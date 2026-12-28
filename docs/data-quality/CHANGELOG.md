@@ -2,7 +2,7 @@
 
 ## DQ-57a · 28.12.2026
 
-[Roco Spur N](DQ-57.md). 96 Artikel im neuen Katalog `n-roco`, 56 mit bestehendem Vorbild verknüpft, 40 offen, sechs ohne Länge nicht übernommen. `ch-at-rail:be-4-6` um Epoche `V` ergänzt. 11.843 Artikel, 10.671 mit Verweis, 1.273 Vorbilder.
+[Roco Spur N](DQ-57.md). 96 Artikel im neuen Katalog `n-roco`, 67 mit Vorbild (drei neue Vorbilder angelegt: `et-90`, `eta-180`, `es-85`; weitere acht Artikel gegen bestehende Aliase verknüpft), 29 offen, sechs ohne Länge nicht übernommen. `ch-at-rail:be-4-6` um Epoche `V` ergänzt. 11.843 Artikel, 10.682 mit Verweis, 1.276 Vorbilder.
 
 ## DQ-56a · 28.12.2026
 

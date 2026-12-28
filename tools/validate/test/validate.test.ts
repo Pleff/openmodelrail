@@ -3841,7 +3841,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
   const catalog = read("prototypes", "passenger-cars");
   const prototypes = new Map<string, any>(catalog.prototypes.map((p: any) => [p.id, p]));
-  assert.equal(prototypes.size, 402);
+  assert.equal(prototypes.size, 403);
   for (const p of prototypes.values()) {
     assert.ok(catalog.sources[p.src], p.id);
     // No documented length: the drawing says so instead of showing a guess as a fact
@@ -4619,16 +4619,16 @@ test("DQ-57a: Roco N articles follow the product pages and keep doubtful links o
   const { articles } = read("vehicles", "n-roco");
   assert.equal(articles.length, 96);
   const byId = new Map<string, any>(articles.map((a: any) => [a.article, a]));
-  const open = new Set(("23385 23390 23391 24028 24029 24030 24031 24032 24033 24038 24042 24265 24390 24391 24398 " +
-    "24433 24455 24456 24466 24467 24468 24482 24493 24494 24495 24510 24511 24512 24513 24549 24552 25129 25581 " +
+  const open = new Set(("24028 24029 24030 24031 24032 24033 24042 24265 24390 24391 24398 " +
+    "24433 24455 24456 24466 24467 24468 24482 24510 24549 24552 25581 " +
     "25651 25652 25653 25654 25659 25675 25685").split(" "));
   // 23386 and 23387 print 127 mm (one car) for a two-car railcar set
   const setConflict = new Set(["23386", "23387"]);
   const seen = new Set<string>();
   for (const a of articles) {
-    let off = setConflict.has(a.article), linked = false;
+    let off = setConflict.has(a.article), linked = Boolean(a.prototypeRef);
     for (const u of a.units) {
-      const p = prototypes.get(u.prototypeRef);
+      const p = prototypes.get(u.prototypeRef ?? a.prototypeRef);
       if (!p) continue;
       linked = true;
       for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
@@ -4642,13 +4642,23 @@ test("DQ-57a: Roco N articles follow the product pages and keep doubtful links o
   const ref = (n: string) => byId.get(n).units.map((u: any) => u.prototypeRef?.split(":")[1]);
   // DB BR 232 (143 mm in N = 22.88 m) is V 320 001, not DR 132
   assert.deepEqual(ref("23268"), ["v-320"]);
+  assert.deepEqual(ref("23385"), ["et-90"]);
+  assert.deepEqual(ref("23386"), ["et-85", "es-85"]);
+  assert.deepEqual(ref("23387"), ["et-85", "es-85"]);
+  assert.equal(byId.get("23390").prototypeRef, "de-rail:eta-180");
+  assert.equal(byId.get("23391").prototypeRef, "de-rail:eta-180");
   assert.deepEqual(ref("23393"), ["e-44-5"]);
   assert.deepEqual(ref("23435"), ["d-311"]);
   assert.deepEqual(ref("23402"), ["br-150"]);
   assert.equal(byId.get("23402").certainty, "ASSUMED");
   assert.equal(byId.get("24432").certainty, "ASSUMED");
   assert.deepEqual(ref("24026"), ["samms-710", "samms-710", "samms-710"]);
+  assert.deepEqual(ref("24038"), ["shimmns-708", "shimmns-708"]);
   assert.deepEqual(ref("24040"), ["faals-150", "faals-150", "faals-150"]);
   assert.deepEqual(ref("24312"), ["brbumh-282"]);
   assert.deepEqual(ref("24472"), ["corail-vtu"]);
+  assert.deepEqual(ref("24493"), ["bm-234"]);
+  assert.deepEqual(ref("24511"), ["c4i-36"]);
+  assert.deepEqual(ref("24513"), ["bc4i-37"]);
+  assert.deepEqual(ref("25129"), ["mdyg-986"]);
 });

@@ -1,5 +1,12 @@
 # Offene Befunde
 
+## DQ-59
+
+[DQ-59 abgeschlossen](DQ-59.md). Offen bleiben:
+
+- 27 Artikel in `h0-esu` und 25 verkürzte Pullman-Modelle in `g-esu` ohne Vorbildverweis; 458 ESU-Artikel ohne gedruckte Länge nicht übernommen.
+- Für `de-rail:voith-gravita-10-bb` fehlt eine zweite unabhängige Quelle.
+
 ## DQ-56c
 
 [DQ-56c abgeschlossen](DQ-56.md#dq-56c--fleischmann-n-archiverweiterung-n-fleischmann). Offen bleiben:

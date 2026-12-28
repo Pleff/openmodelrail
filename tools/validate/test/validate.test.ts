@@ -3609,7 +3609,7 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
     }
   }
   // Narrow gauge, gauge 0, Roco N/H0e/TT and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a, DQ-57b, DQ-57c and DQ-58a
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac"])
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu"])
     for (const a of read("vehicles", name).articles) for (const u of a.units) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...open].filter(n => !seen.has(n)), []);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
@@ -3888,7 +3888,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
   assert.ok(links >= 1650, String(links));
   assert.deepEqual([...off].filter(n => !seen.has(n)), []);
   // Narrow gauge, gauge 0, Roco N/H0e/TT and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a, DQ-57b, DQ-57c and DQ-58a
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac"])
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu"])
     for (const a of read("vehicles", name).articles) for (const u of a.units) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
   // UIC-Y and its revision Y/B 70 share body and dimensions: one prototype per class, not two
@@ -4992,4 +4992,46 @@ test("DQ-56c: Fleischmann N archive adds 1,326 articles with length-verified lin
   }
   assert.ok(linked >= 240, `linked=${linked}`);
   assert.ok(fnTables >= 80, `fnTables=${fnTables}`);
+});
+
+test("DQ-59: ESU H0/G catalogs and VELMO Spur Z decoder catalog validate cleanly", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  assert.ok(prototypes.has("de-rail:voith-gravita-10-bb"), "missing de-rail:voith-gravita-10-bb");
+
+  const esuDc = read("vehicles", "h0-esu");
+  const esuAc = read("vehicles", "h0-esu-ac");
+  const esuG = read("vehicles", "g-esu");
+  assert.equal(esuDc.powerSystem, "2L-DC");
+  assert.equal(esuAc.powerSystem, "3L-AC");
+  assert.equal(esuG.powerSystem, "2L-DC");
+  assert.equal(esuDc.articles.length, 93);
+  assert.equal(esuAc.articles.length, 10);
+  assert.equal(esuG.articles.length, 25);
+  for (const cat of [esuDc, esuAc]) {
+    for (const a of cat.articles) {
+      for (const u of a.units) {
+        if (!u.prototypeRef) continue;
+        const p = prototypes.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+        if (p.lengthMm && u.lengthMm) {
+          assert.ok(Math.abs(u.lengthMm * 87 / p.lengthMm - 1) < 0.03, `${a.id} ${u.lengthMm} / ${p.id}`);
+        }
+      }
+    }
+  }
+  assert.ok(esuG.articles.every((a: any) => a.units.every((u: any) => !u.prototypeRef)), "shortened G models stay unlinked");
+
+  const velmo = JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", "digital", "decoders", "velmo-decoders.omrail.json"), "utf8"));
+  assert.equal(velmo.domain, "DECODER");
+  assert.equal(velmo.items.length, 54);
+  for (const it of velmo.items) {
+    assert.ok(it.category === "LOCO" || it.category === "SOUND", it.id);
+    assert.deepEqual(it.protocols, ["DCC", "SX1", "SX2"], it.id);
+    assert.equal(it.nmraManufacturerId, 97, it.id);
+  }
+  assert.ok(velmo.items.filter((it: any) => it.dimensionsMm).length >= 45);
 });

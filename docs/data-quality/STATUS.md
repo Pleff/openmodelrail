@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 28.12.2026
 
+**[DQ-59](DQ-59.md) abgeschlossen.** ESU Fahrzeugkataloge (`h0-esu`: 93 Artikel, 66 verknüpft; `h0-esu-ac`: 10 Artikel, 10 verknüpft; `g-esu`: 25 verkürzte Pullman-Modelle, 0 verknüpft; neues Vorbild `de-rail:voith-gravita-10-bb`) und VELMO Spur-Z-Decoderkatalog (`velmo-decoders`: 54 Decoder, 49 mit Platinenmaßen, `DCC`/`SX1`/`SX2`, CV8=97) aufgenommen.
+
 **[DQ-56c](DQ-56.md#dq-56c--fleischmann-n-archiverweiterung-n-fleischmann) abgeschlossen.** `n-fleischmann` um 1.326 neue Archiv-Artikel erweitert (`2.887` gesamt; `1.561` Bestandsartikel unverändert, `249` verknüpft `< 3 %`, `82` Funktionstabellen, `1.326/1.326` EAN & `productUrl`, `344` ohne Länge ausgelassen).
 
 **[DQ-56b](DQ-56.md#dq-56b--fleischmann-h0-h0-fleischmann--h0-fleischmann-ac) abgeschlossen.** Fleischmann H0 aufgenommen (`h0-fleischmann`: 785 Artikel DC, 137 verknüpft, 38 Funktionstabellen; `h0-fleischmann-ac`: 41 Artikel AC, 34 verknüpft, 17 Funktionstabellen; 232 ohne Länge ausgelassen); sechs neue Vorbilder angelegt (`br-43`, `pr-s-6`, `pr-p-6`, `pr-t-10`, `bay-d-vi`, `br-407`).

@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-59 · 28.12.2026
+
+Abgeschlossene Herstellerarchive `ESU_2026-12-28` (128 Modelle mit gedruckter LüP in `h0-esu`, `h0-esu-ac`, `g-esu`) und `VELMO_2026-12-28` (54 Spur-Z-Decoder und 45 originale Bedienungsanleitungen in `velmo-decoders`). Neues Vorbild `de-rail:voith-gravita-10-bb` aus Wikipedia in fester Version ([oldid=270444719](https://de.wikipedia.org/w/index.php?oldid=270444719)).
+
 ## DQ-56c · 28.12.2026
 
 Abgeschlossenes Herstellerarchiv `Fleischmann_2026-12-27` (1.326 weitere Spur-N-Artikeldatenblätter mit gedruckter LüP und 82 geparste Funktionsblätter, Quelle `fleischmann-n-archiv-2026-12-27`).

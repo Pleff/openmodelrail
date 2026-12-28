@@ -34,6 +34,21 @@ function catalogs(folder: string) {
     .map(file => JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")));
 }
 
+test("DQ-51: small vehicles without a documented height keep small proportions", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  for (const [id, documented, drawn] of [
+    ["rail-plus:br-650", undefined, 3500],
+    ["rail-plus:robel-54-22", undefined, 3500],
+    ["rail-plus:cd-749", undefined, 4300],
+    ["de-rail:koef-3", 3305, 3305],
+  ] as const) {
+    const prototype = prototypes.find(p => p.id === id);
+    assert.ok(prototype, id);
+    assert.equal(prototype.appearance.heightMm, documented, id);
+    assert.equal(resolveVehicleVisual({ prototype }).heightMm, drawn, id);
+  }
+});
+
 test("reviewed variants retain their specific visuals in the portal", () => {
   const prototypes = catalogs("prototypes")
     .filter(c => ["de-rail", "ch-at-rail"].includes(c.id))

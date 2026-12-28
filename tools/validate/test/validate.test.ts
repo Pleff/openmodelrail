@@ -4303,6 +4303,33 @@ test("DQ-50: Roco H0 coaches are linked only where body and source name one type
   for (const n of ["74011", "74193", "6200036", "6200055", "6200112", "6200132", "6200292"]) assert.ok(refs(n).includes(undefined), n);
 });
 
+test("DQ-51: width and height of locomotives follow the cited source", () => {
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus"].flatMap(name => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", "prototypes", name + ".omrail.json"), "utf8")).prototypes).map((p: any) => [p.code, p]));
+  const size = (code: string) => {
+    assert.ok(prototypes.has(code), code);
+    const { widthMm, heightMm } = prototypes.get(code).appearance;
+    return [widthMm, heightMm];
+  };
+  // Copied from a similar class before, now the values of the class itself
+  assert.deepEqual(size("koef-3"), [2990, 3305]);
+  assert.deepEqual(size("rh-2095"), [2404, 3351]);
+  assert.deepEqual(size("cd-742-modernisiert"), [3130, 4472]);
+  // Italian source: length x height x width
+  assert.deepEqual(size("fs-225-6000"), [3030, 3260]);
+  // One article, several designs: each takes the values of its own column
+  assert.deepEqual(size("br-145"), [2978, 4385]);
+  assert.deepEqual(size("br-147"), [2977, 4283]);
+  assert.deepEqual(size("vectron-dc"), [3010, 4250]);
+  assert.deepEqual(size("vectron-de"), [3020, 4220]);
+  // The height belongs to another car or another design, so it stays open
+  assert.deepEqual(size("br-462"), [2820, undefined]);
+  assert.deepEqual(size("br-628-4"), [2850, undefined]);
+  // Nothing in the source: no value instead of a borrowed one
+  for (const code of ["br-18-3", "traxx-ms3", "br-185-2", "cd-749", "robel-54-22", "up-challenger-oel", "flirt-3-5", "fs-e444r"])
+    assert.deepEqual(size(code), [undefined, undefined], code);
+});
+
 test("Fleischmann N function keys: switching direction and roles", () => {
   const doc = JSON.parse(fs.readFileSync(
     path.join(REPO_ROOT, "data", "vehicles", "n-fleischmann.omrail.json"), "utf8"));

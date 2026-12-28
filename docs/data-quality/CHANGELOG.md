@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-51 · 28.12.2026
+
+[Breite und Höhe der Lok-Vorbilder](DQ-51.md). 303 Vorbilder mit der angegebenen Quelle verglichen: 63 Werte bestätigt, 263 berichtigt, 279 nicht belegte entfernt. Bei 72 weiteren Vorbildern 124 Werte ergänzt. Das Portal zeichnet Schienenbusse und Rangierlokomotiven ohne belegte Höhe mit 3.500 statt 4.300 mm. 10.270 Artikel, 9.209 mit Verweis, 1.108 Vorbilder.
+
 ## DQ-50 · 28.12.2026
 
 [Offene Reisezugwagen von Roco H0](DQ-50.md). 106 Wagen verknüpft, fünf falsche Zuordnungen berichtigt, acht fehlende Vorbilder angelegt, darunter vier Schmalspurwagen und der Beiwagen zum M 152.0. Höhe und Achsstand des M 152.0 berichtigt. 10.270 Artikel, 9.209 mit Verweis, 1.108 Vorbilder.

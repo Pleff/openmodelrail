@@ -374,8 +374,8 @@ Gültige Verweise: 12486. Ungültige Verweise: 0. Dublettengruppen: 0.
 | eras | 1108 | 1081 | 27 |
 | railways | 1108 | 1084 | 24 |
 | silhouette | 1108 | 1108 | 0 |
-| widthMm | 1108 | 554 | 554 |
-| heightMm | 1108 | 626 | 482 |
+| widthMm | 1108 | 466 | 642 |
+| heightMm | 1108 | 559 | 549 |
 | powerKw | 580 | 395 | 185 |
 | traction | 580 | 580 | 0 |
 | src | 1108 | 1108 | 0 |

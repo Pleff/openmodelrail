@@ -233,6 +233,9 @@ function inferLiveryFromMetadata(text: string, railway: string, isSteam: boolean
   return null;
 }
 
+// Drawing fallback only: types without a documented height keep the proportions of their body style.
+const DRAWN_HEIGHT_MM: Record<string, number> = { FREIGHT: 3900, RAILBUS: 3500, SHUNTER: 3500 };
+
 // Passenger-carrying cars without own appearance are drawn as coaches.
 const COACH_CATEGORIES = new Set(["PASSENGER", "CONTROL_TRAILER", "DINING", "SLEEPING"]);
 
@@ -469,7 +472,7 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
     livery,
     lengthMm: Math.max(5500, lengthMm),
     widthMm: appearance.widthMm ?? 3000,
-    heightMm: appearance.heightMm ?? (appearance.bodyStyle === "FREIGHT" ? 3900 : 4300),
+    heightMm: appearance.heightMm ?? DRAWN_HEIGHT_MM[appearance.bodyStyle] ?? 4300,
     freightSubtype,
     isElectric,
     isBaggage,

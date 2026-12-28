@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.27.6",
+  "revision": "2026.12.27.7",
   "kind": "vehicle-catalog",
   "id": "n-minitrix",
   "name": "N – Minitrix Fahrzeuge (ab 2010, Epochen I–VI)",
@@ -33751,7 +33751,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 106
+          "lengthMm": 106,
+          "prototypeRef": "freight-cars:zans-95"
         },
         {
           "name": "Knick-Kesselwagen",
@@ -33763,7 +33764,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 106
+          "lengthMm": 106,
+          "prototypeRef": "freight-cars:zans-95"
         },
         {
           "name": "Ucs",
@@ -34019,7 +34021,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 106
+          "lengthMm": 106,
+          "prototypeRef": "freight-cars:zans-95"
         }
       ],
       "src": "minitrix-neuheiten-2013"
@@ -34232,8 +34235,9 @@
       "setLengthMm": 590,
       "units": [
         {
+          "name": "Schiebeplanenwagen Ril(n)s",
           "kind": "CAR",
-          "category": "FREIGHTMIX",
+          "category": "BOX",
           "railways": [
             "SNCF"
           ],
@@ -34242,8 +34246,9 @@
           ]
         },
         {
+          "name": "Schiebeplanenwagen Ril(n)s",
           "kind": "CAR",
-          "category": "FREIGHTMIX",
+          "category": "BOX",
           "railways": [
             "SNCF"
           ],
@@ -34252,8 +34257,9 @@
           ]
         },
         {
+          "name": "Schiebeplanenwagen Ril(n)s",
           "kind": "CAR",
-          "category": "FREIGHTMIX",
+          "category": "BOX",
           "railways": [
             "SNCF"
           ],
@@ -34262,24 +34268,28 @@
           ]
         },
         {
+          "name": "Rungenwagen Rs",
           "kind": "CAR",
-          "category": "FREIGHTMIX",
+          "category": "FLAT",
           "railways": [
             "SNCF"
           ],
           "eras": [
             "VI"
-          ]
+          ],
+          "prototypeRef": "freight-cars:rs-684"
         },
         {
+          "name": "Rungenwagen Rs",
           "kind": "CAR",
-          "category": "FREIGHTMIX",
+          "category": "FLAT",
           "railways": [
             "SNCF"
           ],
           "eras": [
             "VI"
-          ]
+          ],
+          "prototypeRef": "freight-cars:rs-684"
         }
       ],
       "src": "minitrix-neuheiten-2011"
@@ -35475,12 +35485,13 @@
           ]
         },
         {
-          "name": "Niederbordwagen mit Bremserhaus",
+          "name": "Niederbordwagen Hrz mit Bremserhaus",
           "kind": "CAR",
           "category": "OPEN",
           "eras": [
             "I"
-          ]
+          ],
+          "prototypeRef": "freight-cars:hrz-bay-339"
         },
         {
           "name": "SSml mit Bremserhaus",
@@ -35492,15 +35503,16 @@
           "prototypeRef": "freight-cars:ssw-koeln"
         },
         {
-          "name": "Kranwagen-Einheit",
+          "name": "Kranwagen",
           "kind": "CAR",
           "category": "MAINTENANCE",
           "eras": [
             "I"
-          ]
+          ],
+          "prototypeRef": "freight-cars:kranwagen-bay-460"
         },
         {
-          "name": "Kranwagen-Einheit",
+          "name": "Kranschutzwagen X",
           "kind": "CAR",
           "category": "MAINTENANCE",
           "eras": [
@@ -35514,69 +35526,269 @@
       "id": "n-minitrix:15464",
       "article": "15464",
       "name": "Güterwagen-Set „Spirituswagen“",
-      "category": "FREIGHTMIX",
-      "railways": [
-        "K.Bay.Sts.B."
-      ],
-      "eras": [
-        "I"
-      ],
       "setLengthMm": 165,
-      "src": "minitrix-neuheiten-2024"
+      "units": [
+        {
+          "name": "Spirituswagen mit Bremserhaus",
+          "kind": "CAR",
+          "category": "TANK",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ]
+        },
+        {
+          "name": "Spirituswagen",
+          "kind": "CAR",
+          "category": "TANK",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ]
+        },
+        {
+          "name": "Spirituswagen",
+          "kind": "CAR",
+          "category": "TANK",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ]
+        }
+      ],
+      "src": "minitrix-neuheiten-2024",
+      "productUrl": "https://www.trix.de/de/produkte/details/article/15464"
     },
     {
       "id": "n-minitrix:15678",
       "article": "15678",
       "name": "Bierwagen-Set",
-      "category": "BOX",
-      "railways": [
-        "K.Bay.Sts.B."
+      "setLengthMm": 152,
+      "units": [
+        {
+          "name": "Bierwagen „Löwenbräu“",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ],
+          "prototypeRef": "freight-cars:bierwagen-bay-422"
+        },
+        {
+          "name": "Bierwagen „Franziskaner-Leistbräu“",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ],
+          "prototypeRef": "freight-cars:bierwagen-bay-422"
+        },
+        {
+          "name": "Bierwagen „Bürgerliches Brauhaus“",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ],
+          "prototypeRef": "freight-cars:bierwagen-bay-422"
+        },
+        {
+          "name": "Bierwagen „Eberlbräu“",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ]
+        }
       ],
-      "eras": [
-        "I"
-      ],
-      "setLengthMm": 196,
-      "src": "minitrix-neuheiten-2017"
+      "src": "minitrix-neuheiten-2017",
+      "productUrl": "https://www.trix.de/de/produkte/details/article/15678"
     },
     {
       "id": "n-minitrix:15715",
       "article": "15715",
       "name": "Güterwagen-Set „150 Jahre Vizinalbahnen“",
-      "category": "FREIGHTMIX",
-      "railways": [
-        "K.Bay.Sts.B."
-      ],
-      "eras": [
-        "I"
-      ],
       "setLengthMm": 234,
-      "src": "minitrix-neuheiten-2022"
+      "units": [
+        {
+          "name": "Bierkühlwagen „Langenzenn“ mit Bremserhaus",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ]
+        },
+        {
+          "name": "Kesselwagen „Stadtgemeinde Fürth“",
+          "kind": "CAR",
+          "category": "TANK",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ]
+        },
+        {
+          "name": "Gedeckter Güterwagen G 02 mit Bremserhaus",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ]
+        },
+        {
+          "name": "Offener Güterwagen Oq mit Ziegeln",
+          "kind": "CAR",
+          "category": "OPEN",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ]
+        },
+        {
+          "name": "Offener Güterwagen Oq mit Ziegeln",
+          "kind": "CAR",
+          "category": "OPEN",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ]
+        }
+      ],
+      "src": "minitrix-neuheiten-2022",
+      "productUrl": "https://www.trix.de/de/produkte/details/article/15715"
     },
     {
       "id": "n-minitrix:18726",
       "article": "18726",
       "name": "Güterwagen-Set „Biertransport“",
-      "category": "FREIGHTMIX",
-      "railways": [
-        "K.Bay.Sts.B."
-      ],
-      "eras": [
-        "I"
-      ],
       "setLengthMm": 148,
-      "src": "minitrix-neuheiten-2023"
+      "units": [
+        {
+          "name": "Bierwagen „Franziskaner-Leistbräu“",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ]
+        },
+        {
+          "name": "Bierwagen „Pschorrbräu“",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ]
+        },
+        {
+          "name": "Bierwagen „Auer’sche Bierbrauerei Rosenheim“",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "K.Bay.Sts.B."
+          ],
+          "eras": [
+            "I"
+          ]
+        }
+      ],
+      "src": "minitrix-neuheiten-2023",
+      "productUrl": "https://www.trix.de/de/produkte/details/article/18726"
     },
     {
       "id": "n-minitrix:15070",
       "article": "15070",
       "name": "Güterwagen-Set",
-      "category": "FREIGHTMIX",
-      "eras": [
-        "II"
-      ],
       "setLengthMm": 358,
+      "units": [
+        {
+          "name": "Güterzugbegleitwagen Pg",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "eras": [
+            "II"
+          ]
+        },
+        {
+          "name": "Bierkühlwagen „Spatenbräu“",
+          "kind": "CAR",
+          "category": "BOX",
+          "eras": [
+            "II"
+          ]
+        },
+        {
+          "name": "Kesselwagen „Melasse- und Kraftfutterwerke Feldmoching“",
+          "kind": "CAR",
+          "category": "TANK",
+          "eras": [
+            "II"
+          ]
+        },
+        {
+          "name": "Plattformwagen SSml mit Holzbalken",
+          "kind": "CAR",
+          "category": "FLAT",
+          "eras": [
+            "II"
+          ],
+          "prototypeRef": "freight-cars:ssw-koeln"
+        },
+        {
+          "name": "Dienstkohlewagen OOt",
+          "kind": "CAR",
+          "category": "HOPPER",
+          "eras": [
+            "II"
+          ],
+          "prototypeRef": "freight-cars:oot-bay-376"
+        },
+        {
+          "name": "Gedeckter Güterwagen mit Bremserhaus",
+          "kind": "CAR",
+          "category": "BOX",
+          "eras": [
+            "II"
+          ]
+        }
+      ],
       "src": "minitrix-neuheiten-2011",
-      "productUrl": "https://www.trix.de/en/products/details/article/15070/"
+      "productUrl": "https://www.trix.de/de/produkte/details/article/15070"
     },
     {
       "id": "n-minitrix:15539",
@@ -40585,15 +40797,55 @@
       "id": "n-minitrix:15419",
       "article": "15419",
       "name": "Wagen-Set „Schwefelsäure-Kesselwagen“",
-      "category": "TANK",
-      "railways": [
-        "DB AG"
-      ],
-      "eras": [
-        "V"
-      ],
       "setLengthMm": 320,
-      "src": "minitrix-neuheiten-2014"
+      "units": [
+        {
+          "name": "Schwefelsäure-Kesselwagen „Aretz“",
+          "kind": "CAR",
+          "category": "TANK",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ]
+        },
+        {
+          "name": "Schwefelsäure-Kesselwagen „Aretz“",
+          "kind": "CAR",
+          "category": "TANK",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ]
+        },
+        {
+          "name": "Schwefelsäure-Kesselwagen „Aretz“",
+          "kind": "CAR",
+          "category": "TANK",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ]
+        },
+        {
+          "name": "Schwefelsäure-Kesselwagen „Aretz“",
+          "kind": "CAR",
+          "category": "TANK",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ]
+        }
+      ],
+      "src": "minitrix-neuheiten-2014",
+      "productUrl": "https://www.trix.de/de/produkte/details/article/15419"
     },
     {
       "id": "n-minitrix:15425",
@@ -40752,15 +41004,44 @@
       "id": "n-minitrix:15448",
       "article": "15448",
       "name": "Güterwagen-Set der SNCF",
-      "category": "FREIGHTMIX",
-      "railways": [
-        "SNCF"
-      ],
-      "eras": [
-        "V"
-      ],
       "setLengthMm": 323,
-      "src": "minitrix-neuheiten-2014"
+      "units": [
+        {
+          "name": "Chemie-Kesselwagen „ERMEWA-SATI“",
+          "kind": "CAR",
+          "category": "TANK",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "V"
+          ]
+        },
+        {
+          "name": "Getreidesilowagen",
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "V"
+          ]
+        },
+        {
+          "name": "Schiebeplanwagen",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "V"
+          ]
+        }
+      ],
+      "src": "minitrix-neuheiten-2014",
+      "productUrl": "https://www.trix.de/de/produkte/details/article/15448"
     },
     {
       "id": "n-minitrix:15467",
@@ -40914,15 +41195,68 @@
       "id": "n-minitrix:15516",
       "article": "15516",
       "name": "Güterwagen-Set der SNCF",
-      "category": "FREIGHTMIX",
-      "railways": [
-        "SNCF"
-      ],
-      "eras": [
-        "V"
-      ],
       "setLengthMm": 530,
-      "src": "minitrix-neuheiten-2012"
+      "units": [
+        {
+          "name": "Mineralölkesselwagen „Simotra“",
+          "kind": "CAR",
+          "category": "TANK",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "V"
+          ]
+        },
+        {
+          "name": "Gaskesselwagen „Elf Antargaz“",
+          "kind": "CAR",
+          "category": "TANK",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "V"
+          ]
+        },
+        {
+          "name": "Getreidesilowagen „Coopagri Bretagne“",
+          "kind": "CAR",
+          "category": "HOPPER",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "V"
+          ]
+        },
+        {
+          "name": "Schiebeplanwagen Rilns",
+          "kind": "CAR",
+          "category": "BOX",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "V"
+          ],
+          "prototypeRef": "freight-cars:rilns-654"
+        },
+        {
+          "name": "Taschenwagen Sdgkms mit Container",
+          "kind": "CAR",
+          "category": "FLAT",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "V"
+          ],
+          "prototypeRef": "freight-cars:sdgkms-707"
+        }
+      ],
+      "src": "minitrix-neuheiten-2012",
+      "productUrl": "https://www.trix.de/de/produkte/details/article/15516"
     },
     {
       "id": "n-minitrix:15610",
@@ -42818,33 +43152,35 @@
       "setLengthMm": 335,
       "units": [
         {
-          "name": "Kesselwagen",
+          "name": "Kesselwagen „Millet“",
           "kind": "CAR",
           "category": "TANK",
           "railways": [
-            "ÖBB"
+            "MILLET"
           ],
           "eras": [
             "VI"
-          ]
+          ],
+          "prototypeRef": "freight-cars:zans-95"
         },
         {
           "name": "Kesselwagen",
           "kind": "CAR",
           "category": "TANK",
           "railways": [
-            "ÖBB"
+            "SBB"
           ],
           "eras": [
             "VI"
-          ]
+          ],
+          "prototypeRef": "freight-cars:zans-95"
         },
         {
           "name": "Sgns",
           "kind": "CAR",
           "category": "FLAT",
           "railways": [
-            "ÖBB"
+            "HUPAC"
           ],
           "eras": [
             "VI"
@@ -43702,15 +44038,33 @@
       "id": "n-minitrix:18290",
       "article": "18290",
       "name": "Güterwagen-Set „Bauzug“",
-      "category": "FREIGHTMIX",
-      "railways": [
-        "SNCF"
-      ],
-      "eras": [
-        "VI"
-      ],
       "setLengthMm": 248,
-      "src": "minitrix-neuheiten-2024"
+      "units": [
+        {
+          "name": "Rungenwagen Uas mit Schienen",
+          "kind": "CAR",
+          "category": "FLAT",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "VI"
+          ]
+        },
+        {
+          "name": "Rungenwagen Uas mit Schienen",
+          "kind": "CAR",
+          "category": "FLAT",
+          "railways": [
+            "SNCF"
+          ],
+          "eras": [
+            "VI"
+          ]
+        }
+      ],
+      "src": "minitrix-neuheiten-2024",
+      "productUrl": "https://www.trix.de/de/produkte/details/article/18290"
     },
     {
       "id": "n-minitrix:18291",
@@ -44304,7 +44658,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 102
+          "lengthMm": 102,
+          "prototypeRef": "freight-cars:sdgmns-743"
         },
         {
           "name": "Sdgmns 33",
@@ -44313,7 +44668,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 102
+          "lengthMm": 102,
+          "prototypeRef": "freight-cars:sdgmns-743"
         }
       ],
       "src": "minitrix-neuheiten-2022"
@@ -44324,28 +44680,6 @@
       "name": "Flachwagen-Set Bauart Rnss",
       "setLengthMm": 372,
       "units": [
-        {
-          "name": "Rnss",
-          "kind": "CAR",
-          "category": "FLAT",
-          "railways": [
-            "CFL"
-          ],
-          "eras": [
-            "VI"
-          ]
-        },
-        {
-          "name": "Rnss",
-          "kind": "CAR",
-          "category": "FLAT",
-          "railways": [
-            "CFL"
-          ],
-          "eras": [
-            "VI"
-          ]
-        },
         {
           "name": "Rnss",
           "kind": "CAR",
@@ -51197,12 +51531,43 @@
       "article": "15001",
       "name": "Flachwagen-Set Bauart Köln mit zerlegter Ju 52",
       "setLengthMm": 324,
-      "category": "FLAT",
-      "railways": [
-        "DRB"
-      ],
-      "eras": [
-        "II"
+      "units": [
+        {
+          "name": "Flachwagen „Köln“ mit Flugzeugteilen",
+          "kind": "CAR",
+          "category": "FLAT",
+          "railways": [
+            "DRB"
+          ],
+          "eras": [
+            "II"
+          ],
+          "prototypeRef": "freight-cars:ssw-koeln"
+        },
+        {
+          "name": "Flachwagen „Köln“ mit Flugzeugteilen",
+          "kind": "CAR",
+          "category": "FLAT",
+          "railways": [
+            "DRB"
+          ],
+          "eras": [
+            "II"
+          ],
+          "prototypeRef": "freight-cars:ssw-koeln"
+        },
+        {
+          "name": "Flachwagen „Köln“ mit Flugzeugteilen",
+          "kind": "CAR",
+          "category": "FLAT",
+          "railways": [
+            "DRB"
+          ],
+          "eras": [
+            "II"
+          ],
+          "prototypeRef": "freight-cars:ssw-koeln"
+        }
       ],
       "src": "trix-produktdatenbank",
       "productUrl": "https://www.trix.de/de/produkte/details/article/15001"

@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-48 · 28.12.2026
+
+Wagen der Sets aus der Produktdatenbank von Trix und Märklin, Text und Bild. Technische Daten der [drei neuen Vorbilder](DQ-48.md#neue-vorbilder) aus der Liste bayerischer Güterwagen von Wikipedia und einem Artikel des DM-Toys Blogs. Preußische Gattungszeichen nach dem Wikipedia-Artikel über Güterwagen der Verbandsbauart.
+
 ## DQ-47 · 27.12.2026
 
 Wagen der Sets aus der Produktdatenbank von Märklin, Text und Bild. Technische Daten der [14 neuen Vorbilder](DQ-47.md#neue-vorbilder) aus fünf Artikeln des DM-Toys Blogs, der Liste bayerischer Güterwagen von Wikipedia, zwei Wagenverzeichnissen von jernbanen.dk und dem Güterwagenverzeichnis der SJ von 1971. Abdeckung der Shimmns 708 und 718 nach den Datenblättern von dybas.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.27.6",
+  "revision": "2026.12.27.7",
   "kind": "prototype-catalog",
   "id": "freight-cars",
   "name": "Güterwagen",
@@ -339,6 +339,13 @@
       "title": "jernbanen.dk – DSB litra TF",
       "date": "2026-12-27",
       "url": "https://www.jernbanen.dk/dsb_gvognlitra.php?Aar=1941&litra=TF"
+    },
+    "dm-toys-ssk-koeln": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "DM-Toys Blog, Klaus Kosack – Set Preußische Flachwagen, SSk „Köln“",
+      "date": "2026-12-27",
+      "url": "https://www.dm-toys.de/de/blogartikel/set-preussische-flachwagen-von-fleischmann.html"
     }
   },
   "prototypes": [
@@ -714,7 +721,8 @@
         "CFL",
         "DB Schenker",
         "DR",
-        "SBB"
+        "SBB",
+        "SNCF"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -4457,7 +4465,9 @@
         "NACCO",
         "ČD Cargo",
         "ERMEWA",
-        "KVG"
+        "KVG",
+        "GC",
+        "SBB"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -5027,7 +5037,8 @@
       "aliases": [
         "Om 12",
         "Om „Essen“",
-        "Verbandsbauart A10"
+        "Verbandsbauart A10",
+        "Ommk[u]"
       ],
       "name": "Offener Güterwagen, Verbandsbauart A10",
       "kind": "CAR",
@@ -5049,7 +5060,8 @@
         "ÖBB",
         "DB",
         "DRG",
-        "DRB"
+        "DRB",
+        "K.Bay.Sts.B."
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -5359,7 +5371,8 @@
         "ÖBB",
         "SBB",
         "DRB",
-        "DRG"
+        "DRG",
+        "K.P.E.V."
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -9665,7 +9678,8 @@
         "DB AG",
         "HUPAC",
         "RENFE",
-        "ÖBB"
+        "ÖBB",
+        "SNCF"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -10968,7 +10982,8 @@
       "aliases": [
         "O 11",
         "Verbandsbauart A6",
-        "DSB PUR"
+        "DSB PUR",
+        "Omk[u]"
       ],
       "name": "Offener Güterwagen, Verbandsbauart A6",
       "kind": "CAR",
@@ -15326,7 +15341,8 @@
       "railways": [
         "K.Bay.Sts.B.",
         "DRG",
-        "DB"
+        "DB",
+        "DRB"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -17632,12 +17648,15 @@
       "eras": [
         "I",
         "II",
-        "III"
+        "III",
+        "IV"
       ],
       "railways": [
         "K.Bay.Sts.B.",
         "DRG",
-        "DB"
+        "DB",
+        "NS",
+        "DSB"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -17678,6 +17697,243 @@
       },
       "src": "dm-toys-verbands-kesselwagen",
       "note": "Über 2.000 Wagen, 19,2 m³ und rund 17 t Lademasse. Mit Bremserhaus oder Bühne."
+    },
+    {
+      "id": "freight-cars:kranwagen-bay-460",
+      "code": "kranwagen-bay-460",
+      "class": "Kranwagen Blatt 460",
+      "name": "Zweiachsiger Kranwagen, bayerische Bauart",
+      "kind": "CAR",
+      "category": "MAINTENANCE",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 7400,
+      "builtFrom": 1901,
+      "builtTo": 1904,
+      "eras": [
+        "I",
+        "II"
+      ],
+      "railways": [
+        "K.Bay.Sts.B.",
+        "DRG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 5000,
+        "wheels": [
+          {
+            "pos": 0.2838,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7162,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#4d5a45",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Grün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 118 42.28 L 124 31.28 L 134 31.28 L 140 42.28 Z",
+          "M 128 33.28 L 126 30.28 L 24 5.16 L 22 8.16 Z",
+          "M 134 31.28 L 176 37.28 L 176 41.28 L 134 37.28 Z",
+          "M 23.7 8.16 L 24.3 8.16 L 24.3 17.16 L 23.7 17.16 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 59.35,
+            "r": 4.6
+          },
+          {
+            "cx": 140.65,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-bayerische-gueterwagen",
+      "note": "13 Wagen von Noell mit höchstens 5 t Tragkraft. Zu jedem Kranwagen gehört ein Schutzwagen der Gattung X."
+    },
+    {
+      "id": "freight-cars:hrz-bay-339",
+      "code": "hrz-bay-339",
+      "class": "Hrz Blatt 339",
+      "name": "Zweiachsiger Langholzwagen, bayerische Bauart",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 9224,
+      "builtFrom": 1888,
+      "builtTo": 1890,
+      "eras": [
+        "I",
+        "II"
+      ],
+      "railways": [
+        "K.Bay.Sts.B.",
+        "DRG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.2832,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7168,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#4d5a45",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Grün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 38.28 L 194 38.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 9.5 14.93 L 10.5 14.93 L 10.5 38.28 L 9.5 38.28 Z",
+          "M 32 14.93 L 33 14.93 L 33 38.28 L 32 38.28 Z",
+          "M 54.5 14.93 L 55.5 14.93 L 55.5 38.28 L 54.5 38.28 Z",
+          "M 77 14.93 L 78 14.93 L 78 38.28 L 77 38.28 Z",
+          "M 99.5 14.93 L 100.5 14.93 L 100.5 38.28 L 99.5 38.28 Z",
+          "M 122 14.93 L 123 14.93 L 123 38.28 L 122 38.28 Z",
+          "M 144.5 14.93 L 145.5 14.93 L 145.5 38.28 L 144.5 38.28 Z",
+          "M 167 14.93 L 168 14.93 L 168 38.28 L 167 38.28 Z",
+          "M 189.5 14.93 L 190.5 14.93 L 190.5 38.28 L 189.5 38.28 Z",
+          "M 30.75 38.28 L 31.25 38.28 L 31.25 42.28 L 30.75 42.28 Z",
+          "M 53.75 38.28 L 54.25 38.28 L 54.25 42.28 L 53.75 42.28 Z",
+          "M 76.75 38.28 L 77.25 38.28 L 77.25 42.28 L 76.75 42.28 Z",
+          "M 99.75 38.28 L 100.25 38.28 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 122.75 38.28 L 123.25 38.28 L 123.25 42.28 L 122.75 42.28 Z",
+          "M 145.75 38.28 L 146.25 38.28 L 146.25 42.28 L 145.75 42.28 Z",
+          "M 168.75 38.28 L 169.25 38.28 L 169.25 42.28 L 168.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 59.24,
+            "r": 4.6
+          },
+          {
+            "cx": 140.76,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-bayerische-gueterwagen",
+      "note": "400 Wagen mit den Nummern 72 001 bis 72 400, bei der DRG Hw. Die Liste nennt als zweite Länge 8.824 mm."
+    },
+    {
+      "id": "freight-cars:ssk-koeln",
+      "code": "ssk-koeln",
+      "class": "SSk „Köln“",
+      "aliases": [
+        "SSk 07",
+        "SSk 65"
+      ],
+      "name": "Preußischer Drehgestell-Flachwagen nach Musterblatt II d 6",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 13300,
+      "builtFrom": 1892,
+      "builtTo": 1899,
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railways": [
+        "K.P.E.V.",
+        "DRG",
+        "DB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0885,
+            0.2915
+          ],
+          [
+            0.7085,
+            0.9115
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1223,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2577,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7423,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8777,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 9.5 29.58 L 10.5 29.58 L 10.5 42.28 L 9.5 42.28 Z",
+          "M 32 29.58 L 33 29.58 L 33 42.28 L 32 42.28 Z",
+          "M 54.5 29.58 L 55.5 29.58 L 55.5 42.28 L 54.5 42.28 Z",
+          "M 77 29.58 L 78 29.58 L 78 42.28 L 77 42.28 Z",
+          "M 99.5 29.58 L 100.5 29.58 L 100.5 42.28 L 99.5 42.28 Z",
+          "M 122 29.58 L 123 29.58 L 123 42.28 L 122 42.28 Z",
+          "M 144.5 29.58 L 145.5 29.58 L 145.5 42.28 L 144.5 42.28 Z",
+          "M 167 29.58 L 168 29.58 L 168 42.28 L 167 42.28 Z",
+          "M 189.5 29.58 L 190.5 29.58 L 190.5 42.28 L 189.5 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 29.0,
+            "r": 4.6
+          },
+          {
+            "cx": 54.44,
+            "r": 4.6
+          },
+          {
+            "cx": 145.56,
+            "r": 4.6
+          },
+          {
+            "cx": 171.0,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dm-toys-ssk-koeln",
+      "note": "1.450 Wagen, 35 t Lademasse, 11,2 m Ladelänge. Drehgestelle mit 1.800 mm Achsstand, anfangs alle mit hochgestelltem Bremserhaus."
     }
   ]
 }

@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-48 · 28.12.2026
+
+[Güterwagensets von Trix H0 und Minitrix](DQ-48.md). 58 Wagen aus 36 Artikeln verknüpft, drei fehlende Vorbilder angelegt. Zehn Minitrix-Sets in Einzelwagen aufgeteilt, 15651, 15678 und 18723 berichtigt. 10.270 Artikel, 9.043 mit Verweis, 1.091 Vorbilder.
+
 ## DQ-47 · 27.12.2026
 
 [Güterwagensets von Märklin H0](DQ-47.md). 250 Wagen aus 79 Artikeln verknüpft, 14 fehlende Vorbilder angelegt. Die seit DQ-33 vertauschten Coilwagen Shimmns 708 und 718 in 73 Artikeln berichtigt. 10.270 Artikel, 9.018 mit Verweis, 1.088 Vorbilder.

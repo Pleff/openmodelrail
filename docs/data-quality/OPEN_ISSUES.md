@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-48
+
+[DQ-48 abgeschlossen](DQ-48.md). Offen bleiben die [Restliste](DQ-48.md#restliste) mit 36 ganz und 22 teilweise offenen Güterwagensets von Trix H0 und Minitrix, die Setlänge von Minitrix 15476, eine Kranform im Portal und zweite Quellen für die drei neuen Vorbilder.
+
 ## DQ-47
 
 [DQ-47 abgeschlossen](DQ-47.md). Offen bleiben die [Restliste](DQ-47.md#restliste) mit 120 ganz und 26 teilweise offenen Güterwagensets, zwei Setlängen aus der Produktdatenbank und zweite Quellen für alle 14 neuen Vorbilder.

@@ -1,5 +1,13 @@
 # Fortschritt
 
+## DQ-55 · 28.12.2026
+
+[Lenz Spur 0](DQ-55.md). 642 Artikel im neuen Katalog `0-lenz`, 599 mit Vorbild, 19 Vorbilder angelegt. 43 Artikel bleiben ohne Vorbild, 156 sind nicht übernommen, meist weil Lenz keine Länge nennt. 11.747 Artikel, 10.615 mit Verweis, 1.273 Vorbilder.
+
+## DQ-54 · 28.12.2026
+
+[Bemo](DQ-54.md). 835 Artikel in fünf neuen Katalogen für H0m, H0e, 0m und H0, 753 mit Vorbild. 130 Vorbilder angelegt, vor allem der Rhätischen Bahn. 82 Artikel bleiben ohne Vorbild, 32 ohne Längenangabe sind nicht übernommen. 11.105 Artikel, 10.016 mit Verweis, 1.254 Vorbilder.
+
 ## DQ-53 · 28.12.2026
 
 [Artikel ohne Vorbild](DQ-53.md). 1.061 Artikel nach Hersteller und Grund aufgeschlüsselt. 98 Wagen in 60 Artikeln verknüpft, 16 Vorbilder angelegt. 10.270 Artikel, 9.263 mit Verweis, 1.124 Vorbilder. Alle 1.007 offenen Artikel stehen in einer [Liste](DQ-53-offene-artikel.md).

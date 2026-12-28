@@ -3606,6 +3606,9 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
       }
     }
   }
+  // Narrow gauge and gauge 0 have their own tests, see DQ-54 and DQ-55
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz"])
+    for (const a of read("vehicles", name).articles) for (const u of a.units) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...open].filter(n => !seen.has(n)), []);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
 });
@@ -3838,7 +3841,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
   const catalog = read("prototypes", "passenger-cars");
   const prototypes = new Map<string, any>(catalog.prototypes.map((p: any) => [p.id, p]));
-  assert.equal(prototypes.size, 330);
+  assert.equal(prototypes.size, 402);
   for (const p of prototypes.values()) {
     assert.ok(catalog.sources[p.src], p.id);
     // No documented length: the drawing says so instead of showing a guess as a fact
@@ -3882,6 +3885,9 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
   }
   assert.ok(links >= 1650, String(links));
   assert.deepEqual([...off].filter(n => !seen.has(n)), []);
+  // Narrow gauge and gauge 0 have their own tests, see DQ-54 and DQ-55
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz"])
+    for (const a of read("vehicles", name).articles) for (const u of a.units) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
   // UIC-Y and its revision Y/B 70 share body and dimensions: one prototype per class, not two
   assert.deepEqual([0, 1, 3].map(i => unit("h0-maerklin", "42980", i).prototypeRef),
@@ -4424,6 +4430,114 @@ test("DQ-53: articles without a prototype are linked where an independent source
   for (const [c, list] of [["h0-roco", "6600044 6600195 6600218 6600328 6600395 6200240 6600255"], ["h0-maerklin", "46548 46265 48063 47430"],
     ["n-fleischmann", "6660157 6660032 822914 845605"], ["h0-piko", "24627 54189"]] as const)
     for (const n of list.split(" ")) assert.ok(refs(c, n).every((r: string) => r === undefined), `${c}:${n}`);
+});
+
+test("DQ-54: Bemo articles follow the product pages, links need an independent source", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  const names = [["h0m-bemo", 87, 524], ["h0e-bemo", 87, 107], ["0m-bemo", 45, 58], ["h0-bemo", 87, 73], ["h0-bemo-ac", 87, 73]] as const;
+  // Wagons without an independent source for their type
+  const open = new Set(("2250259 2253212 2253253 2253262 2253264 2253271 2257190 2257196 2257226 2258101 2258106 2276308 2294111 " +
+    "2294119 2294191 2294195 2294197 2296111 2296112 2296113 2296114 2296115 2296211 2296212 2296320 2296328 " +
+    "2296329 2296551 2296552 2296553 2296592 3233120 3233121 3233125 3233165 3233197 3246224 3246225 3246241 " +
+    "3246242 3246243 3265115 2001816 2002806 2002817 2003811 2004811 2005810 2006812 2007802 2007812 3001802 " +
+    "3002800 3002821 3013803 3020800 3020812 3020857 3020858 3020867 3020890 3020895 3020896 3020897 3020898 " +
+    "3020899 3021812 3021813 3021857 3021858 3021859 3021867 3022820 3022821 3022822 3022830 3022831 3022832 " +
+    "3065831 9463104 9464101 9482194").split(" "));
+  // The manufacturer names an era before the construction or rebuilding of the prototype
+  const early = new Set(("1258115 1263202 1286116 1358115 1363202 1386116 2250106 2250108 2250109 2278103 3256101 3270116 3275208 " +
+    "3275209").split(" "));
+  const seen = new Set<string>(), seenEarly = new Set<string>(), all = new Map<string, any>();
+  for (const [name, scale, count] of names) {
+    const { articles } = read("vehicles", name);
+    assert.equal(articles.length, count, name);
+    for (const a of articles) {
+      all.set(a.id, a);
+      let off = false, linked = false;
+      for (const u of a.units) {
+        const p = prototypes.get(u.prototypeRef ?? a.prototypeRef);
+        if (!p) continue;
+        linked = true;
+        for (const e of u.eras ?? []) if (!p.eras.includes(e)) { assert.ok(early.has(a.article), `${a.id} ${e} / ${p.id}`); seenEarly.add(a.article); }
+        for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+        if (p.lengthMm && u.lengthMm && Math.abs(u.lengthMm * scale / p.lengthMm - 1) >= 0.0295) off = true;
+      }
+      if (off) assert.equal(a.certainty, "CONFLICTING", a.id);
+      if (a.certainty === "CONFLICTING") assert.ok(off, a.id);
+      if (!linked) { assert.ok(open.has(a.article), a.id); seen.add(a.article); }
+    }
+  }
+  assert.deepEqual([...open].filter(n => !seen.has(n)), []);
+  assert.deepEqual([...early].filter(n => !seenEarly.has(n)), []);
+  const ref = (id: string) => all.get(id).units.map((u: any) => u.prototypeRef?.split(":")[1]);
+  // The long and the shortened body of the RhB railcars are two prototypes
+  assert.deepEqual(ref("h0m-bemo:1268134"), ["rhb-abe-4-4-i-kurz"]);
+  // Coaches of the same railway and class, but from three generations
+  assert.deepEqual(ref("h0m-bemo:3244100"), ["rhb-ew-iv-bd"]);
+  assert.deepEqual(ref("0m-bemo:9555137"), ["rhb-ew-i-b-kurz"]);
+  assert.deepEqual(ref("h0-bemo:3647351"), ["gpe-interface-wagen"]);
+  // Two and three rail versions of one model share the prototype
+  for (const [dc, ac] of [["1759181", "1559181"], ["3644106", "3544106"], ["3688311", "3588311"], ["3694157", "3594157"]])
+    assert.deepEqual(ref(`h0-bemo:${dc}`), ref(`h0-bemo-ac:${ac}`), dc);
+  // The shop prints "Ap 1392" for the three rail version of Ap 1292
+  assert.equal(all.get("h0-bemo-ac:3593157").units[0].runningNumber, "Ap 1292");
+});
+
+test("DQ-55: Lenz gauge 0 articles follow the product pages and keep doubtful links open", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  const { articles } = read("vehicles", "0-lenz");
+  assert.equal(articles.length, 642);
+  const byId = new Map<string, any>(articles.map((a: any) => [a.article, a]));
+  // Vehicles without an independent source for their type
+  const open = new Set(("40182-01 41111-01 41111-02 41253-02 42139-05 42139-06 42139-07 42139-08 42139-09 42139-10 42152-09 " +
+    "42152-10 42232-01 42244-01 42245-06 42246-02 42246-03 42246-04 42246-05 42246-06 42246-07 42246-08 " +
+    "42310-03 42310-04 42310-05 42310-06 42310-07 42310-10 42312-03 42313-02 42314-01 42317-01 42317-02 " +
+    "42317-03 42318-01 42318-02 42319-01 42319-02 42319-03 42319-04 42319-05 42320-01 42322-01").split(" "));
+  // Sets with some units still open
+  const partly = new Set("43136-01 43151-01 43210-01 43237-01".split(" "));
+  // Wagons with a brakeman's platform, 10,800 mm according to the note of the prototype
+  const brake = new Set("42131-01 42134-01 42134-02 42137-01".split(" "));
+  const seen = new Set<string>(), seenPartly = new Set<string>();
+  for (const a of articles) {
+    let off = false, links = 0;
+    for (const u of a.units) {
+      const p = prototypes.get(u.prototypeRef);
+      if (!p) continue;
+      links++;
+      for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
+      for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+      if (p.lengthMm && u.lengthMm && Math.abs(u.lengthMm * 45 / p.lengthMm - 1) >= 0.0295) off = true;
+    }
+    if (brake.has(a.article)) { assert.ok(a.units.every((u: any) => u.lengthMm * 45 === 10800), a.id); off = false; }
+    assert.equal(a.certainty === "CONFLICTING", off, a.id);
+    if (!links) { assert.ok(open.has(a.article), a.id); seen.add(a.article); }
+    else if (links < a.units.length) { assert.ok(partly.has(a.article), a.id); seenPartly.add(a.article); }
+  }
+  assert.deepEqual([...open].filter(n => !seen.has(n)), []);
+  assert.deepEqual([...partly].filter(n => !seenPartly.has(n)), []);
+  const ref = (n: string) => byId.get(n).units.map((u: any) => u.prototypeRef?.split(":")[1]);
+  // The tender decides about the prototype
+  assert.deepEqual(ref("40237-01"), ["br-38"]);
+  assert.deepEqual(ref("40238-01"), ["br-38-wannentender"]);
+  assert.deepEqual(ref("40252-01"), ["br-50-wannentender"]);
+  assert.deepEqual(ref("40251-01"), ["br-50-kabinentender"]);
+  // The Bavarian GtL 4/4 exists once, for the state railway, DRG, DB and Tegernsee railway
+  for (const n of ["40298-01", "40298-03", "40298-05", "40298-06"]) assert.deepEqual(ref(n), ["gtl-4-4"], n);
+  // From 01 102 on the class 01 has 1,000 mm leading wheels, 86 050 has the early trailing axles
+  for (const n of ["40201-01", "40201-09", "40201-10", "40201-13"]) assert.deepEqual(ref(n), ["br-01"], n);
+  assert.deepEqual(ref("40286-13"), ["br-86-frueh"]);
+  assert.deepEqual(ref("40286-01"), ["br-86"]);
+  // PRESS 218 055 is the former 218 458 of the fourth series
+  assert.deepEqual(ref("40180-10"), ["br-218-4"]);
+  // Omm 43 is a rebuilt wagon of its own, not an Omm 33
+  assert.deepEqual(ref("42139-03"), ["omm-43"]);
+  assert.deepEqual(ref("42133-01"), ["ommu-villach"]);
+  assert.equal(byId.get("41160-80").setLengthMm, 855);
 });
 
 test("Fleischmann N function keys: switching direction and roles", () => {

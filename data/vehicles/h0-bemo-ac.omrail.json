@@ -1,0 +1,4007 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.28.1",
+  "kind": "vehicle-catalog",
+  "id": "h0-bemo-ac",
+  "name": "H0 – BEMO Fahrzeuge für Wechselstrom",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "BEMO Modelleisenbahnen GmbH u. Co. KG",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "3L-AC",
+  "note": "Normalspurmodelle und Schweizer Meterspurfahrzeuge auf H0-Normalspurfahrwerk für Dreileiter-Wechselstrom. Artikelnummern ohne Leerzeichen wie im Gleiskatalog. Artikel, Längen, Epochen, Mindestradius, Licht- und Digitalausstattung laut den BEMO-Produktseiten, Stand 28.12.2026. Funktionstasten nach den Digitalanleitungen. Farben nach den Produktbildern. Ohne Handelspreise (CC0-1.0).",
+  "sources": {
+    "bemo-produktseiten": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "BEMO Produktseiten",
+      "maker": "BEMO",
+      "date": "2026-12-28",
+      "url": "https://www.bemo-modellbahn.de/"
+    }
+  },
+  "articles": [
+    {
+      "id": "h0-bemo-ac:1458105",
+      "article": "1458105",
+      "name": "RhB Ge 4/4 II „Arosa Express“ Design-Studie, digital mit Kurvensound",
+      "family": "bemo-1258",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 149.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "cab": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "21MTC",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "MM",
+              "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzenlicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Licht rechts unten FS1 aus/ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Licht rechts unten FS2 aus/ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 5,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 6,
+                "label": "Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 7,
+                "label": "Kabinenfunk 1",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 8,
+                "label": "Notbremse anlegen/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 9,
+                "label": "Pressluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 10,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 11,
+                "label": "Kupplungsgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 12,
+                "label": "Sanden",
+                "role": "SANDING"
+              },
+              {
+                "key": 13,
+                "label": "Bremse anlegen/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 14,
+                "label": "Kurvensensor aus/ein",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 16,
+                "label": "Tür auf/zu",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 17,
+                "label": "Schienenstöße",
+                "role": "RAIL_JOINT_SOUND"
+              },
+              {
+                "key": 18,
+                "label": "Bahnhofsdurchsage 1",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 19,
+                "label": "Bahnhofsdurchsage 2",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 20,
+                "label": "Bahnhofsdurchsage 3",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 21,
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 22,
+                "label": "Kabinenfunk 2",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 23,
+                "label": "Bahnhofsdurchsage 4",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 24,
+                "label": "Bahnhofsdurchsage 5",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 25,
+                "label": "Kompressor",
+                "role": "COMPRESSOR"
+              }
+            ]
+          },
+          "livery": {
+            "body": "#1f4f9c",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-ii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-ii-616-spendenlok-rhaetiah03l-m4/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1358000995.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1458183",
+      "article": "1458183",
+      "name": "RhB Ge 4/4 II 623 Universallok „Glacier Express“, digital mit Kurvensound",
+      "family": "bemo-1258",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ge 4/4 II 623",
+          "lengthMm": 149.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "21MTC",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "MM",
+              "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzenlicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Licht rechts unten FS1 aus/ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Licht rechts unten FS2 aus/ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 5,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 6,
+                "label": "Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 7,
+                "label": "Kabinenfunk 1",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 8,
+                "label": "Notbremse anlegen/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 9,
+                "label": "Pressluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 10,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 11,
+                "label": "Kupplungsgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 12,
+                "label": "Sanden",
+                "role": "SANDING"
+              },
+              {
+                "key": 13,
+                "label": "Bremse anlegen/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 14,
+                "label": "Kurvensensor aus/ein",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 16,
+                "label": "Tür auf/zu",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 17,
+                "label": "Schienenstöße",
+                "role": "RAIL_JOINT_SOUND"
+              },
+              {
+                "key": 18,
+                "label": "Bahnhofsdurchsage 1",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 19,
+                "label": "Bahnhofsdurchsage 2",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 20,
+                "label": "Bahnhofsdurchsage 3",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 21,
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 22,
+                "label": "Kabinenfunk 2",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 23,
+                "label": "Bahnhofsdurchsage 4",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 24,
+                "label": "Bahnhofsdurchsage 5",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 25,
+                "label": "Kompressor",
+                "role": "COMPRESSOR"
+              }
+            ]
+          },
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-ii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-ii-glacier-expressh0-3lsound-m4/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1358000995.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1459111",
+      "article": "1459111",
+      "name": "RhB Ge 4/4 III 641 Universallok „Heidiland Express“, digital mit Sound",
+      "family": "bemo-1259",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "Ge 4/4 III 641",
+          "lengthMm": 184.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "MM",
+              "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzenlicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Airhorn 1",
+                "role": "HORN"
+              },
+              {
+                "key": 3,
+                "label": "Airhorn 2",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Airhorn 1 kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 5,
+                "label": "Airhorn 2 kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 6,
+                "label": "Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 7,
+                "label": "Kupplungsgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 8,
+                "label": "Tür öffnen/schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 9,
+                "label": "Motorenlüfter Stufe 1",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 10,
+                "label": "Motorenlüfter Stufe 2",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 11,
+                "label": "Motorenlüfter Stufe 3",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 12,
+                "label": "Bahnhofsdurchsage 1",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 13,
+                "label": "Bahnhofsdurchsage 2",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 14,
+                "label": "Bahnhofsdurchsage 3",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 15,
+                "label": "Rangierfunk 1",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 16,
+                "label": "Rangierfunk 2",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 17,
+                "label": "Rangierfunk 3",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 18,
+                "label": "Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 19,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 20,
+                "label": "Pressluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 21,
+                "label": "Sanden",
+                "role": "SANDING"
+              },
+              {
+                "key": 22,
+                "label": "Bremse anlegen/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 23,
+                "label": "Albula Jodler",
+                "role": "OTHER"
+              },
+              {
+                "key": 24,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 25,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 26,
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              }
+            ]
+          },
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-iii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-641-heidiland-express-h0-3l-sound/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1359000995.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1459161",
+      "article": "1459161",
+      "name": "RhB Ge 4/4 III 651 Universallok „Glacier on Tour“, digital mit Sound",
+      "family": "bemo-1259",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ge 4/4 III 651",
+          "lengthMm": 184.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "INSTALLED"
+          },
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-iii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-651glacier-on-tour-loksound-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1659_160_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1459167",
+      "article": "1459167",
+      "name": "RhB Ge 4/4 III 647 Universallok „Grüsch“, digital mit Sound",
+      "family": "bemo-1259",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ge 4/4 III 647",
+          "lengthMm": 184.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "MM",
+              "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzenlicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Airhorn 1",
+                "role": "HORN"
+              },
+              {
+                "key": 3,
+                "label": "Airhorn 2",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Airhorn 1 kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 5,
+                "label": "Airhorn 2 kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 6,
+                "label": "Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 7,
+                "label": "Kupplungsgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 8,
+                "label": "Tür öffnen/schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 9,
+                "label": "Motorenlüfter Stufe 1",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 10,
+                "label": "Motorenlüfter Stufe 2",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 11,
+                "label": "Motorenlüfter Stufe 3",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 12,
+                "label": "Bahnhofsdurchsage 1",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 13,
+                "label": "Bahnhofsdurchsage 2",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 14,
+                "label": "Bahnhofsdurchsage 3",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 15,
+                "label": "Rangierfunk 1",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 16,
+                "label": "Rangierfunk 2",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 17,
+                "label": "Rangierfunk 3",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 18,
+                "label": "Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 19,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 20,
+                "label": "Pressluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 21,
+                "label": "Sanden",
+                "role": "SANDING"
+              },
+              {
+                "key": 22,
+                "label": "Bremse anlegen/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 23,
+                "label": "Albula Jodler",
+                "role": "OTHER"
+              },
+              {
+                "key": 24,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 25,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 26,
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              }
+            ]
+          },
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-iii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-iii-647-gruesch-h0-3l-sound-2/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1359000995.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1459176",
+      "article": "1459176",
+      "name": "RhB Ge 4/4 III 644 Universallok „Weltrekordfahrt“, digital mit Sound",
+      "family": "bemo-1259",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ge 4/4 III 644",
+          "lengthMm": 184.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "MM",
+              "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzenlicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Airhorn 1",
+                "role": "HORN"
+              },
+              {
+                "key": 3,
+                "label": "Airhorn 2",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Airhorn 1 kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 5,
+                "label": "Airhorn 2 kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 6,
+                "label": "Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 7,
+                "label": "Kupplungsgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 8,
+                "label": "Tür öffnen/schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 9,
+                "label": "Motorenlüfter Stufe 1",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 10,
+                "label": "Motorenlüfter Stufe 2",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 11,
+                "label": "Motorenlüfter Stufe 3",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 12,
+                "label": "Bahnhofsdurchsage 1",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 13,
+                "label": "Bahnhofsdurchsage 2",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 14,
+                "label": "Bahnhofsdurchsage 3",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 15,
+                "label": "Rangierfunk 1",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 16,
+                "label": "Rangierfunk 2",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 17,
+                "label": "Rangierfunk 3",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 18,
+                "label": "Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 19,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 20,
+                "label": "Pressluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 21,
+                "label": "Sanden",
+                "role": "SANDING"
+              },
+              {
+                "key": 22,
+                "label": "Bremse anlegen/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 23,
+                "label": "Albula Jodler",
+                "role": "OTHER"
+              },
+              {
+                "key": 24,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 25,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 26,
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              }
+            ]
+          },
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-iii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-iii-644alpine-cruisews-m-sound/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1359000995.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1459181",
+      "article": "1459181",
+      "name": "RhB Ge 4/4 III 641 Universallok „Coop“, digital mit Sound",
+      "family": "bemo-1259",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ge 4/4 III 641",
+          "lengthMm": 184.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "MM",
+              "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzenlicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Airhorn 1",
+                "role": "HORN"
+              },
+              {
+                "key": 3,
+                "label": "Airhorn 2",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Airhorn 1 kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 5,
+                "label": "Airhorn 2 kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 6,
+                "label": "Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 7,
+                "label": "Kupplungsgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 8,
+                "label": "Tür öffnen/schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 9,
+                "label": "Motorenlüfter Stufe 1",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 10,
+                "label": "Motorenlüfter Stufe 2",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 11,
+                "label": "Motorenlüfter Stufe 3",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 12,
+                "label": "Bahnhofsdurchsage 1",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 13,
+                "label": "Bahnhofsdurchsage 2",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 14,
+                "label": "Bahnhofsdurchsage 3",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 15,
+                "label": "Rangierfunk 1",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 16,
+                "label": "Rangierfunk 2",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 17,
+                "label": "Rangierfunk 3",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 18,
+                "label": "Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 19,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 20,
+                "label": "Pressluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 21,
+                "label": "Sanden",
+                "role": "SANDING"
+              },
+              {
+                "key": 22,
+                "label": "Bremse anlegen/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 23,
+                "label": "Albula Jodler",
+                "role": "OTHER"
+              },
+              {
+                "key": 24,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 25,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 26,
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              }
+            ]
+          },
+          "livery": {
+            "body": "#e2661e",
+            "secondary": "#eceae4",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-iii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-iii-641-coop-h0-3l-sound/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1359000995.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1459311",
+      "article": "1459311",
+      "name": "MOB Ge 4/4 8001 Hochleistungslok „Gstaad“, digital mit Sound",
+      "family": "bemo-1259",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ge 4/4 8001",
+          "lengthMm": 184.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "INSTALLED"
+          },
+          "livery": {
+            "body": "#1f2022",
+            "secondary": "#4f82ad",
+            "roof": "#3a3d40",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:mob-ge-4-4"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-ge-4-4-8004-goldenpass-ws-m-sound/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1659_300_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1462256",
+      "article": "1462256",
+      "name": "MGB HGe 4/4 II 106 Universallok „Glacier Express“, digital mit Sound",
+      "family": "bemo-1262",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "MGB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "HGe 4/4 II 106",
+          "lengthMm": 170.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "INSTALLED"
+          },
+          "livery": {
+            "body": "#c8141b",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:hge-4-4-ii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mgb-hge-4-4-ii-106-glacier-express-h0-3l-sound/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1662_214_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1462565",
+      "article": "1462565",
+      "name": "MGB HGe 4/4 5 Universallok „Matterhorn Story“, digital mit Sound",
+      "family": "bemo-1262",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "MGB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "HGe 4/4 5",
+          "lengthMm": 170.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "INSTALLED"
+          },
+          "livery": {
+            "body": "#c8141b",
+            "secondary": "#eceae4",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:hge-4-4-ii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mgb-hge-4-4-5-matterhorn-story-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1662_560_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1558105",
+      "article": "1558105",
+      "name": "RhB Ge 4/4 II „Arosa Express“ Design-Studie, digital",
+      "family": "bemo-1258",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 149.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "21MTC",
+            "sound": "NONE",
+            "protocols": [
+              "DCC",
+              "MM",
+              "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzenlicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Licht rechts unten FS1 aus/ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Licht rechts unten FS2 aus/ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 5,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 6,
+                "label": "Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 7,
+                "label": "Kabinenfunk 1",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 8,
+                "label": "Notbremse anlegen/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 9,
+                "label": "Pressluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 10,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 11,
+                "label": "Kupplungsgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 12,
+                "label": "Sanden",
+                "role": "SANDING"
+              },
+              {
+                "key": 13,
+                "label": "Bremse anlegen/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 14,
+                "label": "Kurvensensor aus/ein",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 16,
+                "label": "Tür auf/zu",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 17,
+                "label": "Schienenstöße",
+                "role": "RAIL_JOINT_SOUND"
+              },
+              {
+                "key": 18,
+                "label": "Bahnhofsdurchsage 1",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 19,
+                "label": "Bahnhofsdurchsage 2",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 20,
+                "label": "Bahnhofsdurchsage 3",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 21,
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 22,
+                "label": "Kabinenfunk 2",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 23,
+                "label": "Bahnhofsdurchsage 4",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 24,
+                "label": "Bahnhofsdurchsage 5",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 25,
+                "label": "Kompressor",
+                "role": "COMPRESSOR"
+              }
+            ]
+          },
+          "livery": {
+            "body": "#1f4f9c",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-ii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-ii-arosa-express-h0-3l-digital/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1358000995.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1558183",
+      "article": "1558183",
+      "name": "RhB Ge 4/4 II 623 Universallok „Glacier Express“, digital",
+      "family": "bemo-1258",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ge 4/4 II 623",
+          "lengthMm": 149.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "21MTC",
+            "sound": "NONE"
+          },
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-ii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-623-glacier-express-h0-3l-digital/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1258_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1559111",
+      "article": "1559111",
+      "name": "RhB Ge 4/4 III 641 Universallok „Heidiland Express“, digital",
+      "family": "bemo-1259",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "Ge 4/4 III 641",
+          "lengthMm": 184.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "NONE"
+          },
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-iii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-641-heidiland-express-h0-3l-digital/"
+    },
+    {
+      "id": "h0-bemo-ac:1559161",
+      "article": "1559161",
+      "name": "RhB Ge 4/4 III 651 Universallok „Glacier on Tour“, digital",
+      "family": "bemo-1259",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ge 4/4 III 651",
+          "lengthMm": 184.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "NONE"
+          },
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-iii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-glacier-on-tour-lokpilot-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1659_160_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1559167",
+      "article": "1559167",
+      "name": "RhB Ge 4/4 III 647 Universallok „Grüsch“, digital",
+      "family": "bemo-1259",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ge 4/4 III 647",
+          "lengthMm": 184.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "NONE"
+          },
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-iii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-iii-647-gruesch-h0-3l-digital/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1659_160_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1559176",
+      "article": "1559176",
+      "name": "RhB Ge 4/4 III 644 Universallok „Weltrekordfahrt“, digital",
+      "family": "bemo-1259",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ge 4/4 III 644",
+          "lengthMm": 184.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "NONE"
+          },
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-iii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-iii-644-alpine-cruise-ws-digital/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1659_160_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1559181",
+      "article": "1559181",
+      "name": "RhB Ge 4/4 III 641 Universallok „Coop“, digital",
+      "family": "bemo-1259",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ge 4/4 III 641",
+          "lengthMm": 184.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "NONE",
+            "protocols": [
+              "DCC",
+              "MM",
+              "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzenlicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Airhorn 1",
+                "role": "HORN"
+              },
+              {
+                "key": 3,
+                "label": "Airhorn 2",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Airhorn 1 kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 5,
+                "label": "Airhorn 2 kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 6,
+                "label": "Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 7,
+                "label": "Kupplungsgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 8,
+                "label": "Tür öffnen/schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 9,
+                "label": "Motorenlüfter Stufe 1",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 10,
+                "label": "Motorenlüfter Stufe 2",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 11,
+                "label": "Motorenlüfter Stufe 3",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 12,
+                "label": "Bahnhofsdurchsage 1",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 13,
+                "label": "Bahnhofsdurchsage 2",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 14,
+                "label": "Bahnhofsdurchsage 3",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 15,
+                "label": "Rangierfunk 1",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 16,
+                "label": "Rangierfunk 2",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 17,
+                "label": "Rangierfunk 3",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 18,
+                "label": "Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 19,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 20,
+                "label": "Pressluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 21,
+                "label": "Sanden",
+                "role": "SANDING"
+              },
+              {
+                "key": 22,
+                "label": "Bremse anlegen/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 23,
+                "label": "Albula Jodler",
+                "role": "OTHER"
+              },
+              {
+                "key": 24,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 25,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 26,
+                "label": "Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              }
+            ]
+          },
+          "livery": {
+            "body": "#e2661e",
+            "secondary": "#eceae4",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:rhb-ge-4-4-iii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ge-4-4-iii-641-coop-h0-3l-digital/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1359000995.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1559311",
+      "article": "1559311",
+      "name": "MOB Ge 4/4 8001 Hochleistungslok „Gstaad“, digital",
+      "family": "bemo-1259",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ge 4/4 8001",
+          "lengthMm": 184.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "NONE"
+          },
+          "livery": {
+            "body": "#1f2022",
+            "secondary": "#4f82ad",
+            "roof": "#3a3d40",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:mob-ge-4-4"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-ge-4-4-8004-goldenpassline-h0-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1659_300_903.pdf",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-bemo-ac:1562256",
+      "article": "1562256",
+      "name": "MGB HGe 4/4 II 106 Universallok „Glacier Express“, digital",
+      "family": "bemo-1262",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "MGB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "HGe 4/4 II 106",
+          "lengthMm": 170.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "NONE"
+          },
+          "livery": {
+            "body": "#c8141b",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:hge-4-4-ii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mgb-hge-4-4-ii-106-glacier-express-h0-3l-digital/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1662_214_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:1562565",
+      "article": "1562565",
+      "name": "MGB HGe 4/4 5 Universallok „Matterhorn Story“, digital",
+      "family": "bemo-1262",
+      "units": [
+        {
+          "kind": "LOCO",
+          "category": "UNIVERSAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "MGB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "HGe 4/4 5",
+          "lengthMm": 170.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "directional": true
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "NONE"
+          },
+          "livery": {
+            "body": "#c8141b",
+            "secondary": "#eceae4",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "ch-at-rail:hge-4-4-ii"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mgb-hge-4-4-5-matterhorn-story-h0-3l-digital/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/1662_560_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:2588108",
+      "article": "2588108",
+      "name": "RhB Haik-v 5130 Schiebewandwagen „Märklin“",
+      "family": "bemo-2288",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Haik-v 5130",
+          "lengthMm": 169.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#a06a44",
+            "roof": "#6b5c50",
+            "chassis": "#6f7375"
+          },
+          "prototypeRef": "freight-cars:rhb-haik-v"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-haik-v-5130-maerklin-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/2288_108_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:2588151",
+      "article": "2588151",
+      "name": "RhB Haikqq-y 5170 Schiebewandwagen „Calanda Bräu“",
+      "family": "bemo-2288",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Haikqq-y 5170",
+          "lengthMm": 169.0,
+          "minRadiusMm": 360,
+          "prototypeRef": "freight-cars:rhb-haikqq"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-haikqq-y-5161-calanda-braeu-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/2688_162_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:2588162",
+      "article": "2588162",
+      "name": "RhB Haikqq-uy 5162 Schiebewandwagen „Vrin“",
+      "family": "bemo-2288",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Haikqq-uy 5162",
+          "lengthMm": 169.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#3f7fb0",
+            "secondary": "#6c9440",
+            "roof": "#2d6da8",
+            "chassis": "#6f7375"
+          },
+          "prototypeRef": "freight-cars:rhb-haikqq"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-haikqq-uy-5162-volg-vrin-h0-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/2688_162_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:2588163",
+      "article": "2588163",
+      "name": "RhB Haikqq-uy 5163 Schiebewandwagen „Ardez“",
+      "family": "bemo-2288",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Haikqq-uy 5163",
+          "lengthMm": 169.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#3f7fb0",
+            "secondary": "#c7a75a",
+            "roof": "#2d6da8",
+            "chassis": "#6f7375"
+          },
+          "prototypeRef": "freight-cars:rhb-haikqq"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-haikqq-uy-5163-volg-ardez-h0-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/2688_162_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:2588164",
+      "article": "2588164",
+      "name": "RhB Haikqq-uy 5164 Schiebewandwagen „Vella“",
+      "family": "bemo-2288",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Haikqq-uy 5164",
+          "lengthMm": 169.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#3f7fb0",
+            "secondary": "#6c9440",
+            "roof": "#2d6da8",
+            "chassis": "#6f7375"
+          },
+          "prototypeRef": "freight-cars:rhb-haikqq"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-haikqq-uy-5164-volg-vella-h0-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/2688_162_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:2588168",
+      "article": "2588168",
+      "name": "RhB Haiqq-tuyz 5174 Schiebewandwagen „Fläsch“",
+      "family": "bemo-2288",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "BOX",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Haiqq-tuyz 5174",
+          "lengthMm": 169.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#3f8fd0",
+            "secondary": "#6c9440",
+            "roof": "#2d6da8",
+            "chassis": "#6f7375"
+          },
+          "prototypeRef": "freight-cars:rhb-hai-tvz"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-haiqq-tuyz-5174-volg-flaesch-h0-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/2688_162_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:2592115",
+      "article": "2592115",
+      "name": "RhB Sb 65615 Klimacontainerwagen „Coop“",
+      "family": "bemo-2292",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Sb 65615",
+          "lengthMm": 168.1,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#e2661e",
+            "chassis": "#a9adb0"
+          },
+          "prototypeRef": "freight-cars:rhb-sb-656"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-sb-65615-coop-h0-3l/"
+    },
+    {
+      "id": "h0-bemo-ac:2592150",
+      "article": "2592150",
+      "name": "RhB Sb 65616 Jubiläumswagen „50 Jahre BEMO“",
+      "family": "bemo-2292",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "FLAT",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Sb 65616",
+          "lengthMm": 168.1,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#eceae4",
+            "chassis": "#a9adb0"
+          },
+          "prototypeRef": "freight-cars:rhb-sb-656"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-sb-65616-50-jahre-bemo-h0-3l/"
+    },
+    {
+      "id": "h0-bemo-ac:3544100",
+      "article": "3544100",
+      "name": "RhB BD 2475 Einheitswagen IV „Bernina Express“",
+      "family": "bemo-3244",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "BD 2475",
+          "lengthMm": 188.3,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-ew-iv-bd"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-bd-2475-bernina-express-h0-3l/"
+    },
+    {
+      "id": "h0-bemo-ac:3544101",
+      "article": "3544101",
+      "name": "RhB B 2491 Einheitswagen IV „Bernina Express“",
+      "family": "bemo-3244",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "B 2491",
+          "lengthMm": 188.3,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-ew-iv-b"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-b-2491-bernina-express-h0-3l/"
+    },
+    {
+      "id": "h0-bemo-ac:3544102",
+      "article": "3544102",
+      "name": "RhB B 2492 Einheitswagen IV „Bernina Express“",
+      "family": "bemo-3244",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "B 2492",
+          "lengthMm": 188.3,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-ew-iv-b"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-b-2492-bernina-express-h0-3l/"
+    },
+    {
+      "id": "h0-bemo-ac:3544104",
+      "article": "3544104",
+      "name": "RhB B 2494 Einheitswagen IV „Bernina Express“",
+      "family": "bemo-3244",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "B 2494",
+          "lengthMm": 188.3,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-ew-iv-b"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-b-2494-bernina-express-h0-3l/"
+    },
+    {
+      "id": "h0-bemo-ac:3544106",
+      "article": "3544106",
+      "name": "RhB B 2496 Einheitswagen IV „Bernina Express“",
+      "family": "bemo-3244",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "B 2496",
+          "lengthMm": 188.3,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-ew-iv-b"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-b-2496-bernina-express-h0-3l/"
+    },
+    {
+      "id": "h0-bemo-ac:3544108",
+      "article": "3544108",
+      "name": "RhB A 1273 Einheitswagen IV „Bernina Express“",
+      "family": "bemo-3244",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "A 1273",
+          "lengthMm": 188.3,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-ew-iv-a"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-a-1273-bernina-express-h0-3l/"
+    },
+    {
+      "id": "h0-bemo-ac:3544109",
+      "article": "3544109",
+      "name": "RhB A 1275 Einheitswagen IV „Bernina Express“",
+      "family": "bemo-3244",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "V"
+          ],
+          "runningNumber": "A 1275",
+          "lengthMm": 188.3,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-ew-iv-a"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-a-1275-bernina-express-h0-3l/"
+    },
+    {
+      "id": "h0-bemo-ac:3547301",
+      "article": "3547301",
+      "name": "MOB Ast 181 Steuerwagen „GoldenPass Express“",
+      "family": "bemo-3247",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ast 181",
+          "lengthMm": 221.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "NONE"
+          },
+          "livery": {
+            "body": "#1f2b52",
+            "secondary": "#e9dfc0",
+            "roof": "#1f2022",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:gpe-steuerwagen"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-ast-181-goldenpass-express/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3547_301_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3547311",
+      "article": "3547311",
+      "name": "MOB ABst 381 Steuerwagen „GoldenPass Express“",
+      "family": "bemo-3247",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "ABst 381",
+          "lengthMm": 221.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "NONE"
+          },
+          "livery": {
+            "body": "#1f2b52",
+            "secondary": "#e9dfc0",
+            "roof": "#1f2022",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:gpe-steuerwagen"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-abst-381-goldenpass-express-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3547_301_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3547321",
+      "article": "3547321",
+      "name": "MOB Bs 271 Niederflurwagen „GoldenPass Express“",
+      "family": "bemo-3247",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bs 271",
+          "lengthMm": 214.5,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#1f2b52",
+            "secondary": "#e9dfc0",
+            "roof": "#1f2022",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:gpe-niederflurwagen"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-bs-271-goldenpass-express-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3547_331_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3547331",
+      "article": "3547331",
+      "name": "MOB As 191 Panoramawagen „GoldenPass Express“",
+      "family": "bemo-3247",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "As 191",
+          "lengthMm": 221.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#1f2b52",
+            "secondary": "#e9dfc0",
+            "roof": "#1f2022",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:gpe-panoramawagen"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-abst-381-goldenpass-express-h0-3l-2/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3547_331_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3547341",
+      "article": "3547341",
+      "name": "MOB Bs 281 Panoramawagen „GoldenPass Express“",
+      "family": "bemo-3247",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bs 281",
+          "lengthMm": 221.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#1f2b52",
+            "secondary": "#e9dfc0",
+            "roof": "#1f2022",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:gpe-panoramawagen"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-bs-281-goldenpass-express-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3547_331_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3547351",
+      "article": "3547351",
+      "name": "MOB Bsi 291 Interface-Wagen „GoldenPass Express“",
+      "family": "bemo-3247",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bsi 291",
+          "lengthMm": 221.0,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#1f2b52",
+            "secondary": "#e9dfc0",
+            "roof": "#1f2022",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:gpe-interface-wagen"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-bsi-291-goldenpass-express-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3547_351_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3553140",
+      "article": "3553140",
+      "name": "RhB B 2319 Einheitswagen I „Bärenland Arosa“",
+      "family": "bemo-3253",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "B 2319",
+          "lengthMm": 211.7,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-ew-i-b-alu"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-b-2319-ew-i-baerenland-arosa-3l-ws-ac/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3653_140_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3553141",
+      "article": "3553141",
+      "name": "RhB B 2315 Einheitswagen I „Bärenland Arosa“",
+      "family": "bemo-3253",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "B 2315",
+          "lengthMm": 211.7,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-ew-i-b-alu"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-b-2315-baerenland-arosa-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3653_140_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3553147",
+      "article": "3553147",
+      "name": "RhB B 2317 Einheitswagen I „Bärenland Arosa“",
+      "family": "bemo-3253",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "B 2317",
+          "lengthMm": 211.7,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-ew-i-b-alu"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-b-2317-ew-i-baerenland-arosa-3l-ws-ac/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3653_140_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3553148",
+      "article": "3553148",
+      "name": "RhB B 2318 Einheitswagen I „Bärenland Arosa“",
+      "family": "bemo-3253",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "B 2318",
+          "lengthMm": 211.7,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-ew-i-b-alu"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-b-2318-ew-i-baerenland-arosa-3l-ws-ac/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3653_140_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3588191",
+      "article": "3588191",
+      "name": "RhB A-WSp 59101 Panoramawagen „InnoTren“",
+      "family": "bemo-3288",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "DINING",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "A-WSp 59101",
+          "lengthMm": 212.6,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#1f4f9c",
+            "roof": "#1f4f9c",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:breda-panorama"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-a-wsp-59101-innotren-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3688_191_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3588297",
+      "article": "3588297",
+      "name": "MGB Bp 4027 Panoramawagen „Après-Ski-Bar“",
+      "family": "bemo-3288",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "DINING",
+          "traction": "NONE",
+          "railways": [
+            "MGB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bp 4027",
+          "lengthMm": 212.6,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#3d5aa0",
+            "secondary": "#6d3b6b",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:breda-panorama"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mgb-bp-4027-apres-ski-bar-h0-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3688_290_903.pdf",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-bemo-ac:3588298",
+      "article": "3588298",
+      "name": "MGB Bp 4028 Panoramawagen „Après-Ski-Bar“",
+      "family": "bemo-3288",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "DINING",
+          "traction": "NONE",
+          "railways": [
+            "MGB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bp 4028",
+          "lengthMm": 212.6,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#6d3b6b",
+            "secondary": "#3d5aa0",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:breda-panorama"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mgb-bp-4028-apres-ski-bar-h0-3l-ws/"
+    },
+    {
+      "id": "h0-bemo-ac:3588311",
+      "article": "3588311",
+      "name": "MOB Bs 251 Panoramawagen „GoldenPass Panoramic“",
+      "family": "bemo-3288",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "V",
+            "VI"
+          ],
+          "runningNumber": "Bs 251",
+          "lengthMm": 212.6,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#b8924a",
+            "roof": "#b8924a",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:breda-panorama"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-bs-251-goldenpass-panoramic-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3688_311_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3588312",
+      "article": "3588312",
+      "name": "MOB Bs 252 Panoramawagen „GoldenPass Panoramic“",
+      "family": "bemo-3288",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "V",
+            "VI"
+          ],
+          "runningNumber": "Bs 252",
+          "lengthMm": 212.6,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#b8924a",
+            "roof": "#b8924a",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:breda-panorama"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-bs-252-goldenpass-panoramic-3l-ws/"
+    },
+    {
+      "id": "h0-bemo-ac:3588313",
+      "article": "3588313",
+      "name": "MOB Arst 151 Steuerwagen „GoldenPass Panoramic“",
+      "family": "bemo-3288",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "V",
+            "VI"
+          ],
+          "runningNumber": "Arst 151",
+          "lengthMm": 212.6,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "NONE"
+          },
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#b8924a",
+            "roof": "#b8924a",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:breda-panorama-arst"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-arst-151-goldenpass-3l-ws-digital/",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-bemo-ac:3588314",
+      "article": "3588314",
+      "name": "MOB Arst 152 Steuerwagen „GoldenPass Panoramic“",
+      "family": "bemo-3288",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "CONTROL_TRAILER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "V",
+            "VI"
+          ],
+          "runningNumber": "Arst 152",
+          "lengthMm": 212.6,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "NONE"
+          },
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#b8924a",
+            "roof": "#b8924a",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:breda-panorama-arst"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-arst-152-goldenpass-3l-ws-digital/",
+      "certainty": "ASSUMED"
+    },
+    {
+      "id": "h0-bemo-ac:3589102",
+      "article": "3589102",
+      "name": "RhB Api 1312 Panoramawagen „Glacier Express“",
+      "family": "bemo-3289",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Api 1312",
+          "lengthMm": 212.6,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#b81c22",
+            "secondary": "#dfe6ea",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:gex-panorama-ap"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-api-1312-glacier-express-h0-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3689_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3589115",
+      "article": "3589115",
+      "name": "RhB Ap 1315 Panoramawagen „Glacier Express“",
+      "family": "bemo-3289",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ap 1315",
+          "lengthMm": 212.6,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#b81c22",
+            "secondary": "#dfe6ea",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:gex-panorama-ap"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ap-1315-glacier-express-h0-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3689_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3589126",
+      "article": "3589126",
+      "name": "RhB Bp 2536 Panoramawagen „Glacier Express“",
+      "family": "bemo-3289",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bp 2536",
+          "lengthMm": 212.6,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#b81c22",
+            "secondary": "#dfe6ea",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:gex-panorama-bp"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-bp-2536-glacier-express-h0-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3689_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3589127",
+      "article": "3589127",
+      "name": "RhB Bp 2537 Panoramawagen „Glacier Express“",
+      "family": "bemo-3289",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bp 2537",
+          "lengthMm": 212.6,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#b81c22",
+            "secondary": "#dfe6ea",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:gex-panorama-bp"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-bp-2537-glacier-express-h0-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3689_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3589128",
+      "article": "3589128",
+      "name": "RhB Bp 2538 Panoramawagen „Glacier Express“",
+      "family": "bemo-3289",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bp 2538",
+          "lengthMm": 212.6,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#b81c22",
+            "secondary": "#dfe6ea",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:gex-panorama-bp"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-bp-2538-glacier-express-h0-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3689_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3589132",
+      "article": "3589132",
+      "name": "RhB WRp 3832 Panoramawagen „Glacier Express“",
+      "family": "bemo-3289",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "DINING",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "WRp 3832",
+          "lengthMm": 212.6,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:gex-panorama-wrp"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-wrp-3832-glacier-express-h0-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3689_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3589141",
+      "article": "3589141",
+      "name": "RhB Aps 1321 Panoramawagen „Excellence Class“",
+      "family": "bemo-3289",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Aps 1321",
+          "lengthMm": 212.6,
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "PREPARED"
+          },
+          "livery": {
+            "body": "#b81c22",
+            "secondary": "#dfe6ea",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:gex-panorama-aps"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-aps-1321-excellence-class-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3689_141_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3593152",
+      "article": "3593152",
+      "name": "RhB Ap 1302 Panoramawagen 50 Jahre „Bernina Express“",
+      "family": "bemo-3293",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ap 1302",
+          "lengthMm": 191.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-bex-ap"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ap-1302-bernina-express-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3693_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3593157",
+      "article": "3593157",
+      "name": "RhB Ap 1292 Panoramawagen 50 Jahre „Bernina Express“",
+      "family": "bemo-3293",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Ap 1292",
+          "lengthMm": 191.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-bex-ap"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-ap-1301-bernina-express-h0-3l-ws/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3693_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3594151",
+      "article": "3594151",
+      "name": "RhB Bps 2511 Panoramawagen 50 Jahre „Bernina Express“",
+      "family": "bemo-3294",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bps 2511",
+          "lengthMm": 191.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-bex-bp"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-bps-2511-bernina-express-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3693_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3594154",
+      "article": "3594154",
+      "name": "RhB Bp 2504 Panoramawagen 50 Jahre „Bernina Express“",
+      "family": "bemo-3294",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bp 2504",
+          "lengthMm": 191.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-bex-bp"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-bp-2504-bernina-express-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3693_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3594155",
+      "article": "3594155",
+      "name": "RhB Bp 2505 Panoramawagen 50 Jahre „Bernina Express“",
+      "family": "bemo-3294",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bp 2505",
+          "lengthMm": 191.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-bex-bp"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-bp-2505-bernina-express-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3693_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3594157",
+      "article": "3594157",
+      "name": "RhB Bp 2507 Panoramawagen 50 Jahre „Bernina Express“",
+      "family": "bemo-3294",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bp 2507",
+          "lengthMm": 191.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#b81c22",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-bex-bp"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-bp-2507-bernina-express-h0-3l/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3693_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3599301",
+      "article": "3599301",
+      "name": "MOB Bs 231 Niederflurwagen „Transgoldenpass“",
+      "family": "bemo-3299",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bs 231",
+          "lengthMm": 213.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#eceae4",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:mob-bs-231"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-bs-231-niederflurwagen-bls-h0-3l-ws-ac/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3699_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3599302",
+      "article": "3599302",
+      "name": "MOB Bs 232 Niederflurwagen „Transgoldenpass“",
+      "family": "bemo-3299",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bs 232",
+          "lengthMm": 213.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#eceae4",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:mob-bs-231"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-bs-232-niederflurwagen-transgoldenpass-h0-3l-ws-ac/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3699_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3599313",
+      "article": "3599313",
+      "name": "MOB Bs 233 Niederflurwagen „GoldenPass Panoramic“",
+      "family": "bemo-3299",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bs 233",
+          "lengthMm": 213.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#b8924a",
+            "roof": "#b8924a",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:mob-bs-231"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-bs-233-niederflurwagen-goldenpass-h0-3l-ws-ac/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3699_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:3599346",
+      "article": "3599346",
+      "name": "MOB Bs 236 Niederflurwagen „goldenpass Regio“",
+      "family": "bemo-3299",
+      "units": [
+        {
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "MOB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "Bs 236",
+          "lengthMm": 213.0,
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#eceae4",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:mob-bs-231"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/mob-bs-236-niederflurwagen-goldenpass-regio-h0-3l-ws-ac/",
+      "manualUrl": "https://www.bemo-modellbahn.de/wp-content/uploads/anleitungen/3699_000_903.pdf"
+    },
+    {
+      "id": "h0-bemo-ac:7445103",
+      "article": "7445103",
+      "name": "RhB ABe 4/16 3113 Capricorn „Calanda“, digital mit Sound",
+      "family": "bemo-7245",
+      "prototypeRef": "ch-at-rail:rhb-abe-4-16",
+      "setLengthMm": 880.0,
+      "fixedConsist": true,
+      "units": [
+        {
+          "name": "Triebwagen",
+          "kind": "RAILCAR",
+          "category": "REGIONAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "ABe 4/16 3113",
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "INSTALLED"
+          },
+          "livery": {
+            "body": "#c8141b",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          }
+        },
+        {
+          "name": "Mittelwagen",
+          "kind": "RAILCAR",
+          "category": "REGIONAL",
+          "traction": "ELECTRIC",
+          "powered": false,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "livery": {
+            "body": "#c8141b",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          }
+        },
+        {
+          "name": "Mittelwagen",
+          "kind": "RAILCAR",
+          "category": "REGIONAL",
+          "traction": "ELECTRIC",
+          "powered": false,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "livery": {
+            "body": "#c8141b",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          }
+        },
+        {
+          "name": "Steuerwagen",
+          "kind": "RAILCAR",
+          "category": "REGIONAL",
+          "traction": "ELECTRIC",
+          "powered": false,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "livery": {
+            "body": "#c8141b",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          }
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-abe-4-16-3113-calanda-h0-3l-sound/"
+    },
+    {
+      "id": "h0-bemo-ac:7445113",
+      "article": "7445113",
+      "name": "RhB ABe 4/16 3133 Capricorn „Piz Palü“, digital mit Sound",
+      "family": "bemo-7245",
+      "prototypeRef": "ch-at-rail:rhb-abe-4-16",
+      "setLengthMm": 880.0,
+      "fixedConsist": true,
+      "units": [
+        {
+          "name": "Triebwagen",
+          "kind": "RAILCAR",
+          "category": "REGIONAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "ABe 4/16 3133",
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "INSTALLED"
+          },
+          "livery": {
+            "body": "#a79f8b",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          }
+        },
+        {
+          "name": "Mittelwagen",
+          "kind": "RAILCAR",
+          "category": "REGIONAL",
+          "traction": "ELECTRIC",
+          "powered": false,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "livery": {
+            "body": "#a79f8b",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          }
+        },
+        {
+          "name": "Mittelwagen",
+          "kind": "RAILCAR",
+          "category": "REGIONAL",
+          "traction": "ELECTRIC",
+          "powered": false,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "livery": {
+            "body": "#a79f8b",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          }
+        },
+        {
+          "name": "Steuerwagen",
+          "kind": "RAILCAR",
+          "category": "REGIONAL",
+          "traction": "ELECTRIC",
+          "powered": false,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "livery": {
+            "body": "#a79f8b",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          }
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-abe-4-16-3133-piz-palue-h0-3l-sound/"
+    },
+    {
+      "id": "h0-bemo-ac:7445115",
+      "article": "7445115",
+      "name": "RhB ABe 4/16 3165 „Weissfluh“ VBZ-Design, digital mit Sound",
+      "family": "bemo-7245",
+      "prototypeRef": "ch-at-rail:rhb-abe-4-16",
+      "setLengthMm": 880.0,
+      "fixedConsist": true,
+      "units": [
+        {
+          "name": "Triebwagen",
+          "kind": "RAILCAR",
+          "category": "REGIONAL",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "ABe 4/16 3165",
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "digital": {
+            "decoder": "INSTALLED",
+            "interface": "Next18",
+            "sound": "INSTALLED"
+          },
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#1f4f9c",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          }
+        },
+        {
+          "name": "Mittelwagen",
+          "kind": "RAILCAR",
+          "category": "REGIONAL",
+          "traction": "ELECTRIC",
+          "powered": false,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#1f4f9c",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          }
+        },
+        {
+          "name": "Mittelwagen",
+          "kind": "RAILCAR",
+          "category": "REGIONAL",
+          "traction": "ELECTRIC",
+          "powered": false,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "minRadiusMm": 360,
+          "lighting": {
+            "interior": "INSTALLED"
+          },
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#1f4f9c",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          }
+        },
+        {
+          "name": "Steuerwagen",
+          "kind": "RAILCAR",
+          "category": "REGIONAL",
+          "traction": "ELECTRIC",
+          "powered": false,
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "minRadiusMm": 360,
+          "lighting": {
+            "technology": "LED",
+            "interior": "INSTALLED"
+          },
+          "livery": {
+            "body": "#eceae4",
+            "secondary": "#1f4f9c",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          }
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-abe-4-16-3165-weissfluh-h0-3l-sound/"
+    },
+    {
+      "id": "h0-bemo-ac:7500100",
+      "article": "7500100",
+      "name": "RhB „Arosa Express“ Wagenset",
+      "family": "bemo-7500",
+      "setLengthMm": 755.0,
+      "units": [
+        {
+          "name": "Einheitswagen I",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "B 2315",
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#1f4f9c",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-ew-i-b-alu"
+        },
+        {
+          "name": "Einheitswagen I",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "B 2319",
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#1f4f9c",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-ew-i-b-alu"
+        },
+        {
+          "name": "Einheitswagen I",
+          "kind": "CAR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "As 1256",
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#1f4f9c",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:ffa-ew-i-a"
+        },
+        {
+          "name": "Gepäckwagen",
+          "kind": "CAR",
+          "category": "BAGGAGE",
+          "traction": "NONE",
+          "railways": [
+            "RhB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "runningNumber": "BD 2481",
+          "minRadiusMm": 360,
+          "livery": {
+            "body": "#1f4f9c",
+            "roof": "#b9bbb8",
+            "chassis": "#33363a"
+          },
+          "prototypeRef": "passenger-cars:rhb-dz-4231"
+        }
+      ],
+      "src": "bemo-produktseiten",
+      "productUrl": "https://www.bemo-modellbahn.de/produkt/rhb-arosa-express-wagenset-h0-3l/"
+    }
+  ]
+}

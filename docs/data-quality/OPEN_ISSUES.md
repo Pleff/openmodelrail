@@ -1,5 +1,22 @@
 # Offene Befunde
 
+## DQ-55
+
+[DQ-55 abgeschlossen](DQ-55.md). Offen bleiben:
+
+- 43 Artikel ohne Vorbild und 4 teilweise verknüpfte Sets, mit Grund in der [Restliste](DQ-55.md#restliste). Knapp die Hälfte sind zweiachsige Kesselwagen.
+- 156 nicht übernommene Artikel, 145 davon ohne Länge.
+- V 36 von Lenz: 232 mm passen nicht zum Vorbild.
+- Für elf der 19 neuen Vorbilder fehlt die Länge, für alle eine zweite Quelle.
+
+## DQ-54
+
+[DQ-54 abgeschlossen](DQ-54.md). Offen bleiben:
+
+- 82 Artikel ohne Vorbild, mit Grund in der [Restliste](DQ-54.md#restliste).
+- 74 Artikel mit einer Länge, die 3 % oder mehr vom Vorbild abweicht ([Liste](DQ-54.md#längen-neben-dem-vorbild)).
+- Für 53 der 130 neuen Vorbilder fehlt die Länge.
+
 ## DQ-53
 
 [DQ-53 abgeschlossen](DQ-53.md). Offen bleiben:

@@ -1,5 +1,13 @@
 # Quellen und Nachweisstand
 
+## DQ-55 · 28.12.2026
+
+Modelle von den Produktseiten von Lenz und deren archivierten Fassungen im Internet Archive, Funktionstasten aus den Decoderbeschreibungen. Vorbilder aus Artikeln von Wikipedia in fester Version, von Bahnwelt Darmstadt-Kranichstein, dem Bahnpark Augsburg und Drehscheibe Online. Jede Zeile der [Vorbildtabelle](DQ-55.md#neue-vorbilder) verlinkt ihre Quelle.
+
+## DQ-54 · 28.12.2026
+
+Modelle von den Produktseiten von Bemo, Funktionstasten aus den Anleitungen. Vorbilder aus Datenblättern der Rhätischen Bahn, der Rollmaterialliste von Haribu, dem Verzeichnis des historischen Rollmaterials und Artikeln von Wikipedia in fester Version. Jede Zeile der [Vorbildtabelle](DQ-54.md#neue-vorbilder) verlinkt ihre Quelle.
+
 ## DQ-53 · 28.12.2026
 
 Datenblätter von Rail Cargo, VTG und Eiffage Infra-Rail, die Online-Sammlung des Verkehrshauses der Schweiz und der Blog von DM-Toys. Jede Zeile der [Vorbildtabelle](DQ-53.md#neue-vorbilder) verlinkt ihre Quelle.

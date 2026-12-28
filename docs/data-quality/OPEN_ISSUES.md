@@ -1,5 +1,11 @@
 # Offene Befunde
 
+## DQ-50
+
+[DQ-50 abgeschlossen](DQ-50.md). Offen bleiben die [Restliste](DQ-50.md#restliste) mit 79 Artikeln von Roco H0, die Längen der vier Schmalspurwagen und zweite Quellen für die acht neuen Vorbilder. Bei je einem Wagen aus 6200088 und 6200243 ist unklar, ob er ein Ci-28 oder ein Bi-29 ist.
+
+**Breite und Höhe von Lok-Vorbildern prüfen.** Bei zehn von zwölf geprüften Vorbildern aus DQ-28 sind Breite oder Höhe durch die angegebene Quelle nicht belegt. Der M 152.0 ist berichtigt, neun sind offen ([Einzelheiten](DQ-50.md#beobachtet-nicht-geändert)). Die übrigen Lok-Vorbilder aus DQ-27 bis DQ-39 und DQ-43 sind noch zu vergleichen.
+
 ## DQ-49
 
 [DQ-49 abgeschlossen](DQ-49.md). Offen bleiben die [Restliste](DQ-49.md#restliste) mit 57 Artikeln von Fleischmann N, die Länge von AB4ü-35 und Post 2ss-t/13 und zweite Quellen für die neun neuen Vorbilder.

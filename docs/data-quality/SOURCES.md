@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-50 · 28.12.2026
+
+Bauart der Modelle aus Text, Unterschrift und Bild der schon erfassten Prospekte von Roco. Technische Daten der [acht neuen Vorbilder](DQ-50.md#neue-vorbilder) aus sechs Artikeln von Wikipedia in fester Version. Weitere Artikel belegen, welche Bauarten die Bahnen hatten, sie sind je Zuordnung verlinkt.
+
 ## DQ-49 · 28.12.2026
 
 Bauart der Modelle aus den Bildunterschriften der schon erfassten Prospekte von Fleischmann, dazu die Bilder selbst. Technische Daten der [neun neuen Vorbilder](DQ-49.md#neue-vorbilder) aus sechs Artikeln von Wikipedia in fester Version, je Vorbild verlinkt.

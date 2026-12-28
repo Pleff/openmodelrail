@@ -3838,7 +3838,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
   const catalog = read("prototypes", "passenger-cars");
   const prototypes = new Map<string, any>(catalog.prototypes.map((p: any) => [p.id, p]));
-  assert.equal(prototypes.size, 314);
+  assert.equal(prototypes.size, 322);
   for (const p of prototypes.values()) {
     assert.ok(catalog.sources[p.src], p.id);
     // No documented length: the drawing says so instead of showing a guess as a fact
@@ -4094,9 +4094,10 @@ test("DQ-45: sets of Fleischmann N, Roco H0 and Piko N name the type of every ca
   }
 
   // Wrong links of earlier packages: narrow gauge, two-axle, old four-axle and centre-door coaches
-  assert.deepEqual(refs("h0-roco", "6240007"), [undefined, undefined, undefined]);
+  // (DQ-50 found the right types of the narrow gauge and the ČSD coaches)
+  for (const r of refs("h0-roco", "6240007")) assert.doesNotMatch(r, /^schlieren/);
   assert.equal(refs("h0-roco", "6200050")[3], undefined);
-  assert.deepEqual(refs("h0-roco", "6200037"), [undefined, undefined]);
+  assert.deepEqual(refs("h0-roco", "6200037"), ["c4i-30", "c4i-30"]);
   for (const n of ["6200108", "6200109", "6200110"]) {
     const a = catalogs.get("h0-roco").get(n);
     assert.equal((a.units?.[0] ?? a).prototypeRef, undefined, n);
@@ -4259,6 +4260,47 @@ test("DQ-49: Fleischmann N coaches follow the captions printed below the picture
     "6260099", "813908", "805304"]) assert.deepEqual(refs(n), [undefined], n);
   for (const n of ["6260004", "6260006", "6260019", "6260054", "6260104", "6260115", "881901", "881903", "881910", "881912"])
     assert.ok(refs(n).includes(undefined), n);
+});
+
+test("DQ-50: Roco H0 coaches are linked only where body and source name one type", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const articles = new Map<string, any>(read("vehicles", "h0-roco").articles.map((a: any) => [a.article, a]));
+  const refs = (n: string) => (articles.get(n).units ?? [articles.get(n)]).map((u: any) => u.prototypeRef?.split(":")[1]);
+  const coaches = new Map<string, any>(read("prototypes", "passenger-cars").prototypes.map((p: any) => [p.code, p]));
+
+  // Control cars are a type of their own, the intermediate car no longer carries their name
+  for (const n of ["6210193", "6210087", "74047", "6200200"]) assert.equal(refs(n)[0], "bmpz-s", n);
+  assert.equal(coaches.get("bmpz-l").aliases.includes("Bmpz-s"), false);
+  // Every trailer sold with the railcar M 152.0 / 810 is linked, and the single one too
+  for (const a of articles.values())
+    (a.units ?? []).forEach((u: any, i: number) => {
+      if (a.units[0].prototypeRef === "rail-plus:csd-m152-0" && u.name === "Beiwagen") assert.equal(refs(a.article)[i], "btax-780", a.id);
+    });
+  assert.deepEqual(refs("74242"), ["btax-780"]);
+  assert.equal(coaches.get("btax-780").lengthMm, 13970);
+  // Height and wheelbase as in the source, which gives no width
+  const m152 = read("prototypes", "rail-plus").prototypes.find((p: any) => p.code === "csd-m152-0").appearance;
+  for (const x of [m152, coaches.get("btax-780").appearance]) {
+    assert.deepEqual([x.heightMm, x.widthMm], [3500, undefined]);
+    assert.ok(Math.abs((x.wheels[1].pos - x.wheels[0].pos) * 13970 - 8000) < 5);
+  }
+  // 949 mm fit three coaches of 241 mm and the short van of 19,680 mm, not the express van
+  assert.deepEqual(refs("6200056"), ["pw4i-31", "c4i-30", "c4i-30", "c4i-30"]);
+  assert.equal(coaches.get("pw4i-31").lengthMm, 19680);
+  // 118 mm is the freight train van Pwgs 41, 137 mm the van rebuilt with the ribbed body
+  for (const n of ["74220", "74221", "74225", "6200101"]) assert.deepEqual(refs(n), ["pwgs-41"], n);
+  assert.deepEqual(["6200050", "6200316", "6600434"].map(n => refs(n)[0]), ["pwgs-41", "diho", "diho"]);
+  // Narrow gauge: 760 mm, no length without a source
+  for (const c of ["bi-s", "b4ip-s", "ab4ip-s", "bd4ip-s"])
+    assert.deepEqual([coaches.get(c).gaugeMm, coaches.get(c).lengthMm], [760, undefined], c);
+  assert.deepEqual(refs("6240007"), ["b4ip-s", "ab4ip-s", "b4ip-s"]);
+  assert.deepEqual(refs("6240006"), ["b4ip-s", "b4ip-s", "bd4ip-s"]);
+
+  // Several types fit, or there is no independent source: the link stays open
+  for (const n of ["6200092", "6200108", "6200125", "6200279", "6200285", "6200328", "6210307", "6600417"])
+    assert.deepEqual(refs(n), [undefined], n);
+  for (const n of ["74011", "74193", "6200036", "6200055", "6200112", "6200132", "6200292"]) assert.ok(refs(n).includes(undefined), n);
 });
 
 test("Fleischmann N function keys: switching direction and roles", () => {

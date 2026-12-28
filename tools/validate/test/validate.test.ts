@@ -5073,3 +5073,31 @@ test("DQ-60: TILLIG TT/H0/H0m/H0e catalogs and five new prototypes validate clea
   }
   assert.ok(totalLinked >= 330, `totalLinked=${totalLinked}`);
 });
+
+test("DQ-61a: alias-aware locomotive and railcar linking across new catalogs keeps <3% length tolerance", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  const targets: [string, number, number][] = [
+    ["tt-tillig", 120, 520],
+    ["h0-esu", 87, 85],
+    ["h0-fleischmann", 87, 145],
+  ];
+  for (const [name, denom, minLinked] of targets) {
+    const doc = read("vehicles", name);
+    let linked = 0;
+    for (const a of doc.articles) {
+      for (const u of a.units) {
+        if (!u.prototypeRef) continue;
+        linked++;
+        const p = prototypes.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+        if (p.lengthMm && u.lengthMm) {
+          assert.ok(Math.abs(u.lengthMm * denom / p.lengthMm - 1) < 0.03, `${a.id} ${u.lengthMm} / ${p.id}`);
+        }
+      }
+    }
+    assert.ok(linked >= minLinked, `${name}: linked=${linked} < ${minLinked}`);
+  }
+});

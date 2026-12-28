@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 28.12.2026
 
+**[DQ-56b](DQ-56.md#dq-56b--fleischmann-h0-h0-fleischmann--h0-fleischmann-ac) abgeschlossen.** Fleischmann H0 aufgenommen (`h0-fleischmann`: 785 Artikel DC, 137 verknüpft, 38 Funktionstabellen; `h0-fleischmann-ac`: 41 Artikel AC, 34 verknüpft, 17 Funktionstabellen; 232 ohne Länge ausgelassen); sechs neue Vorbilder angelegt (`br-43`, `pr-s-6`, `pr-p-6`, `pr-t-10`, `bay-d-vi`, `br-407`).
+
 **[DQ-58b](DQ-58.md#dq-58b--busch-h0f-tt--train-line-45-spur-g) abgeschlossen.** Busch (`h0f-busch`: 55 Artikel, 5 verknüpft; `tt-busch`: 36 Artikel, 28 verknüpft) und Train Line 45 (`g-train-line-45`: 81 Artikel, 16 verknüpft, 14 ZIMO-Funktionstabellen) aufgenommen; sieben neue Vorbilder angelegt (`lkm-ns-2f`, `bba-b-360`, `nwe-99-590`, `nwe-99-610`, `ghe-t1`, `rhb-gmf-4-4`, `rhb-tmf-2-2`).
 
 **[DQ-57c](DQ-57.md#dq-57c--roco-spur-tt) abgeschlossen.** Roco Spur TT aufgenommen (erster TT-Fahrzeugkatalog): 532 Artikel im neuen Katalog `tt-roco` (`2L-DC`, 1:120, 12 mm), 525 mit Vorbild, sieben neue Vorbilder angelegt (`e-42`, `br-114-dr`, `br-241`, `cz-loko-753-6`, `c4i-35a`, `bc4i-35a`, `csd-ds-k`), bestehende Vorbilder gezielt erweitert, 113 Funktionstabellen, sieben Artikel offen, 14 Startsets ohne Länge nicht übernommen.

@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-56b · 28.12.2026
+
+[Fleischmann H0](DQ-56.md#dq-56b--fleischmann-h0-h0-fleischmann--h0-fleischmann-ac). Zwei neue Kataloge: `h0-fleischmann` (`2L-DC`, 785 Artikel, 137 verknüpft, 38 Funktionstabellen) und `h0-fleischmann-ac` (`3L-AC`, 41 Artikel, 34 verknüpft, 17 Funktionstabellen); 232 ohne Länge ausgelassen. Sechs neue Vorbilder angelegt (`br-43`, `pr-s-6`, `pr-p-6`, `pr-t-10`, `bay-d-vi`, `br-407`). 13.594 Artikel, 11.583 mit Verweis, 1.304 Vorbilder.
+
 ## DQ-58b · 28.12.2026
 
 [Busch (H0f, TT) & Train Line 45 (Spur G)](DQ-58.md#dq-58b--busch-h0f-tt--train-line-45-spur-g). Drei neue Kataloge: `h0f-busch` (55 Artikel, 5 verknüpft), `tt-busch` (36 Artikel, 28 verknüpft) und `g-train-line-45` (81 Artikel, 16 verknüpft, 14 ZIMO-Funktionstabellen). Sieben neue Vorbilder angelegt (`lkm-ns-2f`, `bba-b-360`, `nwe-99-590`, `nwe-99-610`, `ghe-t1`, `rhb-gmf-4-4`, `rhb-tmf-2-2`). 12.768 Artikel, 11.412 mit Verweis, 1.298 Vorbilder.

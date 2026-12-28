@@ -1,0 +1,2872 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.28.1",
+  "kind": "vehicle-catalog",
+  "id": "h0-fleischmann-ac",
+  "name": "H0 – Fleischmann Fahrzeuge (AC)",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Fleischmann",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "3L-AC",
+  "note": "Dreileiter-Wechselstrom auf 16,5 mm Regelspurgleis (H0, 1:87). 41 Artikel (34 mit Vorbildverweis, 17 geprüfte Funktionstabellen) aus dem abgeschlossenen Herstellerarchiv Fleischmann_2026-12-27 (Abruf 27./28.12.2026). Ohne Preise (CC0-1.0).",
+  "defaults": {
+    "coupler": "NEM 362"
+  },
+  "sources": {
+    "fleischmann-h0-archiv-2026-12-27": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Fleischmann Produktdatenbank, Artikeldatenblätter & Funktionsblätter (Spur H0)",
+      "maker": "Fleischmann",
+      "date": "2026-12-27",
+      "url": "https://www.fleischmann.de/fde/produkte.html"
+    }
+  },
+  "articles": [
+    {
+      "id": "h0-fleischmann-ac:390071",
+      "article": "390071",
+      "name": "Elektrische Lokomotive E 69 05, DB",
+      "ean": "4005575185066",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Elektrische Lokomotive E 69 05, DB",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "prototypeRef": "de-rail:e-69-05",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 100,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Pfiff kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Lokpfeife (Strecke) Pfiff lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Luftpresser Kompressorgeräusch ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 5,
+                "label": "Innenbeleuchtung Führerstandsbeleuchtung ein/aus (nicht bei allen Modellen verfügbar)",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Kupplung vorne (1) Geräusche beim Kuppeln*, vordere digitale Kupplung öffnet (Nachrüstoption)",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Kupplung hinten (2) Geräusche beim Kuppeln*, hintere digitale Kupplung öffnet (Nachrüstoption)",
+                "role": "OTHER"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang (halbe Geschwindigkeit) ein/aus",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Rangierlicht Spitzenbeleuchtung weiß, leuchtet beidseitig permanent ein/aus",
+                "role": "SHUNTING_LIGHT"
+              },
+              {
+                "key": 11,
+                "label": "Spitzenbeleuchtung wagenseitige Lichtabschaltung hinten (2) ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Spitzenbeleuchtung wagenseitige Lichtabschaltung vorne (1) ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Tür Tür schliessen",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 15,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 16,
+                "label": "Sandkasten Sanden ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 17,
+                "label": "Anfahrpfiff Anfahrpfiff",
+                "role": "OTHER"
+              },
+              {
+                "key": 18,
+                "label": "Akustisches Signal Glocke ein/aus",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true,
+            "technology": "LED"
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/390071-elektrische-lokomotive-e-69-05-db.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:390072",
+      "article": "390072",
+      "name": "Elektrolokomotive E 69 05, DRB",
+      "ean": "4005575186117",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Elektrolokomotive E 69 05, DRB",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "railways": [
+            "DRB"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 100,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Pfiff kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Lokpfeife (Strecke) Pfiff lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Luftpresser Kompressorgeräusch ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 5,
+                "label": "Innenbeleuchtung Führerstandsbeleuchtung ein/aus (nicht bei allen Modellen verfügbar)",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Kupplung vorne (1) Geräusche beim Kuppeln*, vordere digitale Kupplung öffnet (Nachrüstoption)",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Kupplung hinten (2) Geräusche beim Kuppeln*, hintere digitale Kupplung öffnet (Nachrüstoption)",
+                "role": "OTHER"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang (halbe Geschwindigkeit) ein/aus",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Rangierlicht Spitzenbeleuchtung weiß, leuchtet beidseitig permanent ein/aus",
+                "role": "SHUNTING_LIGHT"
+              },
+              {
+                "key": 11,
+                "label": "Spitzenbeleuchtung wagenseitige Lichtabschaltung hinten (2) ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Spitzenbeleuchtung wagenseitige Lichtabschaltung vorne (1) ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Tür Tür schliessen",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 15,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 16,
+                "label": "Sandkasten Sanden ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 17,
+                "label": "Anfahrpfiff Anfahrpfiff",
+                "role": "OTHER"
+              },
+              {
+                "key": 18,
+                "label": "Akustisches Signal Glocke ein/aus",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "DUAL",
+            "directional": true,
+            "technology": "LED"
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/390072-elektrolokomotive-e-69-05-drb.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:390074",
+      "article": "390074",
+      "name": "Elektrolokomotive E 69 05, DB",
+      "ean": "4005575189231",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Elektrolokomotive E 69 05, DB",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "prototypeRef": "de-rail:e-69-05",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 100,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Pfiff kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Lokpfeife (Strecke) Pfiff lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Luftpresser Kompressorgeräusch ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 5,
+                "label": "Innenbeleuchtung Führerstandsbeleuchtung ein/aus (nicht bei allen Modellen verfügbar)",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Kupplung vorne (1) Geräusche beim Kuppeln*, vordere digitale Kupplung öffnet (Nachrüstoption)",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Kupplung hinten (2) Geräusche beim Kuppeln*, hintere digitale Kupplung öffnet (Nachrüstoption)",
+                "role": "OTHER"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang (halbe Geschwindigkeit) ein/aus",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Rangierlicht Spitzenbeleuchtung weiß, leuchtet beidseitig permanent ein/aus",
+                "role": "SHUNTING_LIGHT"
+              },
+              {
+                "key": 11,
+                "label": "Spitzenbeleuchtung wagenseitige Lichtabschaltung hinten (2) ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Spitzenbeleuchtung wagenseitige Lichtabschaltung vorne (1) ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Tür Tür schliessen",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 15,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 16,
+                "label": "Sandkasten Sanden ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 17,
+                "label": "Anfahrpfiff Anfahrpfiff",
+                "role": "OTHER"
+              },
+              {
+                "key": 18,
+                "label": "Akustisches Signal Glocke ein/aus",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "TRIPLE",
+            "directional": true,
+            "technology": "LED"
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/390074-elektrolokomotive-e-69-05-db.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:390075",
+      "article": "390075",
+      "name": "Elektrische Lokomotive 169 005-6, DB",
+      "ean": "4005575186742",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Elektrische Lokomotive 169 005-6, DB",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "prototypeRef": "de-rail:e-69-05",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 100,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Pfiff kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Lokpfeife (Strecke) Pfiff lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Luftpresser Kompressorgeräusch ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 5,
+                "label": "Innenbeleuchtung Führerstandsbeleuchtung ein/aus (nicht bei allen Modellen verfügbar)",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Kupplung vorne (1) Geräusche beim Kuppeln*, vordere digitale Kupplung öffnet (Nachrüstoption)",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Kupplung hinten (2) Geräusche beim Kuppeln*, hintere digitale Kupplung öffnet (Nachrüstoption)",
+                "role": "OTHER"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang (halbe Geschwindigkeit) ein/aus",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Rangierlicht Spitzenbeleuchtung weiß, leuchtet beidseitig permanent ein/aus",
+                "role": "SHUNTING_LIGHT"
+              },
+              {
+                "key": 11,
+                "label": "Spitzenbeleuchtung wagenseitige Lichtabschaltung hinten (2) ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Spitzenbeleuchtung wagenseitige Lichtabschaltung vorne (1) ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Tür Tür schliessen",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 15,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 16,
+                "label": "Sandkasten Sanden ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 17,
+                "label": "Anfahrpfiff Anfahrpfiff",
+                "role": "OTHER"
+              },
+              {
+                "key": 18,
+                "label": "Akustisches Signal Glocke ein/aus",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "TRIPLE",
+            "directional": true,
+            "technology": "LED"
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/390075-elektrische-lokomotive-169-005-6-db.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:390374",
+      "article": "390374",
+      "name": "Dampflokomotive 003 131-0 (BR 03.0-2), DB",
+      "ean": "4005575183581",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive 003 131-0 (BR 03.0-2), DB",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-03",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 275,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Pfiff lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Kohlenschaufeln",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 4,
+                "label": "Injektor Injektorgeräusch ein/aus",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 5,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Wasserpumpe Wasserpumpengeräusch",
+                "role": "FEED_PUMP"
+              },
+              {
+                "key": 8,
+                "label": "Durchsage Bahnhofsdurchsage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 11,
+                "label": "Sicherheitsventil Abblasen des Sicherheitsventils",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 12,
+                "label": "Zylinderhähne Zylinder ausblasen",
+                "role": "CYLINDER_BLOWDOWN"
+              },
+              {
+                "key": 13,
+                "label": "Luftpumpe Luftpumpengeräusch",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 14,
+                "label": "Kuppler Geräusche beim Kuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Anfahrpfiff Pfiff kurz",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "TRIPLE",
+            "directional": true,
+            "technology": "LED"
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/390374-dampflokomotive-003-131-0-br-030-2-db.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:391002",
+      "article": "391002",
+      "name": "Dampflokomotive der Bauart T 3 der Zeche Zollern",
+      "ean": "4005575028370",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive der Bauart T 3 der Zeche Zollern",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-89",
+          "railways": [
+            "Zeche Zollern"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 101,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "NONE",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/391002-dampflokomotive-der-bauart-t-3-der-zeche-zollern-dortmund.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:391101",
+      "article": "391101",
+      "name": "Dampflok BR 89.70, DB",
+      "ean": "4005575110662",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflok BR 89.70, DB",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-89",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 101,
+          "digital": {
+            "decoder": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/391101-dampflok-br-8970-db.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:391102",
+      "article": "391102",
+      "name": "Sonderserie: Personenzug \"Berliner Wannseebahn\" der",
+      "ean": "4005575042826",
+      "setLengthMm": 545,
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "Sonderserie: Personenzug \"Berliner Wannseebahn\" der",
+          "traction": "NONE",
+          "category": "BOX",
+          "railways": [
+            "K.P.E.V."
+          ],
+          "eras": [
+            "I"
+          ]
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/sets/zugsets/391102-sonderserie-personenzug-%22berliner-wannseebahn%22-der-kpev.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:391372",
+      "article": "391372",
+      "name": "Dampflokomotive S 6, K.P.E.V",
+      "ean": "4005575183420",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive S 6, K.P.E.V",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:pr-s-6",
+          "railways": [
+            "K.P.E.V."
+          ],
+          "eras": [
+            "I"
+          ],
+          "lengthMm": 211,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Pfiff lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Lokpfeife (Strecke) Pfiff kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Injektor Injektorgeräusch ein/aus",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 5,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Wasserpumpe Wasserpumpengeräusch",
+                "role": "FEED_PUMP"
+              },
+              {
+                "key": 8,
+                "label": "Durchsage Bahnhofsdurchsage (deutsch)",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang (halbe Geschwindigkeit) ein/aus",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 11,
+                "label": "Sicherheitsventil Abblasen des Sicherheitsventils",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 12,
+                "label": "Luftpumpe Luftpumpengeräusch",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 13,
+                "label": "Kohleschaufeln Kohleschaufeln ein/aus",
+                "role": "COAL_SHOVELING"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "DUAL",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/391372-dampflokomotive-s-6-kpev.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:391571",
+      "article": "391571",
+      "name": "Einmalserie: \"Preußischer Personenzug\", K.P.E.V",
+      "ean": "4005575181952",
+      "setLengthMm": 930,
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "Einmalserie: \"Preußischer Personenzug\", K.P.E.V",
+          "traction": "NONE",
+          "category": "BOX",
+          "railways": [
+            "K.P.E.V."
+          ],
+          "eras": [
+            "I"
+          ]
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/sets/zugsets/391571-einmalserie-%22preussischer-personenzug%22-kpev.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:391771",
+      "article": "391771",
+      "name": "Reisezug der \"Gruppenverwaltung Bayern\" mit Lok der BR",
+      "ean": "4005575187381",
+      "setLengthMm": 838,
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "Reisezug der \"Gruppenverwaltung Bayern\" mit Lok der BR",
+          "traction": "NONE",
+          "category": "PASSENGER",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ]
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/sets/zugsets/391771-reisezug-der-%22gruppenverwaltung-bayern%22-mit-lok-der-br-ep-5-drg.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:391773",
+      "article": "391773",
+      "name": "Dampflokomotive Bauart S 10.1, K.P.E.V",
+      "ean": "4005575189248",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive Bauart S 10.1, K.P.E.V",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-17-10",
+          "railways": [
+            "K.P.E.V."
+          ],
+          "eras": [
+            "I"
+          ],
+          "lengthMm": 241,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          },
+          "lighting": {
+            "headlights": "DUAL",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/391773-dampflokomotive-bauart-s-101-kpev.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:391775",
+      "article": "391775",
+      "name": "Dampflokomotive BR 17.10-12 (pr. S 10.1) der DB",
+      "ean": "4005575042796",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive BR 17.10-12 (pr. S 10.1) der DB",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-17-10",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 241,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/391775-dampflokomotive-br-1710-12-pr-s-101-der-db.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:391801",
+      "article": "391801",
+      "name": "Elektrolokomotive 119 011, DB",
+      "ean": "4005575184427",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Elektrolokomotive 119 011, DB",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "prototypeRef": "de-rail:e-19-1",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 195,
+          "digital": {
+            "decoder": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          },
+          "lighting": {
+            "headlights": "TRIPLE",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/391801-elektrolokomotive-119-011-db.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:391872",
+      "article": "391872",
+      "name": "Dampflokomotive BR 18.6, DB",
+      "ean": "4005575113670",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive BR 18.6, DB",
+          "traction": "STEAM",
+          "powered": true,
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 246,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          },
+          "lighting": {
+            "headlights": "TRIPLE",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/391872-dampflokomotive-br-186-db.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:391903",
+      "article": "391903",
+      "name": "Elektrolokomotive E 19 12, DB",
+      "ean": "4005575107778",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Elektrolokomotive E 19 12, DB",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "prototypeRef": "de-rail:e-19-1",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 195,
+          "digital": {
+            "decoder": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          },
+          "lighting": {
+            "headlights": "TRIPLE",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/391903-elektrolokomotive-e-19-12-db.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:391972",
+      "article": "391972",
+      "name": "Jubiläumsartikel: Dampflokomotive Gattung S 3/6 der DRG",
+      "ean": "4005575036115",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Jubiläumsartikel: Dampflokomotive Gattung S 3/6 der DRG",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-18",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 246,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/391972-jubilaumsartikel-dampflokomotive-gattung-s-36-der-drg.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:391973",
+      "article": "391973",
+      "name": "Dampflokomotive 18 486, DRG",
+      "ean": "4005575107716",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive 18 486, DRG",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-18",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 246,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/391973-dampflokomotive-18-486-drg.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:392173",
+      "article": "392173",
+      "name": "Dieseltriebzug LINT 41, HLB",
+      "ean": "4005575188302",
+      "units": [
+        {
+          "kind": "RAILCAR",
+          "name": "Dieseltriebzug LINT 41, HLB",
+          "traction": "DIESEL",
+          "powered": true,
+          "prototypeRef": "de-rail:lint-41",
+          "railways": [
+            "HLB"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 481,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          },
+          "lighting": {
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true,
+            "technology": "LED"
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/triebzuge/392173-dieseltriebzug-lint-41-hlb.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:393203",
+      "article": "393203",
+      "name": "Dampflokomotive T 9.3 der Königlich Württembergischen",
+      "ean": "4005575028387",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive T 9.3 der Königlich Württembergischen",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-91-3",
+          "railways": [
+            "K.W.St.E."
+          ],
+          "eras": [
+            "I"
+          ],
+          "lengthMm": 123,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "NONE",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/393203-dampflokomotive-t-93-der-koniglich-wurttembergischen-staats-eisenbahnen.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:393210",
+      "article": "393210",
+      "name": "Dampflokomotive BR 91.3-18, DB",
+      "ean": "4005575183086",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive BR 91.3-18, DB",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-91-3",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 123,
+          "digital": {
+            "decoder": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          },
+          "lighting": {
+            "headlights": "DUAL",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/393210-dampflokomotive-br-913-18-db.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:393771",
+      "article": "393771",
+      "name": "Dampflokomotive der Gattung P 6 der K.P.E.V",
+      "ean": "4005575031844",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive der Gattung P 6 der K.P.E.V",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:pr-p-6",
+          "railways": [
+            "K.P.E.V."
+          ],
+          "eras": [
+            "I"
+          ],
+          "lengthMm": 202,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/393771-dampflokomotive-der-gattung-p-6-der-kpev.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:393774",
+      "article": "393774",
+      "name": "Dampflokomotive BR 37.0-1 (pr. P 6) der DRG",
+      "ean": "4005575101059",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive BR 37.0-1 (pr. P 6) der DRG",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:pr-p-6",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 202,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Pfiff lang, kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Innenbeleuchtung Führerstandsbeleuchtung ein/aus",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Injektor Injektorgeräusch ein/aus",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 5,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Wasserpumpe Wasserpumpengeräusch",
+                "role": "FEED_PUMP"
+              },
+              {
+                "key": 8,
+                "label": "Durchsage Bahnhofsdurchsage (deutsch)",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang ein/aus",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 11,
+                "label": "Sicherheitsventil Abblasen des Sicherheitsventils",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 12,
+                "label": "Dampfgenerator Dampfgenerator an/aus (nur bei eingebautem Dampfgenerator)",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Luftpumpe Luftpumpengeräusch",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 14,
+                "label": "Durchsage Durchsage (polnisch)",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 15,
+                "label": "Anfahrpfiff Anfahrpfiff",
+                "role": "OTHER"
+              },
+              {
+                "key": 16,
+                "label": "Durchsage Durchsage (französisch)",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 17,
+                "label": "Kohleschaufeln Kohleschaufeln",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 18,
+                "label": "Lichtmaschine Lichtmaschine ein/aus",
+                "role": "GENERATOR_SOUND"
+              },
+              {
+                "key": 19,
+                "label": "Zylinderhähne Zylinder ausblasen",
+                "role": "CYLINDER_BLOWDOWN"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/393774-dampflokomotive-br-370-1-pr-p-6-der-drg.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:393875",
+      "article": "393875",
+      "name": "Dampflokomotive BR 39.0-2, DB",
+      "ean": "4005575188241",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive BR 39.0-2, DB",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-39",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 264,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Pfiff lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Kohlenschaufeln Kohlenschaufeln ein/aus",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 4,
+                "label": "Injektor Injektorgeräusch ein/aus",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 5,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Wasserpumpe Wasserpumpengeräusch",
+                "role": "FEED_PUMP"
+              },
+              {
+                "key": 8,
+                "label": "Durchsage Bahnhofsdurchsage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang ein/aus",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 11,
+                "label": "Sicherheitsventil Abblasen des Sicherheitsventils",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 12,
+                "label": "Zylinderhähne Zylinder ausblasen",
+                "role": "CYLINDER_BLOWDOWN"
+              },
+              {
+                "key": 13,
+                "label": "Luftpumpe Luftpumpengeräusch, langsam",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 14,
+                "label": "Kuppler Geräusche beim Kuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Anfahrpfiff Anfahrpfiff",
+                "role": "OTHER"
+              },
+              {
+                "key": 16,
+                "label": "Sanddom Sanden",
+                "role": "OTHER"
+              },
+              {
+                "key": 17,
+                "label": "Luftpumpe Luftpumpengeräusch, schnell (bei leerem Luftkessel)",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 18,
+                "label": "Lichtmaschine Lichtmaschine ein/aus",
+                "role": "GENERATOR_SOUND"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "DUAL",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/393875-dampflokomotive-br-390-2-db.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:394071",
+      "article": "394071",
+      "name": "Diesellokomotive BR 215, DB",
+      "ean": "4005575184861",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Diesellokomotive BR 215, DB",
+          "traction": "DIESEL",
+          "powered": true,
+          "prototypeRef": "de-rail:br-215",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "IV"
+          ],
+          "lengthMm": 188.5,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Horn hoch",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Lokpfeife (Strecke) Horn tief-hoch",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Luftpresser Luftpressergeräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 5,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Kuppler Geräusche beim Kuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Durchsage Bahnhofsdurchsage (deutsch)",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang (Lok fährt mit \"halber\" Geschwindigkeit)",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Licht Spitzenbeleuchtung Führerstandseite 2",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Licht Spitzenbeleuchtung Führerstandseite 1",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Lokpfeife Horn hoch-kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 13,
+                "label": "Tür Türen schliessen",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 15,
+                "label": "Sicherheitsventil Abblasen des Überdruckventils",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 16,
+                "label": "Luftkessel Luft ablassen",
+                "role": "OTHER"
+              },
+              {
+                "key": 17,
+                "label": "Allgemeines Geräusch Abfahrtssequenz",
+                "role": "OTHER"
+              },
+              {
+                "key": 18,
+                "label": "Lokpfeife Anfahrpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 19,
+                "label": "Lokpfeife Horn tief-hoch",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 20,
+                "label": "Lokpfeife Horn tief-kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 21,
+                "label": "Lokpfeife Horn hoch-kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 22,
+                "label": "Lokpfeife Horn tief-kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 23,
+                "label": "Lokpfeife Horn hoch-lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 24,
+                "label": "Lokpfeife Horn tief-lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 25,
+                "label": "Rangierlicht Spitzenbeleuchtung weiß, leuchtet beidseitig permanent",
+                "role": "SHUNTING_LIGHT"
+              },
+              {
+                "key": 26,
+                "label": "Parklicht Spitzenbeleuchtung rot, leuchtet beidseitig permanent",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/diesellokomotiven/394071-diesellokomotive-br-215-db.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:394072",
+      "article": "394072",
+      "name": "Diesellokomotive BR 225, DB AG",
+      "ean": "4005575185899",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Diesellokomotive BR 225, DB AG",
+          "traction": "DIESEL",
+          "powered": true,
+          "prototypeRef": "de-rail:br-225",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 188.5,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Horn hoch",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Lokpfeife (Strecke) Horn tief",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Luftpresser Luftpressergeräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 5,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Kuppler Geräusche beim Kuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Durchsage Bahnhofsdurchsage (deutsch)",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang (Lok fährt mit \"halber\" Geschwindigkeit)",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Licht Spitzenbeleuchtung Führerstandseite 2",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Licht Spitzenbeleuchtung Führerstandseite 1",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Lokpfeife Horn hoch-kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 13,
+                "label": "Tür Türen schliessen",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 15,
+                "label": "Sicherheitsventil Abblasen des Überdruckventils",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 16,
+                "label": "Luftkessel Luft ablassen",
+                "role": "OTHER"
+              },
+              {
+                "key": 17,
+                "label": "Beim Fahren Kurvenquietschen",
+                "role": "OTHER"
+              },
+              {
+                "key": 18,
+                "label": "Rangierlicht Spitzenbeleuchtung weiß, leuchtet beidseitig permanent",
+                "role": "SHUNTING_LIGHT"
+              },
+              {
+                "key": 19,
+                "label": "Parklicht Spitzenbeleuchtung rot, leuchtet beidseitig permanent",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/diesellokomotiven/394072-diesellokomotive-br-225-db-ag.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:394074",
+      "article": "394074",
+      "name": "Diesellokomotive BR 225, DB AG",
+      "ean": "4005575188272",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Diesellokomotive BR 225, DB AG",
+          "traction": "DIESEL",
+          "powered": true,
+          "prototypeRef": "de-rail:br-225",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 188.5,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Horn hoch",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Lokpfeife (Strecke) Horn tief",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Luftpresser Luftpressergeräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 5,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Kuppler Geräusche beim Kuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Durchsage Bahnhofsdurchsage (deutsch)",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang (Lok fährt mit \"halber\" Geschwindigkeit)",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Licht Spitzenbeleuchtung Führerstandseite 2",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Licht Spitzenbeleuchtung Führerstandseite 1",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Lokpfeife Horn hoch-kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 13,
+                "label": "Tür Türen schliessen",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 15,
+                "label": "Sicherheitsventil Abblasen des Überdruckventils",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 16,
+                "label": "Luftkessel Luft ablassen",
+                "role": "OTHER"
+              },
+              {
+                "key": 17,
+                "label": "Beim Fahren Kurvenquietschen",
+                "role": "OTHER"
+              },
+              {
+                "key": 18,
+                "label": "Rangierlicht Spitzenbeleuchtung weiß, leuchtet beidseitig permanent",
+                "role": "SHUNTING_LIGHT"
+              },
+              {
+                "key": 19,
+                "label": "Parklicht Spitzenbeleuchtung rot, leuchtet beidseitig permanent",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/diesellokomotiven/394074-diesellokomotive-br-225-db-ag.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:394075",
+      "article": "394075",
+      "name": "Diesellokomotive BR 215, DB AG",
+      "ean": "4005575188463",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Diesellokomotive BR 215, DB AG",
+          "traction": "DIESEL",
+          "powered": true,
+          "prototypeRef": "de-rail:br-215",
+          "railways": [
+            "DB AG"
+          ],
+          "eras": [
+            "V"
+          ],
+          "lengthMm": 188.5,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Horn hoch",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Lokpfeife (Strecke) Horn tief",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Luftpresser Luftpressergeräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 5,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Kuppler Geräusche beim Kuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Durchsage Bahnhofsdurchsage (deutsch)",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang (Lok fährt mit \"halber\" Geschwindigkeit)",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Licht Spitzenbeleuchtung Führerstandseite 2",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Licht Spitzenbeleuchtung Führerstandseite 1",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Lokpfeife Horn hoch-kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 13,
+                "label": "Tür Türen schliessen",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 15,
+                "label": "Sicherheitsventil Abblasen des Überdruckventils",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 16,
+                "label": "Luftkessel Luft ablassen",
+                "role": "OTHER"
+              },
+              {
+                "key": 17,
+                "label": "Beim Fahren Kurvenquietschen",
+                "role": "OTHER"
+              },
+              {
+                "key": 18,
+                "label": "Rangierlicht Spitzenbeleuchtung weiß, leuchtet beidseitig permanent",
+                "role": "SHUNTING_LIGHT"
+              },
+              {
+                "key": 19,
+                "label": "Parklicht Spitzenbeleuchtung rot, leuchtet beidseitig permanent",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/diesellokomotiven/394075-diesellokomotive-br-215-db-ag.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:394077",
+      "article": "394077",
+      "name": "Diesellokomotive 225 010-8, DB Bahnbaugruppe (DB AG)",
+      "ean": "4005575191326",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Diesellokomotive 225 010-8, DB Bahnbaugruppe (DB AG)",
+          "traction": "DIESEL",
+          "powered": true,
+          "railways": [
+            "DB BAHNBAU"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "lengthMm": 188.5,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Horn hoch",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Lokpfeife (Strecke) Horn tief",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Luftpresser Luftpressergeräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 5,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Kuppler Geräusche beim Kuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Durchsage Bahnhofsdurchsage (deutsch)",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang (Lok fährt mit \"halber\" Geschwindigkeit)",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Licht Spitzenbeleuchtung Führerstandseite 2",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Licht Spitzenbeleuchtung Führerstandseite 1",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Lokpfeife Horn hoch-kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 13,
+                "label": "Tür Türen schliessen",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 15,
+                "label": "Sicherheitsventil Abblasen des Überdruckventils",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 16,
+                "label": "Luftkessel Luft ablassen",
+                "role": "OTHER"
+              },
+              {
+                "key": 17,
+                "label": "Beim Fahren Kurvenquietschen",
+                "role": "OTHER"
+              },
+              {
+                "key": 18,
+                "label": "Rangierlicht Spitzenbeleuchtung weiß, leuchtet beidseitig permanent",
+                "role": "SHUNTING_LIGHT"
+              },
+              {
+                "key": 19,
+                "label": "Parklicht Spitzenbeleuchtung rot, leuchtet beidseitig permanent",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "TRIPLE",
+            "rearLights": "DUAL_RED",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/diesellokomotiven/394077-diesellokomotive-225-010-8-db-bahnbaugruppe-db-ag.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:394373",
+      "article": "394373",
+      "name": "Dampflokomotive BR 43 der DRG",
+      "ean": "4005575028394",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive BR 43 der DRG",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-43",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 263,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/394373-dampflokomotive-br-43-der-drg.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:394476",
+      "article": "394476",
+      "name": "Dampflokomotive BR 54.15-17, DRG",
+      "ean": "4005575182256",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive BR 54.15-17, DRG",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-54-15",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 201,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Pfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Kohleschaufeln Kohleschaufeln ein",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 4,
+                "label": "Injektor Injektorgeräusch ein",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 5,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Wasserpumpe Wasserpumpengeräusch",
+                "role": "FEED_PUMP"
+              },
+              {
+                "key": 8,
+                "label": "Durchsage Bahnhofsdurchsage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang ein",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 11,
+                "label": "Sicherheitsventil Abblasen des Sicherheitsventils",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 12,
+                "label": "Zylinderhähne Zylinder ausblasen",
+                "role": "CYLINDER_BLOWDOWN"
+              },
+              {
+                "key": 13,
+                "label": "Luftpumpe Luftpumpengeräusch",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 14,
+                "label": "Kuppler Geräusche beim Kuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Anfahrpfiff Anfahrpfiff",
+                "role": "OTHER"
+              },
+              {
+                "key": 16,
+                "label": "Abschlammventil Abschlammen",
+                "role": "OTHER"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "DUAL",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/394476-dampflokomotive-br-5415-17-drg.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:394502",
+      "article": "394502",
+      "name": "Elektrolokomotive Reihe Ae 3/6 der SBB",
+      "ean": "4005575036108",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Elektrolokomotive Reihe Ae 3/6 der SBB",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "prototypeRef": "ch-at-rail:ae-3-6-i",
+          "railways": [
+            "SBB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 169,
+          "digital": {
+            "decoder": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/394502-elektrolokomotive-reihe-ae-36-der-sbb.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:394601",
+      "article": "394601",
+      "name": "Dampflokomotive Serie 230 TB der \"Französischen",
+      "ean": "4005575035880",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive Serie 230 TB der \"Französischen",
+          "traction": "STEAM",
+          "powered": true,
+          "railways": [
+            "FN"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 136,
+          "digital": {
+            "decoder": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/394601-dampflokomotive-serie-230-tb-der-%22franzosischen-nordbahn%22.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:394602",
+      "article": "394602",
+      "name": "Dampflokomotive \"Nr. 7\" (ex 76 002) der Ilmebahn",
+      "ean": "4005575035897",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive \"Nr. 7\" (ex 76 002) der Ilmebahn",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:pr-t-10",
+          "railways": [
+            "Ilmebahn"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 136,
+          "digital": {
+            "decoder": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/394602-dampflokomotive-%22nr-7%22-ex-76-002-der-ilmebahn-gesellschaft.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:394673",
+      "article": "394673",
+      "name": "Dampflokomotive pr. T 10, K.P.E.V",
+      "ean": "4005575185868",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive pr. T 10, K.P.E.V",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:pr-t-10",
+          "railways": [
+            "K.P.E.V."
+          ],
+          "eras": [
+            "I"
+          ],
+          "lengthMm": 136,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Sound ein",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife (Strecke) Pfiff kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Lokpfeife Pfiff lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Injektor Injektorgeräusch ein/aus",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 5,
+                "label": "Abfahrt-Signal Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrverzögerung ein/aus F6=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 7,
+                "label": "Wasserpumpe Wasserpumpengeräusch",
+                "role": "FEED_PUMP"
+              },
+              {
+                "key": 8,
+                "label": "Durchsage Bahnhofsdurchsage (deutsch)",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Rangiergang Rangiergang ein/aus",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 10,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 11,
+                "label": "Sicherheitsventil Abblasen des Sicherheitsventils",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 12,
+                "label": "Zylinderhähne Zylinder ausblasen",
+                "role": "CYLINDER_BLOWDOWN"
+              },
+              {
+                "key": 13,
+                "label": "Luftpumpe Luftpumpengeräusch",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 14,
+                "label": "Kuppler Geräusche beim Kuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Abschlammventil Abschlammen",
+                "role": "OTHER"
+              },
+              {
+                "key": 16,
+                "label": "Kohleschaufeln Kohleschaufeln",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 17,
+                "label": "Lokpfeife Pfiff kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 18,
+                "label": "Lokpfeife (Strecke) Pfiff lang",
+                "role": "WHISTLE"
+              }
+            ]
+          },
+          "lighting": {
+            "headlights": "DUAL",
+            "directional": true
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/394673-dampflokomotive-pr-t-10-kpev.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:395501",
+      "article": "395501",
+      "name": "Dampflokomotive BR 95 der DRG",
+      "ean": "4005575017589",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive BR 95 der DRG",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-95",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 174,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "NONE",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          },
+          "lighting": {
+            "headlights": "GENERIC",
+            "technology": "LED"
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/395501-dampflokomotive-br-95-der-drg.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:398181",
+      "article": "398181",
+      "name": "INNOVATION: Dampflokomotive BR 81 der DB mit",
+      "ean": "4005575035835",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "INNOVATION: Dampflokomotive BR 81 der DB mit",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-81",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 128,
+          "digital": {
+            "decoder": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Kupplung vorne vordere digitale Kupplung öffnen/schliessen",
+                "role": "OTHER"
+              },
+              {
+                "key": 2,
+                "label": "Kupplung hinten hintere digitale Kupplung öffnen/schliessen",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Rangiergang Rangiergang ein/aus",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 4,
+                "label": "Fahrverzögerung ein/aus F4=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/398181-innovation-dampflokomotive-br-81-der-db-mit-eingebauter-digitalkupplung.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:398182",
+      "article": "398182",
+      "name": "Dampflokomotive BR 81, DRG",
+      "ean": "4005575111737",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive BR 81, DRG",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-81",
+          "railways": [
+            "DRG"
+          ],
+          "eras": [
+            "II"
+          ],
+          "lengthMm": 128,
+          "digital": {
+            "decoder": "INSTALLED",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ],
+            "functions": [
+              {
+                "key": 1,
+                "label": "Kupplung vorne vordere digitale Kupplung öffnen/schliessen",
+                "role": "OTHER"
+              },
+              {
+                "key": 2,
+                "label": "Kupplung hinten hintere digitale Kupplung öffnen/schliessen",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Rangiergang Rangiergang ein/aus",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 4,
+                "label": "Fahrverzögerung ein/aus F4=1: Ohne Anfahr- und Bremsverzögerung",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/398182-dampflokomotive-br-81-drg.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:399401",
+      "article": "399401",
+      "name": "Dampflokomotive BR 94.5-18 der RAG",
+      "ean": "4005575028400",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive BR 94.5-18 der RAG",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-94-5",
+          "railways": [
+            "RAG"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 145,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "NONE",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/399401-dampflokomotive-br-945-18-der-rag.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:399402",
+      "article": "399402",
+      "name": "Dampflokomotive BR T 16.1 der K.P.E.V",
+      "ean": "4005575028417",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive BR T 16.1 der K.P.E.V",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-94-5",
+          "railways": [
+            "K.P.E.V."
+          ],
+          "eras": [
+            "I"
+          ],
+          "lengthMm": 145,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "NONE",
+            "protocols": [
+              "DCC",
+              "mfx",
+              "MM"
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/399402-dampflokomotive-br-t-161-der-kpev.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    },
+    {
+      "id": "h0-fleischmann-ac:4055",
+      "article": "4055",
+      "name": "Dampflokomotive BR 95 der DB",
+      "ean": "4005575040556",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflokomotive BR 95 der DB",
+          "traction": "STEAM",
+          "powered": true,
+          "prototypeRef": "de-rail:br-95",
+          "railways": [
+            "DB"
+          ],
+          "eras": [
+            "III"
+          ],
+          "lengthMm": 174,
+          "digital": {
+            "decoder": "NONE",
+            "sound": "NONE"
+          }
+        }
+      ],
+      "productUrl": "https://www.fleischmann.de/fde/produkte/lokomotiven/dampflokomotiven/4055-dampflokomotive-br-95-der-db.html",
+      "src": "fleischmann-h0-archiv-2026-12-27"
+    }
+  ]
+}

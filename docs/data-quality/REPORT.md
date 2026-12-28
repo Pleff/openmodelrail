@@ -8,12 +8,14 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 
 | Gruppe | Artikel | Einheiten | Mehrteilig | Ohne Einheiten | Teilweise | Verknüpft | Ohne Ref. | Nur ungültig | Ohne Quelle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gesamt | 12768 | 18378 | 2577 | 10 | 1152 | 11412 | 1356 | 0 | 0 |
+| Gesamt | 13594 | 19204 | 2577 | 10 | 1269 | 11583 | 2011 | 0 | 0 |
 | 0-lenz | 642 | 727 | 47 | 0 | 8 | 599 | 43 | 0 | 0 |
 | 0m-bemo | 58 | 58 | 0 | 0 | 0 | 55 | 3 | 0 | 0 |
 | g-train-line-45 | 81 | 93 | 7 | 0 | 0 | 16 | 65 | 0 | 0 |
 | h0-bemo-ac | 73 | 85 | 4 | 0 | 4 | 73 | 0 | 0 | 0 |
 | h0-bemo | 73 | 85 | 4 | 0 | 4 | 73 | 0 | 0 | 0 |
+| h0-fleischmann-ac | 41 | 41 | 0 | 0 | 3 | 34 | 7 | 0 | 0 |
+| h0-fleischmann | 785 | 785 | 0 | 0 | 114 | 137 | 648 | 0 | 0 |
 | h0-maerklin | 2042 | 3727 | 602 | 0 | 336 | 1726 | 316 | 0 | 0 |
 | h0-piko-ac | 437 | 537 | 52 | 0 | 36 | 432 | 5 | 0 | 0 |
 | h0-piko | 1782 | 2129 | 235 | 0 | 109 | 1544 | 238 | 0 | 0 |
@@ -31,50 +33,50 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 | n-roco | 96 | 121 | 16 | 0 | 4 | 67 | 29 | 0 | 0 |
 | tt-busch | 36 | 36 | 0 | 0 | 0 | 28 | 8 | 0 | 0 |
 | tt-roco | 532 | 703 | 124 | 0 | 2 | 525 | 7 | 0 | 0 |
-| Lokomotiven | 6090 | 6143 | 51 | 0 | 26 | 6023 | 67 | 0 | 0 |
-| Triebwagen | 266 | 292 | 26 | 0 | 26 | 263 | 3 | 0 | 0 |
-| Triebzüge | 358 | 1089 | 311 | 0 | 274 | 356 | 2 | 0 | 0 |
-| Personenwagen | 2723 | 4390 | 816 | 9 | 390 | 2359 | 364 | 0 | 0 |
-| Güterwagen | 2900 | 5142 | 1058 | 0 | 228 | 2078 | 822 | 0 | 0 |
-| Sonderfahrzeuge | 112 | 143 | 23 | 1 | 11 | 73 | 39 | 0 | 0 |
+| Lokomotiven | 6303 | 6356 | 51 | 0 | 26 | 6189 | 114 | 0 | 0 |
+| Triebwagen | 280 | 306 | 26 | 0 | 30 | 265 | 15 | 0 | 0 |
+| Triebzüge | 363 | 1094 | 311 | 0 | 275 | 359 | 4 | 0 | 0 |
+| Personenwagen | 2923 | 4590 | 816 | 9 | 399 | 2359 | 564 | 0 | 0 |
+| Güterwagen | 3291 | 5533 | 1058 | 0 | 330 | 2078 | 1213 | 0 | 0 |
+| Sonderfahrzeuge | 115 | 146 | 23 | 1 | 12 | 73 | 42 | 0 | 0 |
 | Unbestimmt | 45 | 74 | 18 | 0 | 5 | 7 | 38 | 0 | 0 |
 | Gemischt | 274 | 1105 | 274 | 0 | 192 | 253 | 21 | 0 | 0 |
 
-Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
+Gültige Verweise: 15232. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Fahrzeugfelder
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| lengthMm | 18378 | 14374 | 4004 |
-| runningNumber | 18378 | 5270 | 13108 |
-| minRadiusMm | 18378 | 7400 | 10978 |
-| eras | 18388 | 17969 | 419 |
-| railways | 18388 | 17889 | 499 |
-| traction | 7777 | 7762 | 15 |
-| powered | 7671 | 3790 | 3881 |
-| decoder | 7447 | 7310 | 137 |
-| functions | 4990 | 2519 | 2471 |
+| lengthMm | 19204 | 15083 | 4121 |
+| runningNumber | 19204 | 5270 | 13934 |
+| minRadiusMm | 19204 | 7400 | 11804 |
+| eras | 19214 | 18786 | 428 |
+| railways | 19214 | 18650 | 564 |
+| traction | 8009 | 7994 | 15 |
+| powered | 7903 | 4022 | 3881 |
+| decoder | 7679 | 7458 | 221 |
+| functions | 5094 | 2574 | 2520 |
 | setLengthMm | 10 | 10 | 0 |
 
 ### Fehlend / anwendbar nach Artikelgruppe
 
 | Feld | Lokomotiven | Triebwagen | Triebzüge | Personenwagen | Güterwagen | Sonderfahrzeuge | Unbestimmt | Gemischt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| lengthMm | 54/6143 | 52/292 | 914/1089 | 1321/4390 | 790/5142 | 29/143 | 11/74 | 833/1105 |
-| runningNumber | 2195/6143 | 135/292 | 962/1089 | 3873/4390 | 4793/5142 | 100/143 | 74/74 | 976/1105 |
-| minRadiusMm | 1725/6143 | 136/292 | 726/1089 | 2853/4390 | 4538/5142 | 87/143 | 66/74 | 847/1105 |
-| eras | 105/6143 | 4/292 | 0/1089 | 91/4399 | 176/5142 | 7/144 | 6/74 | 30/1105 |
-| railways | 100/6143 | 3/292 | 3/1089 | 45/4399 | 237/5142 | 8/144 | 6/74 | 97/1105 |
-| traction | 0/6143 | 0/292 | 15/1089 | – | – | 0/15 | – | 0/238 |
-| powered | 2820/6143 | 129/266 | 810/998 | – | – | 3/27 | – | 119/237 |
-| decoder | 82/6135 | 2/268 | 31/398 | 1/323 | 0/6 | 1/44 | 0/8 | 20/265 |
-| functions | 2011/4048 | 62/188 | 129/234 | 173/284 | 5/6 | 20/38 | 0/8 | 71/184 |
+| lengthMm | 54/6356 | 56/306 | 915/1094 | 1330/4590 | 892/5533 | 30/146 | 11/74 | 833/1105 |
+| runningNumber | 2408/6356 | 149/306 | 967/1094 | 4073/4590 | 5184/5533 | 103/146 | 74/74 | 976/1105 |
+| minRadiusMm | 1938/6356 | 150/306 | 731/1094 | 3053/4590 | 4929/5533 | 90/146 | 66/74 | 847/1105 |
+| eras | 107/6356 | 4/306 | 0/1094 | 97/4599 | 177/5533 | 7/147 | 6/74 | 30/1105 |
+| railways | 113/6356 | 3/306 | 3/1094 | 62/4599 | 272/5533 | 8/147 | 6/74 | 97/1105 |
+| traction | 0/6356 | 0/306 | 15/1094 | – | – | 0/15 | – | 0/238 |
+| powered | 2820/6356 | 129/280 | 810/1003 | – | – | 3/27 | – | 119/237 |
+| decoder | 153/6348 | 12/282 | 34/403 | 1/323 | 0/6 | 1/44 | 0/8 | 20/265 |
+| functions | 2058/4147 | 62/191 | 131/236 | 173/284 | 5/6 | 20/38 | 0/8 | 71/184 |
 | setLengthMm | – | – | – | 0/9 | – | 0/1 | – | – |
 
 ## Digitalfunktionen
 
-42977 Funktionsbelegungen, davon 3659 mit OTHER und 0 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
+43916 Funktionsbelegungen, davon 3942 mit OTHER und 0 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
 
 | Offene Beschriftung | Anzahl |
 | --- | --- |
@@ -99,8 +101,10 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Hilfsdiesel | 30 |
 | Nummerntafelbeleuchtung | 29 |
 | Untere Spitzenlichter blinkend | 29 |
+| Anfahrpfiff Anfahrpfiff | 27 |
 | Blinklicht | 27 |
 | Kupplung | 26 |
+| Kuppler Geräusche beim Kuppeln | 24 |
 | Öl nachfüllen | 23 |
 | Geräuschfunktion | 22 |
 | Zwangsbremsung mit Ansagen | 22 |
@@ -116,6 +120,7 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Anfahrlicht | 17 |
 | Hämmern | 17 |
 | Kurvensensor aus/ein | 17 |
+| Akustisches Signal Glocke ein/aus | 16 |
 | Speed Lock Taste (Geschwindigkeit ändert sich nicht, auch wenn Drehregler betätigt wird) | 16 |
 | Umlaufbeleuchtung | 16 |
 | Parklicht | 15 |
@@ -130,25 +135,40 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Küchengeräusch | 13 |
 | Tischlampen | 13 |
 | Güterzug fährt durch | 12 |
+| Luftkessel Luft ablassen | 12 |
 | Ventil | 12 |
 | Elektrische Bremse (nur mit F1 und bei Fahrt) | 11 |
 | Elektroschweißen | 11 |
 | Leerlaufgeräusch | 11 |
+| Luftpresser Luftpressergeräusch | 11 |
 | Schleifbock | 11 |
 | Tür öffnen/schließen | 11 |
 | Umformer | 11 |
+| Abschlammventil Abschlammen | 10 |
+| Licht Spitzenbeleuchtung Führerstandseite 1 | 10 |
+| Licht Spitzenbeleuchtung Führerstandseite 2 | 10 |
 | Lichtfunktion Parkstellung | 10 |
+| Parklicht Spitzenbeleuchtung rot, leuchtet beidseitig permanent | 10 |
 | Schneedach öffnen/schließen | 10 |
 | Toilettenspülung | 10 |
+| Tür Türen schliessen | 10 |
 | Verladegeräusch | 10 |
 | Bohren | 9 |
 | Kleinumformermotor | 9 |
+| Kupplung hinten (2) Geräusche beim Kuppeln*, hintere digitale Kupplung öffnet (Nachrüstoption) | 9 |
+| Kupplung vorne (1) Geräusche beim Kuppeln*, vordere digitale Kupplung öffnet (Nachrüstoption) | 9 |
 | Lokfahrt-Taste für Lok-Einzelfahrt (mit F1 und in Fahrt) | 9 |
+| Luftpresser Kompressorgeräusch ein/aus | 9 |
 | Marslight | 9 |
 | Notventil | 9 |
 | Ölbrenner | 9 |
+| Sandkasten Sanden ein/aus | 9 |
+| Spitzenbeleuchtung wagenseitige Lichtabschaltung hinten (2) ein/aus | 9 |
+| Spitzenbeleuchtung wagenseitige Lichtabschaltung vorne (1) ein/aus | 9 |
 | Spurkranzschmierung (mit F1 und in Fahrt) | 9 |
+| Tür Tür schliessen | 9 |
 | Winkelschleifer | 9 |
+| Beim Fahren Kurvenquietschen | 8 |
 | Betriebstest | 8 |
 | E-Gitarre | 8 |
 | Kranausleger drehen | 8 |
@@ -200,6 +220,7 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Zwangsbremsung mit Ansagen auslösen/aufheben (nur mit F1 in Fahrt) | 6 |
 | Ankuppeln mit Rangieranweisung | 5 |
 | Bezahlen | 5 |
+| Dampfgenerator Dampfgenerator an/aus (nur bei eingebautem Dampfgenerator) | 5 |
 | Dampfmaschine | 5 |
 | Drahtbürste | 5 |
 | Elektrische Bremse mit Schaltwerkabschaltung | 5 |
@@ -219,6 +240,7 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Umschalten auf zweites Sound-Set für Alleinfahrt (nur wenn F1 ein) | 5 |
 | Zylinder wärmen | 5 |
 | Anfahrgeräusch | 4 |
+| Antrieb Wendegetriebe | 4 |
 | Arbeitsbühne 90° nach links drehen | 4 |
 | Arbeitsbühne 90° nach rechts drehen | 4 |
 | Arbeitsbühne einrichten | 4 |
@@ -226,11 +248,13 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Arbeitsbühne nach links drehen | 4 |
 | Arbeitsbühne nach rechts drehen | 4 |
 | Arbeitsbühne senken | 4 |
+| Bremse Bremsen quietschen | 4 |
 | Drittes Spitzenlicht rot blinkend | 4 |
 | Fangesang | 4 |
 | Geschwindigkeit halten | 4 |
 | Guten Appetit | 4 |
 | Güterzug fährt ein | 4 |
+| Im Führerstand Aufrüsten (ein), Abrüsten (aus) | 4 |
 | Kettenzug | 4 |
 | Konzertgeräusch | 4 |
 | Kranrückführung in Nullstellung | 4 |
@@ -240,6 +264,7 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Magnetschienenbremse | 4 |
 | Markierungslicht hinten | 4 |
 | Nothalt (Lok hält automatisch, nur mit F1) | 4 |
+| Sanddom Sanden | 4 |
 | Servicefunktion | 4 |
 | Sound für Lokfahrt | 4 |
 | Umschalten auf zweites Sound-Set für Verzögerung (nur wenn F1 ein) | 4 |
@@ -250,6 +275,8 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Zweiten Motor starten (mit F1) | 4 |
 | Abfahrsummer | 3 |
 | Alternativer Motorsound für Lokfahrt | 3 |
+| Anfahrpfiff | 3 |
+| Anfahrpfiff Pfiff kurz | 3 |
 | Aufbau wenden | 3 |
 | Dampfströmen Fahrt | 3 |
 | Deaktivierung der Anfahr- und Bremsverzögerung (CV3 und CV4) | 3 |
@@ -269,7 +296,10 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Kohlenladung heben und senken | 3 |
 | Kran linksherum drehen | 3 |
 | Kran rechtsherum drehen | 3 |
+| Kuppeln | 3 |
 | Kuppeln / Entkuppeln | 3 |
+| Kupplung hinten hintere digitale Kupplung öffnet sich 0,8 sek. | 3 |
+| Kupplung vorne vordere digitale Kupplung öffnet sich 0,8 sek. | 3 |
 | Langsam bewegen | 3 |
 | Leerlauf (F1, während der Fahrt) | 3 |
 | Lüftungsgitter schließen | 3 |
@@ -291,6 +321,7 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Sound für Einzelfahrt (F1, während der Fahrt) | 3 |
 | Soundset für Lok-Einzelfahrt (mit F1 und in Fahrt) | 3 |
 | Stufenschalter | 3 |
+| Stummschaltung: Ein/aus: Alle Geräusche werden langsam aus-/eingeblendet | 3 |
 | Tanken | 3 |
 | Traktionsversuch | 3 |
 | Traktor am Bahnübergang | 3 |
@@ -308,13 +339,19 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Abkuppeln | 2 |
 | Ablaufberg | 2 |
 | Akkubetrieb | 2 |
-| Antrieb Wendegetriebe | 2 |
+| Akustisches Signal Horn, lang | 2 |
+| Akustisches Signal Hupe, kurz | 2 |
+| Allgemeines Geräusch Abfahrtssequenz | 2 |
+| Allgemeines Geräusch Am Land: Hühner | 2 |
+| Allgemeines Geräusch Situation am Bahnsteig (deutsch) | 2 |
 | Batterie ein | 2 |
+| Beim Fahren Kurvenquietschen ein/aus | 2 |
 | Beleuchtung Teufelshörner | 2 |
 | Betten machen | 2 |
 | Brandmeldewecker ein/aus | 2 |
 | Bremsdrucküberwachung | 2 |
 | Bremse beim Fahren Zugbremse bei Verzögerung (nur mit F1=ein, wenn Geschwindigkeit < 100) | 2 |
+| Bremsen Wendebremsprobe | 2 |
 | Brennergeräusch | 2 |
 | Coasting | 2 |
 | Dampfturbine | 2 |
@@ -335,18 +372,20 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Gong | 2 |
 | Heizkessel (Ton) | 2 |
 | Hilfsdiesel (Ton) | 2 |
-| Im Führerstand Aufrüsten (ein), Abrüsten (aus) | 2 |
 | Indirekte Bremse (nur mit F1) | 2 |
 | Kanonenfeuer | 2 |
 | Kellner | 2 |
 | Klassifizierungslichter Motorwagen | 2 |
 | Klassifizierungslichter Steuerwagen | 2 |
 | Kleinumformer | 2 |
+| Kupplung hinten hintere digitale Kupplung öffnen/schliessen | 2 |
+| Kupplung vorne vordere digitale Kupplung öffnen/schliessen | 2 |
 | Leerlauf (mit F1 und in Fahrt) | 2 |
 | Lichter aufblenden | 2 |
 | Lichtfunktion Halt CZ, SK | 2 |
 | Lok Fahrt | 2 |
 | Lok Fahrt* (nur wenn F1 EIN) | 2 |
+| Luftpresser Luftpressergeräusch ein | 2 |
 | Maschinenraumtüren | 2 |
 | Motorwagen: Innenlicht mit WC-Geräusch | 2 |
 | Musik anhalten | 2 |
@@ -370,6 +409,8 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Test KVB Kabine | 2 |
 | Traktor/Bahnübergang | 2 |
 | Trittstufenbeleuchtung | 2 |
+| Tür Tür auf (ein), Tür zu (aus) | 2 |
+| Tür Türsummer | 2 |
 | Türbetätigung (Ton) | 2 |
 | Türen öffnen und schließen | 2 |
 | Türenbeleuchtung gedimmt | 2 |
@@ -408,7 +449,9 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | AUX1 | 1 |
 | Baggergeräusch | 1 |
 | Baustellengeräusch | 1 |
+| Bremse Wurfhebelbremse zu (ein), Wurfhebelbremse auf (aus) | 1 |
 | Bremslichter | 1 |
+| Bremsventil Ventilgeräusch | 1 |
 | Bugklappe | 1 |
 | Drehtür | 1 |
 | Druckluft Prüfung | 1 |
@@ -436,6 +479,7 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Italienische Startsequenz (F9 vor F1) | 1 |
 | Kick the cars Effekt | 1 |
 | Klapptritt am Puffer | 1 |
+| Klimaanlage Klimaanlagengeräusch | 1 |
 | Knistern Fahrleitung | 1 |
 | Kupplung anlegen/lösen | 1 |
 | Ladegeräusch mit Panne | 1 |
@@ -444,7 +488,9 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Lok Fahrt* (nur wenn F1 eingeschalten ist) | 1 |
 | Lokbremse (nur mit F1 und bei Verzögerung) | 1 |
 | Lokeinzelfahrt: Mit Hilfe von F5 kann ein alternativer Motorsound aus- gewählt werden | 1 |
+| Luftklappe Luftklappe auf (ein), Luftklappe zu (aus) | 1 |
 | Lüftungsgitter öffnen/schließen (nur wenn F1 eingeschalten ist) Ventilation grills open/close (only if F1 is switched on) Zavírají se větrací mřížky (jen u zapnuté funkce F1) | 1 |
+| Magnetschienenbremse Wird ausgelöst und fällt herab | 1 |
 | Motoren Start Motor 2 (nur mit F1=ein) | 1 |
 | Motorraumtüren | 1 |
 | Musik (Walkürenritt) | 1 |
@@ -456,17 +502,24 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Propeller (bei Vorwärtsfahrt) | 1 |
 | PZB | 1 |
 | PZB Prüfung | 1 |
+| Sandhebel Sandhebel auf (ein), Sandhebel zu (aus) | 1 |
 | Schaffner in Bewegung | 1 |
 | Schaufelgeräusch | 1 |
+| Scheibenwischer Scheibenwischergeräusch | 1 |
 | Schlitten nach hinten | 1 |
 | Schlitten nach vorne | 1 |
 | Sektkorken | 1 |
 | Speed Lock Taste Geschwindigkeit ändert sich nicht obwohl Geschwindigkeitsregler betätigt wird | 1 |
+| Steuerung Steuerung vorwärts (ein), Steuerung rückwärts (aus) | 1 |
 | Stopfen | 1 |
 | Straßenlicht | 1 |
 | Tacho (Ton) | 1 |
 | Tierstimmen | 1 |
+| Toilette WC-Spülung | 1 |
 | Tür | 1 |
+| Tür (am Führerstand) schließt | 1 |
+| Tür (am Wagon) öffnet | 1 |
+| Tür (am Wagon) schließt | 1 |
 | Türe Tiefkühlhaus | 1 |
 | Türenschließen mit Schaffnerpfiff | 1 |
 | Umgebungsgeräusch Baustelle | 1 |
@@ -477,6 +530,7 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Ventilgeräusch | 1 |
 | Vorwahl Pantograph 1 | 1 |
 | Vorwahl Pantograph 2 | 1 |
+| Vorwärmer Vorwärmen ein/aus | 1 |
 | Wagentüren | 1 |
 | Wasserpumpengeräusch | 1 |
 | Wasserrauschen | 1 |
@@ -491,25 +545,25 @@ Gültige Verweise: 15061. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Vorbilder
 
-1298 Baureihen, davon 1 ohne Modell. Potenzielle Dublettengruppen: 0.
+1304 Baureihen, davon 2 ohne Modell. Potenzielle Dublettengruppen: 0.
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| aliases | 1298 | 1152 | 146 |
-| axleFormula | 1298 | 1298 | 0 |
-| lengthMm | 1298 | 1038 | 260 |
-| weightTonnes | 1298 | 622 | 676 |
-| vmaxKmh | 1298 | 802 | 496 |
-| builtFrom | 1298 | 1009 | 289 |
-| builtTo | 1298 | 725 | 573 |
-| eras | 1298 | 1272 | 26 |
-| railways | 1298 | 1275 | 23 |
-| silhouette | 1298 | 1298 | 0 |
-| widthMm | 1298 | 489 | 809 |
-| heightMm | 1298 | 593 | 705 |
-| powerKw | 640 | 441 | 199 |
-| traction | 640 | 640 | 0 |
-| src | 1298 | 1298 | 0 |
+| aliases | 1304 | 1158 | 146 |
+| axleFormula | 1304 | 1304 | 0 |
+| lengthMm | 1304 | 1043 | 261 |
+| weightTonnes | 1304 | 628 | 676 |
+| vmaxKmh | 1304 | 808 | 496 |
+| builtFrom | 1304 | 1015 | 289 |
+| builtTo | 1304 | 731 | 573 |
+| eras | 1304 | 1278 | 26 |
+| railways | 1304 | 1281 | 23 |
+| silhouette | 1304 | 1304 | 0 |
+| widthMm | 1304 | 493 | 811 |
+| heightMm | 1304 | 597 | 707 |
+| powerKw | 646 | 444 | 202 |
+| traction | 646 | 646 | 0 |
+| src | 1304 | 1304 | 0 |
 
 ## Prüfhinweise
 
@@ -520,7 +574,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | Vorbild | Artikel |
 | --- | --- |
 | ch-at-rail:ae-3-5 | 2 |
-| ch-at-rail:ae-3-6-i | 12 |
+| ch-at-rail:ae-3-6-i | 14 |
 | ch-at-rail:ae-3-6-ii | 2 |
 | ch-at-rail:ae-4-7 | 3 |
 | ch-at-rail:ae-6-6 | 24 |
@@ -641,6 +695,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:adler | 2 |
 | de-rail:b-vi | 7 |
 | de-rail:badischer-121a | 4 |
+| de-rail:bay-d-vi | 8 |
 | de-rail:bb-ii | 1 |
 | de-rail:bba-b-360 | 1 |
 | de-rail:br-01 | 20 |
@@ -655,7 +710,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-01-frueh | 2 |
 | de-rail:br-01-kurztender | 1 |
 | de-rail:br-01-witte | 20 |
-| de-rail:br-03 | 30 |
+| de-rail:br-03 | 44 |
 | de-rail:br-03-10-db | 7 |
 | de-rail:br-03-10-dr | 4 |
 | de-rail:br-03-10-stromlinie | 2 |
@@ -667,7 +722,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-101 | 80 |
 | de-rail:br-101-met | 7 |
 | de-rail:br-102-1 | 4 |
-| de-rail:br-103 | 32 |
+| de-rail:br-103 | 35 |
 | de-rail:br-103-222 | 1 |
 | de-rail:br-103-lang | 23 |
 | de-rail:br-108-dr | 5 |
@@ -694,16 +749,16 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-142 | 4 |
 | de-rail:br-143 | 40 |
 | de-rail:br-1440-1-breisgau | 1 |
-| de-rail:br-145 | 19 |
-| de-rail:br-146-0 | 8 |
+| de-rail:br-145 | 22 |
+| de-rail:br-146-0 | 9 |
 | de-rail:br-146-5 | 5 |
 | de-rail:br-147 | 13 |
 | de-rail:br-150 | 29 |
 | de-rail:br-151 | 36 |
 | de-rail:br-152 | 13 |
 | de-rail:br-17-0 | 3 |
-| de-rail:br-17-10 | 3 |
-| de-rail:br-18 | 13 |
+| de-rail:br-17-10 | 11 |
+| de-rail:br-18 | 17 |
 | de-rail:br-18-1 | 6 |
 | de-rail:br-18-201 | 15 |
 | de-rail:br-18-3 | 10 |
@@ -723,11 +778,11 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-203-sri | 12 |
 | de-rail:br-212 | 53 |
 | de-rail:br-213 | 9 |
-| de-rail:br-215 | 11 |
+| de-rail:br-215 | 17 |
 | de-rail:br-217 | 2 |
 | de-rail:br-217-hutzen | 8 |
 | de-rail:br-217-prototyp | 5 |
-| de-rail:br-218 | 27 |
+| de-rail:br-218 | 34 |
 | de-rail:br-218-1-ohne-hutzen | 3 |
 | de-rail:br-218-2 | 33 |
 | de-rail:br-218-2-frueh | 9 |
@@ -736,8 +791,8 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-218-4-frueh | 2 |
 | de-rail:br-218-4-mtu4000 | 2 |
 | de-rail:br-22 | 2 |
-| de-rail:br-221 | 36 |
-| de-rail:br-225 | 1 |
+| de-rail:br-221 | 37 |
+| de-rail:br-225 | 7 |
 | de-rail:br-23 | 22 |
 | de-rail:br-233 | 6 |
 | de-rail:br-234 | 9 |
@@ -747,18 +802,20 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-246 | 4 |
 | de-rail:br-250-dr | 20 |
 | de-rail:br-35-1 | 3 |
-| de-rail:br-38 | 81 |
+| de-rail:br-38 | 89 |
 | de-rail:br-38-wannentender | 1 |
-| de-rail:br-39 | 13 |
+| de-rail:br-39 | 18 |
 | de-rail:br-403-1973 | 2 |
+| de-rail:br-407 | 0 |
 | de-rail:br-408 | 12 |
-| de-rail:br-41 | 9 |
+| de-rail:br-41 | 17 |
 | de-rail:br-41-db-neubaukessel | 13 |
 | de-rail:br-41-reko | 1 |
 | de-rail:br-411 | 8 |
 | de-rail:br-42 | 12 |
 | de-rail:br-42-90 | 3 |
 | de-rail:br-420 | 10 |
+| de-rail:br-43 | 8 |
 | de-rail:br-44 | 11 |
 | de-rail:br-44-db | 15 |
 | de-rail:br-44-db-oel | 14 |
@@ -783,7 +840,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-52-gr | 4 |
 | de-rail:br-52-speichen | 3 |
 | de-rail:br-52-steifrahmentender | 3 |
-| de-rail:br-54-15 | 2 |
+| de-rail:br-54-15 | 8 |
 | de-rail:br-56-2-8 | 11 |
 | de-rail:br-58-30 | 4 |
 | de-rail:br-59 | 6 |
@@ -801,28 +858,28 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-724 | 0 |
 | de-rail:br-724-003 | 6 |
 | de-rail:br-75-4 | 4 |
-| de-rail:br-78 | 32 |
+| de-rail:br-78 | 35 |
 | de-rail:br-78-10 | 3 |
 | de-rail:br-80 | 16 |
-| de-rail:br-81 | 1 |
+| de-rail:br-81 | 6 |
 | de-rail:br-82 | 7 |
 | de-rail:br-83-10 | 3 |
 | de-rail:br-85 | 8 |
-| de-rail:br-86 | 36 |
+| de-rail:br-86 | 42 |
 | de-rail:br-86-bissel-gebremst | 5 |
 | de-rail:br-86-frueh | 8 |
 | de-rail:br-86-scheibe-hinten | 2 |
 | de-rail:br-86-scheibe-vorn | 2 |
 | de-rail:br-86-uek | 3 |
 | de-rail:br-86-windleitbleche | 3 |
-| de-rail:br-89 | 24 |
+| de-rail:br-89 | 28 |
 | de-rail:br-89-80 | 2 |
-| de-rail:br-91-3 | 20 |
+| de-rail:br-91-3 | 25 |
 | de-rail:br-92 | 10 |
 | de-rail:br-93-0 | 19 |
 | de-rail:br-94-20 | 1 |
-| de-rail:br-94-5 | 34 |
-| de-rail:br-95 | 8 |
+| de-rail:br-94-5 | 43 |
+| de-rail:br-95 | 11 |
 | de-rail:br-95-0 | 5 |
 | de-rail:br-99-73 | 7 |
 | de-rail:br-99-77 | 3 |
@@ -842,7 +899,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:e-17 | 11 |
 | de-rail:e-18 | 23 |
 | de-rail:e-19-0 | 6 |
-| de-rail:e-19-1 | 2 |
+| de-rail:e-19-1 | 8 |
 | de-rail:e-32 | 15 |
 | de-rail:e-36 | 3 |
 | de-rail:e-410 | 7 |
@@ -852,7 +909,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:e-52 | 13 |
 | de-rail:e-60 | 3 |
 | de-rail:e-69-02 | 1 |
-| de-rail:e-69-05 | 5 |
+| de-rail:e-69-05 | 16 |
 | de-rail:e-70-0 | 3 |
 | de-rail:e-70-2 | 7 |
 | de-rail:e-71-1 | 2 |
@@ -889,10 +946,13 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:koef-3 | 14 |
 | de-rail:lag-895 | 2 |
 | de-rail:lint-27 | 3 |
-| de-rail:lint-41 | 23 |
+| de-rail:lint-41 | 26 |
 | de-rail:lkm-ns-2f | 4 |
 | de-rail:nwe-99-590 | 5 |
 | de-rail:nwe-99-610 | 5 |
+| de-rail:pr-p-6 | 6 |
+| de-rail:pr-s-6 | 5 |
+| de-rail:pr-t-10 | 5 |
 | de-rail:ptl-2-2 | 10 |
 | de-rail:ptl-2-2-1911 | 1 |
 | de-rail:r-3-3 | 2 |
@@ -941,7 +1001,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:vt-75-9 | 7 |
 | de-rail:vt-88-9 | 4 |
 | de-rail:vt-92-5 | 1 |
-| de-rail:vt-95 | 18 |
+| de-rail:vt-95 | 20 |
 | de-rail:vt-98 | 37 |
 | de-rail:wr-200-b-14 | 9 |
 | de-rail:wr-360-c14 | 19 |

@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-56b · 28.12.2026
+
+Abgeschlossenes Herstellerarchiv `Fleischmann_2026-12-27` (1.058 Artikeldatenblätter und 101 Funktionsblätter Spur H0, abgerufen am 27./28.12.2026). Sechs neue Vorbilder aus Artikeln der deutschen Wikipedia in fester Version ([Tabelle](DQ-56.md#neue-vorbilder-6)).
+
 ## DQ-58b · 28.12.2026
 
 Abgeschlossene Herstellerarchive `Busch_2026-12-28` (H0f, TT) und `Train_Line_45_2026-12-28` (Spur G, inkl. ZIMO-Funktionsübersichten), abgerufen am 28.12.2026. Sieben neue Vorbilder aus Artikeln der deutschen Wikipedia in fester Version ([Tabelle](DQ-58.md#neue-vorbilder-7)).

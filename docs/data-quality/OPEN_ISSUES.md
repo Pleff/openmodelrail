@@ -1,5 +1,12 @@
 # Offene Befunde
 
+## DQ-56b
+
+[DQ-56b abgeschlossen](DQ-56.md#dq-56b--fleischmann-h0-h0-fleischmann--h0-fleischmann-ac). Offen bleiben:
+
+- 648 Artikel in `h0-fleischmann` und 7 Artikel in `h0-fleischmann-ac` ohne Vorbildverweis (überwiegend Wagen und Mehrteil-Sets); 232 H0-Artikel ohne gedruckte Länge nicht übernommen.
+- Für `de-rail:br-43` fehlt eine verifizierte Vorbildlänge in der Wikipedia-Infobox, für alle sechs neuen Vorbilder eine zweite Quelle.
+
 ## DQ-58b
 
 [DQ-58b abgeschlossen](DQ-58.md#dq-58b--busch-h0f-tt--train-line-45-spur-g). Offen bleiben:

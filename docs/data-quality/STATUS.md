@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 28.12.2026
 
+**[DQ-58a](DQ-58.md) abgeschlossen.** Trix Express H0 aufgenommen: 51 Artikel im neuen Katalog `h0-trix-express` (`3L-DC`), 35 mit Vorbild, zwei neue Vorbilder angelegt (`kran-bauart-100`, `gosa-z1`), sechs bestehende Vorbilder erweitert, 16 ohne Vorbild, drei Funktionstabellen (`32021`, `32161`, `32441` mit je 16 Tasten).
+
 **[DQ-57a](DQ-57.md) abgeschlossen.** Roco Spur N aufgenommen: 96 Artikel im neuen Katalog `n-roco`, 67 mit Vorbild, drei neue Vorbilder angelegt (`et-90`, `eta-180`, `es-85`), 29 ohne Vorbild, sechs ohne Längenangabe nicht übernommen.
 
 **[DQ-56a](DQ-56.md) abgeschlossen.** Fleischmann N aus dem Herstellerarchiv angereichert (1.543 übereinstimmende Artikel): 133 Funktionstabellen (+2.783 Tasten), 1.476 EANs, 1.164 Produktlinks, 148 Anleitungslinks, 24 Mindestradien, 46 Schnittstellen und 341 Antriebsmarkierungen ergänzt. Neun leere oder unpassende Funktionsblätter bleiben offen.
@@ -78,7 +80,7 @@
 
 ## Prüfstand
 
-Validator ohne Fehler oder Warnungen. 83 Validator-, 40 Build-, sechs Zeichen- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38, die 23 aus DQ-39, die 205 aus DQ-40, die 22 aus DQ-41, die sieben geänderten aus DQ-42, die 76 aus DQ-43, die 35 aus DQ-44, die 19 aus DQ-45, die 35 aus DQ-46, die 16 aus DQ-47, die drei aus DQ-48, die neun aus DQ-49, die acht aus DQ-50, die 16 aus DQ-53, die 130 aus DQ-54 und die 19 aus DQ-55 mit dem Portalcode gerendert und angesehen.
+Validator ohne Fehler oder Warnungen. 84 Validator-, 40 Build-, sechs Zeichen- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38, die 23 aus DQ-39, die 205 aus DQ-40, die 22 aus DQ-41, die sieben geänderten aus DQ-42, die 76 aus DQ-43, die 35 aus DQ-44, die 19 aus DQ-45, die 35 aus DQ-46, die 16 aus DQ-47, die drei aus DQ-48, die neun aus DQ-49, die acht aus DQ-50, die 16 aus DQ-53, die 130 aus DQ-54 und die 19 aus DQ-55 mit dem Portalcode gerendert und angesehen.
 
 ## Nächster Einstieg
 

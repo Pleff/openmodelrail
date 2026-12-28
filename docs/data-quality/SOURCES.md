@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-58a · 28.12.2026
+
+Abgeschlossenes Herstellerarchiv `Maerklin_Trix_2026-12-28` (51 Produktseiten, 13 Anleitungen und drei Funktionsblätter für Trix Express H0, abgerufen am 28.12.2026). Im Katalog `h0-trix-express` als gemeinsame Quelle `trix-express-archiv` geführt; Produktseiten-URLs stehen direkt am Artikel. Neue Vorbilder aus Bahndienstwagen-Online und miniaturna-zeleznica.eu ([Tabelle](DQ-58.md#neue-vorbilder-2)), Alias-Beleg für `Eo 019`/`Eo 020` aus Kleinbahnwiki (`oldid=9832`).
+
 ## DQ-57a · 28.12.2026
 
 Abgeschlossenes Herstellerarchiv `Roco_2026-12-27` (102 Produktseiten und Artikeldatenblätter Spur N, abgerufen am 27./28.12.2026). Im Katalog `n-roco` als gemeinsame Quelle `roco-produktdaten-2026-12-27` geführt; Produktseiten-URLs stehen direkt am Artikel. Neue Vorbilder aus Artikeln der deutschen Wikipedia in fester Version ([Tabelle](DQ-57.md#neue-vorbilder-3)).

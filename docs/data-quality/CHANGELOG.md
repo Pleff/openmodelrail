@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-58a · 28.12.2026
+
+[Trix Express H0](DQ-58.md). 51 Artikel im neuen Katalog `h0-trix-express` (`3L-DC`), 35 mit Vorbild (zwei neue Vorbilder angelegt: `kran-bauart-100`, `gosa-z1`; sechs bestehende Vorbilder gezielt erweitert), 16 offen, 0 ausgelassen. Drei Funktionstabellen (`32021`, `32161`, `32441`, je 16 Tasten). `32399` als `CONFLICTING` markiert. 11.894 Artikel, 10.717 mit Verweis, 1.278 Vorbilder.
+
 ## DQ-57a · 28.12.2026
 
 [Roco Spur N](DQ-57.md). 96 Artikel im neuen Katalog `n-roco`, 67 mit Vorbild (drei neue Vorbilder angelegt: `et-90`, `eta-180`, `es-85`; weitere acht Artikel gegen bestehende Aliase verknüpft), 29 offen, sechs ohne Länge nicht übernommen. `ch-at-rail:be-4-6` um Epoche `V` ergänzt. 11.843 Artikel, 10.682 mit Verweis, 1.276 Vorbilder.

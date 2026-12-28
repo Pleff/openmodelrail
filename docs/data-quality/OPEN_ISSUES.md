@@ -1,5 +1,14 @@
 # Offene Befunde
 
+## DQ-58a
+
+[DQ-58a abgeschlossen](DQ-58.md). Offen bleiben:
+
+- 16 Artikel in `h0-trix-express` ohne Vorbild ([Restliste](DQ-58.md#restliste)).
+- `32399` (NS Serie 1800): Trix nennt 210 mm LüP (+3,6 % gegenüber 17.640 mm Vorbildlänge, `CONFLICTING`).
+- `32161` F9 (`Hilfsdiesel`), `32161` F11 (`Schaffner`) und `32441` F11 (`Schaffner`) tragen `role: "OTHER"`.
+- Für `freight-cars:kran-bauart-100` fehlt die Vorbildlänge, für beide neuen Vorbilder eine zweite Quelle.
+
 ## DQ-57a
 
 [DQ-57a abgeschlossen](DQ-57.md). Offen bleiben:

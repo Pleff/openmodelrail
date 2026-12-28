@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-53 · 28.12.2026
+
+Datenblätter von Rail Cargo, VTG und Eiffage Infra-Rail, die Online-Sammlung des Verkehrshauses der Schweiz und der Blog von DM-Toys. Jede Zeile der [Vorbildtabelle](DQ-53.md#neue-vorbilder) verlinkt ihre Quelle.
+
 ## DQ-52 · 28.12.2026
 
 Maße und Hauptdaten der älteren Lok-Vorbilder aus Artikeln der deutschen Wikipedia in fester Version. Lücken füllen die Datenblätter von Udo Krupp und Wikipedia in anderen Sprachen. Jede Zeile der [Wertetabelle](DQ-52.md#alle-werte) verlinkt ihre Quelle.

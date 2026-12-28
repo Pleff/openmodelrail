@@ -1,5 +1,13 @@
 # Offene Befunde
 
+## DQ-53
+
+[DQ-53 abgeschlossen](DQ-53.md). Offen bleiben:
+
+- 1.007 Artikel ohne Vorbild, mit Grund in der [Liste](DQ-53-offene-artikel.md).
+- Für acht der 16 neuen Vorbilder fehlt die Länge, für alle eine zweite Quelle.
+- Beim Faccnpps 48 m³ widersprechen sich Text und Zeichnung des Datenblatts beim Drehzapfenabstand.
+
 ## DQ-52
 
 [DQ-52 abgeschlossen](DQ-52.md). Offen bleiben:

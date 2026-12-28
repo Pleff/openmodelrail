@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.28.2",
+  "revision": "2026.12.28.3",
   "kind": "prototype-catalog",
   "id": "passenger-cars",
   "name": "Reisezugwagen",
@@ -9,6 +9,20 @@
   "license": "CC0-1.0",
   "note": "Eine Bauart je Eintrag. Betreiber, Farben und Betriebsnummern stehen am Modell. Die Darstellungen sind schematisch: Raddurchmesser, Farben, Fensterzahl und Türlage sind Zeichenwerte, ebenso die Achslage, wo die Quelle weder Drehzapfenabstand noch Achsstand nennt.",
   "sources": {
+    "dm-toys-preussische-abteilwagen": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "DM-Toys Blog, Klaus Kosack – Fleischmanns preußische Abteilwagen",
+      "date": "2026-12-28",
+      "url": "https://www.dm-toys.de/de/blogartikel/fleischmanns-preussische-abteilwagen.html"
+    },
+    "dm-toys-preussische-schnellzugwagen": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "DM-Toys Blog, Klaus Kosack – Die neuen preußischen Schnellzugwagen",
+      "date": "2026-12-28",
+      "url": "https://www.dm-toys.de/de/blogartikel/die-neuen-preussischen-schnellzugwagen-von-fleischmann.html"
+    },
     "jernbanen-dk-b": {
       "type": "OTHER",
       "kind": "DATABASE",
@@ -35550,6 +35564,799 @@
       },
       "src": "wp-mariazellerbahn",
       "note": "Wagen dieser Gattung sind unter den Nummern 4100 und 4220 belegt. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "passenger-cars:abc4ue-pr-09",
+      "code": "abc4ue-pr-09",
+      "class": "ABC4ü pr09",
+      "name": "Preußischer Schnellzugwagen 1. bis 3. Klasse",
+      "kind": "CAR",
+      "category": "PASSENGER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 19775,
+      "eras": [
+        "I",
+        "II"
+      ],
+      "railways": [
+        "K.P.E.V.",
+        "DRG"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "windows": [
+          [
+            0.08,
+            0.92
+          ]
+        ],
+        "bogies": [
+          [
+            0.0717,
+            0.2083
+          ],
+          [
+            0.7917,
+            0.9283
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.0945,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.1855,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8145,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.9055,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f4a38",
+        "roof": "#7a7f84",
+        "chassis": "#2c3035",
+        "label": "Flaschengrün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.21 L 6 17.94 Q 6.5 15.04 11 14.44 L 189 14.44 Q 193.5 15.04 194 17.94 L 194 45.21 Z",
+        "detailPaths": [
+          "M 8.25 24.67 L 12.75 24.67 L 12.75 41.79 L 8.25 41.79 Z",
+          "M 187.25 24.67 L 191.75 24.67 L 191.75 41.79 L 187.25 41.79 Z",
+          "M 18.59 25.67 L 30.3 25.67 L 30.3 34.95 L 18.59 34.95 Z",
+          "M 37.48 25.67 L 49.19 25.67 L 49.19 34.95 L 37.48 34.95 Z",
+          "M 56.37 25.67 L 68.08 25.67 L 68.08 34.95 L 56.37 34.95 Z",
+          "M 75.26 25.67 L 86.97 25.67 L 86.97 34.95 L 75.26 34.95 Z",
+          "M 94.14 25.67 L 105.86 25.67 L 105.86 34.95 L 94.14 34.95 Z",
+          "M 113.03 25.67 L 124.74 25.67 L 124.74 34.95 L 113.03 34.95 Z",
+          "M 131.92 25.67 L 143.63 25.67 L 143.63 34.95 L 131.92 34.95 Z",
+          "M 150.81 25.67 L 162.52 25.67 L 162.52 34.95 L 150.81 34.95 Z",
+          "M 169.7 25.67 L 181.41 25.67 L 181.41 34.95 L 169.7 34.95 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 23.76,
+            "r": 4.37
+          },
+          {
+            "cx": 40.88,
+            "r": 4.37
+          },
+          {
+            "cx": 159.12,
+            "r": 4.37
+          },
+          {
+            "cx": 176.24,
+            "r": 4.37
+          }
+        ]
+      },
+      "src": "dm-toys-preussische-schnellzugwagen",
+      "note": "185 Wagen. ABC4ü, BC4ü und C4ü der Zeit um 1910 sind gleich lang."
+    },
+    {
+      "id": "passenger-cars:c4ue-pr-08",
+      "code": "c4ue-pr-08",
+      "class": "C4ü pr08",
+      "name": "Preußischer Schnellzugwagen 3. Klasse",
+      "kind": "CAR",
+      "category": "PASSENGER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 19775,
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railways": [
+        "K.P.E.V.",
+        "DRG",
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "windows": [
+          [
+            0.08,
+            0.92
+          ]
+        ],
+        "bogies": [
+          [
+            0.0717,
+            0.2083
+          ],
+          [
+            0.7917,
+            0.9283
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.0945,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.1855,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8145,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.9055,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f4a38",
+        "roof": "#7a7f84",
+        "chassis": "#2c3035",
+        "label": "Flaschengrün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.21 L 6 17.94 Q 6.5 15.04 11 14.44 L 189 14.44 Q 193.5 15.04 194 17.94 L 194 45.21 Z",
+        "detailPaths": [
+          "M 8.25 24.67 L 12.75 24.67 L 12.75 41.79 L 8.25 41.79 Z",
+          "M 187.25 24.67 L 191.75 24.67 L 191.75 41.79 L 187.25 41.79 Z",
+          "M 18.59 25.67 L 30.3 25.67 L 30.3 34.95 L 18.59 34.95 Z",
+          "M 37.48 25.67 L 49.19 25.67 L 49.19 34.95 L 37.48 34.95 Z",
+          "M 56.37 25.67 L 68.08 25.67 L 68.08 34.95 L 56.37 34.95 Z",
+          "M 75.26 25.67 L 86.97 25.67 L 86.97 34.95 L 75.26 34.95 Z",
+          "M 94.14 25.67 L 105.86 25.67 L 105.86 34.95 L 94.14 34.95 Z",
+          "M 113.03 25.67 L 124.74 25.67 L 124.74 34.95 L 113.03 34.95 Z",
+          "M 131.92 25.67 L 143.63 25.67 L 143.63 34.95 L 131.92 34.95 Z",
+          "M 150.81 25.67 L 162.52 25.67 L 162.52 34.95 L 150.81 34.95 Z",
+          "M 169.7 25.67 L 181.41 25.67 L 181.41 34.95 L 169.7 34.95 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 23.76,
+            "r": 4.37
+          },
+          {
+            "cx": 40.88,
+            "r": 4.37
+          },
+          {
+            "cx": 159.12,
+            "r": 4.37
+          },
+          {
+            "cx": 176.24,
+            "r": 4.37
+          }
+        ]
+      },
+      "src": "dm-toys-preussische-schnellzugwagen",
+      "note": "632 Wagen. ABC4ü, BC4ü und C4ü der Zeit um 1910 sind gleich lang."
+    },
+    {
+      "id": "passenger-cars:bc4ue-pr-11",
+      "code": "bc4ue-pr-11",
+      "class": "BC4ü pr11",
+      "name": "Preußischer Schnellzugwagen 2./3. Klasse",
+      "kind": "CAR",
+      "category": "PASSENGER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 19775,
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railways": [
+        "K.P.E.V.",
+        "DRG",
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "windows": [
+          [
+            0.08,
+            0.92
+          ]
+        ],
+        "bogies": [
+          [
+            0.0717,
+            0.2083
+          ],
+          [
+            0.7917,
+            0.9283
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.0945,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.1855,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8145,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.9055,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f4a38",
+        "roof": "#7a7f84",
+        "chassis": "#2c3035",
+        "label": "Flaschengrün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.21 L 6 17.94 Q 6.5 15.04 11 14.44 L 189 14.44 Q 193.5 15.04 194 17.94 L 194 45.21 Z",
+        "detailPaths": [
+          "M 8.25 24.67 L 12.75 24.67 L 12.75 41.79 L 8.25 41.79 Z",
+          "M 187.25 24.67 L 191.75 24.67 L 191.75 41.79 L 187.25 41.79 Z",
+          "M 18.59 25.67 L 30.3 25.67 L 30.3 34.95 L 18.59 34.95 Z",
+          "M 37.48 25.67 L 49.19 25.67 L 49.19 34.95 L 37.48 34.95 Z",
+          "M 56.37 25.67 L 68.08 25.67 L 68.08 34.95 L 56.37 34.95 Z",
+          "M 75.26 25.67 L 86.97 25.67 L 86.97 34.95 L 75.26 34.95 Z",
+          "M 94.14 25.67 L 105.86 25.67 L 105.86 34.95 L 94.14 34.95 Z",
+          "M 113.03 25.67 L 124.74 25.67 L 124.74 34.95 L 113.03 34.95 Z",
+          "M 131.92 25.67 L 143.63 25.67 L 143.63 34.95 L 131.92 34.95 Z",
+          "M 150.81 25.67 L 162.52 25.67 L 162.52 34.95 L 150.81 34.95 Z",
+          "M 169.7 25.67 L 181.41 25.67 L 181.41 34.95 L 169.7 34.95 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 23.76,
+            "r": 4.37
+          },
+          {
+            "cx": 40.88,
+            "r": 4.37
+          },
+          {
+            "cx": 159.12,
+            "r": 4.37
+          },
+          {
+            "cx": 176.24,
+            "r": 4.37
+          }
+        ]
+      },
+      "src": "dm-toys-preussische-schnellzugwagen",
+      "note": "267 Wagen. ABC4ü, BC4ü und C4ü der Zeit um 1910 sind gleich lang."
+    },
+    {
+      "id": "passenger-cars:pw4ue-pr-04",
+      "code": "pw4ue-pr-04",
+      "class": "Pw4ü pr04",
+      "name": "Preußischer Schnellzug-Gepäckwagen",
+      "kind": "CAR",
+      "category": "BAGGAGE",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railways": [
+        "K.P.E.V.",
+        "DRG",
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "windows": [
+          [
+            0.1,
+            0.18
+          ],
+          [
+            0.3,
+            0.7
+          ],
+          [
+            0.82,
+            0.9
+          ]
+        ],
+        "bogies": [
+          [
+            0.067,
+            0.213
+          ],
+          [
+            0.787,
+            0.933
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.0914,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.1886,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8114,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.9086,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f4a38",
+        "roof": "#7a7f84",
+        "chassis": "#2c3035",
+        "label": "Flaschengrün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.21 L 6 17.94 Q 6.5 15.04 11 14.44 L 189 14.44 Q 193.5 15.04 194 17.94 L 194 45.21 Z",
+        "detailPaths": [
+          "M 40 23.67 L 58 23.67 L 58 41.79 L 40 41.79 Z",
+          "M 142 23.67 L 160 23.67 L 160 41.79 L 142 41.79 Z",
+          "M 67.96 25.67 L 74.44 25.67 L 74.44 34.95 L 67.96 34.95 Z",
+          "M 82.36 25.67 L 88.84 25.67 L 88.84 34.95 L 82.36 34.95 Z",
+          "M 96.76 25.67 L 103.24 25.67 L 103.24 34.95 L 96.76 34.95 Z",
+          "M 111.16 25.67 L 117.64 25.67 L 117.64 34.95 L 111.16 34.95 Z",
+          "M 125.56 25.67 L 132.04 25.67 L 132.04 34.95 L 125.56 34.95 Z",
+          "M 19.7 25.67 L 26.3 25.67 L 26.3 34.95 L 19.7 34.95 Z",
+          "M 173.7 25.67 L 180.3 25.67 L 180.3 34.95 L 173.7 34.95 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 23.17,
+            "r": 4.6
+          },
+          {
+            "cx": 41.47,
+            "r": 4.6
+          },
+          {
+            "cx": 158.53,
+            "r": 4.6
+          },
+          {
+            "cx": 176.83,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dm-toys-preussische-schnellzugwagen",
+      "note": "Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "passenger-cars:ab6ue-pr-06",
+      "code": "ab6ue-pr-06",
+      "class": "AB6ü pr06",
+      "name": "Preußischer Schnellzugwagen 1./2. Klasse mit dreiachsigen Drehgestellen",
+      "kind": "CAR",
+      "category": "PASSENGER",
+      "traction": "NONE",
+      "axleFormula": "3'3'",
+      "eras": [
+        "I",
+        "II"
+      ],
+      "railways": [
+        "K.P.E.V.",
+        "DRG"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "windows": [
+          [
+            0.08,
+            0.92
+          ]
+        ],
+        "bogies": [
+          [
+            0.0309,
+            0.2491
+          ],
+          [
+            0.7509,
+            0.9691
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.0537,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.14,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2263,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7737,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.86,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.9463,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f4a38",
+        "roof": "#7a7f84",
+        "chassis": "#2c3035",
+        "label": "Flaschengrün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.21 L 6 17.94 Q 6.5 15.04 11 14.44 L 189 14.44 Q 193.5 15.04 194 17.94 L 194 45.21 Z",
+        "detailPaths": [
+          "M 8.25 24.67 L 12.75 24.67 L 12.75 41.79 L 8.25 41.79 Z",
+          "M 187.25 24.67 L 191.75 24.67 L 191.75 41.79 L 187.25 41.79 Z",
+          "M 18.59 25.67 L 30.3 25.67 L 30.3 34.95 L 18.59 34.95 Z",
+          "M 37.48 25.67 L 49.19 25.67 L 49.19 34.95 L 37.48 34.95 Z",
+          "M 56.37 25.67 L 68.08 25.67 L 68.08 34.95 L 56.37 34.95 Z",
+          "M 75.26 25.67 L 86.97 25.67 L 86.97 34.95 L 75.26 34.95 Z",
+          "M 94.14 25.67 L 105.86 25.67 L 105.86 34.95 L 94.14 34.95 Z",
+          "M 113.03 25.67 L 124.74 25.67 L 124.74 34.95 L 113.03 34.95 Z",
+          "M 131.92 25.67 L 143.63 25.67 L 143.63 34.95 L 131.92 34.95 Z",
+          "M 150.81 25.67 L 162.52 25.67 L 162.52 34.95 L 150.81 34.95 Z",
+          "M 169.7 25.67 L 181.41 25.67 L 181.41 34.95 L 169.7 34.95 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 16.1,
+            "r": 4.39
+          },
+          {
+            "cx": 32.32,
+            "r": 4.39
+          },
+          {
+            "cx": 48.54,
+            "r": 4.39
+          },
+          {
+            "cx": 151.46,
+            "r": 4.39
+          },
+          {
+            "cx": 167.68,
+            "r": 4.39
+          },
+          {
+            "cx": 183.9,
+            "r": 4.39
+          }
+        ]
+      },
+      "src": "dm-toys-preussische-schnellzugwagen",
+      "note": "Drehgestelle mit drei Achsen erhielten einige Serien der Zeit um 1905. Sie waren teuer und aufwendig im Unterhalt. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "passenger-cars:bc3-pr-03",
+      "code": "bc3-pr-03",
+      "class": "BC3 pr03",
+      "aliases": [
+        "AB3 pr03"
+      ],
+      "name": "Dreiachsiger preußischer Abteilwagen 2./3. Klasse",
+      "kind": "CAR",
+      "category": "PASSENGER",
+      "traction": "NONE",
+      "axleFormula": "3",
+      "vmaxKmh": 90,
+      "builtFrom": 1904,
+      "builtTo": 1907,
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railways": [
+        "K.P.E.V.",
+        "DRG",
+        "DB"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "windows": [
+          [
+            0.08,
+            0.92
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.19,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.5,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.81,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f4a38",
+        "roof": "#7a7f84",
+        "chassis": "#2c3035",
+        "label": "Flaschengrün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.21 L 6 17.94 Q 6.5 15.04 11 14.44 L 189 14.44 Q 193.5 15.04 194 17.94 L 194 45.21 Z",
+        "detailPaths": [
+          "M 19.01 24.67 L 29.32 24.67 L 29.32 41.79 L 19.01 41.79 Z",
+          "M 11.43 25.67 L 16.89 25.67 L 16.89 34.95 L 11.43 34.95 Z",
+          "M 31.45 25.67 L 36.91 25.67 L 36.91 34.95 L 31.45 34.95 Z",
+          "M 49.34 24.67 L 59.66 24.67 L 59.66 41.79 L 49.34 41.79 Z",
+          "M 41.76 25.67 L 47.22 25.67 L 47.22 34.95 L 41.76 34.95 Z",
+          "M 61.78 25.67 L 67.24 25.67 L 67.24 34.95 L 61.78 34.95 Z",
+          "M 79.68 24.67 L 89.99 24.67 L 89.99 41.79 L 79.68 41.79 Z",
+          "M 72.09 25.67 L 77.55 25.67 L 77.55 34.95 L 72.09 34.95 Z",
+          "M 92.11 25.67 L 97.57 25.67 L 97.57 34.95 L 92.11 34.95 Z",
+          "M 110.01 24.67 L 120.32 24.67 L 120.32 41.79 L 110.01 41.79 Z",
+          "M 102.43 25.67 L 107.89 25.67 L 107.89 34.95 L 102.43 34.95 Z",
+          "M 122.45 25.67 L 127.91 25.67 L 127.91 34.95 L 122.45 34.95 Z",
+          "M 140.34 24.67 L 150.66 24.67 L 150.66 41.79 L 140.34 41.79 Z",
+          "M 132.76 25.67 L 138.22 25.67 L 138.22 34.95 L 132.76 34.95 Z",
+          "M 152.78 25.67 L 158.24 25.67 L 158.24 34.95 L 152.78 34.95 Z",
+          "M 170.68 24.67 L 180.99 24.67 L 180.99 41.79 L 170.68 41.79 Z",
+          "M 163.09 25.67 L 168.55 25.67 L 168.55 34.95 L 163.09 34.95 Z",
+          "M 183.11 25.67 L 188.57 25.67 L 188.57 34.95 L 183.11 34.95 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 41.72,
+            "r": 4.6
+          },
+          {
+            "cx": 100.0,
+            "r": 4.6
+          },
+          {
+            "cx": 158.28,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dm-toys-preussische-abteilwagen",
+      "note": "300 Wagen, mit drei Aborten und flacherem Dach als die Nachfolger. Der Wagen 32 229 Ffm wurde vor der Umzeichnung von BC3 zu AB3 ausgemustert. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "passenger-cars:c-pr-21",
+      "code": "c-pr-21",
+      "class": "C pr21",
+      "aliases": [
+        "B pr21"
+      ],
+      "name": "Zweiachsiger preußischer Abteilwagen 3. Klasse",
+      "kind": "CAR",
+      "category": "PASSENGER",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "vmaxKmh": 90,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DRG",
+        "DB",
+        "PKP"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "windows": [
+          [
+            0.08,
+            0.92
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.19,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.81,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f4a38",
+        "roof": "#7a7f84",
+        "chassis": "#2c3035",
+        "label": "Flaschengrün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.21 L 6 17.94 Q 6.5 15.04 11 14.44 L 189 14.44 Q 193.5 15.04 194 17.94 L 194 45.21 Z",
+        "detailPaths": [
+          "M 19.01 24.67 L 29.32 24.67 L 29.32 41.79 L 19.01 41.79 Z",
+          "M 11.43 25.67 L 16.89 25.67 L 16.89 34.95 L 11.43 34.95 Z",
+          "M 31.45 25.67 L 36.91 25.67 L 36.91 34.95 L 31.45 34.95 Z",
+          "M 49.34 24.67 L 59.66 24.67 L 59.66 41.79 L 49.34 41.79 Z",
+          "M 41.76 25.67 L 47.22 25.67 L 47.22 34.95 L 41.76 34.95 Z",
+          "M 61.78 25.67 L 67.24 25.67 L 67.24 34.95 L 61.78 34.95 Z",
+          "M 79.68 24.67 L 89.99 24.67 L 89.99 41.79 L 79.68 41.79 Z",
+          "M 72.09 25.67 L 77.55 25.67 L 77.55 34.95 L 72.09 34.95 Z",
+          "M 92.11 25.67 L 97.57 25.67 L 97.57 34.95 L 92.11 34.95 Z",
+          "M 110.01 24.67 L 120.32 24.67 L 120.32 41.79 L 110.01 41.79 Z",
+          "M 102.43 25.67 L 107.89 25.67 L 107.89 34.95 L 102.43 34.95 Z",
+          "M 122.45 25.67 L 127.91 25.67 L 127.91 34.95 L 122.45 34.95 Z",
+          "M 140.34 24.67 L 150.66 24.67 L 150.66 41.79 L 140.34 41.79 Z",
+          "M 132.76 25.67 L 138.22 25.67 L 138.22 34.95 L 132.76 34.95 Z",
+          "M 152.78 25.67 L 158.24 25.67 L 158.24 34.95 L 152.78 34.95 Z",
+          "M 170.68 24.67 L 180.99 24.67 L 180.99 41.79 L 170.68 41.79 Z",
+          "M 163.09 25.67 L 168.55 25.67 L 168.55 34.95 L 163.09 34.95 Z",
+          "M 183.11 25.67 L 188.57 25.67 L 188.57 34.95 L 183.11 34.95 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 41.72,
+            "r": 4.6
+          },
+          {
+            "cx": 158.28,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dm-toys-preussische-abteilwagen",
+      "note": "450 Wagen mit dem Wagenkasten des C3 pr11, statt der Mittelachse mit Sprengwerk. Bei der DB als B pr21 geführt. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "passenger-cars:pw3-pr-11",
+      "code": "pw3-pr-11",
+      "class": "Pw3 pr11",
+      "aliases": [
+        "Pw3i pr11",
+        "Pw3 pr11a"
+      ],
+      "name": "Dreiachsiger preußischer Gepäckwagen",
+      "kind": "CAR",
+      "category": "BAGGAGE",
+      "traction": "NONE",
+      "axleFormula": "3",
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railways": [
+        "K.P.E.V.",
+        "DRG",
+        "DB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "windows": [
+          [
+            0.1,
+            0.18
+          ],
+          [
+            0.3,
+            0.7
+          ],
+          [
+            0.82,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.19,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.5,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.81,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f4a38",
+        "roof": "#7a7f84",
+        "chassis": "#2c3035",
+        "label": "Flaschengrün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.21 L 6 17.94 Q 6.5 15.04 11 14.44 L 189 14.44 Q 193.5 15.04 194 17.94 L 194 45.21 Z",
+        "detailPaths": [
+          "M 40 23.67 L 58 23.67 L 58 41.79 L 40 41.79 Z",
+          "M 142 23.67 L 160 23.67 L 160 41.79 L 142 41.79 Z",
+          "M 68.95 25.67 L 77.05 25.67 L 77.05 34.95 L 68.95 34.95 Z",
+          "M 86.95 25.67 L 95.05 25.67 L 95.05 34.95 L 86.95 34.95 Z",
+          "M 104.95 25.67 L 113.05 25.67 L 113.05 34.95 L 104.95 34.95 Z",
+          "M 122.95 25.67 L 131.05 25.67 L 131.05 34.95 L 122.95 34.95 Z",
+          "M 19.7 25.67 L 26.3 25.67 L 26.3 34.95 L 19.7 34.95 Z",
+          "M 173.7 25.67 L 180.3 25.67 L 180.3 34.95 L 173.7 34.95 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 41.72,
+            "r": 4.6
+          },
+          {
+            "cx": 100.0,
+            "r": 4.6
+          },
+          {
+            "cx": 158.28,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dm-toys-preussische-abteilwagen",
+      "note": "Rund 1.100 Wagen, das Vorbild des Modells von 1918. Bei der DB bis in die 1960er Jahre im Einsatz. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.28.2",
+  "revision": "2026.12.28.3",
   "kind": "prototype-catalog",
   "id": "freight-cars",
   "name": "Güterwagen",
@@ -353,6 +353,83 @@
       "title": "Wikipedia – Post InterCity, Version 273119361",
       "date": "2026-12-17",
       "url": "https://de.wikipedia.org/w/index.php?oldid=273119361"
+    },
+    "dm-toys-schotterwagen-talbot": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "DM-Toys Blog, Klaus Kosack – Schotterwagen-Set, Bauart Talbot",
+      "date": "2026-12-28",
+      "url": "https://www.dm-toys.de/de/blogartikel/neues-schotterwagen-set-von-fleischmann.html"
+    },
+    "dm-toys-glleh-dresden": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "DM-Toys Blog, Klaus Kosack – Glleh „Dresden“",
+      "date": "2026-12-28",
+      "url": "https://www.dm-toys.de/de/blogartikel/fleischmanns-rollender-gueterboden.html"
+    },
+    "dm-toys-tgpps": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "DM-Toys Blog, Klaus Kosack – Schweizer Getreidesilowagen Tgpps",
+      "date": "2026-12-28",
+      "url": "https://www.dm-toys.de/de/blogartikel/neuer-schweizer-getreidesilowagen-von-fleischmann.html"
+    },
+    "dm-toys-knickkesselwagen-uahs": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "DM-Toys Blog, Klaus Kosack – Knickkesselwagen Uahs",
+      "date": "2026-12-28",
+      "url": "https://www.dm-toys.de/de/blogartikel/arnolds-neue-knickkesselwagen.html"
+    },
+    "rcg-fals-6650": {
+      "type": "OTHER",
+      "kind": "CATALOG",
+      "title": "Rail Cargo – Datenblatt Fals 6650 und 6652",
+      "date": "2026-12-28",
+      "url": "https://railcargo.com/ru/dam/jcr:ab2fcece-4aac-4549-803b-9c20b6aafa86/fals-fs.pdf"
+    },
+    "rcg-fals-6650-anleitung": {
+      "type": "OTHER",
+      "kind": "CATALOG",
+      "title": "Rail Cargo Wagon – Bedienungsanleitung Fals(-z) 6650, 2. Ausgabe",
+      "date": "2015-09",
+      "url": "https://www.railcargo.com/en/dam/jcr:0c306285-4c24-4339-ba6e-b81608c6ce0c/fals-6650.pdf"
+    },
+    "rcg-habbiillns-2882": {
+      "type": "OTHER",
+      "kind": "CATALOG",
+      "title": "Rail Cargo – Datenblatt Habbiillns 2882",
+      "date": "2024",
+      "url": "https://www.railcargo.com/en/dam/jcr:118c87ed-e866-4b20-bfbb-0ea1d73e6cf1/habbiillns-fs.pdf"
+    },
+    "rcg-tds-0734": {
+      "type": "OTHER",
+      "kind": "CATALOG",
+      "title": "Rail Cargo – Datenblatt Tds 0734, 0737, 0738 und 0739",
+      "date": "2025",
+      "url": "https://www.railcargo.com/en/dam/jcr:57ee7415-4336-4464-aa53-8d6b885ff130/fact-sheet-tds.pdf"
+    },
+    "vtg-sgmmns-40": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "VTG – Containerwagen Sgmmns(s) 40′, Typ I41.040D",
+      "date": "2026-12-28",
+      "url": "https://www.vtg.com/solutions/fleet/containerwagen/sgmmns-s-40_sgmmnss_i41040d"
+    },
+    "verkehrshaus-vhs-12446": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Verkehrshaus der Schweiz – Schiebewandgüterwagen Hbils 2350 650-7, Inventarnummer VHS-12446",
+      "date": "2026-12-28",
+      "url": "https://sammlung.verkehrshaus.ch/en/collection/item/164633"
+    },
+    "eiffage-faccnpps": {
+      "type": "OTHER",
+      "kind": "CATALOG",
+      "title": "Eiffage Infra-Rail – Datenblatt Faccnpps",
+      "date": "2026-12-28",
+      "url": "https://eiffage-infra.de/fileadmin/user_upload/faccnpps_wagen.pdf"
     }
   },
   "prototypes": [
@@ -3554,7 +3631,8 @@
         "DB",
         "ÖBB",
         "DB AG",
-        "NS"
+        "NS",
+        "RAILCO"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -3598,7 +3676,8 @@
           }
         ]
       },
-      "src": "db-gueterwagen-2011"
+      "src": "db-gueterwagen-2011",
+      "note": "Die Tds 0734 bis 0739 der Rail Cargo haben die gleiche Länge, 6.000 mm Achsstand und 40 m³ Laderaum."
     },
     {
       "id": "freight-cars:tadgs-959",
@@ -15246,6 +15325,10 @@
       "id": "freight-cars:habbiillnss",
       "code": "habbiillnss",
       "class": "Habbiillnss",
+      "aliases": [
+        "Habbiillns",
+        "Habbiillns 2882"
+      ],
       "name": "Großraum-Schiebewandwagen mit vier Trennwänden",
       "kind": "CAR",
       "category": "BOX",
@@ -15255,10 +15338,12 @@
       "vmaxKmh": 120,
       "weightTonnes": 26.5,
       "eras": [
+        "V",
         "VI"
       ],
       "railways": [
-        "WASCOSA"
+        "WASCOSA",
+        "SBB"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -15324,7 +15409,7 @@
         ]
       },
       "src": "wascosa-typenblaetter",
-      "note": "Drehzapfenabstand aus dem äußeren Achsstand berechnet. 62,4 m² Ladefläche."
+      "note": "Drehzapfenabstand aus dem äußeren Achsstand berechnet. 62,4 m² Ladefläche. Rail Cargo nennt für den Habbiillns 2882 mit vier Schiebewänden 23.270 mm und 17.700 mm Drehzapfenabstand."
     },
     {
       "id": "freight-cars:ssw-koeln",
@@ -15452,7 +15537,8 @@
         "DRB",
         "DB",
         "DR",
-        "USTC"
+        "USTC",
+        "NS"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -18006,6 +18092,654 @@
       },
       "src": "wp-post-intercity",
       "note": "Im Sommer 1977 im Expresszug Expr 14010 München–Hamm belegt. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:fals-6650",
+      "code": "fals-6650",
+      "class": "Fals 6650",
+      "aliases": [
+        "Fals-z 6650",
+        "Fals 6652"
+      ],
+      "name": "Selbstentladewagen der ÖBB mit zwei Kammern",
+      "kind": "CAR",
+      "category": "HOPPER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 14400,
+      "weightTonnes": 25.0,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 3500,
+        "bogies": [
+          [
+            0.1458,
+            0.3333
+          ],
+          [
+            0.6667,
+            0.8542
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1771,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.3021,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.6979,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8229,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6d482e",
+        "roof": "#5a3c26",
+        "chassis": "#2c3035",
+        "label": "Schüttgut-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 42.28 L 22 42.28 L 10 26.81 L 10 19.81 L 190 19.81 L 190 26.81 L 178 42.28 L 194 42.28 L 194 45.28 L 154 45.28 L 146 47.16 L 54 47.16 L 46 45.28 Z",
+        "detailPaths": [
+          "M 47.75 19.81 L 48.25 19.81 L 48.25 42.28 L 47.75 42.28 Z",
+          "M 73.75 19.81 L 74.25 19.81 L 74.25 42.28 L 73.75 42.28 Z",
+          "M 99.75 19.81 L 100.25 19.81 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 125.75 19.81 L 126.25 19.81 L 126.25 42.28 L 125.75 42.28 Z",
+          "M 151.75 19.81 L 152.25 19.81 L 152.25 42.28 L 151.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 39.29,
+            "r": 4.6
+          },
+          {
+            "cx": 62.79,
+            "r": 4.6
+          },
+          {
+            "cx": 137.21,
+            "r": 4.6
+          },
+          {
+            "cx": 160.71,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "rcg-fals-6650",
+      "note": "Laderaum 66 m³, vier Seitenklappen. Höhe nach der Bedienungsanleitung."
+    },
+    {
+      "id": "freight-cars:uahs-franco-belge",
+      "code": "uahs-franco-belge",
+      "class": "Uahs Franco-Belge",
+      "aliases": [
+        "Uahs 8117",
+        "ZZhs",
+        "GATX 1462"
+      ],
+      "name": "Knickkesselwagen 62 m³",
+      "kind": "CAR",
+      "category": "TANK",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 13650,
+      "weightTonnes": 24.0,
+      "eras": [
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0911,
+            0.2889
+          ],
+          [
+            0.7111,
+            0.9089
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1241,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2559,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7441,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8759,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#454a50",
+        "roof": "#5c6268",
+        "chassis": "#2c3035",
+        "label": "Kessel-Grau · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 26.17 16.93 L 100 19.33 L 173.83 16.93 A 12.17 12.17 0 0 1 173.83 38.88 L 100 41.28 L 26.17 38.88 A 12.17 12.17 0 0 1 26.17 16.93 Z M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 94 14.93 L 106 14.93 L 106 19.23 L 94 19.23 Z",
+          "M 99.7 19.33 L 100.3 19.33 L 100.3 41.28 L 99.7 41.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 29.32,
+            "r": 4.6
+          },
+          {
+            "cx": 54.12,
+            "r": 4.6
+          },
+          {
+            "cx": 145.88,
+            "r": 4.6
+          },
+          {
+            "cx": 170.68,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dm-toys-knickkesselwagen-uahs",
+      "note": "Rund 900 Wagen aus den 1970er Jahren für die DR, Drehgestelle Y25Cs mit 1.800 mm Achsstand. Später bei KVG und GATX."
+    },
+    {
+      "id": "freight-cars:tgpps-sbb",
+      "code": "tgpps-sbb",
+      "class": "Tgpps SBB",
+      "aliases": [
+        "Udgs (SBB)",
+        "O (Getreidewagen SBB)"
+      ],
+      "name": "Schweizer Getreidesilowagen mit zwei Behältern",
+      "kind": "CAR",
+      "category": "HOPPER",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "vmaxKmh": 100,
+      "weightTonnes": 12.0,
+      "builtFrom": 1956,
+      "builtTo": 1967,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "SBB",
+        "BLS"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.22,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#a7acb0",
+        "roof": "#7b8085",
+        "chassis": "#2c3035",
+        "label": "Hellgrau · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 18 17.93 L 22 14.93 L 94 14.93 L 98 17.93 L 98 31.28 L 67 42.28 L 49 42.28 L 18 31.28 Z",
+          "M 102 17.93 L 106 14.93 L 178 14.93 L 182 17.93 L 182 31.28 L 151 42.28 L 133 42.28 L 102 31.28 Z",
+          "M 10.65 20.93 L 11.35 20.93 L 11.35 42.28 L 10.65 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 47.36,
+            "r": 4.6
+          },
+          {
+            "cx": 152.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dm-toys-tgpps",
+      "note": "478 Wagen der SBB und fünf der BLS. Zwei Behälter mit je 21.000 l, bis 28 t Lademasse. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:sgmmns-40",
+      "code": "sgmmns-40",
+      "class": "Sgmmns 40′",
+      "aliases": [
+        "Sgmmnss 40′",
+        "I41.040D"
+      ],
+      "name": "Containertragwagen für 40 Fuß",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 13610,
+      "vmaxKmh": 120,
+      "weightTonnes": 17.5,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "VTG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.1043,
+            0.3027
+          ],
+          [
+            0.6973,
+            0.8957
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1374,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2697,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7303,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8626,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 16 43.08 L 38 43.08 L 38 44.48 L 16 44.48 Z",
+          "M 46 43.08 L 68 43.08 L 68 44.48 L 46 44.48 Z",
+          "M 76 43.08 L 98 43.08 L 98 44.48 L 76 44.48 Z",
+          "M 106 43.08 L 128 43.08 L 128 44.48 L 106 44.48 Z",
+          "M 136 43.08 L 158 43.08 L 158 44.48 L 136 44.48 Z",
+          "M 166 43.08 L 188 43.08 L 188 44.48 L 166 44.48 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 31.83,
+            "r": 4.6
+          },
+          {
+            "cx": 56.7,
+            "r": 4.6
+          },
+          {
+            "cx": 143.3,
+            "r": 4.6
+          },
+          {
+            "cx": 168.17,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "vtg-sgmmns-40",
+      "note": "Ladelänge 12.370 mm, bis 72,5 t Lademasse. Äußerer Achsstand 9.870 mm belegt, Drehzapfenabstand mit 1.800 mm Achsstand daraus berechnet."
+    },
+    {
+      "id": "freight-cars:hbils-sbb",
+      "code": "hbils-sbb",
+      "class": "Hbils SBB",
+      "aliases": [
+        "Hbils-vy",
+        "Hbis-v (SBB)"
+      ],
+      "name": "Schiebewandwagen der SBB",
+      "kind": "CAR",
+      "category": "BOX",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 14610,
+      "weightTonnes": 14.0,
+      "eras": [
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "SBB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "widthMm": 2840,
+        "heightMm": 4067,
+        "wheels": [
+          {
+            "pos": 0.22,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 17.28 Q 100 11.28 194 17.28 L 194 45.28 Z",
+        "detailPaths": [
+          "M 9 18.28 L 99.5 18.28 L 99.5 42.28 L 9 42.28 Z",
+          "M 100.5 18.28 L 191 18.28 L 191 42.28 L 100.5 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 47.36,
+            "r": 4.6
+          },
+          {
+            "cx": 152.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "verkehrshaus-vhs-12446",
+      "note": "Maße und Eigengewicht vom Wagen 2350 650-7 im Verkehrshaus der Schweiz. Platz für 30 Paletten, Lastgrenze 26 t. Länger als der Hbils 297 der DB."
+    },
+    {
+      "id": "freight-cars:faccnpps-48",
+      "code": "faccnpps-48",
+      "class": "Faccnpps 48 m³",
+      "name": "Schotterwagen mit dosierbarer Entladung",
+      "kind": "CAR",
+      "category": "HOPPER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 12680,
+      "weightTonnes": 22.0,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "HVLE",
+        "MBC"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 4150,
+        "bogies": [
+          [
+            0.0828,
+            0.2957
+          ],
+          [
+            0.7043,
+            0.9172
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1183,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2603,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7397,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8817,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#a7acb0",
+        "roof": "#7b8085",
+        "chassis": "#2c3035",
+        "label": "Hellgrau · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 42.28 L 22 42.28 L 10 20.47 L 10 13.47 L 190 13.47 L 190 20.47 L 178 42.28 L 194 42.28 L 194 45.28 L 154 45.28 L 146 47.16 L 54 47.16 L 46 45.28 Z",
+        "detailPaths": [
+          "M 47.75 13.47 L 48.25 13.47 L 48.25 42.28 L 47.75 42.28 Z",
+          "M 73.75 13.47 L 74.25 13.47 L 74.25 42.28 L 73.75 42.28 Z",
+          "M 99.75 13.47 L 100.25 13.47 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 125.75 13.47 L 126.25 13.47 L 126.25 42.28 L 125.75 42.28 Z",
+          "M 151.75 13.47 L 152.25 13.47 L 152.25 42.28 L 151.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 28.24,
+            "r": 4.6
+          },
+          {
+            "cx": 54.93,
+            "r": 4.6
+          },
+          {
+            "cx": 145.07,
+            "r": 4.6
+          },
+          {
+            "cx": 171.76,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "eiffage-faccnpps",
+      "note": "Laderaum 46 bis 48 m³. Drehzapfenabstand nach der Zeichnung des Datenblatts, der Text nennt 7.640 mm."
+    },
+    {
+      "id": "freight-cars:schotterwagen-talbot-370",
+      "code": "schotterwagen-talbot-370",
+      "class": "Schotterwagen 370",
+      "aliases": [
+        "Schotterwagen 370a",
+        "Schotterwagen 371",
+        "Talbot 370"
+      ],
+      "name": "Zweiachsiger Schotterwagen, Bauart Talbot",
+      "kind": "CAR",
+      "category": "HOPPER",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "builtFrom": 1926,
+      "builtTo": 1939,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DRG",
+        "DRB",
+        "DB",
+        "DR",
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.22,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6d482e",
+        "roof": "#5a3c26",
+        "chassis": "#2c3035",
+        "label": "Schüttgut-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 42.28 L 22 42.28 L 10 21.93 L 10 14.93 L 190 14.93 L 190 21.93 L 178 42.28 L 194 42.28 L 194 45.28 L 154 45.28 L 146 47.16 L 54 47.16 L 46 45.28 Z",
+        "detailPaths": [
+          "M 47.75 14.93 L 48.25 14.93 L 48.25 42.28 L 47.75 42.28 Z",
+          "M 73.75 14.93 L 74.25 14.93 L 74.25 42.28 L 73.75 42.28 Z",
+          "M 99.75 14.93 L 100.25 14.93 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 125.75 14.93 L 126.25 14.93 L 126.25 42.28 L 125.75 42.28 Z",
+          "M 151.75 14.93 L 152.25 14.93 L 152.25 42.28 L 151.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 47.36,
+            "r": 4.6
+          },
+          {
+            "cx": 152.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dm-toys-schotterwagen-talbot",
+      "note": "1.040 Wagen bis 1932, dazu 496 der überarbeiteten Bauart mit schrägen Stützen von 1931 bis 1939. Laderaum 12,3 m³. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:glleh-dresden",
+      "code": "glleh-dresden",
+      "class": "Glleh „Dresden“",
+      "aliases": [
+        "Hkr-v „Dresden“"
+      ],
+      "name": "Leig-Einheit aus zwei Gl „Dresden“ der Verbandsbauart",
+      "kind": "CAR",
+      "category": "BOX",
+      "traction": "NONE",
+      "axleFormula": "2+2",
+      "builtFrom": 1927,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railways": [
+        "DRG",
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.095,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.405,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.595,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.905,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 18.93 Q 52 11.93 98 18.93 L 98 45.28 Z M 102 45.28 L 102 18.93 Q 148 11.93 194 18.93 L 194 45.28 Z",
+        "detailPaths": [
+          "M 43 19.93 L 61 19.93 L 61 42.28 L 43 42.28 Z",
+          "M 139 19.93 L 157 19.93 L 157 42.28 L 139 42.28 Z",
+          "M 21 20.93 L 30 20.93 L 30 24.93 L 21 24.93 Z",
+          "M 74 20.93 L 83 20.93 L 83 24.93 L 74 24.93 Z",
+          "M 117 20.93 L 126 20.93 L 126 24.93 L 117 24.93 Z",
+          "M 170 20.93 L 179 20.93 L 179 24.93 L 170 24.93 Z",
+          "M 98 22.93 L 102 22.93 L 102 42.28 L 98 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 23.86,
+            "r": 3.6
+          },
+          {
+            "cx": 82.14,
+            "r": 3.6
+          },
+          {
+            "cx": 117.86,
+            "r": 3.6
+          },
+          {
+            "cx": 176.14,
+            "r": 3.6
+          }
+        ]
+      },
+      "src": "dm-toys-glleh-dresden",
+      "note": "400 Wagen der Verbandsbauart A9 umgebaut, mit und ohne Bremserhaus. Fenster, Aufenthaltsraum und Abort für die Ladearbeiter. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
     }
   ]
 }

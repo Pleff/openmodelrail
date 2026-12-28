@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-53 · 28.12.2026
+
+[Artikel ohne Vorbild](DQ-53.md). 1.061 Artikel nach Hersteller und Grund aufgeschlüsselt. 98 Wagen in 60 Artikeln verknüpft, 16 Vorbilder angelegt. 10.270 Artikel, 9.263 mit Verweis, 1.124 Vorbilder. Alle 1.007 offenen Artikel stehen in einer [Liste](DQ-53-offene-artikel.md).
+
 ## DQ-52 · 28.12.2026
 
 [Ältere Lok-Vorbilder](DQ-52.md). Breite und Höhe von 139 Vorbildern mit Quellen verglichen: 107 Werte bestätigt, 121 berichtigt, 49 entfernt. 36 Hauptdaten bei 20 Vorbildern berichtigt. 33 Vorbilder ohne Link haben jetzt eine Quelle in fester Version. 10.270 Artikel, 9.209 mit Verweis, 1.108 Vorbilder.

@@ -8,32 +8,32 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 
 | Gruppe | Artikel | Einheiten | Mehrteilig | Ohne Einheiten | Teilweise | Verknüpft | Ohne Ref. | Nur ungültig | Ohne Quelle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gesamt | 10270 | 15358 | 2266 | 10 | 1040 | 9209 | 1061 | 0 | 0 |
-| h0-maerklin | 2042 | 3727 | 602 | 0 | 336 | 1720 | 322 | 0 | 0 |
+| Gesamt | 10270 | 15358 | 2266 | 10 | 1041 | 9263 | 1007 | 0 | 0 |
+| h0-maerklin | 2042 | 3727 | 602 | 0 | 336 | 1726 | 316 | 0 | 0 |
 | h0-piko-ac | 437 | 537 | 52 | 0 | 36 | 432 | 5 | 0 | 0 |
-| h0-piko | 1782 | 2129 | 235 | 0 | 109 | 1543 | 239 | 0 | 0 |
+| h0-piko | 1782 | 2129 | 235 | 0 | 109 | 1544 | 238 | 0 | 0 |
 | h0-roco-ac | 477 | 630 | 57 | 0 | 47 | 474 | 3 | 0 | 0 |
-| h0-roco | 1911 | 2870 | 510 | 3 | 214 | 1761 | 150 | 0 | 0 |
-| h0-trix | 881 | 1395 | 181 | 0 | 155 | 825 | 56 | 0 | 0 |
-| n-fleischmann | 1561 | 2140 | 317 | 0 | 51 | 1399 | 162 | 0 | 0 |
-| n-minitrix | 807 | 1423 | 222 | 7 | 53 | 711 | 96 | 0 | 0 |
+| h0-roco | 1911 | 2870 | 510 | 3 | 214 | 1773 | 138 | 0 | 0 |
+| h0-trix | 881 | 1395 | 181 | 0 | 155 | 827 | 54 | 0 | 0 |
+| n-fleischmann | 1561 | 2140 | 317 | 0 | 52 | 1427 | 134 | 0 | 0 |
+| n-minitrix | 807 | 1423 | 222 | 7 | 53 | 716 | 91 | 0 | 0 |
 | n-piko | 372 | 507 | 90 | 0 | 39 | 344 | 28 | 0 | 0 |
 | Lokomotiven | 5143 | 5188 | 43 | 0 | 26 | 5101 | 42 | 0 | 0 |
 | Triebwagen | 202 | 228 | 26 | 0 | 26 | 200 | 2 | 0 | 0 |
 | Triebzüge | 336 | 1007 | 289 | 0 | 252 | 334 | 2 | 0 | 0 |
-| Personenwagen | 1984 | 3531 | 738 | 9 | 360 | 1730 | 254 | 0 | 0 |
-| Güterwagen | 2297 | 4369 | 930 | 0 | 196 | 1609 | 688 | 0 | 0 |
-| Sonderfahrzeuge | 55 | 76 | 14 | 1 | 7 | 33 | 22 | 0 | 0 |
-| Unbestimmt | 43 | 70 | 16 | 0 | 3 | 4 | 39 | 0 | 0 |
+| Personenwagen | 1984 | 3531 | 738 | 9 | 361 | 1747 | 237 | 0 | 0 |
+| Güterwagen | 2297 | 4369 | 930 | 0 | 196 | 1642 | 655 | 0 | 0 |
+| Sonderfahrzeuge | 55 | 76 | 14 | 1 | 7 | 35 | 20 | 0 | 0 |
+| Unbestimmt | 43 | 70 | 16 | 0 | 3 | 6 | 37 | 0 | 0 |
 | Gemischt | 210 | 889 | 210 | 0 | 170 | 198 | 12 | 0 | 0 |
 
-Gültige Verweise: 12486. Ungültige Verweise: 0. Dublettengruppen: 0.
+Gültige Verweise: 12584. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Fahrzeugfelder
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| lengthMm | 15358 | 11693 | 3665 |
+| lengthMm | 15358 | 11691 | 3667 |
 | runningNumber | 15358 | 3494 | 11864 |
 | minRadiusMm | 15358 | 6076 | 9282 |
 | eras | 15368 | 15197 | 171 |
@@ -48,7 +48,7 @@ Gültige Verweise: 12486. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 | Feld | Lokomotiven | Triebwagen | Triebzüge | Personenwagen | Güterwagen | Sonderfahrzeuge | Unbestimmt | Gemischt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| lengthMm | 54/5188 | 52/228 | 832/1007 | 1235/3531 | 720/4369 | 20/76 | 7/70 | 745/889 |
+| lengthMm | 54/5188 | 52/228 | 832/1007 | 1237/3531 | 720/4369 | 20/76 | 7/70 | 745/889 |
 | runningNumber | 1973/5188 | 126/228 | 902/1007 | 3520/3531 | 4367/4369 | 74/76 | 70/70 | 832/889 |
 | minRadiusMm | 1413/5188 | 116/228 | 733/1007 | 2320/3531 | 3928/4369 | 40/76 | 62/70 | 670/889 |
 | eras | 68/5188 | 0/228 | 0/1007 | 8/3540 | 86/4369 | 0/77 | 6/70 | 3/889 |
@@ -360,25 +360,25 @@ Gültige Verweise: 12486. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Vorbilder
 
-1108 Baureihen, davon 1 ohne Modell. Potenzielle Dublettengruppen: 0.
+1124 Baureihen, davon 1 ohne Modell. Potenzielle Dublettengruppen: 0.
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| aliases | 1108 | 981 | 127 |
-| axleFormula | 1108 | 1108 | 0 |
-| lengthMm | 1108 | 930 | 178 |
-| weightTonnes | 1108 | 568 | 540 |
-| vmaxKmh | 1108 | 733 | 375 |
-| builtFrom | 1108 | 852 | 256 |
-| builtTo | 1108 | 616 | 492 |
-| eras | 1108 | 1081 | 27 |
-| railways | 1108 | 1084 | 24 |
-| silhouette | 1108 | 1108 | 0 |
-| widthMm | 1108 | 435 | 673 |
-| heightMm | 1108 | 550 | 558 |
+| aliases | 1124 | 992 | 132 |
+| axleFormula | 1124 | 1124 | 0 |
+| lengthMm | 1124 | 938 | 186 |
+| weightTonnes | 1124 | 574 | 550 |
+| vmaxKmh | 1124 | 737 | 387 |
+| builtFrom | 1124 | 856 | 268 |
+| builtTo | 1124 | 619 | 505 |
+| eras | 1124 | 1097 | 27 |
+| railways | 1124 | 1100 | 24 |
+| silhouette | 1124 | 1124 | 0 |
+| widthMm | 1124 | 436 | 688 |
+| heightMm | 1124 | 553 | 571 |
 | powerKw | 580 | 395 | 185 |
 | traction | 580 | 580 | 0 |
-| src | 1108 | 1108 | 0 |
+| src | 1124 | 1124 | 0 |
 
 ## Prüfhinweise
 
@@ -773,6 +773,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:f-z-120 | 18 |
 | freight-cars:faals-150 | 13 |
 | freight-cars:faals-151 | 2 |
+| freight-cars:faccnpps-48 | 2 |
 | freight-cars:facns-133 | 3 |
 | freight-cars:fakks-127 | 5 |
 | freight-cars:fal-167 | 6 |
@@ -781,6 +782,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:falns-441v | 9 |
 | freight-cars:falrrs-152 | 2 |
 | freight-cars:fals-176 | 2 |
+| freight-cars:fals-6650 | 2 |
 | freight-cars:fals-wap | 9 |
 | freight-cars:fammoorr-050 | 2 |
 | freight-cars:fans-128 | 2 |
@@ -797,6 +799,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:gkks-1k | 3 |
 | freight-cars:gl-dresden | 25 |
 | freight-cars:gl-dresden-a9 | 1 |
+| freight-cars:glleh-dresden | 4 |
 | freight-cars:gllmghs-37 | 6 |
 | freight-cars:glmhs-leipzig | 4 |
 | freight-cars:glrhs-dresden | 4 |
@@ -806,15 +809,16 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:gr-kassel | 7 |
 | freight-cars:gs-210 | 17 |
 | freight-cars:gs-oppeln | 16 |
-| freight-cars:habbiillnss | 5 |
+| freight-cars:habbiillnss | 6 |
 | freight-cars:habbiins-2739 | 10 |
 | freight-cars:habbillns-351 | 13 |
 | freight-cars:habbins-350 | 8 |
 | freight-cars:habins-347 | 5 |
-| freight-cars:hbbillns-305 | 28 |
+| freight-cars:hbbillns-305 | 29 |
 | freight-cars:hbbins-306 | 5 |
 | freight-cars:hbcs-300 | 2 |
 | freight-cars:hbils-297 | 1 |
+| freight-cars:hbils-sbb | 5 |
 | freight-cars:hbis-299 | 10 |
 | freight-cars:hccrrs-332 | 4 |
 | freight-cars:hes-358 | 1 |
@@ -841,7 +845,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:laaprs-4395 | 2 |
 | freight-cars:laekks-543 | 1 |
 | freight-cars:lbgjs-598 | 8 |
-| freight-cars:leichtbaukesselwagen-uerdingen | 13 |
+| freight-cars:leichtbaukesselwagen-uerdingen | 15 |
 | freight-cars:lgs-580 | 19 |
 | freight-cars:nml-bay-281 | 2 |
 | freight-cars:o-halle | 3 |
@@ -883,7 +887,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:rlmmps-651 | 2 |
 | freight-cars:rm-stuttgart | 3 |
 | freight-cars:rmms-663 | 5 |
-| freight-cars:rmms-ulm | 7 |
+| freight-cars:rmms-ulm | 8 |
 | freight-cars:rnoos-644 | 3 |
 | freight-cars:rnoos-uz-3523 | 1 |
 | freight-cars:rns-3505 | 2 |
@@ -899,6 +903,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:samms-709 | 19 |
 | freight-cars:samms-710 | 1 |
 | freight-cars:sbb-db-sputnik | 3 |
+| freight-cars:schotterwagen-talbot-370 | 6 |
 | freight-cars:sdggmrs-738 | 61 |
 | freight-cars:sdggmrs-t2000 | 30 |
 | freight-cars:sdgkms-707 | 17 |
@@ -906,6 +911,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:sdgnss-t5 | 19 |
 | freight-cars:sggmrs-715 | 4 |
 | freight-cars:sggrss-733 | 10 |
+| freight-cars:sgmmns-40 | 1 |
 | freight-cars:sgns-691 | 115 |
 | freight-cars:sgns-694 | 2 |
 | freight-cars:sgs-693 | 3 |
@@ -931,15 +937,16 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:tanoos-896 | 5 |
 | freight-cars:taoos-894 | 6 |
 | freight-cars:tbis-869 | 3 |
-| freight-cars:tbis-870 | 4 |
+| freight-cars:tbis-870 | 6 |
 | freight-cars:tbis-871 | 3 |
 | freight-cars:tcs-850 | 3 |
 | freight-cars:td-928 | 7 |
-| freight-cars:tdgs-930 | 17 |
+| freight-cars:tdgs-930 | 18 |
 | freight-cars:tdns-0130 | 2 |
 | freight-cars:tdrrs-0884 | 3 |
 | freight-cars:tehs-50 | 6 |
 | freight-cars:tf-dsb | 1 |
+| freight-cars:tgpps-sbb | 6 |
 | freight-cars:tims-858 | 8 |
 | freight-cars:tms-851 | 8 |
 | freight-cars:topfwagen-1928 | 15 |
@@ -947,6 +954,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:uacns-82 | 4 |
 | freight-cars:uacs-4511 | 9 |
 | freight-cars:uacs-8090 | 16 |
+| freight-cars:uahs-franco-belge | 3 |
 | freight-cars:uces-9120 | 1 |
 | freight-cars:ud-mas | 10 |
 | freight-cars:uh-1r | 2 |
@@ -958,7 +966,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:x-erfurt | 5 |
 | freight-cars:z-5 | 6 |
 | freight-cars:zacens-75 | 9 |
-| freight-cars:zags-110 | 21 |
+| freight-cars:zags-110 | 22 |
 | freight-cars:zags-120 | 3 |
 | freight-cars:zags-63 | 11 |
 | freight-cars:zans-95 | 35 |
@@ -974,9 +982,11 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:ab4ue-38 | 6 |
 | passenger-cars:ab4ue-bay-02 | 12 |
 | passenger-cars:ab4yg | 5 |
+| passenger-cars:ab6ue-pr-06 | 1 |
 | passenger-cars:abc4ue-29 | 8 |
 | passenger-cars:abc4ue-35 | 3 |
 | passenger-cars:abc4ue-39 | 8 |
+| passenger-cars:abc4ue-pr-09 | 1 |
 | passenger-cars:abd-cfl | 1 |
 | passenger-cars:abge-modern | 3 |
 | passenger-cars:abm-223 | 3 |
@@ -1020,9 +1030,11 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:b4yg | 16 |
 | passenger-cars:b5-sj | 4 |
 | passenger-cars:bc-21 | 5 |
+| passenger-cars:bc3-pr-03 | 2 |
 | passenger-cars:bc4-pr-04 | 3 |
 | passenger-cars:bc4i-37 | 3 |
 | passenger-cars:bc4i-pr-langenschwalbach | 2 |
+| passenger-cars:bc4ue-pr-11 | 1 |
 | passenger-cars:bc4uep-42a | 8 |
 | passenger-cars:bci-28 | 12 |
 | passenger-cars:bcl-bay-09 | 1 |
@@ -1075,6 +1087,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:bybdzf-482 | 6 |
 | passenger-cars:bylb-421 | 15 |
 | passenger-cars:bylf-436 | 6 |
+| passenger-cars:c-pr-21 | 5 |
 | passenger-cars:c3-pr | 20 |
 | passenger-cars:c3ue-bay-99 | 2 |
 | passenger-cars:c4-pr-04 | 4 |
@@ -1088,6 +1101,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:c4ue-35 | 7 |
 | passenger-cars:c4ue-38 | 6 |
 | passenger-cars:c4ue-bay-29 | 1 |
+| passenger-cars:c4ue-pr-08 | 4 |
 | passenger-cars:c4uep-42a | 13 |
 | passenger-cars:ccue-bay-08 | 14 |
 | passenger-cars:centoporte | 3 |
@@ -1215,12 +1229,14 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:post-mr-a | 7 |
 | passenger-cars:post4ue-22 | 1 |
 | passenger-cars:ppue-bay-06 | 9 |
+| passenger-cars:pw3-pr-11 | 5 |
 | passenger-cars:pw3ue-bay-95 | 3 |
 | passenger-cars:pw4i-31 | 1 |
 | passenger-cars:pw4i-32 | 1 |
 | passenger-cars:pw4ue-23 | 9 |
 | passenger-cars:pw4ue-28 | 11 |
 | passenger-cars:pw4ue-36 | 8 |
+| passenger-cars:pw4ue-pr-04 | 3 |
 | passenger-cars:pw4uek-29 | 1 |
 | passenger-cars:pwi-30 | 12 |
 | passenger-cars:pwpost4i-pr-langenschwalbach | 2 |

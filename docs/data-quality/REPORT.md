@@ -8,7 +8,7 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 
 | Gruppe | Artikel | Einheiten | Mehrteilig | Ohne Einheiten | Teilweise | Verknüpft | Ohne Ref. | Nur ungültig | Ohne Quelle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gesamt | 11894 | 17190 | 2369 | 10 | 1093 | 10717 | 1177 | 0 | 0 |
+| Gesamt | 12064 | 17470 | 2426 | 10 | 1150 | 10838 | 1226 | 0 | 0 |
 | 0-lenz | 642 | 727 | 47 | 0 | 8 | 599 | 43 | 0 | 0 |
 | 0m-bemo | 58 | 58 | 0 | 0 | 0 | 55 | 3 | 0 | 0 |
 | h0-bemo-ac | 73 | 85 | 4 | 0 | 4 | 73 | 0 | 0 | 0 |
@@ -21,73 +21,74 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 | h0-trix-express | 51 | 83 | 16 | 0 | 16 | 35 | 16 | 0 | 0 |
 | h0-trix | 881 | 1395 | 181 | 0 | 155 | 827 | 54 | 0 | 0 |
 | h0e-bemo | 107 | 107 | 0 | 0 | 0 | 70 | 37 | 0 | 0 |
+| h0e-roco | 170 | 280 | 57 | 0 | 57 | 121 | 49 | 0 | 0 |
 | h0m-bemo | 524 | 566 | 16 | 0 | 16 | 482 | 42 | 0 | 0 |
 | n-fleischmann | 1561 | 2140 | 317 | 0 | 52 | 1427 | 134 | 0 | 0 |
 | n-minitrix | 807 | 1423 | 222 | 7 | 53 | 716 | 91 | 0 | 0 |
 | n-piko | 372 | 507 | 90 | 0 | 39 | 344 | 28 | 0 | 0 |
 | n-roco | 96 | 121 | 16 | 0 | 4 | 67 | 29 | 0 | 0 |
-| Lokomotiven | 5667 | 5716 | 47 | 0 | 26 | 5623 | 44 | 0 | 0 |
+| Lokomotiven | 5735 | 5784 | 47 | 0 | 26 | 5682 | 53 | 0 | 0 |
 | Triebwagen | 262 | 288 | 26 | 0 | 26 | 260 | 2 | 0 | 0 |
 | Triebzüge | 358 | 1089 | 311 | 0 | 274 | 356 | 2 | 0 | 0 |
-| Personenwagen | 2534 | 4116 | 755 | 9 | 375 | 2239 | 295 | 0 | 0 |
-| Güterwagen | 2687 | 4788 | 948 | 0 | 200 | 1934 | 753 | 0 | 0 |
-| Sonderfahrzeuge | 100 | 131 | 23 | 1 | 11 | 68 | 32 | 0 | 0 |
-| Unbestimmt | 44 | 72 | 17 | 0 | 4 | 7 | 37 | 0 | 0 |
-| Gemischt | 242 | 990 | 242 | 0 | 177 | 230 | 12 | 0 | 0 |
+| Personenwagen | 2577 | 4183 | 769 | 9 | 389 | 2270 | 307 | 0 | 0 |
+| Güterwagen | 2729 | 4862 | 976 | 0 | 228 | 1960 | 769 | 0 | 0 |
+| Sonderfahrzeuge | 102 | 133 | 23 | 1 | 11 | 68 | 34 | 0 | 0 |
+| Unbestimmt | 45 | 74 | 18 | 0 | 5 | 7 | 38 | 0 | 0 |
+| Gemischt | 256 | 1057 | 256 | 0 | 191 | 235 | 21 | 0 | 0 |
 
-Gültige Verweise: 14150. Ungültige Verweise: 0. Dublettengruppen: 0.
+Gültige Verweise: 14317. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Fahrzeugfelder
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| lengthMm | 17190 | 13357 | 3833 |
-| runningNumber | 17190 | 4992 | 12198 |
-| minRadiusMm | 17190 | 7079 | 10111 |
-| eras | 17200 | 16999 | 201 |
-| railways | 17200 | 16853 | 347 |
-| traction | 7314 | 7299 | 15 |
-| powered | 7207 | 3326 | 3881 |
-| decoder | 6979 | 6874 | 105 |
-| functions | 4787 | 2377 | 2410 |
+| lengthMm | 17470 | 13470 | 4000 |
+| runningNumber | 17470 | 5046 | 12424 |
+| minRadiusMm | 17470 | 7144 | 10326 |
+| eras | 17480 | 17235 | 245 |
+| railways | 17480 | 17067 | 413 |
+| traction | 7396 | 7381 | 15 |
+| powered | 7289 | 3408 | 3881 |
+| decoder | 7061 | 6947 | 114 |
+| functions | 4815 | 2395 | 2420 |
 | setLengthMm | 10 | 10 | 0 |
 
 ### Fehlend / anwendbar nach Artikelgruppe
 
 | Feld | Lokomotiven | Triebwagen | Triebzüge | Personenwagen | Güterwagen | Sonderfahrzeuge | Unbestimmt | Gemischt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| lengthMm | 54/5716 | 52/288 | 914/1089 | 1280/4116 | 730/4788 | 29/131 | 9/72 | 765/990 |
-| runningNumber | 2030/5716 | 131/288 | 962/1089 | 3599/4116 | 4439/4788 | 88/131 | 72/72 | 877/990 |
-| minRadiusMm | 1590/5716 | 132/288 | 726/1089 | 2579/4116 | 4184/4788 | 75/131 | 64/72 | 761/990 |
-| eras | 72/5716 | 0/288 | 0/1089 | 21/4125 | 97/4788 | 2/132 | 6/72 | 3/990 |
-| railways | 77/5716 | 2/288 | 3/1089 | 36/4125 | 167/4788 | 2/132 | 6/72 | 54/990 |
-| traction | 0/5716 | 0/288 | 15/1089 | – | – | 0/15 | – | 0/206 |
-| powered | 2820/5716 | 129/262 | 810/998 | – | – | 3/26 | – | 119/205 |
-| decoder | 55/5712 | 2/265 | 31/398 | 1/314 | 0/6 | 0/43 | 0/8 | 16/233 |
-| functions | 1969/3875 | 62/185 | 129/234 | 164/275 | 5/6 | 20/38 | 0/8 | 61/166 |
+| lengthMm | 54/5784 | 52/288 | 914/1089 | 1318/4183 | 790/4862 | 29/133 | 11/74 | 832/1057 |
+| runningNumber | 2048/5784 | 131/288 | 962/1089 | 3666/4183 | 4513/4862 | 90/133 | 74/74 | 940/1057 |
+| minRadiusMm | 1605/5784 | 132/288 | 726/1089 | 2646/4183 | 4258/4862 | 77/133 | 66/74 | 816/1057 |
+| eras | 73/5784 | 0/288 | 0/1089 | 21/4192 | 113/4862 | 2/134 | 6/74 | 30/1057 |
+| railways | 82/5784 | 2/288 | 3/1089 | 38/4192 | 185/4862 | 3/134 | 6/74 | 94/1057 |
+| traction | 0/5784 | 0/288 | 15/1089 | – | – | 0/15 | – | 0/220 |
+| powered | 2820/5784 | 129/262 | 810/998 | – | – | 3/26 | – | 119/219 |
+| decoder | 60/5780 | 2/265 | 31/398 | 1/314 | 0/6 | 0/43 | 0/8 | 20/247 |
+| functions | 1975/3897 | 62/185 | 129/234 | 164/275 | 5/6 | 20/38 | 0/8 | 65/172 |
 | setLengthMm | – | – | – | 0/9 | – | 0/1 | – | – |
 
 ## Digitalfunktionen
 
-40148 Funktionsbelegungen, davon 3102 mit OTHER und 0 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
+40503 Funktionsbelegungen, davon 3195 mit OTHER und 0 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
 
 | Offene Beschriftung | Anzahl |
 | --- | --- |
 | Wasserpumpe | 225 |
 | Lautstärke erhöhen | 153 |
 | Lautstärke senken | 153 |
+| Lautstärke lauter | 125 |
+| Lautstärke leiser | 125 |
 | Kipprost | 121 |
-| An-/Abkuppeln | 112 |
-| Lautstärke lauter | 107 |
-| Lautstärke leiser | 107 |
+| An-/Abkuppeln | 115 |
 | Bahnübergang | 85 |
 | Fahrpultbeleuchtung | 73 |
 | Fenster | 67 |
+| Hilfsbläser | 61 |
 | Umgebungsgeräusch Bahnhof | 60 |
-| Hilfsbläser | 56 |
 | Lokführer sichtbar/unsichtbar | 53 |
-| Leerlauf (nur mit F1 und in Fahrt) | 44 |
-| Abschlammen | 42 |
+| Leerlauf (nur mit F1 und in Fahrt) | 49 |
+| Abschlammen | 47 |
 | Türe öffnen/schließen | 35 |
 | Ölpumpe | 32 |
 | Strom führende Kupplung | 32 |
@@ -127,6 +128,7 @@ Gültige Verweise: 14150. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Schleifbock | 11 |
 | Tür öffnen/schließen | 11 |
 | Lichtfunktion Parkstellung | 10 |
+| Schneedach öffnen/schließen | 10 |
 | Toilettenspülung | 10 |
 | Verladegeräusch | 10 |
 | Ausschlacken | 9 |
@@ -181,10 +183,14 @@ Gültige Verweise: 14150. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Drahtbürste | 5 |
 | Elektrische Bremse mit Schaltwerkabschaltung | 5 |
 | Elektrische Bremse mit Schaltwerkdeaktivierung auslösen/aufheben (nur mit F1 und bei Fahrt) | 5 |
+| Entwässern (nur wenn F1 ein) | 5 |
 | Federspeicherbremse (nur mit F1 und im Stillstand) | 5 |
 | Kupplungsunterstützung | 5 |
+| Leerlaufbetrieb (nur wenn F1 ein und in Fahrt) | 5 |
 | Rangiergeräusch | 5 |
 | Rülpser | 5 |
+| Saugluft | 5 |
+| Saugluft stark | 5 |
 | Schneeschleuder | 5 |
 | Schwere Last | 5 |
 | Sifa | 5 |
@@ -243,7 +249,10 @@ Gültige Verweise: 14150. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Motor 2 (nur wenn F1 ein) | 3 |
 | Nothalt | 3 |
 | Nummerntafel- und Markierungslicht vorne | 3 |
+| Pantograph heben | 3 |
+| Pantograph senken | 3 |
 | Ruhe-Modus (nur mit F1 und im Stillstand) | 3 |
+| Saugluftbremse | 3 |
 | Schaffner (Ton) | 3 |
 | Schieberkastengeräusch | 3 |
 | Schienenknarren (F1, langsame Fahrt) | 3 |
@@ -432,25 +441,25 @@ Gültige Verweise: 14150. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Vorbilder
 
-1278 Baureihen, davon 1 ohne Modell. Potenzielle Dublettengruppen: 0.
+1284 Baureihen, davon 1 ohne Modell. Potenzielle Dublettengruppen: 0.
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| aliases | 1278 | 1133 | 145 |
-| axleFormula | 1278 | 1278 | 0 |
-| lengthMm | 1278 | 1026 | 252 |
-| weightTonnes | 1278 | 612 | 666 |
-| vmaxKmh | 1278 | 790 | 488 |
-| builtFrom | 1278 | 989 | 289 |
-| builtTo | 1278 | 707 | 571 |
-| eras | 1278 | 1252 | 26 |
-| railways | 1278 | 1255 | 23 |
-| silhouette | 1278 | 1278 | 0 |
-| widthMm | 1278 | 475 | 803 |
-| heightMm | 1278 | 581 | 697 |
-| powerKw | 628 | 432 | 196 |
-| traction | 628 | 628 | 0 |
-| src | 1278 | 1278 | 0 |
+| aliases | 1284 | 1138 | 146 |
+| axleFormula | 1284 | 1284 | 0 |
+| lengthMm | 1284 | 1028 | 256 |
+| weightTonnes | 1284 | 612 | 672 |
+| vmaxKmh | 1284 | 791 | 493 |
+| builtFrom | 1284 | 995 | 289 |
+| builtTo | 1284 | 711 | 573 |
+| eras | 1284 | 1258 | 26 |
+| railways | 1284 | 1261 | 23 |
+| silhouette | 1284 | 1284 | 0 |
+| widthMm | 1284 | 479 | 805 |
+| heightMm | 1284 | 582 | 702 |
+| powerKw | 629 | 432 | 197 |
+| traction | 629 | 629 | 0 |
+| src | 1284 | 1284 | 0 |
 
 ## Prüfhinweise
 
@@ -497,7 +506,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | ch-at-rail:ld-g-3-4 | 1 |
 | ch-at-rail:mob-gde-4-4 | 6 |
 | ch-at-rail:mob-ge-4-4 | 16 |
-| ch-at-rail:noelb-mh | 4 |
+| ch-at-rail:noelb-mh | 18 |
 | ch-at-rail:rabde-12-12 | 9 |
 | ch-at-rail:rabde-500 | 3 |
 | ch-at-rail:rabe-501 | 6 |
@@ -533,7 +542,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | ch-at-rail:rh-1044 | 37 |
 | ch-at-rail:rh-1046 | 6 |
 | ch-at-rail:rh-1067 | 6 |
-| ch-at-rail:rh-1099 | 6 |
+| ch-at-rail:rh-1099 | 23 |
 | ch-at-rail:rh-1110 | 5 |
 | ch-at-rail:rh-1110-5 | 5 |
 | ch-at-rail:rh-1245 | 6 |
@@ -544,7 +553,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | ch-at-rail:rh-2062 | 3 |
 | ch-at-rail:rh-2067 | 6 |
 | ch-at-rail:rh-2070 | 3 |
-| ch-at-rail:rh-2095 | 10 |
+| ch-at-rail:rh-2095 | 40 |
 | ch-at-rail:rh-2143 | 18 |
 | ch-at-rail:rh-44-ohne-bleche | 2 |
 | ch-at-rail:rh-4705 | 3 |
@@ -811,6 +820,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:g-7-1 | 20 |
 | de-rail:g-8-1 | 21 |
 | de-rail:gt-2x4-4 | 8 |
+| de-rail:hf-110-c | 3 |
 | de-rail:ice-1 | 7 |
 | de-rail:ice-2 | 4 |
 | de-rail:ice-3 | 4 |
@@ -879,6 +889,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:dampfschneeschleuder-henschel | 2 |
 | freight-cars:ddm-915 | 3 |
 | freight-cars:ddm-9880 | 4 |
+| freight-cars:dr-rollwagen-rf4 | 7 |
 | freight-cars:ealos-t-058 | 2 |
 | freight-cars:eanos-052 | 46 |
 | freight-cars:eaos-106 | 49 |
@@ -974,6 +985,10 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:nml-bay-281 | 3 |
 | freight-cars:o-halle | 3 |
 | freight-cars:o-nuernberg | 9 |
+| freight-cars:oebb-ggm-s | 11 |
+| freight-cars:oebb-oom-s | 5 |
+| freight-cars:oebb-ssm-s | 9 |
+| freight-cars:oebb-ww-s | 2 |
 | freight-cars:ok-nuernberg | 2 |
 | freight-cars:om-breslau | 34 |
 | freight-cars:om-koenigsberg | 6 |
@@ -1125,7 +1140,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:ab3-sj | 4 |
 | passenger-cars:ab3ue-bay-94 | 3 |
 | passenger-cars:ab3yg | 23 |
-| passenger-cars:ab4ip-s | 2 |
+| passenger-cars:ab4ip-s | 4 |
 | passenger-cars:ab4ue-23 | 9 |
 | passenger-cars:ab4ue-28 | 20 |
 | passenger-cars:ab4ue-35 | 4 |
@@ -1175,7 +1190,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:b3-pr | 12 |
 | passenger-cars:b3yg | 49 |
 | passenger-cars:b4i-30 | 2 |
-| passenger-cars:b4ip-s | 4 |
+| passenger-cars:b4ip-s | 19 |
 | passenger-cars:b4ue-22 | 1 |
 | passenger-cars:b4ue-bay-29 | 1 |
 | passenger-cars:b4yg | 28 |
@@ -1196,7 +1211,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:bcm-50-90-1 | 2 |
 | passenger-cars:bcme-y | 9 |
 | passenger-cars:bd3yg | 13 |
-| passenger-cars:bd4ip-s | 1 |
+| passenger-cars:bd4ip-s | 5 |
 | passenger-cars:bd4yg | 13 |
 | passenger-cars:bdghws-reko | 3 |
 | passenger-cars:bdms-272 | 5 |
@@ -1212,7 +1227,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:bge-modern | 2 |
 | passenger-cars:bghw-reko | 8 |
 | passenger-cars:bi-29 | 1 |
-| passenger-cars:bi-s | 9 |
+| passenger-cars:bi-s | 24 |
 | passenger-cars:bimdz-268 | 8 |
 | passenger-cars:bimdzf-269 | 8 |
 | passenger-cars:bimz-259 | 2 |

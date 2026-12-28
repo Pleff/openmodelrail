@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.28.5",
+  "revision": "2026.12.28.6",
   "kind": "prototype-catalog",
   "id": "freight-cars",
   "name": "Güterwagen",
@@ -475,6 +475,27 @@
       "title": "Bahndienstwagen-Online – 150 t-Kranwagen (Bauart 100)",
       "date": "2026-12-28",
       "url": "https://www.bahndienstwagen-online.de/bahn/BDW/BDW/KRAN/ba100_1.html"
+    },
+    "schmalspur-europa-bautzen": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "schmalspur-europa.at – Der vierachsige Güterwagen SSm/s und seine Varianten (Bautzen 1942/43)",
+      "date": "2026-12-28",
+      "url": "http://www.schmalspur-europa.at/schmalsp_30.htm"
+    },
+    "wp-rollwagen-transport": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia – Rollwagen (Transport), Version 271993456",
+      "date": "2026-12-28",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271993456"
+    },
+    "tramways-oebb-schmalspur-gw": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "tramways.at – Schmalspurige Güterwagen der Österreichischen Bundesbahnen",
+      "date": "2026-12-28",
+      "url": "https://www.tramways.at/other/OeBB_Schmalspur-Gw.htm"
     }
   },
   "prototypes": [
@@ -21309,6 +21330,487 @@
       },
       "src": "bdw-bauart-100",
       "note": "Drei Exemplare (80 80 979 0 006-8, 012-6, 013-4) von Krupp, ursprünglich 150 t bei 8 m Ausladung, später 160 t bei 7 m. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:oebb-ggm-s",
+      "code": "oebb-ggm-s",
+      "class": "GGm/s",
+      "aliases": [
+        "GGw/s"
+      ],
+      "name": "Vierachsiger gedeckter Schmalspur-Güterwagen, Bauart Bautzen",
+      "kind": "CAR",
+      "category": "BOX",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "builtFrom": 1942,
+      "builtTo": 1943,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DRB",
+        "DRG",
+        "DR",
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0981,
+            0.2819
+          ],
+          [
+            0.7181,
+            0.9019
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1288,
+            "diameterMm": 600
+          },
+          {
+            "pos": 0.2512,
+            "diameterMm": 600
+          },
+          {
+            "pos": 0.7488,
+            "diameterMm": 600
+          },
+          {
+            "pos": 0.8712,
+            "diameterMm": 600
+          }
+        ],
+        "widthMm": 1900
+      },
+      "livery": {
+        "body": "#6f3e29",
+        "roof": "#5c6064",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 20.86 Q 100 14.86 194 20.86 L 194 45.28 Z",
+        "detailPaths": [
+          "M 9 21.86 L 99.5 21.86 L 99.5 42.28 L 9 42.28 Z",
+          "M 100.5 21.86 L 191 21.86 L 191 42.28 L 100.5 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 30.21,
+            "r": 4.6
+          },
+          {
+            "cx": 53.23,
+            "r": 4.6
+          },
+          {
+            "cx": 146.77,
+            "r": 4.6
+          },
+          {
+            "cx": 169.79,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "schmalspur-europa-bautzen",
+      "note": "1942/43 von Waggonfabrik Busch (Bautzen) für 750/760 mm Spurweite und 20 t Ladegewicht gebaut, Breite 1.900 mm. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:oebb-oom-s",
+      "code": "oebb-oom-s",
+      "class": "OOm/s",
+      "aliases": [
+        "OOw/s"
+      ],
+      "name": "Vierachsiger offener Schmalspur-Güterwagen, Bauart Bautzen",
+      "kind": "CAR",
+      "category": "OPEN",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "builtFrom": 1942,
+      "builtTo": 1943,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DRB",
+        "DRG",
+        "DR",
+        "ÖBB"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0981,
+            0.2819
+          ],
+          [
+            0.7181,
+            0.9019
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1288,
+            "diameterMm": 600
+          },
+          {
+            "pos": 0.2512,
+            "diameterMm": 600
+          },
+          {
+            "pos": 0.7488,
+            "diameterMm": 600
+          },
+          {
+            "pos": 0.8712,
+            "diameterMm": 600
+          }
+        ],
+        "widthMm": 1900
+      },
+      "livery": {
+        "body": "#6f3e29",
+        "roof": "#5c3423",
+        "chassis": "#2c3035",
+        "label": "O-Wagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 29.58 L 194 29.58 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 28 29.58 L 28.6 29.58 L 28.6 42.28 L 28 42.28 Z",
+          "M 64 29.58 L 64.6 29.58 L 64.6 42.28 L 64 42.28 Z",
+          "M 100 29.58 L 100.6 29.58 L 100.6 42.28 L 100 42.28 Z",
+          "M 136 29.58 L 136.6 29.58 L 136.6 42.28 L 136 42.28 Z",
+          "M 172 29.58 L 172.6 29.58 L 172.6 42.28 L 172 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 30.21,
+            "r": 3.8
+          },
+          {
+            "cx": 53.23,
+            "r": 3.8
+          },
+          {
+            "cx": 146.77,
+            "r": 3.8
+          },
+          {
+            "cx": 169.79,
+            "r": 3.8
+          }
+        ]
+      },
+      "src": "schmalspur-europa-bautzen",
+      "note": "1942/43 von Waggonfabrik Busch (Bautzen) für 750/760 mm Spurweite und 20 t Ladegewicht gebaut, Breite 1.900 mm. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:oebb-ssm-s",
+      "code": "oebb-ssm-s",
+      "class": "SSm/s",
+      "name": "Vierachsiger Schmalspur-Rungenwagen, Bauart Bautzen/ÖBB",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "builtFrom": 1953,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "ÖBB",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0981,
+            0.2819
+          ],
+          [
+            0.7181,
+            0.9019
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1288,
+            "diameterMm": 600
+          },
+          {
+            "pos": 0.2512,
+            "diameterMm": 600
+          },
+          {
+            "pos": 0.7488,
+            "diameterMm": 600
+          },
+          {
+            "pos": 0.8712,
+            "diameterMm": 600
+          }
+        ],
+        "widthMm": 2400
+      },
+      "livery": {
+        "body": "#6f3e29",
+        "roof": "#5c3423",
+        "chassis": "#2c3035",
+        "label": "Rungenwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 37.28 L 194 37.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 30.75 37.28 L 31.25 37.28 L 31.25 42.28 L 30.75 42.28 Z",
+          "M 53.75 37.28 L 54.25 37.28 L 54.25 42.28 L 53.75 42.28 Z",
+          "M 76.75 37.28 L 77.25 37.28 L 77.25 42.28 L 76.75 42.28 Z",
+          "M 99.75 37.28 L 100.25 37.28 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 122.75 37.28 L 123.25 37.28 L 123.25 42.28 L 122.75 42.28 Z",
+          "M 145.75 37.28 L 146.25 37.28 L 146.25 42.28 L 145.75 42.28 Z",
+          "M 168.75 37.28 L 169.25 37.28 L 169.25 42.28 L 168.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 22.09,
+            "r": 4.09
+          },
+          {
+            "cx": 42.55,
+            "r": 4.09
+          },
+          {
+            "cx": 157.45,
+            "r": 4.09
+          },
+          {
+            "cx": 177.91,
+            "r": 4.09
+          }
+        ]
+      },
+      "src": "schmalspur-europa-bautzen",
+      "note": "Ab 1953/54 aus offenen Bautzener OOw/s umgebaute Schmalspur-Rungenwagen, ab ca. 1967 auf 2.400 mm verbreitert. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:dr-rollwagen-rf4",
+      "code": "dr-rollwagen-rf4",
+      "class": "DR Rollwagen 9,0 m",
+      "aliases": [
+        "Rf4",
+        "DRG Altbaurollwagen 9,0 m",
+        "DR Neubaurollwagen"
+      ],
+      "name": "Vierachsiger Schmalspur-Rollwagen mit 9.000 mm Fahrbühne",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 9000,
+      "builtFrom": 1929,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DRG",
+        "DR"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.0981,
+            0.2819
+          ],
+          [
+            0.7181,
+            0.9019
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1288,
+            "diameterMm": 500
+          },
+          {
+            "pos": 0.2512,
+            "diameterMm": 500
+          },
+          {
+            "pos": 0.7488,
+            "diameterMm": 500
+          },
+          {
+            "pos": 0.8712,
+            "diameterMm": 500
+          }
+        ]
+      },
+      "livery": {
+        "body": "#3c4045",
+        "roof": "#2c3035",
+        "chassis": "#24272b",
+        "label": "Schwarzgrau (Rollwagen) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 10 42 L 190 42 L 190 47 L 10 47 Z",
+        "detailPaths": [
+          "M 14 40 L 186 40 L 186 42 L 14 42 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 30,
+            "r": 3.2
+          },
+          {
+            "cx": 52,
+            "r": 3.2
+          },
+          {
+            "cx": 148,
+            "r": 3.2
+          },
+          {
+            "cx": 170,
+            "r": 3.2
+          }
+        ]
+      },
+      "src": "wp-rollwagen-transport",
+      "note": "Fahrbühnenlänge 9.000 mm (DRG-Altbaurollwagen ab 1929/1944 und geschweißte DR-Neubaurollwagen 1960–1962 für 750 und 1.000 mm Spurweite)."
+    },
+    {
+      "id": "freight-cars:oebb-ww-s",
+      "code": "oebb-ww-s",
+      "class": "WW/s",
+      "aliases": [
+        "ZB WW"
+      ],
+      "name": "Sechsachsiger Schmalspur-Rollwagen 760 mm, Bauart Jenbacher Werke",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "3'3'",
+      "builtFrom": 1986,
+      "builtTo": 1987,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "ÖBB",
+        "Zillertalbahn",
+        "PLB",
+        "NÖVOG"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "bogies": [
+          [
+            0.08,
+            0.34
+          ],
+          [
+            0.66,
+            0.92
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.11,
+            "diameterMm": 500
+          },
+          {
+            "pos": 0.21,
+            "diameterMm": 500
+          },
+          {
+            "pos": 0.31,
+            "diameterMm": 500
+          },
+          {
+            "pos": 0.69,
+            "diameterMm": 500
+          },
+          {
+            "pos": 0.79,
+            "diameterMm": 500
+          },
+          {
+            "pos": 0.89,
+            "diameterMm": 500
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5b3b2e",
+        "roof": "#3c2a22",
+        "chassis": "#2c3035",
+        "label": "Braun (Rollwagen) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 8 42 L 192 42 L 192 47 L 8 47 Z",
+        "detailPaths": [
+          "M 12 40 L 188 40 L 188 42 L 12 42 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 26,
+            "r": 3.2
+          },
+          {
+            "cx": 44,
+            "r": 3.2
+          },
+          {
+            "cx": 62,
+            "r": 3.2
+          },
+          {
+            "cx": 138,
+            "r": 3.2
+          },
+          {
+            "cx": 156,
+            "r": 3.2
+          },
+          {
+            "cx": 174,
+            "r": 3.2
+          }
+        ]
+      },
+      "src": "tramways-oebb-schmalspur-gw",
+      "note": "1986/87 von den Jenbacher Werken an die ÖBB geliefert (u. a. WW/s 89200–89214, 89758–89769), später auch bei Zillertalbahn, Pinzgauer Lokalbahn und NÖVOG. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
     }
   ]
 }

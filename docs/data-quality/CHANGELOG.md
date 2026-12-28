@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-57b · 28.12.2026
+
+[Roco Spur H0e](DQ-57.md#dq-57b--roco-spur-h0e). 170 Artikel im neuen Katalog `h0e-roco` (`2L-DC`, 9 mm), 121 mit Vorbild (sechs neue Vorbilder angelegt: `hf-110-c`, `oebb-ggm-s`, `oebb-oom-s`, `oebb-ssm-s`, `dr-rollwagen-rf4`, `oebb-ww-s`; drei bestehende Vorbilder erweitert), 49 offen, 17 ohne Länge nicht übernommen. 16 `ASSUMED`-Längen, `33253` als `CONFLICTING` markiert, 18 Funktionstabellen ergänzt. 12.064 Artikel, 10.838 mit Verweis, 1.284 Vorbilder.
+
 ## DQ-58a · 28.12.2026
 
 [Trix Express H0](DQ-58.md). 51 Artikel im neuen Katalog `h0-trix-express` (`3L-DC`), 35 mit Vorbild (zwei neue Vorbilder angelegt: `kran-bauart-100`, `gosa-z1`; sechs bestehende Vorbilder gezielt erweitert), 16 offen, 0 ausgelassen. Drei Funktionstabellen (`32021`, `32161`, `32441`, je 16 Tasten). `32399` als `CONFLICTING` markiert. 11.894 Artikel, 10.717 mit Verweis, 1.278 Vorbilder.

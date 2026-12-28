@@ -3606,8 +3606,8 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
       }
     }
   }
-  // Narrow gauge, gauge 0, Roco N and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a and DQ-58a
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0-trix-express"])
+  // Narrow gauge, gauge 0, Roco N/H0e and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a, DQ-57b and DQ-58a
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "h0-trix-express"])
     for (const a of read("vehicles", name).articles) for (const u of a.units) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...open].filter(n => !seen.has(n)), []);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
@@ -3885,8 +3885,8 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
   }
   assert.ok(links >= 1650, String(links));
   assert.deepEqual([...off].filter(n => !seen.has(n)), []);
-  // Narrow gauge, gauge 0, Roco N and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a and DQ-58a
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0-trix-express"])
+  // Narrow gauge, gauge 0, Roco N/H0e and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a, DQ-57b and DQ-58a
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "h0-trix-express"])
     for (const a of read("vehicles", name).articles) for (const u of a.units) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
   // UIC-Y and its revision Y/B 70 share body and dimensions: one prototype per class, not two
@@ -4718,4 +4718,72 @@ test("DQ-58a: Trix Express H0 catalog links verified prototypes and keeps doubtf
   for (const n of ["32021", "32161", "32441"]) {
     assert.equal(byId.get(n).units[0].digital?.functions?.length, 16, n);
   }
+});
+
+test("DQ-57b: Roco H0e catalog links verified narrow-gauge prototypes and keeps doubtful articles open", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  const catalog = read("vehicles", "h0e-roco");
+  assert.equal(catalog.scale, "H0");
+  assert.equal(catalog.scaleRatio, 87);
+  assert.equal(catalog.gaugeMm, 9);
+  assert.equal(catalog.powerSystem, "2L-DC");
+  assert.equal(catalog.articles.length, 170);
+  const byId = new Map<string, any>(catalog.articles.map((a: any) => [a.article, a]));
+  const assumed = new Set("33211 33224 33226 33227 33228 33255 33265 34019 34026 34027 34028 34029 34090 34528 34529 34535".split(" "));
+  const open = new Set(("31027 31029 31030 31031 31034 31035 33206 33207 33208 33209 33238 33241 33242 " +
+    "33314 33315 34030 34040 34041 34042 34043 34048 34049 34060 34061 34062 34063 34064 34065 34068 " +
+    "34090 34498 34499 34515 34559 34575 34589 34599 34600 34601 34602 34603 34604 34607 34620 34622 " +
+    "5130001 5140001 5150001 6640008").split(" "));
+  const seenOpen = new Set<string>();
+  let fnTables = 0;
+  for (const a of catalog.articles) {
+    assert.equal(a.certainty === "ASSUMED", assumed.has(a.article), a.id);
+    assert.equal(a.certainty === "CONFLICTING", a.article === "33253", a.id);
+    let linked = false;
+    for (const u of a.units) {
+      const fns = u.digital?.functions;
+      if (fns?.length) {
+        fnTables++;
+        for (const f of fns) {
+          assert.ok(!/^[-–—]+$/.test(f.label), `${a.id} F${f.key}`);
+          if (f.label === "Lautlos") assert.equal(f.role, "SOUND_FADE", `${a.id} F${f.key}`);
+          if (f.label === "An-/Abkuppeln" || /^Pantograph /.test(f.label)) assert.equal(f.role, "OTHER", `${a.id} F${f.key}`);
+        }
+      }
+      const p = prototypes.get(u.prototypeRef);
+      if (!p) continue;
+      linked = true;
+      if (p.eras) for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
+      if (p.railways) for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+      if (p.lengthMm && u.lengthMm) {
+        const dev = Math.abs(u.lengthMm * 87 / p.lengthMm - 1);
+        if (a.article === "33253") assert.ok(dev >= 0.03, a.id);
+        else if (u.prototypeRef.startsWith("freight-cars:")) assert.ok(dev < 0.09, `${a.id} ${u.lengthMm} mm / ${p.id}`);
+        else assert.ok(dev < 0.03, `${a.id} ${u.lengthMm} mm / ${p.id}`);
+      }
+    }
+    if (!linked) { assert.ok(open.has(a.article), a.id); seenOpen.add(a.article); }
+  }
+  assert.deepEqual([...open].filter(n => !seenOpen.has(n)), []);
+  assert.equal(fnTables, 18);
+  const ref = (n: string) => byId.get(n).units.map((u: any) => u.prototypeRef?.split(":")[1]);
+  assert.deepEqual(ref("33236"), ["hf-110-c"]);
+  assert.deepEqual(ref("33237"), ["hf-110-c"]);
+  assert.deepEqual(ref("33253"), ["hf-110-c"]);
+  assert.deepEqual(ref("34536"), ["oebb-ggm-s"]);
+  assert.deepEqual(ref("6640001"), ["oebb-ggm-s", "oebb-ggm-s"]);
+  assert.deepEqual(ref("34537"), ["oebb-oom-s"]);
+  assert.deepEqual(ref("6640004"), ["oebb-oom-s", "oebb-oom-s"]);
+  assert.deepEqual(ref("34580"), ["oebb-ssm-s"]);
+  assert.deepEqual(ref("6640009"), ["oebb-ssm-s", "oebb-ssm-s"]);
+  assert.deepEqual(ref("34571"), ["dr-rollwagen-rf4"]);
+  assert.deepEqual(ref("6640002"), ["dr-rollwagen-rf4", "dr-rollwagen-rf4"]);
+  assert.deepEqual(ref("6640005"), ["oebb-ww-s", "oebb-ww-s"]);
+  assert.deepEqual(ref("6640007"), ["oebb-ww-s", "oebb-ww-s"]);
+  assert.deepEqual(ref("33314"), [undefined]);
+  assert.deepEqual(ref("33315"), [undefined]);
+  assert.deepEqual(ref("33238"), [undefined]);
 });

@@ -1,5 +1,13 @@
 # Offene Befunde
 
+## DQ-57b
+
+[DQ-57b abgeschlossen](DQ-57.md#dq-57b--roco-spur-h0e). Offen bleiben:
+
+- 49 Artikel in `h0e-roco` ohne Vorbild und 17 ohne Längenangabe nicht übernommen ([Restliste](DQ-57.md#restliste-1)).
+- `33253` (DR BR 99 HF 110 C): Roco nennt 128 mm LüK (+9,4 % gegenüber 10.180 mm, `CONFLICTING`).
+- Für vier der sechs neuen Vorbilder (`oebb-ggm-s`, `oebb-oom-s`, `oebb-ssm-s`, `oebb-ww-s`) fehlt die Länge, für alle eine zweite Quelle.
+
 ## DQ-58a
 
 [DQ-58a abgeschlossen](DQ-58.md). Offen bleiben:

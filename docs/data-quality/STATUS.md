@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 28.12.2026
 
+**[DQ-52](DQ-52.md) abgeschlossen.** Breite, Höhe und Hauptdaten von 139 älteren Lok-Vorbildern mit Quellen verglichen. 121 Maße und 36 Hauptdaten berichtigt, 49 Maße entfernt.
+
 **[DQ-51](DQ-51.md) abgeschlossen.** Breite und Höhe von 303 Lok-Vorbildern mit der Quelle verglichen. 263 Werte berichtigt, 279 nicht belegte entfernt, 124 ergänzt.
 
 **[DQ-50](DQ-50.md) abgeschlossen.** Offene Reisezugwagen von Roco H0. 106 Wagen verknüpft, fünf Zuordnungen berichtigt, acht Vorbilder angelegt.
@@ -66,7 +68,7 @@
 
 ## Prüfstand
 
-Validator ohne Fehler oder Warnungen. 77 Validator-, 40 Build-, sechs Zeichen- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38, die 23 aus DQ-39, die 205 aus DQ-40, die 22 aus DQ-41, die sieben geänderten aus DQ-42, die 76 aus DQ-43, die 35 aus DQ-44, die 19 aus DQ-45, die 35 aus DQ-46, die 16 aus DQ-47, die drei aus DQ-48, die neun aus DQ-49 und die acht aus DQ-50 mit dem Portalcode gerendert und angesehen.
+Validator ohne Fehler oder Warnungen. 78 Validator-, 40 Build-, sechs Zeichen- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38, die 23 aus DQ-39, die 205 aus DQ-40, die 22 aus DQ-41, die sieben geänderten aus DQ-42, die 76 aus DQ-43, die 35 aus DQ-44, die 19 aus DQ-45, die 35 aus DQ-46, die 16 aus DQ-47, die drei aus DQ-48, die neun aus DQ-49 und die acht aus DQ-50 mit dem Portalcode gerendert und angesehen.
 
 ## Nächster Einstieg
 

@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-52 · 28.12.2026
+
+Maße und Hauptdaten der älteren Lok-Vorbilder aus Artikeln der deutschen Wikipedia in fester Version. Lücken füllen die Datenblätter von Udo Krupp und Wikipedia in anderen Sprachen. Jede Zeile der [Wertetabelle](DQ-52.md#alle-werte) verlinkt ihre Quelle.
+
 ## DQ-51 · 28.12.2026
 
 Breite und Höhe der Lok-Vorbilder aus genau den Artikeln von Wikipedia, die die Kataloge schon angeben, in fester Version. Jede Zeile der [Wertetabelle](DQ-51.md#alle-werte) verlinkt ihre Quelle. Für die Shay die Produktseite 38700 von Märklin, sie nennt keine Maße des Vorbilds.

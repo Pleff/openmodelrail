@@ -1,10 +1,17 @@
 # Offene Befunde
 
+## DQ-52
+
+[DQ-52 abgeschlossen](DQ-52.md). Offen bleiben:
+
+- Das Schema trennt Dachhöhe und Höhe mit gesenktem Stromabnehmer nicht, die Quellen mischen beides.
+- Quellen widersprechen sich bei der Breite von BR 120 und BR 111 und bei der Höhe von BR 52.80 und BR 515.
+- Für 11 Vorbilder ohne Maße und für Werte aus nur einer anderssprachigen Wikipedia wird eine weitere Quelle gesucht ([Liste](DQ-52.md#noch-offen)).
+
 ## DQ-51
 
 [DQ-51 abgeschlossen](DQ-51.md). Offen bleiben:
 
-- Breite und Höhe von 138 älteren Vorbildern aus DQ-01 bis DQ-24 und dem Grundbestand sind nicht mit einer Quelle verglichen. Bei 33 fehlt ein Link zur Quelle.
 - Für 279 entfernte Werte wird eine neue Quelle gesucht ([Liste](DQ-51.md#alle-werte)).
 - `edk-750` ist unbestätigt, `est-241-a`, `br-181-2` und `e-52` brauchen eine zweite Quelle für ihre Höhe.
 

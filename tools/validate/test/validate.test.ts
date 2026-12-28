@@ -4326,8 +4326,47 @@ test("DQ-51: width and height of locomotives follow the cited source", () => {
   assert.deepEqual(size("br-462"), [2820, undefined]);
   assert.deepEqual(size("br-628-4"), [2850, undefined]);
   // Nothing in the source: no value instead of a borrowed one
-  for (const code of ["br-18-3", "traxx-ms3", "br-185-2", "cd-749", "robel-54-22", "up-challenger-oel", "flirt-3-5", "fs-e444r"])
+  for (const code of ["br-18-3", "traxx-ms3", "cd-749", "robel-54-22", "up-challenger-oel", "flirt-3-5", "fs-e444r"])
     assert.deepEqual(size(code), [undefined, undefined], code);
+});
+
+test("DQ-52: older locomotives have documented dimensions and a real source", () => {
+  const catalogs = ["de-rail", "ch-at-rail", "rail-plus"].map(name => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", "prototypes", name + ".omrail.json"), "utf8")));
+  const prototypes = new Map<string, any>(catalogs.flatMap(c => c.prototypes).map((p: any) => [p.code, p]));
+  const size = (code: string) => {
+    assert.ok(prototypes.has(code), code);
+    const { widthMm, heightMm } = prototypes.get(code).appearance;
+    return [widthMm, heightMm];
+  };
+  // Total height with lowered pantographs where the source gives several heights
+  assert.deepEqual(size("br-103"), [3090, 4492]);
+  assert.deepEqual(size("br-140"), [3060, 4495]);
+  assert.deepEqual(size("br-101"), [2950, 4405]);
+  // Steam locomotives: height of the roof, not of the chimney
+  assert.deepEqual(size("br-38"), [2900, 4150]);
+  // One article, several designs: each takes the values of its own column
+  assert.deepEqual(size("br-193"), [3010, 4250]);
+  assert.deepEqual(size("br-248"), [3024, 4220]);
+  assert.deepEqual(size("br-249"), [3020, 4220]);
+  assert.deepEqual(size("v-100"), [undefined, 3990]);
+  assert.deepEqual(size("br-212"), [undefined, 4275]);
+  // Contradicting sources: the value stays open
+  for (const code of ["br-120", "br-120-0", "br-120-2"]) assert.deepEqual(size(code), [undefined, 3930], code);
+  assert.deepEqual(size("br-111"), [undefined, 4489]);
+  assert.deepEqual(size("br-515"), [2920, undefined]);
+  assert.deepEqual(size("br-52-80"), [undefined, undefined]);
+  // Added from another source than the article on the whole family
+  assert.deepEqual(size("br-185-2"), [2978, undefined]);
+  // Values of the converted class, not of the DB 212
+  const rh2048 = prototypes.get("rh-2048");
+  assert.deepEqual([rh2048.powerKw, rh2048.weightTonnes, rh2048.builtTo], [809, 62, 1994]);
+  // No prototype rests on an unlinked note or on an unpinned Wikipedia article
+  for (const c of catalogs) for (const p of c.prototypes) {
+    assert.notEqual(p.src, "ref-facts", p.id);
+    assert.ok(c.sources[p.src], p.id);
+    assert.doesNotMatch(c.sources[p.src].url ?? "", /wikipedia\.org\/wiki\//, p.id);
+  }
 });
 
 test("Fleischmann N function keys: switching direction and roles", () => {

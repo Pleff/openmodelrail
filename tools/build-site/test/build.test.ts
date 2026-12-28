@@ -37,7 +37,7 @@ function catalogs(folder: string) {
 test("DQ-51: small vehicles without a documented height keep small proportions", () => {
   const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
   for (const [id, documented, drawn] of [
-    ["rail-plus:br-650", undefined, 3500],
+    ["rail-plus:br-650", 3700, 3700],
     ["rail-plus:robel-54-22", undefined, 3500],
     ["rail-plus:cd-749", undefined, 4300],
     ["de-rail:koef-3", 3305, 3305],

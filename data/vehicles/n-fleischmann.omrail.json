@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.27.8",
+  "revision": "2026.12.28.1",
   "kind": "vehicle-catalog",
   "id": "n-fleischmann",
   "name": "N – Fleischmann Fahrzeuge (Neuheiten ab 2018)",
@@ -43515,7 +43515,8 @@
           "eras": [
             "II"
           ],
-          "lengthMm": 116
+          "lengthMm": 116,
+          "prototypeRef": "passenger-cars:bc4-pr-04"
         }
       ],
       "src": "fleischmann-neuheiten-2026"
@@ -43534,7 +43535,8 @@
           "eras": [
             "II"
           ],
-          "lengthMm": 116
+          "lengthMm": 116,
+          "prototypeRef": "passenger-cars:c4-pr-04"
         }
       ],
       "src": "fleischmann-neuheiten-2026"
@@ -43553,7 +43555,8 @@
           "eras": [
             "II"
           ],
-          "lengthMm": 116
+          "lengthMm": 116,
+          "prototypeRef": "passenger-cars:c4-pr-04"
         }
       ],
       "src": "fleischmann-neuheiten-2026"
@@ -43695,7 +43698,8 @@
           "eras": [
             "II"
           ],
-          "lengthMm": 64
+          "lengthMm": 64,
+          "prototypeRef": "freight-cars:pwgs-41"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -43787,7 +43791,8 @@
           "eras": [
             "II"
           ],
-          "lengthMm": 53
+          "lengthMm": 53,
+          "prototypeRef": "freight-cars:pwg-pr-14"
         }
       ],
       "src": "fleischmann-neuheiten-2026"
@@ -44144,7 +44149,8 @@
           "eras": [
             "II"
           ],
-          "lengthMm": 53
+          "lengthMm": 53,
+          "prototypeRef": "freight-cars:pwg-pr-14"
         }
       ],
       "src": "fleischmann-neuheiten-2019"
@@ -44326,7 +44332,8 @@
           "lengthMm": 135,
           "railways": [
             "DRG"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:ab4ue-35"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -44345,7 +44352,8 @@
           "lengthMm": 135,
           "railways": [
             "DRG"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:c4ue-35"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -44364,7 +44372,8 @@
           "lengthMm": 135,
           "railways": [
             "DRG"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:c4ue-35"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -44383,7 +44392,8 @@
           "lengthMm": 147,
           "railways": [
             "DRG"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:wr4ue-35"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -44402,7 +44412,8 @@
           "lengthMm": 141,
           "railways": [
             "DRG"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:pwpost4ue-28"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -44550,7 +44561,7 @@
         {
           "name": "Pw4ye",
           "kind": "CAR",
-          "category": "PASSENGER",
+          "category": "BAGGAGE",
           "railways": [
             "DB"
           ],
@@ -44595,7 +44606,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 79
+          "lengthMm": 79,
+          "prototypeRef": "passenger-cars:c3-pr"
         }
       ],
       "src": "fleischmann-neuheiten-2023"
@@ -44614,7 +44626,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 79
+          "lengthMm": 79,
+          "prototypeRef": "passenger-cars:c3-pr"
         }
       ],
       "src": "fleischmann-neuheiten-2023"
@@ -44633,7 +44646,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 79
+          "lengthMm": 79,
+          "prototypeRef": "passenger-cars:c3-pr"
         }
       ],
       "src": "fleischmann-neuheiten-2023"
@@ -44831,6 +44845,7 @@
       "name": "3-tlg. Set: Personenzug",
       "units": [
         {
+          "name": "Eilzugwagen",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -44839,9 +44854,11 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 131
+          "lengthMm": 131,
+          "prototypeRef": "passenger-cars:c4i-36"
         },
         {
+          "name": "Eilzugwagen",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -44850,11 +44867,13 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 131
+          "lengthMm": 131,
+          "prototypeRef": "passenger-cars:c4i-36"
         },
         {
+          "name": "Gepäckwagen",
           "kind": "CAR",
-          "category": "PASSENGER",
+          "category": "BAGGAGE",
           "railways": [
             "SNCB"
           ],
@@ -44887,13 +44906,14 @@
         {
           "name": "Dih",
           "kind": "CAR",
-          "category": "PASSENGER",
+          "category": "BAGGAGE",
           "railways": [
             "ÖBB"
           ],
           "eras": [
             "III"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:pwi-30"
         },
         {
           "name": "C3",
@@ -44916,6 +44936,7 @@
       "name": "3-tlg. Set: Personenzug",
       "units": [
         {
+          "name": "ABmyf",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -44924,9 +44945,11 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 131
+          "lengthMm": 131,
+          "prototypeRef": "passenger-cars:bc4i-37"
         },
         {
+          "name": "Bmyf",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -44935,9 +44958,11 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 131
+          "lengthMm": 131,
+          "prototypeRef": "passenger-cars:c4i-36"
         },
         {
+          "name": "Bmyf",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -44946,7 +44971,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 131
+          "lengthMm": 131,
+          "prototypeRef": "passenger-cars:c4i-36"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -44984,7 +45010,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:abm-225"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -45003,7 +45030,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bm-234"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -45022,7 +45050,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bm-234"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -45041,7 +45070,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bdms-273"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -45053,14 +45083,15 @@
       "units": [
         {
           "kind": "CAR",
-          "category": "PASSENGER",
+          "category": "DINING",
           "railways": [
             "DB"
           ],
           "eras": [
             "III"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bryl-446"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -45104,7 +45135,8 @@
           ],
           "eras": [
             "III"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:c3-pr"
         },
         {
           "name": "C3",
@@ -45115,7 +45147,8 @@
           ],
           "eras": [
             "III"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:c3-pr"
         }
       ],
       "src": "fleischmann-neuheiten-2027"
@@ -45126,6 +45159,7 @@
       "name": "2-tlg. Set 2: Personenzug Krefeld",
       "units": [
         {
+          "name": "C3",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -45134,11 +45168,13 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 80
+          "lengthMm": 80,
+          "prototypeRef": "passenger-cars:c3-pr"
         },
         {
+          "name": "Pw3",
           "kind": "CAR",
-          "category": "PASSENGER",
+          "category": "BAGGAGE",
           "railways": [
             "DB"
           ],
@@ -45833,7 +45869,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 53
+          "lengthMm": 53,
+          "prototypeRef": "freight-cars:pwg-pr-14"
         }
       ],
       "src": "fleischmann-neuheiten-2019"
@@ -45852,7 +45889,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 64
+          "lengthMm": 64,
+          "prototypeRef": "freight-cars:pwgs-41"
         }
       ],
       "src": "fleischmann-neuheiten-2023"
@@ -45871,7 +45909,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 64
+          "lengthMm": 64,
+          "prototypeRef": "freight-cars:pwgs-41"
         }
       ],
       "src": "fleischmann-neuheiten-2023"
@@ -45890,7 +45929,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 64
+          "lengthMm": 64,
+          "prototypeRef": "freight-cars:pwgs-41"
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25"
@@ -45909,7 +45949,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 64
+          "lengthMm": 64,
+          "prototypeRef": "freight-cars:pwgs-41"
         }
       ],
       "src": "fleischmann-neuheiten-2022"
@@ -46235,7 +46276,8 @@
           "lengthMm": 135,
           "railways": [
             "DB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:pw4ue-36"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -46254,7 +46296,8 @@
           "lengthMm": 135,
           "railways": [
             "DB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:ab4ue-35"
         }
       ],
       "src": "fleischmann-winterneuheiten-2020-21"
@@ -46274,7 +46317,8 @@
           "railways": [
             "DSG",
             "DB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:wr4ue-35"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -46293,7 +46337,8 @@
           "lengthMm": 136,
           "railways": [
             "DB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:b4i-30"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -46312,7 +46357,8 @@
           "lengthMm": 131,
           "railways": [
             "DB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:bc4i-37"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -46331,7 +46377,8 @@
           "lengthMm": 131,
           "railways": [
             "DB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:c4i-36"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -46350,7 +46397,8 @@
           "lengthMm": 131,
           "railways": [
             "DB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:c4i-36"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -46369,7 +46417,8 @@
           "lengthMm": 135,
           "railways": [
             "DB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:pw4ue-36"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -46662,7 +46711,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 87
+          "lengthMm": 87,
+          "prototypeRef": "passenger-cars:ci-28"
         }
       ],
       "src": "fleischmann-neuheiten-2023"
@@ -46681,7 +46731,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 87
+          "lengthMm": 87,
+          "prototypeRef": "passenger-cars:ci-28"
         }
       ],
       "src": "fleischmann-neuheiten-2023"
@@ -46700,7 +46751,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 87
+          "lengthMm": 87,
+          "prototypeRef": "passenger-cars:pwi-30"
         }
       ],
       "src": "fleischmann-neuheiten-2023"
@@ -46720,7 +46772,8 @@
             "III",
             "IV"
           ],
-          "lengthMm": 87
+          "lengthMm": 87,
+          "prototypeRef": "passenger-cars:ci-28"
         },
         {
           "kind": "CAR",
@@ -46732,7 +46785,8 @@
             "III",
             "IV"
           ],
-          "lengthMm": 87
+          "lengthMm": 87,
+          "prototypeRef": "passenger-cars:ci-28"
         }
       ],
       "src": "fleischmann-neuheiten-2023"
@@ -46751,7 +46805,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 131
+          "lengthMm": 131,
+          "prototypeRef": "passenger-cars:c4i-36"
         }
       ],
       "src": "fleischmann-neuheiten-2024"
@@ -46770,7 +46825,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 131
+          "lengthMm": 131,
+          "prototypeRef": "passenger-cars:c4i-36"
         }
       ],
       "src": "fleischmann-neuheiten-2024"
@@ -46808,7 +46864,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:am-203"
         }
       ],
       "src": "fleischmann-neuheiten-2024"
@@ -46827,7 +46884,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:abm-225"
         }
       ],
       "src": "fleischmann-neuheiten-2024"
@@ -46846,7 +46904,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bm-234"
         }
       ],
       "src": "fleischmann-neuheiten-2024"
@@ -46865,7 +46924,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bm-234"
         }
       ],
       "src": "fleischmann-neuheiten-2024"
@@ -46884,7 +46944,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bdms-273"
         }
       ],
       "src": "fleischmann-neuheiten-2024"
@@ -47057,7 +47118,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 131
+          "lengthMm": 131,
+          "prototypeRef": "passenger-cars:c4i-36"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -47076,7 +47138,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 131
+          "lengthMm": 131,
+          "prototypeRef": "passenger-cars:c4i-36"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -48959,7 +49022,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 53
+          "lengthMm": 53,
+          "prototypeRef": "freight-cars:pwg-pr-14"
         }
       ],
       "src": "fleischmann-neuheiten-2026"
@@ -49316,14 +49380,15 @@
       "units": [
         {
           "kind": "CAR",
-          "category": "PASSENGER",
+          "category": "FLAT",
           "railways": [
             "DB"
           ],
           "eras": [
             "IV"
           ],
-          "lengthMm": 138
+          "lengthMm": 138,
+          "prototypeRef": "freight-cars:laaekms-541"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -50127,7 +50192,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 64
+          "lengthMm": 64,
+          "prototypeRef": "freight-cars:pwgs-41"
         }
       ],
       "src": "fleischmann-neuheiten-2022"
@@ -50146,7 +50212,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 64
+          "lengthMm": 64,
+          "prototypeRef": "freight-cars:pwgs-41"
         }
       ],
       "src": "fleischmann-neuheiten-2022"
@@ -50165,7 +50232,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 64
+          "lengthMm": 64,
+          "prototypeRef": "freight-cars:pwgs-41"
         }
       ],
       "src": "fleischmann-neuheiten-2022"
@@ -50414,14 +50482,15 @@
       "units": [
         {
           "kind": "CAR",
-          "category": "BAGGAGE",
+          "category": "BOX",
           "railways": [
             "DBP"
           ],
           "eras": [
             "IV"
           ],
-          "lengthMm": 88
+          "lengthMm": 88,
+          "prototypeRef": "freight-cars:post-2ss-t-13"
         }
       ],
       "src": "fleischmann-neuheiten-2019"
@@ -50433,25 +50502,27 @@
       "units": [
         {
           "kind": "CAR",
-          "category": "BAGGAGE",
+          "category": "BOX",
           "railways": [
             "DBP"
           ],
           "eras": [
             "IV"
           ],
-          "lengthMm": 88
+          "lengthMm": 88,
+          "prototypeRef": "freight-cars:post-2ss-t-13"
         },
         {
           "kind": "CAR",
-          "category": "BAGGAGE",
+          "category": "BOX",
           "railways": [
             "DBP"
           ],
           "eras": [
             "IV"
           ],
-          "lengthMm": 88
+          "lengthMm": 88,
+          "prototypeRef": "freight-cars:post-2ss-t-13"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -51358,7 +51429,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:t2s"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -51428,14 +51500,15 @@
       "units": [
         {
           "kind": "CAR",
-          "category": "PASSENGER",
+          "category": "DINING",
           "eras": [
             "IV"
           ],
           "lengthMm": 165,
           "railways": [
             "DB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:bryl-446"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -51454,7 +51527,8 @@
           "lengthMm": 165,
           "railways": [
             "DB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:bm-234"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -51473,7 +51547,8 @@
           "lengthMm": 165,
           "railways": [
             "DB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:bm-234"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -51492,7 +51567,8 @@
           "lengthMm": 165,
           "railways": [
             "DB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:bdms-273"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -51603,7 +51679,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 87
+          "lengthMm": 87,
+          "prototypeRef": "passenger-cars:ci-28"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -51622,7 +51699,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 87
+          "lengthMm": 87,
+          "prototypeRef": "passenger-cars:ci-28"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -51641,7 +51719,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 87
+          "lengthMm": 87,
+          "prototypeRef": "passenger-cars:pwi-30"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -51743,7 +51822,8 @@
           "lengthMm": 131,
           "railways": [
             "ÖBB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:bc4i-37"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -51751,7 +51831,7 @@
     {
       "id": "n-fleischmann:867711",
       "article": "867711",
-      "name": "Eilzugwage",
+      "name": "Eilzugwagen 2. Klasse B4ipüh",
       "units": [
         {
           "kind": "CAR",
@@ -51760,9 +51840,11 @@
             "ÖBB"
           ],
           "eras": [
+            "III",
             "IV"
           ],
-          "lengthMm": 131
+          "lengthMm": 131,
+          "prototypeRef": "passenger-cars:c4i-36"
         }
       ],
       "src": "fleischmann-neuheiten-2019"
@@ -51770,7 +51852,7 @@
     {
       "id": "n-fleischmann:867712",
       "article": "867712",
-      "name": "Eilzugwage",
+      "name": "Eilzugwagen 2. Klasse B4ipüh",
       "units": [
         {
           "kind": "CAR",
@@ -51779,9 +51861,11 @@
             "ÖBB"
           ],
           "eras": [
+            "III",
             "IV"
           ],
-          "lengthMm": 131
+          "lengthMm": 131,
+          "prototypeRef": "passenger-cars:c4i-36"
         }
       ],
       "src": "fleischmann-neuheiten-2019"
@@ -51789,7 +51873,7 @@
     {
       "id": "n-fleischmann:867713",
       "article": "867713",
-      "name": "Eilzugwagen 2. K",
+      "name": "Eilzugwagen 2. Klasse Bauart B4",
       "units": [
         {
           "kind": "CAR",
@@ -51800,7 +51884,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 131
+          "lengthMm": 131,
+          "prototypeRef": "passenger-cars:c4i-36"
         }
       ],
       "src": "fleischmann-neuheiten-2019"
@@ -51808,7 +51893,7 @@
     {
       "id": "n-fleischmann:867714",
       "article": "867714",
-      "name": "Eilzugwagen 2. K",
+      "name": "Eilzugwagen 2. Klasse Bauart B4",
       "units": [
         {
           "kind": "CAR",
@@ -51819,7 +51904,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 131
+          "lengthMm": 131,
+          "prototypeRef": "passenger-cars:c4i-36"
         }
       ],
       "src": "fleischmann-neuheiten-2019"
@@ -51838,7 +51924,8 @@
           "lengthMm": 131,
           "railways": [
             "ÖBB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:c4i-36"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -51857,7 +51944,8 @@
           "lengthMm": 131,
           "railways": [
             "ÖBB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:c4i-36"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -52149,7 +52237,7 @@
         {
           "name": "WRmz",
           "kind": "CAR",
-          "category": "PASSENGER",
+          "category": "DINING",
           "eras": [
             "IV"
           ],
@@ -52210,10 +52298,11 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:avmz-111"
         },
         {
-          "name": "Bpm(b)z",
+          "name": "Bpmbz",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -52226,7 +52315,7 @@
           "prototypeRef": "passenger-cars:bpmz-291"
         },
         {
-          "name": "Bbmz",
+          "name": "Bpmz",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -52235,10 +52324,11 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bpmz-291"
         },
         {
-          "name": "Bbmz",
+          "name": "Bpmz",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -52247,7 +52337,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bpmz-291"
         }
       ],
       "src": "fleischmann-neuheiten-2022"
@@ -52347,7 +52438,8 @@
           "eras": [
             "V"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:ew-iv-a"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -52366,7 +52458,8 @@
           "eras": [
             "V"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:ew-iv-b"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -52385,7 +52478,8 @@
           "eras": [
             "V"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:ew-iv-b"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -52424,7 +52518,8 @@
           "eras": [
             "V"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:ew-iv-wr"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -54853,7 +54948,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 135
+          "lengthMm": 135,
+          "prototypeRef": "passenger-cars:ab4ue-35"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -54872,7 +54968,8 @@
           "eras": [
             "III"
           ],
-          "lengthMm": 135
+          "lengthMm": 135,
+          "prototypeRef": "passenger-cars:ab4ue-35"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -54892,7 +54989,8 @@
             "IV",
             "V"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:renfe-aa-8000"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -54912,7 +55010,8 @@
             "IV",
             "V"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:renfe-bb-8500"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -54932,7 +55031,8 @@
             "IV",
             "V"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:renfe-bb-8500"
         }
       ],
       "src": "fleischmann-neuheiten-2025"
@@ -54951,7 +55051,8 @@
           "eras": [
             "V"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bm-234"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -54970,7 +55071,8 @@
           "eras": [
             "V"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bm-234"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -55174,7 +55276,8 @@
           "lengthMm": 165,
           "railways": [
             "BLS"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:ew-iv-a"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -55193,7 +55296,8 @@
           "lengthMm": 165,
           "railways": [
             "BLS"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:ew-iv-b"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -55212,7 +55316,8 @@
           "lengthMm": 165,
           "railways": [
             "BLS"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:ew-iv-b"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -55553,7 +55658,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bvmz-185"
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25"
@@ -55585,14 +55691,15 @@
       "units": [
         {
           "kind": "CAR",
-          "category": "PASSENGER",
+          "category": "DINING",
           "railways": [
             "DB AG"
           ],
           "eras": [
             "VI"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:arkimbz-262"
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25"
@@ -55611,7 +55718,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bpmbzf-297"
         }
       ],
       "src": "fleischmann-winterneuheiten-2024-25"
@@ -55819,7 +55927,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 167
+          "lengthMm": 167,
+          "prototypeRef": "passenger-cars:dabpza-758"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025"
@@ -55838,7 +55947,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 167
+          "lengthMm": 167,
+          "prototypeRef": "passenger-cars:dbpza-753"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025"
@@ -55857,7 +55967,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 167
+          "lengthMm": 167,
+          "prototypeRef": "passenger-cars:dbpza-753"
         }
       ],
       "src": "fleischmann-herbstneuheiten-2025"
@@ -56136,7 +56247,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:abmz-30-70"
         }
       ],
       "src": "fleischmann-neuheiten-2027"
@@ -56195,7 +56307,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 170
+          "lengthMm": 170,
+          "prototypeRef": "passenger-cars:wrmz-88-70"
         }
       ],
       "src": "fleischmann-neuheiten-2027"
@@ -56360,7 +56473,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 83
+          "lengthMm": 83,
+          "prototypeRef": "passenger-cars:b3yg"
         },
         {
           "kind": "CAR",
@@ -56371,7 +56485,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 83
+          "lengthMm": 83,
+          "prototypeRef": "passenger-cars:b3yg"
         }
       ],
       "src": "fleischmann-neuheiten-2027"
@@ -56541,7 +56656,8 @@
           "lengthMm": 171,
           "lighting": {
             "technology": "LED"
-          }
+          },
+          "prototypeRef": "passenger-cars:dbpbzfa-763"
         }
       ],
       "src": "fleischmann-neuheiten-2026"
@@ -62387,7 +62503,8 @@
           "lengthMm": 165,
           "lighting": {
             "technology": "LED"
-          }
+          },
+          "prototypeRef": "passenger-cars:bpmbzf-297"
         }
       ],
       "src": "fleischmann-neuheiten-2022"
@@ -62445,7 +62562,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:bvmz-185"
         }
       ],
       "src": "fleischmann-neuheiten-2022"
@@ -62484,7 +62602,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:arkimbz-262"
         }
       ],
       "src": "fleischmann-neuheiten-2022"
@@ -62506,7 +62625,8 @@
           "lengthMm": 171,
           "lighting": {
             "technology": "LED"
-          }
+          },
+          "prototypeRef": "passenger-cars:dbpbzfa-763"
         }
       ],
       "src": "fleischmann-neuheiten-2023"
@@ -62525,7 +62645,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 167
+          "lengthMm": 167,
+          "prototypeRef": "passenger-cars:dabpza-758"
         }
       ],
       "src": "fleischmann-neuheiten-2023"
@@ -62545,7 +62666,8 @@
           "lengthMm": 167,
           "railways": [
             "DB AG"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:dbpza-753"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -62621,7 +62743,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 167
+          "lengthMm": 167,
+          "prototypeRef": "passenger-cars:dbpza-753"
         }
       ],
       "src": "fleischmann-neuheiten-2023"
@@ -62640,7 +62763,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 167
+          "lengthMm": 167,
+          "prototypeRef": "passenger-cars:dbpza-753"
         }
       ],
       "src": "fleischmann-neuheiten-2023"
@@ -62818,7 +62942,7 @@
         {
           "name": "Steuerwagen",
           "kind": "CAR",
-          "category": "PASSENGER",
+          "category": "CONTROL_TRAILER",
           "eras": [
             "VI"
           ],
@@ -63016,7 +63140,8 @@
           "eras": [
             "VI"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:ew-iv-a"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -63035,7 +63160,8 @@
           "lengthMm": 165,
           "railways": [
             "SBB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:ew-iv-b"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -63054,7 +63180,8 @@
           "lengthMm": 165,
           "railways": [
             "SBB"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:ew-iv-b"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -65173,6 +65300,7 @@
           "minRadiusMm": 192
         },
         {
+          "name": "C4 pr04 mit Bremserhaus",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -65180,9 +65308,11 @@
           ],
           "eras": [
             "II"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:c4-pr-04"
         },
         {
+          "name": "BC4 pr04 mit Bremserhaus",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -65190,9 +65320,11 @@
           ],
           "eras": [
             "II"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:bc4-pr-04"
         },
         {
+          "name": "C4 pr04",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -65200,7 +65332,8 @@
           ],
           "eras": [
             "II"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:c4-pr-04"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -65233,6 +65366,7 @@
           "minRadiusMm": 192
         },
         {
+          "name": "C4 pr04 mit Bremserhaus",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -65240,9 +65374,11 @@
           ],
           "eras": [
             "II"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:c4-pr-04"
         },
         {
+          "name": "BC4 pr04 mit Bremserhaus",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -65250,9 +65386,11 @@
           ],
           "eras": [
             "II"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:bc4-pr-04"
         },
         {
+          "name": "C4 pr04",
           "kind": "CAR",
           "category": "PASSENGER",
           "railways": [
@@ -65260,7 +65398,8 @@
           ],
           "eras": [
             "II"
-          ]
+          ],
+          "prototypeRef": "passenger-cars:c4-pr-04"
         }
       ],
       "src": "fleischmann-neuheiten-2020"
@@ -65406,7 +65545,8 @@
           "eras": [
             "IV"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:abm-225"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -65701,7 +65841,8 @@
           "eras": [
             "I"
           ],
-          "name": "Güterzugbegleitwagen"
+          "name": "Güterzugbegleitwagen",
+          "prototypeRef": "freight-cars:pwg-pr-14"
         }
       ],
       "src": "fleischmann-neuheiten-2021"
@@ -65804,7 +65945,8 @@
           "eras": [
             "I"
           ],
-          "name": "Güterzugbegleitwagen"
+          "name": "Güterzugbegleitwagen",
+          "prototypeRef": "freight-cars:pwg-pr-14"
         }
       ],
       "src": "fleischmann-neuheiten-2021",
@@ -66966,7 +67108,8 @@
           "eras": [
             "V"
           ],
-          "lengthMm": 165
+          "lengthMm": 165,
+          "prototypeRef": "passenger-cars:wrmz-88-70"
         }
       ],
       "src": "fleischmann-neuheiten-2023"

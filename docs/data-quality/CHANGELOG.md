@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-49 · 28.12.2026
+
+[Reisezugwagen von Fleischmann N](DQ-49.md). 127 Wagen aus 114 Artikeln anhand der Bildunterschriften verknüpft, neun fehlende Vorbilder angelegt. Namen, Epochen und Wagengattung einzelner Wagen berichtigt, ebenso eine falsche Aussage in DQ-40. 10.270 Artikel, 9.150 mit Verweis, 1.100 Vorbilder.
+
 ## DQ-48 · 28.12.2026
 
 [Güterwagensets von Trix H0 und Minitrix](DQ-48.md). 58 Wagen aus 36 Artikeln verknüpft, drei fehlende Vorbilder angelegt. Zehn Minitrix-Sets in Einzelwagen aufgeteilt, 15651, 15678 und 18723 berichtigt. 10.270 Artikel, 9.043 mit Verweis, 1.091 Vorbilder.

@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 28.12.2026
 
+**[DQ-49](DQ-49.md) abgeschlossen.** Reisezugwagen von Fleischmann N nach den Bildunterschriften der Prospekte. 127 Wagen verknüpft, neun Vorbilder angelegt.
+
 **[DQ-48](DQ-48.md) abgeschlossen.** Güterwagensets von Trix H0 und Minitrix. 58 Wagen verknüpft, drei Vorbilder angelegt, zehn Sets in Einzelwagen aufgeteilt.
 
 **[DQ-47](DQ-47.md) abgeschlossen.** Güterwagensets von Märklin H0. 250 Wagen verknüpft, 14 Vorbilder angelegt, Shimmns 708 und 718 berichtigt.
@@ -48,7 +50,7 @@
 
 **[DQ-25](DQ-25.md) abgeschlossen.** Alle Vorbilder auf Dubletten geprüft, eine entfernt.
 
-**[DQ-21](DQ-21.md), [DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen.** 9.043 von 10.270 Artikeln sind mit 1.091 Vorbildern verknüpft. Bei den Lokomotiven sind es 5.101 von 5.143, bei Triebwagen 200 von 202 und bei Triebzügen 334 von 336. Vier Verweise bleiben ungeprüft. Alle Vorbilder haben die drei visuellen Felder. Format 0.1.0.
+**[DQ-21](DQ-21.md), [DQ-22](DQ-22.md), [DQ-23](DQ-23.md) und [DQ-24](DQ-24.md) abgeschlossen.** 9.150 von 10.270 Artikeln sind mit 1.100 Vorbildern verknüpft. Bei den Lokomotiven sind es 5.101 von 5.143, bei Triebwagen 200 von 202 und bei Triebzügen 334 von 336. Vier Verweise bleiben ungeprüft. Alle Vorbilder haben die drei visuellen Felder. Format 0.1.0.
 
 **[DQ-DIGITAL-02](DQ-DIGITAL-02.md) abgeschlossen.** 119 Minitrix-Artikel geprüft. Von 3.619 Funktionsbelegungen haben 3.577 eine spezifische Rolle. [42 offene Belegungen](REPORT.md#digitalfunktionen) betreffen 18 Artikel.
 
@@ -60,8 +62,8 @@
 
 ## Prüfstand
 
-Validator ohne Fehler oder Warnungen. 74 Validator-, 39 Build-, sechs Zeichen- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38, die 23 aus DQ-39, die 205 aus DQ-40, die 22 aus DQ-41, die sieben geänderten aus DQ-42, die 76 aus DQ-43, die 35 aus DQ-44, die 19 aus DQ-45, die 35 aus DQ-46, die 16 aus DQ-47 und die drei aus DQ-48 mit dem Portalcode gerendert und angesehen.
+Validator ohne Fehler oder Warnungen. 75 Validator-, 39 Build-, sechs Zeichen- und sechs Analysetests bestanden. Portalbuild erfolgreich. Alle 150 Seitenansichten aus DQ-21 bis DQ-24 sowie die 52 aus DQ-28, die acht aus DQ-29, die 18 aus DQ-30, die 19 aus DQ-31, die zehn aus DQ-32, die 91 aus DQ-33, die elf aus DQ-34, die 34 aus DQ-35, die 83 aus DQ-36, die 19 aus DQ-37, die 20 aus DQ-38, die 23 aus DQ-39, die 205 aus DQ-40, die 22 aus DQ-41, die sieben geänderten aus DQ-42, die 76 aus DQ-43, die 35 aus DQ-44, die 19 aus DQ-45, die 35 aus DQ-46, die 16 aus DQ-47, die drei aus DQ-48 und die neun aus DQ-49 mit dem Portalcode gerendert und angesehen.
 
 ## Nächster Einstieg
 
-Die [Restliste](OPEN_ISSUES.md#dq-22-bis-dq-24) abarbeiten und für die neuen Vorbilder zweite Quellen suchen. Bei Piko H0 folgen die Kataloge 2022 bis 2025, dazu die [Restliste der Wagen](DQ-44.md#restliste). Offene Sets von Fleischmann, Piko N und Roco stehen in der [Restliste von DQ-45](DQ-45.md#restliste), die Reisezugsets von Märklin und Trix in der [von DQ-46](DQ-46.md#restliste), die Güterwagensets von Märklin in der [von DQ-47](DQ-47.md#restliste) und die von Trix H0 und Minitrix in der [von DQ-48](DQ-48.md#restliste). Nach jeder Datenänderung den Bericht erneut erzeugen und die Abweichung zur Baseline dokumentieren.
+Die [Restliste](OPEN_ISSUES.md#dq-22-bis-dq-24) abarbeiten und für die neuen Vorbilder zweite Quellen suchen. Bei Piko H0 folgen die Kataloge 2022 bis 2025, dazu die [Restliste der Wagen](DQ-44.md#restliste). Offene Sets von Fleischmann, Piko N und Roco stehen in der [Restliste von DQ-45](DQ-45.md#restliste), die Reisezugsets von Märklin und Trix in der [von DQ-46](DQ-46.md#restliste), die Güterwagensets von Märklin in der [von DQ-47](DQ-47.md#restliste) und die von Trix H0 und Minitrix in der [von DQ-48](DQ-48.md#restliste). Offene Reisezugwagen von Fleischmann N stehen in der [von DQ-49](DQ-49.md#restliste). Nach jeder Datenänderung den Bericht erneut erzeugen und die Abweichung zur Baseline dokumentieren.

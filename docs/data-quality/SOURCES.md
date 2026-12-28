@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-49 · 28.12.2026
+
+Bauart der Modelle aus den Bildunterschriften der schon erfassten Prospekte von Fleischmann, dazu die Bilder selbst. Technische Daten der [neun neuen Vorbilder](DQ-49.md#neue-vorbilder) aus sechs Artikeln von Wikipedia in fester Version, je Vorbild verlinkt.
+
 ## DQ-48 · 28.12.2026
 
 Wagen der Sets aus der Produktdatenbank von Trix und Märklin, Text und Bild. Technische Daten der [drei neuen Vorbilder](DQ-48.md#neue-vorbilder) aus der Liste bayerischer Güterwagen von Wikipedia und einem Artikel des DM-Toys Blogs. Preußische Gattungszeichen nach dem Wikipedia-Artikel über Güterwagen der Verbandsbauart.

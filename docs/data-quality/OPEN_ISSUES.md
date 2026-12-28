@@ -1,5 +1,9 @@
 # Offene Befunde
 
+## DQ-49
+
+[DQ-49 abgeschlossen](DQ-49.md). Offen bleiben die [Restliste](DQ-49.md#restliste) mit 57 Artikeln von Fleischmann N, die Länge von AB4ü-35 und Post 2ss-t/13 und zweite Quellen für die neun neuen Vorbilder.
+
 ## DQ-48
 
 [DQ-48 abgeschlossen](DQ-48.md). Offen bleiben die [Restliste](DQ-48.md#restliste) mit 36 ganz und 22 teilweise offenen Güterwagensets von Trix H0 und Minitrix, die Setlänge von Minitrix 15476, eine Kranform im Portal und zweite Quellen für die drei neuen Vorbilder.

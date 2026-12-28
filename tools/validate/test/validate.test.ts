@@ -3838,7 +3838,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
   const catalog = read("prototypes", "passenger-cars");
   const prototypes = new Map<string, any>(catalog.prototypes.map((p: any) => [p.id, p]));
-  assert.equal(prototypes.size, 306);
+  assert.equal(prototypes.size, 314);
   for (const p of prototypes.values()) {
     assert.ok(catalog.sources[p.src], p.id);
     // No documented length: the drawing says so instead of showing a guess as a fact
@@ -3850,10 +3850,10 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
     const a = catalogs.get(c).articles.find((x: any) => x.article === n);
     return a.units?.[i] ?? a;
   };
-  // Exact scale models that differ from the prototype by 3 % or more, see DQ-40 and DQ-41
+  // Exact scale models that differ from the prototype by 3 % or more, see DQ-40, DQ-41 and DQ-49
   const off = new Set(("h0-roco:6200274 n-minitrix:11628 n-minitrix:18474 n-minitrix:15377 n-minitrix:15459 " +
     "n-minitrix:15880 n-minitrix:15887 n-piko:40660 n-piko:40661 n-piko:40663 n-piko:40672 " +
-    "n-piko:40664 n-piko:40665 n-piko:40666 n-piko:40667 n-piko:40669 n-piko:40670 n-piko:40671").split(" "));
+    "n-piko:40664 n-piko:40665 n-piko:40666 n-piko:40667 n-piko:40669 n-piko:40670 n-piko:40671 n-fleischmann:6260109").split(" "));
   // Maerklin and Trix shorten their coaches to these lengths
   const shortened = new Set([220, 230, 240, 260, 264, 265, 265.3, 267, 268, 270, 271, 282, 282.5, 283, 285, 286, 301]);
   // Roco shortens its ICE 1 coaches as well, see DQ-46
@@ -4227,6 +4227,38 @@ test("DQ-48: freight sets of Trix H0 and Minitrix keep the facts that were check
   for (const [c, n] of [["n-minitrix", "15302"], ["n-minitrix", "15401"], ["n-minitrix", "15715"], ["n-minitrix", "18726"],
     ["n-minitrix", "15994"], ["h0-trix", "24116"], ["h0-trix", "24367"], ["h0-trix", "24547"]])
     assert.ok(refs(c, n).includes(undefined), n);
+});
+
+test("DQ-49: Fleischmann N coaches follow the captions printed below the pictures", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const articles = new Map<string, any>(read("vehicles", "n-fleischmann").articles.map((a: any) => [a.article, a]));
+  const units = (n: string) => articles.get(n).units ?? [articles.get(n)];
+  const refs = (n: string) => units(n).map((u: any) => u.prototypeRef?.split(":")[1]);
+  const coaches = new Map<string, any>(read("prototypes", "passenger-cars").prototypes.map((p: any) => [p.code, p]));
+
+  // Riveted and welded express coaches are different types with different lengths
+  assert.deepEqual(["c4i-30", "c4i-36", "bc4i-37"].map(c => coaches.get(c).lengthMm), [20960, 20860, 21035]);
+  for (const n of ["867506", "6260020", "867711", "867713", "6260063"]) assert.deepEqual(refs(n), ["c4i-36"], n);
+  assert.deepEqual(refs("6260067"), ["bc4i-37", "c4i-36", "c4i-36"]);
+  assert.deepEqual(["bryl-446", "c4-pr-04", "bc4-pr-04"].map(c => coaches.get(c).lengthMm), [26400, 18550, 18550]);
+  for (const n of ["781209", "781289"])
+    assert.deepEqual(refs(n), ["br-78", "c4-pr-04", "bc4-pr-04", "c4-pr-04"], n);
+  // Twelve compartments in the picture: series 8500, the ten of the series 8000 second class do not fit
+  assert.deepEqual([refs("863901"), refs("863902")], [["renfe-aa-8000"], ["renfe-bb-8500"]]);
+  // Wide windows of the second class tell the type of 1963 from the one of 1954
+  for (const n of ["863922", "863923", "6260070", "6260071"]) assert.deepEqual(refs(n), ["bm-234"], n);
+  // A later flyer corrects the captions of the first one
+  assert.deepEqual(units("881915").map((u: any) => u.name), ["Avmz", "Bpmbz", "Bpmz", "Bpmz"]);
+  assert.deepEqual(refs("881915"), ["avmz-111", "bpmz-291", "bpmz-291", "bpmz-291"]);
+  // Names were cut off
+  for (const a of articles.values()) assert.doesNotMatch(a.name, /Eilzugwage$|2\. K$/, a.id);
+
+  // Several types fit, or there is no independent source: the link stays open
+  for (const n of ["863920", "6260068", "861204", "6260044", "862901", "862902", "878103", "806501", "807101", "808002",
+    "6260099", "813908", "805304"]) assert.deepEqual(refs(n), [undefined], n);
+  for (const n of ["6260004", "6260006", "6260019", "6260054", "6260104", "6260115", "881901", "881903", "881910", "881912"])
+    assert.ok(refs(n).includes(undefined), n);
 });
 
 test("Fleischmann N function keys: switching direction and roles", () => {

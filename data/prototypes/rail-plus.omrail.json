@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.28.4",
+  "revision": "2026.12.28.5",
   "kind": "prototype-catalog",
   "id": "rail-plus",
   "name": "Baureihen aus den Fahrzeugkatalogen – Ergänzungen",
@@ -1253,6 +1253,13 @@
       "title": "Wikipedia – JŽ-Baureihe 740, Version 266135172",
       "date": "2026-04-13",
       "url": "https://de.wikipedia.org/w/index.php?oldid=266135172"
+    },
+    "wp-cz-loko-effiliner-1600": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia – CZ Loko EffiLiner 1600, Version 264694311",
+      "date": "2026-12-28",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=264694311"
     }
   },
   "prototypes": [
@@ -2314,7 +2321,11 @@
         "EB",
         "ČD",
         "agilis",
-        "WEG"
+        "WEG",
+        "trilex",
+        "Vogtlandbahn",
+        "Waldbahn",
+        "ODEG"
       ],
       "appearance": {
         "bodyStyle": "RAILBUS",
@@ -3724,7 +3735,8 @@
         "MRCE",
         "Alpha Trains",
         "REGIOJET",
-        "Steiermarkbahn"
+        "Steiermarkbahn",
+        "PRESS"
       ]
     },
     {
@@ -9167,7 +9179,9 @@
       "builtTo": 1979,
       "eras": [
         "IV",
-        "V"
+        "V",
+        "III",
+        "VI"
       ],
       "railways": [
         "ČSD",
@@ -13294,7 +13308,8 @@
         "VI"
       ],
       "railways": [
-        "ČD"
+        "ČD",
+        "IDS Cargo"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -13659,7 +13674,8 @@
         "ČSD",
         "ČD",
         "ŽSSK",
-        "SKPL"
+        "SKPL",
+        "DR"
       ],
       "appearance": {
         "bodyStyle": "RAILBUS",
@@ -28476,7 +28492,8 @@
       "railways": [
         "PKP",
         "PKP Cargo",
-        "CTL"
+        "CTL",
+        "Polska Rail"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -28821,6 +28838,126 @@
       },
       "src": "wp-jz-baureihe-740",
       "note": "Länge über Kupplung. Die D 10 der Zillertalbahn fährt nach dem Umbau 70 km/h."
+    },
+    {
+      "id": "rail-plus:cz-loko-753-6",
+      "code": "cz-loko-753-6",
+      "class": "ČD Cargo 753.6",
+      "aliases": [
+        "753.6",
+        "EffiLiner 1600",
+        "CZ Loko 753.6"
+      ],
+      "name": "CZ Loko EffiLiner 1600 (Reihe 753.6) – Modernisierter Umbau aus ČSD T 478.3",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 16660,
+      "vmaxKmh": 100,
+      "powerKw": 1550,
+      "weightTonnes": 76,
+      "builtFrom": 2012,
+      "builtTo": 2024,
+      "eras": [
+        "VI"
+      ],
+      "railways": [
+        "ČD Cargo",
+        "CZ LOKO",
+        "SD-KD",
+        "Orlen Unipetrol Doprava"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "heightMm": 4450,
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.1,
+            0.17
+          ],
+          [
+            0.83,
+            0.9
+          ]
+        ],
+        "louvres": [
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.58,
+            0.72
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.293,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.707,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1000
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.323
+          ],
+          [
+            0.677,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#1f4d8c",
+        "roof": "#84898f",
+        "chassis": "#30343a",
+        "label": "ČD Cargo Blau · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 26 24 Q 28 20 34 20 L 166 20 Q 172 20 174 24 L 178 44 Z",
+        "detailPaths": [
+          "M 32 25 L 48 25 L 48 31 L 32 31 Z",
+          "M 152 25 L 168 25 L 168 31 L 152 31 Z",
+          "M 60 28 L 140 28",
+          "M 15 42 L 22 42 M 178 42 L 185 42",
+          "M 54 20 V 19 H 65 V 20 M 69 20 V 19 H 80 V 20",
+          "M 104 20 L 106 15 H 113 L 115 20"
+        ],
+        "wheels": [
+          {
+            "cx": 37.2,
+            "r": 4.3
+          },
+          {
+            "cx": 64.9,
+            "r": 4.3
+          },
+          {
+            "cx": 135.1,
+            "r": 4.3
+          },
+          {
+            "cx": 162.8,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-cz-loko-effiliner-1600",
+      "note": "21 Umbauten durch CZ Loko auf Basis der ČSD-Reihe T 478.3/753 (1.550 kW, 76 t, Länge 16.660 mm, Höhe 4.450 mm, Raddurchmesser 1.000 mm, Drehzapfenabstand 9.000 mm, Drehgestellachsstand 2.400 mm)."
     }
   ],
   "note": "Die Darstellungen sind schematisch. Radmaße, Positionen, Proportionen und Grundfarben in appearance, silhouette und livery sind teilweise aus verwandten Bauarten abgeleitet. Technische Maße nur anhand der jeweiligen Vorbildquelle verwenden."

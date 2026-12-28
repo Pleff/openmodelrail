@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-57c · 28.12.2026
+
+Abgeschlossenes Herstellerarchiv `Roco_2026-12-27` (546 Produktseiten und Artikeldatenblätter sowie 123 Funktionsblätter Spur TT, abgerufen am 27./28.12.2026). Im Katalog `tt-roco` als gemeinsame Quelle `roco-produktdaten-2026-12-27` geführt. Neue Vorbilder aus Wikipedia in fester Version, ISEG e.V. und Parostroj.net ([Tabelle](DQ-57.md#neue-vorbilder-7)).
+
 ## DQ-57b · 28.12.2026
 
 Abgeschlossenes Herstellerarchiv `Roco_2026-12-27` (187 Produktseiten und Artikeldatenblätter sowie 18 Funktionsblätter Spur H0e, abgerufen am 27./28.12.2026). Im Katalog `h0e-roco` als gemeinsame Quelle `roco-produktdaten-2026-12-27` geführt; Produktseiten-URLs stehen direkt am Artikel. Neue Vorbilder aus Wikipedia in fester Version, schmalspur-europa.at und tramways.at ([Tabelle](DQ-57.md#neue-vorbilder-6)).

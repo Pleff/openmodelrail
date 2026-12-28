@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 28.12.2026
 
+**[DQ-57c](DQ-57.md#dq-57c--roco-spur-tt) abgeschlossen.** Roco Spur TT aufgenommen (erster TT-Fahrzeugkatalog): 532 Artikel im neuen Katalog `tt-roco` (`2L-DC`, 1:120, 12 mm), 525 mit Vorbild, sieben neue Vorbilder angelegt (`e-42`, `br-114-dr`, `br-241`, `cz-loko-753-6`, `c4i-35a`, `bc4i-35a`, `csd-ds-k`), bestehende Vorbilder gezielt erweitert, 113 Funktionstabellen, sieben Artikel offen, 14 Startsets ohne Länge nicht übernommen.
+
 **[DQ-57b](DQ-57.md#dq-57b--roco-spur-h0e) abgeschlossen.** Roco Spur H0e aufgenommen: 170 Artikel im neuen Katalog `h0e-roco` (`2L-DC`, 9 mm), 121 mit Vorbild, sechs neue Vorbilder angelegt (`hf-110-c`, `oebb-ggm-s`, `oebb-oom-s`, `oebb-ssm-s`, `dr-rollwagen-rf4`, `oebb-ww-s`), drei bestehende Vorbilder erweitert, 18 Funktionstabellen, 49 ohne Vorbild, 17 ohne Länge nicht übernommen.
 
 **[DQ-58a](DQ-58.md) abgeschlossen.** Trix Express H0 aufgenommen: 51 Artikel im neuen Katalog `h0-trix-express` (`3L-DC`), 35 mit Vorbild, zwei neue Vorbilder angelegt (`kran-bauart-100`, `gosa-z1`), sechs bestehende Vorbilder erweitert, 16 ohne Vorbild, drei Funktionstabellen (`32021`, `32161`, `32441` mit je 16 Tasten).

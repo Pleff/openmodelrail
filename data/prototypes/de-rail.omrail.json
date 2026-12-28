@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.28.6",
+  "revision": "2026.12.28.7",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -1491,6 +1491,13 @@
       "title": "Wikipedia – Heeresfeldbahnlokomotive HF 110 C, Version 261638967",
       "date": "2026-12-28",
       "url": "https://de.wikipedia.org/w/index.php?oldid=261638967"
+    },
+    "wp-dr-baureihe-e-42": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia – DR-Baureihe E 42, Version 270261033",
+      "date": "2026-12-28",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=270261033"
     }
   },
   "prototypes": [
@@ -1677,11 +1684,13 @@
       "builtTo": 1949,
       "eras": [
         "II",
-        "III"
+        "III",
+        "IV"
       ],
       "railways": [
         "DRG",
-        "BBÖ"
+        "BBÖ",
+        "PKP"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -2960,7 +2969,8 @@
         "DRG",
         "DB",
         "DR",
-        "PKP"
+        "PKP",
+        "ČSD"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TANK",
@@ -4259,7 +4269,8 @@
       "railways": [
         "DB",
         "DB AG",
-        "BayernBahn"
+        "BayernBahn",
+        "EBS"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -6798,7 +6809,8 @@
         "ÖBB",
         "SNCB",
         "PKP",
-        "SNCF"
+        "SNCF",
+        "ČSD"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -7837,7 +7849,8 @@
       ],
       "railways": [
         "DB",
-        "DB AG"
+        "DB AG",
+        "smart rail"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -9049,7 +9062,8 @@
       ],
       "railways": [
         "DR",
-        "DB AG"
+        "DB AG",
+        "PEG"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -9196,7 +9210,10 @@
         "PROTOR",
         "CTL",
         "DB BAHNBAU",
-        "WFL"
+        "WFL",
+        "TLG",
+        "ITL",
+        "SBW"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -11300,7 +11317,8 @@
       ],
       "railways": [
         "DR",
-        "DB AG"
+        "DB AG",
+        "EBS"
       ],
       "note": "Remotorisierte Diesellokomotive der DR, ab 1992 als 202 geführt. Die Betriebsnummer 112 kommt auch bei Elektrolokomotiven vor. Breite und Höhe nach Wikipedia (wp-dr-baureihe-v-100).",
       "src": "v100-dr",
@@ -15257,7 +15275,8 @@
       "powerKw": 1405,
       "weightTonnes": 110.2,
       "eras": [
-        "IV"
+        "IV",
+        "III"
       ],
       "railways": [
         "DR"
@@ -15414,7 +15433,8 @@
       "powerKw": 1545,
       "weightTonnes": 110.2,
       "eras": [
-        "IV"
+        "IV",
+        "III"
       ],
       "railways": [
         "DR"
@@ -16244,7 +16264,8 @@
         "DRG",
         "DB",
         "DR",
-        "Klöckner-Werke"
+        "Klöckner-Werke",
+        "DRB"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TANK",
@@ -21117,7 +21138,10 @@
         "Alpha Trains",
         "RAIL BAVARIA",
         "CFL",
-        "SBB Cargo"
+        "SBB Cargo",
+        "PRESS",
+        "SBB Cargo International",
+        "CAPTRAIN"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -21254,7 +21278,9 @@
         "Lokomotion",
         "Raildox",
         "SBB Cargo",
-        "Beacon Rail"
+        "Beacon Rail",
+        "PRESS",
+        "SBB Cargo International"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -40205,6 +40231,379 @@
       },
       "src": "wp-hf-110-c",
       "note": "Länge über Kupplung 10.180 mm (mit dreiachsigem Schlepptender), Treibraddurchmesser 700 mm, Breite 2.100 mm, Höhe 2.800 mm, Leermasse Lok 14,5 t."
+    },
+    {
+      "id": "de-rail:e-42",
+      "code": "e-42",
+      "class": "E 42",
+      "aliases": [
+        "DR E 42",
+        "DR 242",
+        "DB 142 (E-Lok)"
+      ],
+      "name": "E 42 – Güterzug- und Personenzug-Elektrolokomotive der DR, ab 1970 BR 242",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 16260,
+      "vmaxKmh": 100,
+      "powerKw": 2920,
+      "weightTonnes": 82.5,
+      "builtFrom": 1962,
+      "builtTo": 1976,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railways": [
+        "DR",
+        "DB AG"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "frontSlope": 0.03,
+        "pantographs": [
+          0.27,
+          0.73
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.07,
+            0.13
+          ],
+          [
+            0.87,
+            0.93
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.36
+          ],
+          [
+            0.45,
+            0.55
+          ],
+          [
+            0.64,
+            0.75
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.13,
+            "diameterMm": 1350
+          },
+          {
+            "pos": 0.296,
+            "diameterMm": 1350
+          },
+          {
+            "pos": 0.704,
+            "diameterMm": 1350
+          },
+          {
+            "pos": 0.87,
+            "diameterMm": 1350
+          }
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.326
+          ],
+          [
+            0.674,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#274736",
+        "roof": "#80858a",
+        "chassis": "#7f232c",
+        "label": "DR Dunkelgrün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 44 L 22 21 L 178 21 L 178 44 Z",
+        "detailPaths": [
+          "M 46 21 L 58 10 L 70 21 M 52 10 L 64 10",
+          "M 130 21 L 142 10 L 154 21 M 136 10 L 148 10",
+          "M 28 26 L 44 26 L 44 33 L 28 33 Z",
+          "M 156 26 L 172 26 L 172 33 L 156 33 Z",
+          "M 62 29 L 138 29",
+          "M 15 42 L 22 42 M 178 42 L 185 42"
+        ],
+        "wheels": [
+          {
+            "cx": 43.4,
+            "r": 5.8
+          },
+          {
+            "cx": 68.8,
+            "r": 5.8
+          },
+          {
+            "cx": 131.2,
+            "r": 5.8
+          },
+          {
+            "cx": 156.6,
+            "r": 5.8
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-e-42",
+      "note": "292 Exemplare von LEW Hennigsdorf (1962–1976). Stundenleistung 2.920 kW, Dauerleistung 2.740 kW, Dienstmasse 82,5 t, Treibraddurchmesser 1.350 mm, Drehzapfenabstand 7.800 mm, Gesamtradstand 11.300 mm. Ab 1970 als BR 242, ab 1992 als DB-BR 142 geführt."
+    },
+    {
+      "id": "de-rail:br-114-dr",
+      "code": "br-114-dr",
+      "class": "DR 114",
+      "aliases": [
+        "DR 115",
+        "DB AG 204",
+        "BR 204 (Diesel)"
+      ],
+      "name": "DR 114 – Remotorisierte Diesellokomotive V 100 mit 1.500 PS",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "vmaxKmh": 100,
+      "powerKw": 1100,
+      "builtFrom": 1983,
+      "builtTo": 1991,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DR",
+        "DB AG",
+        "PRESS"
+      ],
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 3100,
+        "heightMm": 4255,
+        "windows": [
+          [
+            0.42,
+            0.58
+          ]
+        ],
+        "louvres": [
+          [
+            0.1,
+            0.31
+          ],
+          [
+            0.69,
+            0.9
+          ]
+        ],
+        "bogies": [
+          [
+            0.13,
+            0.35
+          ],
+          [
+            0.65,
+            0.87
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.158,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.322,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.678,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.842,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7f232c",
+        "roof": "#84898f",
+        "chassis": "#30343a",
+        "stripe": "#e4d8bd",
+        "label": "DR Bordeauxrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 32 44 L 32 30 L 82 30 L 82 16 L 118 16 L 118 30 L 168 30 L 168 44 Z",
+        "detailPaths": [
+          "M 88 21 L 112 21 L 112 29 L 88 29 Z",
+          "M 26 42 L 32 42 M 168 42 L 174 42"
+        ],
+        "wheels": [
+          {
+            "cx": 54,
+            "r": 4.8
+          },
+          {
+            "cx": 72,
+            "r": 4.8
+          },
+          {
+            "cx": 128,
+            "r": 4.8
+          },
+          {
+            "cx": 146,
+            "r": 4.8
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-v-100",
+      "note": "Umbau der DR-V 100 im Raw Stendal mit 12 KVD 18/21-AL4/AL5 (1.500 PS / 1.100 kW), ab 1992 als DB-BR 204 geführt. Breite und Höhe nach Wikipedia (wp-dr-baureihe-v-100)."
+    },
+    {
+      "id": "de-rail:br-241",
+      "code": "br-241",
+      "class": "BR 241",
+      "aliases": [
+        "DB AG 241",
+        "241",
+        "241.8"
+      ],
+      "name": "DB AG BR 241 – Leistungssteigerter Güterzug-Umbau aus BR 232 (4.000 PS)",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Co'Co'",
+      "lengthMm": 20820,
+      "vmaxKmh": 100,
+      "powerKw": 2940,
+      "builtFrom": 1999,
+      "builtTo": 2001,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "DB AG",
+        "DB Cargo"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "widthMm": 2950,
+        "heightMm": 4590,
+        "frontSlope": 0.06,
+        "windows": [
+          [
+            0.08,
+            0.14
+          ],
+          [
+            0.86,
+            0.92
+          ]
+        ],
+        "louvres": [
+          [
+            0.24,
+            0.46
+          ],
+          [
+            0.54,
+            0.76
+          ]
+        ],
+        "bogies": [
+          [
+            0.09,
+            0.38
+          ],
+          [
+            0.62,
+            0.91
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.117,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.235,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.353,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.647,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.765,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.883,
+            "diameterMm": 1050
+          }
+        ]
+      },
+      "livery": {
+        "body": "#c4161c",
+        "roof": "#84898f",
+        "chassis": "#30343a",
+        "label": "BR 241 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 18 20 L 182 20 L 186 44 Z",
+        "detailPaths": [
+          "M 24 24 L 42 24 L 42 30 L 24 30 Z",
+          "M 158 24 L 176 24 L 176 30 L 158 30 Z",
+          "M 56 26 L 144 26",
+          "M 9 42 L 14 42 M 186 42 L 191 42"
+        ],
+        "wheels": [
+          {
+            "cx": 36,
+            "r": 5
+          },
+          {
+            "cx": 52,
+            "r": 5
+          },
+          {
+            "cx": 68,
+            "r": 5
+          },
+          {
+            "cx": 132,
+            "r": 5
+          },
+          {
+            "cx": 148,
+            "r": 5
+          },
+          {
+            "cx": 164,
+            "r": 5
+          }
+        ]
+      },
+      "src": "wp-dr-baureihe-130",
+      "note": "10 Umbauten aus BR 232 (5× 241.0 für NL-Verkehr 1999, 5× 241.8 für Belgien/Montzenroute 2001). Motor Kolomna DGA 2-5 D49 M (4.000 PS / 2.940 kW Stundenleistung, 2.600 kW Traktionsleistung), 100 km/h. Länge der Baureihenfamilie."
     }
   ]
 }

@@ -1,5 +1,13 @@
 # Offene Befunde
 
+## DQ-57c
+
+[DQ-57c abgeschlossen](DQ-57.md#dq-57c--roco-spur-tt). Offen bleiben:
+
+- Sieben Artikel in `tt-roco` ohne Vorbild (`37509`, `37513`–`37516` Containertragwagen `Lgns`, `6280085`/`6280086` Reko-Donnerbüchsen `Baai`) und 14 Startsets ohne Längenangabe nicht übernommen ([Restliste](DQ-57.md#restliste-2)).
+- `5190002` und `5190003` (`Z21 START newGen Digitalset BR 132`, DR): Roco druckt `570 mm`, zählt aber nur `1× BR 132` + `2× offene Güterwagen` (`438 mm`, `CONFLICTING`).
+- Für `c4i-35a`, `bc4i-35a` und `br-114-dr` fehlt die Vorbildlänge, für `e-42`, `br-114-dr`, `br-241`, `cz-loko-753-6` und `csd-ds-k` eine zweite Quelle.
+
 ## DQ-57b
 
 [DQ-57b abgeschlossen](DQ-57.md#dq-57b--roco-spur-h0e). Offen bleiben:

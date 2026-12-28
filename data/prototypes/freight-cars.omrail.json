@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.28.6",
+  "revision": "2026.12.28.7",
   "kind": "prototype-catalog",
   "id": "freight-cars",
   "name": "Güterwagen",
@@ -496,6 +496,13 @@
       "title": "tramways.at – Schmalspurige Güterwagen der Österreichischen Bundesbahnen",
       "date": "2026-12-28",
       "url": "https://www.tramways.at/other/OeBB_Schmalspur-Gw.htm"
+    },
+    "parostroj-csd-ds": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Parostroj.net – Dvounápravový služební vůz Ds (Česká Lípa, 1955–1957)",
+      "date": "2026-12-28",
+      "url": "https://www.parostroj.net/katalog/ov/formular.php3?ind=14"
     }
   },
   "prototypes": [
@@ -548,7 +555,10 @@
         "MERCITALIA",
         "SNCF",
         "VKS",
-        "NS"
+        "NS",
+        "DR",
+        "ČD Cargo",
+        "Enercon"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -662,7 +672,9 @@
         "SJ",
         "FS",
         "DB Cargo",
-        "DR"
+        "DR",
+        "PKP Cargo",
+        "ŽSSK Cargo"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -2265,7 +2277,11 @@
         "AAE",
         "DB Schenker",
         "ÖBB",
-        "ČD"
+        "ČD",
+        "DR",
+        "GYSEV",
+        "DSB",
+        "PKP Cargo"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -3111,7 +3127,10 @@
         "PKP",
         "CFL",
         "ERR",
-        "NACCO"
+        "NACCO",
+        "ČD Cargo",
+        "GATX",
+        "RCA"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -5427,7 +5446,8 @@
       ],
       "railways": [
         "DR",
-        "DB AG"
+        "DB AG",
+        "ČSD"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -8692,7 +8712,9 @@
         "DB",
         "DRB",
         "NS",
-        "ÖBB"
+        "ÖBB",
+        "ČSD",
+        "PKP"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -12278,7 +12300,10 @@
         "DB AG",
         "VTG",
         "DB Cargo",
-        "DR"
+        "DR",
+        "NACCO",
+        "WASCOSA",
+        "DB Schenker"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -15623,7 +15648,10 @@
         "DB",
         "DR",
         "USTC",
-        "NS"
+        "NS",
+        "DRG",
+        "MAV",
+        "ČSD"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -18289,10 +18317,17 @@
       "weightTonnes": 24.0,
       "eras": [
         "IV",
-        "V"
+        "V",
+        "VI"
       ],
       "railways": [
-        "DR"
+        "DR",
+        "DB AG",
+        "MAV",
+        "GATX",
+        "ERMEWA",
+        "VTG",
+        "NACCO"
       ],
       "appearance": {
         "bodyStyle": "FREIGHT",
@@ -21811,6 +21846,82 @@
       },
       "src": "tramways-oebb-schmalspur-gw",
       "note": "1986/87 von den Jenbacher Werken an die ÖBB geliefert (u. a. WW/s 89200–89214, 89758–89769), später auch bei Zillertalbahn, Pinzgauer Lokalbahn und NÖVOG. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert."
+    },
+    {
+      "id": "freight-cars:csd-ds-k",
+      "code": "csd-ds-k",
+      "class": "ČSD Ds",
+      "aliases": [
+        "Ds-k",
+        "Daa-k",
+        "ČD Daa-k"
+      ],
+      "name": "Güterzugbegleitwagen ČSD Ds / Daa-k (Vagonka Česká Lípa)",
+      "kind": "CAR",
+      "category": "BAGGAGE",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 10640,
+      "weightTonnes": 12.5,
+      "builtFrom": 1948,
+      "builtTo": 1957,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "ČSD",
+        "ČD",
+        "ŽSSK Cargo"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "widthMm": 2730,
+        "heightMm": 3850,
+        "wheels": [
+          {
+            "pos": 0.218,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.782,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#3b4f3a",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Begleitwagen-Grün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 19.91 Q 100 11.91 194 19.91 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 20.91 L 114 20.91 L 114 42.28 L 86 42.28 Z",
+          "M 25.75 19.91 L 26.25 19.91 L 26.25 42.28 L 25.75 42.28 Z",
+          "M 45.75 19.91 L 46.25 19.91 L 46.25 42.28 L 45.75 42.28 Z",
+          "M 65.75 19.91 L 66.25 19.91 L 66.25 42.28 L 65.75 42.28 Z",
+          "M 133.75 19.91 L 134.25 19.91 L 134.25 42.28 L 133.75 42.28 Z",
+          "M 153.75 19.91 L 154.25 19.91 L 154.25 42.28 L 153.75 42.28 Z",
+          "M 173.75 19.91 L 174.25 19.91 L 174.25 42.28 L 173.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 49.0,
+            "r": 4.6
+          },
+          {
+            "cx": 151.0,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "parostroj-csd-ds",
+      "note": "Zweiachsiger Dienst- und Güterzugbegleitwagen (Vagonka Česká Lípa, Achsstand 6.000 mm, Kastenlänge 8.700 mm, Breite 2.730 mm, Höhe 3.850 mm; Serie 1955–1957: 10.640 mm, Serie 1948–1951: 10.700 mm). Ab 1983 als Daa / Daa-k (mit Ofenheizung) bezeichnet."
     }
   ]
 }

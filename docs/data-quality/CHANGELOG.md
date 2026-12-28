@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-57c · 28.12.2026
+
+[Roco Spur TT](DQ-57.md#dq-57c--roco-spur-tt). 532 Artikel im ersten TT-Fahrzeugkatalog `tt-roco` (`2L-DC`, 1:120, 12 mm), 525 mit Vorbild (sieben neue Vorbilder angelegt: `e-42`, `br-114-dr`, `br-241`, `cz-loko-753-6`, `c4i-35a`, `bc4i-35a`, `csd-ds-k`; bestehende Vorbilder gezielt erweitert), 7 offen, 14 Startsets ohne Länge nicht übernommen. 5 `ASSUMED`-Längen, `5190002`/`5190003` als `CONFLICTING` markiert, `6680066` als `CAR`/`FLAT` korrigiert, 113 Funktionstabellen ergänzt. 12.596 Artikel, 11.363 mit Verweis, 1.291 Vorbilder.
+
 ## DQ-57b · 28.12.2026
 
 [Roco Spur H0e](DQ-57.md#dq-57b--roco-spur-h0e). 170 Artikel im neuen Katalog `h0e-roco` (`2L-DC`, 9 mm), 121 mit Vorbild (sechs neue Vorbilder angelegt: `hf-110-c`, `oebb-ggm-s`, `oebb-oom-s`, `oebb-ssm-s`, `dr-rollwagen-rf4`, `oebb-ww-s`; drei bestehende Vorbilder erweitert), 49 offen, 17 ohne Länge nicht übernommen. 16 `ASSUMED`-Längen, `33253` als `CONFLICTING` markiert, 18 Funktionstabellen ergänzt. 12.064 Artikel, 10.838 mit Verweis, 1.284 Vorbilder.

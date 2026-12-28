@@ -221,7 +221,7 @@ export function findSingleArticles<A extends SetArticleInput & { id: string; art
 ): SingleArticleMatch<A>[] {
   const ref = unit.prototypeRef;
   if (!ref) return [];
-  const railways = unit.railways ?? set.railways;
+  const railways = unit.railways ?? unit.railwayRefs ?? set.railways ?? set.railwayRefs;
   const eras = unit.eras ?? set.eras;
   return articles
     .filter((a) => {
@@ -229,7 +229,7 @@ export function findSingleArticles<A extends SetArticleInput & { id: string; art
       const u = a.units[0];
       return (
         (u.prototypeRef ?? a.prototypeRef) === ref &&
-        !disjoint(railways, u.railways ?? a.railways) &&
+        !disjoint(railways, u.railways ?? u.railwayRefs ?? a.railways ?? a.railwayRefs) &&
         !disjoint(eras, u.eras ?? a.eras)
       );
     })

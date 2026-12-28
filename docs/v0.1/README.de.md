@@ -11,6 +11,7 @@ Dieses Dokument bietet einen kompakten deutschen Einstieg in das offene Austausc
 * **[3. Digital-Hardware & Signale](digital.md)** – Zentralen, Booster, Rückmelder, Decoder & CVs (mit Bitmasken & Bänken), Weichenantriebe (verknüpft mit Gleissystemen), Kehrschleifenmodule, Signalsysteme & Signalartikel
 * **[4. Anlagenaustausch](layouts.md)** – Profile (`topology`, `digital`, `rolling-stock`, `scenery`, `construction`), Höhenmodell (`levels`, `heightPoints`, `portHeightsMm`), Gruppen (`groups`), Verbindungen, Blöcke, Signale, Fahrstraßen, Züge & universelle Szenerie (`terrain` mit `contours`/`heightGrid`, `buildings`, `roads`, `areas`)
 * **[5. Vorbilddaten & Silhouetten](prototypes.md)** – Maßstabsunabhängige Vorbild-Baureihen (`axleFormula`, LüP, Vmax, Leistung, Baujahre), abstrakte SVG-Seitenansichten & `prototypeRef`-Verknüpfung (Modell überschreibt Vorbild)
+* **[6. Bahngesellschaften & EVU](railways.md)** – Eindeutige `railway:<slug>`-IDs, `aliases`, mehrsprachige `shortName`/`name` (`i18n`), UIC-/VKM-Codes, Konzern-/Vorgängerbeziehungen & `railwayRefs`
 * **[Fahrzeug-Details (2D/3D-Appearance)](vehicle-appearance.md)** – Optionale Detailfelder in `appearance` und `appearance.steam` (Kabinentender, Schornstein, Stromabnehmer, Dachlüfter usw.)
 
 > Alle ```` ```json omrail-example ````-Blöcke in den englischen Kapiteln werden bei jedem Commit automatisch durch `tools/validate` gegen die JSON Schemas in [`spec/v0.1/`](../../spec/v0.1/) und die Geometrie-Invarianten geprüft.
@@ -27,4 +28,4 @@ Dieses Dokument bietet einen kompakten deutschen Einstieg in das offene Austausc
 
 Tipp: Im **[interaktiven OpenModelRail-Portal](https://pleff.github.io/openmodelrail/)** findest du unter **„Format & Doku“** eine grafische Darstellung des Koordinatensystems sowie alle Beispiele direkt zum Kopieren.
 
-> Alle **> 600 Felder der 7 JSON-Schemas** (inkl. `prototype-catalog.schema.json`, Querschnitts-, NMRA-/NEM- und Mehrschienen-Feldern) tragen zudem englische Inline-`description`s direkt in [`spec/v0.1/`](../../spec/v0.1/) und vollständige Feld-für-Feld-Referenztabellen in den jeweiligen Kapiteln – automatisch abgesichert durch einen Vollständigkeitstest in `tools/validate`.
+> Alle **> 600 Felder der 8 JSON-Schemas** (inkl. `railway-catalog.schema.json`, `prototype-catalog.schema.json`, Querschnitts-, NMRA-/NEM- und Mehrschienen-Feldern) tragen zudem englische Inline-`description`s direkt in [`spec/v0.1/`](../../spec/v0.1/) und vollständige Feld-für-Feld-Referenztabellen in den jeweiligen Kapiteln – automatisch abgesichert durch einen Vollständigkeitstest in `tools/validate`.

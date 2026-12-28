@@ -100,7 +100,7 @@ Every article uses the unified slim provenance model shared across OpenModelRail
 | `family` | string | no | Model family/tooling identifier linking variants sharing the same body mold. |
 | `prototypeRef` | `globalId` | no | Optional link to a [`prototype-catalog`](prototypes.md) entry (e.g. `de-rail:br-601`). Explicit model fields always override inherited prototype values. |
 | `unitCount` | int >= 1 | no | Optional known number of physical vehicle units in the set when `units` is omitted or only partially listed. |
-| `category`, `railways`, `eras`, `coupler`, `lighting` | — | no | Article-level metadata used when `units` is omitted or shared across units. |
+| `category`, `railwayRefs`, `eras`, `coupler`, `lighting` | — | no | Article-level metadata used when `units` is omitted or shared across units. |
 | `appearance` | `appearanceSpec` | no | Optional article-level parametric 2D/3D body proportions (defined in `common.schema.json`) overriding linked prototype appearance. |
 | `livery` | `livery` | no | Optional article-level color scheme (`body`, `secondary?`, `roof?`, `chassis?`, `wheels?`, `stripe?`, `label?`) overriding the linked prototype livery. |
 | `setLengthMm` | number > 0 | no | Required when `units` is omitted or any unit lacks `lengthMm`; otherwise set when coupled length differs from `sum(units[].lengthMm)`. |
@@ -127,7 +127,7 @@ Every article uses the unified slim provenance model shared across OpenModelRail
 | `traction` | enum | no | `STEAM`, `DIESEL`, `ELECTRIC`, `HYBRID`, `BATTERY`, `NONE` (shared `tractionType` enum). |
 | `powered` | boolean | no | `true` if motorized with traction drive; `false` for unpowered dummy locomotives, trailers, or control cars. |
 | `axleFormula` | string | no | Standard UIC wheel arrangement (e.g. `Bo'Bo'`, `2'C1'`, `B'B'`) overriding linked prototype `axleFormula` when set. |
-| `railways` | string[] | no | Model-specific prototype railway operator(s)/administration(s) (e.g. `["DB"]`, `["MRCE", "SBB Cargo"]`), using shared `railwayList` from `common.schema.json`. Identical to `prototype-catalog`; overrides linked prototype `railways` when set. |
+| `railwayRefs` | globalId[] | no | Model-specific prototype railway operator(s)/administration(s) referencing `railway-catalog` IDs (e.g. `["railway:db"]`, `["railway:mrce", "railway:sbb-cargo"]`), using shared `railwayRefList` from `common.schema.json`. Identical to `prototype-catalog`; overrides linked prototype `railwayRefs` when set. |
 | `eras` | string[] | no | Model-specific NEM 800 era code(s) (e.g. `["III"]`, `["V", "VI"]`), using shared `eraList` from `common.schema.json`. Identical to `prototype-catalog`; overrides linked prototype `eras` when set. |
 | `lengthMm` | number > 0 | conditional | Length over buffers of this single physical unit in mm (may be omitted when `setLengthMm` is given on the parent article). |
 | `gaugeMm` | number > 0 | no | Optional unit-level model track gauge override in mm (overrides article and catalog `gaugeMm`). |
@@ -225,7 +225,7 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
           "kind": "LOCO",
           "traction": "DIESEL",
           "powered": true,
-          "railways": ["DB"],
+          "railwayRefs": ["railway:db"],
           "eras": ["IV"],
           "axleFormula": "B'B'",
           "lengthMm": 102.5,
@@ -273,7 +273,7 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
           "kind": "RAILCAR",
           "traction": "DIESEL",
           "powered": true,
-          "railways": ["DB"],
+          "railwayRefs": ["railway:db"],
           "eras": ["III", "IV"],
           "vmaxKmh": 90,
           "digital": {
@@ -289,7 +289,7 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
           "category": "CONTROL_TRAILER",
           "traction": "NONE",
           "powered": false,
-          "railways": ["DB"],
+          "railwayRefs": ["railway:db"],
           "eras": ["III", "IV"],
           "vmaxKmh": 90
         }

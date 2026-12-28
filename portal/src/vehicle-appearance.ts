@@ -110,6 +110,7 @@ export interface ResolveVisualInput {
     lengthMm?: number;
     eras?: string[];
     railways?: string[];
+    railwayRefs?: string[];
     appearance?: VehicleAppearance;
     livery?: VehicleLivery;
   };
@@ -120,6 +121,7 @@ export interface ResolveVisualInput {
     lengthMm?: number;
     eras?: string[];
     railways?: string[];
+    railwayRefs?: string[];
     name?: string;
     appearance?: VehicleAppearance;
     livery?: VehicleLivery;
@@ -129,6 +131,7 @@ export interface ResolveVisualInput {
     category?: string;
     eras?: string[];
     railways?: string[];
+    railwayRefs?: string[];
     appearance?: VehicleAppearance;
     livery?: VehicleLivery;
   };
@@ -167,10 +170,10 @@ function inferFreightSubtype(category: string, name: string): FreightSubtype {
 function inferLiveryFromMetadata(text: string, railway: string, isSteam: boolean): VehicleLivery | null {
   const t = `${text} ${railway}`.toLowerCase();
   if (isSteam) {
-    if (/bayer|s\s*3\/6|k\.?bay|grün/.test(t) && !/güter/.test(t)) {
+    if (/bayer|s\s*3\/6|k[.-]?bay|grün/.test(t) && !/güter/.test(t)) {
       return { body: "#2d5a3b", secondary: "#1f2226", roof: "#1c1f24", chassis: "#9e2320", wheels: "#b02621", stripe: "#c49a3a", label: "Grün / Schwarz" };
     }
-    if (/preuß|k\.?p\.?e\.?v|oliv/.test(t)) {
+    if (/preuß|k[.-]?p[.-]?e[.-]?v|kpev|oliv/.test(t)) {
       return { body: "#4b5539", secondary: "#1f2226", roof: "#1c1f24", chassis: "#8d2420", wheels: "#9f2822", label: "Preußisch Oliv/Rot" };
     }
     if (/fotolack|grau/.test(t)) {
@@ -406,8 +409,8 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
   const traction = (unit?.traction ?? proto?.traction ?? "NONE").toUpperCase();
   const name = `${unit?.name ?? ""} ${article?.name ?? ""}`.trim();
   const hasModelContext = Boolean(unit || article);
-  const modelRailway = (unit?.railways ?? article?.railways ?? []).join(" ");
-  const railway = hasModelContext ? modelRailway : (proto?.railways ?? []).join(" ");
+  const modelRailway = (unit?.railways ?? unit?.railwayRefs ?? article?.railways ?? article?.railwayRefs ?? []).join(" ");
+  const railway = hasModelContext ? modelRailway : (proto?.railways ?? proto?.railwayRefs ?? []).join(" ");
   const scaleRatio = input.scaleRatio ?? 160;
 
   const freightSubtype = inferFreightSubtype(category, name);

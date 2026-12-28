@@ -26,6 +26,9 @@
       "name": "SBB Signalsystem Typ L",
       "country": "CH",
       "era": "III-VI",
+      "railwayRefs": [
+        "railway:sbb"
+      ],
       "src": "ch-fdv",
       "signalTypes": [
         {
@@ -37,41 +40,58 @@
               "name": "Halt",
               "meaning": "STOP",
               "speedLimitKmh": 0,
-              "lights": ["red"]
+              "lights": [
+                "red"
+              ]
             },
             {
               "code": "FB1",
               "name": "Fahrbegriff 1 (Freie Fahrt)",
               "meaning": "PROCEED",
-              "lights": ["green"]
+              "lights": [
+                "green"
+              ]
             },
             {
               "code": "FB2",
               "name": "Fahrbegriff 2 (40 km/h)",
               "meaning": "PROCEED_SLOW",
               "speedLimitKmh": 40,
-              "lights": ["green", "yellow"]
+              "lights": [
+                "green",
+                "yellow"
+              ]
             },
             {
               "code": "FB3",
               "name": "Fahrbegriff 3 (60 km/h)",
               "meaning": "PROCEED_SLOW",
               "speedLimitKmh": 60,
-              "lights": ["green", "green"]
+              "lights": [
+                "green",
+                "green"
+              ]
             },
             {
               "code": "FB5",
               "name": "Fahrbegriff 5 (90 km/h)",
               "meaning": "PROCEED_SLOW",
               "speedLimitKmh": 90,
-              "lights": ["green", "green", "green"]
+              "lights": [
+                "green",
+                "green",
+                "green"
+              ]
             },
             {
               "code": "FB6",
               "name": "Fahrbegriff 6 (Kurze Fahrt, 40 km/h)",
               "meaning": "PROCEED_SLOW",
               "speedLimitKmh": 40,
-              "lights": ["yellow", "yellow"]
+              "lights": [
+                "yellow",
+                "yellow"
+              ]
             }
           ]
         },
@@ -83,34 +103,52 @@
               "code": "Warnung",
               "name": "Warnung (Halt erwarten)",
               "meaning": "EXPECT_STOP",
-              "lights": ["yellow", "yellow"]
+              "lights": [
+                "yellow",
+                "yellow"
+              ]
             },
             {
               "code": "FB1*",
               "name": "Fahrbegriff 1 erwarten",
               "meaning": "EXPECT_PROCEED",
-              "lights": ["green", "green"]
+              "lights": [
+                "green",
+                "green"
+              ]
             },
             {
               "code": "FB2*",
               "name": "Fahrbegriff 2 erwarten (40 km/h)",
               "meaning": "EXPECT_SLOW",
               "speedLimitKmh": 40,
-              "lights": ["green", "yellow"]
+              "lights": [
+                "green",
+                "yellow"
+              ]
             },
             {
               "code": "FB3*",
               "name": "Fahrbegriff 3 erwarten (60 km/h)",
               "meaning": "EXPECT_SLOW",
               "speedLimitKmh": 60,
-              "lights": ["green", "green", "yellow"]
+              "lights": [
+                "green",
+                "green",
+                "yellow"
+              ]
             },
             {
               "code": "FB5*",
               "name": "Fahrbegriff 5 erwarten (90 km/h)",
               "meaning": "EXPECT_SLOW",
               "speedLimitKmh": 90,
-              "lights": ["green", "green", "yellow", "yellow"]
+              "lights": [
+                "green",
+                "green",
+                "yellow",
+                "yellow"
+              ]
             }
           ]
         },
@@ -123,19 +161,28 @@
               "name": "Halt",
               "meaning": "SHUNT_STOP",
               "speedLimitKmh": 0,
-              "lights": ["white", "white"]
+              "lights": [
+                "white",
+                "white"
+              ]
             },
             {
               "code": "Fahrt",
               "name": "Fahrt",
               "meaning": "SHUNT_PROCEED",
-              "lights": ["white", "white"]
+              "lights": [
+                "white",
+                "white"
+              ]
             },
             {
               "code": "FahrtVorsicht",
               "name": "Fahrt mit Vorsicht",
               "meaning": "SHUNT_PROCEED",
-              "lights": ["white", "white"]
+              "lights": [
+                "white",
+                "white"
+              ]
             }
           ]
         }

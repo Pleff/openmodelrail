@@ -62,6 +62,7 @@ const KIND_TO_SCHEMA: Record<string, string> = {
   "track-system": `${SCHEMA_BASE}track-system.schema.json`,
   "track-compatibility": `${SCHEMA_BASE}compatibility.schema.json`,
   "track-backlog": `${SCHEMA_BASE}track-backlog.schema.json`,
+  "railway-catalog": `${SCHEMA_BASE}railway-catalog.schema.json`,
   "prototype-catalog": `${SCHEMA_BASE}prototype-catalog.schema.json`,
   "vehicle-catalog": `${SCHEMA_BASE}vehicle-catalog.schema.json`,
   "digital-catalog": `${SCHEMA_BASE}digital-hardware.schema.json`,
@@ -82,6 +83,8 @@ export interface ValidationSummary {
   compatibilityFiles: number;
   trackBacklogFiles: number;
   trackBacklogItems: number;
+  railwayCatalogs: number;
+  railwayItems: number;
   prototypeCatalogs: number;
   prototypeItems: number;
   vehicleCatalogs: number;
@@ -925,16 +928,114 @@ export function checkTrackCatalog(
   return ids;
 }
 
+export function checkRailwayCatalog(
+  doc: Record<string, unknown>,
+  fileLabel: string,
+  errors: ValidationIssue[],
+  warnings: ValidationIssue[],
+  knownRailwayIds?: Set<string>
+): Set<string> {
+  const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
+  const items = doc.railways as Array<{
+    id: string;
+    code: string;
+    shortName: string;
+    name: string;
+    countries?: string[];
+    founded?: number;
+    dissolved?: number;
+    parentRef?: string;
+    predecessorRefs?: string[];
+    successorRefs?: string[];
+    src?: string;
+  }>;
+  const ids = new Set<string>();
+  const codes = new Set<string>();
+  const normShortByCountry = new Map<string, string>();
+  const normShort = (s: string) =>
+    s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  for (const item of items) {
+    const expectedId = `${String(doc.id)}:${item.code}`;
+    if (item.id !== expectedId) {
+      errors.push({ file: fileLabel, message: `${item.id}: expected id '${expectedId}'` });
+    }
+    if (ids.has(item.id)) {
+      errors.push({ file: fileLabel, message: `Duplicate railway id '${item.id}'` });
+    }
+    ids.add(item.id);
+    if (codes.has(item.code)) {
+      errors.push({ file: fileLabel, message: `Duplicate railway code '${item.code}'` });
+    }
+    codes.add(item.code);
+    if (item.src && !(item.src in sources)) {
+      errors.push({ file: fileLabel, message: `${item.id}: unknown source key '${item.src}'` });
+    }
+    if (item.founded !== undefined && item.dissolved !== undefined && item.founded > item.dissolved) {
+      errors.push({
+        file: fileLabel,
+        message: `${item.id}: founded (${item.founded}) > dissolved (${item.dissolved})`,
+      });
+    }
+    const ns = normShort(item.shortName);
+    if (ns) {
+      const countryKeys = item.countries?.length ? item.countries : ["*"];
+      for (const c of countryKeys) {
+        const key = `${c}|${ns}`;
+        const prev = normShortByCountry.get(key);
+        if (prev && prev !== item.id) {
+          warnings.push({
+            file: fileLabel,
+            severity: "warning",
+            code: "W_RAILWAY_SHORTNAME_COLLISION",
+            message: `${item.id}: normalized shortName '${item.shortName}' collides with '${prev}' in country '${c}'`,
+          });
+        } else {
+          normShortByCountry.set(key, item.id);
+        }
+      }
+    }
+  }
+
+  const refSet = knownRailwayIds ?? ids;
+  for (const item of items) {
+    if (item.parentRef) {
+      if (item.parentRef === item.id) {
+        errors.push({ file: fileLabel, message: `${item.id}: parentRef cannot reference itself` });
+      } else if (!refSet.has(item.parentRef)) {
+        errors.push({ file: fileLabel, message: `${item.id}: unresolved parentRef '${item.parentRef}'` });
+      }
+    }
+    for (const pred of item.predecessorRefs ?? []) {
+      if (pred === item.id) {
+        errors.push({ file: fileLabel, message: `${item.id}: predecessorRefs cannot reference itself` });
+      } else if (!refSet.has(pred)) {
+        errors.push({ file: fileLabel, message: `${item.id}: unresolved predecessorRef '${pred}'` });
+      }
+    }
+    for (const succ of item.successorRefs ?? []) {
+      if (succ === item.id) {
+        errors.push({ file: fileLabel, message: `${item.id}: successorRefs cannot reference itself` });
+      } else if (!refSet.has(succ)) {
+        errors.push({ file: fileLabel, message: `${item.id}: unresolved successorRef '${succ}'` });
+      }
+    }
+  }
+  return ids;
+}
+
 export function checkPrototypeCatalog(
   doc: Record<string, unknown>,
   fileLabel: string,
-  errors: ValidationIssue[]
+  errors: ValidationIssue[],
+  knownRailwayIds?: Set<string>
 ): Set<string> {
   const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
   const items = doc.prototypes as Array<{
     id: string;
     code: string;
     src?: string;
+    railwayRefs?: string[];
     builtFrom?: number;
     builtTo?: number;
     appearance?: {
@@ -971,6 +1072,18 @@ export function checkPrototypeCatalog(
         file: fileLabel,
         message: `${item.id}: builtFrom (${item.builtFrom}) > builtTo (${item.builtTo})`,
       });
+    }
+    if (knownRailwayIds) {
+      for (const rref of item.railwayRefs ?? []) {
+        if (!knownRailwayIds.has(rref)) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_UNRESOLVED_RAILWAY_REF",
+            message: `${item.id}: unresolved railwayRef '${rref}'`,
+          });
+        }
+      }
     }
     if (item.appearance) {
       const app = item.appearance;
@@ -1015,7 +1128,8 @@ export function checkVehicleCatalog(
   doc: Record<string, unknown>,
   fileLabel: string,
   errors: ValidationIssue[],
-  knownPrototypeIds?: Set<string>
+  knownPrototypeIds?: Set<string>,
+  knownRailwayIds?: Set<string>
 ): Set<string> {
   const sources = doc.sources as Record<string, unknown>;
   const articles = doc.articles as Array<{
@@ -1023,8 +1137,9 @@ export function checkVehicleCatalog(
     article: string;
     src: string;
     prototypeRef?: string;
+    railwayRefs?: string[];
     setLengthMm?: number;
-    units?: Array<{ id?: string; prototypeRef?: string; lengthMm?: number }>;
+    units?: Array<{ id?: string; prototypeRef?: string; railwayRefs?: string[]; lengthMm?: number }>;
   }>;
   const ids = new Set<string>();
   const artNos = new Set<string>();
@@ -1095,6 +1210,30 @@ export function checkVehicleCatalog(
         }
       });
     }
+    if (knownRailwayIds) {
+      for (const rref of art.railwayRefs ?? []) {
+        if (!knownRailwayIds.has(rref)) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_UNRESOLVED_RAILWAY_REF",
+            message: `${art.id}: unresolved railwayRef '${rref}'`,
+          });
+        }
+      }
+      (art.units ?? []).forEach((u, idx) => {
+        for (const rref of u.railwayRefs ?? []) {
+          if (!knownRailwayIds.has(rref)) {
+            errors.push({
+              file: fileLabel,
+              severity: "error",
+              code: "E_UNRESOLVED_RAILWAY_REF",
+              message: `${art.id}.units[${idx}]: unresolved railwayRef '${rref}'`,
+            });
+          }
+        }
+      });
+    }
   }
   return ids;
 }
@@ -1107,13 +1246,15 @@ export function checkDigitalCatalog(
   errors: ValidationIssue[],
   knownSignalSystems?: SignalSystemRegistry,
   knownDecoderIds?: Set<string>,
-  knownTrackSystemIds?: Set<string>
+  knownTrackSystemIds?: Set<string>,
+  knownRailwayIds?: Set<string>
 ): void {
   const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
   const items = doc.items as Array<{
     type?: string;
     id: string;
     src?: string;
+    railwayRefs?: string[];
     voltageRangeV?: { min: number; max: number };
     signalSystemRef?: string;
     signalTypeCode?: string;
@@ -1129,6 +1270,18 @@ export function checkDigitalCatalog(
     ids.add(item.id);
     if (item.src && !(item.src in sources)) {
       errors.push({ file: fileLabel, message: `${item.id}: unknown source key '${item.src}'` });
+    }
+    if (item.type === "signal-system" && knownRailwayIds) {
+      for (const rref of item.railwayRefs ?? []) {
+        if (!knownRailwayIds.has(rref)) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_UNRESOLVED_RAILWAY_REF",
+            message: `${item.id}: unresolved railwayRef '${rref}'`,
+          });
+        }
+      }
     }
     if (item.type === "booster" && item.voltageRangeV) {
       if (item.voltageRangeV.min > item.voltageRangeV.max) {
@@ -2325,6 +2478,8 @@ export function validateRepository(repoRoot: string): ValidationSummary {
     compatibilityFiles: 0,
     trackBacklogFiles: 0,
     trackBacklogItems: 0,
+    railwayCatalogs: 0,
+    railwayItems: 0,
     prototypeCatalogs: 0,
     prototypeItems: 0,
     vehicleCatalogs: 0,
@@ -2344,11 +2499,14 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   const catalogChecksums = new Map<string, string>();
   const allTrackItemIds = new Set<string>();
   const allTrackItems = new Map<string, TrackItemDoc>();
+  const allRailwayIds = new Set<string>();
   const allPrototypeIds = new Set<string>();
   const allVehicleIds = new Set<string>();
   const allVehicleArticles = new Map<string, { gaugeMm?: number; catalogGaugeMm?: number; units?: Array<{ id?: string; gaugeMm?: number }> }>();
   const compatDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const backlogDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
+  const railwayDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
+  const prototypeDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const vehicleDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const digitalDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const signalSystems: SignalSystemRegistry = new Map();
@@ -2423,11 +2581,19 @@ export function validateRepository(repoRoot: string): ValidationSummary {
         backlogDocs.push({ file: rel, doc });
         break;
       }
+      case "railway-catalog": {
+        summary.railwayCatalogs++;
+        summary.railwayItems += (doc.railways as unknown[]).length;
+        for (const r of doc.railways as Array<{ id: string }>) {
+          allRailwayIds.add(r.id);
+        }
+        railwayDocs.push({ file: rel, doc });
+        break;
+      }
       case "prototype-catalog": {
         summary.prototypeCatalogs++;
         summary.prototypeItems += (doc.prototypes as unknown[]).length;
-        const pids = checkPrototypeCatalog(doc, rel, summary.errors);
-        for (const pid of pids) allPrototypeIds.add(pid);
+        prototypeDocs.push({ file: rel, doc });
         break;
       }
       case "vehicle-catalog": {
@@ -2512,8 +2678,17 @@ export function validateRepository(repoRoot: string): ValidationSummary {
     checkTrackBacklog(doc, file, trackCatalogMeta, catalogArticleLookup, allTrackItemIds, summary.errors);
   }
 
+  for (const { file, doc } of railwayDocs) {
+    checkRailwayCatalog(doc, file, summary.errors, summary.warnings, allRailwayIds);
+  }
+
+  for (const { file, doc } of prototypeDocs) {
+    const pids = checkPrototypeCatalog(doc, file, summary.errors, allRailwayIds);
+    for (const pid of pids) allPrototypeIds.add(pid);
+  }
+
   for (const { file, doc } of vehicleDocs) {
-    const vids = checkVehicleCatalog(doc, file, summary.errors, allPrototypeIds);
+    const vids = checkVehicleCatalog(doc, file, summary.errors, allPrototypeIds, allRailwayIds);
     for (const vid of vids) allVehicleIds.add(vid);
     const catalogGaugeMm = typeof doc.gaugeMm === "number" ? doc.gaugeMm : undefined;
     for (const art of (doc.articles as Array<{ id: string; gaugeMm?: number; units?: Array<{ id?: string; gaugeMm?: number }> }>)) {
@@ -2522,7 +2697,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   }
 
   for (const { file, doc } of digitalDocs) {
-    checkDigitalCatalog(doc, file, summary.errors, signalSystems, knownDecoderIds, trackCatalogIds);
+    checkDigitalCatalog(doc, file, summary.errors, signalSystems, knownDecoderIds, trackCatalogIds, allRailwayIds);
   }
 
   for (const { file, doc } of layoutDocs) {
@@ -2556,6 +2731,7 @@ if (isMain) {
   console.log(`Track catalogs       : ${summary.trackCatalogs} (${summary.trackItems} items)`);
   console.log(`Compatibility files  : ${summary.compatibilityFiles}`);
   console.log(`Track backlog files  : ${summary.trackBacklogFiles} (${summary.trackBacklogItems} items)`);
+  console.log(`Railway catalogs     : ${summary.railwayCatalogs} (${summary.railwayItems} railways)`);
   console.log(`Prototype catalogs   : ${summary.prototypeCatalogs} (${summary.prototypeItems} prototypes)`);
   console.log(`Vehicle catalogs     : ${summary.vehicleCatalogs} (${summary.vehicleArticles} articles)`);
   console.log(`Digital catalogs     : ${summary.digitalCatalogs} (${summary.digitalItems} items)`);

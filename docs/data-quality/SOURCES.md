@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-63 · 28.12.2026
+
+Zentraler Bahngesellschaften-Katalog `data/railways/railways.omrail.json` (`535` Einträge aus `559` Rohwerten, `115` eindeutige über die Wikidata-API verifizierte `wikidataId`s inkl. `P856`-Websites und mehrsprachiger Labels `de`/`en`/`fr`/`it`/`nl`).
+
 ## DQ-62b · 28.12.2026
 
 Drei neue Güterwagen-Vorbilder nach Hersteller-/Betreiberdatenblättern (`Tatravagónka` `Sggmrss 90'`, `GATX Europe` `Faccns`, `Rail Cargo Group` `Sgmmns 4505`); `+194` neue Verknüpfungen (`+176` Einzelwagen, `+18` aufgelöste einheitliche Sets).

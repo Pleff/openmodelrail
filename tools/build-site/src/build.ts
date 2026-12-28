@@ -35,12 +35,13 @@ function collectFiles(dir: string, suffix: string): string[] {
 
 type JsonSchema = Record<string, unknown>;
 
-function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "prototype" | "backlog", Record<string, string>> {
+function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "prototype" | "railway" | "backlog", Record<string, string>> {
   const load = (name: string): JsonSchema =>
     JSON.parse(fs.readFileSync(path.join(specDir, name), "utf8")) as JsonSchema;
   const common = load("common.schema.json");
   const trackSchema = load("track-system.schema.json");
   const backlogSchema = load("track-backlog.schema.json");
+  const railwaySchema = load("railway-catalog.schema.json");
   const vehicleSchema = load("vehicle-catalog.schema.json");
   const protoSchema = load("prototype-catalog.schema.json");
 
@@ -130,10 +131,13 @@ function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "
   const prototype: Record<string, string> = {};
   walk(getDef(protoSchema, "prototypeItem"), protoSchema, prototype, "", 0);
 
+  const railway: Record<string, string> = {};
+  walk(getDef(railwaySchema, "railwayItem"), railwaySchema, railway, "", 0);
+
   const backlog: Record<string, string> = {};
   walk(getDef(backlogSchema, "backlogTrackItem"), backlogSchema, backlog, "", 0);
 
-  return { track, vehicle, prototype, backlog };
+  return { track, vehicle, prototype, railway, backlog };
 }
 
 function build(): void {
@@ -167,6 +171,7 @@ function build(): void {
   const tracks: Array<Record<string, unknown>> = [];
   const compatibility: Array<Record<string, unknown>> = [];
   const trackBacklog: Array<Record<string, unknown>> = [];
+  const railwaysCatalogs: Array<Record<string, unknown>> = [];
   const prototypes: Array<Record<string, unknown>> = [];
   const vehicles: Array<Record<string, unknown>> = [];
   const digital: Array<Record<string, unknown>> = [];
@@ -174,10 +179,13 @@ function build(): void {
 
   const searchTracks: Array<Record<string, unknown>> = [];
   const searchTrackBacklog: Array<Record<string, unknown>> = [];
+  const searchRailways: Array<Record<string, unknown>> = [];
   const searchPrototypes: Array<Record<string, unknown>> = [];
   const searchVehicles: Array<Record<string, unknown>> = [];
   const searchDigital: Array<Record<string, unknown>> = [];
   const searchLayouts: Array<Record<string, unknown>> = [];
+  const railwayProtoCounts = new Map<string, number>();
+  const railwayVehicleCounts = new Map<string, number>();
 
   for (const abs of collectFiles(DATA_DIR, ".omrail.json")) {
     const rel = path.relative(DATA_DIR, abs).replace(/\\/g, "/");
@@ -285,6 +293,43 @@ function build(): void {
         }
         break;
       }
+      case "railway-catalog": {
+        const items = doc.railways as Array<Record<string, unknown>>;
+        railwaysCatalogs.push({
+          id: doc.id,
+          name: doc.name,
+          itemCount: items.length,
+          bytes: buf.length,
+          url,
+          sha256: hash,
+        });
+        for (const r of items) {
+          searchRailways.push({
+            catalogId: doc.id,
+            id: r.id,
+            code: r.code,
+            shortName: r.shortName,
+            name: r.name,
+            ...(r.aliases ? { aliases: r.aliases } : {}),
+            ...(r.i18n ? { i18n: r.i18n } : {}),
+            ...(r.kind ? { kind: r.kind } : {}),
+            ...(r.countries ? { countries: r.countries } : {}),
+            ...(r.uicCode ? { uicCode: r.uicCode } : {}),
+            ...(r.vkm ? { vkm: r.vkm } : {}),
+            ...(r.founded !== undefined ? { founded: r.founded } : {}),
+            ...(r.dissolved !== undefined ? { dissolved: r.dissolved } : {}),
+            ...(r.eras ? { eras: r.eras } : {}),
+            ...(r.parentRef ? { parentRef: r.parentRef } : {}),
+            ...(r.predecessorRefs ? { predecessorRefs: r.predecessorRefs } : {}),
+            ...(r.successorRefs ? { successorRefs: r.successorRefs } : {}),
+            ...(r.wikidataId ? { wikidataId: r.wikidataId } : {}),
+            ...(r.website ? { website: r.website } : {}),
+            ...(r.certainty ? { certainty: r.certainty } : {}),
+            ...(r.note ? { note: r.note } : {}),
+          });
+        }
+        break;
+      }
       case "prototype-catalog": {
         const items = doc.prototypes as Array<Record<string, unknown>>;
         prototypes.push({
@@ -296,6 +341,12 @@ function build(): void {
           sha256: hash,
         });
         for (const p of items) {
+          const pRailwayRefs = Array.isArray(p.railwayRefs) ? (p.railwayRefs as string[]) : undefined;
+          if (pRailwayRefs) {
+            for (const rref of pRailwayRefs) {
+              railwayProtoCounts.set(rref, (railwayProtoCounts.get(rref) ?? 0) + 1);
+            }
+          }
           searchPrototypes.push({
             catalogId: doc.id,
             id: p.id,
@@ -312,7 +363,7 @@ function build(): void {
             ...(p.builtFrom !== undefined ? { builtFrom: p.builtFrom } : {}),
             ...(p.builtTo !== undefined ? { builtTo: p.builtTo } : {}),
             ...(p.eras ? { eras: p.eras } : {}),
-            ...(p.railways ? { railways: p.railways } : {}),
+            ...(pRailwayRefs?.length ? { railwayRefs: pRailwayRefs } : {}),
             ...(p.certainty ? { certainty: p.certainty } : {}),
           });
         }
@@ -344,7 +395,16 @@ function build(): void {
           const isUnsplit = units.length === 0;
           const category = isUnsplit ? a.category : u0.category;
           const eras = (isUnsplit ? a.eras : u0.eras) as string[] | undefined;
-          const railways = (isUnsplit ? a.railways : u0.railways) as string[] | undefined;
+          const railwayRefs = (isUnsplit ? a.railwayRefs : u0.railwayRefs) as string[] | undefined;
+          const allArtRailwayRefs = new Set<string>(railwayRefs ?? []);
+          for (const u of units) {
+            if (Array.isArray(u.railwayRefs)) {
+              for (const rr of u.railwayRefs as string[]) allArtRailwayRefs.add(rr);
+            }
+          }
+          for (const rr of allArtRailwayRefs) {
+            railwayVehicleCounts.set(rr, (railwayVehicleCounts.get(rr) ?? 0) + 1);
+          }
           searchVehicles.push({
             catalogId: doc.id,
             scale: doc.scale,
@@ -358,7 +418,7 @@ function build(): void {
             ...(category ? { category } : {}),
             ...(u0.traction ? { traction: u0.traction } : {}),
             ...(eras?.length ? { eras } : {}),
-            ...(railways?.length ? { railways } : {}),
+            ...(railwayRefs?.length ? { railwayRefs } : {}),
             lengthMm: len,
             ...(u0.prototypeRef || a.prototypeRef ? { prototypeRef: u0.prototypeRef ?? a.prototypeRef } : {}),
             ...(dig.decoder ? { digitalDecoder: dig.decoder } : {}),
@@ -442,6 +502,17 @@ function build(): void {
     }
   }
 
+  for (const r of searchRailways) {
+    const rid = String(r.id);
+    r.prototypeCount = railwayProtoCounts.get(rid) ?? 0;
+    r.vehicleCount = railwayVehicleCounts.get(rid) ?? 0;
+  }
+  searchRailways.sort(
+    (a, b) =>
+      Number(b.vehicleCount) + Number(b.prototypeCount) - (Number(a.vehicleCount) + Number(a.prototypeCount)) ||
+      String(a.shortName).localeCompare(String(b.shortName))
+  );
+
   tracks.sort((a, b) => String(a.id).localeCompare(String(b.id)));
   vehicles.sort((a, b) => String(a.id).localeCompare(String(b.id)));
 
@@ -456,6 +527,7 @@ function build(): void {
     tracks,
     compatibility,
     trackBacklog,
+    railways: railwaysCatalogs,
     prototypes,
     vehicles,
     digital,
@@ -467,6 +539,7 @@ function build(): void {
   const searchIndexObj = {
     tracks: searchTracks,
     trackBacklog: searchTrackBacklog,
+    railways: searchRailways,
     prototypes: searchPrototypes,
     vehicles: searchVehicles,
     digital: searchDigital,
@@ -493,6 +566,7 @@ function build(): void {
     `- Track systems: ${tracks.length} catalogs (${searchTracks.length} items)`,
     `- Track compatibility overrides: ${compatibility.reduce((s, c) => s + Number(c.pairCount ?? 0), 0)} pairs`,
     `- Track backlog: ${trackBacklog.reduce((s, b) => s + Number(b.itemCount ?? 0), 0)} items (${trackBacklog.reduce((s, b) => s + Number(b.openCount ?? 0), 0)} open)`,
+    `- Railway operators & administrations: ${railwaysCatalogs.length} catalogs (${searchRailways.length} railways)`,
     `- Prototype rolling stock: ${prototypes.length} catalogs (${searchPrototypes.length} prototypes)`,
     `- Vehicle catalogs: ${vehicles.length} catalogs (${searchVehicles.length} articles)`,
     `- Digital & signal hardware: ${digital.length} catalogs (${searchDigital.length} items)`,
@@ -522,6 +596,9 @@ function build(): void {
     "## Track Backlog (Missing Articles)",
     ...trackBacklog.map((b) => `- [${b.name}](${b.url}): ${b.itemCount} items (${b.openCount} open)`),
     "",
+    "## Railway Operators & Administrations",
+    ...railwaysCatalogs.map((r) => `- [${r.name}](${r.url}): ${r.itemCount} railways`),
+    "",
     "## Prototype Rolling Stock",
     ...prototypes.map((p) => `- [${p.name}](${p.url}): ${p.itemCount} prototypes`),
     "",
@@ -548,6 +625,7 @@ function build(): void {
 
   console.log(
     `Built dist/: ${tracks.length} track catalogs (${searchTracks.length} items), ` +
+      `${railwaysCatalogs.length} railway catalogs (${searchRailways.length} railways), ` +
       `${vehicles.length} vehicle catalogs (${searchVehicles.length} articles), ` +
       `${digital.length} digital catalogs (${searchDigital.length} items), ${layouts.length} layouts.`
   );

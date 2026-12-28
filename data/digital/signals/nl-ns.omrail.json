@@ -26,6 +26,9 @@
       "name": "NS-Signalsystem",
       "country": "NL",
       "era": "III-VI",
+      "railwayRefs": [
+        "railway:ns"
+      ],
       "src": "ns-reglement",
       "signalTypes": [
         {
@@ -37,34 +40,44 @@
               "name": "Stoppen (Halt)",
               "meaning": "STOP",
               "speedLimitKmh": 0,
-              "lights": ["red"]
+              "lights": [
+                "red"
+              ]
             },
             {
               "code": "Groen",
               "name": "Doorrijden (Fahrt)",
               "meaning": "PROCEED",
-              "lights": ["green"]
+              "lights": [
+                "green"
+              ]
             },
             {
               "code": "Geel",
               "name": "Snelheid begrenzen (40 km/h / Halt erwarten)",
               "meaning": "EXPECT_STOP",
               "speedLimitKmh": 40,
-              "lights": ["yellow"]
+              "lights": [
+                "yellow"
+              ]
             },
             {
               "code": "GroenKnipper",
               "name": "Groen knipper (40 km/h)",
               "meaning": "PROCEED_SLOW",
               "speedLimitKmh": 40,
-              "lights": ["flashing-green"]
+              "lights": [
+                "flashing-green"
+              ]
             },
             {
               "code": "GeelKnipper",
               "name": "Geel knipper (Fahren auf Sicht)",
               "meaning": "PROCEED_SLOW",
               "speedLimitKmh": 40,
-              "lights": ["flashing-yellow"]
+              "lights": [
+                "flashing-yellow"
+              ]
             }
           ]
         },
@@ -77,20 +90,26 @@
               "name": "Stoppen",
               "meaning": "SHUNT_STOP",
               "speedLimitKmh": 0,
-              "lights": ["red"]
+              "lights": [
+                "red"
+              ]
             },
             {
               "code": "Geel",
               "name": "Voorbijrijden op zicht",
               "meaning": "SHUNT_PROCEED",
               "speedLimitKmh": 40,
-              "lights": ["yellow"]
+              "lights": [
+                "yellow"
+              ]
             },
             {
               "code": "Wit",
               "name": "Rangeerbeweging toegestaan",
               "meaning": "SHUNT_PROCEED",
-              "lights": ["white"]
+              "lights": [
+                "white"
+              ]
             }
           ]
         }

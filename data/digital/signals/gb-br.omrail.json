@@ -26,6 +26,9 @@
       "name": "BR Colour-Light System",
       "country": "GB",
       "era": "III-VI",
+      "railwayRefs": [
+        "railway:br"
+      ],
       "src": "br-rulebook",
       "signalTypes": [
         {
@@ -37,25 +40,34 @@
               "name": "Danger (Stop)",
               "meaning": "STOP",
               "speedLimitKmh": 0,
-              "lights": ["red"]
+              "lights": [
+                "red"
+              ]
             },
             {
               "code": "Caution",
               "name": "Caution (Single Yellow)",
               "meaning": "EXPECT_STOP",
-              "lights": ["yellow"]
+              "lights": [
+                "yellow"
+              ]
             },
             {
               "code": "PrelimCaution",
               "name": "Preliminary Caution (Double Yellow)",
               "meaning": "EXPECT_SLOW",
-              "lights": ["yellow", "yellow"]
+              "lights": [
+                "yellow",
+                "yellow"
+              ]
             },
             {
               "code": "Clear",
               "name": "Clear (Green)",
               "meaning": "PROCEED",
-              "lights": ["green"]
+              "lights": [
+                "green"
+              ]
             }
           ]
         },
@@ -68,13 +80,19 @@
               "name": "Stop (Red + White)",
               "meaning": "SHUNT_STOP",
               "speedLimitKmh": 0,
-              "lights": ["red", "white"]
+              "lights": [
+                "red",
+                "white"
+              ]
             },
             {
               "code": "Proceed",
               "name": "Proceed (Double White)",
               "meaning": "SHUNT_PROCEED",
-              "lights": ["white", "white"]
+              "lights": [
+                "white",
+                "white"
+              ]
             }
           ]
         }

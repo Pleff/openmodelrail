@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmodelrail.org/schema/v0.1/railway-catalog.schema.json",
+  "title": "OpenModelRail Railway Operator & Administration Catalog (v0.1)",
+  "description": "Canonical, scale- and manufacturer-independent reference catalog of railway operators, administrations, wagon keepers, lessors, and infrastructure managers with global IDs, aliases, multilingual names, and historical genealogy.",
+  "type": "object",
+  "required": ["omrail", "kind", "id", "name", "lang", "railways"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "omrail": {
+      "$ref": "common.schema.json#/$defs/version",
+      "description": "OpenModelRail schema version (e.g. 0.1.0)."
+    },
+    "revision": {
+      "$ref": "common.schema.json#/$defs/revision",
+      "description": "Optional immutable catalog data revision (e.g. 2026.12.1) for reproducible references."
+    },
+    "kind": {
+      "const": "railway-catalog",
+      "description": "Document type discriminator fixed to 'railway-catalog'."
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug",
+      "description": "Unique railway catalog slug used as namespace prefix for railway IDs (e.g. railway)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name of this railway catalog."
+    },
+    "lang": {
+      "$ref": "common.schema.json#/$defs/langTag",
+      "description": "Primary BCP 47 language tag for human-readable labels and notes."
+    },
+    "i18n": {
+      "$ref": "common.schema.json#/$defs/i18nMap",
+      "description": "Optional translations for catalog name or notes."
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier for this dataset (recommended: CC0-1.0)."
+    },
+    "note": {
+      "type": "string",
+      "description": "Scope note summarizing catalog coverage and naming conventions."
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sourcesMap",
+      "description": "Register of reference sources cited by railway src entries."
+    },
+    "railways": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/railwayItem" },
+      "description": "List of railway operators, administrations, wagon keepers, lessors, and infrastructure managers."
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/extensions",
+      "description": "Optional app-specific extension data."
+    }
+  },
+  "$defs": {
+    "railwayKind": {
+      "type": "string",
+      "description": "Classification of a railway operator, administration, or keeper.",
+      "enum": [
+        "STATE",
+        "REGIONAL",
+        "PRIVATE_OPERATOR",
+        "FREIGHT_OPERATOR",
+        "LESSOR",
+        "INFRASTRUCTURE",
+        "HERITAGE",
+        "INDUSTRIAL",
+        "GENERIC"
+      ]
+    },
+    "railwayItem": {
+      "type": "object",
+      "description": "One canonical railway operator, administration, wagon keeper, lessor, or infrastructure manager.",
+      "required": ["id", "code", "shortName", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Globally unique railway ID formatted as '<catalog-id>:<code>' (e.g. railway:sbb)."
+        },
+        "code": {
+          "$ref": "common.schema.json#/$defs/slug",
+          "description": "URL-safe lowercase identifier unique within this catalog (e.g. sbb)."
+        },
+        "shortName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Compact canonical abbreviation or brand name shown in badges and tables (e.g. SBB, DB AG, ÖBB)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Full official name in the catalog's primary language."
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Alternative abbreviations, historical codes, or ASCII variants for search and importer matching (e.g. CFF, FFS, MAV)."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/railwayI18nMap",
+          "description": "Optional localized shortName, full name, and notes keyed by BCP 47 language tag."
+        },
+        "kind": {
+          "$ref": "#/$defs/railwayKind",
+          "description": "Operator classification (e.g. STATE, FREIGHT_OPERATOR, LESSOR, HERITAGE)."
+        },
+        "countries": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Z]{2}$" },
+          "description": "ISO 3166-1 alpha-2 country code(s) where this railway operates or is registered (e.g. [\"DE\"], [\"AT\", \"HU\"])."
+        },
+        "uicCode": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$",
+          "description": "Optional 4-digit UIC/RICS company code (e.g. 0080 for DB, 0085 for SBB)."
+        },
+        "vkm": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional ERA Vehicle Keeper Marking (e.g. D-DB, CH-SBB, D-VTG)."
+        },
+        "founded": {
+          "type": "integer",
+          "minimum": 1800,
+          "maximum": 2100,
+          "description": "Year the railway or organization was founded or began operations."
+        },
+        "dissolved": {
+          "type": "integer",
+          "minimum": 1800,
+          "maximum": 2100,
+          "description": "Year the railway was dissolved, merged, or rebranded."
+        },
+        "eras": {
+          "$ref": "common.schema.json#/$defs/eraList",
+          "description": "NEM 800 eras in which this railway operated."
+        },
+        "parentRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Optional global ID of the parent group or holding railway (e.g. railway:db-ag for railway:db-cargo)."
+        },
+        "predecessorRefs": {
+          "$ref": "common.schema.json#/$defs/railwayRefList",
+          "description": "Optional global IDs of predecessor railways merged or rebranded into this entity."
+        },
+        "successorRefs": {
+          "$ref": "common.schema.json#/$defs/railwayRefList",
+          "description": "Optional global IDs of successor railways that replaced this entity."
+        },
+        "wikidataId": {
+          "type": "string",
+          "pattern": "^Q[1-9][0-9]*$",
+          "description": "Optional verified Wikidata entity ID for cross-linking (e.g. Q83835)."
+        },
+        "website": {
+          "$ref": "common.schema.json#/$defs/httpUrl",
+          "description": "Optional official website URL."
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional key into catalog sources register."
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty",
+          "description": "Confidence level for the recorded railway metadata."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional factual note on history, naming, or disambiguation."
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
+      }
+    }
+  }
+}

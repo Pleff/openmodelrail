@@ -60,7 +60,7 @@ test("prototype view preserves explicit prototype livery even when railways incl
 
   const cargoModel = resolveVehicleVisual({
     prototype: ae66,
-    unit: { railways: ["SBB Cargo"] },
+    unit: { railwayRefs: ["railway:sbb-cargo"] },
     article: { name: "Ae 6/6 SBB Cargo" },
   });
   assert.equal(cargoModel.livery.body, "#bc2025");
@@ -568,7 +568,7 @@ test("DQ-18: distinguish the Metropolitan equipment from the BR 101 paint scheme
       assert.equal(u.prototypeRef, met ? "de-rail:br-101-met" : "de-rail:br-101", a.id);
       assert.equal(u.runningNumber, expected[1], a.id);
       assert.equal(u.vmaxKmh, expected[2], a.id);
-      assert.deepEqual(u.railways, ["DB AG"], a.id);
+      assert.deepEqual(u.railwayRefs, ["railway:db-ag"], a.id);
       assert.equal(u.powered, true, a.id);
       if (met) assert.deepEqual(u.eras, [a.article === "16085" ? "V" : "VI"], a.id);
       if (a.id.startsWith("n-fleischmann:")) {
@@ -682,7 +682,7 @@ test("DQ-19: match BR 86 by original number, running gear and operator", () => {
       assert.equal(u.vmaxKmh, expected[3], a.id);
       assert.equal(u.powered, true, a.id);
       if (u.runningNumber === "86.453") {
-        assert.deepEqual(u.railways, ["ÖBB"]);
+        assert.deepEqual(u.railwayRefs, ["railway:oebb"]);
         assert.deepEqual(u.eras, ["III", "IV"]);
       }
       assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
@@ -755,7 +755,7 @@ test("DQ-20: distinguish BR 52, general repairs, reconstruction and foreign vari
         assert.equal(u.lighting.rearLights, "DUAL_RED");
         assert.equal(u.digital.functions.length, 29);
       }
-      if (a.article === "39532") assert.deepEqual(u.railways, ["DRB"]);
+      if (a.article === "39532") assert.deepEqual(u.railwayRefs, ["railway:drb"]);
       if (a.article === "12325") {
         assert.equal(u.digital.interface, "NEM651");
         assert.deepEqual(u.lighting, { headlights: "DUAL", directional: true });
@@ -763,7 +763,7 @@ test("DQ-20: distinguish BR 52, general repairs, reconstruction and foreign vari
       if (a.id.startsWith("n-fleischmann:")) {
         assert.equal(u.digital.interface, "NEM651", a.id);
         assert.equal(u.lighting.headlights, expected[2] === "de-rail:br-52-gr" ? "TRIPLE" : "DUAL", a.id);
-        if (u.railways.includes("ÖBB")) assert.deepEqual(u.eras, ["III", "IV"]);
+        if (u.railwayRefs.includes("railway:oebb")) assert.deepEqual(u.eras, ["III", "IV"]);
       }
       checked.add(a.id);
     }
@@ -873,7 +873,7 @@ test("single articles of a set unit share its prototype and never contradict rai
         for (const { article: s } of matches) {
           assert.equal(s.units.length, 1, a.id);
           assert.equal(s.units[0].prototypeRef ?? s.prototypeRef, u.prototypeRef, a.id);
-          assert.ok(overlap(u.railways ?? a.railways, s.units[0].railways ?? s.railways), a.id);
+          assert.ok(overlap(u.railwayRefs ?? a.railwayRefs, s.units[0].railwayRefs ?? s.railwayRefs), a.id);
           assert.ok(overlap(u.eras ?? a.eras, s.units[0].eras ?? s.eras), a.id);
         }
       }
@@ -1213,4 +1213,28 @@ test("unified reporting pure helpers compute diffs, parse F-keys, validate, and 
   assert.ok(ghUrl.startsWith("https://github.com/Pleff/openmodelrail/issues/new?"));
   assert.ok(ghUrl.includes("labels=data-correction"));
   assert.ok(fs.existsSync(path.join(DIST, "config.js")), "dist/config.js copied");
+});
+
+test("DQ-63: api index, search index, and field descriptions expose canonical railways catalog", () => {
+  const index = JSON.parse(fs.readFileSync(path.join(DIST, "api", "v0.1", "index.json"), "utf8"));
+  assert.ok(Array.isArray(index.railways) && index.railways.length >= 1);
+  assert.equal(index.railways[0].id, "railway");
+  assert.ok(index.railways[0].itemCount >= 530);
+  assert.equal(index.docs.railways, "./docs/v0.1/railways.md");
+  assert.equal(index.schemas["railway-catalog"], "./schema/v0.1/railway-catalog.schema.json");
+
+  const search = JSON.parse(fs.readFileSync(path.join(DIST, "data", "search-index.json"), "utf8"));
+  assert.ok(Array.isArray(search.railways) && search.railways.length >= 530);
+  const byId = new Map<string, any>(search.railways.map((r: any) => [r.id, r]));
+  const sbb = byId.get("railway:sbb");
+  assert.ok(sbb, "railway:sbb");
+  assert.equal(sbb.i18n?.fr?.shortName, "CFF");
+  assert.equal(sbb.i18n?.it?.shortName, "FFS");
+  assert.ok(sbb.prototypeCount > 0);
+  assert.ok(sbb.vehicleCount > 0);
+  assert.deepEqual(byId.get("railway:oebb")?.countries, ["AT"]);
+  assert.deepEqual(byId.get("railway:oebb-ch")?.countries, ["CH"]);
+
+  const fields = JSON.parse(fs.readFileSync(path.join(DIST, "data", "field-descriptions.json"), "utf8"));
+  assert.ok(fields.railway && fields.railway.shortName && fields.railway.parentRef);
 });

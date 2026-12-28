@@ -26,6 +26,9 @@
       "name": "ÖBB-Lichtsignalsystem",
       "country": "AT",
       "era": "III-VI",
+      "railwayRefs": [
+        "railway:oebb"
+      ],
       "src": "oebb-v2",
       "signalTypes": [
         {
@@ -37,34 +40,47 @@
               "name": "Halt",
               "meaning": "STOP",
               "speedLimitKmh": 0,
-              "lights": ["red"]
+              "lights": [
+                "red"
+              ]
             },
             {
               "code": "Frei",
               "name": "Frei",
               "meaning": "PROCEED",
-              "lights": ["green"]
+              "lights": [
+                "green"
+              ]
             },
             {
               "code": "Frei40",
               "name": "Frei mit 40 km/h",
               "meaning": "PROCEED_SLOW",
               "speedLimitKmh": 40,
-              "lights": ["green", "yellow"]
+              "lights": [
+                "green",
+                "yellow"
+              ]
             },
             {
               "code": "Frei60",
               "name": "Frei mit 60 km/h",
               "meaning": "PROCEED_SLOW",
               "speedLimitKmh": 60,
-              "lights": ["green", "green"]
+              "lights": [
+                "green",
+                "green"
+              ]
             },
             {
               "code": "Ersatz",
               "name": "Ersatzsignal",
               "meaning": "PROCEED_SLOW",
               "speedLimitKmh": 40,
-              "lights": ["red", "flashing-white"]
+              "lights": [
+                "red",
+                "flashing-white"
+              ]
             }
           ]
         },
@@ -76,27 +92,41 @@
               "code": "Vorsicht",
               "name": "Vorsicht (Halt erwarten)",
               "meaning": "EXPECT_STOP",
-              "lights": ["yellow", "yellow"]
+              "lights": [
+                "yellow",
+                "yellow"
+              ]
             },
             {
               "code": "HptFrei",
               "name": "Hauptsignal frei",
               "meaning": "EXPECT_PROCEED",
-              "lights": ["green", "green"]
+              "lights": [
+                "green",
+                "green"
+              ]
             },
             {
               "code": "HptFrei40",
               "name": "Hauptsignal frei mit 40 km/h",
               "meaning": "EXPECT_SLOW",
               "speedLimitKmh": 40,
-              "lights": ["green", "yellow", "yellow"]
+              "lights": [
+                "green",
+                "yellow",
+                "yellow"
+              ]
             },
             {
               "code": "HptFrei60",
               "name": "Hauptsignal frei mit 60 km/h",
               "meaning": "EXPECT_SLOW",
               "speedLimitKmh": 60,
-              "lights": ["green", "green", "yellow"]
+              "lights": [
+                "green",
+                "green",
+                "yellow"
+              ]
             }
           ]
         },
@@ -109,26 +139,37 @@
               "name": "Fahrverbot",
               "meaning": "SHUNT_STOP",
               "speedLimitKmh": 0,
-              "lights": ["red"]
+              "lights": [
+                "red"
+              ]
             },
             {
               "code": "FahrverbotAufgehoben",
               "name": "Fahrverbot aufgehoben",
               "meaning": "SHUNT_PROCEED",
-              "lights": ["white", "white"]
+              "lights": [
+                "white",
+                "white"
+              ]
             },
             {
               "code": "Verschubverbot",
               "name": "Verschubverbot",
               "meaning": "SHUNT_STOP",
               "speedLimitKmh": 0,
-              "lights": ["white", "white"]
+              "lights": [
+                "white",
+                "white"
+              ]
             },
             {
               "code": "VerschubverbotAufgehoben",
               "name": "Verschubverbot aufgehoben",
               "meaning": "SHUNT_PROCEED",
-              "lights": ["white", "white"]
+              "lights": [
+                "white",
+                "white"
+              ]
             }
           ]
         }

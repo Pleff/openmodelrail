@@ -90,7 +90,7 @@ const EXAMPLE_VEHICLE = JSON.stringify(
         kind: "RAILCAR",
         traction: "DIESEL",
         powered: true,
-        railways: ["DB"],
+        railwayRefs: ["railway:db"],
         eras: ["III"],
         lengthMm: 87,
         digital: {
@@ -107,11 +107,34 @@ const EXAMPLE_VEHICLE = JSON.stringify(
         category: "CONTROL_TRAILER",
         traction: "NONE",
         powered: false,
-        railways: ["DB"],
+        railwayRefs: ["railway:db"],
         eras: ["III"],
         lengthMm: 87,
       },
     ],
+  },
+  null,
+  2
+);
+
+const EXAMPLE_RAILWAY = JSON.stringify(
+  {
+    id: "railway:sbb",
+    code: "sbb",
+    shortName: "SBB",
+    name: "Schweizerische Bundesbahnen",
+    aliases: ["CFF", "FFS", "SBB CFF FFS"],
+    i18n: {
+      en: { shortName: "SBB", name: "Swiss Federal Railways" },
+      fr: { shortName: "CFF", name: "Chemins de fer fédéraux suisses" },
+      it: { shortName: "FFS", name: "Ferrovie federali svizzere" },
+    },
+    kind: "STATE",
+    countries: ["CH"],
+    uicCode: "0085",
+    vkm: "CH-SBB",
+    founded: 1902,
+    wikidataId: "Q83835",
   },
   null,
   2
@@ -259,6 +282,17 @@ export function renderDocsTab(): void {
       "./docs/v0.1/vehicles.md",
       "./schema/v0.1/vehicle-catalog.schema.json",
       EXAMPLE_VEHICLE
+    )}
+
+    ${copyCard(
+      "snip-railway",
+      isDe ? "2b. Bahngesellschaften & EVU (railway-catalog)" : "2b. Railway Operators & Administrations (railway-catalog)",
+      isDe
+        ? "Zentraler Referenzkatalog mit eindeutigen IDs (railway:<slug>), Aliasen, Mehrsprachigkeit (z. B. SBB/CFF/FFS, SNCB/NMBS), UIC/VKM-Codes, Wikidata-Links und Konzern-/Vorgängerbeziehungen."
+        : "Central reference catalog with global IDs (railway:<slug>), aliases, multilingual names (e.g. SBB/CFF/FFS, SNCB/NMBS), UIC/VKM codes, Wikidata links, and parent/predecessor genealogy.",
+      "./docs/v0.1/railways.md",
+      "./schema/v0.1/railway-catalog.schema.json",
+      EXAMPLE_RAILWAY
     )}
 
     ${copyCard(

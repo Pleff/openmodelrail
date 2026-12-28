@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 28.12.2026
 
+**[DQ-63](DQ-63.md) abgeschlossen.** Zentraler Bahngesellschaften-Katalog `data/railways/railways.omrail.json` (`railway-catalog`) angelegt (**`535`** kanonische Einträge aus `559` Rohwerten, Homonyme `ÖBB`/`OeBB` und `NS`/`Norfolk Southern` getrennt, **`115`** eindeutige verifizierte `wikidataId`s & **`100`** Websites). Alle `5` Vorbildkataloge, `31` Fahrzeugkataloge und `9` Signalsysteme sauber auf `railwayRefs` migriert; Portal-Tab **Bahnen / Railways** mit Alias-Suche & lokalisierten Kürzeln (`SBB`/`CFF`/`FFS`, `SNCB`/`NMBS`) ergänzt.
+
 **[DQ-62b](DQ-62.md#dq-62b--neue-güterwagen-vorbilder-erweiterte-wagen-verknüpfung--set-auflösung) abgeschlossen.** Drei neue Güterwagen-Vorbilder (`sggmrss-90`, `faccns-126`, `sgmmns-4505`), **+176** neu verknüpfte Einzelwagen und **+18** aufgelöste einheitliche Mehrteil-Sets → Gesamtbestand **`13.592 / 19.385` verknüpft (`70,1 %`)**, `5.793` offen, `1.313` Vorbilder.
 
 **[DQ-62a](DQ-62.md) abgeschlossen.** **1.024 / 1.310 Vorbilder (`78,2 %`)** mit verifizierter `wikidataId` aus ihren verlinkten Wikipedia-Revisionen befüllt (`570/570` `oldid`s über 12 Sprachversionen aufgelöst).

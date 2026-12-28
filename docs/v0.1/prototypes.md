@@ -9,7 +9,7 @@ Back to: [Format Overview](README.md)
 
 The same real-world locomotive (e.g. **DB BR 103**, **BR 218**, **V 200**, **BR 01**) is manufactured across dozens of scales (`Z`, `N`, `TT`, `H0`, `0`, `1`, `G`) and brands. Storing prototype facts once in a **`prototype-catalog`** eliminates duplication and unlocks three benefits:
 
-1. **Single source of truth:** `axleFormula`, prototype `lengthMm`, `vmaxKmh`, `powerKw`, `weightTonnes`, production years, and `railways` apply to every scale and brand.
+1. **Single source of truth:** `axleFormula`, prototype `lengthMm`, `vmaxKmh`, `powerKw`, `weightTonnes`, production years, and `railwayRefs` apply to every scale and brand.
 2. **Scale-free silhouettes:** Abstract, license-free SVG side-profile vectors (`silhouette`) can be rendered by planners, controllers, and portals regardless of livery or manufacturer — with built-in generic fallbacks when no class silhouette exists yet.
 3. **Plausibility checks:** Consumers can compare a model's `lengthMm` against `prototype.lengthMm / scaleRatio` (spotting scale compromises such as `1:100` shortened H0 coaches or entry typos).
 
@@ -72,7 +72,7 @@ Every `silhouette` uses a minimal, livery-tintable SVG coordinate frame:
 | `builtFrom` | int `1800..2100` | no | First year of series production. |
 | `builtTo` | int `1800..2100` | no | Last year of series production (must be `>= builtFrom`). |
 | `eras` | string[] | no | NEM 800 eras of regular prototype service (`["III", "IV", "V", "VI"]`), using shared `eraList` from `common.schema.json`. |
-| `railways` | string[] | no | Notable operators/administrations (`["DB", "DR", "DB AG", "ÖBB", "SBB"]`), using shared `railwayList` from `common.schema.json`. |
+| `railwayRefs` | globalId[] | no | Notable operators/administrations referencing `railway-catalog` IDs (`["railway:db", "railway:dr", "railway:db-ag", "railway:oebb", "railway:sbb"]`), using shared `railwayRefList` from `common.schema.json`. |
 | `wikidataId` | string | no | Optional verified Wikidata entity ID (`^Q[1-9][0-9]*$`). |
 | `appearance` | `appearanceSpec` | no | Shared parametric 2D/3D body proportions, axle positions, and mechanical details (defined in `common.schema.json`). |
 | `livery` | `livery` | no | Default iconic prototype color scheme stored alongside `appearance` (overridable by model article or unit `livery`). |
@@ -178,7 +178,7 @@ Instead of flat monochrome vectors, prototypes can describe their **real-world p
       "builtFrom": 1968,
       "builtTo": 1979,
       "eras": ["IV", "V", "VI"],
-      "railways": ["DB", "DB AG"],
+      "railwayRefs": ["railway:db", "railway:db-ag"],
       "appearance": {
         "bodyStyle": "SLOPE",
         "widthMm": 3050,

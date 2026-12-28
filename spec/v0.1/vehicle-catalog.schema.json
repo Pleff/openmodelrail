@@ -391,9 +391,9 @@
           "$ref": "common.schema.json#/$defs/axleFormula",
           "description": "Standard UIC wheel arrangement notation (overrides linked prototype axleFormula when set)."
         },
-        "railways": {
-          "$ref": "common.schema.json#/$defs/railwayList",
-          "description": "Model-specific prototype railway operator(s)/administration(s) (e.g. [\"DB\"], [\"MRCE\", \"SBB Cargo\"]). Overrides linked prototype railways when set."
+        "railwayRefs": {
+          "$ref": "common.schema.json#/$defs/railwayRefList",
+          "description": "Model-specific prototype railway operator(s)/administration(s) referencing railway-catalog IDs (e.g. [\"railway:db\"], [\"railway:mrce\", \"railway:sbb-cargo\"]). Overrides linked prototype railwayRefs when set."
         },
         "eras": {
           "$ref": "common.schema.json#/$defs/eraList",
@@ -500,9 +500,9 @@
           "$ref": "common.schema.json#/$defs/vehicleCategory",
           "description": "Article-level service category used when units are omitted or share a common body/service type."
         },
-        "railways": {
-          "$ref": "common.schema.json#/$defs/railwayList",
-          "description": "Article-level prototype railway operator(s) used when units are omitted or share the same operators (e.g. [\"DB\", \"ÖBB\"])."
+        "railwayRefs": {
+          "$ref": "common.schema.json#/$defs/railwayRefList",
+          "description": "Article-level prototype railway operator(s) referencing railway-catalog IDs used when units are omitted or share the same operators (e.g. [\"railway:db\", \"railway:oebb\"])."
         },
         "eras": {
           "$ref": "common.schema.json#/$defs/eraList",

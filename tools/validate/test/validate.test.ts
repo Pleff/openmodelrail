@@ -8,6 +8,7 @@ import {
   checkDigitalCatalog,
   checkLayout,
   checkPrototypeCatalog,
+  checkRailwayCatalog,
   checkTrackBacklog,
   checkTrackCatalog,
   checkTrackGeometry,
@@ -31,6 +32,7 @@ test("all v0.1 JSON schemas compile cleanly", () => {
     "track-system",
     "compatibility",
     "track-backlog",
+    "railway-catalog",
     "prototype-catalog",
     "vehicle-catalog",
     "digital-hardware",
@@ -127,7 +129,7 @@ test("DQ-04: distinguish E 10 variants, renumbered 115s and the unrelated 112.1"
       assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if (u.runningNumber === "110 504-8") {
         assert.deepEqual(u.eras, ["V"]);
-        assert.deepEqual(u.railways, ["DB AG"]);
+        assert.deepEqual(u.railwayRefs, ["railway:db-ag"]);
         assert.equal(u.vmaxKmh, 140);
       }
       if (a.article === "12111") assert.deepEqual(u.eras, ["VI"]);
@@ -210,7 +212,7 @@ test("DQ-09: distinguish Ludmilla, CTHS rebuild, V 320 and V 300 by number and p
         assert.ok(a.manualUrl || a.productUrl || sources[a.src]?.url, a.id);
       }
       if (a.article === "16233") {
-        assert.deepEqual(u.railways, ["DB AG"]);
+        assert.deepEqual(u.railwayRefs, ["railway:db-ag"]);
         assert.ok(u.digital.protocols.includes("mfx"));
         assert.equal(u.digital.functions[9].label, "Schaffnerpfiff");
         assert.equal(u.digital.functions[9].role, "CONDUCTOR_WHISTLE");
@@ -318,10 +320,10 @@ test("DQ-07: distinguish DB V 200 variants, DR 120, FER rebuild and fictional DB
       assert.equal(u.powered, true, a.id);
       assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if (a.article === "12337") {
-        assert.deepEqual(u.railways, ["FER"]);
+        assert.deepEqual(u.railwayRefs, ["railway:fer"]);
         assert.equal(u.digital.interface, "mTc14");
       }
-      if (a.article === "16202") assert.deepEqual(u.railways, ["RTS"]);
+      if (a.article === "16202") assert.deepEqual(u.railwayRefs, ["railway:rts"]);
       models.delete(a.id);
     }
   }
@@ -480,7 +482,7 @@ test("supports multi-era and multi-railway models and rejects empty or duplicate
           article: "1",
           name: "Leasing Vectron",
           src: "s1",
-          units: [{ kind: "LOCO", lengthMm: 218, eras: ["V", "VI"], railways: ["MRCE", "SBB Cargo"] }],
+          units: [{ kind: "LOCO", lengthMm: 218, eras: ["V", "VI"], railwayRefs: ["railway:mrce", "railway:sbb-cargo"] }],
         },
       ],
     },
@@ -1997,7 +1999,7 @@ test("DQ-11: distinguish E 93, Vectron AC, MS and XLoad variants regardless of o
         assert.equal(u.runningNumber, "193 008-0");
         assert.equal(u.vmaxKmh, 70);
       }
-      if (u.railways?.[0] === "DB AG") assert.equal(u.vmaxKmh, 160);
+      if (u.railwayRefs?.[0] === "railway:db-ag") assert.equal(u.vmaxKmh, 160);
       if (n === 739390) assert.equal(u.runningNumber, "193 492-6");
       if (n === 739389) assert.equal(u.runningNumber, "193 521-2");
       if (catalog === "n-fleischmann") {
@@ -2048,7 +2050,7 @@ test("DQ-12: distinguish DB V 160 relatives, PRESS 218 054 and HVLE V 160.6", ()
       assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
       if ([16824, 7360022, 7370022].includes(n)) {
         assert.equal(u.runningNumber, "218 054-3");
-        assert.deepEqual(u.railways, ["PRESS"]);
+        assert.deepEqual(u.railwayRefs, ["railway:press"]);
       }
       if (n === 16162) assert.equal(u.runningNumber, "V 160 003");
       if (n === 16252) assert.equal(u.runningNumber, "225 073-6");
@@ -2096,7 +2098,7 @@ test("DQ-13: distinguish BR 01, DR reconstructions and three-cylinder engines", 
       assert.equal(u.powered, true, a.id);
       assert.match(u.runningNumber, /^(01 |001 |012 )\d{3,4}(-\d)?$/, a.id);
       assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
-      if (n === 16011) assert.deepEqual(u.railways, ["HEF"]);
+      if (n === 16011) assert.deepEqual(u.railwayRefs, ["railway:hef"]);
       if (n === 12119) assert.equal(u.runningNumber, "01 0505-6");
       if (n === 714501 || n === 714571) assert.equal(u.runningNumber, "01 2226-7");
       const speed = [12276, 16016, 16630].includes(n) ? 120
@@ -2123,7 +2125,7 @@ test("DQ-14: separate SBB Re 460 from BLS Re 465 and verify model equipment", ()
       const isBls = bls.has(n);
       const u = a.units[0];
       assert.equal(u.prototypeRef, isBls ? "rail-plus:re-465" : "ch-at-rail:re-460", a.id);
-      assert.deepEqual(u.railways, [isBls ? "BLS" : "SBB"], a.id);
+      assert.deepEqual(u.railwayRefs, [isBls ? "railway:bls" : "railway:sbb"], a.id);
       assert.equal(u.vmaxKmh, isBls ? 160 : 200, a.id);
       assert.equal(u.powered, true, a.id);
       assert.match(u.runningNumber, isBls ? /^465 \d{3}-\d$/ : /^460 \d{3}(-\d)?$/, a.id);
@@ -2239,7 +2241,7 @@ test("DQ-15: distinguish DB 043/044, DR 44.0, BBÖ and SNCF by operating number"
       const entry = expected.get(u?.runningNumber);
       if (!entry || !entry[2].split(" ").includes(a.article)) continue;
       assert.equal(u.prototypeRef, entry[0], a.id);
-      assert.deepEqual(u.railways, [entry[1]], a.id);
+      assert.deepEqual(u.railwayRefs, [({ BBÖ: "railway:bboe", DB: "railway:db", DRG: "railway:drg", SNCF: "railway:sncf", DR: "railway:dr" } as Record<string, string>)[entry[1]]], a.id);
       assert.equal(u.powered, true, a.id);
       assert.equal(u.vmaxKmh, 80, a.id);
       assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
@@ -2287,7 +2289,7 @@ test("DQ-16: check Re 4/4 II identities, production numbers and both IRSI locomo
         assert.ok(a.productUrl || a.manualUrl || sources[a.src]?.url, a.id);
         if (a.article === "37300") {
           assert.equal(u.lengthMm, 171);
-          assert.deepEqual(u.railways, ["IRSI", "TR Trans Rail"]);
+          assert.deepEqual(u.railwayRefs, ["railway:irsi", "railway:tr-trans-rail"]);
           assert.equal(u.digital.sound, "INSTALLED");
         }
         if (u.runningNumber === "11251") {
@@ -2343,7 +2345,7 @@ test("DQ-17: verify BR 103 road numbers, variants and equipment", () => {
       if (catalog === "n-fleischmann" || a.article === "12194") assert.equal(u.digital.interface, "NEM651");
       if (catalog === "n-fleischmann") assert.equal(u.minRadiusMm, 192);
       if (a.article === "737882") assert.equal(u.digital.sound, "INSTALLED");
-      if (["16342", "7560034", "7570034"].includes(a.article)) assert.deepEqual(u.railways, ["DB AG"]);
+      if (["16342", "7560034", "7570034"].includes(a.article)) assert.deepEqual(u.railwayRefs, ["railway:db-ag"]);
     }
   }
   assert.equal(checked.size, cases.length);
@@ -3278,7 +3280,7 @@ test("DQ-26: one prototype per construction, operator liveries stay on the model
   for (const [number, id, railway] of expected) {
     const unit = articles.find(a => a.article === number).units[0];
     assert.equal(unit.prototypeRef, id, number);
-    assert.deepEqual(unit.railways, [railway], number);
+    assert.deepEqual(unit.railwayRefs, [({ PKP: "railway:pkp", BLS: "railway:bls", SNCB: "railway:sncb", SNCF: "railway:sncf", NSB: "railway:nsb", ÖBB: "railway:oebb" } as Record<string, string>)[railway]], number);
     // SNCF 150 Z shares the black and red of the class 50 and inherits it
     if (number !== "12383") assert.ok(unit.livery?.body, number);
   }
@@ -3639,7 +3641,7 @@ test("DQ-35: Piko N models match the documented size of their prototypes", () =>
     for (const u of a.units) {
       const p = prototypes.get(u.prototypeRef ?? a.prototypeRef);
       if (!p) continue;
-      for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.article} ${r} / ${p.id}`);
+      for (const r of u.railwayRefs ?? []) assert.ok(p.railwayRefs.includes(r), `${a.article} ${r} / ${p.id}`);
       for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.article} ${e} / ${p.id}`);
     }
   }
@@ -3676,8 +3678,8 @@ test("DQ-36: Trix H0 models match the documented size, railways and eras of thei
         seen.add(a.article);
       }
       // Light Mikado in Santa Fe lettering, a livery without a documented prototype
-      if (a.article !== "22591" && p.railways) {
-        for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.article} ${r} / ${p.id}`);
+      if (a.article !== "22591" && p.railwayRefs) {
+        for (const r of u.railwayRefs ?? []) assert.ok(p.railwayRefs.includes(r), `${a.article} ${r} / ${p.id}`);
       }
       if (p.eras) for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.article} ${e} / ${p.id}`);
     }
@@ -3721,8 +3723,8 @@ test("DQ-37: Maerklin H0 models match the documented size, railways and eras of 
         assert.ok(off.has(a.article), `${a.article} ${u.lengthMm} mm / ${p.id}`);
         seen.add(a.article);
       }
-      for (const r of u.railways ?? []) {
-        if (!p.railways || p.railways.includes(r)) continue;
+      for (const r of u.railwayRefs ?? []) {
+        if (!p.railwayRefs || p.railwayRefs.includes(r)) continue;
         assert.ok(fictional.has(a.article) || museum.has(a.article), `${a.article} ${r} / ${p.id}`);
         seen.add(a.article);
       }
@@ -3873,7 +3875,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
         if (!p) continue;
         links++;
         used.add(p.id);
-        for (const r of u.railways ?? []) if (r !== "Privat") assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+        for (const r of u.railwayRefs ?? []) if (r !== "railway:private") assert.ok(p.railwayRefs.includes(r), `${a.id} ${r} / ${p.id}`);
         for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
         if (!p.lengthMm || !u.lengthMm) continue;
         const d = u.lengthMm * scale / p.lengthMm - 1;
@@ -3923,7 +3925,7 @@ test("DQ-41: Minitrix coach sets list every car with its own type", () => {
     if (!a.setLengthMm || !(a.units?.length > 1)) continue;
     if (!a.units.some((u: any) => coach.has(u.category)) || a.units.some((u: any) => u.kind !== "CAR")) continue;
     // The set data live on the cars, not twice
-    for (const k of ["category", "railways", "eras", "lighting", "prototypeRef"]) assert.equal(a[k], undefined, `${a.id} ${k}`);
+    for (const k of ["category", "railwayRefs", "eras", "lighting", "prototypeRef"]) assert.equal(a[k], undefined, `${a.id} ${k}`);
     if (a.units.some((u: any) => !u.lengthMm)) continue;
     sets++;
     const sum = a.units.reduce((n: number, u: any) => n + u.lengthMm, 0);
@@ -4023,7 +4025,7 @@ test("DQ-43: Piko H0 models match the documented size, railways and eras of thei
     for (const u of a.units) {
       const p = prototypes.get(u.prototypeRef ?? (u.kind === "CAR" ? undefined : a.prototypeRef));
       if (!p) continue;
-      if (p.railways) for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+      if (p.railwayRefs) for (const r of u.railwayRefs ?? []) assert.ok(p.railwayRefs.includes(r), `${a.id} ${r} / ${p.id}`);
       if (p.eras) for (const e of u.eras ?? []) {
         if (printed.has(a.article)) { assert.ok(!p.eras.includes(e), a.id); seenEra.add(a.article); }
         else assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
@@ -4230,8 +4232,8 @@ test("DQ-48: freight sets of Trix H0 and Minitrix keep the facts that were check
     assert.equal(a.units.length, count, n);
     if (total) assert.equal(a.setLengthMm, total, n);
   }
-  assert.deepEqual(catalogs.get("n-minitrix").get("15651").units.map((u: any) => u.railways),
-    [["MILLET"], ["SBB"], ["HUPAC"]]);
+  assert.deepEqual(catalogs.get("n-minitrix").get("15651").units.map((u: any) => u.railwayRefs),
+    [["railway:millet"], ["railway:sbb"], ["railway:hupac"]]);
   // Type not proven: the wagon is listed, the link stays open
   for (const [c, n] of [["n-minitrix", "15302"], ["n-minitrix", "15401"], ["n-minitrix", "15715"], ["n-minitrix", "18726"],
     ["n-minitrix", "15994"], ["h0-trix", "24116"], ["h0-trix", "24367"], ["h0-trix", "24547"]])
@@ -4463,7 +4465,7 @@ test("DQ-54: Bemo articles follow the product pages, links need an independent s
         if (!p) continue;
         linked = true;
         for (const e of u.eras ?? []) if (!p.eras.includes(e)) { assert.ok(early.has(a.article), `${a.id} ${e} / ${p.id}`); seenEarly.add(a.article); }
-        for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+        for (const r of u.railwayRefs ?? []) assert.ok(p.railwayRefs.includes(r), `${a.id} ${r} / ${p.id}`);
         if (p.lengthMm && u.lengthMm && Math.abs(u.lengthMm * scale / p.lengthMm - 1) >= 0.0295) off = true;
       }
       if (off) assert.equal(a.certainty, "CONFLICTING", a.id);
@@ -4512,7 +4514,7 @@ test("DQ-55: Lenz gauge 0 articles follow the product pages and keep doubtful li
       if (!p) continue;
       links++;
       for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
-      for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+      for (const r of u.railwayRefs ?? []) assert.ok(p.railwayRefs.includes(r), `${a.id} ${r} / ${p.id}`);
       if (p.lengthMm && u.lengthMm && Math.abs(u.lengthMm * 45 / p.lengthMm - 1) >= 0.0295) off = true;
     }
     if (brake.has(a.article)) { assert.ok(a.units.every((u: any) => u.lengthMm * 45 === 10800), a.id); off = false; }
@@ -4635,7 +4637,7 @@ test("DQ-57a: Roco N articles follow the product pages and keep doubtful links o
       if (!p) continue;
       linked = true;
       for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
-      for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+      for (const r of u.railwayRefs ?? []) assert.ok(p.railwayRefs.includes(r), `${a.id} ${r} / ${p.id}`);
       if (p.lengthMm && u.lengthMm && Math.abs(u.lengthMm * 160 / p.lengthMm - 1) >= 0.0295) off = true;
     }
     assert.equal(a.certainty === "CONFLICTING", off, a.id);
@@ -4687,7 +4689,7 @@ test("DQ-58a: Trix Express H0 catalog links verified prototypes and keeps doubtf
       if (!p) continue;
       linked = true;
       if (p.eras) for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
-      if (p.railways) for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+      if (p.railwayRefs) for (const r of u.railwayRefs ?? []) assert.ok(p.railwayRefs.includes(r), `${a.id} ${r} / ${p.id}`);
       if (!p.lengthMm || !u.lengthMm) continue;
       const dev = Math.abs(u.lengthMm * 87 / p.lengthMm - 1);
       if (a.article === "32399") {
@@ -4760,7 +4762,7 @@ test("DQ-57b: Roco H0e catalog links verified narrow-gauge prototypes and keeps 
       if (!p) continue;
       linked = true;
       if (p.eras) for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
-      if (p.railways) for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+      if (p.railwayRefs) for (const r of u.railwayRefs ?? []) assert.ok(p.railwayRefs.includes(r), `${a.id} ${r} / ${p.id}`);
       if (p.lengthMm && u.lengthMm) {
         const dev = Math.abs(u.lengthMm * 87 / p.lengthMm - 1);
         if (a.article === "33253") assert.ok(dev >= 0.03, a.id);
@@ -4830,7 +4832,7 @@ test("DQ-57c: Roco TT catalog links verified prototypes, documents exceptions, a
       if (!p) continue;
       linked = true;
       if (p.eras) for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
-      if (p.railways) for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+      if (p.railwayRefs) for (const r of u.railwayRefs ?? []) assert.ok(p.railwayRefs.includes(r), `${a.id} ${r} / ${p.id}`);
       if (p.lengthMm && u.lengthMm) {
         const dev = Math.abs(u.lengthMm * 120 / p.lengthMm - 1);
         assert.ok(dev < 0.03, `${a.id} ${u.lengthMm} mm / ${p.id}`);
@@ -4904,7 +4906,7 @@ test("DQ-58b: Busch H0f/TT and Train Line 45 G catalogs link verified prototypes
         const p = prototypes.get(u.prototypeRef);
         if (!p) continue;
         if (p.eras) for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
-        if (p.railways) for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+        if (p.railwayRefs) for (const r of u.railwayRefs ?? []) assert.ok(p.railwayRefs.includes(r), `${a.id} ${r} / ${p.id}`);
         if (p.lengthMm && u.lengthMm && a.certainty !== "CONFLICTING") {
           const dev = Math.abs(u.lengthMm * ratio / p.lengthMm - 1);
           assert.ok(dev < 0.03, `${a.id} ${u.lengthMm} mm / ${p.id}`);
@@ -4948,7 +4950,7 @@ test("DQ-56b: Fleischmann H0 DC and AC catalogs link verified prototypes and att
         const p = prototypes.get(u.prototypeRef);
         if (!p) continue;
         if (p.eras) for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
-        if (p.railways) for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+        if (p.railwayRefs) for (const r of u.railwayRefs ?? []) assert.ok(p.railwayRefs.includes(r), `${a.id} ${r} / ${p.id}`);
         if (p.lengthMm && u.lengthMm) {
           assert.ok(Math.abs(u.lengthMm * 87 / p.lengthMm - 1) < 0.03, `${a.id} ${u.lengthMm} mm / ${p.id}`);
         }
@@ -5189,5 +5191,104 @@ test("DQ-62b: new freight wagon prototypes, deeper wagon links, and uniform set 
       }
     }
     assert.ok(linked >= minLinked, `${name}: linked=${linked} < ${minLinked}`);
+  }
+});
+
+test("DQ-63: railway-catalog invariants, homonyms, multilingual names, dangling-ref rejection, and clean railwayRefs migration", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const rwDoc = read("railways", "railways");
+  assert.equal(rwDoc.kind, "railway-catalog");
+  assert.equal(rwDoc.id, "railway");
+  assert.ok(rwDoc.railways.length >= 530, `railways=${rwDoc.railways.length}`);
+
+  const byId = new Map<string, any>(rwDoc.railways.map((r: any) => [r.id, r]));
+  const qids = new Map<string, string>();
+  for (const r of rwDoc.railways) {
+    if (!r.wikidataId) continue;
+    assert.ok(!qids.has(r.wikidataId), `duplicate wikidataId ${r.wikidataId}: ${qids.get(r.wikidataId)} / ${r.id}`);
+    qids.set(r.wikidataId, r.id);
+  }
+  assert.ok(qids.size >= 110, `unique wikidataId count=${qids.size}`);
+
+  // Homonyms remain separate
+  assert.deepEqual(byId.get("railway:oebb")?.countries, ["AT"]);
+  assert.deepEqual(byId.get("railway:oebb-ch")?.countries, ["CH"]);
+  assert.notEqual(byId.get("railway:oebb")?.wikidataId, byId.get("railway:oebb-ch")?.wikidataId);
+  assert.deepEqual(byId.get("railway:ns")?.countries, ["NL"]);
+  assert.deepEqual(byId.get("railway:ns-us")?.countries, ["US"]);
+  assert.notEqual(byId.get("railway:ns")?.wikidataId, byId.get("railway:ns-us")?.wikidataId);
+
+  // Multilingual shortNames
+  assert.equal(byId.get("railway:sbb")?.i18n?.fr?.shortName, "CFF");
+  assert.equal(byId.get("railway:sbb")?.i18n?.it?.shortName, "FFS");
+  assert.equal(byId.get("railway:sncb")?.i18n?.nl?.shortName, "NMBS");
+
+  // Negative checks: dangling parentRef, self parentRef, unresolved railwayRef in prototype and vehicle
+  const rwErrs: ValidationIssue[] = [];
+  const rwWarns: ValidationIssue[] = [];
+  const knownRw = checkRailwayCatalog(
+    {
+      id: "rwtest",
+      railways: [
+        { id: "rwtest:a", code: "a", shortName: "A", name: "A", parentRef: "rwtest:missing" },
+        { id: "rwtest:b", code: "b", shortName: "B", name: "B", parentRef: "rwtest:b" },
+      ],
+    },
+    "rwtest.omrail.json",
+    rwErrs,
+    rwWarns
+  );
+  assert.ok(rwErrs.some((e) => e.message.includes("unresolved parentRef 'rwtest:missing'")));
+  assert.ok(rwErrs.some((e) => e.message.includes("parentRef cannot reference itself")));
+
+  const pErrs: ValidationIssue[] = [];
+  checkPrototypeCatalog(
+    {
+      id: "ptest",
+      prototypes: [{ id: "ptest:x", code: "x", railwayRefs: ["railway:does-not-exist"] }],
+    },
+    "ptest.omrail.json",
+    pErrs,
+    knownRw
+  );
+  assert.ok(pErrs.some((e) => e.message.includes("unresolved railwayRef 'railway:does-not-exist'")));
+
+  const vErrs: ValidationIssue[] = [];
+  checkVehicleCatalog(
+    {
+      id: "vtest",
+      sources: { s1: { type: "ASSUMED", title: "Test" } },
+      articles: [
+        {
+          id: "vtest:1",
+          article: "1",
+          src: "s1",
+          railwayRefs: ["railway:missing-art"],
+          units: [{ lengthMm: 100, railwayRefs: ["railway:missing-unit"] }],
+        },
+      ],
+    },
+    "vtest.omrail.json",
+    vErrs,
+    undefined,
+    knownRw
+  );
+  assert.ok(vErrs.some((e) => e.message.includes("unresolved railwayRef 'railway:missing-art'")));
+  assert.ok(vErrs.some((e) => e.message.includes("unresolved railwayRef 'railway:missing-unit'")));
+
+  // Zero legacy `railways` keys remain on prototypes or vehicles
+  for (const dir of ["prototypes", "vehicles"]) {
+    for (const file of fs.readdirSync(path.join(REPO_ROOT, "data", dir)).filter((f) => f.endsWith(".omrail.json"))) {
+      const doc = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", dir, file), "utf8"));
+      if (dir === "prototypes") {
+        for (const p of doc.prototypes) assert.equal(p.railways, undefined, `${file}:${p.id}`);
+      } else {
+        for (const a of doc.articles) {
+          assert.equal(a.railways, undefined, `${file}:${a.id}`);
+          for (const u of a.units ?? []) assert.equal(u.railways, undefined, `${file}:${a.id}.unit`);
+        }
+      }
+    }
   }
 });

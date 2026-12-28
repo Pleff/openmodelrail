@@ -81,7 +81,7 @@ export function analyze(vehicles: Vehicles[], prototypes: Prototypes[]) {
         if (key) prototypeKeys.add(key, p.id);
       }
       for (const k of ["aliases", "axleFormula", "lengthMm", "weightTonnes", "vmaxKmh",
-        "builtFrom", "builtTo", "eras", "railways", "silhouette"]) check(technical, k, p[k]);
+        "builtFrom", "builtTo", "eras", "railwayRefs", "silhouette"]) check(technical, k, p[k]);
       for (const k of ["widthMm", "heightMm"]) check(technical, k, p.appearance?.[k]);
       if (p.kind !== "CAR" && p.traction !== "NONE") {
         check(technical, "powerKw", p.powerKw);
@@ -142,7 +142,7 @@ export function analyze(vehicles: Vehicles[], prototypes: Prototypes[]) {
         if (Math.max(a.unitCount ?? 0, units.length) > 1) m.multipart++;
         if (!units.length) {
           m.unsplit++;
-          for (const k of ["setLengthMm", "eras", "railways"]) check(m, k, a[k]);
+          for (const k of ["setLengthMm", "eras", "railwayRefs"]) check(m, k, a[k]);
         } else if ((a.unitCount ?? 0) > units.length || units.some(u => !present(u.lengthMm))) {
           m.partial++;
         }
@@ -151,7 +151,7 @@ export function analyze(vehicles: Vehicles[], prototypes: Prototypes[]) {
           !railcars.some(u => u.powered === true || u.digital)) check(m, "decoder", undefined);
         for (const u of units) {
           for (const k of ["lengthMm", "runningNumber", "minRadiusMm"]) check(m, k, u[k]);
-          for (const k of ["eras", "railways"]) check(m, k, u[k] ?? a[k]);
+          for (const k of ["eras", "railwayRefs"]) check(m, k, u[k] ?? a[k]);
           if (u.kind !== "CAR") check(m, "traction", u.traction);
           const driveCandidate = u.kind !== "CAR" && u.traction !== "NONE";
           if (driveCandidate || u.powered === true) {

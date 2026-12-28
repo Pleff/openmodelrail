@@ -72,6 +72,7 @@ interface ApiIndex {
   tracks: ApiIndexEntry[];
   compatibility: ApiIndexEntry[];
   trackBacklog?: ApiIndexEntry[];
+  railways?: ApiIndexEntry[];
   prototypes?: ApiIndexEntry[];
   vehicles: ApiIndexEntry[];
   digital: ApiIndexEntry[];
@@ -108,7 +109,7 @@ interface SearchVehicle {
   kind: string;
   category?: string;
   eras?: string[];
-  railways?: string[];
+  railwayRefs?: string[];
   lengthMm: number;
   prototypeRef?: string;
   digitalDecoder?: EquipmentState;
@@ -132,8 +133,34 @@ interface SearchPrototype {
   builtFrom?: number;
   builtTo?: number;
   eras?: string[];
-  railways?: string[];
+  railwayRefs?: string[];
   certainty?: string;
+}
+
+interface SearchRailway {
+  catalogId: string;
+  id: string;
+  code: string;
+  shortName: string;
+  name: string;
+  aliases?: string[];
+  i18n?: Record<string, { shortName?: string; name?: string; note?: string }>;
+  kind?: string;
+  countries?: string[];
+  uicCode?: string;
+  vkm?: string;
+  founded?: number;
+  dissolved?: number;
+  eras?: string[];
+  parentRef?: string;
+  predecessorRefs?: string[];
+  successorRefs?: string[];
+  wikidataId?: string;
+  website?: string;
+  certainty?: string;
+  note?: string;
+  prototypeCount?: number;
+  vehicleCount?: number;
 }
 
 interface SearchBacklogItem {
@@ -161,6 +188,7 @@ interface SearchBacklogItem {
 interface SearchIndex {
   tracks: SearchTrack[];
   trackBacklog?: SearchBacklogItem[];
+  railways?: SearchRailway[];
   prototypes: SearchPrototype[];
   vehicles: SearchVehicle[];
 }
@@ -276,7 +304,7 @@ interface PrototypeItem {
   builtFrom?: number;
   builtTo?: number;
   eras?: string[];
-  railways?: string[];
+  railwayRefs?: string[];
   wikidataId?: string;
   appearance?: VehicleAppearance;
   livery?: VehicleLivery;
@@ -308,7 +336,7 @@ interface VehicleCatalogDoc {
     prototypeRef?: string;
     unitCount?: number;
     category?: string;
-    railways?: string[];
+    railwayRefs?: string[];
     eras?: string[];
     coupler?: string;
     lighting?: LightingSpec;
@@ -331,7 +359,7 @@ interface VehicleCatalogDoc {
       traction?: string;
       powered?: boolean;
       axleFormula?: string;
-      railways?: string[];
+      railwayRefs?: string[];
       eras?: string[];
       lengthMm?: number;
       vmaxKmh?: number;
@@ -357,7 +385,7 @@ interface VehicleCatalogDoc {
 const MAX_LIST = 250;
 let apiIndex: ApiIndex;
 let searchIndex: SearchIndex;
-type FieldDomain = "track" | "vehicle" | "prototype" | "backlog";
+type FieldDomain = "track" | "vehicle" | "prototype" | "railway" | "backlog";
 
 const PARAMETRIC_FALLBACK_DESCS: Record<string, string> = {
   lengthMm: "Nominal track length along the centerline in millimeters.",
@@ -376,8 +404,89 @@ let fieldDescriptions: Record<FieldDomain, Record<string, string>> = {
   track: {},
   vehicle: {},
   prototype: {},
+  railway: {},
   backlog: {},
 };
+
+const railwayById = new Map<string, SearchRailway>();
+
+function normSearchText(s: string): string {
+  return s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function getRailwayShortName(ref: string): string {
+  const r = railwayById.get(ref);
+  if (!r) return ref;
+  const lang = getLang();
+  return r.i18n?.[lang]?.shortName ?? r.shortName;
+}
+
+function getRailwayFullName(ref: string): string {
+  const r = railwayById.get(ref);
+  if (!r) return ref;
+  const lang = getLang();
+  return r.i18n?.[lang]?.name ?? r.name;
+}
+
+function railwayMatchesQuery(ref: string, rawQuery: string): boolean {
+  const q = normSearchText(rawQuery);
+  if (!q) return true;
+  if (normSearchText(ref).includes(q)) return true;
+  const r = railwayById.get(ref);
+  if (!r) return false;
+  if (
+    normSearchText(r.code).includes(q) ||
+    normSearchText(r.shortName).includes(q) ||
+    normSearchText(r.name).includes(q) ||
+    (r.vkm ? normSearchText(r.vkm).includes(q) : false) ||
+    (r.aliases?.some((a) => normSearchText(a).includes(q)) ?? false) ||
+    (r.countries?.some((c) => normSearchText(c).includes(q)) ?? false)
+  ) {
+    return true;
+  }
+  if (r.i18n) {
+    for (const tr of Object.values(r.i18n)) {
+      if (
+        (tr.shortName && normSearchText(tr.shortName).includes(q)) ||
+        (tr.name && normSearchText(tr.name).includes(q))
+      ) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function renderRailwayBadges(refs: string[] | undefined, sep = " "): string {
+  if (!refs?.length) return "";
+  return refs
+    .map((ref) => {
+      const label = getRailwayShortName(ref);
+      const title = getRailwayFullName(ref);
+      if (railwayById.has(ref)) {
+        return `<button type="button" class="btn-link" data-jump-railway="${esc(ref)}" title="${esc(`${title} (${ref})`)}">${esc(label)}</button>`;
+      }
+      return `<span title="${esc(ref)}">${esc(label)}</span>`;
+    })
+    .join(sep);
+}
+
+function formatRailwayPlain(refs: string[] | undefined, sep = " / "): string {
+  if (!refs?.length) return "";
+  return refs.map((ref) => getRailwayShortName(ref)).join(sep);
+}
+
+function wireRailwayJumpButtons(root: HTMLElement): void {
+  root.querySelectorAll<HTMLButtonElement>("[data-jump-railway]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const rid = btn.dataset.jumpRailway!;
+      if (!railwayById.has(rid)) return;
+      selectedRailwayId = rid;
+      switchToTab("railways");
+    });
+  });
+}
 
 function lookupFieldDesc(domain: FieldDomain | undefined, key: string): string | undefined {
   if (!domain) return undefined;
@@ -475,6 +584,7 @@ let trackClearanceMode: ClearanceMode = "NONE";
 let selectedVehicleId: string | null = null;
 let loadedVehicleId: string | null = null;
 let selectedPrototypeId: string | null = null;
+let selectedRailwayId: string | null = null;
 let selectedBacklogId: string | null = null;
 let loadedBacklogId: string | null = null;
 let backlogStatusInitialized = false;
@@ -1241,7 +1351,7 @@ function renderVehicleList(): SearchVehicle[] {
       v.article.toLowerCase().includes(q) ||
       v.name.toLowerCase().includes(q) ||
       (v.ean?.includes(q) ?? false) ||
-      (v.railways?.some((r) => r.toLowerCase().includes(q)) ?? false) ||
+      (v.railwayRefs?.some((r) => railwayMatchesQuery(r, q)) ?? false) ||
       (v.scale?.toLowerCase().includes(q) ?? false) ||
       v.catalogId.toLowerCase().includes(q)
     );
@@ -1268,7 +1378,7 @@ function renderVehicleList(): SearchVehicle[] {
             <span>${esc(v.catalogId)}</span>
             ${v.scale ? `<span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(v.scale)}</span>` : ""}
             <span>${esc(v.lengthMm)} mm</span>
-            ${v.railways?.length ? `<span>${esc(v.railways.join(" / "))}</span>` : ""}
+            ${v.railwayRefs?.length ? `<span>${esc(formatRailwayPlain(v.railwayRefs))}</span>` : ""}
             ${v.digitalDecoder ? `<span>${esc(v.digitalDecoder)}${v.sound === "INSTALLED" ? " + SOUND" : v.sound === "PREPARED" ? " (SOUND PREP)" : ""}</span>` : v.sound === "INSTALLED" ? `<span>SOUND</span>` : v.sound === "PREPARED" ? `<span>SOUND PREP</span>` : ""}
           </div>
         </button>`
@@ -1369,7 +1479,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           name: v.name,
           ean: v.ean ?? "",
           runningNumber: u0.runningNumber ?? "",
-          railways: (u0.railways ?? v.railways ?? []).join(", "),
+          railwayRefs: (u0.railwayRefs ?? v.railwayRefs ?? []).join(", "),
           eras: (u0.eras ?? v.eras ?? []).join(", "),
           lengthMm:
             u0.lengthMm !== undefined
@@ -1427,7 +1537,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           }${singleArticlesHtml(u)}${u.contents?.length ? `<div style="font-size:11.5px;color:var(--muted)">${esc(u.contents.join("; "))}</div>` : ""}</td>
           <td class="mono">${esc([u.kind, u.category].filter(Boolean).join(" / "))}${u.traction ? `<div style="font-size:11px;color:var(--muted)">${esc(u.traction)}${u.powered === false ? " · unpowered" : u.powered === true ? " · powered" : ""}</div>` : ""}</td>
           <td class="mono">${u.lengthMm !== undefined ? `${esc(u.lengthMm)} mm` : "—"}</td>
-          <td>${esc((u.railways ?? []).join(" / "))} ${u.eras?.length ? `(${esc(u.eras.join(", "))})` : ""}</td>
+          <td>${u.railwayRefs?.length ? renderRailwayBadges(u.railwayRefs, " / ") : ""} ${u.eras?.length ? `(${esc(u.eras.join(", "))})` : ""}</td>
         </tr>`
       )
       .join("");
@@ -1452,20 +1562,20 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       : proto?.axleFormula
         ? `${esc(proto.axleFormula)}${inheritedBadge}`
         : valOrMuted(undefined);
-    const railwaysDisplay = u0.railways?.length
-      ? esc(u0.railways.join(", "))
-      : proto?.railways?.length
-        ? `${esc(proto.railways.join(", "))}${inheritedBadge}`
+    const railwaysDisplay = u0.railwayRefs?.length
+      ? renderRailwayBadges(u0.railwayRefs, ", ")
+      : proto?.railwayRefs?.length
+        ? `${renderRailwayBadges(proto.railwayRefs, ", ")}${inheritedBadge}`
         : valOrMuted(undefined);
     const erasDisplay = u0.eras?.length
       ? esc(u0.eras.join(", "))
       : proto?.eras?.length
         ? `${esc(proto.eras.join(", "))}${inheritedBadge}`
         : valOrMuted(undefined);
-    const unsplitRailwaysDisplay = v.railways?.length
-      ? esc(v.railways.join(", "))
-      : proto?.railways?.length
-        ? `${esc(proto.railways.join(", "))}${inheritedBadge}`
+    const unsplitRailwaysDisplay = v.railwayRefs?.length
+      ? renderRailwayBadges(v.railwayRefs, ", ")
+      : proto?.railwayRefs?.length
+        ? `${renderRailwayBadges(proto.railwayRefs, ", ")}${inheritedBadge}`
         : valOrMuted(undefined);
     const unsplitErasDisplay = v.eras?.length
       ? esc(v.eras.join(", "))
@@ -1486,7 +1596,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           kvRow("unitCount", valOrMuted(v.unitCount), "unitCount", true, "vehicle"),
           kvRow("category", valOrMuted(v.category), "category", true, "vehicle"),
           ...(activeProtoRef ? [kvRow("prototypeRef", protoRefDisplay, "prototypeRef", true, "vehicle")] : []),
-          kvRow("railways", unsplitRailwaysDisplay, "railways", false, "vehicle"),
+          kvRow("railwayRefs", unsplitRailwaysDisplay, "railwayRefs", false, "vehicle"),
           kvRow("eras", unsplitErasDisplay, "eras", true, "vehicle"),
           kvRow("coupler", valOrMuted(v.coupler), "coupler", true, "vehicle"),
           kvRow("lighting", valOrMuted(formatLighting(v.lighting)), "lighting", false, "vehicle"),
@@ -1501,7 +1611,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           kvRow("lengthMm", lengthDisplay, "units[0].lengthMm", true, "vehicle"),
           kvRow("axleFormula", axleDisplay, "units[0].axleFormula", true, "vehicle"),
           kvRow("vmaxKmh", vmaxDisplay, "units[0].vmaxKmh", true, "vehicle"),
-          kvRow("railways", railwaysDisplay, "units[0].railways", false, "vehicle"),
+          kvRow("railwayRefs", railwaysDisplay, "units[0].railwayRefs", false, "vehicle"),
           kvRow("eras", erasDisplay, "units[0].eras", true, "vehicle"),
           kvRow("minRadiusMm", valOrMuted(u0.minRadiusMm, " mm"), "units[0].minRadiusMm", true, "vehicle"),
           kvRow("coupler", valOrMuted(u0.coupler), "units[0].coupler", true, "vehicle"),
@@ -1647,7 +1757,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
                         : ""
                     }
                     ${proto.eras?.length ? pRow("eras", esc(proto.eras.join(", ")), "eras", true) : ""}
-                    ${proto.railways?.length ? pRow("railways", esc(proto.railways.join(", ")), "railways") : ""}
+                    ${proto.railwayRefs?.length ? pRow("railwayRefs", renderRailwayBadges(proto.railwayRefs, ", "), "railwayRefs") : ""}
                     ${proto.appearance?.bodyStyle ? pRow("appearance.bodyStyle", esc(proto.appearance.bodyStyle), "appearance", true) : ""}
                     ${
                       proto.livery?.label
@@ -1819,6 +1929,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     if (proto) {
       document.getElementById("btn-open-proto-catalog")?.addEventListener("click", () => jumpToPrototype(proto.id));
     }
+    wireRailwayJumpButtons(pane);
   } catch (e) {
     setStatus((e as Error).message);
   }
@@ -3083,6 +3194,8 @@ print(len(index["tracks"]), "track catalogs,", len(index["vehicles"]), "vehicle 
         <tbody>
           <tr><th>OpenModelRail</th><td class="mono">${esc(apiIndex.omrail)}</td></tr>
           <tr><th>Track catalogs</th><td class="mono">${apiIndex.tracks.length} (${apiIndex.tracks.reduce((a, b) => a + (b.itemCount ?? 0), 0)} items)</td></tr>
+          <tr><th>Railway catalogs</th><td class="mono">${(apiIndex.railways ?? []).length} (${(searchIndex.railways ?? []).length} railways)</td></tr>
+          <tr><th>Prototype catalogs</th><td class="mono">${(apiIndex.prototypes ?? []).length} (${(searchIndex.prototypes ?? []).length} prototypes)</td></tr>
           <tr><th>Vehicle catalogs</th><td class="mono">${apiIndex.vehicles.length} (${apiIndex.vehicles.reduce((a, b) => a + (b.articleCount ?? 0), 0)} articles)</td></tr>
           <tr><th>Digital catalogs</th><td class="mono">${apiIndex.digital.length} (${apiIndex.digital.reduce((a, b) => a + (b.itemCount ?? 0), 0)} items)</td></tr>
           <tr><th>Track backlog</th><td class="mono">${(apiIndex.trackBacklog ?? []).length} (${(searchIndex.trackBacklog ?? []).filter((b) => b.status === "OPEN").length} open / ${(searchIndex.trackBacklog ?? []).length} total)</td></tr>
@@ -3091,6 +3204,267 @@ print(len(index["tracks"]), "track catalogs,", len(index["vehicles"]), "vehicle 
       </table>
     </div>
   `;
+}
+
+function renderRailwayList(): void {
+  const q = (document.getElementById("railway-search") as HTMLInputElement | null)?.value.trim() ?? "";
+  const country = (document.getElementById("railway-country-filter") as HTMLSelectElement | null)?.value ?? "";
+  const kind = (document.getElementById("railway-kind-filter") as HTMLSelectElement | null)?.value ?? "";
+  const era = (document.getElementById("railway-era-filter") as HTMLSelectElement | null)?.value ?? "";
+
+  const matches = (searchIndex.railways ?? []).filter((r) => {
+    if (country && !(r.countries ?? []).includes(country)) return false;
+    if (kind && r.kind !== kind) return false;
+    if (era && !(r.eras ?? []).includes(era)) return false;
+    if (!q) return true;
+    return railwayMatchesQuery(r.id, q);
+  });
+
+  const countEl = document.getElementById("railway-count");
+  if (countEl) countEl.textContent = String(matches.length);
+  const pane = document.getElementById("railway-list");
+  if (!pane) return;
+  if (matches.length === 0) {
+    pane.innerHTML = `<div class="empty-state">${esc(t("noResults"))}</div>`;
+    return;
+  }
+
+  const slice = matches.slice(0, MAX_LIST);
+  pane.innerHTML =
+    slice
+      .map((r) => {
+        const shortLabel = getRailwayShortName(r.id);
+        const fullLabel = getRailwayFullName(r.id);
+        return `<button type="button" class="list-item ${r.id === selectedRailwayId ? "selected" : ""}" data-id="${esc(r.id)}">
+          <div class="list-item-top">
+            <span class="list-article">${esc(shortLabel)}</span>
+            ${r.countries?.length ? `<span class="pill pill-mono">${esc(r.countries.join("/"))}</span>` : r.kind ? `<span class="pill">${esc(r.kind)}</span>` : ""}
+          </div>
+          <div class="list-name">${esc(fullLabel)}</div>
+          <div class="list-meta">
+            ${r.kind ? `<span>${esc(r.kind)}</span>` : ""}
+            ${r.vkm ? `<span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(r.vkm)}</span>` : ""}
+            <span>${esc(String(r.prototypeCount ?? 0))} P · ${esc(String(r.vehicleCount ?? 0))} M</span>
+          </div>
+        </button>`;
+      })
+      .join("") +
+    (matches.length > MAX_LIST
+      ? `<div class="list-truncated">${esc(t("truncatedHint", { n: MAX_LIST, total: matches.length }))}</div>`
+      : "");
+
+  pane.querySelectorAll<HTMLButtonElement>(".list-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedRailwayId = btn.dataset.id!;
+      pane.querySelectorAll(".list-item").forEach((x) => x.classList.toggle("selected", x === btn));
+      showRailwayDetail(selectedRailwayId);
+    });
+  });
+}
+
+function showRailwayDetail(railwayId: string): void {
+  const pane = document.getElementById("railway-detail");
+  if (!pane) return;
+  const r = railwayById.get(railwayId);
+  if (!r) {
+    pane.innerHTML = `<div class="empty-state">${esc(t("selectItem"))}</div>`;
+    return;
+  }
+
+  destroyActive3d();
+  const shortLabel = getRailwayShortName(r.id);
+  const fullLabel = getRailwayFullName(r.id);
+
+  const i18nRows = r.i18n
+    ? Object.entries(r.i18n)
+        .map(
+          ([langKey, tr]) =>
+            `<tr><th class="mono">${esc(langKey)}</th><td>${tr.shortName ? `<strong>${esc(tr.shortName)}</strong> — ` : ""}${esc(tr.name ?? "")}${tr.note ? `<div style="font-size:12px;color:var(--muted)">${esc(tr.note)}</div>` : ""}</td></tr>`
+        )
+        .join("")
+    : "";
+
+  const linkedProtos = (searchIndex.prototypes ?? []).filter((p) => (p.railwayRefs ?? []).includes(r.id));
+  const protoRows = linkedProtos
+    .slice(0, 60)
+    .map(
+      (p) => `<tr class="clickable-row" data-rw-jump-proto="${esc(p.id)}" data-rw-jump-cat="${esc(p.catalogId)}" style="cursor:pointer">
+        <td class="mono">${esc(p.class)}</td>
+        <td>${esc(p.name)}</td>
+        <td class="mono">${esc(p.axleFormula)}</td>
+        <td>${esc((p.eras ?? []).join(", "))}</td>
+      </tr>`
+    )
+    .join("");
+
+  const linkedVehicles = searchIndex.vehicles.filter((v) => (v.railwayRefs ?? []).includes(r.id));
+  const vehicleRows = linkedVehicles
+    .slice(0, 60)
+    .map(
+      (v) => `<tr class="clickable-row" data-rw-jump-vehicle="${esc(v.id)}" data-rw-jump-cat="${esc(v.catalogId)}" style="cursor:pointer">
+        <td class="mono">${esc(v.article)}</td>
+        <td>${esc(v.name)}</td>
+        <td><span class="pill pill-mono">${esc(v.scale ?? "")}</span> ${esc(v.catalogId)}</td>
+        <td>${esc((v.eras ?? []).join(", "))}</td>
+      </tr>`
+    )
+    .join("");
+
+  const hasGenealogy = Boolean(r.parentRef || r.predecessorRefs?.length || r.successorRefs?.length);
+
+  pane.innerHTML = `
+    <div class="detail-header">
+      <div>
+        <span class="pill pill-mono pill-accent">${esc(r.id)}</span>
+        <h2>${esc(shortLabel)}${fullLabel !== shortLabel ? ` – ${esc(fullLabel)}` : ""}</h2>
+        <div class="pill-row">
+          ${r.kind ? `<span class="pill pill-accent">${esc(r.kind)}</span>` : ""}
+          ${(r.countries ?? []).map((c) => `<span class="pill pill-mono">${esc(c)}</span>`).join("")}
+          ${r.eras?.length ? `<span class="pill">${esc(r.eras.join(", "))}</span>` : ""}
+          ${certaintyBadge(r.certainty)}
+        </div>
+      </div>
+      <div class="detail-actions">
+        <button type="button" class="btn btn-sm" id="btn-copy-railway-json">${esc(t("copyJson"))}</button>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h3>${esc(t("railwaySection"))}</h3>
+      <table class="kv-table">
+        <tbody>
+          ${kvRow("id", esc(r.id), "id", true, "railway")}
+          ${kvRow("shortName", valOrMuted(r.shortName), "shortName", false, "railway")}
+          ${kvRow("name", valOrMuted(r.name), "name", false, "railway")}
+          ${kvRow("aliases", valOrMuted(r.aliases?.length ? r.aliases.join(", ") : undefined), "aliases", false, "railway")}
+          ${kvRow("kind", valOrMuted(r.kind), "kind", true, "railway")}
+          ${kvRow("countries", valOrMuted(r.countries?.length ? r.countries.join(", ") : undefined), "countries", true, "railway")}
+          ${kvRow("uicCode", valOrMuted(r.uicCode), "uicCode", true, "railway")}
+          ${kvRow("vkm", valOrMuted(r.vkm), "vkm", true, "railway")}
+          ${kvRow("founded", valOrMuted(r.founded), "founded", true, "railway")}
+          ${kvRow("dissolved", valOrMuted(r.dissolved), "dissolved", true, "railway")}
+          ${kvRow("eras", valOrMuted(r.eras?.length ? r.eras.join(", ") : undefined), "eras", true, "railway")}
+          ${kvRow(
+            "wikidataId",
+            r.wikidataId
+              ? `<a href="https://www.wikidata.org/wiki/${esc(r.wikidataId)}" target="_blank" rel="noopener noreferrer">${esc(r.wikidataId)}</a>`
+              : valOrMuted(undefined),
+            "wikidataId",
+            true,
+            "railway"
+          )}
+          ${kvRow(
+            "website",
+            r.website
+              ? `<a href="${esc(r.website)}" target="_blank" rel="noopener noreferrer">${esc(r.website)}</a>`
+              : valOrMuted(undefined),
+            "website",
+            false,
+            "railway"
+          )}
+          ${kvRow("note", valOrMuted(r.note), "note", false, "railway")}
+        </tbody>
+      </table>
+    </div>
+
+    ${
+      hasGenealogy
+        ? `<div class="section-block">
+            <h3>${esc(t("railwayGenealogy"))}</h3>
+            <table class="kv-table">
+              <tbody>
+                ${r.parentRef ? kvRow("parentRef", renderRailwayBadges([r.parentRef]), "parentRef", false, "railway") : ""}
+                ${r.predecessorRefs?.length ? kvRow("predecessorRefs", renderRailwayBadges(r.predecessorRefs, ", "), "predecessorRefs", false, "railway") : ""}
+                ${r.successorRefs?.length ? kvRow("successorRefs", renderRailwayBadges(r.successorRefs, ", "), "successorRefs", false, "railway") : ""}
+              </tbody>
+            </table>
+          </div>`
+        : ""
+    }
+
+    ${
+      i18nRows
+        ? `<div class="section-block">
+            <h3>${esc(t("localizedNames"))}</h3>
+            <table class="kv-table"><tbody>${i18nRows}</tbody></table>
+          </div>`
+        : ""
+    }
+
+    <div class="section-block">
+      <h3>${esc(t("railwayPrototypes"))} <span class="count-pill">${linkedProtos.length}</span></h3>
+      ${
+        linkedProtos.length === 0
+          ? `<p style="font-size:13px;color:var(--muted);margin:0">${esc(t("noRailwayPrototypes"))}</p>`
+          : `<table class="data-table">
+              <thead><tr><th>Class</th><th>Name</th><th>Axles</th><th>Eras</th></tr></thead>
+              <tbody>${protoRows}</tbody>
+            </table>
+            ${linkedProtos.length > 60 ? `<div class="list-truncated">${esc(t("moreCount", { n: linkedProtos.length - 60 }))}</div>` : ""}`
+      }
+    </div>
+
+    <div class="section-block">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <h3 style="margin:0">${esc(t("railwayVehicles"))} <span class="count-pill">${linkedVehicles.length}</span></h3>
+        ${
+          linkedVehicles.length > 0
+            ? `<button type="button" class="btn btn-sm" id="btn-show-rw-vehicles">${esc(t("showAllInVehicles"))}</button>`
+            : ""
+        }
+      </div>
+      ${
+        linkedVehicles.length === 0
+          ? `<p style="font-size:13px;color:var(--muted);margin:0">${esc(t("noRailwayVehicles"))}</p>`
+          : `<table class="data-table">
+              <thead><tr><th>Article</th><th>Name</th><th>Catalog</th><th>Eras</th></tr></thead>
+              <tbody>${vehicleRows}</tbody>
+            </table>
+            ${linkedVehicles.length > 60 ? `<div class="list-truncated">${esc(t("moreCount", { n: linkedVehicles.length - 60 }))}</div>` : ""}`
+      }
+    </div>
+
+    ${rawJsonBlock(r)}
+  `;
+
+  document.getElementById("btn-copy-railway-json")?.addEventListener("click", async (e) => {
+    await navigator.clipboard.writeText(JSON.stringify(r, null, 2));
+    (e.currentTarget as HTMLButtonElement).textContent = t("copied");
+  });
+
+  document.getElementById("btn-show-rw-vehicles")?.addEventListener("click", () => {
+    const input = document.getElementById("vehicle-search") as HTMLInputElement | null;
+    if (input) input.value = r.id;
+    switchToTab("vehicles");
+    renderVehicleList();
+  });
+
+  pane.querySelectorAll<HTMLTableRowElement>("[data-rw-jump-proto]").forEach((row) => {
+    row.addEventListener("click", () => {
+      selectedPrototypeId = row.dataset.rwJumpProto!;
+      switchToTab("prototypes");
+    });
+  });
+
+  pane.querySelectorAll<HTMLTableRowElement>("[data-rw-jump-vehicle]").forEach((row) => {
+    row.addEventListener("click", () => {
+      const vid = row.dataset.rwJumpVehicle!;
+      const vcat = row.dataset.rwJumpCat!;
+      const target = searchIndex.vehicles.find((x) => x.id === vid);
+      if (target && globalGaugeFilter && !matchesGaugeFilter(target, globalGaugeFilter)) {
+        globalGaugeFilter = "";
+        saveGaugeFilter("");
+        syncGlobalGaugeUi();
+        populateFilters();
+      }
+      selectedVehicleId = vid;
+      switchToTab("vehicles");
+      renderVehicleList();
+      void showVehicleDetail(vcat, vid);
+    });
+  });
+
+  wireRailwayJumpButtons(pane);
 }
 
 function renderPrototypeList(): void {
@@ -3111,7 +3485,7 @@ function renderPrototypeList(): void {
       p.class.toLowerCase().includes(q) ||
       p.name.toLowerCase().includes(q) ||
       (p.aliases?.some((a) => a.toLowerCase().includes(q)) ?? false) ||
-      (p.railways?.some((r) => r.toLowerCase().includes(q)) ?? false) ||
+      (p.railwayRefs?.some((r) => railwayMatchesQuery(r, q)) ?? false) ||
       p.axleFormula.toLowerCase().includes(q)
     );
   });
@@ -3136,7 +3510,7 @@ function renderPrototypeList(): void {
           <span>${esc(p.catalogId)}</span>
           <span class="pill pill-mono" style="padding:0 6px;font-size:10.5px">${esc(p.axleFormula)}</span>
           <span>${esc(p.traction)}</span>
-          ${p.railways?.length ? `<span>${esc(p.railways.join(" / "))}</span>` : ""}
+          ${p.railwayRefs?.length ? `<span>${esc(formatRailwayPlain(p.railwayRefs))}</span>` : ""}
         </div>
       </button>`
     )
@@ -3182,7 +3556,7 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
           weightTonnes: p.weightTonnes !== undefined ? String(p.weightTonnes) : "",
           builtFrom: p.builtFrom !== undefined ? String(p.builtFrom) : "",
           builtTo: p.builtTo !== undefined ? String(p.builtTo) : "",
-          railways: (p.railways ?? []).join(", "),
+          railwayRefs: (p.railwayRefs ?? []).join(", "),
           eras: (p.eras ?? []).join(", "),
           wikidataId: p.wikidataId ?? "",
         },
@@ -3256,7 +3630,7 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
             ${kvRow("builtFrom", valOrMuted(p.builtFrom), "builtFrom", true, "prototype")}
             ${kvRow("builtTo", valOrMuted(p.builtTo), "builtTo", true, "prototype")}
             ${kvRow("eras", valOrMuted(p.eras?.length ? p.eras.join(", ") : undefined), "eras", true, "prototype")}
-            ${kvRow("railways", valOrMuted(p.railways?.length ? p.railways.join(", ") : undefined), "railways", false, "prototype")}
+            ${kvRow("railwayRefs", valOrMuted(p.railwayRefs?.length ? renderRailwayBadges(p.railwayRefs, ", ") : undefined), "railwayRefs", false, "prototype")}
             ${kvRow("appearance.bodyStyle", valOrMuted(p.appearance?.bodyStyle), "appearance", true, "prototype")}
             ${kvRow(
               "livery",
@@ -3372,6 +3746,7 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
         void showVehicleDetail(vcat, vid);
       });
     });
+    wireRailwayJumpButtons(pane);
   } catch (e) {
     setStatus(`Fehler beim Laden des Vorbilds: ${(e as Error).message}`);
   }
@@ -3704,6 +4079,13 @@ function switchToTab(target: string): void {
       if (pItem) void showPrototypeDetail(pItem.catalogId, pItem.id);
     }
   }
+  if (target === "railways") {
+    if (!selectedRailwayId && searchIndex?.railways?.length) {
+      selectedRailwayId = searchIndex.railways[0].id;
+    }
+    renderRailwayList();
+    if (selectedRailwayId) showRailwayDetail(selectedRailwayId);
+  }
   if (target === "signals") void loadSignalsTab();
   if (target === "digital") void loadDigitalTab();
   if (target === "layouts") void loadLayoutsTab();
@@ -3794,6 +4176,22 @@ function populateFilters(): void {
     uniqueSorted((searchIndex.prototypes ?? []).flatMap((p) => p.eras ?? [])).map((v) => ({ value: v, label: v }))
   );
 
+  fillSelect(
+    "railway-country-filter",
+    t("allCountries"),
+    uniqueSorted((searchIndex.railways ?? []).flatMap((r) => r.countries ?? [])).map((v) => ({ value: v, label: v }))
+  );
+  fillSelect(
+    "railway-kind-filter",
+    t("allKinds"),
+    uniqueSorted((searchIndex.railways ?? []).map((r) => r.kind)).map((v) => ({ value: v, label: v }))
+  );
+  fillSelect(
+    "railway-era-filter",
+    t("allEras"),
+    uniqueSorted((searchIndex.railways ?? []).flatMap((r) => r.eras ?? [])).map((v) => ({ value: v, label: v }))
+  );
+
   const scopedBacklog = (searchIndex.trackBacklog ?? []).filter((b) => matchesGaugeFilter(b, globalGaugeFilter));
   const backlogCatCounts = new Map<string, number>();
   for (const b of scopedBacklog) {
@@ -3847,6 +4245,7 @@ async function init(): Promise<void> {
         renderTrackList();
         renderVehicleList();
         renderPrototypeList();
+        renderRailwayList();
         renderBacklogList();
         const activeTab = getActiveTab();
         if (activeTab === "tracks") {
@@ -3860,6 +4259,8 @@ async function init(): Promise<void> {
         } else if (activeTab === "prototypes" && selectedPrototypeId) {
           const pItem = (searchIndex.prototypes ?? []).find((x) => x.id === selectedPrototypeId);
           if (pItem) void showPrototypeDetail(pItem.catalogId, pItem.id);
+        } else if (activeTab === "railways" && selectedRailwayId) {
+          showRailwayDetail(selectedRailwayId);
         } else if (activeTab === "signals" && signalsLoaded) {
           populateSignalFilters();
           renderSignalList();
@@ -3905,6 +4306,10 @@ async function init(): Promise<void> {
       fetchJson<ApiIndex>("./api/v0.1/index.json"),
       fetchJson<SearchIndex>("./data/search-index.json"),
     ]);
+    railwayById.clear();
+    for (const r of searchIndex.railways ?? []) {
+      railwayById.set(r.id, r);
+    }
     try {
       fieldDescriptions = await fetchJson<Record<FieldDomain, Record<string, string>>>("./data/field-descriptions.json");
     } catch {
@@ -3926,6 +4331,9 @@ async function init(): Promise<void> {
     );
     ["prototype-search", "prototype-catalog-filter", "prototype-kind-filter", "prototype-traction-filter", "prototype-era-filter"].forEach(
       (id) => document.getElementById(id)?.addEventListener("input", renderPrototypeList)
+    );
+    ["railway-search", "railway-country-filter", "railway-kind-filter", "railway-era-filter"].forEach(
+      (id) => document.getElementById(id)?.addEventListener("input", renderRailwayList)
     );
     document.querySelectorAll<HTMLButtonElement>("[data-signal-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -3960,6 +4368,7 @@ async function init(): Promise<void> {
         })
     );
     renderPrototypeList();
+    renderRailwayList();
     applyGlobalGaugeFilter(true);
   } catch (e) {
     setStatus(`Error loading OpenModelRail data: ${(e as Error).message}`);

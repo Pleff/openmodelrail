@@ -35,6 +35,7 @@
       <button type="button" class="tab active" role="tab" data-tab="tracks" aria-selected="true" data-i18n="tabTracks">Gleise</button>
       <button type="button" class="tab" role="tab" data-tab="vehicles" aria-selected="false" data-i18n="tabVehicles">Fahrzeuge</button>
       <button type="button" class="tab" role="tab" data-tab="prototypes" aria-selected="false" data-i18n="tabPrototypes">Vorbilder</button>
+      <button type="button" class="tab" role="tab" data-tab="railways" aria-selected="false" data-i18n="tabRailways">Bahnen</button>
       <button type="button" class="tab" role="tab" data-tab="signals" aria-selected="false" data-i18n="tabSignals">Signale</button>
       <button type="button" class="tab" role="tab" data-tab="digital" aria-selected="false" data-i18n="tabDigital">Digital</button>
       <button type="button" class="tab" role="tab" data-tab="layouts" aria-selected="false" data-i18n="tabLayouts">Anlagen</button>
@@ -92,6 +93,21 @@
       <div class="master-detail">
         <div class="list-pane" id="prototype-list" role="listbox" aria-label="Prototypes"></div>
         <div class="detail-pane" id="prototype-detail"></div>
+      </div>
+    </section>
+
+    <!-- Railways View -->
+    <section id="view-railways" class="view" role="tabpanel" hidden>
+      <div class="filter-bar">
+        <input type="search" id="railway-search" data-i18n-placeholder="searchRailway" placeholder="Name, Kürzel, Alias, VKM oder Land suchen…" />
+        <select id="railway-country-filter" aria-label="Country"></select>
+        <select id="railway-kind-filter" aria-label="Railway kind"></select>
+        <select id="railway-era-filter" aria-label="Era"></select>
+        <span class="count-pill" id="railway-count">0</span>
+      </div>
+      <div class="master-detail">
+        <div class="list-pane" id="railway-list" role="listbox" aria-label="Railways"></div>
+        <div class="detail-pane" id="railway-detail"></div>
       </div>
     </section>
 

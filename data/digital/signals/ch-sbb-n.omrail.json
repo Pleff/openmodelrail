@@ -26,6 +26,9 @@
       "name": "SBB Signalsystem Typ N",
       "country": "CH",
       "era": "V-VI",
+      "railwayRefs": [
+        "railway:sbb"
+      ],
       "src": "ch-fdv-n",
       "signalTypes": [
         {
@@ -37,38 +40,50 @@
               "name": "Halt",
               "meaning": "STOP",
               "speedLimitKmh": 0,
-              "lights": ["red"]
+              "lights": [
+                "red"
+              ]
             },
             {
               "code": "Fahrt",
               "name": "Fahrt (Streckengeschwindigkeit)",
               "meaning": "PROCEED",
-              "lights": ["green"]
+              "lights": [
+                "green"
+              ]
             },
             {
               "code": "FahrtV",
               "name": "Fahrt mit Geschwindigkeitsbegrenzung",
               "meaning": "PROCEED_SLOW",
-              "lights": ["green"]
+              "lights": [
+                "green"
+              ]
             },
             {
               "code": "Warnung",
               "name": "Warnung (Halt erwarten)",
               "meaning": "EXPECT_STOP",
-              "lights": ["yellow"]
+              "lights": [
+                "yellow"
+              ]
             },
             {
               "code": "AnkuendigungV",
               "name": "Ankündigung Geschwindigkeitsbegrenzung",
               "meaning": "EXPECT_SLOW",
-              "lights": ["yellow"]
+              "lights": [
+                "yellow"
+              ]
             },
             {
               "code": "KurzeFahrt",
               "name": "Kurze Fahrt (40 km/h, besetztes Gleis)",
               "meaning": "PROCEED_SLOW",
               "speedLimitKmh": 40,
-              "lights": ["flashing-yellow"]
+              "lights": [
+                "flashing-yellow"
+              ]
             }
           ]
         },
@@ -80,19 +95,25 @@
               "code": "Warnung",
               "name": "Warnung (Halt erwarten)",
               "meaning": "EXPECT_STOP",
-              "lights": ["yellow"]
+              "lights": [
+                "yellow"
+              ]
             },
             {
               "code": "FahrtErwarten",
               "name": "Fahrt erwarten",
               "meaning": "EXPECT_PROCEED",
-              "lights": ["green"]
+              "lights": [
+                "green"
+              ]
             },
             {
               "code": "AnkuendigungV",
               "name": "Ankündigung Geschwindigkeitsbegrenzung",
               "meaning": "EXPECT_SLOW",
-              "lights": ["yellow"]
+              "lights": [
+                "yellow"
+              ]
             }
           ]
         },
@@ -105,19 +126,28 @@
               "name": "Halt",
               "meaning": "SHUNT_STOP",
               "speedLimitKmh": 0,
-              "lights": ["white", "white"]
+              "lights": [
+                "white",
+                "white"
+              ]
             },
             {
               "code": "Fahrt",
               "name": "Fahrt",
               "meaning": "SHUNT_PROCEED",
-              "lights": ["white", "white"]
+              "lights": [
+                "white",
+                "white"
+              ]
             },
             {
               "code": "FahrtVorsicht",
               "name": "Fahrt mit Vorsicht",
               "meaning": "SHUNT_PROCEED",
-              "lights": ["white", "white"]
+              "lights": [
+                "white",
+                "white"
+              ]
             }
           ]
         }

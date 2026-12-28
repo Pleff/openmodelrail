@@ -157,7 +157,7 @@ export function getEntityFieldDefs(
         { key: "name", labelDe: "Bezeichnung", labelEn: "Name", span2: !isMissing },
         { key: "ean", labelDe: "EAN / GTIN", labelEn: "EAN / GTIN" },
         { key: "runningNumber", labelDe: "Betriebsnummer", labelEn: "Running number", placeholder: "z. B. 218 105-5" },
-        { key: "railways", labelDe: "Bahnverwaltung(en)", labelEn: "Railway(s)", placeholder: "DB, ÖBB" },
+        { key: "railwayRefs", labelDe: "Bahnverwaltung(en)", labelEn: "Railway(s)", placeholder: "railway:db, railway:oebb" },
         { key: "eras", labelDe: "Epoche(n)", labelEn: "Era(s)", placeholder: "IV, V" },
         { key: "lengthMm", labelDe: "LüP (mm)", labelEn: "Length (mm)", type: "number" },
         { key: "minRadiusMm", labelDe: "Mindestradius (mm)", labelEn: "Min. radius (mm)", type: "number" },
@@ -184,7 +184,7 @@ export function getEntityFieldDefs(
         { key: "weightTonnes", labelDe: "Dienstmasse (t)", labelEn: "Weight (t)", type: "number" },
         { key: "builtFrom", labelDe: "Baujahr von", labelEn: "Built from", type: "number" },
         { key: "builtTo", labelDe: "Baujahr bis", labelEn: "Built to", type: "number" },
-        { key: "railways", labelDe: "Bahnverwaltung(en)", labelEn: "Railway(s)", placeholder: "DB, DR" },
+        { key: "railwayRefs", labelDe: "Bahnverwaltung(en)", labelEn: "Railway(s)", placeholder: "railway:db, railway:dr" },
         { key: "eras", labelDe: "Epoche(n)", labelEn: "Era(s)", placeholder: "IV, V" },
         { key: "wikidataId", labelDe: "Wikidata-ID", labelEn: "Wikidata ID", placeholder: "z. B. Q12345" },
       ] as ReportFieldDef[]).filter((f) => isMissing || !f.missingOnly);

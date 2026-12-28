@@ -26,6 +26,9 @@
       "name": "SNCF-Signalsystem",
       "country": "FR",
       "era": "III-VI",
+      "railwayRefs": [
+        "railway:sncf"
+      ],
       "src": "sncf-s1a",
       "signalTypes": [
         {
@@ -37,33 +40,45 @@
               "name": "Carré (absoluter Halt)",
               "meaning": "STOP",
               "speedLimitKmh": 0,
-              "lights": ["red", "red"]
+              "lights": [
+                "red",
+                "red"
+              ]
             },
             {
               "code": "Semaphore",
               "name": "Sémaphore (Blockhalt)",
               "meaning": "STOP",
               "speedLimitKmh": 0,
-              "lights": ["red"]
+              "lights": [
+                "red"
+              ]
             },
             {
               "code": "Avertissement",
               "name": "Avertissement (Halt erwarten)",
               "meaning": "EXPECT_STOP",
-              "lights": ["yellow"]
+              "lights": [
+                "yellow"
+              ]
             },
             {
               "code": "VoieLibre",
               "name": "Voie Libre (Freie Fahrt)",
               "meaning": "PROCEED",
-              "lights": ["green"]
+              "lights": [
+                "green"
+              ]
             },
             {
               "code": "Ralentissement30",
               "name": "Ralentissement 30 (30 km/h erwarten)",
               "meaning": "EXPECT_SLOW",
               "speedLimitKmh": 30,
-              "lights": ["yellow", "yellow"]
+              "lights": [
+                "yellow",
+                "yellow"
+              ]
             }
           ]
         }

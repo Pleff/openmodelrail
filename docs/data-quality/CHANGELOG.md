@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-57a · 28.12.2026
+
+[Roco Spur N](DQ-57.md). 96 Artikel im neuen Katalog `n-roco`, 56 mit bestehendem Vorbild verknüpft, 40 offen, sechs ohne Länge nicht übernommen. `ch-at-rail:be-4-6` um Epoche `V` ergänzt. 11.843 Artikel, 10.671 mit Verweis, 1.273 Vorbilder.
+
 ## DQ-56a · 28.12.2026
 
 [Fleischmann N Bestandsanreicherung](DQ-56.md). Aus dem abgeschlossenen Herstellerarchiv `Fleischmann_2026-12-27` für die 1.543 übereinstimmenden Bestandsartikel ergänzt: 133 Funktionstabellen (+2.783 Tasten, 303 von 367 Digitalartikeln belegt), 1.476 EANs, 1.164 Produktlinks, 148 Anleitungslinks, 24 Mindestradien, 46 Schnittstellen und 341 Antriebsmarkierungen. Neun leere oder unpassende Funktionsblätter verworfen, F23–F24 bei `714473` und `714475` wegen Widerspruch ausgelassen.

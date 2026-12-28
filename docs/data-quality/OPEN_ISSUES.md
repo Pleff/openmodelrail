@@ -1,5 +1,12 @@
 # Offene Befunde
 
+## DQ-57a
+
+[DQ-57a abgeschlossen](DQ-57.md). Offen bleiben:
+
+- 40 Artikel in `n-roco` ohne Vorbild und sechs ohne Längenangabe nicht übernommen ([Restliste](DQ-57.md#restliste)).
+- `23386` und `23387` (ET 85 / BR 485 mit Beiwagen): Roco nennt 127 mm (Länge eines Einzelwagens) für das zweiteilige Set (`CONFLICTING`).
+
 ## DQ-56a
 
 [DQ-56a abgeschlossen](DQ-56.md). Offen bleiben:

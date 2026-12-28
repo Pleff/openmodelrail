@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-57a · 28.12.2026
+
+Abgeschlossenes Herstellerarchiv `Roco_2026-12-27` (102 Produktseiten und Artikeldatenblätter Spur N, abgerufen am 27./28.12.2026). Im Katalog `n-roco` als gemeinsame Quelle `roco-produktdaten-2026-12-27` geführt; Produktseiten-URLs stehen direkt am Artikel.
+
 ## DQ-56a · 28.12.2026
 
 Abgeschlossenes Herstellerarchiv `Fleischmann_2026-12-27` (Produktseiten, Artikeldaten-PDFs und geprüfte Funktionsdatenblätter, abgerufen am 27./28.12.2026). Im Katalog `n-fleischmann` als gemeinsame Quelle `fleischmann-produktdaten-2026-12-27` geführt; Produkt- und Funktionsblatt-URLs stehen direkt am Artikel.

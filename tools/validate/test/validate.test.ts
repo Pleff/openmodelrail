@@ -3606,8 +3606,8 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
       }
     }
   }
-  // Narrow gauge and gauge 0 have their own tests, see DQ-54 and DQ-55
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz"])
+  // Narrow gauge, gauge 0 and Roco N have their own tests, see DQ-54, DQ-55 and DQ-57a
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco"])
     for (const a of read("vehicles", name).articles) for (const u of a.units) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...open].filter(n => !seen.has(n)), []);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
@@ -3885,8 +3885,8 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
   }
   assert.ok(links >= 1650, String(links));
   assert.deepEqual([...off].filter(n => !seen.has(n)), []);
-  // Narrow gauge and gauge 0 have their own tests, see DQ-54 and DQ-55
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz"])
+  // Narrow gauge, gauge 0 and Roco N have their own tests, see DQ-54, DQ-55 and DQ-57a
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco"])
     for (const a of read("vehicles", name).articles) for (const u of a.units) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
   // UIC-Y and its revision Y/B 70 share body and dimensions: one prototype per class, not two
@@ -4609,4 +4609,46 @@ test("DQ-56a: Fleischmann N archive enrichment keeps wrong-class sheets open", (
       assert.ok(!/Forced braking|Driver’s cabin light|Rapid switches on|must be deactivated/i.test(f.label), `${a.id} F${f.key}: ${f.label}`);
     }
   }
+});
+
+test("DQ-57a: Roco N articles follow the product pages and keep doubtful links open", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  const { articles } = read("vehicles", "n-roco");
+  assert.equal(articles.length, 96);
+  const byId = new Map<string, any>(articles.map((a: any) => [a.article, a]));
+  const open = new Set(("23385 23390 23391 24028 24029 24030 24031 24032 24033 24038 24042 24265 24390 24391 24398 " +
+    "24433 24455 24456 24466 24467 24468 24482 24493 24494 24495 24510 24511 24512 24513 24549 24552 25129 25581 " +
+    "25651 25652 25653 25654 25659 25675 25685").split(" "));
+  // 23386 and 23387 print 127 mm (one car) for a two-car railcar set
+  const setConflict = new Set(["23386", "23387"]);
+  const seen = new Set<string>();
+  for (const a of articles) {
+    let off = setConflict.has(a.article), linked = false;
+    for (const u of a.units) {
+      const p = prototypes.get(u.prototypeRef);
+      if (!p) continue;
+      linked = true;
+      for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
+      for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+      if (p.lengthMm && u.lengthMm && Math.abs(u.lengthMm * 160 / p.lengthMm - 1) >= 0.0295) off = true;
+    }
+    assert.equal(a.certainty === "CONFLICTING", off, a.id);
+    if (!linked) { assert.ok(open.has(a.article), a.id); seen.add(a.article); }
+  }
+  assert.deepEqual([...open].filter(n => !seen.has(n)), []);
+  const ref = (n: string) => byId.get(n).units.map((u: any) => u.prototypeRef?.split(":")[1]);
+  // DB BR 232 (143 mm in N = 22.88 m) is V 320 001, not DR 132
+  assert.deepEqual(ref("23268"), ["v-320"]);
+  assert.deepEqual(ref("23393"), ["e-44-5"]);
+  assert.deepEqual(ref("23435"), ["d-311"]);
+  assert.deepEqual(ref("23402"), ["br-150"]);
+  assert.equal(byId.get("23402").certainty, "ASSUMED");
+  assert.equal(byId.get("24432").certainty, "ASSUMED");
+  assert.deepEqual(ref("24026"), ["samms-710", "samms-710", "samms-710"]);
+  assert.deepEqual(ref("24040"), ["faals-150", "faals-150", "faals-150"]);
+  assert.deepEqual(ref("24312"), ["brbumh-282"]);
+  assert.deepEqual(ref("24472"), ["corail-vtu"]);
 });

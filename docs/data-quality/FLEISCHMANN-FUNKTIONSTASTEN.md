@@ -1,182 +1,75 @@
 # Werkseitige Funktionstasten bei Fleischmann N
 
-Von 343 Lok-Einheiten mit eingebautem Decoder haben jetzt 171 mindestens eine belegte Taste. Die 170 Artikel umfassen 3.600 Tastenzuordnungen, gezählt je Lok. Für 172 Lok-Einheiten aus 171 Artikeln fehlt die Belegung vollständig. Weitere Lücken sind separat aufgeführt.
+Stand 28.12.2026 ([DQ-56a](DQ-56.md)): **303 Artikel** (304 Einheiten, **6383 Tastenzuordnungen**) haben eine geprüfte Funktionsbelegung. Für **64 Artikel** (65 Einheiten) mit eingebautem Decoder fehlt die Belegung noch (9 im Archiv mit leerem oder baureihenfremdem PDF, 55 ohne Funktionsblatt im Archiv).
 
 ## Noch ohne Belegung
 
-| Artikel | Modell | Loks | Katalog | Grund |
+| Artikel | Modell | Einheiten | Katalog | Grund |
 | --- | --- | ---: | --- | --- |
-| 705383 | Dampflokomotive BR 62 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80705383920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 706183 | Dampflokomotive BR 64 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80706183920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 706184 | Dampflokomotive 64 311 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80706184920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 706483 | Dampflokomotive BR 064 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80706483920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 706484 | Dampflokomotive 64 518 | 1 | Ohne Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 707085 | Dampflokomotive der Gattung Pt 2/3 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80707085920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 707086 | 4-tlg. Set: Dampflokomotive Rh 770 mit Personenzug | 1 | Ohne Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 707088 | Dampflokomotive Gattung Pt 2/3 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80707088920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 707584 | Dampflokomotive BR 78 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80707584920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 708683 | Dampflokomotive BR 86 | 1 | Ohne Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 708782 | Dampflokomotive Rh 86 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80708782920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 708783 | Dampflokomotive BR 86 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80708783920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 709581 | Dampflokomotive BR 94.5-17 | 1 | Ohne Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 712376 | Dampflokomotive BR 023 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 714282 | Dampflokomotive BR 24 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80714282920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 714283 | Dampflokomotive 24 017 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80714283920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 714473 | Dampflokomotive BR 44 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 714475 | Dampflokomotive BR 044 mit Kohlentender | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 714479 | Dampflokomotive 44 1325 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 714570 | Dampflokomotive 001 150-2 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 714571 | Dampflokomotive 01 2226-7 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 714572 | Dampflokomotive 01 200 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 714573 | Dampflokomotive 01 161 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 714574 | Dampflokomotive 01 202 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 715584 | Dampflokomotive 460 010 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80715584920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 715982 | Dampflokomotive BR 38.10-40 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80715982920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 716975 | Dampflokomotive 01 1056 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 716976 | Dampflokomotive 012 066-7 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 7170001 | Dampflokomotive 52 5354-7 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7170004 | Dampflokomotive BR 65 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7170005 | Dampflokomotive 62 1007-4 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/7170005920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 7170008 | Dampflokomotive 86 201 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7170009 | Dampflokomotive BR 56.20 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/7170009920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 7170011 | Dampflokomotive 152 288 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7170016 | Dampflokomotive 86 049 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7170021 | Dampflokomotive 638.1809 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/7170021920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 7170025 | Dampflokomotive Serie 232 TC | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/7170025920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 7170026 | Dampflokomotive 44 089 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7170029 | Dampflokomotive 001 168-4 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7170035 | Dampflokomotive Rh 792 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7170045 | Dampflokomotive 38 3713 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 718283 | Dampflokomotive BR 50 mit Kabinentender | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80718283920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 721282 | Diesellokomotive Am 847 957-8 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 721474 | Diesellokomotive 118 616-2 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 722482 | Diesellokomotive BR 363 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80722482920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 722483 | Diesellokomotive BR 260 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80722483920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 722484 | Diesellokomotive BR V 60 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80722484920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 722887 | Diesellokomotive Rh 2048 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80722887920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 723088 | Diesellokomotive BR 212 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80723088920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 724300 | Diesellokomotive 218 156-8 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 724302 | Diesellokomotive 218 131-1 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 725174 | Dieselelektrische Doppellokomotive L5 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 725292 | Diesellokomotive BR 120 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 726089 | Diesellokomotive Rh 2016 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 731391 | Elektrolokomotive Re 465 013-1 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 731472 | Elektrolokomotive Re 460 068-0 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 732170 | Elektrolokomotive 1601 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 732172 | Elektrolokomotive 1829 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 732174 | Elektrolokomotive 1753 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 732176 | Elektrolokomotive „Nicole“ | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 732471 | Elektrolokomotive Re 4/4 II 11214 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 732472 | Elektrolokomotive 421 389-8 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 732475 | Elektrolokomotive Re 421 394-8 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 733879 | Elektrolokomotive E 10 1311 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 733881 | Elektrolokomotive 110 439-7 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 734174 | Elektrolokomotive BR 141 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 734191 | Elektrolokomotive Re 620 051-3 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 734192 | Elektrolokomotive Re 6/6 11677 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 734194 | Elektrolokomotive Re 6/6 11673 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 734196 | Elektrolokomotive Re 6/6 11662 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 734197 | Elektrolokomotive Re 620 088-5 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 7370003 | Diesellokomotive 365 425-8 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/7370003920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 7370006 | Diesellokomotive 112 311-6 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370011 | Diesellokomotive 218 469-5 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370013 | Diesellokomotive 363 723-3 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/7370013920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 7370014 | Diesellokomotive Rh 2048 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370016 | Diesellokomotive BR V 100.20 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370017 | Diesellokomotive 2016 902-5 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370018 | Diesellokomotive 112 278-7 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370022 | Diesellokomotive 218 054-3 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370023 | Diesellokomotive 218 144-4 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370024 | Diesellokomotive 211 319-9 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370025 | Diesellokomotive M62 263 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370027 | Diesellokomotive BR 260 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/7370027920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 7370028 | Diesellokomotive 118 104-9 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370029 | Diesellokomotive 761 102-3 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370030 | Diesellokomotive 120 272-0 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370031 | Dieselelektrische Doppellokomotive D311.02 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370032 | Diesellokomotive 203 303-3 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370033 | Diesellokomotive V 160.6 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370040 | Selbstfahrende Beilhack-Schneeschleuder | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370048 | Diesellokomotive 120 004-7 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7370050 | Diesellokomotive 218 189-9 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 737190 | Zahnradbahn-Elektrolokomotive | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80737190920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 737295 | Elektrolokomotive Reihe Ae 610 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 737891 | Elektrolokomotive BR 103.1 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 738973 | Elektrolokomotive BR 187 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739072 | Elektrolokomotive 147 002-0 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739348 | Elektrolokomotive 193 736-6 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739349 | Elektrolokomotive 193 258-1 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739351 | Elektrolokomotive 1293 200-2 „Nightjet“ | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739352 | Elektrolokomotive 193 759-8 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739353 | Elektrolokomotive 193 525-3 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739354 | Elektrolokomotive 193 776-2 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739355 | Elektrolokomotive 193 497-5 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739360 | Elektrolokomotive 193 623-6 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739361 | Elektrolokomotive 193 658-2 „Shadowpiercer“ | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739378 | Elektrolokomotive 471 502-9 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739389 | Elektrolokomotive 193 521-2 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739392 | Elektrolokomotive 193 206-0 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739395 | Elektrolokomotive 383 003-1 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739396 | Elektrolokomotive BR 193 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739398 | Elektrolokomotive 193 627-7 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739490 | Elektrolokomotive 1020 016-0 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739491 | Elektrolokomotive 194 178-0 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 739492 | Elektrolokomotive 1020.027-7 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 7570002 | Elektrolokomotive BB 426230 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570006 | Elektrolokomotive 103 232-5 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570008 | Elektrolokomotive 146 216-7 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570009 | Elektrolokomotive 1044 202-8 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570010 | Elektrolokomotive Re 475 425-5 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570011 | Elektrolokomotive 193 818-2 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570012 | Elektrolokomotive Re 460 073-0 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570013 | Elektrolokomotive Re 465 009-9 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570014 | Elektrolokomotive BB 22241 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570015 | Elektrolokomotive 243 354-8 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570016 | Elektrolokomotive 1116 181-9 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570017 | Elektrolokomotive Re 484 018-7 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570020 | Elektrolokomotive BB 126163 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570023 | Elektrolokomotive 151 077-5 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570024 | Elektrolokomotive 1216 903-5 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570025 | Elektrolokomotive 1144 279-7 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570027 | Elektrolokomotive 193 110-4 „Goldpiercer“ | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570028 | Elektrolokomotive EU46-523 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570029 | Elektrolokomotive 1216 227-9 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570032 | Elektrolokomotive 101 003-2 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570033 | Elektrolokomotive 139 558-1 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570034 | Elektrolokomotive 103 233-3 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570036 | Elektrolokomotive BB 426063 „FRET“ | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570039 | Elektrolokomotive 1116 195-9 „Nightjet“ | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570041 | Elektrolokomotive 190 311-7 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570043 | Elektrolokomotive 112 172-2 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570045 | Elektrolokomotive Re 420 275-0 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570047 | Elektrolokomotive Re 6/6 11626 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570048 | Elektrolokomotive 193 451-2 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570049 | E-Lok Doppeltraktion Re 10/10 | 2 | Sound | Für die beiden Loks 11672 und 11361 fehlt eine eindeutige Tastenliste zum Set. |
-| 7570050 | Elektrolokomotive 460 100-1 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570051 | Elektrolokomotive 140 047-2 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570052 | Elektrolokomotive 1044 107-9 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570053 | Elektrolokomotive 460 078-9 „Nendaz“ | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570056 | Elektrolokomotive 193 696-2 | 1 | Sound | Die [Anleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/7570056920.pdf#page=1) verweist auf ein separates Decoderblatt. Die [Produktseite](https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/7570056-elektrolokomotive-193-696-2-cd.html) nennt den Download, das passende Blatt konnte nicht geprüft werden. |
-| 7570057 | Elektrolokomotive 9902 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570058 | Elektrolokomotive E 10 228 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570067 | Elektrolokomotive 1044 282-0 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570070 | Elektrolokomotive 1116 212-2 „Fußball vereint Europa“ | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570074 | Elektrolokomotive 193 459-5 „Deutschlandpiercer“ | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570075 | Elektrolokomotive 243 822-4 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570081 | Elektrolokomotive 1750 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570089 | Elektrolokomotive 187 316-5 | 1 | Sound | Die [Produktseite](https://www.fleischmann.de/fde/produkte/lokomotiven/elektrolokomotiven/7570089-elektrolokomotive-187-316-5-setg.html) nennt 187 316-5, das [Funktionsblatt](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/7570089940.pdf#page=1) unter derselben Artikelnummer nennt BR 147. Die Zuordnung bleibt offen. |
-| 7570101 | Elektrolokomotive 1293 164-0 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570102 | Elektrolokomotive 1608 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570106 | Elektrolokomotive 101 139-4 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570107 | Elektrolokomotive 7193 833-9 | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 7570116 | Elektrolokomotive 188 125-9 „Tour Eiffel“ | 1 | Sound | Keine eindeutig zugeordnete Funktionstabelle im geprüften Herstellerarchiv gefunden. |
-| 781289 | 4-tlg. Set: Ruhr-Schnellverkehr | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80781289920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 781389 | Dampflokomotive 55 4467-1 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80781389920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 781390 | Dampflokomotive 55 3448 | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80781390920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 781773 | Elektrolokomotive 1116 225-4 | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 781775 | Elektrolokomotive 1116 199-1 „60 Jahre ROCO“ | 1 | Sound | Unter beiden geprüften Dateinummern mit Präfix 80 und 8 kein passendes Funktionsblatt gefunden. |
-| 796884 | Elektrolokomotive „Schienenschleiflok“ | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80796884920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
-| 796885 | Elektrolokomotive „Schienenschleiflok“ | 1 | Ohne Sound | In der [Betriebsanleitung](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/AN/2/DE/80796885920.pdf) keine nummerierten Tasten im Text gefunden. Das Funktionsblatt fehlt. |
+| 707085 | Dampflokomotive der Gattung Pt 2/3 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 707088 | Dampflokomotive Gattung Pt 2/3 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 715982 | Dampflokomotive BR 38.10-40 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7170045 | Dampflokomotive 38 3713 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 705383 | Dampflokomotive BR 62 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 706184 | Dampflokomotive 64 311 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 706484 | Dampflokomotive 64 518 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 707584 | Dampflokomotive BR 78 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 708683 | Dampflokomotive BR 86 | 1 | Ohne Sound | Keine Funktionstabelle im PDF (allgemeine DCC-Decoderbeschreibung) ([PDF](https://www.fleischmann.de/static/version1794035657/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/21-87000-0104.pdf)). |
+| 714282 | Dampflokomotive BR 24 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 714283 | Dampflokomotive 24 017 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 715584 | Dampflokomotive 460 010 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 716975 | Dampflokomotive 01 1056 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7170004 | Dampflokomotive BR 65 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7170025 | Dampflokomotive Serie 232 TC | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7170035 | Dampflokomotive Rh 792 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 781390 | Dampflokomotive 55 3448 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 706183 | Dampflokomotive BR 64 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 706483 | Dampflokomotive BR 064 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 708782 | Dampflokomotive Rh 86 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 708783 | Dampflokomotive BR 86 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 712376 | Dampflokomotive BR 023 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7170005 | Dampflokomotive 62 1007-4 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7170029 | Dampflokomotive 001 168-4 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 732170 | Elektrolokomotive 1601 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 734174 | Elektrolokomotive BR 141 | 1 | Sound | Abweichende Baureihe im PDF (E 40 / BR 140 statt BR 141) ([PDF](https://www.fleischmann.de/static/version1794035657/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/21-733071-0101.pdf)). |
+| 7370040 | Selbstfahrende Beilhack-Schneeschleuder | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7370048 | Diesellokomotive 120 004-7 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7370050 | Diesellokomotive 218 189-9 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7570049 | E-Lok Doppeltraktion Re 10/10 | 2 | Sound | Doppeltraktion Re 10/10: PDF enthält nur die Tabelle für die Re 4/4 (F15–F18 nur grafisch), Tabelle für die Re 6/6 fehlt ([PDF](https://www.fleischmann.de/static/version1794035657/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/7570049940A.pdf)). |
+| 7570051 | Elektrolokomotive 140 047-2 | 1 | Sound | Abweichende Baureihe im PDF (BR 139 / E 10.3 / BR 110 statt BR 140) ([PDF](https://www.fleischmann.de/static/version1794035657/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80733172940.pdf)). |
+| 7570102 | Elektrolokomotive 1608 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 781389 | Dampflokomotive 55 4467-1 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 796884 | Elektrolokomotive „Schienenschleiflok“ | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 722887 | Diesellokomotive Rh 2048 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 723088 | Diesellokomotive BR 212 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 739492 | Elektrolokomotive 1020.027-7 | 1 | Sound | Abweichende Baureihe im PDF (Dampflok BR 24 / BR 37 statt E-Lok ÖBB 1020) ([PDF](https://www.fleischmann.de/static/version1794035657/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/8062216940.pdf)). |
+| 7570032 | Elektrolokomotive 101 003-2 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7570067 | Elektrolokomotive 1044 282-0 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 796885 | Elektrolokomotive „Schienenschleiflok“ | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 726089 | Diesellokomotive Rh 2016 | 1 | Sound | Keine Funktionstabelle im PDF (Schmierhinweis) ([PDF](https://www.fleischmann.de/static/version1794035657/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80726089920.pdf)). |
+| 731472 | Elektrolokomotive Re 460 068-0 | 1 | Sound | Abweichende Baureihe im PDF (Re 465, BLS statt Re 460, SBB) ([PDF](https://www.fleischmann.de/static/version1794035657/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80731471940.pdf)). |
+| 7370032 | Diesellokomotive 203 303-3 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7370033 | Diesellokomotive V 160.6 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 737190 | Zahnradbahn-Elektrolokomotive | 1 | Ohne Sound | Keine Funktionstabelle im PDF (allgemeine DCC-Decoderbeschreibung) ([PDF](https://www.fleischmann.de/static/version1794035657/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/21-87000-0103.pdf)). |
+| 739378 | Elektrolokomotive 471 502-9 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7570047 | Elektrolokomotive Re 6/6 11626 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7570050 | Elektrolokomotive 460 100-1 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7570075 | Elektrolokomotive 243 822-4 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7570081 | Elektrolokomotive 1750 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7570089 | Elektrolokomotive 187 316-5 | 1 | Sound | Abweichende Baureihe im PDF (BR 147 statt BR 187) ([PDF](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/7570089940.pdf)). |
+| 7570101 | Elektrolokomotive 1293 164-0 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7570106 | Elektrolokomotive 101 139-4 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7570107 | Elektrolokomotive 7193 833-9 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7770016 | Dieseltriebzug 642 213-2 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 718283 | Dampflokomotive BR 50 mit Kabinentender | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 709581 | Dampflokomotive BR 94.5-17 | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 737891 | Elektrolokomotive BR 103.1 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 738973 | Elektrolokomotive BR 187 | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 781902 | 4-tlg. Zugset „Zürcher S-Bahn“ | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 707086 | 4-tlg. Set: Dampflokomotive Rh 770 mit Personenzug | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 781289 | 4-tlg. Set: Ruhr-Schnellverkehr | 1 | Ohne Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7570116 | Elektrolokomotive 188 125-9 „Tour Eiffel“ | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
+| 7770017 | 4-tlg. Set: Messzug ICE-S (BR 410) | 1 | Sound | Kein passendes Funktionsdatenblatt im Herstellerarchiv zugeordnet. |
 
 ## Teilweise offen
 
@@ -186,6 +79,8 @@ Die übrigen belegten Tasten dieser Artikel sind erfasst. Bei Widersprüchen ble
 | --- | --- | --- | --- |
 | 714471 | F23–F24 | Wort und Vorzeichen für die Lautstärke widersprechen sich. | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80714471940.pdf#page=1) |
 | 714472 | F23–F24 | Wort und Vorzeichen für die Lautstärke widersprechen sich. | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80714472940.pdf#page=1) |
+| 714473 | F23–F24 | Wort und Vorzeichen für die Lautstärke widersprechen sich (`Lauter –` / `Leiser +`). | [PDF](https://www.fleischmann.de/static/version1794035657/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80714471940.pdf) |
+| 714475 | F23–F24 | Wort und Vorzeichen für die Lautstärke widersprechen sich (`Lauter –` / `Leiser +`). | [PDF](https://www.fleischmann.de/static/version1794035657/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80714471940.pdf) |
 | 714474 | F23–F24 | Wort und Vorzeichen für die Lautstärke widersprechen sich. | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80714474940.pdf#page=1) |
 | 714476 | F23–F24 | Wort und Vorzeichen für die Lautstärke widersprechen sich. | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80714476940.pdf#page=1) |
 | 7170040 | Sound | Der Katalog führt Sound. Das Blatt nennt nur Licht und Rangierfunktionen auf F0 und F6. | [S. 2](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/7170040940.pdf#page=2) |
@@ -393,3 +288,9 @@ Berücksichtigt sind Einheiten vom Typ `LOCO` mit werkseitig eingebautem Decoder
 | 781576 | Elektrolokomotive 103 002-2 | 1 | F0–F21 | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80781576940.pdf#page=1) |
 | 781874 | Elektrolokomotive 1216 012-5 „Nightjet“ | 1 | F0–F16 | [S. 2](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80781874940.pdf#page=2) |
 | 781971 | Diesellokomotive BR 223 | 1 | F0–F20 | [S. 1](https://www.fleischmann.de/static/frontend/Casisoft/Fleischmann/de_DE/doc/CV/2/DE/80781971940.pdf#page=1) |
+
+## Ergänzungen aus DQ-56a (28.12.2026)
+
+133 Artikel mit 133 Einheiten und 2783 Tastenzuordnungen aus dem abgeschlossenen Herstellerarchiv `Fleischmann_2026-12-27` ergänzt. Details, Regeln und die neun verworfenen PDFs stehen in [DQ-56.md](DQ-56.md).
+
+Artikel: 714473, 714475, 714479, 714570, 714571, 714572, 714573, 714574, 716976, 7170001, 7170008, 7170009, 7170011, 7170016, 7170021, 7170026, 721282, 721474, 722482, 722483, 722484, 724300, 724302, 725174, 725292, 731391, 732172, 732174, 732176, 732471, 732472, 732475, 733879, 733881, 734191, 734192, 734194, 734196, 734197, 7370003, 7370006, 7370011, 7370013, 7370014, 7370016, 7370017, 7370018, 7370022, 7370023, 7370024, 7370025, 7370027, 7370028, 7370029, 7370030, 7370031, 737295, 739072, 739348, 739349, 739351, 739352, 739353, 739354, 739355, 739360, 739361, 739389, 739392, 739395, 739396, 739398, 739490, 739491, 740074, 740170, 740171, 740172, 740173, 740275, 741085, 742080, 742081, 742098, 742277, 746072, 7570002, 7570006, 7570008, 7570009, 7570010, 7570011, 7570012, 7570013, 7570014, 7570015, 7570016, 7570017, 7570020, 7570023, 7570024, 7570025, 7570027, 7570028, 7570029, 7570033, 7570034, 7570036, 7570039, 7570041, 7570043, 7570045, 7570048, 7570052, 7570053, 7570056, 7570057, 7570058, 7570070, 7570074, 7770001, 7770003, 7770005, 7770006, 7770009, 7770010, 7770012, 7770015, 7770019, 7770020, 7770021, 781773, 781775.

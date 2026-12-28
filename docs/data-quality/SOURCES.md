@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-56a · 28.12.2026
+
+Abgeschlossenes Herstellerarchiv `Fleischmann_2026-12-27` (Produktseiten, Artikeldaten-PDFs und geprüfte Funktionsdatenblätter, abgerufen am 27./28.12.2026). Im Katalog `n-fleischmann` als gemeinsame Quelle `fleischmann-produktdaten-2026-12-27` geführt; Produkt- und Funktionsblatt-URLs stehen direkt am Artikel.
+
 ## DQ-55 · 28.12.2026
 
 Modelle von den Produktseiten von Lenz und deren archivierten Fassungen im Internet Archive, Funktionstasten aus den Decoderbeschreibungen. Vorbilder aus Artikeln von Wikipedia in fester Version, von Bahnwelt Darmstadt-Kranichstein, dem Bahnpark Augsburg und Drehscheibe Online. Jede Zeile der [Vorbildtabelle](DQ-55.md#neue-vorbilder) verlinkt ihre Quelle.

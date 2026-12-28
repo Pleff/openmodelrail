@@ -4568,3 +4568,45 @@ test("Fleischmann N function keys: switching direction and roles", () => {
   assert.equal(keys("7570055").get(22).label, "Kompressor Stromabnehmer");
   assert.deepEqual([keys("725079").get(14).label, keys("725080").get(8).label], ["Dieselmotor 2 aus", "Dieselmotor 2 aus"]);
 });
+
+test("DQ-56a: Fleischmann N archive enrichment keeps wrong-class sheets open", () => {
+  const doc = JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", "vehicles", "n-fleischmann.omrail.json"), "utf8"));
+  const byArt = new Map<string, any>(doc.articles.map((a: any) => [a.article, a]));
+  assert.equal(doc.articles.length, 1561);
+  assert.ok(doc.articles.filter((a: any) => a.ean).length >= 1544);
+  assert.ok(doc.articles.filter((a: any) => a.productUrl).length >= 1547);
+  assert.ok(doc.articles.filter((a: any) => a.units.some((u: any) => u.digital?.functions?.length > 0)).length >= 303);
+  for (const n of ["714570", "714573", "7170016", "724300", "732172", "739348", "740074", "7570010", "7770003"]) {
+    const a = byArt.get(n);
+    assert.ok(a?.ean && a?.productUrl && a?.manualUrl, n);
+    assert.ok(a.units[0].digital?.functions?.length >= 10, n);
+  }
+  // Empty or wrong-class PDFs in the manufacturer archive stay open
+  for (const n of ["708683", "726089", "737190", "731472", "734174", "739492", "7570049", "7570051", "7570089"]) {
+    const a = byArt.get(n);
+    assert.ok(a.units.every((u: any) => !u.digital?.functions?.length), `${n} must stay without functions`);
+  }
+  // Layout B uncoupling/coupling separation and omitted contradictory volume keys
+  for (const [n, kOff, kOn] of [["714473", 11, 12], ["714475", 11, 12], ["737295", 7, 8]] as const) {
+    const fns = new Map<number, any>(byArt.get(n).units[0].digital.functions.map((f: any) => [f.key, f]));
+    assert.deepEqual([fns.get(kOff)?.label, fns.get(kOff)?.role], ["Abkuppelgeräusch", "UNCOUPLING_SOUND"], `${n} F${kOff}`);
+    assert.deepEqual([fns.get(kOn)?.label, fns.get(kOn)?.role], ["Ankuppelgeräusch", "COUPLING_SOUND"], `${n} F${kOn}`);
+    if (n !== "737295") {
+      assert.equal(fns.has(23), false, `${n} F23`);
+      assert.equal(fns.has(24), false, `${n} F24`);
+    }
+  }
+  // Ambiguous An-/Abkuppeln and pantograph keys use OTHER
+  for (const [n, k] of [["7570014", 18], ["732172", 18], ["7570002", 17], ["7570020", 17], ["7570036", 17], ["721474", 5], ["731391", 16]] as const) {
+    const f = byArt.get(n).units[0].digital.functions.find((x: any) => x.key === k);
+    assert.equal(f?.role, "OTHER", `${n} F${k}`);
+  }
+  // Ensure no unassigned dashes or leaked English/French headers in function labels
+  for (const a of doc.articles) for (const u of a.units) {
+    for (const f of u.digital?.functions ?? []) {
+      assert.ok(!/^[-–—]+$/.test(f.label), `${a.id} F${f.key}`);
+      assert.ok(!/Forced braking|Driver’s cabin light|Rapid switches on|must be deactivated/i.test(f.label), `${a.id} F${f.key}: ${f.label}`);
+    }
+  }
+});

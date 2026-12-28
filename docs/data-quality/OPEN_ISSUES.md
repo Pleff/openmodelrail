@@ -1,5 +1,12 @@
 # Offene Befunde
 
+## DQ-56a
+
+[DQ-56a abgeschlossen](DQ-56.md). Offen bleiben:
+
+- 64 Digitalartikel in `n-fleischmann` ohne Funktionstabelle (9 im Archiv mit leerem oder baureihenfremdem PDF, 55 ohne Funktionsblatt).
+- `714473` und `714475`: F23–F24 wegen widersprüchlicher Kennzeichnung (`Lauter –` / `Leiser +`) ausgelassen.
+
 ## DQ-55
 
 [DQ-55 abgeschlossen](DQ-55.md). Offen bleiben:

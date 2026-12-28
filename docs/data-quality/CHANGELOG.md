@@ -1,5 +1,9 @@
 # Fortschritt
 
+## DQ-56a · 28.12.2026
+
+[Fleischmann N Bestandsanreicherung](DQ-56.md). Aus dem abgeschlossenen Herstellerarchiv `Fleischmann_2026-12-27` für die 1.543 übereinstimmenden Bestandsartikel ergänzt: 133 Funktionstabellen (+2.783 Tasten, 303 von 367 Digitalartikeln belegt), 1.476 EANs, 1.164 Produktlinks, 148 Anleitungslinks, 24 Mindestradien, 46 Schnittstellen und 341 Antriebsmarkierungen. Neun leere oder unpassende Funktionsblätter verworfen, F23–F24 bei `714473` und `714475` wegen Widerspruch ausgelassen.
+
 ## DQ-55 · 28.12.2026
 
 [Lenz Spur 0](DQ-55.md). 642 Artikel im neuen Katalog `0-lenz`, 599 mit Vorbild, 19 Vorbilder angelegt. 43 Artikel bleiben ohne Vorbild, 156 sind nicht übernommen, meist weil Lenz keine Länge nennt. 11.747 Artikel, 10.615 mit Verweis, 1.273 Vorbilder.

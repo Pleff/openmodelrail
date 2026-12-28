@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-62b · 28.12.2026
+
+Drei neue Güterwagen-Vorbilder nach Hersteller-/Betreiberdatenblättern (`Tatravagónka` `Sggmrss 90'`, `GATX Europe` `Faccns`, `Rail Cargo Group` `Sgmmns 4505`); `+194` neue Verknüpfungen (`+176` Einzelwagen, `+18` aufgelöste einheitliche Sets).
+
 ## DQ-62a · 28.12.2026
 
 Abruf von `570` eindeutigen Wikipedia-Revisionen (`oldid`) über die MediaWiki-API (`ppprop=wikibase_item`) in 12 Sprachversionen (`de`, `fr`, `nl`, `en`, `pl`, `cs`, `sv`, `it`, `es`, `bg`, `ru`, `zh`) → `1.024 / 1.310` Vorbilder mit verifizierter `wikidataId`.

@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 28.12.2026
 
+**[DQ-62b](DQ-62.md#dq-62b--neue-güterwagen-vorbilder-erweiterte-wagen-verknüpfung--set-auflösung) abgeschlossen.** Drei neue Güterwagen-Vorbilder (`sggmrss-90`, `faccns-126`, `sgmmns-4505`), **+176** neu verknüpfte Einzelwagen und **+18** aufgelöste einheitliche Mehrteil-Sets → Gesamtbestand **`13.592 / 19.385` verknüpft (`70,1 %`)**, `5.793` offen, `1.313` Vorbilder.
+
 **[DQ-62a](DQ-62.md) abgeschlossen.** **1.024 / 1.310 Vorbilder (`78,2 %`)** mit verifizierter `wikidataId` aus ihren verlinkten Wikipedia-Revisionen befüllt (`570/570` `oldid`s über 12 Sprachversionen aufgelöst).
 
 **[DQ-61](DQ-61.md) abgeschlossen.** Nachverknüpfung der neuen Herstellerkataloge gegen die bestehenden `1.310` Vorbilder: **+1.156 neue Verknüpfungen** (`DQ-61a`: +347 Loks/Triebwagen, `DQ-61b`: +809 Güter-/Reisezugwagen → **`13.398 / 19.385` verknüpft, `69,1 %`**). Portal-Bugfix (`9472ce5`): Reine Vorbildansichten behalten jetzt ihre explizite Vorbild-Lackierung (z. B. `Ae 6/6` in `SBB Tannengrün`).

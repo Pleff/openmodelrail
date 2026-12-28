@@ -503,6 +503,30 @@
       "title": "Parostroj.net – Dvounápravový služební vůz Ds (Česká Lípa, 1955–1957)",
       "date": "2026-12-28",
       "url": "https://www.parostroj.net/katalog/ov/formular.php3?ind=14"
+    },
+    "tatravagonka-sggmrss-90": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Tatravagónka – Container Flat Wagon Sggmrss 90'",
+      "maker": "Tatravagónka",
+      "date": "2026-12-28",
+      "url": "https://www.tatravagonka.sk/product/sggmrss-90/"
+    },
+    "gatx-faccns": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "GATX Europe – Bulk Freight Wagon Faccns",
+      "maker": "GATX",
+      "date": "2026-12-28",
+      "url": "https://www.gatx.eu/rail-europe/fleet/bulk-freight-wagons/"
+    },
+    "railcargo-sgmmns-4505": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Rail Cargo Group – Container Flat Wagon Sgmmns 4505",
+      "maker": "Rail Cargo Group",
+      "date": "2026-12-28",
+      "url": "https://www.railcargo.com/en/services/rail-freight-transport/equipment/flat-wagons/sgmmns"
     }
   },
   "prototypes": [
@@ -22030,6 +22054,324 @@
       },
       "src": "parostroj-csd-ds",
       "note": "Zweiachsiger Dienst- und Güterzugbegleitwagen (Vagonka Česká Lípa, Achsstand 6.000 mm, Kastenlänge 8.700 mm, Breite 2.730 mm, Höhe 3.850 mm; Serie 1955–1957: 10.640 mm, Serie 1948–1951: 10.700 mm). Ab 1983 als Daa / Daa-k (mit Ofenheizung) bezeichnet."
+    },
+    {
+      "id": "freight-cars:sggmrss-90",
+      "code": "sggmrss-90",
+      "class": "Sggmrss 90′",
+      "aliases": [
+        "Sggmrss 90",
+        "Sggmrss"
+      ],
+      "name": "Sechsachsiger Gelenk-Containertragwagen Sggmrss 90′",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'2'",
+      "lengthMm": 29590,
+      "vmaxKmh": 120,
+      "weightTonnes": 29.5,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "PKP Cargo",
+        "DB AG",
+        "ÖBB",
+        "SBB",
+        "ČD Cargo",
+        "GATX",
+        "VTG",
+        "ERMEWA",
+        "WASCOSA",
+        "AAE",
+        "CLIP",
+        "METRANS",
+        "HUPAC"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 1155,
+        "bogies": [
+          [
+            0.06,
+            0.16
+          ],
+          [
+            0.45,
+            0.55
+          ],
+          [
+            0.84,
+            0.94
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.08,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.14,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.47,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.53,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.86,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.92,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#3c4147",
+        "roof": "#3c4147",
+        "chassis": "#2c3035",
+        "label": "Intermodal Anthrazit/Grau"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 8 44 L 8 39 L 192 39 L 192 44 Z",
+        "detailPaths": [
+          "M 8 44 L 192 44",
+          "M 98 39 L 102 44"
+        ],
+        "wheels": [
+          {
+            "cx": 18,
+            "r": 4
+          },
+          {
+            "cx": 30,
+            "r": 4
+          },
+          {
+            "cx": 94,
+            "r": 4
+          },
+          {
+            "cx": 106,
+            "r": 4
+          },
+          {
+            "cx": 170,
+            "r": 4
+          },
+          {
+            "cx": 182,
+            "r": 4
+          }
+        ]
+      },
+      "src": "tatravagonka-sggmrss-90",
+      "note": "Sechsachsiger Gelenk-Containertragwagen für 2×45'-Container (LüP 29.590 mm, 120 km/h, 3 Drehgestelle Y25)."
+    },
+    {
+      "id": "freight-cars:faccns-126",
+      "code": "faccns-126",
+      "class": "Faccns",
+      "aliases": [
+        "Faccns 133",
+        "Faccns 12.6 m"
+      ],
+      "name": "Vierachsiger Schüttgut-Selbstentladewagen Faccns",
+      "kind": "CAR",
+      "category": "HOPPER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 12640,
+      "vmaxKmh": 100,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "GATX",
+        "VTG",
+        "ITL",
+        "HVLE",
+        "DB AG",
+        "ÖBB",
+        "SBB",
+        "PKP",
+        "ČD",
+        "Eurovia",
+        "Freightliner"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 3950,
+        "bogies": [
+          [
+            0.11,
+            0.29
+          ],
+          [
+            0.71,
+            0.89
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.14,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.26,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.74,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.86,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5e4636",
+        "roof": "#4d382b",
+        "chassis": "#2c3035",
+        "label": "Schüttgut Braun/Grau"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 40 L 22 18 L 178 18 L 178 40 L 146 44 L 54 44 Z",
+        "detailPaths": [
+          "M 22 18 L 178 18",
+          "M 64 18 L 64 42 M 136 18 L 136 42"
+        ],
+        "wheels": [
+          {
+            "cx": 32,
+            "r": 4.5
+          },
+          {
+            "cx": 52,
+            "r": 4.5
+          },
+          {
+            "cx": 148,
+            "r": 4.5
+          },
+          {
+            "cx": 168,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "gatx-faccns",
+      "note": "Vierachsiger Sattel-Selbstentladewagen für Schotter und Schüttgut (typische LüP 12.640 mm)."
+    },
+    {
+      "id": "freight-cars:sgmmns-4505",
+      "code": "sgmmns-4505",
+      "class": "Sgmmns 4505",
+      "aliases": [
+        "Sgmmns 40'",
+        "ERR Sgmmns 4505"
+      ],
+      "name": "Vierachsiger Schwerlast-Containertragwagen Sgmmns 4505",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 13698,
+      "vmaxKmh": 120,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "ERR",
+        "RCA",
+        "ÖBB",
+        "WASCOSA",
+        "VTG",
+        "GATX",
+        "DB AG",
+        "SBB",
+        "PKP",
+        "ČD Cargo"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 1155,
+        "bogies": [
+          [
+            0.11,
+            0.29
+          ],
+          [
+            0.71,
+            0.89
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.14,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.26,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.74,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.86,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#4b5158",
+        "roof": "#4b5158",
+        "chassis": "#2c3035",
+        "label": "Flachwagen Anthrazit"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 L 18 38 L 182 38 L 182 44 Z",
+        "detailPaths": [
+          "M 18 44 L 182 44"
+        ],
+        "wheels": [
+          {
+            "cx": 32,
+            "r": 4.5
+          },
+          {
+            "cx": 52,
+            "r": 4.5
+          },
+          {
+            "cx": 148,
+            "r": 4.5
+          },
+          {
+            "cx": 168,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "railcargo-sgmmns-4505",
+      "note": "Vierachsiger Schwerlast- und Containertragwagen (LüP 13.698 mm laut Rail Cargo Group / Wascosa)."
     }
   ]
 }

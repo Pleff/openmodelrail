@@ -1,5 +1,12 @@
 # Offene Befunde
 
+## DQ-62
+
+[DQ-62 abgeschlossen](DQ-62.md). Offen bleiben:
+
+- `5.793` Artikel im Gesamtbestand ohne Vorbildverweis (überwiegend Wagen ohne explizites Gattungszeichen, gemischte Mehrteil-Sets und die 25 verkürzten Pullman-Spur-G-Modelle).
+- `289` Vorbilder ohne Wikipedia-Quelle (und daher ohne `wikidataId`); für die drei neuen Güterwagen-Vorbilder (`sggmrss-90`, `faccns-126`, `sgmmns-4505`) fehlt eine zweite unabhängige Quelle.
+
 ## DQ-61
 
 [DQ-61 abgeschlossen](DQ-61.md). Offen bleiben:

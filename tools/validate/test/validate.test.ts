@@ -5152,3 +5152,42 @@ test("DQ-62a: Wikipedia-sourced prototypes carry verified wikidataId values", ()
   assert.equal(prototypes.get("de-rail:voith-gravita-10-bb")?.wikidataId, "Q2530530");
   assert.equal(prototypes.get("de-rail:br-252")?.wikidataId, "Q881351");
 });
+
+test("DQ-62b: new freight wagon prototypes, deeper wagon links, and uniform set resolution keep <3% tolerance", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  for (const id of ["freight-cars:sggmrss-90", "freight-cars:faccns-126", "freight-cars:sgmmns-4505"]) {
+    assert.ok(prototypes.has(id), `missing prototype ${id}`);
+  }
+  const specs: [string, number, number][] = [
+    ["tt-tillig", 120, 1060],
+    ["h0-tillig", 87, 240],
+    ["n-fleischmann", 160, 1915],
+    ["h0-fleischmann", 87, 190],
+  ];
+  for (const [name, denom, minLinked] of specs) {
+    const doc = read("vehicles", name);
+    let linked = 0;
+    for (const a of doc.articles) {
+      if (a.units.some((u: any) => u.prototypeRef)) linked++;
+      if (name === "n-fleischmann" && a.src !== "fleischmann-n-archiv-2026-12-27") continue;
+      for (const u of a.units) {
+        if (!u.prototypeRef) continue;
+        const p = prototypes.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+        if (p.lengthMm && u.lengthMm) {
+          assert.ok(Math.abs(u.lengthMm * denom / p.lengthMm - 1) < 0.03, `${a.id} ${u.lengthMm} / ${p.id}`);
+        }
+      }
+      if (a.setLengthMm && a.units.length > 1 && a.units.every((u: any) => u.prototypeRef && u.prototypeRef === a.units[0].prototypeRef)) {
+        const p = prototypes.get(a.units[0].prototypeRef);
+        if (p?.lengthMm) {
+          assert.ok(Math.abs((a.setLengthMm / a.units.length) * denom / p.lengthMm - 1) < 0.03, `${a.id} setLen=${a.setLengthMm}`);
+        }
+      }
+    }
+    assert.ok(linked >= minLinked, `${name}: linked=${linked} < ${minLinked}`);
+  }
+});

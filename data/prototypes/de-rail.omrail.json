@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.28.7",
+  "revision": "2026.12.28.8",
   "kind": "prototype-catalog",
   "id": "de-rail",
   "name": "Deutsche Vorbild-Baureihen (Basis-Auswahl)",
@@ -1498,6 +1498,41 @@
       "title": "Wikipedia – DR-Baureihe E 42, Version 270261033",
       "date": "2026-12-28",
       "url": "https://de.wikipedia.org/w/index.php?oldid=270261033"
+    },
+    "wp-lkm-ns-2": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia – LKM Ns 2, Version 271823590",
+      "date": "2026-12-28",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=271823590"
+    },
+    "wp-bba-b-360": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia – BBA B 360, Version 262034725",
+      "date": "2026-12-28",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=262034725"
+    },
+    "wp-nwe-11-22": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia – NWE Nr. 11 bis 22, Version 260082322",
+      "date": "2026-12-28",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=260082322"
+    },
+    "wp-nwe-6-7": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia – NWE Nr. 6 und 7, Version 261600147",
+      "date": "2026-12-28",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=261600147"
+    },
+    "wp-ghe-t1": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia – GHE T 1, Version 263085276",
+      "date": "2026-12-28",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=263085276"
     }
   },
   "prototypes": [
@@ -40604,6 +40639,461 @@
       },
       "src": "wp-dr-baureihe-130",
       "note": "10 Umbauten aus BR 232 (5× 241.0 für NL-Verkehr 1999, 5× 241.8 für Belgien/Montzenroute 2001). Motor Kolomna DGA 2-5 D49 M (4.000 PS / 2.940 kW Stundenleistung, 2.600 kW Traktionsleistung), 100 km/h. Länge der Baureihenfamilie."
+    },
+    {
+      "id": "de-rail:lkm-ns-2f",
+      "code": "lkm-ns-2f",
+      "class": "LKM Ns 2f",
+      "aliases": [
+        "LKM Ns 2",
+        "Ns 2f",
+        "Ns 2"
+      ],
+      "name": "Feldbahn-Diesellokomotive LKM Ns 2 / Ns 2f",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B",
+      "vmaxKmh": 14,
+      "powerKw": 26,
+      "weightTonnes": 6.5,
+      "builtFrom": 1950,
+      "builtTo": 1959,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "Feldbahn",
+        "Werkbahn",
+        "Museumsbahn"
+      ],
+      "appearance": {
+        "bodyStyle": "SHUNTER",
+        "widthMm": 1400,
+        "heightMm": 2450,
+        "windows": [
+          [
+            0.62,
+            0.88
+          ]
+        ],
+        "louvres": [
+          [
+            0.14,
+            0.54
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.28,
+            "diameterMm": 600,
+            "driven": true
+          },
+          {
+            "pos": 0.72,
+            "diameterMm": 600,
+            "driven": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2f5a38",
+        "roof": "#3a3e42",
+        "chassis": "#9e2320",
+        "label": "Feldbahn-Grün / Rot · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 58 44 L 58 30 L 106 30 L 106 18 L 142 18 L 142 44 Z",
+        "detailPaths": [
+          "M 114 23 L 134 23 L 134 31 L 114 31 Z",
+          "M 52 42 L 58 42 M 142 42 L 148 42"
+        ],
+        "wheels": [
+          {
+            "cx": 78,
+            "r": 5
+          },
+          {
+            "cx": 122,
+            "r": 5
+          }
+        ]
+      },
+      "src": "wp-lkm-ns-2",
+      "note": "1.256 Exemplare von LKM Babelsberg (1950–1959), Spurweiten 485–910 mm, 30–35 PS (22–26 kW), Dienstmasse 6,2–6,5 t, Breite 1.300–1.550 mm, Höhe 2.300–2.590 mm, LüP 3.040–3.480 mm (je nach Ausführung)."
+    },
+    {
+      "id": "de-rail:bba-b-360",
+      "code": "bba-b-360",
+      "class": "BBA B 360",
+      "aliases": [
+        "B 360",
+        "Grubenlok B 360"
+      ],
+      "name": "Gruben-Akkulokomotive BBA B 360 (600 mm)",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo",
+      "lengthMm": 2920,
+      "vmaxKmh": 10,
+      "weightTonnes": 3.2,
+      "builtFrom": 1980,
+      "builtTo": 1991,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "Grubenbahn",
+        "Bergbau",
+        "Museumsbahn"
+      ],
+      "appearance": {
+        "bodyStyle": "SHUNTER",
+        "widthMm": 780,
+        "heightMm": 1460,
+        "windows": [
+          [
+            0.65,
+            0.88
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.28,
+            "diameterMm": 450,
+            "driven": true
+          },
+          {
+            "pos": 0.72,
+            "diameterMm": 450,
+            "driven": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#d9a01b",
+        "roof": "#4a4f54",
+        "chassis": "#2c3035",
+        "label": "Grubenlok-Gelb · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 58 44 L 58 30 L 106 30 L 106 18 L 142 18 L 142 44 Z",
+        "detailPaths": [
+          "M 114 23 L 134 23 L 134 31 L 114 31 Z",
+          "M 52 42 L 58 42 M 142 42 L 148 42"
+        ],
+        "wheels": [
+          {
+            "cx": 78,
+            "r": 5
+          },
+          {
+            "cx": 122,
+            "r": 5
+          }
+        ]
+      },
+      "src": "wp-bba-b-360",
+      "note": "Länge 2.920 mm mit automatischer Kupplung (2.650 mm über Puffer, 2.480 mm Transportlänge), Breite 780 mm, Höhe 1.460 mm, Dienstmasse 3,2 t (BBA Aue)."
+    },
+    {
+      "id": "de-rail:nwe-99-590",
+      "code": "nwe-99-590",
+      "class": "NWE 11–22 / BR 99.590",
+      "aliases": [
+        "99 5901",
+        "99 5902",
+        "NWE Nr. 11–22",
+        "HSB 99 590"
+      ],
+      "name": "Mallet-Tenderlokomotive NWE 11–22 / DR & HSB BR 99.590 (1.000 mm)",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "B'B",
+      "lengthMm": 8875,
+      "vmaxKmh": 30,
+      "powerKw": 190,
+      "weightTonnes": 34,
+      "builtFrom": 1897,
+      "builtTo": 1901,
+      "eras": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "NWE",
+        "DRG",
+        "DR",
+        "HSB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "widthMm": 2600,
+        "heightMm": 3900,
+        "steam": {
+          "boilerDiameterMm": 1200,
+          "boilerCenterHeightMm": 2100,
+          "windDeflectors": "NONE",
+          "domes": 2
+        },
+        "wheels": [
+          {
+            "pos": 0.2,
+            "diameterMm": 900,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.36,
+            "diameterMm": 900,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.56,
+            "diameterMm": 900,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.72,
+            "diameterMm": 900,
+            "spokes": true,
+            "driven": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#24272b",
+        "roof": "#2f3338",
+        "chassis": "#9e2a2b",
+        "label": "Schwarz / Rot (Dampflok) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 26 44 L 30 24 L 136 24 L 136 14 L 172 14 L 172 44 Z",
+        "detailPaths": [
+          "M 42 24 L 42 13 L 49 13 L 49 24",
+          "M 68 24 A 6 6 0 0 1 80 24",
+          "M 96 24 A 5 5 0 0 1 106 24",
+          "M 142 19 L 164 19 L 164 28 L 142 28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 46,
+            "r": 5.0
+          },
+          {
+            "cx": 72,
+            "r": 5.0
+          },
+          {
+            "cx": 110,
+            "r": 5.0
+          },
+          {
+            "cx": 136,
+            "r": 5.0
+          }
+        ]
+      },
+      "src": "wp-nwe-11-22",
+      "note": "12 Exemplare (Jung/Meckl. Waggonfabrik 1897–1901), B'B n4vt, 1.000 mm Spurweite, Breite 2.600 mm, Höhe 3.900 mm, Dienstmasse 34 t, 255 PSi (190 kW)."
+    },
+    {
+      "id": "de-rail:nwe-99-610",
+      "code": "nwe-99-610",
+      "class": "NWE 6–7 / BR 99.610",
+      "aliases": [
+        "99 6101",
+        "99 6102",
+        "Pfiffi",
+        "NWE Nr. 6–7"
+      ],
+      "name": "Tenderlokomotive NWE 6–7 / DR & HSB BR 99.610 („Pfiffi“ / „Fiffi“, 1.000 mm)",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "C",
+      "lengthMm": 7734,
+      "vmaxKmh": 30,
+      "powerKw": 280,
+      "weightTonnes": 32,
+      "builtFrom": 1914,
+      "builtTo": 1914,
+      "eras": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "NWE",
+        "DRG",
+        "DR",
+        "HSB"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "widthMm": 2500,
+        "heightMm": 3650,
+        "steam": {
+          "boilerDiameterMm": 1150,
+          "boilerCenterHeightMm": 2000,
+          "windDeflectors": "NONE",
+          "domes": 2
+        },
+        "wheels": [
+          {
+            "pos": 0.25,
+            "diameterMm": 800,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.48,
+            "diameterMm": 800,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.71,
+            "diameterMm": 800,
+            "spokes": true,
+            "driven": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#24272b",
+        "roof": "#2f3338",
+        "chassis": "#9e2a2b",
+        "label": "Schwarz / Rot (Dampflok) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 32 44 L 36 25 L 130 25 L 130 15 L 166 15 L 166 44 Z",
+        "detailPaths": [
+          "M 48 25 L 48 14 L 55 14 L 55 25",
+          "M 76 25 A 6 6 0 0 1 88 25",
+          "M 102 25 A 5 5 0 0 1 112 25",
+          "M 136 20 L 158 20 L 158 29 L 136 29 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 60,
+            "r": 4.8
+          },
+          {
+            "cx": 96,
+            "r": 4.8
+          },
+          {
+            "cx": 132,
+            "r": 4.8
+          }
+        ]
+      },
+      "src": "wp-nwe-6-7",
+      "note": "2 Exemplare von Henschel (1914): 99 6101 (C h2t, 280 kW) und 99 6102 (C n2t, 220 kW), 1.000 mm Spurweite, Breite 2.500 mm, Höhe 3.650 mm, Treibraddurchmesser 800 mm."
+    },
+    {
+      "id": "de-rail:ghe-t1",
+      "code": "ghe-t1",
+      "class": "GHE T 1 / HSB 187 001",
+      "aliases": [
+        "GHE T 1",
+        "VT 133 522",
+        "187 001",
+        "HSB T 1"
+      ],
+      "name": "Schmalspur-Verbrennungstriebwagen GHE T 1 / DR VT 133 522 / HSB 187 001",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "A1",
+      "lengthMm": 8600,
+      "vmaxKmh": 40,
+      "powerKw": 92,
+      "weightTonnes": 12,
+      "builtFrom": 1933,
+      "builtTo": 1933,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "GHE",
+        "DR",
+        "HSB"
+      ],
+      "appearance": {
+        "bodyStyle": "RAILBUS",
+        "widthMm": 2700,
+        "heightMm": 3450,
+        "windows": [
+          [
+            0.1,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.25,
+            "diameterMm": 700,
+            "driven": true
+          },
+          {
+            "pos": 0.75,
+            "diameterMm": 700
+          }
+        ]
+      },
+      "livery": {
+        "body": "#8a2327",
+        "roof": "#d7dbe0",
+        "chassis": "#2b2f35",
+        "stripe": "#e4d8bd",
+        "label": "HSB Rot/Creme · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 28 45 Q 26 24 44 21 L 156 21 Q 174 24 172 45 Z",
+        "detailPaths": [
+          "M 38 27 L 54 27 L 54 34 L 38 34 Z",
+          "M 60 27 L 76 27 L 76 34 L 60 34 Z",
+          "M 82 27 L 98 27 L 98 34 L 82 34 Z",
+          "M 104 27 L 120 27 L 120 34 L 104 34 Z",
+          "M 126 27 L 142 27 L 142 34 L 126 34 Z",
+          "M 148 27 L 162 27 L 162 34 L 148 34 Z",
+          "M 22 43 L 28 43 M 172 43 L 178 43"
+        ],
+        "wheels": [
+          {
+            "cx": 64,
+            "r": 4.5
+          },
+          {
+            "cx": 136,
+            "r": 4.5
+          }
+        ]
+      },
+      "src": "wp-ghe-t1",
+      "note": "Einzelstück der Dessauer Waggonfabrik (1933), 1.000 mm Spurweite, LüK 8.600 mm, Breite 2.700 mm, Höhe 3.450 mm, Raddurchmesser 700 mm, Leistung 47,8 kW (ab 2001: 92 kW)."
     }
   ]
 }

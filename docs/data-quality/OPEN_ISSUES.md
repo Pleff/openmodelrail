@@ -1,5 +1,14 @@
 # Offene Befunde
 
+## DQ-58b
+
+[DQ-58b abgeschlossen](DQ-58.md#dq-58b--busch-h0f-tt--train-line-45-spur-g). Offen bleiben:
+
+- `h0f-busch`: 50 offene Feldbahn-/Grubenbahnmodelle; 15 Startsets, `12199`, 4 Artikel ohne Länge, 4 Aktionssets und 3 N-Deko-Sets nicht übernommen.
+- `tt-busch`: 8 offene Wagen (`Samm 4818`, `Stückgutwagen DR`, `Kohlenstaubwagen DR`, `Kalkkübelwagen Leuna`); 6 Dampfloks BR 56 (`30001`–`30016`) ohne Länge nicht übernommen.
+- `g-train-line-45`: 65 offene Artikel; `2011302` (`DR Mallet 99 5901-6`) druckt `338 mm` statt `386 mm` (`CONFLICTING`).
+- Für `de-rail:lkm-ns-2f` fehlt eine feste Vorbildlänge (Spannweite `3.040–3.480 mm`), für alle sieben neuen Vorbilder eine zweite Quelle.
+
 ## DQ-57c
 
 [DQ-57c abgeschlossen](DQ-57.md#dq-57c--roco-spur-tt). Offen bleiben:

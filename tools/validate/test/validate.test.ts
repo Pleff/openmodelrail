@@ -3607,7 +3607,7 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
     }
   }
   // Narrow gauge, gauge 0, Roco N/H0e/TT and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a, DQ-57b, DQ-57c and DQ-58a
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0-trix-express"])
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express"])
     for (const a of read("vehicles", name).articles) for (const u of a.units) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...open].filter(n => !seen.has(n)), []);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
@@ -3886,7 +3886,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
   assert.ok(links >= 1650, String(links));
   assert.deepEqual([...off].filter(n => !seen.has(n)), []);
   // Narrow gauge, gauge 0, Roco N/H0e/TT and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a, DQ-57b, DQ-57c and DQ-58a
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0-trix-express"])
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express"])
     for (const a of read("vehicles", name).articles) for (const u of a.units) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
   // UIC-Y and its revision Y/B 70 share body and dimensions: one prototype per class, not two
@@ -4861,4 +4861,55 @@ test("DQ-57c: Roco TT catalog links verified prototypes, documents exceptions, a
   assert.deepEqual(ref("6680044"), ["csd-ds-k"]);
   assert.deepEqual(ref("37509"), [undefined]);
   assert.deepEqual(ref("6280086"), [undefined]);
+});
+
+test("DQ-58b: Busch H0f/TT and Train Line 45 G catalogs link verified prototypes and keep doubtful articles open", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  for (const id of [
+    "de-rail:lkm-ns-2f", "de-rail:bba-b-360", "de-rail:nwe-99-590",
+    "de-rail:nwe-99-610", "de-rail:ghe-t1", "ch-at-rail:rhb-gmf-4-4", "ch-at-rail:rhb-tmf-2-2",
+  ]) {
+    assert.ok(prototypes.has(id), `missing prototype ${id}`);
+  }
+  const h0f = read("vehicles", "h0f-busch");
+  assert.equal(h0f.scale, "H0");
+  assert.equal(h0f.gaugeMm, 6.5);
+  assert.equal(h0f.articles.length, 55);
+  const ttb = read("vehicles", "tt-busch");
+  assert.equal(ttb.scale, "TT");
+  assert.equal(ttb.gaugeMm, 12);
+  assert.equal(ttb.articles.length, 36);
+  const tl45 = read("vehicles", "g-train-line-45");
+  assert.equal(tl45.scale, "G");
+  assert.equal(tl45.scaleRatio, 22.5);
+  assert.equal(tl45.gaugeMm, 45);
+  assert.equal(tl45.articles.length, 81);
+  let fnTables = 0;
+  for (const [cat, ratio] of [[h0f, 87], [ttb, 120], [tl45, 22.5]] as const) {
+    for (const a of cat.articles) {
+      for (const u of a.units) {
+        const fns = u.digital?.functions;
+        if (fns?.length) {
+          fnTables++;
+          for (const f of fns) {
+            if (f.label === "Lautlos") assert.equal(f.role, "SOUND_FADE", `${a.id} F${f.key}`);
+          }
+        }
+        const p = prototypes.get(u.prototypeRef);
+        if (!p) continue;
+        if (p.eras) for (const e of u.eras ?? []) assert.ok(p.eras.includes(e), `${a.id} ${e} / ${p.id}`);
+        if (p.railways) for (const r of u.railways ?? []) assert.ok(p.railways.includes(r), `${a.id} ${r} / ${p.id}`);
+        if (p.lengthMm && u.lengthMm && a.certainty !== "CONFLICTING") {
+          const dev = Math.abs(u.lengthMm * ratio / p.lengthMm - 1);
+          assert.ok(dev < 0.03, `${a.id} ${u.lengthMm} mm / ${p.id}`);
+        }
+      }
+    }
+  }
+  assert.equal(fnTables, 14);
+  const m2011302 = tl45.articles.find((a: any) => a.article === "2011302");
+  assert.equal(m2011302.certainty, "CONFLICTING");
 });

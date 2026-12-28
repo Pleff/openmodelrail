@@ -1,7 +1,7 @@
 {
   "$schema": "https://openmodelrail.org/schema/v0.1/prototype-catalog.schema.json",
   "omrail": "0.1.0",
-  "revision": "2026.12.28.2",
+  "revision": "2026.12.28.3",
   "kind": "prototype-catalog",
   "id": "ch-at-rail",
   "name": "Schweizer & Österreichische Vorbild-Baureihen (SBB / ÖBB)",
@@ -766,6 +766,20 @@
       "title": "Haribu – Rollmaterialliste der Rhätischen Bahn, Stand 19.12.2026",
       "date": "2026-12-19",
       "url": "https://www.haribu.ch/RhB_Roma/RhB.pdf"
+    },
+    "wp-rhb-gmf-4-4": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia – RhB Gmf 4/4, Version 257130732",
+      "date": "2026-12-28",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=257130732"
+    },
+    "wp-rhb-tmf-2-2": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia – RhB Tmf 2/2, Version 257657240",
+      "date": "2026-12-28",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=257657240"
     }
   },
   "prototypes": [
@@ -16772,6 +16786,197 @@
       },
       "src": "haribu-rhb-rollmaterialliste",
       "note": "Achsfolge nach der Bezeichnung Xm 2/2. Länge nicht belegt, die Darstellung nutzt einen Zeichenwert. Mindestens ein Raddurchmesser der Darstellung ist ein nicht belegter Zeichenwert."
+    },
+    {
+      "id": "ch-at-rail:rhb-gmf-4-4",
+      "code": "rhb-gmf-4-4",
+      "class": "RhB Gmf 4/4",
+      "aliases": [
+        "Gmf 4/4 242",
+        "Gmf 4/4 243"
+      ],
+      "name": "RhB Gmf 4/4 Nr. 242–243 – dieselhydraulische Bau- und Rangierlokomotive",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 11700,
+      "gaugeMm": 1000,
+      "vmaxKmh": 60,
+      "powerKw": 592,
+      "weightTonnes": 50.3,
+      "builtFrom": 1991,
+      "builtTo": 1991,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "RhB"
+      ],
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "widthMm": 2660,
+        "heightMm": 3692,
+        "windows": [
+          [
+            0.42,
+            0.58
+          ]
+        ],
+        "louvres": [
+          [
+            0.1,
+            0.31
+          ],
+          [
+            0.69,
+            0.9
+          ]
+        ],
+        "bogies": [
+          [
+            0.12,
+            0.34
+          ],
+          [
+            0.66,
+            0.88
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.3,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.7,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 900
+          }
+        ]
+      },
+      "livery": {
+        "body": "#e2b714",
+        "roof": "#7a8086",
+        "chassis": "#363b42",
+        "label": "RhB Baudienst-Gelb · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 L 22 20 L 178 20 L 182 44 Z",
+        "detailPaths": [
+          "M 26 24 L 44 24 L 44 31 L 26 31 Z",
+          "M 156 24 L 174 24 L 174 31 L 156 31 Z",
+          "M 12 42 L 18 42 M 182 42 L 188 42"
+        ],
+        "wheels": [
+          {
+            "cx": 39.8,
+            "r": 4.6
+          },
+          {
+            "cx": 66.1,
+            "r": 4.6
+          },
+          {
+            "cx": 133.9,
+            "r": 4.6
+          },
+          {
+            "cx": 160.2,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-rhb-gmf-4-4",
+      "note": "2 Exemplare von Kaelble-Gmeinder (1991), 1.000 mm Spurweite, Breite 2.660 mm, Dienstmasse 50,3 t, 592 kW."
+    },
+    {
+      "id": "ch-at-rail:rhb-tmf-2-2",
+      "code": "rhb-tmf-2-2",
+      "class": "RhB Tmf 2/2",
+      "aliases": [
+        "Tmf 2/2 85–90"
+      ],
+      "name": "RhB Tmf 2/2 Nr. 85–90 – funkferngesteuerter Zweiachs-Traktor (RACO)",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B",
+      "lengthMm": 7490,
+      "gaugeMm": 1000,
+      "vmaxKmh": 50,
+      "weightTonnes": 24,
+      "builtFrom": 1991,
+      "builtTo": 1994,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railways": [
+        "RhB"
+      ],
+      "appearance": {
+        "bodyStyle": "SHUNTER",
+        "widthMm": 2700,
+        "heightMm": 3200,
+        "windows": [
+          [
+            0.62,
+            0.88
+          ]
+        ],
+        "louvres": [
+          [
+            0.14,
+            0.54
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.27,
+            "diameterMm": 750,
+            "driven": true
+          },
+          {
+            "pos": 0.73,
+            "diameterMm": 750,
+            "driven": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#d96b1f",
+        "roof": "#7a8086",
+        "chassis": "#2c3035",
+        "label": "RhB Traktor-Orange · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 58 44 L 58 30 L 106 30 L 106 18 L 142 18 L 142 44 Z",
+        "detailPaths": [
+          "M 114 23 L 134 23 L 134 31 L 114 31 Z",
+          "M 52 42 L 58 42 M 142 42 L 148 42"
+        ],
+        "wheels": [
+          {
+            "cx": 78,
+            "r": 5
+          },
+          {
+            "cx": 122,
+            "r": 5
+          }
+        ]
+      },
+      "src": "wp-rhb-tmf-2-2",
+      "note": "6 Exemplare von RACO (1991/92 und 1994), 1.000 mm Spurweite, LüP 7.490 mm, Breite 2.700 mm, Leermasse 24 t, Treibraddurchmesser 750 mm, 50 km/h (60 km/h Schleppfahrt)."
     }
   ]
 }

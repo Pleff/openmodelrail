@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-58b · 28.12.2026
+
+Abgeschlossene Herstellerarchive `Busch_2026-12-28` (H0f, TT) und `Train_Line_45_2026-12-28` (Spur G, inkl. ZIMO-Funktionsübersichten), abgerufen am 28.12.2026. Sieben neue Vorbilder aus Artikeln der deutschen Wikipedia in fester Version ([Tabelle](DQ-58.md#neue-vorbilder-7)).
+
 ## DQ-57c · 28.12.2026
 
 Abgeschlossenes Herstellerarchiv `Roco_2026-12-27` (546 Produktseiten und Artikeldatenblätter sowie 123 Funktionsblätter Spur TT, abgerufen am 27./28.12.2026). Im Katalog `tt-roco` als gemeinsame Quelle `roco-produktdaten-2026-12-27` geführt. Neue Vorbilder aus Wikipedia in fester Version, ISEG e.V. und Parostroj.net ([Tabelle](DQ-57.md#neue-vorbilder-7)).

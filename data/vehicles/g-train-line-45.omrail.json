@@ -1,0 +1,3504 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
+  "omrail": "0.1.0",
+  "revision": "2026.12.28.1",
+  "kind": "vehicle-catalog",
+  "id": "g-train-line-45",
+  "name": "G – Train Line 45 Fahrzeuge",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "maker": "Train Line 45",
+  "scale": "G",
+  "scaleRatio": 22.5,
+  "gaugeMm": 45,
+  "powerSystem": "2L-DC",
+  "note": "Gartenbahn Spur G / IIm (1:22,5, 45 mm, Zweileiter-Gleichstrom). 81 Fahrzeuge und Sets (HSB, DR, RhB, FO, DEV, MOB) inkl. 14 ZIMO-Funktionstabellen aus dem abgeschlossenen Herstellerarchiv Train_Line_45_2026-12-28 (Abruf 28.12.2026). 9 Fremd-H0m-Artikel, 2 Zubehör-/Ersatzteile sowie Artikel ohne Längenangabe sind nicht übernommen. Ohne Preise (CC0-1.0).",
+  "sources": {
+    "tl45-archiv-2026-12-28": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "Train Line 45 Produktdatenbank, Artikeldatenblätter & ZIMO-Funktionsübersichten",
+      "maker": "Train Line 45",
+      "date": "2026-12-28",
+      "url": "https://www.train-line45.de/"
+    }
+  },
+  "articles": [
+    {
+      "id": "g-train-line-45:2011001",
+      "article": "2011001",
+      "name": "HSB Mallet Dampflok 99 5901, analog",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "HSB Mallet Dampflok 99 5901, analog",
+          "prototypeRef": "de-rail:nwe-99-590",
+          "traction": "STEAM",
+          "powered": true,
+          "lengthMm": 386,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2011012",
+      "article": "2011012",
+      "name": "HSB Mallet Dampflok 99 5901, DCC, Sound",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "HSB Mallet Dampflok 99 5901, DCC, Sound",
+          "prototypeRef": "de-rail:nwe-99-590",
+          "traction": "STEAM",
+          "powered": true,
+          "lengthMm": 386,
+          "railways": [
+            "HSB"
+          ],
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandslicht",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Triebwerksbeleuchtung",
+                "role": "RUNNING_GEAR_LIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 5,
+                "label": "Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 6,
+                "label": "Rauchgenerator Heizung ein",
+                "role": "SMOKE"
+              },
+              {
+                "key": 7,
+                "label": "Zylinderentwässerung",
+                "role": "CYLINDER_BLOWDOWN"
+              },
+              {
+                "key": 8,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 9,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 10,
+                "label": "Kohle schaufeln / Kesselfeuer",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 11,
+                "label": "Hilfsbläser",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Abkuppeln Kupplungswalzer",
+                "role": "COUPLER"
+              },
+              {
+                "key": 13,
+                "label": "Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 14,
+                "label": "Überdruckventil",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 15,
+                "label": "Volllast / Teillast",
+                "role": "OTHER"
+              },
+              {
+                "key": 16,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 17,
+                "label": "Schaffner Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 18,
+                "label": "Zugabfertigung",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 19,
+                "label": "Unterhaltung Lokführer/Heizer",
+                "role": "DIALOGUE"
+              },
+              {
+                "key": 20,
+                "label": "Wasser fassen",
+                "role": "WATER_REFILL"
+              },
+              {
+                "key": 21,
+                "label": "Überdruckventil",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 22,
+                "label": "Luftpumpe schnell",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 23,
+                "label": "Luftpumpe langsam",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 24,
+                "label": "Strahlpumpe Kesselwasser speisen",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 27,
+                "label": "Sound leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Sound lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2011101",
+      "article": "2011101",
+      "name": "HSB Mallet Dampflok 99 5902, analog",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "HSB Mallet Dampflok 99 5902, analog",
+          "prototypeRef": "de-rail:nwe-99-590",
+          "traction": "STEAM",
+          "powered": true,
+          "lengthMm": 386,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2011112",
+      "article": "2011112",
+      "name": "HSB Mallet Dampflok 99 5902, DCC, Sound",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "HSB Mallet Dampflok 99 5902, DCC, Sound",
+          "prototypeRef": "de-rail:nwe-99-590",
+          "traction": "STEAM",
+          "powered": true,
+          "lengthMm": 386,
+          "railways": [
+            "HSB"
+          ],
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandslicht",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Triebwerksbeleuchtung",
+                "role": "RUNNING_GEAR_LIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 5,
+                "label": "Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 6,
+                "label": "Rauchgenerator Heizung ein",
+                "role": "SMOKE"
+              },
+              {
+                "key": 7,
+                "label": "Zylinderentwässerung",
+                "role": "CYLINDER_BLOWDOWN"
+              },
+              {
+                "key": 8,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 9,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 10,
+                "label": "Kohle schaufeln / Kesselfeuer",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 11,
+                "label": "Hilfsbläser",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Abkuppeln Kupplungswalzer",
+                "role": "COUPLER"
+              },
+              {
+                "key": 13,
+                "label": "Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 14,
+                "label": "Überdruckventil",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 15,
+                "label": "Volllast / Teillast",
+                "role": "OTHER"
+              },
+              {
+                "key": 16,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 17,
+                "label": "Schaffner Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 18,
+                "label": "Zugabfertigung",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 19,
+                "label": "Unterhaltung Lokführer/Heizer",
+                "role": "DIALOGUE"
+              },
+              {
+                "key": 20,
+                "label": "Wasser fassen",
+                "role": "WATER_REFILL"
+              },
+              {
+                "key": 21,
+                "label": "Überdruckventil",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 22,
+                "label": "Luftpumpe schnell",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 23,
+                "label": "Luftpumpe langsam",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 24,
+                "label": "Strahlpumpe Kesselwasser speisen",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 27,
+                "label": "Sound leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Sound lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2011302",
+      "article": "2011302",
+      "name": "DR Mallet 99 5901-6 analog und digital",
+      "certainty": "CONFLICTING",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "DR Mallet 99 5901-6 analog und digital",
+          "prototypeRef": "de-rail:nwe-99-590",
+          "traction": "STEAM",
+          "powered": true,
+          "lengthMm": 338,
+          "railways": [
+            "DR"
+          ],
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandslicht",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Triebwerksbeleuchtung",
+                "role": "RUNNING_GEAR_LIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 5,
+                "label": "Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 6,
+                "label": "Rauchgenerator Heizung ein",
+                "role": "SMOKE"
+              },
+              {
+                "key": 7,
+                "label": "Zylinderentwässerung",
+                "role": "CYLINDER_BLOWDOWN"
+              },
+              {
+                "key": 8,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 9,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 10,
+                "label": "Kohle schaufeln / Kesselfeuer",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 11,
+                "label": "Hilfsbläser",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Abkuppeln Kupplungswalzer",
+                "role": "COUPLER"
+              },
+              {
+                "key": 13,
+                "label": "Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 14,
+                "label": "Überdruckventil",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 15,
+                "label": "Volllast / Teillast",
+                "role": "OTHER"
+              },
+              {
+                "key": 16,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 17,
+                "label": "Schaffner Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 18,
+                "label": "Zugabfertigung",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 19,
+                "label": "Unterhaltung Lokführer/Heizer",
+                "role": "DIALOGUE"
+              },
+              {
+                "key": 20,
+                "label": "Wasser fassen",
+                "role": "WATER_REFILL"
+              },
+              {
+                "key": 21,
+                "label": "Überdruckventil",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 22,
+                "label": "Luftpumpe schnell",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 23,
+                "label": "Luftpumpe langsam",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 24,
+                "label": "Strahlpumpe Kesselwasser speisen",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 27,
+                "label": "Sound leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Sound lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2012001",
+      "article": "2012001",
+      "name": "Dampflok 99 6101, analog, Dampferzeuger",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflok 99 6101, analog, Dampferzeuger",
+          "prototypeRef": "de-rail:nwe-99-610",
+          "traction": "STEAM",
+          "powered": true,
+          "lengthMm": 338
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2012012",
+      "article": "2012012",
+      "name": "Dampflok 99 6101, DCC, Sound, Dampferzeuger",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflok 99 6101, DCC, Sound, Dampferzeuger",
+          "prototypeRef": "de-rail:nwe-99-610",
+          "traction": "STEAM",
+          "powered": true,
+          "lengthMm": 338,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandslicht",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 5,
+                "label": "Schaffner Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 7,
+                "label": "Rauchgenerator Heizung ein",
+                "role": "SMOKE"
+              },
+              {
+                "key": 8,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 9,
+                "label": "Luftpumpe schnell",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 10,
+                "label": "Kohle schaufeln / Kesselfeuer",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 11,
+                "label": "Hilfsbläser",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Abkuppeln Kupplungswalzer",
+                "role": "COUPLER"
+              },
+              {
+                "key": 13,
+                "label": "Bremsenquietschen",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 14,
+                "label": "Überdruckventil",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 15,
+                "label": "Dampfstrahlspeisepumpe",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 16,
+                "label": "Pfeife kurz (2)",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 17,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 18,
+                "label": "Luftpumpe langsam",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 19,
+                "label": "Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 20,
+                "label": "Pufferkuss",
+                "role": "BUFFER_IMPACT"
+              },
+              {
+                "key": 21,
+                "label": "Entwässern",
+                "role": "CYLINDER_BLOWDOWN"
+              },
+              {
+                "key": 22,
+                "label": "Abschlammen",
+                "role": "OTHER"
+              },
+              {
+                "key": 23,
+                "label": "Überdruckventil kurz",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 24,
+                "label": "Dampfströmen Fahrt",
+                "role": "OTHER"
+              },
+              {
+                "key": 27,
+                "label": "Sound leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Sound lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2012112",
+      "article": "2012112",
+      "name": "Dampflok 99 6102, DCC, Sound, Dampferzeuger",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Dampflok 99 6102, DCC, Sound, Dampferzeuger",
+          "prototypeRef": "de-rail:nwe-99-610",
+          "traction": "STEAM",
+          "powered": true,
+          "lengthMm": 338,
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandslicht",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 5,
+                "label": "Schaffner Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 7,
+                "label": "Rauchgenerator Heizung ein",
+                "role": "SMOKE"
+              },
+              {
+                "key": 8,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 9,
+                "label": "Luftpumpe schnell",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 10,
+                "label": "Kohle schaufeln / Kesselfeuer",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 11,
+                "label": "Hilfsbläser",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Abkuppeln Kupplungswalzer",
+                "role": "COUPLER"
+              },
+              {
+                "key": 13,
+                "label": "Bremsenquietschen",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 14,
+                "label": "Überdruckventil",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 15,
+                "label": "Dampfstrahlspeisepumpe",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 16,
+                "label": "Pfeife kurz (2)",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 17,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 18,
+                "label": "Luftpumpe langsam",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 19,
+                "label": "Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 20,
+                "label": "Pufferkuss",
+                "role": "BUFFER_IMPACT"
+              },
+              {
+                "key": 21,
+                "label": "Entwässern",
+                "role": "CYLINDER_BLOWDOWN"
+              },
+              {
+                "key": 22,
+                "label": "Abschlammen",
+                "role": "OTHER"
+              },
+              {
+                "key": 23,
+                "label": "Überdruckventil kurz",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 24,
+                "label": "Dampfströmen Fahrt",
+                "role": "OTHER"
+              },
+              {
+                "key": 27,
+                "label": "Sound leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Sound lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2012301",
+      "article": "2012301",
+      "name": "DR Pfiffi 99 6101, analog, gepulster Verdampfer",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "DR Pfiffi 99 6101, analog, gepulster Verdampfer",
+          "prototypeRef": "de-rail:nwe-99-610",
+          "traction": "STEAM",
+          "powered": true,
+          "lengthMm": 338,
+          "railways": [
+            "DR"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2012312",
+      "article": "2012312",
+      "name": "DR Pfiffi 99 6101, DCC/Sound, gepulster",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "DR Pfiffi 99 6101, DCC/Sound, gepulster",
+          "prototypeRef": "de-rail:nwe-99-610",
+          "traction": "STEAM",
+          "powered": true,
+          "lengthMm": 338,
+          "railways": [
+            "DR"
+          ],
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandslicht",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 5,
+                "label": "Schaffner Trillerpfeife",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 7,
+                "label": "Rauchgenerator Heizung ein",
+                "role": "SMOKE"
+              },
+              {
+                "key": 8,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 9,
+                "label": "Luftpumpe schnell",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 10,
+                "label": "Kohle schaufeln / Kesselfeuer",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 11,
+                "label": "Hilfsbläser",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Abkuppeln Kupplungswalzer",
+                "role": "COUPLER"
+              },
+              {
+                "key": 13,
+                "label": "Bremsenquietschen",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 14,
+                "label": "Überdruckventil",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 15,
+                "label": "Dampfstrahlspeisepumpe",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 16,
+                "label": "Pfeife kurz (2)",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 17,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 18,
+                "label": "Luftpumpe langsam",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 19,
+                "label": "Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 20,
+                "label": "Pufferkuss",
+                "role": "BUFFER_IMPACT"
+              },
+              {
+                "key": 21,
+                "label": "Entwässern",
+                "role": "CYLINDER_BLOWDOWN"
+              },
+              {
+                "key": 22,
+                "label": "Abschlammen",
+                "role": "OTHER"
+              },
+              {
+                "key": 23,
+                "label": "Überdruckventil kurz",
+                "role": "SAFETY_VALVE"
+              },
+              {
+                "key": 24,
+                "label": "Dampfströmen Fahrt",
+                "role": "OTHER"
+              },
+              {
+                "key": 27,
+                "label": "Sound leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Sound lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2021000",
+      "article": "2021000",
+      "name": "Diesellok der DEV V 3, analog",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Diesellok der DEV V 3, analog",
+          "traction": "DIESEL",
+          "powered": true,
+          "lengthMm": 270,
+          "railways": [
+            "DEV"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2021012",
+      "article": "2021012",
+      "name": "Diesellok der DEV V 3 Zimo",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Diesellok der DEV V 3 Zimo",
+          "traction": "DIESEL",
+          "powered": true,
+          "lengthMm": 270,
+          "railways": [
+            "DEV"
+          ],
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Fahrlicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 5,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 7,
+                "label": "Kupplung/Kupplungsgeräusch",
+                "role": "COUPLER"
+              },
+              {
+                "key": 8,
+                "label": "Fahrgeräusch ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 10,
+                "label": "Rangiergang und Rangierbeleuchtung",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 11,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 12,
+                "label": "Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 13,
+                "label": "Fußbremse an/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 14,
+                "label": "Zugbremse an/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 16,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 18,
+                "label": "Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 19,
+                "label": "Tür auf/zu",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 20,
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 21,
+                "label": "Luftzisch",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 22,
+                "label": "Sanden",
+                "role": "SANDING"
+              },
+              {
+                "key": 27,
+                "label": "Leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2021200",
+      "article": "2021200",
+      "name": "Diesellok V 121 MOB, analog",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Diesellok V 121 MOB, analog",
+          "traction": "DIESEL",
+          "powered": true,
+          "lengthMm": 270,
+          "railways": [
+            "MOB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2021212",
+      "article": "2021212",
+      "name": "Diesellok V 121 MOB, Zimo",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Diesellok V 121 MOB, Zimo",
+          "traction": "DIESEL",
+          "powered": true,
+          "lengthMm": 270,
+          "railways": [
+            "MOB"
+          ],
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Fahrlicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 5,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 7,
+                "label": "Kupplung/Kupplungsgeräusch",
+                "role": "COUPLER"
+              },
+              {
+                "key": 8,
+                "label": "Fahrgeräusch ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 10,
+                "label": "Rangiergang und Rangierbeleuchtung",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 11,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 12,
+                "label": "Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 13,
+                "label": "Fußbremse an/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 14,
+                "label": "Zugbremse an/lösen",
+                "role": "BRAKE_SOUND"
+              },
+              {
+                "key": 16,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 18,
+                "label": "Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 19,
+                "label": "Tür auf/zu",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 20,
+                "label": "Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 21,
+                "label": "Luftzisch",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 22,
+                "label": "Sanden",
+                "role": "SANDING"
+              },
+              {
+                "key": 27,
+                "label": "Leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2030012",
+      "article": "2030012",
+      "name": "Triebwagen HSB T1, Zimo, Sound",
+      "units": [
+        {
+          "kind": "RAILCAR",
+          "name": "Triebwagen HSB T1, Zimo, Sound",
+          "prototypeRef": "de-rail:ghe-t1",
+          "traction": "DIESEL",
+          "powered": true,
+          "lengthMm": 386,
+          "railways": [
+            "HSB"
+          ],
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Fahrlicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 3,
+                "label": "Horn kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Horn lang",
+                "role": "HORN"
+              },
+              {
+                "key": 5,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrgastraumbeleuchtung",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 8,
+                "label": "Fahrgeräusch ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 9,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 10,
+                "label": "Rangiergang und Rangierbeleuchtung",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 11,
+                "label": "Sanden",
+                "role": "SANDING"
+              },
+              {
+                "key": 12,
+                "label": "An-/Abkuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "1 Türe öffnen und schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 14,
+                "label": "2 Türen öffnen und schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 15,
+                "label": "Passagiere sprechen",
+                "role": "DIALOGUE"
+              },
+              {
+                "key": 16,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 17,
+                "label": "Diesel tanken",
+                "role": "REFUELING"
+              },
+              {
+                "key": 18,
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 23,
+                "label": "Horn sehr kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 24,
+                "label": "Horn lang",
+                "role": "HORN"
+              },
+              {
+                "key": 27,
+                "label": "Leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2030112",
+      "article": "2030112",
+      "name": "HSB Triebwagen rot \"Jägermeister\", Zimo, Sound",
+      "units": [
+        {
+          "kind": "RAILCAR",
+          "name": "HSB Triebwagen rot \"Jägermeister\", Zimo, Sound",
+          "prototypeRef": "de-rail:ghe-t1",
+          "traction": "DIESEL",
+          "powered": true,
+          "lengthMm": 386,
+          "railways": [
+            "HSB"
+          ],
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Fahrlicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 3,
+                "label": "Horn kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Horn lang",
+                "role": "HORN"
+              },
+              {
+                "key": 5,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrgastraumbeleuchtung",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 8,
+                "label": "Fahrgeräusch ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 9,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 10,
+                "label": "Rangiergang und Rangierbeleuchtung",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 11,
+                "label": "Sanden",
+                "role": "SANDING"
+              },
+              {
+                "key": 12,
+                "label": "An-/Abkuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "1 Türe öffnen und schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 14,
+                "label": "2 Türen öffnen und schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 15,
+                "label": "Passagiere sprechen",
+                "role": "DIALOGUE"
+              },
+              {
+                "key": 16,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 17,
+                "label": "Diesel tanken",
+                "role": "REFUELING"
+              },
+              {
+                "key": 18,
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 23,
+                "label": "Horn sehr kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 24,
+                "label": "Horn lang",
+                "role": "HORN"
+              },
+              {
+                "key": 27,
+                "label": "Leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2030212",
+      "article": "2030212",
+      "name": "HSB Triebwagen blau \"Jägermeister\", Zimo, Sound",
+      "units": [
+        {
+          "kind": "RAILCAR",
+          "name": "HSB Triebwagen blau \"Jägermeister\", Zimo, Sound",
+          "prototypeRef": "de-rail:ghe-t1",
+          "traction": "DIESEL",
+          "powered": true,
+          "lengthMm": 386,
+          "railways": [
+            "HSB"
+          ],
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Fahrlicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 3,
+                "label": "Horn kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Horn lang",
+                "role": "HORN"
+              },
+              {
+                "key": 5,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Fahrgastraumbeleuchtung",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 8,
+                "label": "Fahrgeräusch ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 9,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 10,
+                "label": "Rangiergang und Rangierbeleuchtung",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 11,
+                "label": "Sanden",
+                "role": "SANDING"
+              },
+              {
+                "key": 12,
+                "label": "An-/Abkuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "1 Türe öffnen und schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 14,
+                "label": "2 Türen öffnen und schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 15,
+                "label": "Passagiere sprechen",
+                "role": "DIALOGUE"
+              },
+              {
+                "key": 16,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 17,
+                "label": "Diesel tanken",
+                "role": "REFUELING"
+              },
+              {
+                "key": 18,
+                "label": "Ansage",
+                "role": "ANNOUNCEMENT"
+              },
+              {
+                "key": 23,
+                "label": "Horn sehr kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 24,
+                "label": "Horn lang",
+                "role": "HORN"
+              },
+              {
+                "key": 27,
+                "label": "Leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2050012",
+      "article": "2050012",
+      "name": "RhB Ellok Ge 4/6 No353 DCC,Sound",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "RhB Ellok Ge 4/6 No353 DCC,Sound",
+          "prototypeRef": "ch-at-rail:rhb-ge-4-6",
+          "traction": "ELECTRIC",
+          "powered": true,
+          "lengthMm": 485,
+          "railways": [
+            "RhB"
+          ],
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandslicht",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Pfeife lang wild",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Rangierfunktion",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 5,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Abkuppeln",
+                "role": "UNCOUPLING_SOUND"
+              },
+              {
+                "key": 7,
+                "label": "Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 8,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 9,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 10,
+                "label": "Längenangabe (Funkspruch)",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 11,
+                "label": "Vorwahl Pantograph 1",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Vorwahl Pantograph 2",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Pantopanik (Pantographen unten)",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Vakuumpumpe 3-stufig",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 15,
+                "label": "Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 16,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 27,
+                "label": "Leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2050112",
+      "article": "2050112",
+      "name": "Gmf 4/4 242 analog / digital mit Sound ZIMO",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Gmf 4/4 242 analog / digital mit Sound ZIMO",
+          "prototypeRef": "ch-at-rail:rhb-gmf-4-4",
+          "traction": "DIESEL",
+          "powered": true,
+          "lengthMm": 520,
+          "railways": [
+            "RhB"
+          ],
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Licht Führerstand",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Lokhorn lang",
+                "role": "HORN"
+              },
+              {
+                "key": 3,
+                "label": "Lokhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangierfunktion",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 5,
+                "label": "Rücklichter",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 6,
+                "label": "Dieselrauch",
+                "role": "SMOKE"
+              },
+              {
+                "key": 7,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 8,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 9,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 10,
+                "label": "Rangierfunk",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 11,
+                "label": "Funkfernsteuerung (Warnlampen)",
+                "role": "WARNING_LIGHT"
+              },
+              {
+                "key": 12,
+                "label": "Abkuppeln Kupplungswalzer",
+                "role": "COUPLER"
+              },
+              {
+                "key": 13,
+                "label": "Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 15,
+                "label": "Coasting",
+                "role": "OTHER"
+              },
+              {
+                "key": 16,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 17,
+                "label": "Diesel Vorschmieren",
+                "role": "PRELUBE_PUMP"
+              },
+              {
+                "key": 19,
+                "label": "Licht aus in Fahrtrichtung vorne",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 20,
+                "label": "Licht aus in Fahrtrichtung hinten",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 27,
+                "label": "Leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:2050212",
+      "article": "2050212",
+      "name": "Tmf 2/2 analog/digital mit Sound ZIMO",
+      "units": [
+        {
+          "kind": "LOCO",
+          "name": "Tmf 2/2 analog/digital mit Sound ZIMO",
+          "prototypeRef": "ch-at-rail:rhb-tmf-2-2",
+          "traction": "DIESEL",
+          "powered": true,
+          "lengthMm": 329,
+          "railways": [
+            "RhB"
+          ],
+          "digital": {
+            "decoder": "INSTALLED",
+            "sound": "INSTALLED",
+            "protocols": [
+              "DCC"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht ein",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Licht Führerstand",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Lokhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 3,
+                "label": "Lokhorn lang",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangierfunktion",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 5,
+                "label": "Rücklichter",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 6,
+                "label": "Dieselrauch",
+                "role": "SMOKE"
+              },
+              {
+                "key": 7,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 8,
+                "label": "Sound ein/aus",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 9,
+                "label": "Kurvenquietschen",
+                "role": "WHEEL_CREAK"
+              },
+              {
+                "key": 10,
+                "label": "Rangierfunk",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 11,
+                "label": "Rangierfunk",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 12,
+                "label": "Abkuppeln Kupplungswalzer",
+                "role": "COUPLER"
+              },
+              {
+                "key": 13,
+                "label": "Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 14,
+                "label": "Kick the cars Effekt",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Coasting",
+                "role": "OTHER"
+              },
+              {
+                "key": 16,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              },
+              {
+                "key": 17,
+                "label": "Diesel Vorschmieren",
+                "role": "PRELUBE_PUMP"
+              },
+              {
+                "key": 19,
+                "label": "Licht aus in Fahrtrichtung vorne",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 20,
+                "label": "Licht aus in Fahrtrichtung hinten",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 27,
+                "label": "Leiser",
+                "role": "OTHER"
+              },
+              {
+                "key": 28,
+                "label": "Lauter",
+                "role": "OTHER"
+              }
+            ]
+          }
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3020100",
+      "article": "3020100",
+      "name": "kurzer offener Güterwagen HSB 99-03-20",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "kurzer offener Güterwagen HSB 99-03-20",
+          "category": "OPEN",
+          "traction": "NONE",
+          "lengthMm": 300,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3020101",
+      "article": "3020101",
+      "name": "kurzer offener Güterwagen HSB 99-03-21",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "kurzer offener Güterwagen HSB 99-03-21",
+          "category": "OPEN",
+          "traction": "NONE",
+          "lengthMm": 300,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3020102",
+      "article": "3020102",
+      "name": "kurzer offener Güterwagen HSB 99-03-22",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "kurzer offener Güterwagen HSB 99-03-22",
+          "category": "OPEN",
+          "traction": "NONE",
+          "lengthMm": 300,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3021100",
+      "article": "3021100",
+      "name": "kurzer offener Güterwagen DR 99-03-02",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "kurzer offener Güterwagen DR 99-03-02",
+          "category": "OPEN",
+          "traction": "NONE",
+          "lengthMm": 300,
+          "railways": [
+            "DR"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3021101",
+      "article": "3021101",
+      "name": "kurzer offener Güterwagen DR 99-03-03",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "kurzer offener Güterwagen DR 99-03-03",
+          "category": "OPEN",
+          "traction": "NONE",
+          "lengthMm": 300,
+          "railways": [
+            "DR"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3021102",
+      "article": "3021102",
+      "name": "kurzer offener Güterwagen DR 99-03-04",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "kurzer offener Güterwagen DR 99-03-04",
+          "category": "OPEN",
+          "traction": "NONE",
+          "lengthMm": 300,
+          "railways": [
+            "DR"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3035720",
+      "article": "3035720",
+      "name": "RhB Personenwagen ABC 609",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB Personenwagen ABC 609",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 620,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3035721",
+      "article": "3035721",
+      "name": "RhB Personenwagen ABC 610, incl. Toilettenabteil",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB Personenwagen ABC 610, incl. Toilettenabteil",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3035730",
+      "article": "3035730",
+      "name": "RhB Personenwagen, AB 1505",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB Personenwagen, AB 1505",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3035731",
+      "article": "3035731",
+      "name": "3er Set RhB Personenwagen AB 1506, AB 1507, AB",
+      "setLengthMm": 1875,
+      "certainty": "ASSUMED",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "3er Set RhB Personenwagen AB 1506, AB 1507, AB (Wagen 1)",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "RhB"
+          ]
+        },
+        {
+          "kind": "CAR",
+          "name": "3er Set RhB Personenwagen AB 1506, AB 1507, AB (Wagen 2)",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "RhB"
+          ]
+        },
+        {
+          "kind": "CAR",
+          "name": "3er Set RhB Personenwagen AB 1506, AB 1507, AB (Wagen 3)",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3035740",
+      "article": "3035740",
+      "name": "RhB Personenwagen BC 1505, incl. Toilettenabteil",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB Personenwagen BC 1505, incl. Toilettenabteil",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 620,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3035741",
+      "article": "3035741",
+      "name": "3er Set RhB Personenwagen BC 1506, BC 1507, BC",
+      "setLengthMm": 1860,
+      "certainty": "ASSUMED",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "3er Set RhB Personenwagen BC 1506, BC 1507, BC (Wagen 1)",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 620,
+          "railways": [
+            "RhB"
+          ]
+        },
+        {
+          "kind": "CAR",
+          "name": "3er Set RhB Personenwagen BC 1506, BC 1507, BC (Wagen 2)",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 620,
+          "railways": [
+            "RhB"
+          ]
+        },
+        {
+          "kind": "CAR",
+          "name": "3er Set RhB Personenwagen BC 1506, BC 1507, BC (Wagen 3)",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 620,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3035991",
+      "article": "3035991",
+      "name": "Personenwagen B 4229 der Furka Bergstrecke, blau",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "Personenwagen B 4229 der Furka Bergstrecke, blau",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "DFB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3035992",
+      "article": "3035992",
+      "name": "Personenwagen B 4233 der Furka Bergstrecke, blau",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "Personenwagen B 4233 der Furka Bergstrecke, blau",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "DFB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3036750",
+      "article": "3036750",
+      "name": "RhB Personenwagen B2250 grün/beige",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB Personenwagen B2250 grün/beige",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3036751",
+      "article": "3036751",
+      "name": "RhB Personenwagen Set B2251, B 2252 grün/beige",
+      "setLengthMm": 1250,
+      "certainty": "ASSUMED",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB Personenwagen Set B2251, B 2252 grün/beige (Wagen 1)",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "RhB"
+          ]
+        },
+        {
+          "kind": "CAR",
+          "name": "RhB Personenwagen Set B2251, B 2252 grün/beige (Wagen 2)",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3036991",
+      "article": "3036991",
+      "name": "Personenwagen B 4229 der Furka Bergstrecke, rot",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "Personenwagen B 4229 der Furka Bergstrecke, rot",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "DFB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3036992",
+      "article": "3036992",
+      "name": "Personenwagen B 4233 der Furka Bergstrecke, rot",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "Personenwagen B 4233 der Furka Bergstrecke, rot",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "DFB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3036995",
+      "article": "3036995",
+      "name": "FO Personenwagen-Set AB 4125, B 4227, rot",
+      "setLengthMm": 1250,
+      "certainty": "ASSUMED",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "FO Personenwagen-Set AB 4125, B 4227, rot (Wagen 1)",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "FO"
+          ]
+        },
+        {
+          "kind": "CAR",
+          "name": "FO Personenwagen-Set AB 4125, B 4227, rot (Wagen 2)",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "FO"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3040700",
+      "article": "3040700",
+      "name": "DR Wappenwagen Nummer 1 und DR",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "DR Wappenwagen Nummer 1 und DR",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 530,
+          "railways": [
+            "DR"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3040702",
+      "article": "3040702",
+      "name": "DR Wagen Nr 5 900-455 (T) (als Erw. zu",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "DR Wagen Nr 5 900-455 (T) (als Erw. zu",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 530,
+          "railways": [
+            "DR"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3046000",
+      "article": "3046000",
+      "name": "HSB Schienencabrio 99-03-90",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Schienencabrio 99-03-90",
+          "category": "OPEN",
+          "traction": "NONE",
+          "lengthMm": 495,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3048001",
+      "article": "3048001",
+      "name": "offener Güterwagen HSB mit Bühne DR 99-03-69",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "offener Güterwagen HSB mit Bühne DR 99-03-69",
+          "category": "OPEN",
+          "traction": "NONE",
+          "lengthMm": 495,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3135720",
+      "article": "3135720",
+      "name": "RhB Personenwagen A 1104 , incl. Toilettenabteil",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB Personenwagen A 1104 , incl. Toilettenabteil",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 620,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3230720",
+      "article": "3230720",
+      "name": "HSB Personenwagen 6 Fenster 900-521",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen 6 Fenster 900-521",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 530,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3230721",
+      "article": "3230721",
+      "name": "HSB Personenwagen 6 Fenster 900-478",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen 6 Fenster 900-478",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 530,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3230722",
+      "article": "3230722",
+      "name": "HSB Personenwagen 6 Fenster 900-486",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen 6 Fenster 900-486",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 530,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3230723",
+      "article": "3230723",
+      "name": "HSB Personenwagen 6 Fenster 900-441",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen 6 Fenster 900-441",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 530,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3230770",
+      "article": "3230770",
+      "name": "HSB Personenwagen, 7 Fenster, 900-472",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen, 7 Fenster, 900-472",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 600,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3230771",
+      "article": "3230771",
+      "name": "HSB Personenwagen, 7 Fenster, 900-475",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen, 7 Fenster, 900-475",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 600,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3230776",
+      "article": "3230776",
+      "name": "HSB Personenwagen 900-473, Schierker Feuerstein",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen 900-473, Schierker Feuerstein",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 600,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3335010",
+      "article": "3335010",
+      "name": "RhB Personenwagen EW III A 1271",
+      "setLengthMm": 2196,
+      "certainty": "ASSUMED",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB EW III Wagen 1",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        },
+        {
+          "kind": "CAR",
+          "name": "RhB EW III Wagen 2",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        },
+        {
+          "kind": "CAR",
+          "name": "RhB EW III Wagen 3",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3335012",
+      "article": "3335012",
+      "name": "RhB Personenwagen EW III A 1272",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB Personenwagen EW III A 1272",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3335014",
+      "article": "3335014",
+      "name": "RhB Personenwagen EW III B 2461",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB Personenwagen EW III B 2461",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3335016",
+      "article": "3335016",
+      "name": "RhB Personenwagen EW III B 2462",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB Personenwagen EW III B 2462",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3335018",
+      "article": "3335018",
+      "name": "RhB Personenwagen EW III B 2463",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB Personenwagen EW III B 2463",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3335020",
+      "article": "3335020",
+      "name": "RhB Personenwagen EW III B 2464",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB Personenwagen EW III B 2464",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3335030",
+      "article": "3335030",
+      "name": "RhB Personenwagen Set EW III A 1271 /B 2463 /B",
+      "setLengthMm": 2196,
+      "certainty": "ASSUMED",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB EW III Wagen 1",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        },
+        {
+          "kind": "CAR",
+          "name": "RhB EW III Wagen 2",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        },
+        {
+          "kind": "CAR",
+          "name": "RhB EW III Wagen 3",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3335032",
+      "article": "3335032",
+      "name": "RhB Personenwagen Set EW III A 1272 /B 2461 /B",
+      "setLengthMm": 2196,
+      "certainty": "ASSUMED",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "RhB EW III Wagen 1",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        },
+        {
+          "kind": "CAR",
+          "name": "RhB EW III Wagen 2",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        },
+        {
+          "kind": "CAR",
+          "name": "RhB EW III Wagen 3",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 732,
+          "railways": [
+            "RhB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530742",
+      "article": "3530742",
+      "name": "HSB Personenwagen 900-439 \"Halberstädter",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen 900-439 \"Halberstädter",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 600,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530743",
+      "article": "3530743",
+      "name": "HSB Personenwagen 900-439 \"Kristalltherme",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen 900-439 \"Kristalltherme",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 600,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530744",
+      "article": "3530744",
+      "name": "HSB Personenwagen 900-437 \"Tropfsteinhöhlen",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen 900-437 \"Tropfsteinhöhlen",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 600,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530747",
+      "article": "3530747",
+      "name": "HSB Personenwagen 7 Fenster 900-439",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen 7 Fenster 900-439",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 600,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530748",
+      "article": "3530748",
+      "name": "HSB Personenwagen 900-439 \"Nordhäuser",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen 900-439 \"Nordhäuser",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 600,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530753",
+      "article": "3530753",
+      "name": "HSB Personenwagen 900-434, \"Harzdrenalin 2019\"",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen 900-434, \"Harzdrenalin 2019\"",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 600,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530754",
+      "article": "3530754",
+      "name": "HSB Personenwagen 900-437 \"Harzer Kräuterhexe\"",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen 900-437 \"Harzer Kräuterhexe\"",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 600,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530761",
+      "article": "3530761",
+      "name": "HSB Personenwagen , 900-498 \"Buffet\"",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen , 900-498 \"Buffet\"",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 620,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530766",
+      "article": "3530766",
+      "name": "HSB Cafewagen 900-493",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Cafewagen 900-493",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 625,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530790",
+      "article": "3530790",
+      "name": "HSB Packwagen, 902-304",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Packwagen, 902-304",
+          "category": "BAGGAGE",
+          "traction": "NONE",
+          "lengthMm": 530,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530791",
+      "article": "3530791",
+      "name": "HSB Packwagen, 902-307",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Packwagen, 902-307",
+          "category": "BAGGAGE",
+          "traction": "NONE",
+          "lengthMm": 530,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530792",
+      "article": "3530792",
+      "name": "HSB Packwagen 902-309",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Packwagen 902-309",
+          "category": "BAGGAGE",
+          "traction": "NONE",
+          "lengthMm": 530,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530795",
+      "article": "3530795",
+      "name": "HSB Packwagen, 902-308",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Packwagen, 902-308",
+          "category": "BAGGAGE",
+          "traction": "NONE",
+          "lengthMm": 530,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530796",
+      "article": "3530796",
+      "name": "HSB Packwagen, 904-161",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Packwagen, 904-161",
+          "category": "BAGGAGE",
+          "traction": "NONE",
+          "lengthMm": 450,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530797",
+      "article": "3530797",
+      "name": "HSB Packwagen, 904-162",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Packwagen, 904-162",
+          "category": "BAGGAGE",
+          "traction": "NONE",
+          "lengthMm": 450,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530842",
+      "article": "3530842",
+      "name": "HSB Personenwagen, 7 Fenster 900-435",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen, 7 Fenster 900-435",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 600,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3530846",
+      "article": "3530846",
+      "name": "HSB Personenwagen, 7 Fenster 900-439",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Personenwagen, 7 Fenster 900-439",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 600,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3630720",
+      "article": "3630720",
+      "name": "Wagen 5 - 900-455",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "Wagen 5 - 900-455",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 530
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3630721",
+      "article": "3630721",
+      "name": "HSB Salon Personenwagen 900-457",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Salon Personenwagen 900-457",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 530,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3630722",
+      "article": "3630722",
+      "name": "HSB Wagen 10 - 900-461",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "HSB Wagen 10 - 900-461",
+          "category": "PASSENGER",
+          "traction": "NONE",
+          "lengthMm": 530,
+          "railways": [
+            "HSB"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3630790",
+      "article": "3630790",
+      "name": "Packwagen DR rot/beige",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "Packwagen DR rot/beige",
+          "category": "BAGGAGE",
+          "traction": "NONE",
+          "lengthMm": 530,
+          "railways": [
+            "DR"
+          ]
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    },
+    {
+      "id": "g-train-line-45:3630795",
+      "article": "3630795",
+      "name": "Bahnbetriebswagen Reinigungswagen",
+      "units": [
+        {
+          "kind": "CAR",
+          "name": "Bahnbetriebswagen Reinigungswagen",
+          "category": "MAINTENANCE",
+          "traction": "NONE",
+          "lengthMm": 530
+        }
+      ],
+      "productUrl": "https://www.train-line45.de/",
+      "src": "tl45-archiv-2026-12-28"
+    }
+  ]
+}

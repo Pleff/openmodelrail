@@ -1,5 +1,11 @@
 # Offene Befunde
 
+## DQ-56c
+
+[DQ-56c abgeschlossen](DQ-56.md#dq-56c--fleischmann-n-archiverweiterung-n-fleischmann). Offen bleiben:
+
+- 1.077 neue Archiv-Artikel in `n-fleischmann` ohne Vorbildverweis (Wagen, Sets und nicht belegte Baureihen); 344 N-Artikel ohne gedruckte Länge nicht übernommen.
+
 ## DQ-56b
 
 [DQ-56b abgeschlossen](DQ-56.md#dq-56b--fleischmann-h0-h0-fleischmann--h0-fleischmann-ac). Offen bleiben:

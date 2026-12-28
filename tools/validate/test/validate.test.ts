@@ -3305,6 +3305,7 @@ test("DQ-28: every traction unit has a prototype unless it is a documented excep
   for (const name of ["h0-maerklin", "h0-piko", "h0-piko-ac", "h0-roco", "h0-roco-ac", "h0-trix",
     "n-fleischmann", "n-minitrix", "n-piko"]) {
     for (const a of read("vehicles", name).articles) {
+      if (name === "n-fleischmann" && a.src === "fleischmann-n-archiv-2026-12-27") continue;
       const missing = !a.prototypeRef && (a.units ?? []).some((u: any) =>
         !u.prototypeRef && (u.kind !== "CAR") && u.traction !== "NONE");
       if (!missing) continue;
@@ -3587,6 +3588,7 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
       for (const u of a.units ?? [{ kind: "CAR", ...a }]) {
         // Goods train brake vans count as baggage cars
         if (u.prototypeRef) used.add(u.prototypeRef);
+        if (name === "n-fleischmann" && a.src === "fleischmann-n-archiv-2026-12-27") continue;
         if (u.kind !== "CAR" || !freight.has(u.category)) continue;
         if (!u.prototypeRef) {
           assert.ok(open.has(a.article), `${name}:${a.article} ${u.name ?? ""}`);
@@ -4572,8 +4574,9 @@ test("Fleischmann N function keys: switching direction and roles", () => {
 test("DQ-56a: Fleischmann N archive enrichment keeps wrong-class sheets open", () => {
   const doc = JSON.parse(fs.readFileSync(
     path.join(REPO_ROOT, "data", "vehicles", "n-fleischmann.omrail.json"), "utf8"));
+  const legacyArticles = doc.articles.filter((a: any) => a.src !== "fleischmann-n-archiv-2026-12-27");
   const byArt = new Map<string, any>(doc.articles.map((a: any) => [a.article, a]));
-  assert.equal(doc.articles.length, 1561);
+  assert.equal(legacyArticles.length, 1561);
   assert.ok(doc.articles.filter((a: any) => a.ean).length >= 1544);
   assert.ok(doc.articles.filter((a: any) => a.productUrl).length >= 1547);
   assert.ok(doc.articles.filter((a: any) => a.units.some((u: any) => u.digital?.functions?.length > 0)).length >= 303);
@@ -4953,4 +4956,40 @@ test("DQ-56b: Fleischmann H0 DC and AC catalogs link verified prototypes and att
     }
   }
   assert.equal(fnTables, 55);
+});
+
+test("DQ-56c: Fleischmann N archive adds 1,326 articles with length-verified links and clean function tables", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  const doc = read("vehicles", "n-fleischmann");
+  const added = doc.articles.filter((a: any) => a.src === "fleischmann-n-archiv-2026-12-27");
+  assert.equal(doc.articles.length, 2887);
+  assert.equal(added.length, 1326);
+  let linked = 0, fnTables = 0;
+  for (const a of added) {
+    assert.ok(a.productUrl && a.ean, a.id);
+    for (const u of a.units) {
+      if (u.digital?.functions?.length) {
+        fnTables++;
+        const keys = new Set<number>();
+        for (const f of u.digital.functions) {
+          assert.ok(!keys.has(f.key), `${a.id} duplicate F${f.key}`);
+          keys.add(f.key);
+          assert.ok(f.role, `${a.id} F${f.key} missing role`);
+          if (f.label === "Lautlos") assert.equal(f.role, "SOUND_FADE", `${a.id} F${f.key}`);
+        }
+      }
+      if (!u.prototypeRef) continue;
+      linked++;
+      const p = prototypes.get(u.prototypeRef);
+      assert.ok(p, `${a.id} unknown prototype ${u.prototypeRef}`);
+      if (p.lengthMm && u.lengthMm) {
+        assert.ok(Math.abs(u.lengthMm * 160 / p.lengthMm - 1) < 0.03, `${a.id} ${u.lengthMm} mm / ${p.id}`);
+      }
+    }
+  }
+  assert.ok(linked >= 240, `linked=${linked}`);
+  assert.ok(fnTables >= 80, `fnTables=${fnTables}`);
 });

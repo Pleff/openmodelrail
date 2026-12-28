@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 28.12.2026
 
+**[DQ-56c](DQ-56.md#dq-56c--fleischmann-n-archiverweiterung-n-fleischmann) abgeschlossen.** `n-fleischmann` um 1.326 neue Archiv-Artikel erweitert (`2.887` gesamt; `1.561` Bestandsartikel unverändert, `249` verknüpft `< 3 %`, `82` Funktionstabellen, `1.326/1.326` EAN & `productUrl`, `344` ohne Länge ausgelassen).
+
 **[DQ-56b](DQ-56.md#dq-56b--fleischmann-h0-h0-fleischmann--h0-fleischmann-ac) abgeschlossen.** Fleischmann H0 aufgenommen (`h0-fleischmann`: 785 Artikel DC, 137 verknüpft, 38 Funktionstabellen; `h0-fleischmann-ac`: 41 Artikel AC, 34 verknüpft, 17 Funktionstabellen; 232 ohne Länge ausgelassen); sechs neue Vorbilder angelegt (`br-43`, `pr-s-6`, `pr-p-6`, `pr-t-10`, `bay-d-vi`, `br-407`).
 
 **[DQ-58b](DQ-58.md#dq-58b--busch-h0f-tt--train-line-45-spur-g) abgeschlossen.** Busch (`h0f-busch`: 55 Artikel, 5 verknüpft; `tt-busch`: 36 Artikel, 28 verknüpft) und Train Line 45 (`g-train-line-45`: 81 Artikel, 16 verknüpft, 14 ZIMO-Funktionstabellen) aufgenommen; sieben neue Vorbilder angelegt (`lkm-ns-2f`, `bba-b-360`, `nwe-99-590`, `nwe-99-610`, `ghe-t1`, `rhb-gmf-4-4`, `rhb-tmf-2-2`).

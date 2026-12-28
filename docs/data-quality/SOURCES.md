@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-56c · 28.12.2026
+
+Abgeschlossenes Herstellerarchiv `Fleischmann_2026-12-27` (1.326 weitere Spur-N-Artikeldatenblätter mit gedruckter LüP und 82 geparste Funktionsblätter, Quelle `fleischmann-n-archiv-2026-12-27`).
+
 ## DQ-56b · 28.12.2026
 
 Abgeschlossenes Herstellerarchiv `Fleischmann_2026-12-27` (1.058 Artikeldatenblätter und 101 Funktionsblätter Spur H0, abgerufen am 27./28.12.2026). Sechs neue Vorbilder aus Artikeln der deutschen Wikipedia in fester Version ([Tabelle](DQ-56.md#neue-vorbilder-6)).

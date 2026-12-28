@@ -5134,3 +5134,21 @@ test("DQ-61b: Gattung-aware freight and passenger wagon linking keeps <3% length
     assert.ok(linked >= minLinked, `${name}: linked=${linked} < ${minLinked}`);
   }
 });
+
+test("DQ-62a: Wikipedia-sourced prototypes carry verified wikidataId values", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  let withWd = 0;
+  for (const p of prototypes.values()) {
+    if (!p.wikidataId) continue;
+    assert.match(p.wikidataId, /^Q[1-9][0-9]*$/, p.id);
+    withWd++;
+  }
+  assert.ok(withWd >= 1000, `withWd=${withWd}`);
+  assert.equal(prototypes.get("ch-at-rail:ae-6-6")?.wikidataId, "Q301942");
+  assert.equal(prototypes.get("de-rail:br-01")?.wikidataId, "Q678415");
+  assert.equal(prototypes.get("de-rail:voith-gravita-10-bb")?.wikidataId, "Q2530530");
+  assert.equal(prototypes.get("de-rail:br-252")?.wikidataId, "Q881351");
+});

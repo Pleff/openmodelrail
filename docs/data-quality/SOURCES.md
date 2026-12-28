@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-62a · 28.12.2026
+
+Abruf von `570` eindeutigen Wikipedia-Revisionen (`oldid`) über die MediaWiki-API (`ppprop=wikibase_item`) in 12 Sprachversionen (`de`, `fr`, `nl`, `en`, `pl`, `cs`, `sv`, `it`, `es`, `bg`, `ru`, `zh`) → `1.024 / 1.310` Vorbilder mit verifizierter `wikidataId`.
+
 ## DQ-61 · 28.12.2026
 
 Nachverknüpfung von `+1.156` Artikeln aus DQ-56b/c, DQ-59 und DQ-60 gegen die bestehenden `1.310` Vorbilder. Neu belegte Vorbildlängen: `freight-cars:ddm-915` (`26.400 mm`, Modellbau-Wiki) sowie `passenger-cars:dbza-751` und `passenger-cars:dabza-756` (`26.800 mm`, deutsche-reisezugwagen.de).

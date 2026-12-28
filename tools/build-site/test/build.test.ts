@@ -49,6 +49,31 @@ test("DQ-51: small vehicles without a documented height keep small proportions",
   }
 });
 
+test("prototype view preserves explicit prototype livery even when railways include Cargo or Railion", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const ae66 = prototypes.find(p => p.id === "ch-at-rail:ae-6-6");
+  assert.ok(ae66, "ch-at-rail:ae-6-6");
+  const pure = resolveVehicleVisual({ prototype: ae66 });
+  assert.equal(pure.livery.body, "#264935");
+  assert.equal(pure.livery.label, "SBB Tannengrün");
+  assert.equal(pure.hasInferredLivery, false);
+
+  const cargoModel = resolveVehicleVisual({
+    prototype: ae66,
+    unit: { railways: ["SBB Cargo"] },
+    article: { name: "Ae 6/6 SBB Cargo" },
+  });
+  assert.equal(cargoModel.livery.body, "#bc2025");
+  assert.equal(cargoModel.hasInferredLivery, true);
+
+  for (const p of prototypes) {
+    if (!p.livery?.body) continue;
+    const visual = resolveVehicleVisual({ prototype: p });
+    assert.equal(visual.livery.body, p.livery.body, p.id);
+    assert.equal(visual.hasInferredLivery, false, p.id);
+  }
+});
+
 test("reviewed variants retain their specific visuals in the portal", () => {
   const prototypes = catalogs("prototypes")
     .filter(c => ["de-rail", "ch-at-rail"].includes(c.id))

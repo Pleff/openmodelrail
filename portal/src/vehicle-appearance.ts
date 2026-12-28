@@ -405,7 +405,9 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
   const category = (unit?.category ?? article?.category ?? proto?.category ?? "").toUpperCase();
   const traction = (unit?.traction ?? proto?.traction ?? "NONE").toUpperCase();
   const name = `${unit?.name ?? ""} ${article?.name ?? ""}`.trim();
-  const railway = (unit?.railways ?? article?.railways ?? proto?.railways ?? []).join(" ");
+  const hasModelContext = Boolean(unit || article);
+  const modelRailway = (unit?.railways ?? article?.railways ?? []).join(" ");
+  const railway = hasModelContext ? modelRailway : (proto?.railways ?? []).join(" ");
   const scaleRatio = input.scaleRatio ?? 160;
 
   const freightSubtype = inferFreightSubtype(category, name);
@@ -435,7 +437,10 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
 
   const protoLivery = proto?.livery;
   const explicitLivery = unit?.livery ?? article?.livery;
-  const inferredLivery = !explicitLivery ? inferLiveryFromMetadata(name, railway, isSteam) : null;
+  const inferredLivery =
+    !explicitLivery && (hasModelContext || !protoLivery)
+      ? inferLiveryFromMetadata(name, hasModelContext ? modelRailway : railway, isSteam)
+      : null;
   const fallbackCategoryKey = isSteam
     ? "STEAM"
     : isElectric

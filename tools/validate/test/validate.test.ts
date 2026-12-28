@@ -3833,7 +3833,7 @@ test("DQ-39: N scale freight wagons keep the facts that were checked by hand", (
   }
   assert.deepEqual([...off].filter(n => !seen.has(n)), []);
   // Types without a documented length have none, instead of the length of a model
-  for (const id of ["kkt-57", "es-045", "gllmghs-37", "ibblps-8256", "ddm-915", "dampfschneeschleuder-henschel"]) {
+  for (const id of ["kkt-57", "es-045", "gllmghs-37", "ibblps-8256", "dampfschneeschleuder-henschel"]) {
     assert.equal(prototypes.get("freight-cars:" + id).lengthMm, undefined, id);
   }
 });
@@ -3942,7 +3942,7 @@ test("DQ-41: Minitrix coach sets list every car with its own type", () => {
     assert.ok(u.includes("passenger-cars:eurofima-1kl") && !u.includes("passenger-cars:bvmz-185"), a.id);
   }
   // The source gives 26.8 m for other double-deck cars, 24.7 m for the second class EW II only
-  for (const id of ["dbza-751", "dabza-756", "dbpza-780", "dbpza-682", "dapza-687", "ew-ii-ab"])
+  for (const id of ["dbpza-780", "dbpza-682", "dapza-687", "ew-ii-ab"])
     assert.equal(prototypes.get("passenger-cars:" + id).lengthMm, undefined, id);
   // 781 has high entrances, 780 low ones
   assert.ok(!prototypes.get("passenger-cars:dbpza-780").aliases.includes("DBpza 781"));
@@ -5091,6 +5091,39 @@ test("DQ-61a: alias-aware locomotive and railcar linking across new catalogs kee
       for (const u of a.units) {
         if (!u.prototypeRef) continue;
         linked++;
+        const p = prototypes.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+        if (p.lengthMm && u.lengthMm) {
+          assert.ok(Math.abs(u.lengthMm * denom / p.lengthMm - 1) < 0.03, `${a.id} ${u.lengthMm} / ${p.id}`);
+        }
+      }
+    }
+    assert.ok(linked >= minLinked, `${name}: linked=${linked} < ${minLinked}`);
+  }
+});
+
+test("DQ-61b: Gattung-aware freight and passenger wagon linking keeps <3% length tolerance", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  assert.equal(prototypes.get("freight-cars:ddm-915")?.lengthMm, 26400);
+  assert.equal(prototypes.get("passenger-cars:dbza-751")?.lengthMm, 26800);
+  assert.equal(prototypes.get("passenger-cars:dabza-756")?.lengthMm, 26800);
+  const targets: [string, number, number][] = [
+    ["tt-tillig", 120, 950],
+    ["h0-tillig", 87, 150],
+    ["h0-fleischmann", 87, 180],
+    ["n-fleischmann", 160, 1850],
+  ];
+  for (const [name, denom, minLinked] of targets) {
+    const doc = read("vehicles", name);
+    let linked = 0;
+    for (const a of doc.articles) {
+      for (const u of a.units) {
+        if (!u.prototypeRef) continue;
+        linked++;
+        if (name === "n-fleischmann" && a.src !== "fleischmann-n-archiv-2026-12-27") continue;
         const p = prototypes.get(u.prototypeRef);
         assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
         if (p.lengthMm && u.lengthMm) {

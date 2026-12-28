@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-61 · 28.12.2026
+
+Nachverknüpfung von `+1.156` Artikeln aus DQ-56b/c, DQ-59 und DQ-60 gegen die bestehenden `1.310` Vorbilder. Neu belegte Vorbildlängen: `freight-cars:ddm-915` (`26.400 mm`, Modellbau-Wiki) sowie `passenger-cars:dbza-751` und `passenger-cars:dabza-756` (`26.800 mm`, deutsche-reisezugwagen.de).
+
 ## DQ-60 · 28.12.2026
 
 Abgeschlossenes Herstellerarchiv `TILLIG_2026-12-28` (4.337 Artikel mit gedruckter LüP in `tt-tillig`, `h0-tillig`, `h0m-tillig`, `h0e-tillig`). Fünf neue Vorbilder aus der deutschen Wikipedia in fester Version ([Tabelle](DQ-60.md#neue-vorbilder-5)).

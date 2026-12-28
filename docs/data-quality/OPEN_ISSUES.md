@@ -1,5 +1,12 @@
 # Offene Befunde
 
+## DQ-61
+
+[DQ-61 abgeschlossen](DQ-61.md). Offen bleiben:
+
+- `5.987` Artikel im Gesamtbestand ohne Vorbildverweis (überwiegend Wagen ohne explizite UIC-/DR-/DB-Gattungsangabe auf dem Datenblatt, unzerlegte Mehrteil-Sets sowie die 25 verkürzten Pullman-Spur-G-Modelle).
+- Für `ddm-915`, `dbza-751` und `dabza-756` wurden die belegten LüP-Werte (`26.400 mm` / `26.800 mm`) ergänzt; eine zweite unabhängige Quelle bleibt sinnvoll.
+
 ## DQ-60
 
 [DQ-60 abgeschlossen](DQ-60.md). Offen bleiben:

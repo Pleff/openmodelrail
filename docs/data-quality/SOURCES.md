@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-67 · 29.12.2026
+
+Abgeschlossenes Herstellerarchiv `KM1_2026-12-28` (`2.003` PDF-Datenblätter → `1.729` Artikel mit gedruckter LüP in `1-km1` und `0-km1`, `589` `manualUrl`s). `Freudenreich_2026-12-28` (`Freudenreich_Liste_08_2026.pdf_62ecc48.pdf`, 8 Seiten, `0` Fahrzeug-LüP) geprüft und dokumentiert übersprungen.
+
 ## DQ-66 · 29.12.2026
 
 Abgeschlossenes Herstellerarchiv `LGB_2026-12-28` (`986` PDF-Datenblätter → `828` Artikel mit gedruckter LüP in `g-lgb`, `386` `manualUrl`s). `railway:wpyr` (White Pass and Yukon Route) in `data/railways/railways.omrail.json` ergänzt (`536` Einträge).

@@ -5355,3 +5355,39 @@ test("DQ-66: LGB Spur G catalog validates with <3% tolerance and clean decoder/f
   const rw = read("railways", "railways");
   assert.ok(rw.railways.some((r: any) => r.id === "railway:wpyr"), "missing railway:wpyr");
 });
+
+test("DQ-67: KM1 Spur 1/0 catalogs validate with <3% tolerance, clean scale routing, and car classification", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const protos = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  const specs: [string, RegExp, number, number, number][] = [
+    ["1-km1", /^1 – /, 32, 1450, 600],
+    ["0-km1", /^0 – /, 45, 230, 50],
+  ];
+  for (const [cid, nameRe, denom, minTotal, minLinked] of specs) {
+    const doc = read("vehicles", cid);
+    assert.match(doc.name, nameRe);
+    assert.ok(doc.articles.length >= minTotal, `${cid}: ${doc.articles.length}`);
+    let linked = 0;
+    for (const a of doc.articles) {
+      if (cid === "0-km1") {
+        assert.ok(!a.name.includes("|1:32|"), `${a.id}: misfiled |1:32| article in 0-km1`);
+      }
+      for (const u of a.units ?? []) {
+        if (/talbot t 3|sdgmns|sdgms/i.test(a.name)) {
+          assert.equal(u.kind, "CAR", `${a.id}: pocket wagon must be CAR`);
+          assert.equal(u.category, "FLAT", `${a.id}: pocket wagon must be FLAT`);
+        }
+        if (!u.prototypeRef) continue;
+        linked++;
+        const p = protos.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+        if (p.lengthMm && u.lengthMm) {
+          assert.ok(Math.abs((u.lengthMm * denom) / p.lengthMm - 1) < 0.03, `${a.id} ${u.lengthMm} / ${p.id}`);
+        }
+      }
+    }
+    assert.ok(linked >= minLinked, `${cid}: linked=${linked} < ${minLinked}`);
+  }
+});

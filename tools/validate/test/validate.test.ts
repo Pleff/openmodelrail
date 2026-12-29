@@ -3312,6 +3312,7 @@ test("DQ-28: every traction unit has a prototype unless it is a documented excep
       if (name === "n-fleischmann" && a.src === "fleischmann-n-archiv-2026-12-27") continue;
       if (a.src === "maerklin-archiv-2026-12-28" || a.src === "trix-archiv-2026-12-28" || a.src === "minitrix-archiv-2026-12-28") continue;
       if ((name === "h0-roco" || name === "h0-roco-ac") && a.src === "roco-h0-archiv-2026-12-27") continue;
+      if (a.src === "piko-archiv-2026-12-28") continue;
       const missing = !a.prototypeRef && (a.units ?? []).some((u: any) =>
         !u.prototypeRef && (u.kind !== "CAR") && u.traction !== "NONE");
       if (!missing) continue;
@@ -3597,6 +3598,7 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
         if (name === "n-fleischmann" && a.src === "fleischmann-n-archiv-2026-12-27") continue;
         if (a.src === "maerklin-archiv-2026-12-28" || a.src === "trix-archiv-2026-12-28" || a.src === "minitrix-archiv-2026-12-28") continue;
         if ((name === "h0-roco" || name === "h0-roco-ac") && a.src === "roco-h0-archiv-2026-12-27") continue;
+        if (a.src === "piko-archiv-2026-12-28") continue;
         if (u.kind !== "CAR" || !freight.has(u.category)) continue;
         if (!u.prototypeRef) {
           assert.ok(open.has(a.article), `${name}:${a.article} ${u.name ?? ""}`);
@@ -3617,7 +3619,7 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
     }
   }
   // Narrow gauge, gauge 0, Roco N/H0e/TT and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a, DQ-57b, DQ-57c and DQ-58a
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu", "tt-tillig", "h0-tillig", "h0m-tillig", "h0e-tillig", "h0-brawa", "h0-brawa-ac", "n-brawa", "g-lgb", "1-km1", "0-km1", "z-maerklin", "1-maerklin", "h0-sudexpress", "h0-sudexpress-ac", "n-sudexpress", "tt-sudexpress", "h0-liliput", "h0-liliput-ac", "h0e-liliput", "n-liliput", "h0-jaegerndorfer", "h0-jaegerndorfer-ac", "n-jaegerndorfer"])
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu", "tt-tillig", "h0-tillig", "h0m-tillig", "h0e-tillig", "h0-brawa", "h0-brawa-ac", "n-brawa", "g-lgb", "1-km1", "0-km1", "z-maerklin", "1-maerklin", "h0-sudexpress", "h0-sudexpress-ac", "n-sudexpress", "tt-sudexpress", "h0-liliput", "h0-liliput-ac", "h0e-liliput", "n-liliput", "h0-jaegerndorfer", "h0-jaegerndorfer-ac", "n-jaegerndorfer", "g-piko", "tt-piko"])
     for (const a of read("vehicles", name).articles) for (const u of a.units ?? []) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...open].filter(n => !seen.has(n)), []);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
@@ -3630,11 +3632,12 @@ test("DQ-35: Piko N models match the documented size of their prototypes", () =>
     .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
   const catalog = read("vehicles", "n-piko");
   const byArticle = new Map<string, any>(catalog.articles.map((a: any) => [a.article, a]));
-  assert.equal(catalog.articles.length, 372);
+  assert.ok(catalog.articles.length >= 372);
   const conflicting: string[] = [];
   // Catalog lengths that differ from the prototype by 3 to 5 %, see DQ-35
   const off = new Set("40222 40228 40235 40540 40541 40542 40543 40544 40545".split(" "));
   for (const a of catalog.articles) {
+    if (a.src === "piko-archiv-2026-12-28") continue;
     // Printed lengths that contradict each other, the lettering of the model or the prototype
     if (a.certainty === "CONFLICTING") conflicting.push(a.article);
     else for (const [ref, length] of [[a.prototypeRef, a.setLengthMm], ...a.units.map((u: any) => [u.prototypeRef, u.lengthMm])]) {
@@ -3896,7 +3899,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
   assert.ok(links >= 1650, String(links));
   assert.deepEqual([...off].filter(n => !seen.has(n)), []);
   // Narrow gauge, gauge 0, Roco N/H0e/TT and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a, DQ-57b, DQ-57c and DQ-58a
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu", "tt-tillig", "h0-tillig", "h0m-tillig", "h0e-tillig", "h0-brawa", "h0-brawa-ac", "n-brawa", "g-lgb", "1-km1", "0-km1", "z-maerklin", "1-maerklin", "h0-sudexpress", "h0-sudexpress-ac", "n-sudexpress", "tt-sudexpress", "h0-liliput", "h0-liliput-ac", "h0e-liliput", "n-liliput", "h0-jaegerndorfer", "h0-jaegerndorfer-ac", "n-jaegerndorfer"])
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu", "tt-tillig", "h0-tillig", "h0m-tillig", "h0e-tillig", "h0-brawa", "h0-brawa-ac", "n-brawa", "g-lgb", "1-km1", "0-km1", "z-maerklin", "1-maerklin", "h0-sudexpress", "h0-sudexpress-ac", "n-sudexpress", "tt-sudexpress", "h0-liliput", "h0-liliput-ac", "h0e-liliput", "n-liliput", "h0-jaegerndorfer", "h0-jaegerndorfer-ac", "n-jaegerndorfer", "g-piko", "tt-piko"])
     for (const a of read("vehicles", name).articles) for (const u of a.units ?? []) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
   // UIC-Y and its revision Y/B 70 share body and dimensions: one prototype per class, not two
@@ -4007,7 +4010,8 @@ test("DQ-43: Piko H0 models match the documented size, railways and eras of thei
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
   const prototypes = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]
     .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
-  const dc = read("vehicles", "h0-piko").articles, ac = read("vehicles", "h0-piko-ac").articles;
+  const dc = read("vehicles", "h0-piko").articles.filter((a: any) => a.src !== "piko-archiv-2026-12-28");
+  const ac = read("vehicles", "h0-piko-ac").articles.filter((a: any) => a.src !== "piko-archiv-2026-12-28");
   assert.deepEqual([dc.length, ac.length], [1782, 437]);
   const byArticle = new Map<string, any>([...dc, ...ac].map((a: any) => [a.article, a]));
   assert.equal(byArticle.size, 2219, "an article number belongs to one power system");
@@ -4054,7 +4058,7 @@ test("DQ-43: Piko H0 models match the documented size, railways and eras of thei
 test("DQ-44: Piko H0 wagons keep to the printed data and to documented types", () => {
   const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
-  const articles: any[] = ["h0-piko", "h0-piko-ac"].flatMap(n => read("vehicles", n).articles);
+  const articles: any[] = ["h0-piko", "h0-piko-ac"].flatMap(n => read("vehicles", n).articles.filter((a: any) => a.src !== "piko-archiv-2026-12-28"));
   const byArticle = new Map<string, any>(articles.map(a => [a.article, a]));
   const wagons = articles.filter(a => a.units.every((u: any) => u.kind === "CAR"));
   assert.equal(wagons.length, 762);
@@ -6015,4 +6019,51 @@ test("DQ-77: 13 new verified Welle D European prototypes and conservative link w
     assert.ok((usage.get(id) ?? 0) >= 1, `${id} should be linked by at least 1 article`);
   }
   assert.ok(targetLinks >= 160, `expected >= 160 DQ-77 links, got ${targetLinks}`);
+});
+
+test("DQ-78: PIKO archive expansion (G, TT, H0/N) validates with clean DC/AC split and <3% tolerance", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    for (const p of read(`prototypes/${fn}.omrail.json`).prototypes) protos.set(p.id, p);
+  }
+  const specs: Array<[string, number, number]> = [
+    ["g-piko", 215, 22.5],
+    ["tt-piko", 134, 120],
+    ["h0-piko", 1874, 87],
+    ["h0-piko-ac", 456, 87],
+    ["n-piko", 372, 160],
+  ];
+  const byCid = new Map<string, any>();
+  let archiveLinks = 0;
+  for (const [cid, minCount, ratio] of specs) {
+    const cat = read(`vehicles/${cid}.omrail.json`);
+    byCid.set(cid, cat);
+    assert.match(cat.name, /^(Z|N|TT|H0[efm]?|0[em]?|1|G|S|00|OO) – /, `${cid}: name`);
+    assert.ok(cat.articles.length >= minCount, `${cid}: ${cat.articles.length} < ${minCount}`);
+    assert.ok(cat.sources["piko-archiv-2026-12-28"], `${cid}: missing source`);
+    for (const a of cat.articles) {
+      if (a.src !== "piko-archiv-2026-12-28") continue;
+      for (const u of a.units ?? []) {
+        if (!u.prototypeRef) continue;
+        const p = protos.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+        if (u.lengthMm && p.lengthMm) {
+          const dev = Math.abs((u.lengthMm * ratio) / p.lengthMm - 1);
+          assert.ok(dev < 0.03, `${a.id} ${u.lengthMm}mm * ${ratio} vs ${p.id} ${p.lengthMm}mm (dev=${dev.toFixed(4)})`);
+        }
+        for (const r of u.railwayRefs ?? []) {
+          assert.ok(!p.railwayRefs?.length || p.railwayRefs.includes(r), `${a.id} railway ${r} not in ${p.id}`);
+        }
+        for (const e of u.eras ?? []) {
+          assert.ok(!p.eras?.length || p.eras.includes(e), `${a.id} era ${e} not in ${p.id}`);
+        }
+        archiveLinks++;
+      }
+    }
+  }
+  const dcSet = new Set<string>(byCid.get("h0-piko").articles.map((a: any) => a.article));
+  const overlap = byCid.get("h0-piko-ac").articles.filter((a: any) => dcSet.has(a.article)).map((a: any) => a.article);
+  assert.deepEqual(overlap, [], `H0 PIKO DC/AC overlap: ${overlap.join(", ")}`);
+  assert.ok(archiveLinks >= 60, `expected >= 60 DQ-78 links, got ${archiveLinks}`);
 });

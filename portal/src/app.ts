@@ -361,6 +361,7 @@ interface PrototypeCatalogDoc {
 interface VehicleCatalogDoc {
   id: string;
   name: string;
+  makerRef?: string;
   scale?: string;
   scaleRatio?: number;
   sources: Record<string, SourceEntry>;
@@ -1187,6 +1188,7 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
     const scaleLabel = doc.gaugeDesignation ?? doc.scale;
     const baseRows = [
       kvRow("catalog", `${esc(doc.id)} (${esc(scaleLabel)}, ${esc(gaugeLabel)} mm)`, undefined, true, "track"),
+      ...(doc.makerRef ? [kvRow("makerRef", renderMakerBadge(doc.makerRef), "makerRef", false, "track")] : []),
       ...(item.multiGauge
         ? [kvRow("multiGauge", `${esc(item.multiGauge.gaugesMm.join(" / "))} mm (${esc(item.multiGauge.railConfig)})`, undefined, true, "track")]
         : []),
@@ -1611,6 +1613,7 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
         void showTrackDetail(target.catalogId, target.id);
       });
     });
+    wireMakerJumpButtons(pane);
   } catch (e) {
     setStatus((e as Error).message);
   }
@@ -1878,6 +1881,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     const specRows = isUnsplit
       ? [
           kvRow("name", valOrMuted(v.name), "name", false, "vehicle"),
+          ...(doc.makerRef ? [kvRow("makerRef", renderMakerBadge(doc.makerRef), "makerRef", false, "vehicle")] : []),
           kvRow("ean", valOrMuted(v.ean), "ean", true, "vehicle"),
           kvRow("family", valOrMuted(v.family), "family", true, "vehicle"),
           kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true, "vehicle"),
@@ -1891,6 +1895,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
         ].join("")
       : [
           kvRow("name", valOrMuted(v.name), "name", false, "vehicle"),
+          ...(doc.makerRef ? [kvRow("makerRef", renderMakerBadge(doc.makerRef), "makerRef", false, "vehicle")] : []),
           kvRow("ean", valOrMuted(v.ean), "ean", true, "vehicle"),
           kvRow("family", valOrMuted(v.family), "family", true, "vehicle"),
           kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true, "vehicle"),
@@ -2223,6 +2228,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       document.getElementById("btn-open-proto-catalog")?.addEventListener("click", () => jumpToPrototype(proto.id));
     }
     wireRailwayJumpButtons(pane);
+    wireMakerJumpButtons(pane);
   } catch (e) {
     setStatus((e as Error).message);
   }
@@ -4440,6 +4446,7 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
       });
     });
     wireRailwayJumpButtons(pane);
+    wireMakerJumpButtons(pane);
   } catch (e) {
     setStatus(`Fehler beim Laden des Vorbilds: ${(e as Error).message}`);
   }

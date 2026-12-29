@@ -1278,9 +1278,19 @@ test("DQ-69: api index, search index, and field descriptions expose canonical ma
 
   const fields = JSON.parse(fs.readFileSync(path.join(DIST, "data", "field-descriptions.json"), "utf8"));
   assert.ok(fields.manufacturer && fields.manufacturer.shortName && fields.manufacturer.nmraManufacturerId && fields.manufacturer.parentRef);
+  assert.ok(typeof fields.track.makerRef === "string" && fields.track.makerRef.length > 0);
+  assert.ok(typeof fields.vehicle.makerRef === "string" && fields.vehicle.makerRef.length > 0);
 
   const appSource = fs.readFileSync(path.join(REPO_ROOT, "portal", "src", "app.ts"), "utf8");
   assert.doesNotMatch(appSource, /valOrMuted\([^)]*renderMakerBadge\(/);
+  assert.ok(
+    appSource.includes('kvRow("makerRef", renderMakerBadge(doc.makerRef), "makerRef", false, "track")'),
+    "Track detail shows clickable makerRef link"
+  );
+  assert.ok(
+    appSource.includes('kvRow("makerRef", renderMakerBadge(doc.makerRef), "makerRef", false, "vehicle")'),
+    "Vehicle detail shows clickable makerRef link"
+  );
 });
 
 test("permalinks round-trip all entity types, slashes, aliases, and invalid hashes", () => {

@@ -114,7 +114,7 @@ function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "
   if (typeof trackRootProps?.id?.description === "string") {
     track.catalog = trackRootProps.id.description;
   }
-  for (const key of ["standard", "maxFlangeHeightMm", "flangewayWidthMm", "railCode", "railMaterial", "railShape", "buildHeightMm", "railHeightMm", "railHeadWidthMm", "railFootWidthMm", "ballast", "sleeper"]) {
+  for (const key of ["makerRef", "standard", "maxFlangeHeightMm", "flangewayWidthMm", "railCode", "railMaterial", "railShape", "buildHeightMm", "railHeightMm", "railHeadWidthMm", "railFootWidthMm", "ballast", "sleeper"]) {
     const prop = trackRootProps?.[key];
     if (!prop) continue;
     if (typeof prop.description === "string" && !track[key]) {
@@ -126,6 +126,10 @@ function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "
   }
 
   const vehicle: Record<string, string> = {};
+  const vehicleRootProps = vehicleSchema.properties as Record<string, JsonSchema> | undefined;
+  if (typeof vehicleRootProps?.makerRef?.description === "string") {
+    vehicle.makerRef = vehicleRootProps.makerRef.description;
+  }
   walk(getDef(vehicleSchema, "vehicleArticle"), vehicleSchema, vehicle, "", 0);
   walk(getDef(vehicleSchema, "vehicleUnit"), vehicleSchema, vehicle, "", 0);
 

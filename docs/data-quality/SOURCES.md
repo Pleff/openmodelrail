@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-68 · 29.12.2026
+
+Verknüpfungs-Offensive (`DQ-68a`/`b`/`c`): `19` verifizierte Vorbildlängen aus den zitierten Wikipedia-Revisionen bzw. Fachdatenbanken (`deutsche-reisezugwagen.de`, `parostroj.net`, `dm-toys.de`, `db58.de`, `rheinmodellbahn.de`, `eisenbahn-museumsfahrzeuge.de`, `berliner-eisenbahnfreunde.de`, `wp-dr-baureihe-v-100`, `wp-bayerische-gt-2-4-4`), `3` neue Güterwagen-Vorbilder (`fads-175`, `rmms-3960`, `g-02`) sowie `144` eindeutige Vorbildtreffer direkt aus den PDF-Beschreibungstexten der abgeschlossenen Herstellerarchive (`30/30` Stichprobe).
+
 ## DQ-67 · 29.12.2026
 
 Abgeschlossenes Herstellerarchiv `KM1_2026-12-28` (`2.003` PDF-Datenblätter → `1.729` Artikel mit gedruckter LüP in `1-km1` und `0-km1`, `589` `manualUrl`s). `Freudenreich_2026-12-28` (`Freudenreich_Liste_08_2026.pdf_62ecc48.pdf`, 8 Seiten, `0` Fahrzeug-LüP) geprüft und dokumentiert übersprungen.

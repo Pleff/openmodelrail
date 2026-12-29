@@ -5391,3 +5391,61 @@ test("DQ-67: KM1 Spur 1/0 catalogs validate with <3% tolerance, clean scale rout
     assert.ok(linked >= minLinked, `${cid}: linked=${linked} < ${minLinked}`);
   }
 });
+
+test("DQ-68: prototype lengths, new freight wagons, KM1 loco fixes, and PDF-mined links validate cleanly", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const protos = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  for (const [id, len] of [
+    ["freight-cars:fads-175", 11950],
+    ["freight-cars:rmms-3960", 12500],
+    ["freight-cars:g-02", 9600],
+    ["de-rail:gt-2x4-4", 17500],
+    ["de-rail:br-203-sri", 13940],
+    ["de-rail:br-112-dr", 13940],
+    ["de-rail:br-110-dr", 13940],
+    ["de-rail:br-114-dr", 13940],
+    ["passenger-cars:pw4ue-36", 21720],
+    ["freight-cars:uacs-4511", 14540],
+    ["freight-cars:omm-52", 10000],
+    ["freight-cars:gms-44", 10580],
+  ] as [string, number][]) {
+    assert.equal(protos.get(id)?.lengthMm, len, `${id} lengthMm`);
+  }
+  const km1 = new Map<string, any>(read("vehicles", "1-km1").articles.map((a: any) => [a.article, a]));
+  assert.equal(km1.get("100401").units[0].kind, "LOCO");
+  assert.equal(km1.get("100401").units[0].traction, "ELECTRIC");
+  assert.equal(km1.get("100401").units[0].prototypeRef, "de-rail:e-04");
+  assert.equal(km1.get("101601").units[0].kind, "LOCO");
+  assert.equal(km1.get("101601").units[0].traction, "ELECTRIC");
+  assert.equal(km1.get("101601").units[0].prototypeRef, "de-rail:e-16");
+
+  // Strict <3% tolerance on all archive catalogs touched by DQ-68
+  const archive: [string, number][] = [
+    ["1-km1", 32], ["0-km1", 45], ["tt-tillig", 120], ["h0-tillig", 87],
+    ["h0-brawa", 87], ["h0-brawa-ac", 87], ["n-brawa", 160], ["g-lgb", 22.5],
+    ["h0-fleischmann", 87], ["h0-fleischmann-ac", 87],
+  ];
+  for (const [cid, denom] of archive) {
+    for (const a of read("vehicles", cid).articles) {
+      for (const u of a.units ?? []) {
+        if (!u.prototypeRef) continue;
+        const p = protos.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+        if (p.lengthMm && u.lengthMm) {
+          assert.ok(Math.abs((u.lengthMm * denom) / p.lengthMm - 1) < 0.03, `${a.id} ${u.lengthMm} / ${p.id}`);
+        }
+      }
+    }
+  }
+  // Total linked articles across all 37 catalogs meets DQ-68 baseline
+  let totalLinked = 0;
+  for (const f of fs.readdirSync(path.join(REPO_ROOT, "data", "vehicles")).filter(x => x.endsWith(".omrail.json"))) {
+    const doc = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", "vehicles", f), "utf8"));
+    for (const a of doc.articles) {
+      if (a.prototypeRef || (a.units ?? []).some((u: any) => u.prototypeRef)) totalLinked++;
+    }
+  }
+  assert.ok(totalLinked >= 15450, `totalLinked=${totalLinked} < 15450`);
+});

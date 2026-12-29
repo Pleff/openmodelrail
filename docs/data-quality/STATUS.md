@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 29.12.2026
 
+**[DQ-68](DQ-68.md) abgeschlossen.** Verknüpfungs-Offensive über alle abgeschlossenen Herstellerarchive (`DQ-68a` `e58267f` `+441`, `DQ-68b` `61133eb` `+167`, `DQ-68c` PDF-Fließtext-Mining `+144` bei `30/30` Stichprobe): **`+752` neue Verknüpfungen** → **`15.452 / 23.309` Artikel verknüpft (`66,3 %`)**. `42` KM1-Loks korrigiert, `19` Vorbildlängen ergänzt, `3` neue Güterwagen-Vorbilder (`fads-175`, `rmms-3960`, `g-02`) angelegt → **`1.321` Vorbilder**.
+
 **[DQ-67](DQ-67.md) abgeschlossen (Welle B3).** KM1 Spur 1/0 aufgenommen (`1-km1`: `1.488` Artikel, `628` verknüpft; `0-km1`: `241` Artikel, `54` verknüpft → **`1.729` Artikel**, **`682` verknüpft**, `< 3 %`; falsch einsortierte `|1:32|`-Modelle in `1-km1` geroutet; `Talbot T 3`/`Sdgmns` als `CAR`/`FLAT` klassifiziert). `Freudenreich_2026-12-28` geprüft (`0` Fahrzeug-LüP → kein Katalog angelegt). Gesamtbestand: **`37` Fahrzeugkataloge / `23.309` Artikel**, **`1.318` Vorbilder (`1.029` mit `wikidataId`)**, **`536` Bahngesellschaften (`115` mit `wikidataId`)**.
 
 **[DQ-66](DQ-66.md) abgeschlossen (Welle B2).** LGB Spur G aufgenommen (`g-lgb`: `828` Artikel = `795` Einzel + `33` Sets, `40` verknüpft `< 3 %` inkl. `RhB Ge 2/4`, `Ge 4/6`, `G 4/5`; verkürzte Modelle bewusst offen; `railway:wpyr` ergänzt → `536` Bahngesellschaften).

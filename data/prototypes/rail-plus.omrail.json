@@ -1303,6 +1303,41 @@
       "kind": "DATABASE",
       "title": "Wikipedia: SNCF BB 16000 (oldid=256775471)",
       "url": "https://de.wikipedia.org/w/index.php?oldid=256775471"
+    },
+    "wp-stadler-euro-9000": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "DE-Wikipedia: Stadler Euro 9000",
+      "url": "https://de.wikipedia.org/w/index.php?title=Stadler_Euro_9000&oldid=272937131",
+      "date": "2026-12-29"
+    },
+    "wp-stadler-euro-6000": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "DE-Wikipedia: Stadler Euro 6000",
+      "url": "https://de.wikipedia.org/w/index.php?title=Stadler_Euro_6000&oldid=268053765",
+      "date": "2026-12-29"
+    },
+    "wp-vossloh-euro-4000": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "DE-Wikipedia: Vossloh Euro 4000",
+      "url": "https://de.wikipedia.org/w/index.php?title=Vossloh_Euro_4000&oldid=273434466",
+      "date": "2026-12-29"
+    },
+    "wp-cp-class-1400": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "EN-Wikipedia: CP Class 1400",
+      "url": "https://en.wikipedia.org/w/index.php?title=CP_Class_1400&oldid=1392175315",
+      "date": "2026-12-29"
+    },
+    "wp-stadler-kiss": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "DE-Wikipedia: Stadler KISS",
+      "url": "https://de.wikipedia.org/w/index.php?title=Stadler_KISS&oldid=272251781",
+      "date": "2026-12-29"
     }
   },
   "prototypes": [
@@ -11839,7 +11874,8 @@
           }
         ]
       },
-      "src": "modell-maerklin-38901"
+      "src": "modell-maerklin-38901",
+      "wikidataId": "Q110460783"
     },
     {
       "id": "rail-plus:mav-302",
@@ -30231,6 +30267,614 @@
       "src": "wp-sncf-bb-16000-dq75",
       "wikidataId": "Q837266",
       "note": "Jacquemin-Baureihe der SNCF für 25 kV~ (1958–1963), LüP 16.200 mm nach Wikipedia (oldid=256775471)."
+    },
+    {
+      "id": "rail-plus:euro6000",
+      "code": "euro6000",
+      "class": "Euro6000 / BR 256",
+      "aliases": [
+        "Stadler Euro6000",
+        "Stadler Euro 6000",
+        "Renfe 256"
+      ],
+      "name": "Stadler Euro6000 – sechsachsige Mehrsystem-Elektrolokomotive",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Co'Co'",
+      "lengthMm": 23020,
+      "vmaxKmh": 120,
+      "powerKw": 6170,
+      "weightTonnes": 120,
+      "builtFrom": 2019,
+      "eras": [
+        "VI"
+      ],
+      "wikidataId": "Q119003344",
+      "src": "wp-stadler-euro-6000",
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "wheels": [
+          {
+            "pos": 0.117,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.208,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.299,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.701,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.792,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.883,
+            "diameterMm": 1050
+          }
+        ],
+        "bogies": [
+          [
+            0.09,
+            0.33
+          ],
+          [
+            0.67,
+            0.91
+          ]
+        ],
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.22,
+            0.42
+          ],
+          [
+            0.5,
+            0.77
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#2e4a62",
+        "secondary": "#9aa5b1",
+        "roof": "#565a60",
+        "chassis": "#292d32",
+        "label": "Euro6000 / BR 256 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -10 h12",
+          "M144 20 l-10 -10 h12"
+        ],
+        "wheels": [
+          {
+            "cx": 31.06,
+            "r": 5
+          },
+          {
+            "cx": 47.44,
+            "r": 5
+          },
+          {
+            "cx": 63.82,
+            "r": 5
+          },
+          {
+            "cx": 136.18,
+            "r": 5
+          },
+          {
+            "cx": 152.56,
+            "r": 5
+          },
+          {
+            "cx": 168.94,
+            "r": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "rail-plus:euro4000",
+      "code": "euro4000",
+      "class": "Euro4000",
+      "aliases": [
+        "Vossloh Euro4000",
+        "Vossloh Euro 4000",
+        "Stadler Euro4000",
+        "Stadler Euro 4000"
+      ],
+      "name": "Vossloh / Stadler Euro4000 – sechsachsige dieselelektrische Lokomotive",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Co'Co'",
+      "lengthMm": 23020,
+      "vmaxKmh": 120,
+      "powerKw": 3178,
+      "weightTonnes": 123,
+      "builtFrom": 2006,
+      "builtTo": 2017,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "wikidataId": "Q1184937",
+      "src": "wp-vossloh-euro-4000",
+      "appearance": {
+        "bodyStyle": "MODERN",
+        "wheels": [
+          {
+            "pos": 0.117,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.208,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.299,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.701,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.792,
+            "diameterMm": 1050
+          },
+          {
+            "pos": 0.883,
+            "diameterMm": 1050
+          }
+        ],
+        "bogies": [
+          [
+            0.09,
+            0.33
+          ],
+          [
+            0.67,
+            0.91
+          ]
+        ],
+        "frontSlope": 0.08,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.22,
+            0.45
+          ],
+          [
+            0.52,
+            0.78
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#3a4b5c",
+        "secondary": "#c0392b",
+        "roof": "#4a5158",
+        "chassis": "#292d32",
+        "label": "Euro4000 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M54 25 h36 v10 h-36 Z M106 25 h42 v10 h-42 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 31.06,
+            "r": 5
+          },
+          {
+            "cx": 47.44,
+            "r": 5
+          },
+          {
+            "cx": 63.82,
+            "r": 5
+          },
+          {
+            "cx": 136.18,
+            "r": 5
+          },
+          {
+            "cx": 152.56,
+            "r": 5
+          },
+          {
+            "cx": 168.94,
+            "r": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "rail-plus:cp-1400",
+      "code": "cp-1400",
+      "class": "CP 1400",
+      "aliases": [
+        "Série 1400",
+        "CP Class 1400",
+        "English Electric BR 1400"
+      ],
+      "name": "CP Série 1400 – dieselelektrische Lokomotive (English Electric)",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 12720,
+      "vmaxKmh": 105,
+      "powerKw": 990,
+      "weightTonnes": 64.4,
+      "builtFrom": 1967,
+      "builtTo": 1969,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "wikidataId": "Q2931913",
+      "src": "wp-cp-class-1400",
+      "appearance": {
+        "bodyStyle": "SHUNTER",
+        "wheels": [
+          {
+            "pos": 0.14,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.3,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.7,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.86,
+            "diameterMm": 950
+          }
+        ],
+        "bogies": [
+          [
+            0.09,
+            0.35
+          ],
+          [
+            0.65,
+            0.91
+          ]
+        ],
+        "windows": [
+          [
+            0.18,
+            0.32
+          ]
+        ],
+        "louvres": [
+          [
+            0.45,
+            0.8
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#1f4e79",
+        "secondary": "#e5e7eb",
+        "roof": "#4a5158",
+        "chassis": "#25292e",
+        "label": "CP 1400 Blau · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M22 44 V18 H68 V26 H178 V44 Z",
+        "detailPaths": [
+          "M12 42 H188",
+          "M32 22 h24 v10 h-24 Z",
+          "M84 30 h74 v8 h-74 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 38,
+            "r": 4.8
+          },
+          {
+            "cx": 64,
+            "r": 4.8
+          },
+          {
+            "cx": 136,
+            "r": 4.8
+          },
+          {
+            "cx": 162,
+            "r": 4.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "rail-plus:stadler-kiss-4",
+      "code": "stadler-kiss-4",
+      "class": "Stadler KISS (4-teilig)",
+      "aliases": [
+        "DB BR 4110",
+        "BR 4110",
+        "ODEG ET 445",
+        "Westbahn 4110"
+      ],
+      "name": "Stadler KISS – vierteiliger elektrischer Doppelstock-Triebzug",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'+2'2'+2'2'+Bo'Bo'",
+      "lengthMm": 100360,
+      "vmaxKmh": 200,
+      "builtFrom": 2011,
+      "eras": [
+        "VI"
+      ],
+      "wikidataId": "Q672992",
+      "src": "wp-stadler-kiss",
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "wheels": [
+          {
+            "pos": 0.0823,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.1001,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.206,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.2238,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.3136,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.3314,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.4372,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.455,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.5448,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.5626,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.6686,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.6864,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.7762,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.794,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.8999,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.9177,
+            "diameterMm": 850
+          }
+        ],
+        "bogies": [
+          [
+            0.0747,
+            0.1077
+          ],
+          [
+            0.1984,
+            0.2314
+          ],
+          [
+            0.306,
+            0.339
+          ],
+          [
+            0.4296,
+            0.4626
+          ],
+          [
+            0.5372,
+            0.5702
+          ],
+          [
+            0.661,
+            0.694
+          ],
+          [
+            0.7686,
+            0.8016
+          ],
+          [
+            0.8923,
+            0.9253
+          ]
+        ],
+        "frontSlope": 0.045,
+        "windows": [
+          [
+            0.05,
+            0.2562
+          ],
+          [
+            0.2812,
+            0.4874
+          ],
+          [
+            0.5125,
+            0.7188
+          ],
+          [
+            0.7438,
+            0.9501
+          ]
+        ],
+        "articulated": true,
+        "widthMm": 2800,
+        "heightMm": 4595,
+        "splitHeight": 0.5,
+        "pantographs": [
+          0.22,
+          0.78
+        ],
+        "pantographStyle": "SINGLE_ARM"
+      },
+      "livery": {
+        "body": "#e5e7eb",
+        "secondary": "#c4262b",
+        "roof": "#64748b",
+        "chassis": "#292d32",
+        "label": "Stadler KISS 4-tlg. · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M14 44 L25 20 H175 L186 44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M19.0 26 H56.1 V33 H19.0 Z",
+          "M60.6 26 H97.7 V33 H60.6 Z",
+          "M58.4 20 V44",
+          "M102.2 26 H139.4 V33 H102.2 Z",
+          "M100.0 20 V44",
+          "M143.9 26 H181.0 V33 H143.9 Z",
+          "M141.6 20 V44",
+          "M49.6 20 L55.6 14 L47.6 9",
+          "M150.4 20 L156.4 14 L148.4 9"
+        ],
+        "wheels": [
+          {
+            "cx": 24.8,
+            "r": 2.2
+          },
+          {
+            "cx": 28.0,
+            "r": 2.2
+          },
+          {
+            "cx": 47.1,
+            "r": 2.2
+          },
+          {
+            "cx": 50.3,
+            "r": 2.2
+          },
+          {
+            "cx": 66.4,
+            "r": 2.2
+          },
+          {
+            "cx": 69.7,
+            "r": 2.2
+          },
+          {
+            "cx": 88.7,
+            "r": 2.2
+          },
+          {
+            "cx": 91.9,
+            "r": 2.2
+          },
+          {
+            "cx": 108.1,
+            "r": 2.2
+          },
+          {
+            "cx": 111.3,
+            "r": 2.2
+          },
+          {
+            "cx": 130.3,
+            "r": 2.2
+          },
+          {
+            "cx": 133.6,
+            "r": 2.2
+          },
+          {
+            "cx": 149.7,
+            "r": 2.2
+          },
+          {
+            "cx": 152.9,
+            "r": 2.2
+          },
+          {
+            "cx": 172.0,
+            "r": 2.2
+          },
+          {
+            "cx": 175.2,
+            "r": 2.2
+          }
+        ]
+      }
     }
   ],
   "note": "Die Darstellungen sind schematisch. Radmaße, Positionen, Proportionen und Grundfarben in appearance, silhouette und livery sind teilweise aus verwandten Bauarten abgeleitet. Technische Maße nur anhand der jeweiligen Vorbildquelle verwenden."

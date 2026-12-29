@@ -5824,7 +5824,7 @@ test("DQ-75: 8 new verified European prototypes and targeted linking wave", () =
   for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
     for (const p of read(`prototypes/${fn}.omrail.json`).prototypes) protos.set(p.id, p);
   }
-  assert.equal(protos.size, 1345);
+  assert.ok(protos.size >= 1345, `expected >= 1345 prototypes, got ${protos.size}`);
 
   const newProtos: Array<[string, number, string]> = [
     ["rail-plus:fs-e636", 18250, "Q928322"],
@@ -5952,4 +5952,67 @@ test("DQ-76: Welle D archives (Sudexpress, Liliput, Jaegerndorfer), manufacturer
   assert.equal(jcH0.get("49900")?.units?.[0]?.prototypeRef, undefined);
 
   assert.ok(totalLinks >= 300, `expected >= 300 Welle D links, got ${totalLinks}`);
+});
+
+test("DQ-77: 13 new verified Welle D European prototypes and conservative link wave", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    for (const p of read(`prototypes/${fn}.omrail.json`).prototypes) protos.set(p.id, p);
+  }
+  assert.ok(protos.size >= 1358, `expected >= 1358 prototypes, got ${protos.size}`);
+  assert.equal(protos.get("rail-plus:euro9000")?.wikidataId, "Q110460783");
+
+  const newProtos: Array<[string, number, string]> = [
+    ["rail-plus:euro6000", 23020, "Q119003344"],
+    ["rail-plus:euro4000", 23020, "Q1184937"],
+    ["rail-plus:cp-1400", 12720, "Q2931913"],
+    ["rail-plus:stadler-kiss-4", 100360, "Q672992"],
+    ["ch-at-rail:rh-2050", 17740, "Q293664"],
+    ["ch-at-rail:rh-1280", 12100, "Q787236"],
+    ["ch-at-rail:rh-2060", 6640, "Q293666"],
+    ["ch-at-rail:rh-1822", 19300, "Q293656"],
+    ["ch-at-rail:rh-1073", 12810, "Q787228"],
+    ["ch-at-rail:rh-4746", 75152, "Q124657243"],
+    ["ch-at-rail:rh-4030", 69570, "Q293693"],
+    ["ch-at-rail:rh-4130", 92760, "Q293697"],
+    ["de-rail:br-614", 79460, "Q814455"],
+  ];
+  const targetIds = new Set(newProtos.map(([id]) => id));
+  const usage = new Map<string, number>();
+  let targetLinks = 0;
+
+  for (const file of fs.readdirSync(path.join(REPO_ROOT, "data", "vehicles")).filter((f) => f.endsWith(".omrail.json"))) {
+    const cat = read(`vehicles/${file}`);
+    const ratio = cat.scaleRatio as number;
+    for (const a of cat.articles) {
+      for (const u of a.units ?? []) {
+        if (!targetIds.has(u.prototypeRef)) continue;
+        const p = protos.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+        if (u.lengthMm && p.lengthMm) {
+          const dev = Math.abs((u.lengthMm * ratio) / p.lengthMm - 1);
+          assert.ok(dev < 0.03, `${a.id} ${u.lengthMm}mm * ${ratio} vs ${p.id} ${p.lengthMm}mm (dev=${dev.toFixed(4)})`);
+        }
+        for (const r of u.railwayRefs ?? []) {
+          assert.ok(!p.railwayRefs?.length || p.railwayRefs.includes(r), `${a.id} railway ${r} not in ${p.id}`);
+        }
+        for (const e of u.eras ?? []) {
+          assert.ok(!p.eras?.length || p.eras.includes(e), `${a.id} era ${e} not in ${p.id}`);
+        }
+        usage.set(u.prototypeRef, (usage.get(u.prototypeRef) ?? 0) + 1);
+        targetLinks++;
+      }
+    }
+  }
+
+  for (const [id, len, wd] of newProtos) {
+    const p = protos.get(id);
+    assert.ok(p, id);
+    assert.equal(p.lengthMm, len, id);
+    assert.equal(p.wikidataId, wd, id);
+    assert.ok(p.appearance?.bodyStyle && p.livery?.body && p.silhouette?.bodyPath, id);
+    assert.ok((usage.get(id) ?? 0) >= 1, `${id} should be linked by at least 1 article`);
+  }
+  assert.ok(targetLinks >= 160, `expected >= 160 DQ-77 links, got ${targetLinks}`);
 });

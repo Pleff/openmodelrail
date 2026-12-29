@@ -1237,4 +1237,7 @@ test("DQ-63: api index, search index, and field descriptions expose canonical ra
 
   const fields = JSON.parse(fs.readFileSync(path.join(DIST, "data", "field-descriptions.json"), "utf8"));
   assert.ok(fields.railway && fields.railway.shortName && fields.railway.parentRef);
+
+  const appSource = fs.readFileSync(path.join(REPO_ROOT, "portal", "src", "app.ts"), "utf8");
+  assert.doesNotMatch(appSource, /valOrMuted\([^)]*renderRailwayBadges\(/);
 });

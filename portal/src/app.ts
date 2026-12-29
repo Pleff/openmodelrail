@@ -3630,7 +3630,7 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
             ${kvRow("builtFrom", valOrMuted(p.builtFrom), "builtFrom", true, "prototype")}
             ${kvRow("builtTo", valOrMuted(p.builtTo), "builtTo", true, "prototype")}
             ${kvRow("eras", valOrMuted(p.eras?.length ? p.eras.join(", ") : undefined), "eras", true, "prototype")}
-            ${kvRow("railwayRefs", valOrMuted(p.railwayRefs?.length ? renderRailwayBadges(p.railwayRefs, ", ") : undefined), "railwayRefs", false, "prototype")}
+            ${kvRow("railwayRefs", p.railwayRefs?.length ? renderRailwayBadges(p.railwayRefs, ", ") : valOrMuted(undefined), "railwayRefs", false, "prototype")}
             ${kvRow("appearance.bodyStyle", valOrMuted(p.appearance?.bodyStyle), "appearance", true, "prototype")}
             ${kvRow(
               "livery",

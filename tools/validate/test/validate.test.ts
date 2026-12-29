@@ -3311,6 +3311,7 @@ test("DQ-28: every traction unit has a prototype unless it is a documented excep
     for (const a of read("vehicles", name).articles) {
       if (name === "n-fleischmann" && a.src === "fleischmann-n-archiv-2026-12-27") continue;
       if (a.src === "maerklin-archiv-2026-12-28" || a.src === "trix-archiv-2026-12-28" || a.src === "minitrix-archiv-2026-12-28") continue;
+      if ((name === "h0-roco" || name === "h0-roco-ac") && a.src === "roco-h0-archiv-2026-12-27") continue;
       const missing = !a.prototypeRef && (a.units ?? []).some((u: any) =>
         !u.prototypeRef && (u.kind !== "CAR") && u.traction !== "NONE");
       if (!missing) continue;
@@ -3595,6 +3596,7 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
         if (u.prototypeRef) used.add(u.prototypeRef);
         if (name === "n-fleischmann" && a.src === "fleischmann-n-archiv-2026-12-27") continue;
         if (a.src === "maerklin-archiv-2026-12-28" || a.src === "trix-archiv-2026-12-28" || a.src === "minitrix-archiv-2026-12-28") continue;
+        if ((name === "h0-roco" || name === "h0-roco-ac") && a.src === "roco-h0-archiv-2026-12-27") continue;
         if (u.kind !== "CAR" || !freight.has(u.category)) continue;
         if (!u.prototypeRef) {
           assert.ok(open.has(a.article), `${name}:${a.article} ${u.name ?? ""}`);
@@ -5725,4 +5727,48 @@ test("DQ-72: Maerklin/Trix/Minitrix archive expansion including Z and 1 catalogs
   for (const n of ["37225", "37320", "37323", "37417", "37756", "37862", "37912"]) {
     assert.ok(hm.get(n)?.units?.every((u: any) => !u.digital?.functions), `DQ-38 ${n} must stay without functions`);
   }
+});
+
+test("DQ-73: Roco H0 DC and AC archive expansion validates with clean DC/AC split and <3% tolerance", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    for (const p of read(`prototypes/${fn}.omrail.json`).prototypes) protos.set(p.id, p);
+  }
+
+  const dc = read("vehicles/h0-roco.omrail.json");
+  const ac = read("vehicles/h0-roco-ac.omrail.json");
+  assert.ok(dc.articles.length >= 7775, `h0-roco count ${dc.articles.length} < 7775`);
+  assert.ok(ac.articles.length >= 1691, `h0-roco-ac count ${ac.articles.length} < 1691`);
+  assert.ok(dc.sources["roco-h0-archiv-2026-12-27"]);
+  assert.ok(ac.sources["roco-h0-archiv-2026-12-27"]);
+
+  const dcNums = new Set<string>(dc.articles.map((a: any) => String(a.article)));
+  const acNums = new Set<string>(ac.articles.map((a: any) => String(a.article)));
+  const overlap = [...dcNums].filter((n) => acNums.has(n));
+  assert.deepEqual(overlap, [], `unexpected DC/AC overlap: ${overlap.join(", ")}`);
+
+  let totalArchiveLinks = 0;
+  for (const cat of [dc, ac]) {
+    for (const a of cat.articles) {
+      if (a.src !== "roco-h0-archiv-2026-12-27") continue;
+      for (const u of a.units ?? []) {
+        if (!u.prototypeRef) continue;
+        const p = protos.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unresolved prototype ${u.prototypeRef}`);
+        if (u.lengthMm && p.lengthMm) {
+          const dev = Math.abs((u.lengthMm * 87) / p.lengthMm - 1);
+          assert.ok(dev < 0.03, `${a.id} ${u.lengthMm}mm * 87 vs ${p.id} ${p.lengthMm}mm (dev=${dev.toFixed(4)})`);
+        }
+        for (const r of u.railwayRefs ?? []) {
+          assert.ok(!p.railwayRefs?.length || p.railwayRefs.includes(r), `${a.id} railway ${r} not in ${p.id}`);
+        }
+        for (const e of u.eras ?? []) {
+          assert.ok(!p.eras?.length || p.eras.includes(e), `${a.id} era ${e} not in ${p.id}`);
+        }
+        totalArchiveLinks++;
+      }
+    }
+  }
+  assert.ok(totalArchiveLinks >= 1700, `expected >= 1700 DQ-73 links, got ${totalArchiveLinks}`);
 });

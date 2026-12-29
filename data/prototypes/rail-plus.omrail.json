@@ -1273,6 +1273,36 @@
       "kind": "DATABASE",
       "title": "Wikipedia: ČSD-Baureihe T 334.0 (oldid=266452207)",
       "url": "https://de.wikipedia.org/w/index.php?oldid=266452207"
+    },
+    "wp-fs-e636-dq75": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia: FS E.636 (oldid=265857848)",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=265857848"
+    },
+    "wp-fs-e645-dq75": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia: FS E.645 (oldid=267018715)",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=267018715"
+    },
+    "wp-fs-875-dq75": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia: Locomotiva FS 875 (oldid=133690328)",
+      "url": "https://it.wikipedia.org/w/index.php?oldid=133690328"
+    },
+    "wp-sncf-bb-63000-dq75": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia: SNCF BB 63000 (oldid=266592550)",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=266592550"
+    },
+    "wp-sncf-bb-16000-dq75": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia: SNCF BB 16000 (oldid=256775471)",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=256775471"
     }
   },
   "prototypes": [
@@ -2543,7 +2573,16 @@
           }
         ]
       },
-      "wikidataId": "Q849857"
+      "wikidataId": "Q849857",
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:sncf"
+      ]
     },
     {
       "id": "rail-plus:bb-22200",
@@ -2649,7 +2688,15 @@
           }
         ]
       },
-      "wikidataId": "Q616829"
+      "wikidataId": "Q616829",
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:sncf"
+      ]
     },
     {
       "id": "rail-plus:bb-67400",
@@ -2981,7 +3028,12 @@
         "railway:strukton-rail",
         "railway:husa-transportation"
       ],
-      "wikidataId": "Q835278"
+      "wikidataId": "Q835278",
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ]
     },
     {
       "id": "rail-plus:g-2000",
@@ -3869,7 +3921,20 @@
             "r": 5
           }
         ]
-      }
+      },
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:dr",
+        "railway:db-ag",
+        "railway:db-cargo",
+        "railway:csd",
+        "railway:cd",
+        "railway:cd-cargo"
+      ]
     },
     {
       "id": "rail-plus:br-642",
@@ -29553,6 +29618,614 @@
       "src": "wp-csd-t334",
       "wikidataId": "Q337228",
       "note": "596 Rangierlokomotiven von ČKD (1961–1973). LüP 9.440 mm, 302 kW, 40,5 t."
+    },
+    {
+      "id": "rail-plus:fs-e636",
+      "code": "fs-e636",
+      "class": "FS E.636",
+      "aliases": [
+        "E.636",
+        "E 636"
+      ],
+      "name": "Gelenk-Elektrolokomotive FS E.636",
+      "kind": "LOCO",
+      "category": "UNIVERSAL",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'Bo'",
+      "lengthMm": 18250,
+      "builtFrom": 1940,
+      "builtTo": 1962,
+      "eras": [
+        "II",
+        "III",
+        "IV",
+        "V"
+      ],
+      "railwayRefs": [
+        "railway:fs"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "frontSlope": 0.06,
+        "splitHeight": 0.42,
+        "articulated": true,
+        "pantographs": [
+          0.24,
+          0.76
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.08,
+            0.46
+          ],
+          [
+            0.54,
+            0.92
+          ]
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.28
+          ],
+          [
+            0.41,
+            0.59
+          ],
+          [
+            0.72,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.14,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.24,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.45,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.76,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.86,
+            "diameterMm": 1250,
+            "driven": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6b4423",
+        "secondary": "#c8a878",
+        "roof": "#6e7278",
+        "chassis": "#2c3035",
+        "label": "Castano / Isabella · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 45 L 20 22 Q 22 18 30 18 L 170 18 Q 178 18 180 22 L 182 45 Z",
+        "detailPaths": [
+          "M 26 24 L 40 24 L 40 31 L 26 31 Z",
+          "M 160 24 L 174 24 L 174 31 L 160 31 Z",
+          "M 12 43 L 18 43 M 182 43 L 188 43"
+        ],
+        "wheels": [
+          {
+            "cx": 40,
+            "r": 4.4
+          },
+          {
+            "cx": 56,
+            "r": 4.4
+          },
+          {
+            "cx": 92,
+            "r": 4.4
+          },
+          {
+            "cx": 108,
+            "r": 4.4
+          },
+          {
+            "cx": 144,
+            "r": 4.4
+          },
+          {
+            "cx": 160,
+            "r": 4.4
+          }
+        ]
+      },
+      "src": "wp-fs-e636-dq75",
+      "wikidataId": "Q928322",
+      "note": "Zweiteilige Gelenk-Elektrolokomotive der FS (1940–1962), LüP 18.250 mm nach Wikipedia (oldid=265857848)."
+    },
+    {
+      "id": "rail-plus:fs-e645",
+      "code": "fs-e645",
+      "class": "FS E.645 / E.646",
+      "aliases": [
+        "E.645",
+        "E 645",
+        "E.646",
+        "E 646"
+      ],
+      "name": "Gelenk-Elektrolokomotive FS E.645 / E.646",
+      "kind": "LOCO",
+      "category": "UNIVERSAL",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'Bo'",
+      "lengthMm": 18290,
+      "builtFrom": 1958,
+      "builtTo": 1967,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railwayRefs": [
+        "railway:fs"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "frontSlope": 0.06,
+        "splitHeight": 0.42,
+        "articulated": true,
+        "pantographs": [
+          0.24,
+          0.76
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.08,
+            0.46
+          ],
+          [
+            0.54,
+            0.92
+          ]
+        ],
+        "bogies": [
+          [
+            0.1,
+            0.28
+          ],
+          [
+            0.41,
+            0.59
+          ],
+          [
+            0.72,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.14,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.24,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.45,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.55,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.76,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.86,
+            "diameterMm": 1250,
+            "driven": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6b4423",
+        "secondary": "#c8a878",
+        "roof": "#6e7278",
+        "chassis": "#2c3035",
+        "label": "Castano / Isabella · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 45 L 20 22 Q 22 18 30 18 L 170 18 Q 178 18 180 22 L 182 45 Z",
+        "detailPaths": [
+          "M 26 24 L 40 24 L 40 31 L 26 31 Z",
+          "M 160 24 L 174 24 L 174 31 L 160 31 Z",
+          "M 12 43 L 18 43 M 182 43 L 188 43"
+        ],
+        "wheels": [
+          {
+            "cx": 40,
+            "r": 4.4
+          },
+          {
+            "cx": 56,
+            "r": 4.4
+          },
+          {
+            "cx": 92,
+            "r": 4.4
+          },
+          {
+            "cx": 108,
+            "r": 4.4
+          },
+          {
+            "cx": 144,
+            "r": 4.4
+          },
+          {
+            "cx": 160,
+            "r": 4.4
+          }
+        ]
+      },
+      "src": "wp-fs-e645-dq75",
+      "wikidataId": "Q17377487",
+      "note": "Weiterentwicklung der FS E.636 (1958–1967), LüP 18.290 mm nach Wikipedia (oldid=267018715)."
+    },
+    {
+      "id": "rail-plus:fs-gr-875",
+      "code": "fs-gr-875",
+      "class": "FS Gr. 875",
+      "aliases": [
+        "Gruppo 875",
+        "Gruppa 875",
+        "Serie 875"
+      ],
+      "name": "Tenderdampflokomotive FS Gruppo 875",
+      "kind": "LOCO",
+      "category": "SHUNTING",
+      "traction": "STEAM",
+      "axleFormula": "1'C n2t",
+      "lengthMm": 9172,
+      "builtFrom": 1912,
+      "builtTo": 1916,
+      "eras": [
+        "I",
+        "II",
+        "III",
+        "IV"
+      ],
+      "railwayRefs": [
+        "railway:fs"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "steam": {
+          "boilerDiameterMm": 1400,
+          "boilerCenterHeightMm": 2450,
+          "domes": 2,
+          "tenderStyle": "NONE"
+        },
+        "wheels": [
+          {
+            "pos": 0.2,
+            "diameterMm": 950,
+            "spokes": true
+          },
+          {
+            "pos": 0.42,
+            "diameterMm": 1510,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.6,
+            "diameterMm": 1510,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 1510,
+            "spokes": true,
+            "driven": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#9e2320",
+        "label": "Schwarz / Rot · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 22 45 L 22 30 L 120 30 L 120 18 L 166 18 L 166 45 Z M 42 30 L 42 18 L 52 18 L 52 30 Z",
+        "detailPaths": [
+          "M 18 44 L 174 44"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 5.0
+          },
+          {
+            "cx": 86,
+            "r": 5.0
+          },
+          {
+            "cx": 114,
+            "r": 5.0
+          },
+          {
+            "cx": 142,
+            "r": 5.0
+          }
+        ]
+      },
+      "src": "wp-fs-875-dq75",
+      "wikidataId": "Q3836198",
+      "note": "Tenderdampflokomotive der FS (1912–1916), LüP 9.172 mm nach it.Wikipedia (oldid=133690328)."
+    },
+    {
+      "id": "rail-plus:sncf-bb-63000",
+      "code": "sncf-bb-63000",
+      "class": "SNCF BB 63000 / BB 63500",
+      "aliases": [
+        "BB 63000",
+        "BB 63500"
+      ],
+      "name": "Dieselelektrische Rangierlokomotive SNCF BB 63000 / BB 63500",
+      "kind": "LOCO",
+      "category": "SHUNTING",
+      "traction": "DIESEL",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 14680,
+      "builtFrom": 1953,
+      "builtTo": 1971,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:sncf"
+      ],
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "windows": [
+          [
+            0.56,
+            0.72
+          ]
+        ],
+        "louvres": [
+          [
+            0.14,
+            0.44
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.19,
+            "diameterMm": 1050,
+            "driven": true
+          },
+          {
+            "pos": 0.31,
+            "diameterMm": 1050,
+            "driven": true
+          },
+          {
+            "pos": 0.69,
+            "diameterMm": 1050,
+            "driven": true
+          },
+          {
+            "pos": 0.81,
+            "diameterMm": 1050,
+            "driven": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#294d36",
+        "roof": "#686d72",
+        "chassis": "#2b2e33",
+        "stripe": "#d4a626",
+        "label": "SNCF Grün / Gelb · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 45 L 20 22 Q 22 18 30 18 L 170 18 Q 178 18 180 22 L 182 45 Z",
+        "detailPaths": [
+          "M 26 24 L 40 24 L 40 31 L 26 31 Z",
+          "M 160 24 L 174 24 L 174 31 L 160 31 Z",
+          "M 12 43 L 18 43 M 182 43 L 188 43"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 4.6
+          },
+          {
+            "cx": 68,
+            "r": 4.6
+          },
+          {
+            "cx": 132,
+            "r": 4.6
+          },
+          {
+            "cx": 152,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-sncf-bb-63000-dq75",
+      "wikidataId": "Q250029",
+      "note": "Standard-Diesellokomotive der SNCF (1953–1971), LüP 14.680 mm nach Wikipedia (oldid=266592550)."
+    },
+    {
+      "id": "rail-plus:sncf-bb-16000",
+      "code": "sncf-bb-16000",
+      "class": "SNCF BB 16000 / BB 25200",
+      "aliases": [
+        "BB 16000",
+        "BB 25200",
+        "BB Jacquemin 25kV"
+      ],
+      "name": "Schnellzug-Elektrolokomotive SNCF BB 16000 / BB 25200",
+      "kind": "LOCO",
+      "category": "EXPRESS",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 16200,
+      "builtFrom": 1958,
+      "builtTo": 1963,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:sncf"
+      ],
+      "appearance": {
+        "bodyStyle": "SLOPE",
+        "frontSlope": 0.06,
+        "pantographs": [
+          0.24,
+          0.76
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "windows": [
+          [
+            0.09,
+            0.17
+          ],
+          [
+            0.83,
+            0.91
+          ]
+        ],
+        "louvres": [
+          [
+            0.26,
+            0.44
+          ],
+          [
+            0.56,
+            0.74
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.36
+          ],
+          [
+            0.64,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.19,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.31,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.69,
+            "diameterMm": 1250,
+            "driven": true
+          },
+          {
+            "pos": 0.81,
+            "diameterMm": 1250,
+            "driven": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#2e5c4a",
+        "roof": "#787e84",
+        "chassis": "#2c3035",
+        "stripe": "#d8dce0",
+        "label": "SNCF Vert Celtique · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 45 L 20 22 Q 22 18 30 18 L 170 18 Q 178 18 180 22 L 182 45 Z",
+        "detailPaths": [
+          "M 26 24 L 40 24 L 40 31 L 26 31 Z",
+          "M 160 24 L 174 24 L 174 31 L 160 31 Z",
+          "M 12 43 L 18 43 M 182 43 L 188 43"
+        ],
+        "wheels": [
+          {
+            "cx": 48,
+            "r": 4.6
+          },
+          {
+            "cx": 68,
+            "r": 4.6
+          },
+          {
+            "cx": 132,
+            "r": 4.6
+          },
+          {
+            "cx": 152,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-sncf-bb-16000-dq75",
+      "wikidataId": "Q837266",
+      "note": "Jacquemin-Baureihe der SNCF für 25 kV~ (1958–1963), LüP 16.200 mm nach Wikipedia (oldid=256775471)."
     }
   ],
   "note": "Die Darstellungen sind schematisch. Radmaße, Positionen, Proportionen und Grundfarben in appearance, silhouette und livery sind teilweise aus verwandten Bauarten abgeleitet. Technische Maße nur anhand der jeweiligen Vorbildquelle verwenden."

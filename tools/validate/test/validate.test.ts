@@ -5813,7 +5813,63 @@ test("DQ-74: prototype metadata hygiene and multi-strategy linking across all 39
   assert.ok(s66125.units.every((u: any) => u.prototypeRef === "freight-cars:shimmns-718" && u.lengthMm === undefined));
 
   // Verify mixed/wrong sets stay reverted without fabricated units
-  for (const id of ["h0-roco:64095", "h0-roco:64097", "h0-roco:64107", "h0-roco:66009", "h0-roco:66118"]) {
+  for (const id of ["h0-roco:64095", "h0-roco:64097", "h0-roco:64107", "h0-roco:66009"]) {
     assert.equal(byId.get(id)?.units, undefined, `${id} should remain setLengthMm-only`);
   }
+});
+
+test("DQ-75: 8 new verified European prototypes and targeted linking wave", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    for (const p of read(`prototypes/${fn}.omrail.json`).prototypes) protos.set(p.id, p);
+  }
+  assert.equal(protos.size, 1345);
+
+  const newProtos: Array<[string, number, string]> = [
+    ["rail-plus:fs-e636", 18250, "Q928322"],
+    ["rail-plus:fs-e645", 18290, "Q17377487"],
+    ["rail-plus:fs-gr-875", 9172, "Q3836198"],
+    ["ch-at-rail:rh-93", 11960, "Q18391217"],
+    ["ch-at-rail:rh-1045", 10400, "Q787235"],
+    ["de-rail:br-93-5", 14500, "Q2109269"],
+    ["rail-plus:sncf-bb-63000", 14680, "Q250029"],
+    ["rail-plus:sncf-bb-16000", 16200, "Q837266"],
+  ];
+
+  // Count usage and total linked articles
+  const usage = new Map<string, number>();
+  let linked = 0;
+  let total = 0;
+  const byId = new Map<string, any>();
+  const vehicleDir = path.join(REPO_ROOT, "data", "vehicles");
+  for (const file of fs.readdirSync(vehicleDir).filter((f) => f.endsWith(".omrail.json"))) {
+    for (const a of read(`vehicles/${file}`).articles) {
+      total++;
+      byId.set(a.id, a);
+      const refs = new Set<string>();
+      if (a.prototypeRef) refs.add(a.prototypeRef);
+      for (const u of a.units ?? []) if (u.prototypeRef) refs.add(u.prototypeRef);
+      if (refs.size > 0) linked++;
+      for (const r of refs) usage.set(r, (usage.get(r) ?? 0) + 1);
+    }
+  }
+
+  for (const [id, len, wd] of newProtos) {
+    const p = protos.get(id);
+    assert.ok(p, id);
+    assert.equal(p.lengthMm, len, id);
+    assert.equal(p.wikidataId, wd, id);
+    assert.ok(p.appearance?.bodyStyle && p.livery?.body && p.silhouette?.bodyPath, id);
+    assert.ok((usage.get(id) ?? 0) >= 1, `${id} should be used by at least 1 article`);
+  }
+
+  // Omm 55 resolves canonically to freight-cars:es-050 (no duplicate per DQ-26)
+  assert.ok(!protos.has("freight-cars:omm-55"));
+  const s66118 = byId.get("h0-roco:66118");
+  assert.equal(s66118?.units?.length, 3);
+  assert.ok(s66118.units.every((u: any) => u.prototypeRef === "freight-cars:es-050" && u.lengthMm === undefined));
+
+  assert.equal(total, 34816);
+  assert.ok(linked >= 19700, `expected >= 19700 linked articles, got ${linked}`);
 });

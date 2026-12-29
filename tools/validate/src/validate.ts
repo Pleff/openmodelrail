@@ -1360,7 +1360,8 @@ export function checkDigitalCatalog(
   knownDecoderIds?: Set<string>,
   knownTrackSystemIds?: Set<string>,
   knownRailwayIds?: Set<string>,
-  knownMakerIds?: Set<string>
+  knownMakerIds?: Set<string>,
+  knownMakerCv8?: Map<string, number>
 ): void {
   if (knownMakerIds && typeof doc.makerRef === "string" && !knownMakerIds.has(doc.makerRef)) {
     errors.push({
@@ -1376,6 +1377,8 @@ export function checkDigitalCatalog(
     id: string;
     src?: string;
     makerRef?: string;
+    nmraManufacturerId?: number;
+    cvs?: Array<{ cv?: number; defaultValue?: number }>;
     railwayRefs?: string[];
     voltageRangeV?: { min: number; max: number };
     signalSystemRef?: string;
@@ -1400,6 +1403,28 @@ export function checkDigitalCatalog(
         code: "E_UNRESOLVED_MAKER_REF",
         message: `${item.id}: unresolved makerRef '${item.makerRef}'`,
       });
+    }
+    const effectiveMakerRef = item.makerRef ?? (typeof doc.makerRef === "string" ? doc.makerRef : undefined);
+    if (knownMakerCv8 && effectiveMakerRef && knownMakerCv8.has(effectiveMakerRef)) {
+      const expected = knownMakerCv8.get(effectiveMakerRef)!;
+      if (typeof item.nmraManufacturerId === "number" && item.nmraManufacturerId !== expected) {
+        errors.push({
+          file: fileLabel,
+          severity: "error",
+          code: "E_CV8_MISMATCH",
+          message: `${item.id}: nmraManufacturerId ${item.nmraManufacturerId} does not match ${effectiveMakerRef} (${expected})`,
+        });
+      }
+      for (const cvEntry of item.cvs ?? []) {
+        if (cvEntry.cv === 8 && typeof cvEntry.defaultValue === "number" && cvEntry.defaultValue !== expected) {
+          errors.push({
+            file: fileLabel,
+            severity: "error",
+            code: "E_CV8_MISMATCH",
+            message: `${item.id}: CV 8 defaultValue ${cvEntry.defaultValue} does not match ${effectiveMakerRef} (${expected})`,
+          });
+        }
+      }
     }
     if (item.type === "signal-system" && knownRailwayIds) {
       for (const rref of item.railwayRefs ?? []) {
@@ -2644,6 +2669,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   const allTrackItems = new Map<string, TrackItemDoc>();
   const allRailwayIds = new Set<string>();
   const allMakerIds = new Set<string>();
+  const allMakerCv8 = new Map<string, number>();
   const allPrototypeIds = new Set<string>();
   const allVehicleIds = new Set<string>();
   const allVehicleArticles = new Map<string, { gaugeMm?: number; catalogGaugeMm?: number; units?: Array<{ id?: string; gaugeMm?: number }> }>();
@@ -2740,8 +2766,11 @@ export function validateRepository(repoRoot: string): ValidationSummary {
       case "manufacturer-catalog": {
         summary.manufacturerCatalogs++;
         summary.manufacturerItems += (doc.manufacturers as unknown[]).length;
-        for (const m of doc.manufacturers as Array<{ id: string }>) {
+        for (const m of doc.manufacturers as Array<{ id: string; nmraManufacturerId?: number }>) {
           allMakerIds.add(m.id);
+          if (typeof m.nmraManufacturerId === "number") {
+            allMakerCv8.set(m.id, m.nmraManufacturerId);
+          }
         }
         manufacturerDocs.push({ file: rel, doc });
         break;
@@ -2861,7 +2890,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   }
 
   for (const { file, doc } of digitalDocs) {
-    checkDigitalCatalog(doc, file, summary.errors, signalSystems, knownDecoderIds, trackCatalogIds, allRailwayIds, allMakerIds);
+    checkDigitalCatalog(doc, file, summary.errors, signalSystems, knownDecoderIds, trackCatalogIds, allRailwayIds, allMakerIds, allMakerCv8);
   }
 
   for (const { file, doc } of layoutDocs) {

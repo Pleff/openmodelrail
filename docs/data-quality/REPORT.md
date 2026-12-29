@@ -8,7 +8,7 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 
 | Gruppe | Artikel | Einheiten | Mehrteilig | Ohne Einheiten | Teilweise | Verknüpft | Ohne Ref. | Nur ungültig | Ohne Quelle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gesamt | 23309 | 28899 | 2640 | 55 | 2056 | 15787 | 7522 | 0 | 0 |
+| Gesamt | 23309 | 28961 | 2688 | 55 | 2056 | 15901 | 7408 | 0 | 0 |
 | 0-km1 | 241 | 241 | 0 | 0 | 0 | 138 | 103 | 0 | 0 |
 | 0-lenz | 642 | 727 | 47 | 0 | 8 | 599 | 43 | 0 | 0 |
 | 0m-bemo | 58 | 58 | 0 | 0 | 0 | 55 | 3 | 0 | 0 |
@@ -18,10 +18,10 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 | g-train-line-45 | 81 | 93 | 7 | 0 | 0 | 16 | 65 | 0 | 0 |
 | h0-bemo-ac | 73 | 85 | 4 | 0 | 4 | 73 | 0 | 0 | 0 |
 | h0-bemo | 73 | 85 | 4 | 0 | 4 | 73 | 0 | 0 | 0 |
-| h0-brawa-ac | 186 | 186 | 0 | 0 | 0 | 61 | 125 | 0 | 0 |
-| h0-brawa | 1130 | 1130 | 0 | 0 | 0 | 468 | 662 | 0 | 0 |
+| h0-brawa-ac | 186 | 186 | 0 | 0 | 0 | 69 | 117 | 0 | 0 |
+| h0-brawa | 1130 | 1130 | 0 | 0 | 0 | 508 | 622 | 0 | 0 |
 | h0-esu-ac | 10 | 10 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
-| h0-esu | 93 | 93 | 0 | 0 | 0 | 88 | 5 | 0 | 0 |
+| h0-esu | 93 | 93 | 0 | 0 | 0 | 90 | 3 | 0 | 0 |
 | h0-fleischmann-ac | 41 | 41 | 0 | 0 | 3 | 36 | 5 | 0 | 0 |
 | h0-fleischmann | 785 | 789 | 3 | 0 | 114 | 241 | 544 | 0 | 0 |
 | h0-maerklin | 2042 | 3727 | 602 | 0 | 336 | 1727 | 315 | 0 | 0 |
@@ -29,7 +29,7 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 | h0-piko | 1782 | 2129 | 235 | 0 | 109 | 1544 | 238 | 0 | 0 |
 | h0-roco-ac | 477 | 630 | 57 | 0 | 47 | 474 | 3 | 0 | 0 |
 | h0-roco | 1911 | 2870 | 510 | 3 | 214 | 1773 | 138 | 0 | 0 |
-| h0-tillig | 849 | 849 | 0 | 0 | 94 | 265 | 584 | 0 | 0 |
+| h0-tillig | 849 | 863 | 13 | 0 | 94 | 278 | 571 | 0 | 0 |
 | h0-trix-express | 51 | 83 | 16 | 0 | 16 | 35 | 16 | 0 | 0 |
 | h0-trix | 881 | 1395 | 181 | 0 | 155 | 827 | 54 | 0 | 0 |
 | h0e-bemo | 107 | 107 | 0 | 0 | 0 | 70 | 37 | 0 | 0 |
@@ -38,37 +38,37 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 | h0f-busch | 55 | 76 | 20 | 0 | 0 | 5 | 50 | 0 | 0 |
 | h0m-bemo | 524 | 566 | 16 | 0 | 16 | 482 | 42 | 0 | 0 |
 | h0m-tillig | 137 | 137 | 0 | 0 | 25 | 10 | 127 | 0 | 0 |
-| n-brawa | 51 | 51 | 0 | 0 | 0 | 19 | 32 | 0 | 0 |
-| n-fleischmann | 2887 | 3487 | 332 | 0 | 269 | 2060 | 827 | 0 | 0 |
+| n-brawa | 51 | 51 | 0 | 0 | 0 | 26 | 25 | 0 | 0 |
+| n-fleischmann | 2887 | 3493 | 338 | 0 | 269 | 2066 | 821 | 0 | 0 |
 | n-minitrix | 807 | 1423 | 222 | 7 | 53 | 716 | 91 | 0 | 0 |
 | n-piko | 372 | 507 | 90 | 0 | 39 | 345 | 27 | 0 | 0 |
 | n-roco | 96 | 121 | 16 | 0 | 4 | 67 | 29 | 0 | 0 |
 | tt-busch | 36 | 36 | 0 | 0 | 0 | 28 | 8 | 0 | 0 |
 | tt-roco | 532 | 703 | 124 | 0 | 2 | 525 | 7 | 0 | 0 |
-| tt-tillig | 3241 | 3241 | 0 | 0 | 430 | 1266 | 1975 | 0 | 0 |
-| Lokomotiven | 9238 | 9291 | 51 | 0 | 142 | 8487 | 751 | 0 | 0 |
-| Triebwagen | 459 | 485 | 26 | 0 | 56 | 329 | 130 | 0 | 0 |
-| Triebzüge | 410 | 1141 | 311 | 0 | 278 | 373 | 37 | 0 | 0 |
-| Personenwagen | 5592 | 7265 | 824 | 10 | 681 | 3218 | 2374 | 0 | 0 |
-| Güterwagen | 6804 | 9018 | 1112 | 44 | 685 | 2996 | 3808 | 0 | 0 |
+| tt-tillig | 3241 | 3283 | 29 | 0 | 430 | 1304 | 1937 | 0 | 0 |
+| Lokomotiven | 9238 | 9291 | 51 | 0 | 142 | 8513 | 725 | 0 | 0 |
+| Triebwagen | 459 | 485 | 26 | 0 | 56 | 338 | 121 | 0 | 0 |
+| Triebzüge | 404 | 1135 | 311 | 0 | 278 | 373 | 31 | 0 | 0 |
+| Personenwagen | 5598 | 7278 | 830 | 10 | 681 | 3255 | 2343 | 0 | 0 |
+| Güterwagen | 6804 | 9073 | 1154 | 44 | 685 | 3038 | 3766 | 0 | 0 |
 | Sonderfahrzeuge | 165 | 196 | 23 | 1 | 14 | 75 | 90 | 0 | 0 |
 | Unbestimmt | 367 | 398 | 19 | 0 | 8 | 56 | 311 | 0 | 0 |
 | Gemischt | 274 | 1105 | 274 | 0 | 192 | 253 | 21 | 0 | 0 |
 
-Gültige Verweise: 19461. Ungültige Verweise: 0. Dublettengruppen: 0.
+Gültige Verweise: 19637. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Fahrzeugfelder
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| lengthMm | 28899 | 23966 | 4933 |
-| runningNumber | 28899 | 7368 | 21531 |
-| minRadiusMm | 28899 | 9590 | 19309 |
-| eras | 28954 | 28226 | 728 |
-| railwayRefs | 28954 | 26331 | 2623 |
-| traction | 11174 | 11159 | 15 |
-| powered | 11068 | 7187 | 3881 |
-| decoder | 10839 | 9859 | 980 |
+| lengthMm | 28961 | 23966 | 4995 |
+| runningNumber | 28961 | 7368 | 21593 |
+| minRadiusMm | 28961 | 9590 | 19371 |
+| eras | 29016 | 28288 | 728 |
+| railwayRefs | 29016 | 26371 | 2645 |
+| traction | 11168 | 11153 | 15 |
+| powered | 11062 | 7181 | 3881 |
+| decoder | 10833 | 9857 | 976 |
 | functions | 6457 | 2660 | 3797 |
 | setLengthMm | 55 | 55 | 0 |
 
@@ -76,14 +76,14 @@ Gültige Verweise: 19461. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 | Feld | Lokomotiven | Triebwagen | Triebzüge | Personenwagen | Güterwagen | Sonderfahrzeuge | Unbestimmt | Gemischt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| lengthMm | 170/9291 | 82/485 | 918/1141 | 1619/7265 | 1263/9018 | 32/196 | 16/398 | 833/1105 |
-| runningNumber | 4345/9291 | 275/485 | 995/1141 | 6285/7265 | 8104/9018 | 153/196 | 398/398 | 976/1105 |
-| minRadiusMm | 3581/9291 | 266/485 | 754/1141 | 5462/7265 | 7885/9018 | 124/196 | 390/398 | 847/1105 |
-| eras | 247/9291 | 6/485 | 0/1141 | 152/7275 | 259/9062 | 11/197 | 23/398 | 30/1105 |
-| railwayRefs | 887/9291 | 62/485 | 9/1141 | 499/7275 | 1001/9062 | 9/197 | 59/398 | 97/1105 |
-| traction | 0/9291 | 0/485 | 15/1141 | – | – | 0/19 | – | 0/238 |
-| powered | 2820/9291 | 129/459 | 810/1050 | – | – | 3/31 | – | 119/237 |
-| decoder | 787/9267 | 106/461 | 66/450 | 1/332 | 0/6 | 4/48 | 0/10 | 16/265 |
+| lengthMm | 170/9291 | 82/485 | 918/1135 | 1626/7278 | 1318/9073 | 32/196 | 16/398 | 833/1105 |
+| runningNumber | 4345/9291 | 275/485 | 995/1135 | 6292/7278 | 8159/9073 | 153/196 | 398/398 | 976/1105 |
+| minRadiusMm | 3581/9291 | 266/485 | 754/1135 | 5469/7278 | 7940/9073 | 124/196 | 390/398 | 847/1105 |
+| eras | 247/9291 | 6/485 | 0/1135 | 152/7288 | 259/9117 | 11/197 | 23/398 | 30/1105 |
+| railwayRefs | 887/9291 | 62/485 | 9/1135 | 499/7288 | 1023/9117 | 9/197 | 59/398 | 97/1105 |
+| traction | 0/9291 | 0/485 | 15/1135 | – | – | 0/19 | – | 0/238 |
+| powered | 2820/9291 | 129/459 | 810/1044 | – | – | 3/31 | – | 119/237 |
+| decoder | 787/9267 | 106/461 | 62/444 | 1/332 | 0/6 | 4/48 | 0/10 | 16/265 |
 | functions | 3308/5479 | 68/197 | 140/245 | 182/293 | 5/6 | 21/39 | 2/10 | 71/188 |
 | setLengthMm | – | – | – | 0/10 | 0/44 | 0/1 | – | – |
 
@@ -597,25 +597,25 @@ Gültige Verweise: 19461. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Vorbilder
 
-1333 Baureihen, davon 4 ohne Modell. Potenzielle Dublettengruppen: 0.
+1337 Baureihen, davon 6 ohne Modell. Potenzielle Dublettengruppen: 0.
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| aliases | 1333 | 1186 | 147 |
-| axleFormula | 1333 | 1333 | 0 |
-| lengthMm | 1333 | 1098 | 235 |
-| weightTonnes | 1333 | 647 | 686 |
-| vmaxKmh | 1333 | 831 | 502 |
-| builtFrom | 1333 | 1040 | 293 |
-| builtTo | 1333 | 754 | 579 |
-| eras | 1333 | 1308 | 25 |
-| railwayRefs | 1333 | 1310 | 23 |
-| silhouette | 1333 | 1333 | 0 |
-| widthMm | 1333 | 500 | 833 |
-| heightMm | 1333 | 619 | 714 |
-| powerKw | 666 | 463 | 203 |
-| traction | 666 | 666 | 0 |
-| src | 1333 | 1333 | 0 |
+| aliases | 1337 | 1190 | 147 |
+| axleFormula | 1337 | 1337 | 0 |
+| lengthMm | 1337 | 1102 | 235 |
+| weightTonnes | 1337 | 647 | 690 |
+| vmaxKmh | 1337 | 833 | 504 |
+| builtFrom | 1337 | 1044 | 293 |
+| builtTo | 1337 | 756 | 581 |
+| eras | 1337 | 1312 | 25 |
+| railwayRefs | 1337 | 1314 | 23 |
+| silhouette | 1337 | 1337 | 0 |
+| widthMm | 1337 | 500 | 837 |
+| heightMm | 1337 | 620 | 717 |
+| powerKw | 669 | 464 | 205 |
+| traction | 669 | 669 | 0 |
+| src | 1337 | 1337 | 0 |
 
 ## Prüfhinweise
 
@@ -750,7 +750,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:b-vi | 7 |
 | de-rail:badischer-121a | 4 |
 | de-rail:bay-d-vi | 10 |
-| de-rail:bay-eg-4 | 3 |
+| de-rail:bay-eg-4 | 6 |
 | de-rail:bay-p-3-5-h | 30 |
 | de-rail:bb-ii | 1 |
 | de-rail:bba-b-360 | 1 |
@@ -785,7 +785,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-108-dr | 5 |
 | de-rail:br-110 | 44 |
 | de-rail:br-110-3 | 52 |
-| de-rail:br-110-dr | 36 |
+| de-rail:br-110-dr | 38 |
 | de-rail:br-111 | 46 |
 | de-rail:br-111-dr | 8 |
 | de-rail:br-112-0 | 13 |
@@ -825,10 +825,10 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-181-2 | 18 |
 | de-rail:br-183 | 7 |
 | de-rail:br-185-1 | 58 |
-| de-rail:br-185-2 | 75 |
+| de-rail:br-185-2 | 78 |
 | de-rail:br-189 | 64 |
 | de-rail:br-19-0 | 2 |
-| de-rail:br-193 | 304 |
+| de-rail:br-193 | 306 |
 | de-rail:br-193-ac | 44 |
 | de-rail:br-193-xload | 25 |
 | de-rail:br-203-1 | 2 |
@@ -955,6 +955,8 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:d-xii | 5 |
 | de-rail:deutz-kg-230-b | 11 |
 | de-rail:dhg-500-c | 10 |
+| de-rail:dr-757-762 | 9 |
+| de-rail:dr-vt-135-061 | 0 |
 | de-rail:e-04 | 32 |
 | de-rail:e-10-12 | 15 |
 | de-rail:e-10-rheingold-1962 | 3 |
@@ -962,12 +964,12 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:e-16 | 27 |
 | de-rail:e-17 | 11 |
 | de-rail:e-18 | 35 |
-| de-rail:e-19-0 | 9 |
+| de-rail:e-19-0 | 10 |
 | de-rail:e-19-1 | 8 |
 | de-rail:e-32 | 15 |
 | de-rail:e-36 | 3 |
 | de-rail:e-410 | 7 |
-| de-rail:e-42 | 11 |
+| de-rail:e-42 | 13 |
 | de-rail:e-44 | 68 |
 | de-rail:e-44-5 | 10 |
 | de-rail:e-52 | 13 |
@@ -1040,11 +1042,12 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:talent-2-5 | 4 |
 | de-rail:tss-4 | 3 |
 | de-rail:tssd-750 | 4 |
-| de-rail:v-100 | 71 |
+| de-rail:twindexx-vario-3tlg | 0 |
+| de-rail:v-100 | 76 |
 | de-rail:v-140-001 | 3 |
 | de-rail:v-160 | 76 |
 | de-rail:v-160-lollo | 17 |
-| de-rail:v-180 | 47 |
+| de-rail:v-180 | 50 |
 | de-rail:v-180-6a | 28 |
 | de-rail:v-200 | 25 |
 | de-rail:v-200-vorserie | 8 |
@@ -1059,7 +1062,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:v-80 | 12 |
 | de-rail:v-90 | 76 |
 | de-rail:v-90-291 | 1 |
-| de-rail:voith-gravita-10-bb | 16 |
+| de-rail:voith-gravita-10-bb | 18 |
 | de-rail:voith-gravita-15-bb | 3 |
 | de-rail:vossloh-g-6 | 8 |
 | de-rail:vt-08-5 | 3 |
@@ -1074,7 +1077,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:vt-95 | 21 |
 | de-rail:vt-98 | 37 |
 | de-rail:wr-200-b-14 | 44 |
-| de-rail:wr-360-c14 | 41 |
+| de-rail:wr-360-c14 | 44 |
 | freight-cars:bierwagen-bay-422 | 3 |
 | freight-cars:csd-ds-k | 4 |
 | freight-cars:dampfschneeschleuder-henschel | 2 |
@@ -1083,7 +1086,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:dr-rollwagen-rf4 | 7 |
 | freight-cars:ealos-t-058 | 5 |
 | freight-cars:eanos-052 | 122 |
-| freight-cars:eaos-106 | 106 |
+| freight-cars:eaos-106 | 115 |
 | freight-cars:eas-066 | 31 |
 | freight-cars:eas-069 | 15 |
 | freight-cars:el-u-061 | 2 |
@@ -1094,7 +1097,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:faals-150 | 16 |
 | freight-cars:faals-151 | 2 |
 | freight-cars:faccnpps-48 | 2 |
-| freight-cars:faccns-126 | 19 |
+| freight-cars:faccns-126 | 29 |
 | freight-cars:facns-133 | 3 |
 | freight-cars:fads-175 | 30 |
 | freight-cars:fakks-127 | 7 |
@@ -1160,7 +1163,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:k-verbandsbauart | 11 |
 | freight-cars:k-wuppertal | 4 |
 | freight-cars:kbs-442 | 42 |
-| freight-cars:kds-54 | 41 |
+| freight-cars:kds-54 | 48 |
 | freight-cars:kkt-57 | 1 |
 | freight-cars:klima-schneepflug | 2 |
 | freight-cars:kran-bauart-100 | 1 |
@@ -1214,7 +1217,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:r-stuttgart | 14 |
 | freight-cars:remms-665 | 5 |
 | freight-cars:rens-uic | 3 |
-| freight-cars:res-687 | 109 |
+| freight-cars:res-687 | 110 |
 | freight-cars:res-x-679 | 1 |
 | freight-cars:rgs-3910 | 10 |
 | freight-cars:rhb-fb-8501 | 3 |
@@ -1248,7 +1251,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:rlmmps-650 | 16 |
 | freight-cars:rlmmps-651 | 2 |
 | freight-cars:rm-stuttgart | 3 |
-| freight-cars:rmms-3960 | 6 |
+| freight-cars:rmms-3960 | 15 |
 | freight-cars:rmms-663 | 7 |
 | freight-cars:rmms-ulm | 8 |
 | freight-cars:rnoos-644 | 6 |
@@ -1281,7 +1284,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:sgns-694 | 2 |
 | freight-cars:sgs-693 | 3 |
 | freight-cars:shimmns-708 | 41 |
-| freight-cars:shimmns-718 | 86 |
+| freight-cars:shimmns-718 | 92 |
 | freight-cars:shmmns-s12 | 4 |
 | freight-cars:slmmps | 13 |
 | freight-cars:sm-augsburg | 3 |
@@ -1291,14 +1294,14 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:ssw-koeln | 11 |
 | freight-cars:ssy-koeln | 41 |
 | freight-cars:tadgs-959 | 17 |
-| freight-cars:tads-958 | 16 |
+| freight-cars:tads-958 | 19 |
 | freight-cars:taems-888 | 3 |
 | freight-cars:taems-889 | 3 |
 | freight-cars:taems-890 | 1 |
 | freight-cars:tal-963 | 3 |
 | freight-cars:talns-968 | 1 |
 | freight-cars:tamns-886 | 9 |
-| freight-cars:tamns-893 | 15 |
+| freight-cars:tamns-893 | 16 |
 | freight-cars:tanoos-896 | 5 |
 | freight-cars:taoos-894 | 11 |
 | freight-cars:tbis-869 | 4 |
@@ -1318,7 +1321,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:uacns-70 | 10 |
 | freight-cars:uacns-82 | 4 |
 | freight-cars:uacs-4511 | 11 |
-| freight-cars:uacs-8090 | 23 |
+| freight-cars:uacs-8090 | 24 |
 | freight-cars:uahs-franco-belge | 18 |
 | freight-cars:uces-9120 | 1 |
 | freight-cars:ud-mas | 10 |
@@ -1426,7 +1429,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:bfd-ab4-53 | 1 |
 | passenger-cars:bfd-c2 | 4 |
 | passenger-cars:bge-modern | 3 |
-| passenger-cars:bghw-reko | 25 |
+| passenger-cars:bghw-reko | 26 |
 | passenger-cars:bi-29 | 12 |
 | passenger-cars:bi-s | 24 |
 | passenger-cars:bimdz-268 | 10 |
@@ -1714,6 +1717,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:tgv-duplex-mittelwagen | 14 |
 | passenger-cars:tgv-reseau-endwagen | 7 |
 | passenger-cars:tgv-reseau-mittelwagen | 21 |
+| passenger-cars:twindexx-vario-mw | 31 |
 | passenger-cars:uic-x-fs | 15 |
 | passenger-cars:vb-141 | 1 |
 | passenger-cars:vb-142 | 6 |

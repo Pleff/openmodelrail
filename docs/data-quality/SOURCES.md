@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-71 · 29.12.2026
+
+`4` neue Vorbilder aus der deutschen Wikipedia in fester Version mit verifizierter `wikidataId`: `Bombardier Twindexx Vario` ([oldid=273069722](https://de.wikipedia.org/w/index.php?oldid=273069722), `Q687696`), `DR 757 bis 762` ([oldid=263059515](https://de.wikipedia.org/w/index.php?oldid=263059515), `Q23786384`) und `DR 135 061 … 132` ([oldid=273397423](https://de.wikipedia.org/w/index.php?oldid=273397423), `Q1155489`). Qdecoder-CV-8-Kennung (`55`) nach NMRA S-9.2.2 Appendix A. Details in [DQ-71](DQ-71.md).
+
 ## DQ-70 · 29.12.2026
 
 `9` neue Triebfahrzeug-Vorbilder (`de-rail:bay-p-3-5-h`, `et-89`, `vt-137-347`, `br-424`, `voith-gravita-15-bb`, `bay-eg-4`, `ch-at-rail:rh-4024`, `kkstb-178`, `rail-plus:csd-t-334-0`) und `3` neue Güterwagen-Vorbilder (`freight-cars:g-10-ohne-bh`, `o-02-schwerin`, `rgs-3910`) sowie `4` ergänzte Vorbildlängen (`br-03-10-db/dr/stromlinie`, `bc-21`) mit festen Wikipedia-Revisionen (`oldid`), verifizierten `wikidataId`s (`10` neue Q-IDs) und Fachquellen (`vvm-museumsbahn.de`, `laenderbahnzeit.de`, `trix.de`). Details in [DQ-70](DQ-70.md).

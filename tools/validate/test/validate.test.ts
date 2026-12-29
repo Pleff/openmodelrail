@@ -3847,7 +3847,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
     path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
   const catalog = read("prototypes", "passenger-cars");
   const prototypes = new Map<string, any>(catalog.prototypes.map((p: any) => [p.id, p]));
-  assert.equal(prototypes.size, 406);
+  assert.equal(prototypes.size, 407);
   for (const p of prototypes.values()) {
     assert.ok(catalog.sources[p.src], p.id);
     // No documented length: the drawing says so instead of showing a guess as a fact
@@ -5591,4 +5591,79 @@ test("DQ-70: new loco/wagon prototypes, verified lengths, alias disambiguation, 
   }
   assert.ok(newLinks >= 115, `newLinks=${newLinks} < 115`);
   assert.ok(totalLinked >= 15780, `totalLinked=${totalLinked} < 15780`);
+});
+
+test("DQ-71: CV8 consistency check, Twindexx/DR prototypes, and uniform wagon set resolution", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+
+  // Qdecoder CV 8 fixed to official NMRA ID 55
+  const acc = read("digital/decoders/accessory-decoders.omrail.json");
+  const z1 = acc.items.find((i: any) => i.id === "qdecoder:Z1-16Signal");
+  const za1 = acc.items.find((i: any) => i.id === "qdecoder:ZA1-16plus");
+  assert.equal(z1?.nmraManufacturerId, 55);
+  assert.equal(z1?.cvs?.find((c: any) => c.cv === 8)?.defaultValue, 55);
+  assert.equal(za1?.nmraManufacturerId, 55);
+
+  // Validator rejects mismatched nmraManufacturerId and CV 8 defaultValue
+  const cv8Errs: ValidationIssue[] = [];
+  checkDigitalCatalog(
+    {
+      omrail: "0.1.0",
+      kind: "digital-catalog",
+      id: "cv8test",
+      name: "CV8 Test",
+      lang: "de",
+      domain: "DECODER",
+      items: [
+        {
+          id: "cv8test:1",
+          type: "decoder",
+          makerRef: "maker:qdecoder",
+          nmraManufacturerId: 85,
+          cvs: [{ cv: 8, name: "CV8", defaultValue: 99 }],
+        },
+      ],
+    },
+    "cv8test.omrail.json",
+    cv8Errs,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    new Set(["maker:qdecoder"]),
+    new Map([["maker:qdecoder", 55]])
+  );
+  assert.equal(cv8Errs.filter((e) => e.code === "E_CV8_MISMATCH").length, 2);
+
+  // New DQ-71 prototypes carry verified lengthMm, wikidataId, and visual fields
+  const protos = new Map<string, any>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    for (const p of read(`prototypes/${fn}.omrail.json`).prototypes) protos.set(p.id, p);
+  }
+  for (const [id, len, wd] of [
+    ["de-rail:twindexx-vario-3tlg", 78760, "Q687696"],
+    ["passenger-cars:twindexx-vario-mw", 26800, "Q687696"],
+    ["de-rail:dr-757-762", 21020, "Q23786384"],
+    ["de-rail:dr-vt-135-061", 12280, "Q1155489"],
+  ] as const) {
+    const p = protos.get(id);
+    assert.ok(p, id);
+    assert.equal(p.lengthMm, len, id);
+    assert.equal(p.wikidataId, wd, id);
+    assert.ok(p.appearance?.bodyStyle && p.livery?.body && p.silhouette?.bodyPath, id);
+  }
+
+  // Misclassified Twindexx Mittelwagen are CAR (not RAILCAR)
+  const brawa = read("vehicles/h0-brawa.omrail.json");
+  for (const art of ["44536", "44537", "44540", "44541", "44545"]) {
+    const a = brawa.articles.find((x: any) => x.article === art);
+    assert.equal(a?.units?.[0]?.kind, "CAR", `h0-brawa:${art}`);
+    assert.equal(a?.units?.[0]?.prototypeRef, "passenger-cars:twindexx-vario-mw", `h0-brawa:${art}`);
+  }
+
+  // Spot-check uniform set resolution keeps no fabricated per-unit lengthMm
+  const tt = read("vehicles/tt-tillig.omrail.json");
+  const s01039 = tt.articles.find((x: any) => x.article === "01039");
+  assert.equal(s01039?.units?.length, 2);
+  assert.ok(s01039.units.every((u: any) => u.prototypeRef === "freight-cars:faccns-126" && u.lengthMm === undefined));
 });

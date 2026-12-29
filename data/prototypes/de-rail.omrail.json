@@ -1635,6 +1635,42 @@
       "title": "Wikipedia: Württembergische C (Revision 259656129)",
       "date": "2026-12-29",
       "url": "https://de.wikipedia.org/w/index.php?oldid=259656129"
+    },
+    "wp-dr-03-10-dq70": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia: DR-Baureihe 03.10 (oldid=267115570)",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=267115570"
+    },
+    "wp-dr-38-4": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia: DR-Baureihe 38.4 (oldid=259656814)",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=259656814"
+    },
+    "wp-dr-et-89": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia: DR-Baureihe ET 89 (oldid=261976358)",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=261976358"
+    },
+    "wp-dr-137-347": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia: DR 137 347 … 396 (oldid=247635570)",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=247635570"
+    },
+    "wp-db-424": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia: DB-Baureihe 424 (oldid=268753822)",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=268753822"
+    },
+    "wp-dr-e73": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia: DR-Baureihe E 73 (oldid=214091088)",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=214091088"
     }
   },
   "prototypes": [
@@ -12320,7 +12356,8 @@
         "VI"
       ],
       "railwayRefs": [
-        "railway:db-ag"
+        "railway:db-ag",
+        "railway:db-bahnbau"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -18611,7 +18648,9 @@
         ]
       },
       "src": "wp-dr-baureihe-03-10",
-      "wikidataId": "Q539972"
+      "wikidataId": "Q539972",
+      "lengthMm": 23905,
+      "note": "LüP 23.905 mm nach Wikipedia (oldid=267115570)."
     },
     {
       "id": "de-rail:br-03-10-db",
@@ -18769,7 +18808,9 @@
         ]
       },
       "src": "wp-dr-baureihe-03-10",
-      "wikidataId": "Q539972"
+      "wikidataId": "Q539972",
+      "lengthMm": 23905,
+      "note": "LüP 23.905 mm nach Wikipedia (oldid=267115570)."
     },
     {
       "id": "de-rail:br-03-10-dr",
@@ -18924,7 +18965,9 @@
         ]
       },
       "src": "wp-dr-baureihe-03-10",
-      "wikidataId": "Q539972"
+      "wikidataId": "Q539972",
+      "lengthMm": 23905,
+      "note": "LüP 23.905 mm nach Wikipedia (oldid=267115570)."
     },
     {
       "id": "de-rail:br-78-10",
@@ -20357,6 +20400,7 @@
       "railwayRefs": [
         "railway:lag",
         "railway:drg",
+        "railway:drb",
         "railway:db"
       ],
       "appearance": {
@@ -26780,7 +26824,7 @@
         "BR 236",
         "ÖBB 2065",
         "FS D 236",
-        "ČSD T 334.0",
+        "ČSD T 334.004",
         "SNCF Y 50100"
       ],
       "name": "Wehrmachtslokomotive WR 360 C 14, spätere V 36",
@@ -40669,7 +40713,9 @@
       "aliases": [
         "DR E 42",
         "DR 242",
-        "DB 142 (E-Lok)"
+        "DB 142 (E-Lok)",
+        "Ae 477",
+        "Ae 476"
       ],
       "name": "E 42 – Güterzug- und Personenzug-Elektrolokomotive der DR, ab 1970 BR 242",
       "kind": "LOCO",
@@ -43603,6 +43649,711 @@
           }
         ]
       }
+    },
+    {
+      "id": "de-rail:bay-p-3-5-h",
+      "code": "bay-p-3-5-h",
+      "class": "BR 38.4 / P 3/5 H",
+      "aliases": [
+        "Bayerische P 3/5 H",
+        "BR 38.4",
+        "P 3/5 H",
+        "Baureihe 38.4"
+      ],
+      "name": "Bayerische Personenzuglokomotive P 3/5 H (DR-Baureihe 38.4)",
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C h4v",
+      "lengthMm": 19440,
+      "vmaxKmh": 90,
+      "powerKw": 880,
+      "weightTonnes": 72.1,
+      "builtFrom": 1921,
+      "builtTo": 1921,
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railwayRefs": [
+        "railway:drg",
+        "railway:db"
+      ],
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 2900,
+        "heightMm": 4150,
+        "steam": {
+          "boilerDiameterMm": 1600,
+          "boilerCenterHeightMm": 2800,
+          "windDeflectors": "NONE",
+          "domes": 2,
+          "tenderStyle": "BOX",
+          "locoFraction": 0.61
+        },
+        "wheels": [
+          {
+            "pos": 0.115,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.19,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.285,
+            "diameterMm": 1750,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.39,
+            "diameterMm": 1750,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.495,
+            "diameterMm": 1750,
+            "spokes": true,
+            "driven": true
+          },
+          {
+            "pos": 0.69,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.745,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.855,
+            "diameterMm": 1000,
+            "spokes": true
+          },
+          {
+            "pos": 0.91,
+            "diameterMm": 1000,
+            "spokes": true
+          }
+        ]
+      },
+      "livery": {
+        "body": "#1f2226",
+        "roof": "#17191d",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "RAL 9005/3002 Schwarz/Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 44 L 22 25 L 92 25 L 92 15 L 118 15 L 118 44 Z M 124 44 L 124 24 L 180 24 L 180 44 Z",
+        "detailPaths": [
+          "M 30 25 L 30 15 L 36 15 L 36 25",
+          "M 52 25 A 5.5 5.5 0 0 1 63 25",
+          "M 96 20 L 112 20 L 112 28 L 96 28 Z",
+          "M 18 44 L 182 44",
+          "M 12 42 L 18 42 M 180 42 L 186 42"
+        ],
+        "wheels": [
+          {
+            "cx": 28,
+            "r": 4
+          },
+          {
+            "cx": 40,
+            "r": 4
+          },
+          {
+            "cx": 58,
+            "r": 7.5
+          },
+          {
+            "cx": 76,
+            "r": 7.5
+          },
+          {
+            "cx": 94,
+            "r": 7.5
+          },
+          {
+            "cx": 134,
+            "r": 4.2
+          },
+          {
+            "cx": 146,
+            "r": 4.2
+          },
+          {
+            "cx": 160,
+            "r": 4.2
+          },
+          {
+            "cx": 172,
+            "r": 4.2
+          }
+        ]
+      },
+      "src": "wp-dr-38-4",
+      "wikidataId": "Q1155057",
+      "note": "80 Exemplare von Maffei (1921) für die Gruppenverwaltung Bayern. LüP 19.440 mm, 880 kW, 72,1 t (Lok)."
+    },
+    {
+      "id": "de-rail:et-89",
+      "code": "et-89",
+      "class": "ET 89 „Rübezahl“",
+      "aliases": [
+        "DRG ET 89",
+        "BR ET89",
+        "ET89",
+        "elT 517",
+        "elT 1011–1021",
+        "Rübezahl"
+      ],
+      "name": "Elektrischer Triebwagen DRG ET 89 („Rübezahl“)",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "(1A)(A1)",
+      "lengthMm": 21900,
+      "vmaxKmh": 65,
+      "powerKw": 468,
+      "weightTonnes": 70,
+      "builtFrom": 1926,
+      "builtTo": 1926,
+      "eras": [
+        "II",
+        "III"
+      ],
+      "railwayRefs": [
+        "railway:drg",
+        "railway:db"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "widthMm": 3080,
+        "heightMm": 3990,
+        "frontSlope": 0.05,
+        "windows": [
+          [
+            0.06,
+            0.94
+          ]
+        ],
+        "bogies": [
+          [
+            0.12,
+            0.3
+          ],
+          [
+            0.7,
+            0.88
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.145,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.275,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.725,
+            "diameterMm": 950
+          },
+          {
+            "pos": 0.855,
+            "diameterMm": 950
+          }
+        ],
+        "pantographStyle": "DIAMOND",
+        "pantographs": [
+          0.28,
+          0.72
+        ]
+      },
+      "livery": {
+        "body": "#364d3d",
+        "roof": "#7a7f84",
+        "chassis": "#25292e",
+        "label": "Reichsbahngrün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 45 L 20 23 Q 22 20 30 20 L 170 20 Q 178 20 180 23 L 182 45 Z",
+        "detailPaths": [
+          "M 28 26 L 44 26 L 44 33 L 28 33 Z",
+          "M 52 26 L 148 26 L 148 33 L 52 33 Z",
+          "M 156 26 L 172 26 L 172 33 L 156 33 Z",
+          "M 12 43 L 18 43 M 182 43 L 188 43"
+        ],
+        "wheels": [
+          {
+            "cx": 42,
+            "r": 4.6
+          },
+          {
+            "cx": 60,
+            "r": 4.6
+          },
+          {
+            "cx": 140,
+            "r": 4.6
+          },
+          {
+            "cx": 158,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-dr-et-89",
+      "wikidataId": "Q1155241",
+      "note": "11 Triebwagen für das schlesische Netz (1926). LüP 21.900 mm, Stundenleistung 468 kW, 70 t."
+    },
+    {
+      "id": "de-rail:vt-137-347",
+      "code": "vt-137-347",
+      "class": "DR 137 347–396 / VT 60.5",
+      "aliases": [
+        "DR 137 347",
+        "BR VT137",
+        "VT 60.5",
+        "BR 660",
+        "DB 723"
+      ],
+      "name": "Nebenbahn-Dieseltriebwagen DR 137 347–396 (DB VT 60.5 / 723)",
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "axleFormula": "(1A)'2'",
+      "lengthMm": 22080,
+      "vmaxKmh": 80,
+      "powerKw": 166,
+      "weightTonnes": 37.4,
+      "builtFrom": 1939,
+      "builtTo": 1940,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railwayRefs": [
+        "railway:drg",
+        "railway:db"
+      ],
+      "appearance": {
+        "bodyStyle": "COACH",
+        "windows": [
+          [
+            0.08,
+            0.92
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.14,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.28,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.72,
+            "diameterMm": 900
+          },
+          {
+            "pos": 0.86,
+            "diameterMm": 900
+          }
+        ]
+      },
+      "livery": {
+        "body": "#8f2424",
+        "secondary": "#dfd4b8",
+        "roof": "#7a7f84",
+        "chassis": "#2c3035",
+        "label": "Weinrot / Beige · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 45 L 20 23 Q 22 20 30 20 L 170 20 Q 178 20 180 23 L 182 45 Z",
+        "detailPaths": [
+          "M 28 26 L 44 26 L 44 33 L 28 33 Z",
+          "M 52 26 L 148 26 L 148 33 L 52 33 Z",
+          "M 156 26 L 172 26 L 172 33 L 156 33 Z",
+          "M 12 43 L 18 43 M 182 43 L 188 43"
+        ],
+        "wheels": [
+          {
+            "cx": 42,
+            "r": 4.6
+          },
+          {
+            "cx": 60,
+            "r": 4.6
+          },
+          {
+            "cx": 140,
+            "r": 4.6
+          },
+          {
+            "cx": 158,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-dr-137-347",
+      "wikidataId": "Q1155529",
+      "note": "40 Nebenbahn-Triebwagen (1939–1940), später DB VT 60.5 / BR 660 bzw. Messfahrzeug 723. LüP 22.080 mm, 37,4 t."
+    },
+    {
+      "id": "de-rail:br-424",
+      "code": "br-424",
+      "class": "BR 424",
+      "aliases": [
+        "ET 424",
+        "DB 424",
+        "424"
+      ],
+      "name": "Elektrotriebzug DB-Baureihe 424 (4-teilig, S-Bahn)",
+      "kind": "RAILCAR",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'(Bo')(2')(Bo')Bo'",
+      "lengthMm": 67500,
+      "vmaxKmh": 140,
+      "powerKw": 2350,
+      "weightTonnes": 137,
+      "builtFrom": 1999,
+      "builtTo": 2000,
+      "eras": [
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:db-ag"
+      ],
+      "appearance": {
+        "bodyStyle": "STREAMLINED",
+        "heightMm": 4290,
+        "articulated": true,
+        "pantographs": [
+          0.5
+        ],
+        "pantographStyle": "SINGLE_ARM",
+        "bogies": [
+          [
+            0.06,
+            0.14
+          ],
+          [
+            0.24,
+            0.3
+          ],
+          [
+            0.47,
+            0.53
+          ],
+          [
+            0.7,
+            0.76
+          ],
+          [
+            0.86,
+            0.94
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.08,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.12,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.27,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.5,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.73,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.88,
+            "diameterMm": 850
+          },
+          {
+            "pos": 0.92,
+            "diameterMm": 850
+          }
+        ]
+      },
+      "livery": {
+        "body": "#bf1e24",
+        "roof": "#7a8086",
+        "chassis": "#363b42",
+        "wheels": "#363b42",
+        "stripe": "#f0f2f4",
+        "label": "DB Verkehrsrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 10 44 L 14 22 L 186 22 L 190 44 Z",
+        "detailPaths": [
+          "M 18 27 L 182 27 L 182 35 L 18 35 Z",
+          "M 10 44 L 190 44"
+        ],
+        "wheels": [
+          {
+            "cx": 28,
+            "r": 4
+          },
+          {
+            "cx": 42,
+            "r": 4
+          },
+          {
+            "cx": 158,
+            "r": 4
+          },
+          {
+            "cx": 172,
+            "r": 4
+          }
+        ]
+      },
+      "src": "wp-db-424",
+      "wikidataId": "Q3721997",
+      "note": "40 vierteilige S-Bahn-Triebzüge (1999–2000). LüK 67.500 mm, 2.350 kW, 137,0 t."
+    },
+    {
+      "id": "de-rail:voith-gravita-15-bb",
+      "code": "voith-gravita-15-bb",
+      "class": "Voith Gravita 15 BB",
+      "aliases": [
+        "Gravita 15 BB",
+        "Gravita 15L BB",
+        "BR 265",
+        "DB BR 265"
+      ],
+      "name": "Dieselhydraulische Rangier-/Streckenlokomotive Voith Gravita 15 BB (DB BR 265)",
+      "kind": "LOCO",
+      "traction": "DIESEL",
+      "axleFormula": "B'B'",
+      "lengthMm": 16860,
+      "vmaxKmh": 100,
+      "builtFrom": 2010,
+      "builtTo": 2014,
+      "eras": [
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:db-ag"
+      ],
+      "appearance": {
+        "bodyStyle": "CENTER_CAB",
+        "heightMm": 4200,
+        "widthMm": 2950,
+        "windows": [
+          [
+            0.44,
+            0.56
+          ]
+        ],
+        "bogies": [
+          [
+            0.14,
+            0.34
+          ],
+          [
+            0.66,
+            0.86
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.18,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.3,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.7,
+            "diameterMm": 1000
+          },
+          {
+            "pos": 0.82,
+            "diameterMm": 1000
+          }
+        ]
+      },
+      "livery": {
+        "body": "#b92025",
+        "roof": "#555a60",
+        "chassis": "#30343a",
+        "stripe": "#e6e8eb",
+        "label": "DB Verkehrsrot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 14 27 L 82 27 L 82 14 L 118 14 L 118 27 L 186 27 L 186 44 Z",
+        "detailPaths": [
+          "M 86 18 L 114 18 L 114 28 L 86 28 Z",
+          "M 14 44 L 186 44",
+          "M 8 42 L 14 42 M 186 42 L 192 42"
+        ],
+        "wheels": [
+          {
+            "cx": 36,
+            "r": 5.5
+          },
+          {
+            "cx": 60,
+            "r": 5.5
+          },
+          {
+            "cx": 140,
+            "r": 5.5
+          },
+          {
+            "cx": 164,
+            "r": 5.5
+          }
+        ]
+      },
+      "src": "wp-voith-gravita",
+      "wikidataId": "Q2530530",
+      "note": "Größere Gravita-Variante (15 BB / 15L BB, DB BR 265). LüP 16.860 mm nach Wikipedia (oldid=270444719)."
+    },
+    {
+      "id": "de-rail:bay-eg-4",
+      "code": "bay-eg-4",
+      "class": "EG 4 / E 73",
+      "aliases": [
+        "Bayerische EG 4",
+        "EG 4 x 1/1",
+        "EG4",
+        "E 73 01",
+        "E 73 02"
+      ],
+      "name": "Bayerische Elektrolokomotive EG 4 × 1/1 (DR-Baureihe E 73 01–02)",
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "Bo'Bo'",
+      "lengthMm": 10990,
+      "vmaxKmh": 50,
+      "powerKw": 790,
+      "weightTonnes": 56,
+      "builtFrom": 1914,
+      "builtTo": 1915,
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railwayRefs": [
+        "railway:k-bay-sts-b",
+        "railway:drg",
+        "railway:db"
+      ],
+      "appearance": {
+        "bodyStyle": "BOX",
+        "wheels": [
+          {
+            "pos": 0.16,
+            "diameterMm": 1000,
+            "driven": true
+          },
+          {
+            "pos": 0.34,
+            "diameterMm": 1000,
+            "driven": true
+          },
+          {
+            "pos": 0.66,
+            "diameterMm": 1000,
+            "driven": true
+          },
+          {
+            "pos": 0.84,
+            "diameterMm": 1000,
+            "driven": true
+          }
+        ],
+        "frontSlope": 0.018,
+        "windows": [
+          [
+            0.095,
+            0.155
+          ],
+          [
+            0.845,
+            0.905
+          ]
+        ],
+        "louvres": [
+          [
+            0.25,
+            0.39
+          ],
+          [
+            0.61,
+            0.75
+          ]
+        ],
+        "pantographs": [
+          0.255,
+          0.745
+        ],
+        "pantographStyle": "DIAMOND",
+        "bogies": [
+          [
+            0.21,
+            0.79
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#4b5a49",
+        "roof": "#7a7f84",
+        "chassis": "#25292e",
+        "label": "Bayerisch-Grün · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M18 44 V20 H182 V44 Z",
+        "detailPaths": [
+          "M10 42 H190",
+          "M30 24 h13 v8 h-13 Z M157 24 h13 v8 h-13 Z",
+          "M56 20 l-10 -6 l10 -6 l10 6 Z",
+          "M144 20 l-10 -6 l10 -6 l10 6 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 53.2,
+            "r": 4.3
+          },
+          {
+            "cx": 146.8,
+            "r": 4.3
+          }
+        ]
+      },
+      "src": "wp-dr-e73",
+      "wikidataId": "Q1155276",
+      "note": "Krauss & Co. / Bergmann (1914–1915). LüP 10.990 mm, 790 kW, 56 t, 50 km/h."
     }
   ]
 }

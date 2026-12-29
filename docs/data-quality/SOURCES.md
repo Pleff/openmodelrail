@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-70 · 29.12.2026
+
+`9` neue Triebfahrzeug-Vorbilder (`de-rail:bay-p-3-5-h`, `et-89`, `vt-137-347`, `br-424`, `voith-gravita-15-bb`, `bay-eg-4`, `ch-at-rail:rh-4024`, `kkstb-178`, `rail-plus:csd-t-334-0`) und `3` neue Güterwagen-Vorbilder (`freight-cars:g-10-ohne-bh`, `o-02-schwerin`, `rgs-3910`) sowie `4` ergänzte Vorbildlängen (`br-03-10-db/dr/stromlinie`, `bc-21`) mit festen Wikipedia-Revisionen (`oldid`), verifizierten `wikidataId`s (`10` neue Q-IDs) und Fachquellen (`vvm-museumsbahn.de`, `laenderbahnzeit.de`, `trix.de`). Details in [DQ-70](DQ-70.md).
+
 ## DQ-69 · 29.12.2026
 
 Zentraler Hersteller-Katalog `data/manufacturers/manufacturers.omrail.json` (`58` Einträge, `22` verifizierte NMRA-S-9.2.2-Appendix-A-CV-8-IDs, `22` live über die Wikipedia-/Wikidata-API `ppprop=wikibase_item` + `wbgetentities` verifizierte eindeutige `wikidataId`s, `49` offizielle Websites).

@@ -541,6 +541,24 @@
       "title": "almetalbahn-online.de: Preußische gedeckte Güterwagen Musterblatt IIb/IId8 (G 02)",
       "date": "2026-12-29",
       "url": "https://www.almetalbahn-online.de/"
+    },
+    "wp-verbandsbauart-dq70": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Wikipedia: Güterwagen der Verbandsbauart (oldid=255896970)",
+      "url": "https://de.wikipedia.org/w/index.php?oldid=255896970"
+    },
+    "laenderbahnzeit-o02-dq70": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Laenderbahnzeit.de: Preußischer Kohlenwagen O 02 Schwerin (II d1)",
+      "url": "https://www.laenderbahnzeit.de/"
+    },
+    "trix-rgs-3910-dq70": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "Trix/DR-Bauartdaten: Containertragwagen Rgs 3910",
+      "url": "https://www.trix.de/"
     }
   },
   "prototypes": [
@@ -1862,7 +1880,8 @@
       "railwayRefs": [
         "railway:aae",
         "railway:clip",
-        "railway:gysev-cargo"
+        "railway:gysev-cargo",
+        "railway:db-ag"
       ]
     },
     {
@@ -22647,6 +22666,249 @@
       },
       "src": "almetalbahn-g02",
       "note": "LüP 9.600 mm mit Bremserhaus (9.300 mm ohne Bremserhaus)."
+    },
+    {
+      "id": "freight-cars:g-10-ohne-bh",
+      "code": "g-10-ohne-bh",
+      "class": "G 10 (ohne Bremserhaus)",
+      "aliases": [
+        "G 10 ungebremst",
+        "G10 ungebremst",
+        "G 10 ohne Bremserhaus",
+        "Musterblatt A 2"
+      ],
+      "name": "Gedeckter Güterwagen Verbandsbauart G 10 ohne Bremserhaus (A 2)",
+      "kind": "CAR",
+      "category": "BOX",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 9300,
+      "builtFrom": 1910,
+      "builtTo": 1927,
+      "eras": [
+        "I",
+        "II",
+        "III",
+        "IV"
+      ],
+      "railwayRefs": [
+        "railway:kpev",
+        "railway:drg",
+        "railway:db",
+        "railway:dr"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.2656,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7344,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 18.93 Q 100 10.93 194 18.93 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 19.93 L 114 19.93 L 114 42.28 L 86 42.28 Z",
+          "M 26 18.93 L 26.5 18.93 L 26.5 42.28 L 26 42.28 Z",
+          "M 173.5 18.93 L 174 18.93 L 174 42.28 L 173.5 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 55.94,
+            "r": 4.6
+          },
+          {
+            "cx": 144.06,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "wp-verbandsbauart-dq70",
+      "wikidataId": "Q1499052",
+      "note": "Gedeckter Güterwagen der Verbandsbauart (Musterblatt A 2) ohne Bremserhaus, LüP 9.300 mm (gebremst mit Bremserhaus siehe G 02, 9.600 mm)."
+    },
+    {
+      "id": "freight-cars:o-02-schwerin",
+      "code": "o-02-schwerin",
+      "class": "O 02 „Schwerin“",
+      "aliases": [
+        "O 02",
+        "O02",
+        "Schwerin",
+        "II d1"
+      ],
+      "name": "Offener Güterwagen / Kohlenwagen O 02 „Schwerin“ (mit Bremserhaus)",
+      "kind": "CAR",
+      "category": "OPEN",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 7300,
+      "builtFrom": 1901,
+      "builtTo": 1920,
+      "eras": [
+        "I",
+        "II",
+        "III"
+      ],
+      "railwayRefs": [
+        "railway:kpev",
+        "railway:drg",
+        "railway:db",
+        "railway:dr"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.22,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.78,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 26.65 L 194 26.65 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 28.19 26.65 L 28.69 26.65 L 28.69 42.28 L 28.19 42.28 Z",
+          "M 48.64 26.65 L 49.14 26.65 L 49.14 42.28 L 48.64 42.28 Z",
+          "M 69.08 26.65 L 69.58 26.65 L 69.58 42.28 L 69.08 42.28 Z",
+          "M 89.53 26.65 L 90.03 26.65 L 90.03 42.28 L 89.53 42.28 Z",
+          "M 109.97 26.65 L 110.47 26.65 L 110.47 42.28 L 109.97 42.28 Z",
+          "M 130.42 26.65 L 130.92 26.65 L 130.92 42.28 L 130.42 42.28 Z",
+          "M 150.86 26.65 L 151.36 26.65 L 151.36 42.28 L 150.86 42.28 Z",
+          "M 171.31 26.65 L 171.81 26.65 L 171.81 42.28 L 171.31 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 47.36,
+            "r": 4.6
+          },
+          {
+            "cx": 152.64,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "laenderbahnzeit-o02-dq70",
+      "note": "Preußischer Kohlenwagen Musterblatt II d1 (Gattungsbezirk Schwerin). Gebremst mit Bremserhaus LüP 7.300 mm (ungebremst 6.600 mm)."
+    },
+    {
+      "id": "freight-cars:rgs-3910",
+      "code": "rgs-3910",
+      "class": "Rgs 3910",
+      "aliases": [
+        "Rgs-z 3910",
+        "Rgs-w 672",
+        "Rgs"
+      ],
+      "name": "Vierachsiger Containertrag-/Flachwagen Rgs 3910 (DR)",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 19900,
+      "builtFrom": 1968,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:dr",
+        "railway:db-ag"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 1270,
+        "bogies": [
+          [
+            0.0932,
+            0.2289
+          ],
+          [
+            0.7711,
+            0.9068
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1158,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.2063,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7937,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8842,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 16 43.08 L 38 43.08 L 38 44.48 L 16 44.48 Z",
+          "M 46 43.08 L 68 43.08 L 68 44.48 L 46 44.48 Z",
+          "M 76 43.08 L 98 43.08 L 98 44.48 L 76 44.48 Z",
+          "M 106 43.08 L 128 43.08 L 128 44.48 L 106 44.48 Z",
+          "M 136 43.08 L 158 43.08 L 158 44.48 L 136 44.48 Z",
+          "M 166 43.08 L 188 43.08 L 188 44.48 L 166 44.48 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 27.78,
+            "r": 4.35
+          },
+          {
+            "cx": 44.78,
+            "r": 4.35
+          },
+          {
+            "cx": 155.22,
+            "r": 4.35
+          },
+          {
+            "cx": 172.22,
+            "r": 4.35
+          }
+        ]
+      },
+      "src": "trix-rgs-3910-dq70",
+      "note": "Vierachsiger UIC-Standard-Containertrag-/Rungenwagen der DR (Waggonbau Niesky, ab 1968). LüP 19.900 mm."
     }
   ]
 }

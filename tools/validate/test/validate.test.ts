@@ -5527,3 +5527,68 @@ test("DQ-69: manufacturer-catalog invariants, CV 8 IDs, dangling-ref rejection, 
   };
   for (const d of ["tracks", "vehicles", "digital"]) scanDir(d);
 });
+
+test("DQ-70: new loco/wagon prototypes, verified lengths, alias disambiguation, and <3% link tolerance", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    for (const p of read(`prototypes/${fn}.omrail.json`).prototypes) protos.set(p.id, p);
+  }
+  const newEntries: Array<[string, number, string | undefined]> = [
+    ["de-rail:bay-p-3-5-h", 19440, "Q1155057"],
+    ["de-rail:et-89", 21900, "Q1155241"],
+    ["de-rail:vt-137-347", 22080, "Q1155529"],
+    ["de-rail:br-424", 67500, "Q3721997"],
+    ["de-rail:voith-gravita-15-bb", 16860, "Q2530530"],
+    ["de-rail:bay-eg-4", 10990, "Q1155276"],
+    ["ch-at-rail:rh-4024", 66870, "Q89210789"],
+    ["ch-at-rail:kkstb-178", 9358, "Q492291"],
+    ["rail-plus:csd-t-334-0", 9440, "Q337228"],
+    ["freight-cars:g-10-ohne-bh", 9300, "Q1499052"],
+    ["freight-cars:o-02-schwerin", 7300, undefined],
+    ["freight-cars:rgs-3910", 19900, undefined],
+  ];
+  for (const [id, len, wd] of newEntries) {
+    const p = protos.get(id);
+    assert.ok(p, id);
+    assert.equal(p.lengthMm, len, id);
+    assert.ok(p.appearance?.bodyStyle && p.livery?.body && p.silhouette?.bodyPath, id);
+    if (wd) assert.equal(p.wikidataId, wd, id);
+  }
+  for (const [id, len] of [
+    ["de-rail:br-03-10-db", 23905],
+    ["de-rail:br-03-10-dr", 23905],
+    ["de-rail:br-03-10-stromlinie", 23905],
+    ["passenger-cars:bc-21", 13920],
+  ] as const) {
+    assert.equal(protos.get(id)?.lengthMm, len, id);
+  }
+  // DQ-26 disambiguation: V 36 alias narrowed to T 334.004; E 42 includes Ae 477
+  assert.ok(!protos.get("de-rail:wr-360-c14")?.aliases?.includes("ČSD T 334.0"));
+  assert.ok(protos.get("de-rail:e-42")?.aliases?.includes("Ae 477"));
+
+  // Every link targeting a new DQ-70 prototype must stay within <3% length tolerance
+  const newIds = new Set(newEntries.map(([id]) => id));
+  let totalLinked = 0;
+  let newLinks = 0;
+  for (const f of fs.readdirSync(path.join(REPO_ROOT, "data/vehicles")).filter((n) => n.endsWith(".omrail.json"))) {
+    const doc = read(`vehicles/${f}`);
+    const ratio = doc.scaleRatio as number;
+    for (const a of doc.articles) {
+      const units = a.units ?? [];
+      if (a.prototypeRef || units.some((u: any) => u.prototypeRef)) totalLinked++;
+      for (const u of units) {
+        if (newIds.has(u.prototypeRef)) {
+          newLinks++;
+          if (u.lengthMm) {
+            const plen = protos.get(u.prototypeRef).lengthMm as number;
+            const err = Math.abs(u.lengthMm * ratio - plen) / plen;
+            assert.ok(err < 0.03, `${doc.id}:${a.article} -> ${u.prototypeRef}: ${(err * 100).toFixed(2)}%`);
+          }
+        }
+      }
+    }
+  }
+  assert.ok(newLinks >= 115, `newLinks=${newLinks} < 115`);
+  assert.ok(totalLinked >= 15780, `totalLinked=${totalLinked} < 15780`);
+});

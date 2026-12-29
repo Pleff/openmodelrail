@@ -5293,3 +5293,36 @@ test("DQ-63: railway-catalog invariants, homonyms, multilingual names, dangling-
     }
   }
 });
+
+test("DQ-65: BRAWA H0/H0-AC/N catalogs and five new de-rail prototypes validate with <3% length tolerance", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const protos = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  for (const id of ["de-rail:br-65-10", "de-rail:pr-g-10", "de-rail:br-02", "de-rail:br-425", "de-rail:br-426"]) {
+    assert.ok(protos.has(id), `missing ${id}`);
+    assert.match(protos.get(id).wikidataId, /^Q[1-9][0-9]*$/, id);
+  }
+  const specs: [string, number, number, number][] = [
+    ["h0-brawa", 87, 1100, 300],
+    ["h0-brawa-ac", 87, 180, 35],
+    ["n-brawa", 160, 50, 15],
+  ];
+  for (const [cid, denom, minTotal, minLinked] of specs) {
+    const doc = read("vehicles", cid);
+    assert.ok(doc.articles.length >= minTotal, `${cid}: ${doc.articles.length}`);
+    let linked = 0;
+    for (const a of doc.articles) {
+      for (const u of a.units ?? []) {
+        if (!u.prototypeRef) continue;
+        linked++;
+        const p = protos.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+        if (p.lengthMm && u.lengthMm) {
+          assert.ok(Math.abs((u.lengthMm * denom) / p.lengthMm - 1) < 0.03, `${a.id} ${u.lengthMm} / ${p.id}`);
+        }
+      }
+    }
+    assert.ok(linked >= minLinked, `${cid}: linked=${linked} < ${minLinked}`);
+  }
+});

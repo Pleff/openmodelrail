@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 29.12.2026
 
+**[DQ-65](DQ-65.md) abgeschlossen (Welle B1).** BRAWA in drei Katalogen aufgenommen (`h0-brawa`: `1.130`, `h0-brawa-ac`: `186`, `n-brawa`: `51` → **`1.367` Artikel**, **`386` verknüpft**, `< 3 %`); fünf neue verifizierte Vorbilder in `de-rail` angelegt (`br-65-10`, `pr-g-10`, `br-02`, `br-425`, `br-426`).
+
 **[DQ-64](DQ-64.md) abgeschlossen (Welle A).** Bestands-Anreicherung von **BEMO** (`+14` fehlende `manualUrl`s) und **Lenz** (`+2` fehlende `manualUrl`s, `+4` Funktionstabellen / `+58` Tasten) ohne Überschreiben von DQ-54/DQ-55; keine neuen Artikel ohne gedruckte LüP erfunden.
 
 **[DQ-63](DQ-63.md) abgeschlossen.** Zentraler Bahngesellschaften-Katalog `data/railways/railways.omrail.json` (`railway-catalog`) angelegt (**`535`** kanonische Einträge aus `559` Rohwerten, Homonyme `ÖBB`/`OeBB` und `NS`/`Norfolk Southern` getrennt, **`115`** eindeutige verifizierte `wikidataId`s & **`100`** Websites). Alle `5` Vorbildkataloge, `31` Fahrzeugkataloge und `9` Signalsysteme sauber auf `railwayRefs` migriert; Portal-Tab **Bahnen / Railways** mit Alias-Suche & lokalisierten Kürzeln (`SBB`/`CFF`/`FFS`, `SNCB`/`NMBS`) ergänzt.

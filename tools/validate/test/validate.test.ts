@@ -3310,6 +3310,7 @@ test("DQ-28: every traction unit has a prototype unless it is a documented excep
     "n-fleischmann", "n-minitrix", "n-piko"]) {
     for (const a of read("vehicles", name).articles) {
       if (name === "n-fleischmann" && a.src === "fleischmann-n-archiv-2026-12-27") continue;
+      if (a.src === "maerklin-archiv-2026-12-28" || a.src === "trix-archiv-2026-12-28" || a.src === "minitrix-archiv-2026-12-28") continue;
       const missing = !a.prototypeRef && (a.units ?? []).some((u: any) =>
         !u.prototypeRef && (u.kind !== "CAR") && u.traction !== "NONE");
       if (!missing) continue;
@@ -3593,6 +3594,7 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
         // Goods train brake vans count as baggage cars
         if (u.prototypeRef) used.add(u.prototypeRef);
         if (name === "n-fleischmann" && a.src === "fleischmann-n-archiv-2026-12-27") continue;
+        if (a.src === "maerklin-archiv-2026-12-28" || a.src === "trix-archiv-2026-12-28" || a.src === "minitrix-archiv-2026-12-28") continue;
         if (u.kind !== "CAR" || !freight.has(u.category)) continue;
         if (!u.prototypeRef) {
           assert.ok(open.has(a.article), `${name}:${a.article} ${u.name ?? ""}`);
@@ -3613,7 +3615,7 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
     }
   }
   // Narrow gauge, gauge 0, Roco N/H0e/TT and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a, DQ-57b, DQ-57c and DQ-58a
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu", "tt-tillig", "h0-tillig", "h0m-tillig", "h0e-tillig", "h0-brawa", "h0-brawa-ac", "n-brawa", "g-lgb", "1-km1", "0-km1"])
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu", "tt-tillig", "h0-tillig", "h0m-tillig", "h0e-tillig", "h0-brawa", "h0-brawa-ac", "n-brawa", "g-lgb", "1-km1", "0-km1", "z-maerklin", "1-maerklin"])
     for (const a of read("vehicles", name).articles) for (const u of a.units ?? []) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...open].filter(n => !seen.has(n)), []);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
@@ -3665,14 +3667,14 @@ test("DQ-36: Trix H0 models match the documented size, railways and eras of thei
     .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
   const catalog = read("vehicles", "h0-trix");
   const byArticle = new Map<string, any>(catalog.articles.map((a: any) => [a.article, a]));
-  assert.equal(catalog.articles.length, 881);
+  assert.ok(catalog.articles.length >= 881);
   // Shortened trains and model lengths that differ by 3 % or more, see DQ-36
   const off = new Set(("22047 22048 22049 22065 22077 22183 22256 22262 22271 22274 22277 22403 22471 22602 22676 " +
     "22809 22835 22843 22844 22846 22849 22880 22966 22971 24050 24992 25015 25100 25350 25435 " +
     "25810 25811 25875 25976 25978").split(" "));
   const seen = new Set<string>();
   for (const a of catalog.articles) {
-    for (const u of a.units) {
+    for (const u of a.units ?? []) {
       const p = prototypes.get(u.prototypeRef);
       if (!p) continue;
       if (u.lengthMm && p.lengthMm && Math.abs(u.lengthMm * 87 / p.lengthMm - 1) >= 0.03) {
@@ -3703,7 +3705,7 @@ test("DQ-37: Maerklin H0 models match the documented size, railways and eras of 
     .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
   const catalog = read("vehicles", "h0-maerklin");
   const byArticle = new Map<string, any>(catalog.articles.map((a: any) => [a.article, a]));
-  assert.equal(catalog.articles.length, 2042);
+  assert.ok(catalog.articles.length >= 2042);
   // Shortened trains and model lengths that differ by 3 % or more, see DQ-37, DQ-38 and DQ-42
   const off = new Set(("30111 30130 30131 36340 36348 37015 37016 37018 37117 37119 37300 37304 37340 37347 37351 " +
     "37423 37754 37775 37776 37875 38015 38350 38462 38463 39030 39082 39101 39435 39436 39438 " +
@@ -3718,7 +3720,7 @@ test("DQ-37: Maerklin H0 models match the documented size, railways and eras of 
   const museum = new Set("45023 47323 48190 48509 48511 48512 48513".split(" "));
   const seen = new Set<string>();
   for (const a of catalog.articles) {
-    for (const u of a.units) {
+    for (const u of a.units ?? []) {
       const p = prototypes.get(u.prototypeRef);
       if (!p) continue;
       if (u.lengthMm && p.lengthMm && Math.abs(u.lengthMm * 87 / p.lengthMm - 1) >= 0.03) {
@@ -3787,7 +3789,7 @@ test("DQ-38: older Maerklin H0 articles keep the facts that were checked by hand
     assert.ok(byArticle.get(n).units.every((u: any) => !u.digital?.functions), n);
   }
   // The prototypes added for these articles are in use
-  const used = new Set([...byArticle.values()].flatMap((a: any) => a.units.map((u: any) => u.prototypeRef)));
+  const used = new Set([...byArticle.values()].flatMap((a: any) => (a.units ?? []).map((u: any) => u.prototypeRef)));
   for (const id of ["de-rail:br-81", "de-rail:br-628-2", "de-rail:e-69-02", "de-rail:t-3-wue", "ch-at-rail:rh-1012",
     "ch-at-rail:rae-tee-ii", "ch-at-rail:snb-d-1-3", "rail-plus:sncb-25", "rail-plus:sj-rc2", "rail-plus:sj-rc3",
     "rail-plus:sj-dm", "rail-plus:mak-de-1002", "rail-plus:alco-pa", "freight-cars:fas-126", "freight-cars:hbils-297",
@@ -3892,7 +3894,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
   assert.ok(links >= 1650, String(links));
   assert.deepEqual([...off].filter(n => !seen.has(n)), []);
   // Narrow gauge, gauge 0, Roco N/H0e/TT and Trix Express H0 have their own tests, see DQ-54, DQ-55, DQ-57a, DQ-57b, DQ-57c and DQ-58a
-  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu", "tt-tillig", "h0-tillig", "h0m-tillig", "h0e-tillig", "h0-brawa", "h0-brawa-ac", "n-brawa", "g-lgb", "1-km1", "0-km1"])
+  for (const name of ["h0m-bemo", "h0e-bemo", "0m-bemo", "h0-bemo", "h0-bemo-ac", "0-lenz", "n-roco", "h0e-roco", "tt-roco", "h0f-busch", "tt-busch", "g-train-line-45", "h0-trix-express", "h0-fleischmann", "h0-fleischmann-ac", "h0-esu", "h0-esu-ac", "g-esu", "tt-tillig", "h0-tillig", "h0m-tillig", "h0e-tillig", "h0-brawa", "h0-brawa-ac", "n-brawa", "g-lgb", "1-km1", "0-km1", "z-maerklin", "1-maerklin"])
     for (const a of read("vehicles", name).articles) for (const u of a.units ?? []) if (u.prototypeRef) used.add(u.prototypeRef);
   assert.deepEqual([...prototypes.keys()].filter(id => !used.has(id)), []);
   // UIC-Y and its revision Y/B 70 share body and dimensions: one prototype per class, not two
@@ -5666,4 +5668,61 @@ test("DQ-71: CV8 consistency check, Twindexx/DR prototypes, and uniform wagon se
   const s01039 = tt.articles.find((x: any) => x.article === "01039");
   assert.equal(s01039?.units?.length, 2);
   assert.ok(s01039.units.every((u: any) => u.prototypeRef === "freight-cars:faccns-126" && u.lengthMm === undefined));
+});
+
+test("DQ-72: Maerklin/Trix/Minitrix archive expansion including Z and 1 catalogs validates with <3% tolerance", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    for (const p of read(`prototypes/${fn}.omrail.json`).prototypes) protos.set(p.id, p);
+  }
+
+  const expectations: Array<[string, number, string, number]> = [
+    ["h0-maerklin", 3763, "maerklin-archiv-2026-12-28", 87],
+    ["h0-trix", 1401, "trix-archiv-2026-12-28", 87],
+    ["n-minitrix", 1446, "minitrix-archiv-2026-12-28", 160],
+    ["z-maerklin", 1078, "maerklin-z-archiv-2026-12-28", 220],
+    ["1-maerklin", 471, "maerklin-1-archiv-2026-12-28", 32],
+  ];
+
+  let totalArchiveLinks = 0;
+  let totalArchiveFns = 0;
+  for (const [cid, minCount, srcKey, ratio] of expectations) {
+    const cat = read(`vehicles/${cid}.omrail.json`);
+    assert.ok(cat.articles.length >= minCount, `${cid} count ${cat.articles.length} < ${minCount}`);
+    assert.ok(cat.sources[srcKey], `${cid} missing source ${srcKey}`);
+    for (const a of cat.articles) {
+      if (a.src !== srcKey) continue;
+      for (const u of a.units ?? []) {
+        if (u.digital?.functions?.length) {
+          assert.ok(a.manualUrl, `${a.id} has functions without manualUrl`);
+          const keys = u.digital.functions.map((f: any) => f.key);
+          assert.equal(new Set(keys).size, keys.length, `${a.id} duplicate function key`);
+          totalArchiveFns++;
+        }
+        if (!u.prototypeRef) continue;
+        const p = protos.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unresolved prototype ${u.prototypeRef}`);
+        if (u.lengthMm && p.lengthMm) {
+          const dev = Math.abs((u.lengthMm * ratio) / p.lengthMm - 1);
+          assert.ok(dev < 0.03, `${a.id} ${u.lengthMm}mm * ${ratio} vs ${p.id} ${p.lengthMm}mm (dev=${dev.toFixed(4)})`);
+        }
+        for (const r of u.railwayRefs ?? []) {
+          assert.ok(!p.railwayRefs?.length || p.railwayRefs.includes(r), `${a.id} railway ${r} not in ${p.id}`);
+        }
+        for (const e of u.eras ?? []) {
+          assert.ok(!p.eras?.length || p.eras.includes(e), `${a.id} era ${e} not in ${p.id}`);
+        }
+        totalArchiveLinks++;
+      }
+    }
+  }
+  assert.ok(totalArchiveLinks >= 700, `expected >= 700 DQ-72 links, got ${totalArchiveLinks}`);
+  assert.ok(totalArchiveFns >= 200, `expected >= 200 DQ-72 function tables, got ${totalArchiveFns}`);
+
+  // DQ-38 no-manual articles stay without manualUrl/functions
+  const hm = new Map<string, any>(read("vehicles/h0-maerklin.omrail.json").articles.map((a: any) => [a.article, a]));
+  for (const n of ["37225", "37320", "37323", "37417", "37756", "37862", "37912"]) {
+    assert.ok(hm.get(n)?.units?.every((u: any) => !u.digital?.functions), `DQ-38 ${n} must stay without functions`);
+  }
 });

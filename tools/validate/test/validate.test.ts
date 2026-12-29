@@ -3862,7 +3862,7 @@ test("DQ-40: coaches are linked to one prototype per type with documented dimens
     "n-minitrix:15880 n-minitrix:15887 n-piko:40660 n-piko:40661 n-piko:40663 n-piko:40672 " +
     "n-piko:40664 n-piko:40665 n-piko:40666 n-piko:40667 n-piko:40669 n-piko:40670 n-piko:40671 n-fleischmann:6260109").split(" "));
   // Maerklin and Trix shorten their coaches to these lengths
-  const shortened = new Set([220, 230, 240, 260, 264, 265, 265.3, 267, 268, 270, 271, 282, 282.5, 283, 285, 286, 301]);
+  const shortened = new Set([220, 230, 240, 260, 264, 265, 265.3, 267, 268, 270, 271, 273, 275, 282, 282.5, 283, 285, 286, 301]);
   // Roco shortens its ICE 1 coaches as well, see DQ-46
   const short = new Set(["h0-roco:54273", "h0-roco:54274"]);
   const seen = new Set<string>(), used = new Set<string>();

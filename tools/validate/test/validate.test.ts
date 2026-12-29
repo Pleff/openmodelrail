@@ -5284,6 +5284,7 @@ test("DQ-63: railway-catalog invariants, homonyms, multilingual names, dangling-
       if (dir === "prototypes") {
         for (const p of doc.prototypes) assert.equal(p.railways, undefined, `${file}:${p.id}`);
       } else {
+        assert.match(doc.name, /^(Z|N|TT|H0[efm]?|0[em]?|1|G|S|00|OO) – /, `${file}: catalog name '${doc.name}' must start with '<Spur> – '`);
         for (const a of doc.articles) {
           assert.equal(a.railways, undefined, `${file}:${a.id}`);
           for (const u of a.units ?? []) assert.equal(u.railways, undefined, `${file}:${a.id}.unit`);

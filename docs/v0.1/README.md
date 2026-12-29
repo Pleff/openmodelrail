@@ -17,6 +17,7 @@
 | **[4. Layout Exchange](layouts.md)** | Modular `profiles`, `customTracks`, placed tracks & connections, digital layer (blocks/signals/routes), trains, scenery | [`layout.schema.json`](../../spec/v0.1/layout.schema.json) |
 | **[5. Prototypes & Silhouettes](prototypes.md)** | Scale-free real-world classes, `axleFormula`, `lengthMm`, `vmaxKmh`, `silhouette` side profiles, `prototypeRef` override rule | [`prototype-catalog.schema.json`](../../spec/v0.1/prototype-catalog.schema.json) |
 | **[6. Railway Operators & Administrations](railways.md)** | Canonical `railway:<slug>` IDs, `aliases`, multilingual `shortName`/`name` (`i18n`), UIC/VKM codes, corporate genealogy, `railwayRefs` | [`railway-catalog.schema.json`](../../spec/v0.1/railway-catalog.schema.json) |
+| **[7. Model-Railway Manufacturers & Brands](manufacturers.md)** | Canonical `maker:<slug>` IDs, `aliases`, product domains, NMRA CV 8 IDs, corporate genealogy, `makerRef` | [`manufacturer-catalog.schema.json`](../../spec/v0.1/manufacturer-catalog.schema.json) |
 | **[Vehicle Appearance Details](vehicle-appearance.md)** | Optional 2D/3D detail fields in `appearance` and `appearance.steam` (tender cabins, chimneys, pantographs, roof fittings) | [`common.schema.json`](../../spec/v0.1/common.schema.json) |
 
 All fenced ```` ```json omrail-example ```` blocks in these chapters are **automatically validated** by `tools/validate` on every commit.
@@ -31,7 +32,7 @@ OpenModelRail separates static reference catalogs from layout instances so every
 | --- | --- | --- |
 | **0. Common** | *(shared `$defs`)* | All tools (`common.schema.json`) |
 | **1. Infrastructure** | `track-system`, `track-compatibility`, `track-backlog` | Track planners, 3D viewers, BOM calculators, contributor triage |
-| **2. Rolling Stock & Digital** | `railway-catalog`, `prototype-catalog`, `vehicle-catalog`, `digital-catalog` | Control software, decoder programmers, operations sims, inventories |
+| **2. Rolling Stock & Digital** | `manufacturer-catalog`, `railway-catalog`, `prototype-catalog`, `vehicle-catalog`, `digital-catalog` | Control software, decoder programmers, operations sims, inventories |
 | **3. Layout Exchange** | `layout` | Planner ↔ planner transfer, planner → control software handoff |
 
 ---
@@ -45,7 +46,7 @@ OpenModelRail separates static reference catalogs from layout instances so every
 | --- | --- | --- |
 | `$schema` | no | URL or path to the JSON Schema (e.g. `https://openmodelrail.org/schema/v0.1/track-system.schema.json`). |
 | `omrail` | **yes** | Format version string, e.g. `"0.1.0"`. |
-| `kind` | **yes** | Discriminator: `"track-system"`, `"track-compatibility"`, `"track-backlog"`, `"railway-catalog"`, `"prototype-catalog"`, `"vehicle-catalog"`, `"digital-catalog"`, or `"layout"`. |
+| `kind` | **yes** | Discriminator: `"track-system"`, `"track-compatibility"`, `"track-backlog"`, `"manufacturer-catalog"`, `"railway-catalog"`, `"prototype-catalog"`, `"vehicle-catalog"`, `"digital-catalog"`, or `"layout"`. |
 | `id` | **yes** | URL-safe lowercase slug (`^[a-z0-9][a-z0-9-]*$`), e.g. `"n-minitrix"`. |
 | `name` | most kinds | Human-readable name in the document's primary language (`lang`). |
 | `lang` | **yes** | BCP 47 language tag (e.g. `"de"`, `"en"`, `"en-US"`). |

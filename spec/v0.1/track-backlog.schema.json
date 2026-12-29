@@ -72,10 +72,9 @@
           "$ref": "common.schema.json#/$defs/slug",
           "description": "Target track system catalog slug (may refer to a planned catalog not yet created)."
         },
-        "maker": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Optional manufacturer or brand name, especially when the target catalog does not exist yet."
+        "makerRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Optional manufacturer or brand reference pointing to a manufacturer-catalog ID, especially when the target catalog does not exist yet."
         },
         "article": {
           "type": "string",

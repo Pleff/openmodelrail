@@ -28,7 +28,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
-| `omrail`, `kind`, `id`, `name`, `lang`, `i18n`, `license`, `maker`, `sources`, `extensions` | — | — | Standard envelope (`kind: "digital-catalog"`; omit `maker` for vendor-neutral standards). |
+| `omrail`, `kind`, `id`, `name`, `lang`, `i18n`, `license`, `makerRef`, `sources`, `extensions` | — | — | Standard envelope (`kind: "digital-catalog"`; omit `makerRef` for vendor-neutral standards). |
 | `domain` | enum | yes | `DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM`, `SIGNAL_HARDWARE`, `COMMAND_STATION`, `BOOSTER`, `ACCESSORY_DECODER`, `TURNOUT_DRIVE`, `REVERSE_LOOP`. |
 | `items` | array | yes | Typed item objects discriminated by `type`. |
 
@@ -37,7 +37,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `type` | `"decoder"` | yes | Item discriminator. |
-| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
+| `id`, `article`, `name`, `i18n`, `makerRef`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
 | `category` | enum | yes | `LOCO`, `FUNCTION`, `SOUND`, `TURNOUT`, `SIGNAL`, `SERVO`. |
 | `interface` | string | no | Plug/socket standard (e.g. `Next18`, `PluX16`, `21MTC`, `NEM651`). |
 | `protocols` | string[] | yes | Supported track protocols (e.g. `DCC`, `mfx`, `MM`, `RailCom`). |
@@ -60,7 +60,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `type` | `"feedback-module"` | yes | Item discriminator. |
-| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
+| `id`, `article`, `name`, `i18n`, `makerRef`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
 | `bus` | enum | yes | `S88`, `S88N`, `LOCONET`, `BIDIB`, `RBUS`, `CAN`, `LCC`, `XPRESSNET`, `MQTT`, `OTHER`. |
 | `detectionMethod` | enum | yes | `CURRENT`, `RAILCOM`, `HALL`, `REED`, `OPTICAL`, `CONTACT`, `AXLE_COUNTER`. |
 | `channels` | int >= 1 | yes | Number of independent detector channels. |
@@ -83,7 +83,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `type` | `"signal-hardware"` | yes | Item discriminator. |
-| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
+| `id`, `article`, `name`, `i18n`, `makerRef`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
 | `scale` | enum | yes | Model scale designation (`H0`, `N`, `TT`, …). |
 | `signalSystemRef` | globalId | yes | Reference to an abstract `signal-system` entry (e.g. `de-hv:system`). |
 | `signalTypeCode` | string | yes | Signal category code within the referenced `signal-system` (e.g. `MAIN`, `DISTANT`, `SHUNT`). |
@@ -101,7 +101,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `type` | `"command-station"` | yes | Item discriminator. |
-| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
+| `id`, `article`, `name`, `i18n`, `makerRef`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
 | `trackProtocols` | string[] | yes | Track-level digital protocols (e.g. `DCC`, `MM`, `mfx`, `SX`). |
 | `feedbackBuses` | string[] | yes | Supported feedback buses (e.g. `S88N`, `LOCONET`, `BIDIB`). |
 | `hostProtocols` | string[] | yes | Host/network control protocols (e.g. `Z21-UDP`, `SRCP`, `MQTT`). |
@@ -112,7 +112,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `type` | `"booster"` | yes | Item discriminator. |
-| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
+| `id`, `article`, `name`, `i18n`, `makerRef`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
 | `trackProtocols` | string[] | yes | Supported track-level digital protocols amplified by the booster. |
 | `boosterBus` | enum | no | `CDE`, `LOCONET`, `CAN`, `BIDIB`, `BBUS`, `ECOSLINK`, `MAERKLIN_BUS`, `TRACK_SNIFFER`, `OTHER`. |
 | `maxCurrentMa` | int > 0 | yes | Continuous max booster output current in mA. |
@@ -126,7 +126,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `type` | `"turnout-drive"` | yes | Item discriminator. |
-| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
+| `id`, `article`, `name`, `i18n`, `makerRef`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
 | `driveType` | enum | yes | `SOLENOID`, `MOTOR`, `SERVO`, or `MEMORY_WIRE`. |
 | `mounting` | enum | yes | `CLIP_ON`, `UNDER_TABLE`, `SURFACE`, or `BEDDING_INTEGRATED`. |
 | `hand` | enum | no | Optional turnout hand orientation (`UNIVERSAL`, `LEFT`, `RIGHT`) when separate left/right drives exist. |
@@ -144,7 +144,7 @@ A `digital-catalog` declares its `domain` (`DECODER`, `FEEDBACK`, `SIGNAL_SYSTEM
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
 | `type` | `"reverse-loop"` | yes | Item discriminator. |
-| `id`, `article`, `name`, `i18n`, `maker`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
+| `id`, `article`, `name`, `i18n`, `makerRef`, `src`, `certainty`, `productUrl`, `manualUrl`, `extensions` | — | `id`, `article`, `name` | Standard identity and provenance fields (optional direct `productUrl` and `manualUrl` HTTP/HTTPS links). |
 | `detectionMethod` | enum | yes | Polarity-reversal detection method: `SHORT_CIRCUIT`, `SENSOR_TRACK`, or `CURRENT`. |
 | `maxCurrentMa` | int > 0 | yes | Continuous maximum track current handled by the module in mA. |
 | `railComCompatible` | boolean | no | `true` if the module transparently supports the DCC RailCom cutout. |

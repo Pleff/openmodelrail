@@ -41,9 +41,9 @@
       "type": "string",
       "description": "SPDX license identifier for this dataset (recommended: CC0-1.0)."
     },
-    "maker": {
-      "type": "string",
-      "description": "Manufacturer name (omit for vendor-neutral standards like NMRA DCC or DB H/V)."
+    "makerRef": {
+      "$ref": "common.schema.json#/$defs/globalId",
+      "description": "Manufacturer reference pointing to a manufacturer-catalog ID (omit for vendor-neutral standards like NMRA DCC or DB H/V)."
     },
     "domain": {
       "type": "string",
@@ -207,9 +207,9 @@
           "$ref": "common.schema.json#/$defs/i18nMap",
           "description": "Optional translations of the decoder name."
         },
-        "maker": {
-          "type": "string",
-          "description": "Decoder manufacturer name."
+        "makerRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Decoder manufacturer reference pointing to a manufacturer-catalog ID."
         },
         "category": {
           "type": "string",
@@ -326,9 +326,9 @@
           "$ref": "common.schema.json#/$defs/i18nMap",
           "description": "Optional translations of the module name."
         },
-        "maker": {
-          "type": "string",
-          "description": "Manufacturer name."
+        "makerRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Manufacturer reference pointing to a manufacturer-catalog ID."
         },
         "bus": {
           "type": "string",
@@ -533,9 +533,9 @@
           "$ref": "common.schema.json#/$defs/i18nMap",
           "description": "Optional translations of the command station name."
         },
-        "maker": {
-          "type": "string",
-          "description": "Manufacturer name."
+        "makerRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Manufacturer reference pointing to a manufacturer-catalog ID."
         },
         "trackProtocols": {
           "type": "array",
@@ -608,9 +608,9 @@
           "$ref": "common.schema.json#/$defs/i18nMap",
           "description": "Optional translations of the booster name."
         },
-        "maker": {
-          "type": "string",
-          "description": "Manufacturer name."
+        "makerRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Manufacturer reference pointing to a manufacturer-catalog ID."
         },
         "trackProtocols": {
           "type": "array",
@@ -719,9 +719,9 @@
           "$ref": "common.schema.json#/$defs/i18nMap",
           "description": "Optional translations of the signal model name."
         },
-        "maker": {
-          "type": "string",
-          "description": "Manufacturer name."
+        "makerRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Manufacturer reference pointing to a manufacturer-catalog ID."
         },
         "scale": {
           "$ref": "common.schema.json#/$defs/scaleCode",
@@ -829,9 +829,9 @@
           "$ref": "common.schema.json#/$defs/i18nMap",
           "description": "Optional translations of the turnout drive name."
         },
-        "maker": {
-          "type": "string",
-          "description": "Manufacturer name."
+        "makerRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Manufacturer reference pointing to a manufacturer-catalog ID."
         },
         "driveType": {
           "type": "string",
@@ -937,9 +937,9 @@
           "$ref": "common.schema.json#/$defs/i18nMap",
           "description": "Optional translations of the reverse loop module name."
         },
-        "maker": {
-          "type": "string",
-          "description": "Manufacturer name."
+        "makerRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Manufacturer reference pointing to a manufacturer-catalog ID."
         },
         "detectionMethod": {
           "type": "string",

@@ -7,6 +7,7 @@ import {
   buildCompatibilityOverrideMap,
   checkDigitalCatalog,
   checkLayout,
+  checkManufacturerCatalog,
   checkPrototypeCatalog,
   checkRailwayCatalog,
   checkTrackBacklog,
@@ -32,6 +33,7 @@ test("all v0.1 JSON schemas compile cleanly", () => {
     "track-system",
     "compatibility",
     "track-backlog",
+    "manufacturer-catalog",
     "railway-catalog",
     "prototype-catalog",
     "vehicle-catalog",
@@ -3201,7 +3203,7 @@ test("track-backlog schema and semantic cross-checks", () => {
       },
       {
         catalogId: "h0-h0n3-planned",
-        maker: "Shinohara",
+        makerRef: "maker:shinohara",
         article: "D-1001R",
         name: "Planned dual-gauge turnout",
         scale: "H0",
@@ -5448,4 +5450,80 @@ test("DQ-68: prototype lengths, new freight wagons, KM1 loco fixes, and PDF-mine
     }
   }
   assert.ok(totalLinked >= 15450, `totalLinked=${totalLinked} < 15450`);
+});
+
+test("DQ-69: manufacturer-catalog invariants, CV 8 IDs, dangling-ref rejection, and clean makerRef migration", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const mDoc = read("manufacturers/manufacturers.omrail.json");
+  assert.equal(mDoc.kind, "manufacturer-catalog");
+  assert.ok(mDoc.manufacturers.length >= 55, `manufacturers=${mDoc.manufacturers.length}`);
+  const byId = new Map<string, any>(mDoc.manufacturers.map((m: any) => [m.id, m]));
+  assert.equal(byId.get("maker:trix")?.parentRef, "maker:maerklin");
+  assert.equal(byId.get("maker:roco")?.parentRef, "maker:modelleisenbahn-gmbh");
+  assert.equal(byId.get("maker:arnold")?.parentRef, "maker:hornby");
+  assert.equal(byId.get("maker:esu")?.nmraManufacturerId, 151);
+  assert.equal(byId.get("maker:lenz")?.nmraManufacturerId, 99);
+  assert.equal(byId.get("maker:zimo")?.nmraManufacturerId, 145);
+  assert.equal(byId.get("maker:maerklin")?.nmraManufacturerId, 131);
+  assert.equal(byId.get("maker:brawa")?.nmraManufacturerId, 186);
+
+  // Dangling makerRef rejection
+  const knownMakerIds = new Set<string>(byId.keys());
+  const errs: ValidationIssue[] = [];
+  const warns: ValidationIssue[] = [];
+  checkManufacturerCatalog(
+    {
+      omrail: "0.1.0",
+      kind: "manufacturer-catalog",
+      id: "maker",
+      name: "Test",
+      lang: "de",
+      manufacturers: [{ id: "maker:bad", code: "bad", shortName: "Bad", name: "Bad", parentRef: "maker:missing" }],
+    },
+    "mtest.omrail.json",
+    errs,
+    warns
+  );
+  assert.ok(errs.some((e) => e.message.includes("unresolved parentRef 'maker:missing'")));
+
+  const dErrs: ValidationIssue[] = [];
+  checkDigitalCatalog(
+    {
+      omrail: "0.1.0",
+      kind: "digital-catalog",
+      id: "dtest",
+      name: "Test",
+      lang: "de",
+      domain: "decoders",
+      makerRef: "maker:missing-top",
+      items: [{ id: "dtest:1", type: "decoder", makerRef: "maker:missing-item" }],
+    },
+    "dtest.omrail.json",
+    dErrs,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    knownMakerIds
+  );
+  assert.ok(dErrs.some((e) => e.code === "E_UNRESOLVED_MAKER_REF" && e.message.includes("maker:missing-top")));
+  assert.ok(dErrs.some((e) => e.code === "E_UNRESOLVED_MAKER_REF" && e.message.includes("maker:missing-item")));
+
+  // Zero legacy `maker` keys remain on track, vehicle, digital, or backlog files (outside sources)
+  const scanDir = (dir: string) => {
+    const abs = path.join(REPO_ROOT, "data", dir);
+    for (const ent of fs.readdirSync(abs, { withFileTypes: true })) {
+      const sub = path.join(dir, ent.name);
+      if (ent.isDirectory()) scanDir(sub);
+      else if (ent.name.endsWith(".omrail.json")) {
+        const doc = read(sub);
+        if (!["track-system", "vehicle-catalog", "digital-catalog", "track-backlog"].includes(doc.kind)) continue;
+        assert.equal(doc.maker, undefined, `${sub}: legacy top-level maker`);
+        for (const it of doc.items ?? []) {
+          assert.equal(it.maker, undefined, `${sub}:${it.id ?? it.article}: legacy item maker`);
+        }
+      }
+    }
+  };
+  for (const d of ["tracks", "vehicles", "digital"]) scanDir(d);
 });

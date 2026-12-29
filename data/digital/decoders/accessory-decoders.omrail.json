@@ -90,9 +90,13 @@
       "id": "maerklin:60832",
       "article": "60832",
       "name": "Märklin m83 Magnetartikeldecoder (4 Weichen / 8 Ausgänge)",
-      "maker": "Märklin",
+      "makerRef": "maker:maerklin",
       "category": "TURNOUT",
-      "protocols": ["mfx", "DCC", "MM"],
+      "protocols": [
+        "mfx",
+        "DCC",
+        "MM"
+      ],
       "auxOutputs": 8,
       "nmraManufacturerId": 131,
       "src": "maerklin-m83-m84",
@@ -104,9 +108,13 @@
       "id": "maerklin:60842",
       "article": "60842",
       "name": "Märklin m84 Schaltdecoder (4 Dauerstromausgänge)",
-      "maker": "Märklin",
+      "makerRef": "maker:maerklin",
       "category": "FUNCTION",
-      "protocols": ["mfx", "DCC", "MM"],
+      "protocols": [
+        "mfx",
+        "DCC",
+        "MM"
+      ],
       "auxOutputs": 4,
       "nmraManufacturerId": 131,
       "src": "maerklin-m83-m84",
@@ -118,19 +126,50 @@
       "id": "esu:51830",
       "article": "51830",
       "name": "ESU SwitchPilot 3 (4 Weichen / 8 Ausgänge)",
-      "maker": "ESU",
+      "makerRef": "maker:esu",
       "category": "TURNOUT",
-      "protocols": ["DCC", "MM", "RailCom"],
+      "protocols": [
+        "DCC",
+        "MM",
+        "RailCom"
+      ],
       "auxOutputs": 8,
       "nmraManufacturerId": 151,
       "src": "esu-sp3",
       "certainty": "CONFIRMED",
       "productUrl": "https://www.esu.eu/produkte/switchpilot/switchpilot-3/",
       "cvs": [
-        { "cv": 1, "name": "Basisadresse (untere 6 Bits)", "description": "Erste Schaltadresse der 4 Ausgänge (1..63)", "defaultValue": 1, "min": 1, "max": 63 },
-        { "cv": 7, "name": "Firmware-Version", "min": 0, "max": 255, "readOnly": true },
-        { "cv": 8, "name": "Hersteller-ID (ESU = 151)", "defaultValue": 151, "min": 0, "max": 255, "readOnly": true },
-        { "cv": 9, "name": "Basisadresse (obere 3 Bits)", "description": "Erweitert die Zubehöradresse nach NMRA S-9.2.2", "defaultValue": 0, "min": 0, "max": 7 },
+        {
+          "cv": 1,
+          "name": "Basisadresse (untere 6 Bits)",
+          "description": "Erste Schaltadresse der 4 Ausgänge (1..63)",
+          "defaultValue": 1,
+          "min": 1,
+          "max": 63
+        },
+        {
+          "cv": 7,
+          "name": "Firmware-Version",
+          "min": 0,
+          "max": 255,
+          "readOnly": true
+        },
+        {
+          "cv": 8,
+          "name": "Hersteller-ID (ESU = 151)",
+          "defaultValue": 151,
+          "min": 0,
+          "max": 255,
+          "readOnly": true
+        },
+        {
+          "cv": 9,
+          "name": "Basisadresse (obere 3 Bits)",
+          "description": "Erweitert die Zubehöradresse nach NMRA S-9.2.2",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 7
+        },
         {
           "cv": 29,
           "name": "Zubehör-Konfiguration",
@@ -138,12 +177,31 @@
           "min": 0,
           "max": 255,
           "bitmask": [
-            { "bit": 3, "name": "RailCom", "description": "0 = aus, 1 = ein" },
-            { "bit": 6, "name": "Adressierung", "description": "0 = Basisadressen, 1 = Ausgangsadressen" },
-            { "bit": 7, "name": "Zubehördecoder", "description": "Immer 1 für Schaltdecoder" }
+            {
+              "bit": 3,
+              "name": "RailCom",
+              "description": "0 = aus, 1 = ein"
+            },
+            {
+              "bit": 6,
+              "name": "Adressierung",
+              "description": "0 = Basisadressen, 1 = Ausgangsadressen"
+            },
+            {
+              "bit": 7,
+              "name": "Zubehördecoder",
+              "description": "Immer 1 für Schaltdecoder"
+            }
           ]
         },
-        { "cv": 35, "name": "Schaltmodus Ausgang 1", "description": "0 = Impuls, 1 = Dauer, 2 = Doppelspule", "defaultValue": 0, "min": 0, "max": 255 }
+        {
+          "cv": 35,
+          "name": "Schaltmodus Ausgang 1",
+          "description": "0 = Impuls, 1 = Dauer, 2 = Doppelspule",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 255
+        }
       ]
     },
     {
@@ -151,9 +209,13 @@
       "id": "esu:51832",
       "article": "51832",
       "name": "ESU SwitchPilot 3 Servo (8 Servos)",
-      "maker": "ESU",
+      "makerRef": "maker:esu",
       "category": "SERVO",
-      "protocols": ["DCC", "MM", "RailCom"],
+      "protocols": [
+        "DCC",
+        "MM",
+        "RailCom"
+      ],
       "auxOutputs": 8,
       "nmraManufacturerId": 151,
       "src": "esu-sp3",
@@ -165,9 +227,13 @@
       "id": "roco:10836",
       "article": "10836",
       "name": "Roco Z21 switch DECODER (8 Weichen / 16 Ausgänge)",
-      "maker": "Roco",
+      "makerRef": "maker:roco",
       "category": "TURNOUT",
-      "protocols": ["DCC", "MM", "RailCom"],
+      "protocols": [
+        "DCC",
+        "MM",
+        "RailCom"
+      ],
       "auxOutputs": 16,
       "src": "roco-10836",
       "certainty": "CONFIRMED",
@@ -178,18 +244,46 @@
       "id": "roco:10837",
       "article": "10837",
       "name": "Roco Z21 signal DECODER (16 Ausgänge)",
-      "maker": "Roco",
+      "makerRef": "maker:roco",
       "category": "SIGNAL",
-      "protocols": ["DCC", "MM", "RailCom"],
+      "protocols": [
+        "DCC",
+        "MM",
+        "RailCom"
+      ],
       "auxOutputs": 16,
       "src": "roco-10836",
       "certainty": "CONFIRMED",
       "productUrl": "https://www.z21.eu/de/produkte/z21-signal-decoder",
       "cvs": [
-        { "cv": 1, "name": "Basisadresse (untere 6 Bits)", "defaultValue": 1, "min": 1, "max": 63 },
-        { "cv": 7, "name": "Firmware-Version", "min": 0, "max": 255, "readOnly": true },
-        { "cv": 8, "name": "Hersteller-ID", "min": 0, "max": 255, "readOnly": true },
-        { "cv": 9, "name": "Basisadresse (obere 3 Bits)", "defaultValue": 0, "min": 0, "max": 7 },
+        {
+          "cv": 1,
+          "name": "Basisadresse (untere 6 Bits)",
+          "defaultValue": 1,
+          "min": 1,
+          "max": 63
+        },
+        {
+          "cv": 7,
+          "name": "Firmware-Version",
+          "min": 0,
+          "max": 255,
+          "readOnly": true
+        },
+        {
+          "cv": 8,
+          "name": "Hersteller-ID",
+          "min": 0,
+          "max": 255,
+          "readOnly": true
+        },
+        {
+          "cv": 9,
+          "name": "Basisadresse (obere 3 Bits)",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 7
+        },
         {
           "cv": 29,
           "name": "Zubehör-Konfiguration",
@@ -197,11 +291,26 @@
           "min": 0,
           "max": 255,
           "bitmask": [
-            { "bit": 3, "name": "RailCom", "description": "0 = aus, 1 = ein" },
-            { "bit": 7, "name": "Zubehördecoder", "description": "Immer 1 für Signaldecoder" }
+            {
+              "bit": 3,
+              "name": "RailCom",
+              "description": "0 = aus, 1 = ein"
+            },
+            {
+              "bit": 7,
+              "name": "Zubehördecoder",
+              "description": "Immer 1 für Signaldecoder"
+            }
           ]
         },
-        { "cv": 33, "name": "Signalprofil Port 1", "description": "Auswahl des vorkonfigurierten Signalsystems (H/V, Ks, ÖBB, SBB)", "defaultValue": 0, "min": 0, "max": 255 }
+        {
+          "cv": 33,
+          "name": "Signalprofil Port 1",
+          "description": "Auswahl des vorkonfigurierten Signalsystems (H/V, Ks, ÖBB, SBB)",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 255
+        }
       ]
     },
     {
@@ -209,9 +318,11 @@
       "id": "viessmann:5211",
       "article": "5211",
       "name": "Viessmann Magnetartikeldecoder (4 Weichen, MM)",
-      "maker": "Viessmann",
+      "makerRef": "maker:viessmann",
       "category": "TURNOUT",
-      "protocols": ["MM"],
+      "protocols": [
+        "MM"
+      ],
       "auxOutputs": 8,
       "nmraManufacturerId": 109,
       "src": "viessmann-5211",
@@ -223,9 +334,12 @@
       "id": "viessmann:5212",
       "article": "5212",
       "name": "Viessmann Magnetartikeldecoder (4 Weichen, DCC/MM)",
-      "maker": "Viessmann",
+      "makerRef": "maker:viessmann",
       "category": "TURNOUT",
-      "protocols": ["DCC", "MM"],
+      "protocols": [
+        "DCC",
+        "MM"
+      ],
       "auxOutputs": 8,
       "nmraManufacturerId": 109,
       "src": "viessmann-5211",
@@ -237,9 +351,11 @@
       "id": "lenz:11150",
       "article": "11150",
       "name": "Lenz LS150 6-fach Weichendecoder",
-      "maker": "Lenz Elektronik",
+      "makerRef": "maker:lenz",
       "category": "TURNOUT",
-      "protocols": ["DCC"],
+      "protocols": [
+        "DCC"
+      ],
       "auxOutputs": 12,
       "nmraManufacturerId": 99,
       "src": "lenz-ls150",
@@ -251,18 +367,44 @@
       "id": "yamorc:YD8116",
       "article": "YD8116",
       "name": "YaMoRC YD8116 16-Kanal Schalt- & Signaldecoder",
-      "maker": "YaMoRC",
+      "makerRef": "maker:yamorc",
       "category": "SIGNAL",
-      "protocols": ["DCC"],
+      "protocols": [
+        "DCC"
+      ],
       "auxOutputs": 16,
       "src": "yamorc-yd8116",
       "certainty": "CONFIRMED",
       "productUrl": "https://yamorc.de/",
       "cvs": [
-        { "cv": 1, "name": "Basisadresse (untere 6 Bits)", "defaultValue": 1, "min": 1, "max": 63 },
-        { "cv": 7, "name": "Firmware-Version", "min": 0, "max": 255, "readOnly": true },
-        { "cv": 8, "name": "Hersteller-ID / Reset", "description": "Schreiben von 8 setzt den Decoder auf Werkseinstellungen zurück", "min": 0, "max": 255 },
-        { "cv": 9, "name": "Basisadresse (obere 3 Bits)", "defaultValue": 0, "min": 0, "max": 7 },
+        {
+          "cv": 1,
+          "name": "Basisadresse (untere 6 Bits)",
+          "defaultValue": 1,
+          "min": 1,
+          "max": 63
+        },
+        {
+          "cv": 7,
+          "name": "Firmware-Version",
+          "min": 0,
+          "max": 255,
+          "readOnly": true
+        },
+        {
+          "cv": 8,
+          "name": "Hersteller-ID / Reset",
+          "description": "Schreiben von 8 setzt den Decoder auf Werkseinstellungen zurück",
+          "min": 0,
+          "max": 255
+        },
+        {
+          "cv": 9,
+          "name": "Basisadresse (obere 3 Bits)",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 7
+        },
         {
           "cv": 29,
           "name": "Zubehör-Konfiguration",
@@ -270,8 +412,16 @@
           "min": 0,
           "max": 255,
           "bitmask": [
-            { "bit": 6, "name": "Extended Accessory", "description": "0 = Basic Accessory, 1 = Extended Accessory" },
-            { "bit": 7, "name": "Zubehördecoder", "description": "Immer 1 für Schaltdecoder" }
+            {
+              "bit": 6,
+              "name": "Extended Accessory",
+              "description": "0 = Basic Accessory, 1 = Extended Accessory"
+            },
+            {
+              "bit": 7,
+              "name": "Zubehördecoder",
+              "description": "Immer 1 für Schaltdecoder"
+            }
           ]
         }
       ]
@@ -281,19 +431,46 @@
       "id": "qdecoder:Z1-16Signal",
       "article": "Z1-16Signal",
       "name": "Qdecoder Z1-16Signal Universal-Signaldecoder (16 Ausgänge)",
-      "maker": "Qdecoder",
+      "makerRef": "maker:qdecoder",
       "category": "SIGNAL",
-      "protocols": ["DCC", "MM"],
+      "protocols": [
+        "DCC",
+        "MM"
+      ],
       "auxOutputs": 16,
       "nmraManufacturerId": 85,
       "src": "qdecoder",
       "certainty": "ASSUMED",
       "productUrl": "https://www.qdecoder.de/",
       "cvs": [
-        { "cv": 1, "name": "Basisadresse (untere 6 Bits)", "defaultValue": 1, "min": 1, "max": 63 },
-        { "cv": 7, "name": "Firmware-Version", "min": 0, "max": 255, "readOnly": true },
-        { "cv": 8, "name": "Hersteller-ID / Reset", "defaultValue": 85, "min": 0, "max": 255 },
-        { "cv": 9, "name": "Basisadresse (obere 3 Bits)", "defaultValue": 0, "min": 0, "max": 7 },
+        {
+          "cv": 1,
+          "name": "Basisadresse (untere 6 Bits)",
+          "defaultValue": 1,
+          "min": 1,
+          "max": 63
+        },
+        {
+          "cv": 7,
+          "name": "Firmware-Version",
+          "min": 0,
+          "max": 255,
+          "readOnly": true
+        },
+        {
+          "cv": 8,
+          "name": "Hersteller-ID / Reset",
+          "defaultValue": 85,
+          "min": 0,
+          "max": 255
+        },
+        {
+          "cv": 9,
+          "name": "Basisadresse (obere 3 Bits)",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 7
+        },
         {
           "cv": 29,
           "name": "Zubehör-Konfiguration",
@@ -301,11 +478,26 @@
           "min": 0,
           "max": 255,
           "bitmask": [
-            { "bit": 3, "name": "RailCom", "description": "0 = aus, 1 = ein" },
-            { "bit": 7, "name": "Zubehördecoder", "description": "Immer 1 für Signaldecoder" }
+            {
+              "bit": 3,
+              "name": "RailCom",
+              "description": "0 = aus, 1 = ein"
+            },
+            {
+              "bit": 7,
+              "name": "Zubehördecoder",
+              "description": "Immer 1 für Signaldecoder"
+            }
           ]
         },
-        { "cv": 550, "name": "Funktionsgenerator Gruppe A", "description": "Signalmodus für Lichtsignale (DE H/V, Ks, Hl, ÖBB, SBB)", "defaultValue": 0, "min": 0, "max": 255 }
+        {
+          "cv": 550,
+          "name": "Funktionsgenerator Gruppe A",
+          "description": "Signalmodus für Lichtsignale (DE H/V, Ks, Hl, ÖBB, SBB)",
+          "defaultValue": 0,
+          "min": 0,
+          "max": 255
+        }
       ]
     },
     {
@@ -313,9 +505,13 @@
       "id": "qdecoder:ZA1-16plus",
       "article": "ZA1-16+",
       "name": "Qdecoder ZA1-16+ Signal- & Schaltdecoder (16 Ausgänge, RailCom)",
-      "maker": "Qdecoder",
+      "makerRef": "maker:qdecoder",
       "category": "SIGNAL",
-      "protocols": ["DCC", "MM", "RailCom"],
+      "protocols": [
+        "DCC",
+        "MM",
+        "RailCom"
+      ],
       "auxOutputs": 16,
       "nmraManufacturerId": 85,
       "src": "qdecoder",
@@ -327,9 +523,11 @@
       "id": "ldt:210212",
       "article": "210212",
       "name": "LDT SA-DEC-4-DC (4-fach Schaltdecoder)",
-      "maker": "Littfinski DatenTechnik",
+      "makerRef": "maker:littfinski",
       "category": "FUNCTION",
-      "protocols": ["DCC"],
+      "protocols": [
+        "DCC"
+      ],
       "auxOutputs": 4,
       "src": "ldt-acc",
       "certainty": "CONFIRMED",
@@ -340,9 +538,11 @@
       "id": "ldt:510212",
       "article": "510212",
       "name": "LDT LS-DEC-DB (Lichtsignaldecoder DB H/V, 16 Ausgänge)",
-      "maker": "Littfinski DatenTechnik",
+      "makerRef": "maker:littfinski",
       "category": "SIGNAL",
-      "protocols": ["DCC"],
+      "protocols": [
+        "DCC"
+      ],
       "auxOutputs": 16,
       "src": "ldt-acc",
       "certainty": "CONFIRMED",
@@ -353,9 +553,12 @@
       "id": "tams:41-01347",
       "article": "41-01347",
       "name": "Tams WD-34.2 (4-fach Weichendecoder)",
-      "maker": "Tams Elektronik",
+      "makerRef": "maker:tams",
       "category": "TURNOUT",
-      "protocols": ["DCC", "MM"],
+      "protocols": [
+        "DCC",
+        "MM"
+      ],
       "auxOutputs": 8,
       "nmraManufacturerId": 62,
       "src": "tams-acc",
@@ -367,9 +570,12 @@
       "id": "uhlenbrock:67800",
       "article": "67800",
       "name": "Uhlenbrock MD2 (67800, 2-fach Magnetartikeldecoder)",
-      "maker": "Uhlenbrock",
+      "makerRef": "maker:uhlenbrock",
       "category": "TURNOUT",
-      "protocols": ["DCC", "MM"],
+      "protocols": [
+        "DCC",
+        "MM"
+      ],
       "auxOutputs": 4,
       "nmraManufacturerId": 85,
       "src": "uhlenbrock-acc",

@@ -2,6 +2,7 @@ export type PermalinkTab =
   | "tracks"
   | "vehicles"
   | "prototypes"
+  | "manufacturers"
   | "railways"
   | "signals"
   | "digital"
@@ -20,6 +21,7 @@ const CANONICAL_TABS = new Set<PermalinkTab>([
   "tracks",
   "vehicles",
   "prototypes",
+  "manufacturers",
   "railways",
   "signals",
   "digital",
@@ -34,6 +36,8 @@ const TAB_ALIASES: Record<string, PermalinkTab> = {
   track: "tracks",
   vehicle: "vehicles",
   prototype: "prototypes",
+  manufacturer: "manufacturers",
+  maker: "manufacturers",
   railway: "railways",
   signal: "signals",
   layout: "layouts",
@@ -43,6 +47,8 @@ const REPORT_DOMAIN_TO_TAB: Record<string, PermalinkTab> = {
   track: "tracks",
   vehicle: "vehicles",
   prototype: "prototypes",
+  manufacturer: "manufacturers",
+  maker: "manufacturers",
   railway: "railways",
   signal: "signals",
   digital: "digital",
@@ -90,6 +96,9 @@ export function parsePermalinkHash(rawHash: string): ParsedPermalink | null {
 
   if (tab === "railways" && !id.includes(":")) {
     id = `railway:${id}`;
+  }
+  if (tab === "manufacturers" && !id.includes(":")) {
+    id = `maker:${id}`;
   }
   return { tab, id };
 }

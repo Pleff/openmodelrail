@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-69 · 29.12.2026
+
+Zentraler Hersteller-Katalog `data/manufacturers/manufacturers.omrail.json` (`58` Einträge, `22` verifizierte NMRA-S-9.2.2-Appendix-A-CV-8-IDs, `22` live über die Wikipedia-/Wikidata-API `ppprop=wikibase_item` + `wbgetentities` verifizierte eindeutige `wikidataId`s, `49` offizielle Websites).
+
 ## DQ-68 · 29.12.2026
 
 Verknüpfungs-Offensive (`DQ-68a`/`b`/`c`): `19` verifizierte Vorbildlängen aus den zitierten Wikipedia-Revisionen bzw. Fachdatenbanken (`deutsche-reisezugwagen.de`, `parostroj.net`, `dm-toys.de`, `db58.de`, `rheinmodellbahn.de`, `eisenbahn-museumsfahrzeuge.de`, `berliner-eisenbahnfreunde.de`, `wp-dr-baureihe-v-100`, `wp-bayerische-gt-2-4-4`), `3` neue Güterwagen-Vorbilder (`fads-175`, `rmms-3960`, `g-02`) sowie `144` eindeutige Vorbildtreffer direkt aus den PDF-Beschreibungstexten der abgeschlossenen Herstellerarchive (`30/30` Stichprobe).

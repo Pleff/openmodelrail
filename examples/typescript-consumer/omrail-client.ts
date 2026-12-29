@@ -61,6 +61,7 @@ export interface DecoderItem {
   article: string;
   name: string;
   maker?: string;
+  makerRef?: string;
   category: string;
   interface?: string;
   protocols: string[];
@@ -76,6 +77,7 @@ export interface TurnoutDriveItem {
   article: string;
   name: string;
   maker?: string;
+  makerRef?: string;
   driveType: string;
   mounting: string;
   hand?: string;

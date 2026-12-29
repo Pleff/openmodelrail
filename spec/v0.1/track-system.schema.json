@@ -41,9 +41,9 @@
       "type": "string",
       "description": "SPDX license identifier for this dataset (recommended: CC0-1.0)."
     },
-    "maker": {
-      "type": "string",
-      "description": "Manufacturer or brand name producing this track system."
+    "makerRef": {
+      "$ref": "common.schema.json#/$defs/globalId",
+      "description": "Manufacturer or brand reference pointing to a manufacturer-catalog ID (e.g. maker:maerklin, maker:peco)."
     },
     "scale": {
       "$ref": "common.schema.json#/$defs/scaleCode",

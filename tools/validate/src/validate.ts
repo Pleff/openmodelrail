@@ -63,6 +63,7 @@ const KIND_TO_SCHEMA: Record<string, string> = {
   "track-compatibility": `${SCHEMA_BASE}compatibility.schema.json`,
   "track-backlog": `${SCHEMA_BASE}track-backlog.schema.json`,
   "railway-catalog": `${SCHEMA_BASE}railway-catalog.schema.json`,
+  "manufacturer-catalog": `${SCHEMA_BASE}manufacturer-catalog.schema.json`,
   "prototype-catalog": `${SCHEMA_BASE}prototype-catalog.schema.json`,
   "vehicle-catalog": `${SCHEMA_BASE}vehicle-catalog.schema.json`,
   "digital-catalog": `${SCHEMA_BASE}digital-hardware.schema.json`,
@@ -85,6 +86,8 @@ export interface ValidationSummary {
   trackBacklogItems: number;
   railwayCatalogs: number;
   railwayItems: number;
+  manufacturerCatalogs: number;
+  manufacturerItems: number;
   prototypeCatalogs: number;
   prototypeItems: number;
   vehicleCatalogs: number;
@@ -717,8 +720,17 @@ export function checkTrackCatalog(
   doc: Record<string, unknown>,
   fileLabel: string,
   errors: ValidationIssue[],
-  warnings?: ValidationIssue[]
+  warnings?: ValidationIssue[],
+  knownMakerIds?: Set<string>
 ): Set<string> {
+  if (knownMakerIds && typeof doc.makerRef === "string" && !knownMakerIds.has(doc.makerRef)) {
+    errors.push({
+      file: fileLabel,
+      severity: "error",
+      code: "E_UNRESOLVED_MAKER_REF",
+      message: `${String(doc.id)}: unresolved makerRef '${doc.makerRef}'`,
+    });
+  }
   const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
   const items = doc.items as TrackItemDoc[];
   const ids = new Set<string>();
@@ -1024,6 +1036,97 @@ export function checkRailwayCatalog(
   return ids;
 }
 
+export function checkManufacturerCatalog(
+  doc: Record<string, unknown>,
+  fileLabel: string,
+  errors: ValidationIssue[],
+  warnings: ValidationIssue[],
+  knownMakerIds?: Set<string>
+): Set<string> {
+  const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
+  const items = doc.manufacturers as Array<{
+    id: string;
+    code: string;
+    shortName: string;
+    name: string;
+    founded?: number;
+    dissolved?: number;
+    parentRef?: string;
+    predecessorRefs?: string[];
+    successorRefs?: string[];
+    src?: string;
+  }>;
+  const ids = new Set<string>();
+  const codes = new Set<string>();
+  const normShortMap = new Map<string, string>();
+  const normShort = (s: string) =>
+    s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  for (const item of items) {
+    const expectedId = `${String(doc.id)}:${item.code}`;
+    if (item.id !== expectedId) {
+      errors.push({ file: fileLabel, message: `${item.id}: expected id '${expectedId}'` });
+    }
+    if (ids.has(item.id)) {
+      errors.push({ file: fileLabel, message: `Duplicate manufacturer id '${item.id}'` });
+    }
+    ids.add(item.id);
+    if (codes.has(item.code)) {
+      errors.push({ file: fileLabel, message: `Duplicate manufacturer code '${item.code}'` });
+    }
+    codes.add(item.code);
+    if (item.src && !(item.src in sources)) {
+      errors.push({ file: fileLabel, message: `${item.id}: unknown source key '${item.src}'` });
+    }
+    if (item.founded !== undefined && item.dissolved !== undefined && item.founded > item.dissolved) {
+      errors.push({
+        file: fileLabel,
+        message: `${item.id}: founded (${item.founded}) > dissolved (${item.dissolved})`,
+      });
+    }
+    const ns = normShort(item.shortName);
+    if (ns) {
+      const prev = normShortMap.get(ns);
+      if (prev && prev !== item.id) {
+        warnings.push({
+          file: fileLabel,
+          severity: "warning",
+          code: "W_MANUFACTURER_SHORTNAME_COLLISION",
+          message: `${item.id}: normalized shortName '${item.shortName}' collides with '${prev}'`,
+        });
+      } else {
+        normShortMap.set(ns, item.id);
+      }
+    }
+  }
+
+  const refSet = knownMakerIds ?? ids;
+  for (const item of items) {
+    if (item.parentRef) {
+      if (item.parentRef === item.id) {
+        errors.push({ file: fileLabel, message: `${item.id}: parentRef cannot reference itself` });
+      } else if (!refSet.has(item.parentRef)) {
+        errors.push({ file: fileLabel, message: `${item.id}: unresolved parentRef '${item.parentRef}'` });
+      }
+    }
+    for (const pred of item.predecessorRefs ?? []) {
+      if (pred === item.id) {
+        errors.push({ file: fileLabel, message: `${item.id}: predecessorRefs cannot reference itself` });
+      } else if (!refSet.has(pred)) {
+        errors.push({ file: fileLabel, message: `${item.id}: unresolved predecessorRef '${pred}'` });
+      }
+    }
+    for (const succ of item.successorRefs ?? []) {
+      if (succ === item.id) {
+        errors.push({ file: fileLabel, message: `${item.id}: successorRefs cannot reference itself` });
+      } else if (!refSet.has(succ)) {
+        errors.push({ file: fileLabel, message: `${item.id}: unresolved successorRef '${succ}'` });
+      }
+    }
+  }
+  return ids;
+}
+
 export function checkPrototypeCatalog(
   doc: Record<string, unknown>,
   fileLabel: string,
@@ -1129,8 +1232,17 @@ export function checkVehicleCatalog(
   fileLabel: string,
   errors: ValidationIssue[],
   knownPrototypeIds?: Set<string>,
-  knownRailwayIds?: Set<string>
+  knownRailwayIds?: Set<string>,
+  knownMakerIds?: Set<string>
 ): Set<string> {
+  if (knownMakerIds && typeof doc.makerRef === "string" && !knownMakerIds.has(doc.makerRef)) {
+    errors.push({
+      file: fileLabel,
+      severity: "error",
+      code: "E_UNRESOLVED_MAKER_REF",
+      message: `${String(doc.id)}: unresolved makerRef '${doc.makerRef}'`,
+    });
+  }
   const sources = doc.sources as Record<string, unknown>;
   const articles = doc.articles as Array<{
     id: string;
@@ -1247,13 +1359,23 @@ export function checkDigitalCatalog(
   knownSignalSystems?: SignalSystemRegistry,
   knownDecoderIds?: Set<string>,
   knownTrackSystemIds?: Set<string>,
-  knownRailwayIds?: Set<string>
+  knownRailwayIds?: Set<string>,
+  knownMakerIds?: Set<string>
 ): void {
+  if (knownMakerIds && typeof doc.makerRef === "string" && !knownMakerIds.has(doc.makerRef)) {
+    errors.push({
+      file: fileLabel,
+      severity: "error",
+      code: "E_UNRESOLVED_MAKER_REF",
+      message: `${String(doc.id)}: unresolved makerRef '${doc.makerRef}'`,
+    });
+  }
   const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
   const items = doc.items as Array<{
     type?: string;
     id: string;
     src?: string;
+    makerRef?: string;
     railwayRefs?: string[];
     voltageRangeV?: { min: number; max: number };
     signalSystemRef?: string;
@@ -1270,6 +1392,14 @@ export function checkDigitalCatalog(
     ids.add(item.id);
     if (item.src && !(item.src in sources)) {
       errors.push({ file: fileLabel, message: `${item.id}: unknown source key '${item.src}'` });
+    }
+    if (knownMakerIds && item.makerRef && !knownMakerIds.has(item.makerRef)) {
+      errors.push({
+        file: fileLabel,
+        severity: "error",
+        code: "E_UNRESOLVED_MAKER_REF",
+        message: `${item.id}: unresolved makerRef '${item.makerRef}'`,
+      });
     }
     if (item.type === "signal-system" && knownRailwayIds) {
       for (const rref of item.railwayRefs ?? []) {
@@ -2387,11 +2517,13 @@ export function checkTrackBacklog(
   trackCatalogMeta: Map<string, TrackCatalogMeta>,
   catalogArticleLookup: Map<string, Set<string>>,
   allTrackItemIds: Set<string>,
-  errors: ValidationIssue[]
+  errors: ValidationIssue[],
+  knownMakerIds?: Set<string>
 ): void {
   const sources = (doc.sources as Record<string, unknown> | undefined) ?? {};
   const items = (doc.items as Array<{
     catalogId: string;
+    makerRef?: string;
     article: string;
     name: string;
     scale: string;
@@ -2414,6 +2546,15 @@ export function checkTrackBacklog(
       });
     }
     seen.add(key);
+
+    if (knownMakerIds && it.makerRef && !knownMakerIds.has(it.makerRef)) {
+      errors.push({
+        file: fileLabel,
+        severity: "error",
+        code: "E_UNRESOLVED_MAKER_REF",
+        message: `items[${i}] ('${key}'): unresolved makerRef '${it.makerRef}'`,
+      });
+    }
 
     if (it.src && !(it.src in sources)) {
       errors.push({
@@ -2480,6 +2621,8 @@ export function validateRepository(repoRoot: string): ValidationSummary {
     trackBacklogItems: 0,
     railwayCatalogs: 0,
     railwayItems: 0,
+    manufacturerCatalogs: 0,
+    manufacturerItems: 0,
     prototypeCatalogs: 0,
     prototypeItems: 0,
     vehicleCatalogs: 0,
@@ -2500,12 +2643,15 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   const allTrackItemIds = new Set<string>();
   const allTrackItems = new Map<string, TrackItemDoc>();
   const allRailwayIds = new Set<string>();
+  const allMakerIds = new Set<string>();
   const allPrototypeIds = new Set<string>();
   const allVehicleIds = new Set<string>();
   const allVehicleArticles = new Map<string, { gaugeMm?: number; catalogGaugeMm?: number; units?: Array<{ id?: string; gaugeMm?: number }> }>();
+  const trackDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const compatDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const backlogDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const railwayDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
+  const manufacturerDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const prototypeDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const vehicleDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
   const digitalDocs: Array<{ file: string; doc: Record<string, unknown> }> = [];
@@ -2554,7 +2700,8 @@ export function validateRepository(repoRoot: string): ValidationSummary {
         // Layout catalogRefs pin tracks only. Vehicle catalogs can share the same ID.
         catalogChecksums.set(cid, crypto.createHash("sha256").update(rawBuf).digest("hex"));
         if (typeof doc.revision === "string") catalogRevisions.set(cid, doc.revision);
-        const ids = checkTrackCatalog(doc, rel, summary.errors, summary.warnings);
+        trackDocs.push({ file: rel, doc });
+        const ids = new Set(items.map((it) => it.id));
         for (const id of ids) allTrackItemIds.add(id);
         const articleSet = catalogArticleLookup.get(cid) ?? new Set<string>();
         for (const it of items) {
@@ -2588,6 +2735,15 @@ export function validateRepository(repoRoot: string): ValidationSummary {
           allRailwayIds.add(r.id);
         }
         railwayDocs.push({ file: rel, doc });
+        break;
+      }
+      case "manufacturer-catalog": {
+        summary.manufacturerCatalogs++;
+        summary.manufacturerItems += (doc.manufacturers as unknown[]).length;
+        for (const m of doc.manufacturers as Array<{ id: string }>) {
+          allMakerIds.add(m.id);
+        }
+        manufacturerDocs.push({ file: rel, doc });
         break;
       }
       case "prototype-catalog": {
@@ -2630,6 +2786,14 @@ export function validateRepository(repoRoot: string): ValidationSummary {
         break;
       }
     }
+  }
+
+  for (const { file, doc } of manufacturerDocs) {
+    checkManufacturerCatalog(doc, file, summary.errors, summary.warnings, allMakerIds);
+  }
+
+  for (const { file, doc } of trackDocs) {
+    checkTrackCatalog(doc, file, summary.errors, summary.warnings, allMakerIds);
   }
 
   for (const { file, doc } of compatDocs) {
@@ -2675,7 +2839,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   }
 
   for (const { file, doc } of backlogDocs) {
-    checkTrackBacklog(doc, file, trackCatalogMeta, catalogArticleLookup, allTrackItemIds, summary.errors);
+    checkTrackBacklog(doc, file, trackCatalogMeta, catalogArticleLookup, allTrackItemIds, summary.errors, allMakerIds);
   }
 
   for (const { file, doc } of railwayDocs) {
@@ -2688,7 +2852,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   }
 
   for (const { file, doc } of vehicleDocs) {
-    const vids = checkVehicleCatalog(doc, file, summary.errors, allPrototypeIds, allRailwayIds);
+    const vids = checkVehicleCatalog(doc, file, summary.errors, allPrototypeIds, allRailwayIds, allMakerIds);
     for (const vid of vids) allVehicleIds.add(vid);
     const catalogGaugeMm = typeof doc.gaugeMm === "number" ? doc.gaugeMm : undefined;
     for (const art of (doc.articles as Array<{ id: string; gaugeMm?: number; units?: Array<{ id?: string; gaugeMm?: number }> }>)) {
@@ -2697,7 +2861,7 @@ export function validateRepository(repoRoot: string): ValidationSummary {
   }
 
   for (const { file, doc } of digitalDocs) {
-    checkDigitalCatalog(doc, file, summary.errors, signalSystems, knownDecoderIds, trackCatalogIds, allRailwayIds);
+    checkDigitalCatalog(doc, file, summary.errors, signalSystems, knownDecoderIds, trackCatalogIds, allRailwayIds, allMakerIds);
   }
 
   for (const { file, doc } of layoutDocs) {
@@ -2732,6 +2896,7 @@ if (isMain) {
   console.log(`Compatibility files  : ${summary.compatibilityFiles}`);
   console.log(`Track backlog files  : ${summary.trackBacklogFiles} (${summary.trackBacklogItems} items)`);
   console.log(`Railway catalogs     : ${summary.railwayCatalogs} (${summary.railwayItems} railways)`);
+  console.log(`Manufacturer catalogs: ${summary.manufacturerCatalogs} (${summary.manufacturerItems} manufacturers)`);
   console.log(`Prototype catalogs   : ${summary.prototypeCatalogs} (${summary.prototypeItems} prototypes)`);
   console.log(`Vehicle catalogs     : ${summary.vehicleCatalogs} (${summary.vehicleArticles} articles)`);
   console.log(`Digital catalogs     : ${summary.digitalCatalogs} (${summary.digitalItems} items)`);

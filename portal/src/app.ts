@@ -52,6 +52,7 @@ interface ApiIndexEntry {
   id: string;
   name: string;
   maker?: string;
+  makerRef?: string;
   scale?: string;
   gaugeMm?: number;
   additionalGaugesMm?: number[];
@@ -78,6 +79,7 @@ interface ApiIndex {
   tracks: ApiIndexEntry[];
   compatibility: ApiIndexEntry[];
   trackBacklog?: ApiIndexEntry[];
+  manufacturers?: ApiIndexEntry[];
   railways?: ApiIndexEntry[];
   prototypes?: ApiIndexEntry[];
   vehicles: ApiIndexEntry[];
@@ -143,6 +145,32 @@ interface SearchPrototype {
   certainty?: string;
 }
 
+interface SearchManufacturer {
+  catalogId: string;
+  id: string;
+  code: string;
+  shortName: string;
+  name: string;
+  aliases?: string[];
+  i18n?: Record<string, { shortName?: string; name?: string; note?: string }>;
+  domains?: string[];
+  country?: string;
+  founded?: number;
+  dissolved?: number;
+  nmraManufacturerId?: number;
+  parentRef?: string;
+  predecessorRefs?: string[];
+  successorRefs?: string[];
+  wikidataId?: string;
+  website?: string;
+  certainty?: string;
+  note?: string;
+  trackCatalogCount?: number;
+  vehicleCatalogCount?: number;
+  vehicleArticleCount?: number;
+  digitalItemCount?: number;
+}
+
 interface SearchRailway {
   catalogId: string;
   id: string;
@@ -174,6 +202,7 @@ interface SearchBacklogItem {
   id: string;
   catalogId: string;
   maker?: string;
+  makerRef?: string;
   article: string;
   name: string;
   scale: string;
@@ -194,6 +223,7 @@ interface SearchBacklogItem {
 interface SearchIndex {
   tracks: SearchTrack[];
   trackBacklog?: SearchBacklogItem[];
+  manufacturers?: SearchManufacturer[];
   railways?: SearchRailway[];
   prototypes: SearchPrototype[];
   vehicles: SearchVehicle[];
@@ -225,6 +255,7 @@ interface TrackCatalogDoc {
   id: string;
   name: string;
   maker?: string;
+  makerRef?: string;
   scale: string;
   scaleRatio?: number;
   gaugeMm: number;
@@ -391,7 +422,7 @@ interface VehicleCatalogDoc {
 const MAX_LIST = 250;
 let apiIndex: ApiIndex;
 let searchIndex: SearchIndex;
-type FieldDomain = "track" | "vehicle" | "prototype" | "railway" | "backlog";
+type FieldDomain = "track" | "vehicle" | "prototype" | "railway" | "manufacturer" | "backlog";
 
 const PARAMETRIC_FALLBACK_DESCS: Record<string, string> = {
   lengthMm: "Nominal track length along the centerline in millimeters.",
@@ -411,10 +442,55 @@ let fieldDescriptions: Record<FieldDomain, Record<string, string>> = {
   vehicle: {},
   prototype: {},
   railway: {},
+  manufacturer: {},
   backlog: {},
 };
 
+const manufacturerById = new Map<string, SearchManufacturer>();
 const railwayById = new Map<string, SearchRailway>();
+
+function getMakerShortName(ref: string | undefined): string {
+  if (!ref) return "";
+  const m = manufacturerById.get(ref);
+  if (!m) return ref;
+  const lang = getLang();
+  return m.i18n?.[lang]?.shortName ?? m.shortName;
+}
+
+function getMakerFullName(ref: string | undefined): string {
+  if (!ref) return "";
+  const m = manufacturerById.get(ref);
+  if (!m) return ref;
+  const lang = getLang();
+  return m.i18n?.[lang]?.name ?? m.name;
+}
+
+function renderMakerBadge(ref: string | undefined, fallback?: string): string {
+  if (!ref) return fallback ? esc(fallback) : "";
+  const label = getMakerShortName(ref);
+  const title = getMakerFullName(ref);
+  if (manufacturerById.has(ref)) {
+    return `<button type="button" class="btn-link" data-jump-maker="${esc(ref)}" title="${esc(`${title} (${ref})`)}">${esc(label)}</button>`;
+  }
+  return `<span title="${esc(ref)}">${esc(fallback || label)}</span>`;
+}
+
+function renderMakerBadges(refs: string[] | undefined, sep = ", "): string {
+  if (!refs?.length) return "";
+  return refs.map((r) => renderMakerBadge(r)).join(sep);
+}
+
+function wireMakerJumpButtons(root: HTMLElement): void {
+  root.querySelectorAll<HTMLButtonElement>("[data-jump-maker]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const mid = btn.dataset.jumpMaker!;
+      if (!manufacturerById.has(mid)) return;
+      selectedManufacturerId = mid;
+      switchToTab("manufacturers");
+    });
+  });
+}
 
 function normSearchText(s: string): string {
   return s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -575,6 +651,18 @@ async function navigateToHash(rawHash: string): Promise<boolean> {
         switchToTab("prototypes");
         return true;
       }
+      case "manufacturers": {
+        if (parsed.id && manufacturerById.has(parsed.id)) {
+          selectedManufacturerId = parsed.id;
+          switchToTab("manufacturers");
+          renderManufacturerList();
+          showManufacturerDetail(parsed.id);
+          document.querySelector(`#manufacturer-list .list-item[data-id="${CSS.escape(parsed.id)}"]`)?.scrollIntoView({ block: "nearest" });
+          return true;
+        }
+        switchToTab("manufacturers");
+        return true;
+      }
       case "railways": {
         if (parsed.id && railwayById.has(parsed.id)) {
           selectedRailwayId = parsed.id;
@@ -730,7 +818,7 @@ function extractDigitalValues(_domain: string, it: Record<string, unknown>): Rec
   const arr = (v: unknown) => (Array.isArray(v) ? v.map(String).join(", ") : "");
   const vr = it.voltageRangeV as { min: number; max: number } | undefined;
   return {
-    maker: String(it.maker ?? ""),
+    maker: typeof it.makerRef === "string" ? getMakerShortName(it.makerRef) : String(it.maker ?? ""),
     name: String(it.name ?? ""),
     trackProtocols: arr(it.trackProtocols),
     feedbackBuses: arr(it.feedbackBuses),
@@ -774,6 +862,7 @@ let trackClearanceMode: ClearanceMode = "NONE";
 let selectedVehicleId: string | null = null;
 let loadedVehicleId: string | null = null;
 let selectedPrototypeId: string | null = null;
+let selectedManufacturerId: string | null = null;
 let selectedRailwayId: string | null = null;
 let selectedBacklogId: string | null = null;
 let loadedBacklogId: string | null = null;
@@ -814,6 +903,7 @@ interface SignalHardwareRow {
   article: string;
   name: string;
   maker?: string;
+  makerRef?: string;
   scale: string;
   signalSystemRef: string;
   signalTypeCode: string;
@@ -2225,7 +2315,13 @@ async function ensureSignalsLoaded(): Promise<void> {
           catalogId: doc.id,
           article: String(it.article ?? ""),
           name: String(it.name ?? ""),
-          maker: typeof it.maker === "string" ? it.maker : undefined,
+          maker:
+            typeof it.makerRef === "string"
+              ? getMakerShortName(it.makerRef)
+              : typeof it.maker === "string"
+                ? it.maker
+                : undefined,
+          makerRef: typeof it.makerRef === "string" ? it.makerRef : undefined,
           scale: String(it.scale ?? ""),
           signalSystemRef: String(it.signalSystemRef ?? ""),
           signalTypeCode: String(it.signalTypeCode ?? ""),
@@ -2489,7 +2585,7 @@ function showSignalDetail(): void {
                     .map(
                       (a) => `<tr>
                         <td><button type="button" class="btn-link mono" data-jump-sig-art="${esc(a.id)}">${esc(a.id)}</button></td>
-                        <td>${esc(a.maker ?? "")}</td>
+                        <td>${renderMakerBadge(a.makerRef, a.maker)}</td>
                         <td class="mono">${esc(a.scale)}</td>
                         <td>${esc(a.name)}</td>
                         <td class="mono">${esc(a.construction ?? "—")}</td>
@@ -2536,6 +2632,7 @@ function showSignalDetail(): void {
     document.getElementById("btn-copy-signal-proto-link")?.addEventListener("click", (e) => {
       void copyPermalink(e.currentTarget as HTMLButtonElement, "signals", row.key);
     });
+    wireMakerJumpButtons(pane);
     if (getActiveTab() === "signals") syncUrlHash("signals", row.key);
     document.getElementById("btn-report-signal-proto")?.addEventListener("click", () => {
       openReportModal({
@@ -2608,7 +2705,7 @@ function showSignalDetail(): void {
         <div>
           <table class="kv-table">
             <tbody>
-              <tr><th>Hersteller</th><td>${esc(art.maker ?? "—")}</td></tr>
+              <tr><th>Hersteller</th><td>${art.makerRef ? renderMakerBadge(art.makerRef, art.maker) : esc(art.maker ?? "—")}</td></tr>
               <tr><th>Artikel</th><td class="mono">${esc(art.article)}</td></tr>
               <tr><th>Maßstab</th><td class="mono">${esc(art.scale)}</td></tr>
               <tr><th>Signalsystem</th><td>${
@@ -2703,6 +2800,7 @@ function showSignalDetail(): void {
     document.getElementById("btn-copy-signal-art-link")?.addEventListener("click", (e) => {
       void copyPermalink(e.currentTarget as HTMLButtonElement, "signals", art.id);
     });
+    wireMakerJumpButtons(pane);
     if (getActiveTab() === "signals") syncUrlHash("signals", art.id);
     document.getElementById("btn-report-signal-art")?.addEventListener("click", () => {
       openReportModal({
@@ -2903,7 +3001,7 @@ function renderDigitalTab(): void {
                   const cur = typeof it.maxCurrentMa === "number" ? `${(it.maxCurrentMa / 1000).toFixed(1)} A` : "—";
                   return `<tr data-digital-id="${esc(it.id)}">
                     <td class="mono">${esc(it.id)}</td>
-                    <td>${esc(it.maker ?? "")}</td>
+                    <td>${renderMakerBadge(typeof it.makerRef === "string" ? it.makerRef : undefined, typeof it.maker === "string" ? it.maker : undefined)}</td>
                     <td>${esc(it.name)}</td>
                     <td class="mono">${esc(tp)}</td>
                     <td class="mono">${esc(fb)}</td>
@@ -2938,7 +3036,7 @@ function renderDigitalTab(): void {
                   const rc = it.railComCutout === true ? "Yes" : it.railComCutout === false ? "No" : "—";
                   return `<tr data-digital-id="${esc(it.id)}">
                     <td class="mono">${esc(it.id)}</td>
-                    <td>${esc(it.maker ?? "")}</td>
+                    <td>${renderMakerBadge(typeof it.makerRef === "string" ? it.makerRef : undefined, typeof it.maker === "string" ? it.maker : undefined)}</td>
                     <td>${esc(it.name)}</td>
                     <td class="mono">${esc(it.boosterBus ?? "—")}</td>
                     <td class="mono">${esc(tp)}</td>
@@ -2981,7 +3079,7 @@ function renderDigitalTab(): void {
                             : "—";
                         return `<tr data-digital-id="${esc(it.id)}">
                           <td class="mono">${esc(it.id)}</td>
-                          <td>${esc(it.maker ?? "")}</td>
+                          <td>${renderMakerBadge(typeof it.makerRef === "string" ? it.makerRef : undefined, typeof it.maker === "string" ? it.maker : undefined)}</td>
                           <td>${esc(it.name)}</td>
                           <td class="mono">${esc(it.category ?? "")}</td>
                           <td class="mono">${esc(it.interface ?? "—")}</td>
@@ -3035,7 +3133,7 @@ function renderDigitalTab(): void {
                         : "—";
                   return `<tr data-digital-id="${esc(it.id)}">
                     <td class="mono">${esc(it.id)}</td>
-                    <td>${esc(it.maker ?? "")}</td>
+                    <td>${renderMakerBadge(typeof it.makerRef === "string" ? it.makerRef : undefined, typeof it.maker === "string" ? it.maker : undefined)}</td>
                     <td>${esc(it.name)}${it.hand && it.hand !== "UNIVERSAL" ? ` <span class="pill pill-mono" style="font-size:10px">${esc(it.hand)}</span>` : ""}</td>
                     <td class="mono">${esc(it.driveType ?? "—")}</td>
                     <td class="mono">${esc(it.mounting ?? "—")}</td>
@@ -3068,7 +3166,7 @@ function renderDigitalTab(): void {
                   const rc = it.railComCompatible === true ? "Yes" : it.railComCompatible === false ? "No" : "—";
                   return `<tr data-digital-id="${esc(it.id)}">
                     <td class="mono">${esc(it.id)}</td>
-                    <td>${esc(it.maker ?? "")}</td>
+                    <td>${renderMakerBadge(typeof it.makerRef === "string" ? it.makerRef : undefined, typeof it.maker === "string" ? it.maker : undefined)}</td>
                     <td>${esc(it.name)}</td>
                     <td class="mono">${esc(it.detectionMethod ?? "—")}</td>
                     <td class="mono">${esc(cur)}</td>
@@ -3098,7 +3196,7 @@ function renderDigitalTab(): void {
                 .map(
                   (it) => `<tr data-digital-id="${esc(it.id)}">
                     <td class="mono">${esc(it.id)}</td>
-                    <td>${esc(it.maker ?? "")}</td>
+                    <td>${renderMakerBadge(typeof it.makerRef === "string" ? it.makerRef : undefined, typeof it.maker === "string" ? it.maker : undefined)}</td>
                     <td>${esc(it.name)}</td>
                     <td class="mono">${esc(it.bus ?? "")}</td>
                     <td class="mono">${esc(it.detectionMethod ?? "")}</td>
@@ -3141,6 +3239,7 @@ function renderDigitalTab(): void {
       }
     });
   });
+  wireMakerJumpButtons(host);
   host.querySelectorAll<HTMLButtonElement>("[data-report-digital-item]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const [catId, itemId] = btn.dataset.reportDigitalItem!.split("|");
@@ -3418,6 +3517,7 @@ print(len(index["tracks"]), "track catalogs,", len(index["vehicles"]), "vehicle 
         <tbody>
           <tr><th>OpenModelRail</th><td class="mono">${esc(apiIndex.omrail)}</td></tr>
           <tr><th>Track catalogs</th><td class="mono">${apiIndex.tracks.length} (${apiIndex.tracks.reduce((a, b) => a + (b.itemCount ?? 0), 0)} items)</td></tr>
+          <tr><th>Manufacturer catalogs</th><td class="mono">${(apiIndex.manufacturers ?? []).length} (${(searchIndex.manufacturers ?? []).length} manufacturers)</td></tr>
           <tr><th>Railway catalogs</th><td class="mono">${(apiIndex.railways ?? []).length} (${(searchIndex.railways ?? []).length} railways)</td></tr>
           <tr><th>Prototype catalogs</th><td class="mono">${(apiIndex.prototypes ?? []).length} (${(searchIndex.prototypes ?? []).length} prototypes)</td></tr>
           <tr><th>Vehicle catalogs</th><td class="mono">${apiIndex.vehicles.length} (${apiIndex.vehicles.reduce((a, b) => a + (b.articleCount ?? 0), 0)} articles)</td></tr>
@@ -3428,6 +3528,228 @@ print(len(index["tracks"]), "track catalogs,", len(index["vehicles"]), "vehicle 
       </table>
     </div>
   `;
+}
+
+function renderManufacturerList(): void {
+  const q = normSearchText((document.getElementById("manufacturer-search") as HTMLInputElement | null)?.value.trim() ?? "");
+  const domain = (document.getElementById("manufacturer-domain-filter") as HTMLSelectElement | null)?.value ?? "";
+  const country = (document.getElementById("manufacturer-country-filter") as HTMLSelectElement | null)?.value ?? "";
+
+  const matches = (searchIndex.manufacturers ?? []).filter((m) => {
+    if (domain && !(m.domains ?? []).includes(domain)) return false;
+    if (country && m.country !== country) return false;
+    if (!q) return true;
+    if (q.startsWith("maker:")) return normSearchText(m.id) === q;
+    return (
+      normSearchText(m.id).includes(q) ||
+      normSearchText(m.shortName).includes(q) ||
+      normSearchText(m.name).includes(q) ||
+      (m.country ? normSearchText(m.country).includes(q) : false) ||
+      (m.nmraManufacturerId !== undefined ? String(m.nmraManufacturerId) === q || `cv8 ${m.nmraManufacturerId}`.includes(q) : false) ||
+      (m.aliases?.some((a) => normSearchText(a).includes(q)) ?? false)
+    );
+  });
+
+  const countEl = document.getElementById("manufacturer-count");
+  if (countEl) countEl.textContent = String(matches.length);
+  const host = document.getElementById("manufacturer-list");
+  if (!host) return;
+  if (!matches.length) {
+    host.innerHTML = `<div class="empty-state">${esc(t("noResults"))}</div>`;
+    return;
+  }
+
+  host.innerHTML = matches
+    .slice(0, MAX_LIST)
+    .map((m) => {
+      const metaParts = [
+        m.country ?? "",
+        m.nmraManufacturerId !== undefined ? `CV 8 = ${m.nmraManufacturerId}` : "",
+        m.trackCatalogCount ? `${m.trackCatalogCount}G` : "",
+        m.vehicleArticleCount ? `${m.vehicleArticleCount}F` : "",
+        m.digitalItemCount ? `${m.digitalItemCount}D` : "",
+      ].filter(Boolean);
+      return `<button type="button" class="list-item ${m.id === selectedManufacturerId ? "selected" : ""}" data-id="${esc(m.id)}">
+        <div class="list-item-title">${esc(m.shortName)} <span class="mono" style="color:var(--muted);font-weight:400;font-size:11.5px">${esc(m.id)}</span></div>
+        <div class="list-item-sub">${esc(m.name)}</div>
+        <div class="list-item-meta">${esc(metaParts.join(" · "))}</div>
+      </button>`;
+    })
+    .join("");
+
+  host.querySelectorAll<HTMLButtonElement>(".list-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedManufacturerId = btn.dataset.id!;
+      renderManufacturerList();
+      showManufacturerDetail(selectedManufacturerId);
+    });
+  });
+}
+
+function showManufacturerDetail(id: string): void {
+  const pane = document.getElementById("manufacturer-detail");
+  if (!pane) return;
+  const m = manufacturerById.get(id);
+  if (!m) {
+    pane.innerHTML = `<div class="empty-state">${esc(t("noResults"))}</div>`;
+    return;
+  }
+
+  const linkedTracks = apiIndex.tracks.filter((c) => c.makerRef === m.id);
+  const linkedVehicles = apiIndex.vehicles.filter((c) => c.makerRef === m.id);
+  const digitalCount = m.digitalItemCount ?? 0;
+
+  pane.innerHTML = `
+    <div class="detail-header">
+      <div>
+        <h2>${esc(m.shortName)} — ${esc(m.name)}</h2>
+        <div class="badge-row">
+          ${m.domains?.map((d) => `<span class="badge">${esc(d)}</span>`).join("") ?? ""}
+          ${m.country ? `<span class="badge">${esc(m.country)}</span>` : ""}
+          ${m.nmraManufacturerId !== undefined ? `<span class="badge badge-accent mono">NMRA CV 8 = ${m.nmraManufacturerId}</span>` : ""}
+          ${certaintyBadge(m.certainty)}
+        </div>
+      </div>
+      <div class="detail-actions">
+        <button type="button" class="btn btn-sm" id="btn-copy-maker-link">${esc(t("copyLink"))}</button>
+        <button type="button" class="btn btn-sm" id="btn-copy-maker-json">${esc(t("copyJson"))}</button>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h3>${esc(t("manufacturerSection"))}</h3>
+      <table class="kv-table">
+        <tbody>
+          ${kvRow("id", esc(m.id), "id", true, "manufacturer")}
+          ${kvRow("shortName", valOrMuted(m.shortName), "shortName", false, "manufacturer")}
+          ${kvRow("name", valOrMuted(m.name), "name", false, "manufacturer")}
+          ${kvRow("aliases", valOrMuted(m.aliases?.length ? m.aliases.join(", ") : undefined), "aliases", false, "manufacturer")}
+          ${kvRow("domains", valOrMuted(m.domains?.length ? m.domains.join(", ") : undefined), "domains", true, "manufacturer")}
+          ${kvRow("country", valOrMuted(m.country), "country", true, "manufacturer")}
+          ${kvRow("founded", valOrMuted(m.founded), "founded", true, "manufacturer")}
+          ${kvRow("dissolved", valOrMuted(m.dissolved), "dissolved", true, "manufacturer")}
+          ${kvRow("nmraManufacturerId", m.nmraManufacturerId !== undefined ? `CV 8 = ${m.nmraManufacturerId}` : valOrMuted(undefined), "nmraManufacturerId", true, "manufacturer")}
+          ${
+            m.wikidataId
+              ? kvRow("wikidataId", `<a href="https://www.wikidata.org/wiki/${esc(m.wikidataId)}" target="_blank" rel="noopener">${esc(m.wikidataId)}</a>`, "wikidataId", true, "manufacturer")
+              : kvRow("wikidataId", valOrMuted(undefined), "wikidataId", true, "manufacturer")
+          }
+          ${
+            m.website
+              ? kvRow("website", `<a href="${esc(m.website)}" target="_blank" rel="noopener">${esc(m.website)}</a>`, "website", false, "manufacturer")
+              : kvRow("website", valOrMuted(undefined), "website", false, "manufacturer")
+          }
+          ${kvRow("note", valOrMuted(m.note), "note", false, "manufacturer")}
+        </tbody>
+      </table>
+    </div>
+
+    ${
+      m.parentRef || m.predecessorRefs?.length || m.successorRefs?.length
+        ? `<div class="section-block">
+            <h3>${esc(t("manufacturerGenealogy"))}</h3>
+            <table class="kv-table">
+              <tbody>
+                ${m.parentRef ? kvRow("parentRef", renderMakerBadge(m.parentRef), "parentRef", false, "manufacturer") : ""}
+                ${m.predecessorRefs?.length ? kvRow("predecessorRefs", renderMakerBadges(m.predecessorRefs, ", "), "predecessorRefs", false, "manufacturer") : ""}
+                ${m.successorRefs?.length ? kvRow("successorRefs", renderMakerBadges(m.successorRefs, ", "), "successorRefs", false, "manufacturer") : ""}
+              </tbody>
+            </table>
+          </div>`
+        : ""
+    }
+
+    <div class="section-block">
+      <h3>${esc(t("manufacturerTracks"))} <span class="count-pill">${linkedTracks.length}</span></h3>
+      ${
+        linkedTracks.length
+          ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${linkedTracks
+              .map(
+                (c) =>
+                  `<button type="button" class="btn btn-sm" data-mk-jump-track="${esc(c.id)}">${esc(c.name)} <span class="mono">(${c.itemCount ?? 0})</span></button>`
+              )
+              .join("")}</div>`
+          : `<p style="font-size:13px;color:var(--muted);margin:0">${esc(t("noManufacturerLinks"))}</p>`
+      }
+    </div>
+
+    <div class="section-block">
+      <h3>${esc(t("manufacturerVehicles"))} <span class="count-pill">${linkedVehicles.length}</span></h3>
+      ${
+        linkedVehicles.length
+          ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${linkedVehicles
+              .map(
+                (c) =>
+                  `<button type="button" class="btn btn-sm" data-mk-jump-vehicle="${esc(c.id)}">${esc(c.name)} <span class="mono">(${c.articleCount ?? 0})</span></button>`
+              )
+              .join("")}</div>`
+          : `<p style="font-size:13px;color:var(--muted);margin:0">${esc(t("noManufacturerLinks"))}</p>`
+      }
+    </div>
+
+    ${
+      digitalCount > 0
+        ? `<div class="section-block">
+            <h3>${esc(t("manufacturerDigital"))} <span class="count-pill">${digitalCount}</span></h3>
+            <button type="button" class="btn btn-sm" id="btn-mk-jump-digital">${esc(m.shortName)} → Digital (${digitalCount})</button>
+          </div>`
+        : ""
+    }
+  `;
+
+  document.getElementById("btn-copy-maker-link")?.addEventListener("click", (e) => {
+    void copyPermalink(e.currentTarget as HTMLButtonElement, "manufacturers", m.id);
+  });
+  document.getElementById("btn-copy-maker-json")?.addEventListener("click", async (e) => {
+    await navigator.clipboard.writeText(JSON.stringify(m, null, 2));
+    (e.currentTarget as HTMLButtonElement).textContent = t("copied");
+  });
+  pane.querySelectorAll<HTMLButtonElement>("[data-mk-jump-track]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const catId = btn.dataset.mkJumpTrack!;
+      if (globalGaugeFilter) {
+        globalGaugeFilter = "";
+        saveGaugeFilter("");
+        syncGlobalGaugeUi();
+        populateFilters();
+      }
+      const sel = document.getElementById("track-catalog-filter") as HTMLSelectElement | null;
+      if (sel) sel.value = catId;
+      switchToTab("tracks");
+      const matches = renderTrackList();
+      if (matches[0]) {
+        selectedTrackId = matches[0].id;
+        void showTrackDetail(matches[0].catalogId, matches[0].id);
+      }
+    });
+  });
+  pane.querySelectorAll<HTMLButtonElement>("[data-mk-jump-vehicle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const catId = btn.dataset.mkJumpVehicle!;
+      if (globalGaugeFilter) {
+        globalGaugeFilter = "";
+        saveGaugeFilter("");
+        syncGlobalGaugeUi();
+        populateFilters();
+      }
+      const sel = document.getElementById("vehicle-catalog-filter") as HTMLSelectElement | null;
+      if (sel) sel.value = catId;
+      switchToTab("vehicles");
+      const matches = renderVehicleList();
+      if (matches[0]) {
+        selectedVehicleId = matches[0].id;
+        void showVehicleDetail(matches[0].catalogId, matches[0].id);
+      }
+    });
+  });
+  document.getElementById("btn-mk-jump-digital")?.addEventListener("click", () => {
+    const inp = document.getElementById("digital-search") as HTMLInputElement | null;
+    if (inp) inp.value = m.shortName;
+    switchToTab("digital");
+    if (digitalLoaded) renderDigitalTab();
+  });
+  wireMakerJumpButtons(pane);
+  if (getActiveTab() === "manufacturers") syncUrlHash("manufacturers", m.id);
 }
 
 function renderRailwayList(): void {
@@ -4275,7 +4597,7 @@ function showBacklogDetail(itemId: string): void {
         <tbody>
           ${kvRow("catalogId", `${esc(item.catalogId)}${existingCat ? ` (${esc(existingCat.name)})` : ""}`, undefined, true, "backlog")}
           ${kvRow("article", esc(item.article), undefined, true, "backlog")}
-          ${item.maker || existingCat?.maker ? kvRow("maker", esc(item.maker ?? existingCat?.maker ?? ""), undefined, false, "backlog") : ""}
+          ${item.makerRef || existingCat?.makerRef ? kvRow("makerRef", renderMakerBadge(item.makerRef ?? existingCat?.makerRef, item.maker ?? existingCat?.maker), "makerRef", false, "backlog") : ""}
           ${kvRow("scale / gauge", `${esc(scaleText)}, ${esc(gaugeText)} mm`, undefined, true, "backlog")}
           ${item.expectedKind ? kvRow("expectedKind", esc(item.expectedKind), undefined, true, "backlog") : ""}
           ${kvRow("reason", `${esc(t(`reason_${item.reason}`))} <span class="mono" style="color:var(--muted);font-size:11.5px">(${esc(item.reason)})</span>`, undefined, false, "backlog")}
@@ -4307,6 +4629,7 @@ function showBacklogDetail(itemId: string): void {
     await navigator.clipboard.writeText(JSON.stringify(item, null, 2));
     (e.currentTarget as HTMLButtonElement).textContent = t("copied");
   });
+  wireMakerJumpButtons(pane);
   if (getActiveTab() === "backlog") syncUrlHash("backlog", item.id);
 
   document.getElementById("btn-contribute-backlog")?.addEventListener("click", () => {
@@ -4455,6 +4778,13 @@ function switchToTab(target: string): void {
       if (pItem) void showPrototypeDetail(pItem.catalogId, pItem.id);
     }
   }
+  if (target === "manufacturers") {
+    if (!selectedManufacturerId && searchIndex?.manufacturers?.length) {
+      selectedManufacturerId = searchIndex.manufacturers[0].id;
+    }
+    renderManufacturerList();
+    if (selectedManufacturerId) showManufacturerDetail(selectedManufacturerId);
+  }
   if (target === "railways") {
     if (!selectedRailwayId && searchIndex?.railways?.length) {
       selectedRailwayId = searchIndex.railways[0].id;
@@ -4563,6 +4893,17 @@ function populateFilters(): void {
   );
 
   fillSelect(
+    "manufacturer-domain-filter",
+    t("allDomains"),
+    uniqueSorted((searchIndex.manufacturers ?? []).flatMap((m) => m.domains ?? [])).map((v) => ({ value: v, label: v }))
+  );
+  fillSelect(
+    "manufacturer-country-filter",
+    t("allCountries"),
+    uniqueSorted((searchIndex.manufacturers ?? []).map((m) => m.country)).map((v) => ({ value: v, label: v }))
+  );
+
+  fillSelect(
     "railway-country-filter",
     t("allCountries"),
     uniqueSorted((searchIndex.railways ?? []).flatMap((r) => r.countries ?? [])).map((v) => ({ value: v, label: v }))
@@ -4631,6 +4972,7 @@ async function init(): Promise<void> {
         renderTrackList();
         renderVehicleList();
         renderPrototypeList();
+        renderManufacturerList();
         renderRailwayList();
         renderBacklogList();
         const activeTab = getActiveTab();
@@ -4645,6 +4987,8 @@ async function init(): Promise<void> {
         } else if (activeTab === "prototypes" && selectedPrototypeId) {
           const pItem = (searchIndex.prototypes ?? []).find((x) => x.id === selectedPrototypeId);
           if (pItem) void showPrototypeDetail(pItem.catalogId, pItem.id);
+        } else if (activeTab === "manufacturers" && selectedManufacturerId) {
+          showManufacturerDetail(selectedManufacturerId);
         } else if (activeTab === "railways" && selectedRailwayId) {
           showRailwayDetail(selectedRailwayId);
         } else if (activeTab === "signals" && signalsLoaded) {
@@ -4692,6 +5036,10 @@ async function init(): Promise<void> {
       fetchJson<ApiIndex>("./api/v0.1/index.json"),
       fetchJson<SearchIndex>("./data/search-index.json"),
     ]);
+    manufacturerById.clear();
+    for (const m of searchIndex.manufacturers ?? []) {
+      manufacturerById.set(m.id, m);
+    }
     railwayById.clear();
     for (const r of searchIndex.railways ?? []) {
       railwayById.set(r.id, r);
@@ -4717,6 +5065,9 @@ async function init(): Promise<void> {
     );
     ["prototype-search", "prototype-catalog-filter", "prototype-kind-filter", "prototype-traction-filter", "prototype-era-filter"].forEach(
       (id) => document.getElementById(id)?.addEventListener("input", renderPrototypeList)
+    );
+    ["manufacturer-search", "manufacturer-domain-filter", "manufacturer-country-filter"].forEach(
+      (id) => document.getElementById(id)?.addEventListener("input", renderManufacturerList)
     );
     ["railway-search", "railway-country-filter", "railway-kind-filter", "railway-era-filter"].forEach(
       (id) => document.getElementById(id)?.addEventListener("input", renderRailwayList)
@@ -4754,6 +5105,7 @@ async function init(): Promise<void> {
         })
     );
     renderPrototypeList();
+    renderManufacturerList();
     renderRailwayList();
     const routed = window.location.hash ? await navigateToHash(window.location.hash) : false;
     if (!routed) {

@@ -36,6 +36,7 @@
       <button type="button" class="tab" role="tab" data-tab="vehicles" aria-selected="false" data-i18n="tabVehicles">Fahrzeuge</button>
       <button type="button" class="tab" role="tab" data-tab="prototypes" aria-selected="false" data-i18n="tabPrototypes">Vorbilder</button>
       <button type="button" class="tab" role="tab" data-tab="railways" aria-selected="false" data-i18n="tabRailways">Bahnen</button>
+      <button type="button" class="tab" role="tab" data-tab="manufacturers" aria-selected="false" data-i18n="tabManufacturers">Hersteller</button>
       <button type="button" class="tab" role="tab" data-tab="signals" aria-selected="false" data-i18n="tabSignals">Signale</button>
       <button type="button" class="tab" role="tab" data-tab="digital" aria-selected="false" data-i18n="tabDigital">Digital</button>
       <button type="button" class="tab" role="tab" data-tab="layouts" aria-selected="false" data-i18n="tabLayouts">Anlagen</button>
@@ -108,6 +109,20 @@
       <div class="master-detail">
         <div class="list-pane" id="railway-list" role="listbox" aria-label="Railways"></div>
         <div class="detail-pane" id="railway-detail"></div>
+      </div>
+    </section>
+
+    <!-- Manufacturers View -->
+    <section id="view-manufacturers" class="view" role="tabpanel" hidden>
+      <div class="filter-bar">
+        <input type="search" id="manufacturer-search" data-i18n-placeholder="searchManufacturer" placeholder="Name, Kürzel, Alias, Land oder CV 8 suchen…" />
+        <select id="manufacturer-domain-filter" aria-label="Domain"></select>
+        <select id="manufacturer-country-filter" aria-label="Country"></select>
+        <span class="count-pill" id="manufacturer-count">0</span>
+      </div>
+      <div class="master-detail">
+        <div class="list-pane" id="manufacturer-list" role="listbox" aria-label="Manufacturers"></div>
+        <div class="detail-pane" id="manufacturer-detail"></div>
       </div>
     </section>
 

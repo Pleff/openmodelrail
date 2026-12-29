@@ -1,0 +1,947 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/manufacturer-catalog.schema.json",
+  "omrail": "0.1.0",
+  "kind": "manufacturer-catalog",
+  "id": "maker",
+  "name": "Modellbahn-Hersteller & Marken",
+  "lang": "de",
+  "license": "CC0-1.0",
+  "note": "Zentraler Referenzkatalog der Modellbahn-Hersteller und Marken inkl. Konzernbeziehungen und offizieller NMRA-CV-8-IDs. Vorbild-Hersteller (z. B. Borsig, Henschel, Siemens) sind bewusst ausgeschlossen.",
+  "sources": {
+    "nmra-s922": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "NMRA S-9.2.2 Appendix A – DCC Manufacturer IDs (CV 8)",
+      "maker": "NMRA",
+      "date": "2026-12-29",
+      "url": "https://www.nmra.org/index-nmra-standards-and-recommended-practices"
+    }
+  },
+  "manufacturers": [
+    {
+      "id": "maker:american-flyer",
+      "code": "american-flyer",
+      "shortName": "American Flyer",
+      "name": "A.C. Gilbert Company (American Flyer)",
+      "aliases": [
+        "A.C. Gilbert / American Flyer",
+        "A.C. Gilbert"
+      ],
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "US",
+      "founded": 1907,
+      "dissolved": 1967,
+      "successorRefs": [
+        "maker:lionel"
+      ],
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:arnold",
+      "code": "arnold",
+      "shortName": "Arnold",
+      "name": "Arnold (Hornby)",
+      "aliases": [
+        "Arnold (Hornby)",
+        "Arnold Rapido"
+      ],
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "DE",
+      "founded": 1906,
+      "parentRef": "maker:hornby",
+      "wikidataId": "Q655596",
+      "website": "https://uk.arnoldmodel.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:atlas",
+      "code": "atlas",
+      "shortName": "Atlas",
+      "name": "Atlas Model Railroad Co., Inc.",
+      "aliases": [
+        "Atlas O",
+        "Atlas Model Railroad"
+      ],
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "US",
+      "founded": 1924,
+      "nmraManufacturerId": 127,
+      "website": "https://www.atlasrr.com/",
+      "certainty": "CONFIRMED",
+      "wikidataId": "Q757188"
+    },
+    {
+      "id": "maker:bachmann",
+      "code": "bachmann",
+      "shortName": "Bachmann",
+      "name": "Bachmann Industries, Inc.",
+      "aliases": [
+        "Bachmann Trains"
+      ],
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "US",
+      "founded": 1833,
+      "nmraManufacturerId": 101,
+      "wikidataId": "Q1988550",
+      "website": "https://www.bachmanntrains.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:bemo",
+      "code": "bemo",
+      "shortName": "BEMO",
+      "name": "BEMO Modelleisenbahnen GmbH u. Co. KG",
+      "aliases": [
+        "Bemo"
+      ],
+      "domains": [
+        "TRACKS",
+        "VEHICLES"
+      ],
+      "country": "DE",
+      "founded": 1976,
+      "website": "https://www.bemo-modellbahn.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:blackstone-models",
+      "code": "blackstone-models",
+      "shortName": "Blackstone Models",
+      "name": "Blackstone Models",
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "US",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:brawa",
+      "code": "brawa",
+      "shortName": "BRAWA",
+      "name": "BRAWA Artur Braun Modellspielwarenfabrik GmbH & Co. KG",
+      "aliases": [
+        "Brawa"
+      ],
+      "domains": [
+        "VEHICLES"
+      ],
+      "country": "DE",
+      "founded": 1948,
+      "nmraManufacturerId": 186,
+      "wikidataId": "Q315486",
+      "website": "https://www.brawa.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:bttb-zeuke",
+      "code": "bttb-zeuke",
+      "shortName": "BTTB / Zeuke",
+      "name": "VEB Berliner TT-Bahnen / Zeuke & Wegwerth",
+      "aliases": [
+        "BTTB",
+        "Zeuke",
+        "Berliner TT-Bahnen"
+      ],
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "DE",
+      "founded": 1946,
+      "dissolved": 1993,
+      "successorRefs": [
+        "maker:tillig"
+      ],
+      "wikidataId": "Q196993",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:busch",
+      "code": "busch",
+      "shortName": "Busch",
+      "name": "Busch GmbH & Co. KG",
+      "domains": [
+        "TRACKS",
+        "VEHICLES"
+      ],
+      "country": "DE",
+      "founded": 1957,
+      "website": "https://www.busch-model.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:circuitron",
+      "code": "circuitron",
+      "shortName": "Circuitron",
+      "name": "Circuitron Inc.",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "US",
+      "website": "https://www.circuitron.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:dcc-ex",
+      "code": "dcc-ex",
+      "shortName": "DCC-EX",
+      "name": "DCC-EX Open Source Project",
+      "domains": [
+        "DIGITAL"
+      ],
+      "website": "https://dcc-ex.com/",
+      "note": "Open-Source-Projekt für DCC-Zentralen (EX-CommandStation).",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:digikeijs",
+      "code": "digikeijs",
+      "shortName": "Digikeijs",
+      "name": "Digikeijs B.V.",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "NL",
+      "founded": 2007,
+      "dissolved": 2023,
+      "nmraManufacturerId": 42,
+      "website": "https://www.digikeijs.com/",
+      "note": "2023 insolvent; Nachfolgekonzept durch den ehemaligen Chefentwickler bei YaMoRC.",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:doehler-haass",
+      "code": "doehler-haass",
+      "shortName": "Doehler & Haass",
+      "name": "Doehler & Haass GmbH & Co. KG",
+      "aliases": [
+        "D&H"
+      ],
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "founded": 1979,
+      "nmraManufacturerId": 97,
+      "website": "https://doehler-haass.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:egger-bahn",
+      "code": "egger-bahn",
+      "shortName": "Egger-Bahn",
+      "name": "Egger-Bahn GmbH",
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "DE",
+      "founded": 1963,
+      "dissolved": 1967,
+      "wikidataId": "Q325891",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:erbert",
+      "code": "erbert",
+      "shortName": "Erbert",
+      "name": "Erbert Modellbahntechnik",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "website": "https://www.erbert-modellbahntechnik.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:esu",
+      "code": "esu",
+      "shortName": "ESU",
+      "name": "ESU electronic solutions ulm GmbH & Co. KG",
+      "aliases": [
+        "Electronic Solutions Ulm"
+      ],
+      "domains": [
+        "VEHICLES",
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "founded": 1996,
+      "nmraManufacturerId": 151,
+      "website": "https://www.esu.eu/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:fichtelbahn",
+      "code": "fichtelbahn",
+      "shortName": "Fichtelbahn",
+      "name": "Fichtelbahn (OpenDCC / BiDiB)",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "website": "https://www.fichtelbahn.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:fleischmann",
+      "code": "fleischmann",
+      "shortName": "Fleischmann",
+      "name": "Gebr. Fleischmann GmbH & Co. KG",
+      "aliases": [
+        "Modelleisenbahn GmbH (Fleischmann)",
+        "Fleischmann (ehemals Roco)"
+      ],
+      "domains": [
+        "TRACKS",
+        "VEHICLES",
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "founded": 1887,
+      "nmraManufacturerId": 155,
+      "parentRef": "maker:modelleisenbahn-gmbh",
+      "wikidataId": "Q707382",
+      "website": "https://www.fleischmann.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:hoffmann",
+      "code": "hoffmann",
+      "shortName": "Hoffmann",
+      "name": "Hoffmann Modellbau",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:hornby",
+      "code": "hornby",
+      "shortName": "Hornby",
+      "name": "Hornby Hobbies Ltd.",
+      "aliases": [
+        "Hornby Dublo",
+        "Hornby Railways"
+      ],
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "GB",
+      "founded": 1901,
+      "nmraManufacturerId": 48,
+      "wikidataId": "Q164484",
+      "website": "https://uk.hornby.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:huebner",
+      "code": "huebner",
+      "shortName": "Hübner",
+      "name": "Hübner Feinwerktechnik GmbH",
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "DE",
+      "dissolved": 2007,
+      "successorRefs": [
+        "maker:maerklin"
+      ],
+      "note": "Spur-1-Programm 2007 von Märklin übernommen.",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:jouef",
+      "code": "jouef",
+      "shortName": "Jouef",
+      "name": "Jouef (Hornby)",
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "FR",
+      "founded": 1944,
+      "parentRef": "maker:hornby",
+      "wikidataId": "Q762100",
+      "website": "https://fr.jouef.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:kato",
+      "code": "kato",
+      "shortName": "KATO",
+      "name": "Kato Precision Railroad Models (Sekisui Kinzoku)",
+      "aliases": [
+        "Kato",
+        "Sekisui Kinzoku"
+      ],
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "JP",
+      "founded": 1957,
+      "nmraManufacturerId": 40,
+      "wikidataId": "Q1407078",
+      "website": "https://www.katomodels.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:km1",
+      "code": "km1",
+      "shortName": "KM1",
+      "name": "KM1 Modellbau e.K.",
+      "aliases": [
+        "KM-1"
+      ],
+      "domains": [
+        "VEHICLES"
+      ],
+      "country": "DE",
+      "founded": 2001,
+      "website": "https://www.km-1.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:krois-modell",
+      "code": "krois-modell",
+      "shortName": "Krois Modell",
+      "name": "Krois Modellbahn & Zubehör",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "AT",
+      "website": "https://www.krois-modell.at/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:lenz",
+      "code": "lenz",
+      "shortName": "Lenz",
+      "name": "Lenz Elektronik GmbH",
+      "aliases": [
+        "Lenz Elektronik"
+      ],
+      "domains": [
+        "TRACKS",
+        "VEHICLES",
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "founded": 1979,
+      "nmraManufacturerId": 99,
+      "wikidataId": "Q11349990",
+      "website": "https://www.lenz-elektronik.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:lgb",
+      "code": "lgb",
+      "shortName": "LGB",
+      "name": "Lehmann-Groß-Bahn (LGB)",
+      "aliases": [
+        "Lehmann"
+      ],
+      "domains": [
+        "TRACKS",
+        "VEHICLES",
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "founded": 1968,
+      "nmraManufacturerId": 159,
+      "parentRef": "maker:maerklin",
+      "wikidataId": "Q560967",
+      "website": "https://www.lgb.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:lima",
+      "code": "lima",
+      "shortName": "Lima",
+      "name": "Lima (Hornby)",
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "IT",
+      "founded": 1946,
+      "parentRef": "maker:hornby",
+      "wikidataId": "Q574206",
+      "website": "https://it.lima-models.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:lionel",
+      "code": "lionel",
+      "shortName": "Lionel",
+      "name": "Lionel LLC",
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "US",
+      "founded": 1900,
+      "predecessorRefs": [
+        "maker:american-flyer"
+      ],
+      "wikidataId": "Q3032117",
+      "website": "https://www.lionel.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:littfinski",
+      "code": "littfinski",
+      "shortName": "Littfinski DatenTechnik",
+      "name": "Littfinski DatenTechnik (LDT)",
+      "aliases": [
+        "LDT"
+      ],
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "website": "https://www.ldt-infocenter.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:maerklin",
+      "code": "maerklin",
+      "shortName": "Märklin",
+      "name": "Gebr. Märklin & Cie. GmbH",
+      "aliases": [
+        "Maerklin",
+        "Märklin & Cie."
+      ],
+      "domains": [
+        "TRACKS",
+        "VEHICLES",
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "founded": 1859,
+      "nmraManufacturerId": 131,
+      "predecessorRefs": [
+        "maker:huebner"
+      ],
+      "wikidataId": "Q170127",
+      "website": "https://www.maerklin.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:micro-engineering",
+      "code": "micro-engineering",
+      "shortName": "Micro Engineering",
+      "name": "Micro Engineering Company",
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "US",
+      "website": "https://microengineering.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:micro-trains",
+      "code": "micro-trains",
+      "shortName": "Micro-Trains Line",
+      "name": "Micro-Trains Line Co.",
+      "aliases": [
+        "MTL"
+      ],
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "US",
+      "founded": 1972,
+      "website": "https://www.micro-trains.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:microscale",
+      "code": "microscale",
+      "shortName": "MicroScale",
+      "name": "MicroScale (Schweiz)",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "CH",
+      "website": "https://www.microscale.ch/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:minitrains",
+      "code": "minitrains",
+      "shortName": "Minitrains",
+      "name": "Minitrains",
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "DE",
+      "website": "https://www.minitrains.eu/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:minitrix",
+      "code": "minitrix",
+      "shortName": "Minitrix",
+      "name": "Minitrix (Märklin / Trix)",
+      "aliases": [
+        "Märklin (Trix)",
+        "Trix Minitrix"
+      ],
+      "domains": [
+        "TRACKS",
+        "VEHICLES",
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "founded": 1964,
+      "nmraManufacturerId": 131,
+      "parentRef": "maker:maerklin",
+      "website": "https://www.trix.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:modelleisenbahn-gmbh",
+      "code": "modelleisenbahn-gmbh",
+      "shortName": "Modelleisenbahn GmbH",
+      "name": "Modelleisenbahn GmbH (Roco / Fleischmann)",
+      "aliases": [
+        "Modelleisenbahn Holding"
+      ],
+      "domains": [
+        "TRACKS",
+        "VEHICLES",
+        "DIGITAL"
+      ],
+      "country": "AT",
+      "founded": 2005,
+      "website": "https://www.moba-holding.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:mtb",
+      "code": "mtb",
+      "shortName": "MTB",
+      "name": "MTB-model",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "CZ",
+      "website": "https://www.mtb-model.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:peco",
+      "code": "peco",
+      "shortName": "Peco",
+      "name": "Pritchard Patent Product Company Ltd. (PECO)",
+      "aliases": [
+        "PECO"
+      ],
+      "domains": [
+        "TRACKS",
+        "DIGITAL"
+      ],
+      "country": "GB",
+      "founded": 1946,
+      "wikidataId": "Q3373916",
+      "website": "https://peco-uk.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:piko",
+      "code": "piko",
+      "shortName": "PIKO",
+      "name": "PIKO Spielwaren GmbH",
+      "aliases": [
+        "Piko"
+      ],
+      "domains": [
+        "TRACKS",
+        "VEHICLES",
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "founded": 1949,
+      "nmraManufacturerId": 162,
+      "wikidataId": "Q697052",
+      "website": "https://www.piko.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:qdecoder",
+      "code": "qdecoder",
+      "shortName": "Qdecoder",
+      "name": "Qdecoder GmbH",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "nmraManufacturerId": 55,
+      "website": "https://www.qdecoder.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:roco",
+      "code": "roco",
+      "shortName": "Roco",
+      "name": "Roco (Modelleisenbahn GmbH)",
+      "aliases": [
+        "Modelleisenbahn GmbH (Roco)"
+      ],
+      "domains": [
+        "TRACKS",
+        "VEHICLES",
+        "DIGITAL"
+      ],
+      "country": "AT",
+      "founded": 1960,
+      "nmraManufacturerId": 161,
+      "parentRef": "maker:modelleisenbahn-gmbh",
+      "wikidataId": "Q872410",
+      "website": "https://www.roco.cc/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:rokuhan",
+      "code": "rokuhan",
+      "shortName": "Rokuhan",
+      "name": "Rokuhan Co., Ltd.",
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "JP",
+      "founded": 2011,
+      "website": "https://www.rokuhan.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:s-helper-service",
+      "code": "s-helper-service",
+      "shortName": "S-Helper Service",
+      "name": "S-Helper Service, Inc.",
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "US",
+      "dissolved": 2012,
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:schneider",
+      "code": "schneider",
+      "shortName": "Schneider",
+      "name": "Schneider Modellbahnen",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:shinohara",
+      "code": "shinohara",
+      "shortName": "Shinohara",
+      "name": "Shinohara Model Railroad Co.",
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "JP",
+      "dissolved": 2018,
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:tams",
+      "code": "tams",
+      "shortName": "Tams Elektronik",
+      "name": "Tams Elektronik GmbH",
+      "aliases": [
+        "Tams"
+      ],
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "founded": 1995,
+      "nmraManufacturerId": 62,
+      "website": "https://tams-online.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:tillig",
+      "code": "tillig",
+      "shortName": "TILLIG",
+      "name": "TILLIG Modellbahnen GmbH",
+      "aliases": [
+        "Tillig"
+      ],
+      "domains": [
+        "TRACKS",
+        "VEHICLES",
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "founded": 1993,
+      "predecessorRefs": [
+        "maker:bttb-zeuke"
+      ],
+      "wikidataId": "Q476888",
+      "website": "https://www.tillig.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:tomix",
+      "code": "tomix",
+      "shortName": "TOMIX",
+      "name": "TOMYTEC Co., Ltd. (TOMIX)",
+      "aliases": [
+        "TOMYTEC"
+      ],
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "JP",
+      "founded": 1976,
+      "website": "https://www.tomytec.co.jp/tomix/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:train-line-45",
+      "code": "train-line-45",
+      "shortName": "Train Line 45",
+      "name": "Train Line Gartenbahnen GmbH",
+      "domains": [
+        "TRACKS",
+        "VEHICLES"
+      ],
+      "country": "DE",
+      "website": "https://www.train-line45.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:trix",
+      "code": "trix",
+      "shortName": "Trix",
+      "name": "Trix Modelleisenbahn (Märklin)",
+      "domains": [
+        "TRACKS",
+        "VEHICLES"
+      ],
+      "country": "DE",
+      "founded": 1935,
+      "nmraManufacturerId": 131,
+      "parentRef": "maker:maerklin",
+      "wikidataId": "Q566514",
+      "website": "https://www.trix.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:uhlenbrock",
+      "code": "uhlenbrock",
+      "shortName": "Uhlenbrock",
+      "name": "Uhlenbrock Elektronik GmbH",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "founded": 1972,
+      "nmraManufacturerId": 85,
+      "website": "https://www.uhlenbrock.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:velmo",
+      "code": "velmo",
+      "shortName": "VELMO",
+      "name": "VELMO Digitaltechnik",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "nmraManufacturerId": 97,
+      "website": "https://www.velmo.de/",
+      "note": "Spur-Z-Platinendecoder mit Doehler-&-Haass-Technologie (CV 8 = 97).",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:viessmann",
+      "code": "viessmann",
+      "shortName": "Viessmann",
+      "name": "Viessmann Modelltechnik GmbH",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "DE",
+      "founded": 1988,
+      "nmraManufacturerId": 109,
+      "wikidataId": "Q56702199",
+      "website": "https://viessmann-modell.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:walthers",
+      "code": "walthers",
+      "shortName": "Walthers",
+      "name": "Wm. K. Walthers, Inc.",
+      "aliases": [
+        "Walthers / Shinohara",
+        "Walthers / Life-Like"
+      ],
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "US",
+      "founded": 1932,
+      "wikidataId": "Q1256278",
+      "website": "https://www.walthers.com/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:weinert",
+      "code": "weinert",
+      "shortName": "Weinert",
+      "name": "Weinert-Modellbau",
+      "domains": [
+        "TRACKS"
+      ],
+      "country": "DE",
+      "founded": 1974,
+      "website": "https://weinert-modellbau.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:yamorc",
+      "code": "yamorc",
+      "shortName": "YaMoRC",
+      "name": "YaMoRC (Yet another Model Railroad Company)",
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "NL",
+      "founded": 2022,
+      "website": "https://yamorc.de/",
+      "certainty": "CONFIRMED"
+    },
+    {
+      "id": "maker:zimo",
+      "code": "zimo",
+      "shortName": "ZIMO",
+      "name": "ZIMO Elektronik GmbH",
+      "aliases": [
+        "Zimo"
+      ],
+      "domains": [
+        "DIGITAL"
+      ],
+      "country": "AT",
+      "founded": 1978,
+      "nmraManufacturerId": 145,
+      "website": "https://www.zimo.at/",
+      "certainty": "CONFIRMED"
+    }
+  ]
+}

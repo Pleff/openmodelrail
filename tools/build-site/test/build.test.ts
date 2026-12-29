@@ -170,6 +170,8 @@ test("dist contains core portal, API, llms.txt, and schema files", () => {
     "docs/v0.1/README.de.md",
     "docs/v0.1/tracks.md",
     "docs/v0.1/prototypes.md",
+    "docs/v0.1/railways.md",
+    "docs/v0.1/manufacturers.md",
     "docs/v0.1/vehicles.md",
     "docs/v0.1/digital.md",
     "docs/v0.1/layouts.md",
@@ -182,6 +184,8 @@ test("dist contains core portal, API, llms.txt, and schema files", () => {
     "schema/v0.1/track-system.schema.json",
     "schema/v0.1/compatibility.schema.json",
     "schema/v0.1/track-backlog.schema.json",
+    "schema/v0.1/manufacturer-catalog.schema.json",
+    "schema/v0.1/railway-catalog.schema.json",
     "schema/v0.1/prototype-catalog.schema.json",
     "schema/v0.1/vehicle-catalog.schema.json",
     "schema/v0.1/digital-hardware.schema.json",
@@ -202,6 +206,8 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   checkCatalogs("tracks", tracks, 11);
   checkCatalogs("compatibility", trackFiles.filter(c => c.kind === "track-compatibility"), 1);
   assert.equal(index.compatibility.length, 1);
+  checkCatalogs("manufacturers", catalogs("manufacturers"), 1);
+  checkCatalogs("railways", catalogs("railways"), 1);
   checkCatalogs("prototypes", catalogs("prototypes"), 3);
   checkCatalogs("vehicles", catalogs("vehicles"), 3);
   assert.ok(index.digital.length >= 9);
@@ -210,6 +216,8 @@ test("api index counts match repository baseline and all URLs resolve", () => {
   const allEntries = [
     ...index.tracks,
     ...index.compatibility,
+    ...index.manufacturers,
+    ...index.railways,
     ...index.prototypes,
     ...index.vehicles,
     ...index.digital,
@@ -1248,13 +1256,41 @@ test("DQ-63: api index, search index, and field descriptions expose canonical ra
   assert.doesNotMatch(appSource, /valOrMuted\([^)]*renderRailwayBadges\(/);
 });
 
+test("DQ-69: api index, search index, and field descriptions expose canonical manufacturers catalog", () => {
+  const index = JSON.parse(fs.readFileSync(path.join(DIST, "api", "v0.1", "index.json"), "utf8"));
+  assert.ok(Array.isArray(index.manufacturers) && index.manufacturers.length >= 1);
+  assert.equal(index.manufacturers[0].id, "maker");
+  assert.ok(index.manufacturers[0].itemCount >= 58);
+  assert.equal(index.docs.manufacturers, "./docs/v0.1/manufacturers.md");
+  assert.equal(index.schemas["manufacturer-catalog"], "./schema/v0.1/manufacturer-catalog.schema.json");
+
+  const search = JSON.parse(fs.readFileSync(path.join(DIST, "data", "search-index.json"), "utf8"));
+  assert.ok(Array.isArray(search.manufacturers) && search.manufacturers.length >= 58);
+  const byId = new Map<string, any>(search.manufacturers.map((m: any) => [m.id, m]));
+  const maerklin = byId.get("maker:maerklin");
+  assert.ok(maerklin, "maker:maerklin");
+  assert.equal(maerklin.nmraManufacturerId, 131);
+  assert.ok(maerklin.trackCatalogCount > 0);
+  assert.ok(maerklin.vehicleCatalogCount > 0);
+  assert.ok(maerklin.digitalItemCount > 0);
+  assert.equal(byId.get("maker:trix")?.parentRef, "maker:maerklin");
+  assert.equal(byId.get("maker:esu")?.nmraManufacturerId, 151);
+
+  const fields = JSON.parse(fs.readFileSync(path.join(DIST, "data", "field-descriptions.json"), "utf8"));
+  assert.ok(fields.manufacturer && fields.manufacturer.shortName && fields.manufacturer.nmraManufacturerId && fields.manufacturer.parentRef);
+
+  const appSource = fs.readFileSync(path.join(REPO_ROOT, "portal", "src", "app.ts"), "utf8");
+  assert.doesNotMatch(appSource, /valOrMuted\([^)]*renderMakerBadge\(/);
+});
+
 test("permalinks round-trip all entity types, slashes, aliases, and invalid hashes", () => {
-  const cases: Array<["tracks" | "vehicles" | "prototypes" | "railways" | "signals" | "digital" | "layouts" | "backlog" | "tools" | "docs" | "api", string | undefined]> = [
+  const cases: Array<["tracks" | "vehicles" | "prototypes" | "railways" | "manufacturers" | "signals" | "digital" | "layouts" | "backlog" | "tools" | "docs" | "api", string | undefined]> = [
     ["tracks", "n-minitrix:14954"],
     ["vehicles", "h0-maerklin:37526"],
     ["vehicles", "n-fleischmann:6260006/2"],
     ["prototypes", "ch-at-rail:ae-6-6"],
     ["railways", "railway:sbb"],
+    ["manufacturers", "maker:maerklin"],
     ["signals", "de-hv:system|MAIN"],
     ["digital", "esu-lokpilot:59619"],
     ["layouts", "demo-oval"],
@@ -1274,6 +1310,8 @@ test("permalinks round-trip all entity types, slashes, aliases, and invalid hash
   assert.deepEqual(parsePermalinkHash("#track/n-minitrix:14954"), { tab: "tracks", id: "n-minitrix:14954" });
   assert.deepEqual(parsePermalinkHash("#prototype/de-rail:br-01"), { tab: "prototypes", id: "de-rail:br-01" });
   assert.deepEqual(parsePermalinkHash("#railway/sbb"), { tab: "railways", id: "railway:sbb" });
+  assert.deepEqual(parsePermalinkHash("#manufacturer/maerklin"), { tab: "manufacturers", id: "maker:maerklin" });
+  assert.deepEqual(parsePermalinkHash("#maker/esu"), { tab: "manufacturers", id: "maker:esu" });
   assert.equal(
     buildAbsolutePermalink("railways", "railway:sbb", "https://example.org/portal/#vehicles/x"),
     "https://example.org/portal/#railways/railway:sbb"

@@ -759,6 +759,13 @@
       "items": { "$ref": "#/$defs/globalId" },
       "description": "One or more railway operator/administration references pointing to railway-catalog IDs (e.g. [\"railway:db\", \"railway:oebb\"])."
     },
+    "makerRefList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/globalId" },
+      "description": "One or more model-railway manufacturer references pointing to manufacturer-catalog IDs (e.g. [\"maker:maerklin\", \"maker:trix\"])."
+    },
     "railwayI18nMap": {
       "type": "object",
       "description": "Optional translations for railway shortName, full name, or notes keyed by BCP 47 language tag (e.g. fr: { shortName: \"CFF\", name: \"Chemins de fer fédéraux suisses\" }).",

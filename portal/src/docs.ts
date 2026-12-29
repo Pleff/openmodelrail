@@ -117,6 +117,25 @@ const EXAMPLE_VEHICLE = JSON.stringify(
   2
 );
 
+const EXAMPLE_MANUFACTURER = JSON.stringify(
+  {
+    id: "maker:maerklin",
+    code: "maerklin",
+    shortName: "Märklin",
+    name: "Gebr. Märklin & Cie. GmbH",
+    aliases: ["Maerklin", "Märklin & Cie."],
+    domains: ["TRACKS", "VEHICLES", "DIGITAL"],
+    country: "DE",
+    founded: 1859,
+    nmraManufacturerId: 131,
+    predecessorRefs: ["maker:huebner"],
+    wikidataId: "Q170127",
+    website: "https://www.maerklin.de/",
+  },
+  null,
+  2
+);
+
 const EXAMPLE_RAILWAY = JSON.stringify(
   {
     id: "railway:sbb",
@@ -293,6 +312,17 @@ export function renderDocsTab(): void {
       "./docs/v0.1/railways.md",
       "./schema/v0.1/railway-catalog.schema.json",
       EXAMPLE_RAILWAY
+    )}
+
+    ${copyCard(
+      "snip-manufacturer",
+      isDe ? "2c. Modellbahn-Hersteller & Marken (manufacturer-catalog)" : "2c. Model-Railway Manufacturers & Brands (manufacturer-catalog)",
+      isDe
+        ? "Zentraler Referenzkatalog mit eindeutigen IDs (maker:<slug>), Aliasen, offizieller NMRA-CV-8-Kennung, Produktbereichen, Wikidata-Links und Konzern-/Vorgängerbeziehungen."
+        : "Central reference catalog with global IDs (maker:<slug>), aliases, official NMRA CV 8 IDs, product domains, Wikidata links, and parent/predecessor genealogy.",
+      "./docs/v0.1/manufacturers.md",
+      "./schema/v0.1/manufacturer-catalog.schema.json",
+      EXAMPLE_MANUFACTURER
     )}
 
     ${copyCard(

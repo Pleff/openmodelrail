@@ -96,7 +96,7 @@ To snap **port `a`** of track `T2` onto **port `b`** of an already placed track 
 | `lang` | BCP 47 | yes | Primary language tag for human-readable text. |
 | `i18n` | `i18nMap` | no | Optional translated name/features/note. |
 | `license` | string | no | SPDX license identifier (`CC0-1.0`). |
-| `maker` | string | no | Manufacturer/brand name. |
+| `makerRef` | globalId | no | Reference to a canonical [`manufacturer-catalog`](manufacturers.md) entry (e.g. `maker:minitrix`). |
 | `scale` | enum | yes | Scale code (`Z`, `N`, `TT`, `H0`, `0`, `1`, `G`, …). |
 | `scaleRatio` | number > 0 | yes | Scale denominator (e.g. `160` for 1:160). |
 | `gaugeMm` | number > 0 | yes | Inner rail-to-rail gauge in mm (e.g. `9.0` for N). |
@@ -185,7 +185,7 @@ Contains a straight (`104.2 mm`), a curve (`R=194.6 mm`, `30°`), and a left tur
   "name": "Demo Spur N Track System",
   "lang": "en",
   "license": "CC0-1.0",
-  "maker": "Example Rail",
+  "makerRef": "maker:example-rail",
   "scale": "N",
   "scaleRatio": 160,
   "gaugeMm": 9.0,

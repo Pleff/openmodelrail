@@ -35,12 +35,13 @@ function collectFiles(dir: string, suffix: string): string[] {
 
 type JsonSchema = Record<string, unknown>;
 
-function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "prototype" | "railway" | "backlog", Record<string, string>> {
+function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "prototype" | "railway" | "manufacturer" | "backlog", Record<string, string>> {
   const load = (name: string): JsonSchema =>
     JSON.parse(fs.readFileSync(path.join(specDir, name), "utf8")) as JsonSchema;
   const common = load("common.schema.json");
   const trackSchema = load("track-system.schema.json");
   const backlogSchema = load("track-backlog.schema.json");
+  const manufacturerSchema = load("manufacturer-catalog.schema.json");
   const railwaySchema = load("railway-catalog.schema.json");
   const vehicleSchema = load("vehicle-catalog.schema.json");
   const protoSchema = load("prototype-catalog.schema.json");
@@ -134,10 +135,13 @@ function buildFieldDescriptions(specDir: string): Record<"track" | "vehicle" | "
   const railway: Record<string, string> = {};
   walk(getDef(railwaySchema, "railwayItem"), railwaySchema, railway, "", 0);
 
+  const manufacturer: Record<string, string> = {};
+  walk(getDef(manufacturerSchema, "manufacturerItem"), manufacturerSchema, manufacturer, "", 0);
+
   const backlog: Record<string, string> = {};
   walk(getDef(backlogSchema, "backlogTrackItem"), backlogSchema, backlog, "", 0);
 
-  return { track, vehicle, prototype, railway, backlog };
+  return { track, vehicle, prototype, railway, manufacturer, backlog };
 }
 
 function build(): void {
@@ -172,6 +176,7 @@ function build(): void {
   const compatibility: Array<Record<string, unknown>> = [];
   const trackBacklog: Array<Record<string, unknown>> = [];
   const railwaysCatalogs: Array<Record<string, unknown>> = [];
+  const manufacturersCatalogs: Array<Record<string, unknown>> = [];
   const prototypes: Array<Record<string, unknown>> = [];
   const vehicles: Array<Record<string, unknown>> = [];
   const digital: Array<Record<string, unknown>> = [];
@@ -180,12 +185,18 @@ function build(): void {
   const searchTracks: Array<Record<string, unknown>> = [];
   const searchTrackBacklog: Array<Record<string, unknown>> = [];
   const searchRailways: Array<Record<string, unknown>> = [];
+  const searchManufacturers: Array<Record<string, unknown>> = [];
   const searchPrototypes: Array<Record<string, unknown>> = [];
   const searchVehicles: Array<Record<string, unknown>> = [];
   const searchDigital: Array<Record<string, unknown>> = [];
   const searchLayouts: Array<Record<string, unknown>> = [];
   const railwayProtoCounts = new Map<string, number>();
   const railwayVehicleCounts = new Map<string, number>();
+  const makerTrackCatalogCounts = new Map<string, number>();
+  const makerVehicleCatalogCounts = new Map<string, number>();
+  const makerVehicleArticleCounts = new Map<string, number>();
+  const makerDigitalItemCounts = new Map<string, number>();
+  const makerShortNames = new Map<string, string>();
 
   for (const abs of collectFiles(DATA_DIR, ".omrail.json")) {
     const rel = path.relative(DATA_DIR, abs).replace(/\\/g, "/");
@@ -198,10 +209,13 @@ function build(): void {
     switch (doc.kind) {
       case "track-system": {
         const items = doc.items as Array<Record<string, unknown>>;
+        if (typeof doc.makerRef === "string") {
+          makerTrackCatalogCounts.set(doc.makerRef, (makerTrackCatalogCounts.get(doc.makerRef) ?? 0) + 1);
+        }
         tracks.push({
           id: doc.id,
           name: doc.name,
-          maker: doc.maker,
+          ...(typeof doc.makerRef === "string" ? { makerRef: doc.makerRef } : {}),
           scale: doc.scale,
           gaugeMm: doc.gaugeMm,
           ...(Array.isArray(doc.additionalGaugesMm) ? { additionalGaugesMm: doc.additionalGaugesMm } : {}),
@@ -273,7 +287,7 @@ function build(): void {
             backlogId: doc.id,
             id: `${it.catalogId}:${it.article}`,
             catalogId: it.catalogId,
-            ...(typeof it.maker === "string" ? { maker: it.maker } : {}),
+            ...(typeof it.makerRef === "string" ? { makerRef: it.makerRef } : {}),
             article: it.article,
             name: it.name,
             scale: it.scale,
@@ -289,6 +303,42 @@ function build(): void {
             ...(Array.isArray(it.relatedRefs) ? { relatedRefs: it.relatedRefs } : {}),
             ...(typeof it.origin === "string" ? { origin: it.origin } : {}),
             ...(typeof it.note === "string" ? { note: it.note } : {}),
+          });
+        }
+        break;
+      }
+      case "manufacturer-catalog": {
+        const items = doc.manufacturers as Array<Record<string, unknown>>;
+        manufacturersCatalogs.push({
+          id: doc.id,
+          name: doc.name,
+          itemCount: items.length,
+          bytes: buf.length,
+          url,
+          sha256: hash,
+        });
+        for (const m of items) {
+          makerShortNames.set(String(m.id), String(m.shortName));
+          searchManufacturers.push({
+            catalogId: doc.id,
+            id: m.id,
+            code: m.code,
+            shortName: m.shortName,
+            name: m.name,
+            ...(m.aliases ? { aliases: m.aliases } : {}),
+            ...(m.i18n ? { i18n: m.i18n } : {}),
+            ...(m.domains ? { domains: m.domains } : {}),
+            ...(m.country ? { country: m.country } : {}),
+            ...(m.founded !== undefined ? { founded: m.founded } : {}),
+            ...(m.dissolved !== undefined ? { dissolved: m.dissolved } : {}),
+            ...(m.nmraManufacturerId !== undefined ? { nmraManufacturerId: m.nmraManufacturerId } : {}),
+            ...(m.parentRef ? { parentRef: m.parentRef } : {}),
+            ...(m.predecessorRefs ? { predecessorRefs: m.predecessorRefs } : {}),
+            ...(m.successorRefs ? { successorRefs: m.successorRefs } : {}),
+            ...(m.wikidataId ? { wikidataId: m.wikidataId } : {}),
+            ...(m.website ? { website: m.website } : {}),
+            ...(m.certainty ? { certainty: m.certainty } : {}),
+            ...(m.note ? { note: m.note } : {}),
           });
         }
         break;
@@ -371,10 +421,17 @@ function build(): void {
       }
       case "vehicle-catalog": {
         const articles = doc.articles as Array<Record<string, unknown>>;
+        if (typeof doc.makerRef === "string") {
+          makerVehicleCatalogCounts.set(doc.makerRef, (makerVehicleCatalogCounts.get(doc.makerRef) ?? 0) + 1);
+          makerVehicleArticleCounts.set(
+            doc.makerRef,
+            (makerVehicleArticleCounts.get(doc.makerRef) ?? 0) + articles.length
+          );
+        }
         vehicles.push({
           id: doc.id,
           name: doc.name,
-          maker: doc.maker,
+          ...(typeof doc.makerRef === "string" ? { makerRef: doc.makerRef } : {}),
           scale: doc.scale,
           ...(typeof doc.gaugeMm === "number" ? { gaugeMm: doc.gaugeMm } : {}),
           articleCount: articles.length,
@@ -440,6 +497,15 @@ function build(): void {
           sha256: hash,
         });
         for (const it of items) {
+          const itemMakerRef =
+            typeof it.makerRef === "string"
+              ? it.makerRef
+              : typeof doc.makerRef === "string"
+                ? doc.makerRef
+                : undefined;
+          if (itemMakerRef) {
+            makerDigitalItemCounts.set(itemMakerRef, (makerDigitalItemCounts.get(itemMakerRef) ?? 0) + 1);
+          }
           searchDigital.push({
             catalogId: doc.id,
             domain: doc.domain,
@@ -447,7 +513,7 @@ function build(): void {
             type: it.type,
             ...(it.article ? { article: it.article } : {}),
             name: it.name,
-            ...(it.maker ? { maker: it.maker } : {}),
+            ...(itemMakerRef ? { makerRef: itemMakerRef } : {}),
             ...(it.scale ? { scale: it.scale } : {}),
             ...(it.country ? { country: it.country } : {}),
             ...(it.era ? { era: it.era } : {}),
@@ -513,6 +579,41 @@ function build(): void {
       String(a.shortName).localeCompare(String(b.shortName))
   );
 
+  // Enrich resolved display `maker` shortName alongside canonical `makerRef`
+  for (const tr of tracks) {
+    if (typeof tr.makerRef === "string" && makerShortNames.has(tr.makerRef)) {
+      tr.maker = makerShortNames.get(tr.makerRef);
+    }
+  }
+  for (const v of vehicles) {
+    if (typeof v.makerRef === "string" && makerShortNames.has(v.makerRef)) {
+      v.maker = makerShortNames.get(v.makerRef);
+    }
+  }
+  for (const d of searchDigital) {
+    if (typeof d.makerRef === "string" && makerShortNames.has(d.makerRef)) {
+      d.maker = makerShortNames.get(d.makerRef);
+    }
+  }
+  for (const b of searchTrackBacklog) {
+    if (typeof b.makerRef === "string" && makerShortNames.has(b.makerRef)) {
+      b.maker = makerShortNames.get(b.makerRef);
+    }
+  }
+  for (const m of searchManufacturers) {
+    const mid = String(m.id);
+    m.trackCatalogCount = makerTrackCatalogCounts.get(mid) ?? 0;
+    m.vehicleCatalogCount = makerVehicleCatalogCounts.get(mid) ?? 0;
+    m.vehicleArticleCount = makerVehicleArticleCounts.get(mid) ?? 0;
+    m.digitalItemCount = makerDigitalItemCounts.get(mid) ?? 0;
+  }
+  searchManufacturers.sort(
+    (a, b) =>
+      Number(b.vehicleArticleCount) + Number(b.trackCatalogCount) * 20 + Number(b.digitalItemCount) * 5 -
+        (Number(a.vehicleArticleCount) + Number(a.trackCatalogCount) * 20 + Number(a.digitalItemCount) * 5) ||
+      String(a.shortName).localeCompare(String(b.shortName))
+  );
+
   tracks.sort((a, b) => String(a.id).localeCompare(String(b.id)));
   vehicles.sort((a, b) => String(a.id).localeCompare(String(b.id)));
 
@@ -527,6 +628,7 @@ function build(): void {
     tracks,
     compatibility,
     trackBacklog,
+    manufacturers: manufacturersCatalogs,
     railways: railwaysCatalogs,
     prototypes,
     vehicles,
@@ -539,6 +641,7 @@ function build(): void {
   const searchIndexObj = {
     tracks: searchTracks,
     trackBacklog: searchTrackBacklog,
+    manufacturers: searchManufacturers,
     railways: searchRailways,
     prototypes: searchPrototypes,
     vehicles: searchVehicles,
@@ -566,6 +669,7 @@ function build(): void {
     `- Track systems: ${tracks.length} catalogs (${searchTracks.length} items)`,
     `- Track compatibility overrides: ${compatibility.reduce((s, c) => s + Number(c.pairCount ?? 0), 0)} pairs`,
     `- Track backlog: ${trackBacklog.reduce((s, b) => s + Number(b.itemCount ?? 0), 0)} items (${trackBacklog.reduce((s, b) => s + Number(b.openCount ?? 0), 0)} open)`,
+    `- Model-railway manufacturers & brands: ${manufacturersCatalogs.length} catalogs (${searchManufacturers.length} manufacturers)`,
     `- Railway operators & administrations: ${railwaysCatalogs.length} catalogs (${searchRailways.length} railways)`,
     `- Prototype rolling stock: ${prototypes.length} catalogs (${searchPrototypes.length} prototypes)`,
     `- Vehicle catalogs: ${vehicles.length} catalogs (${searchVehicles.length} articles)`,
@@ -596,6 +700,9 @@ function build(): void {
     "## Track Backlog (Missing Articles)",
     ...trackBacklog.map((b) => `- [${b.name}](${b.url}): ${b.itemCount} items (${b.openCount} open)`),
     "",
+    "## Model-Railway Manufacturers & Brands",
+    ...manufacturersCatalogs.map((m) => `- [${m.name}](${m.url}): ${m.itemCount} manufacturers`),
+    "",
     "## Railway Operators & Administrations",
     ...railwaysCatalogs.map((r) => `- [${r.name}](${r.url}): ${r.itemCount} railways`),
     "",
@@ -625,6 +732,7 @@ function build(): void {
 
   console.log(
     `Built dist/: ${tracks.length} track catalogs (${searchTracks.length} items), ` +
+      `${manufacturersCatalogs.length} manufacturer catalogs (${searchManufacturers.length} manufacturers), ` +
       `${railwaysCatalogs.length} railway catalogs (${searchRailways.length} railways), ` +
       `${vehicles.length} vehicle catalogs (${searchVehicles.length} articles), ` +
       `${digital.length} digital catalogs (${searchDigital.length} items), ${layouts.length} layouts.`

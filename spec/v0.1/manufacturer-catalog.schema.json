@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openmodelrail.org/schema/v0.1/manufacturer-catalog.schema.json",
+  "title": "OpenModelRail Manufacturer Catalog (v0.1)",
+  "description": "Canonical reference catalog of model-railway manufacturers and brands (tracks, rolling stock, digital hardware, signals, scenery, accessories) with global IDs, aliases, corporate genealogy, and official NMRA CV 8 manufacturer IDs. Real-world prototype builders are intentionally excluded.",
+  "type": "object",
+  "required": ["omrail", "kind", "id", "name", "lang", "manufacturers"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "omrail": {
+      "$ref": "common.schema.json#/$defs/version",
+      "description": "OpenModelRail schema version (e.g. 0.1.0)."
+    },
+    "revision": {
+      "$ref": "common.schema.json#/$defs/revision",
+      "description": "Optional immutable catalog data revision (e.g. 2026.12.1) for reproducible references."
+    },
+    "kind": {
+      "const": "manufacturer-catalog",
+      "description": "Document type discriminator fixed to 'manufacturer-catalog'."
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug",
+      "description": "Unique manufacturer catalog slug used as namespace prefix for manufacturer IDs (e.g. maker)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name of this manufacturer catalog."
+    },
+    "lang": {
+      "$ref": "common.schema.json#/$defs/langTag",
+      "description": "Primary BCP 47 language tag for human-readable labels and notes."
+    },
+    "i18n": {
+      "$ref": "common.schema.json#/$defs/i18nMap",
+      "description": "Optional translations for catalog name or notes."
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier for this dataset (recommended: CC0-1.0)."
+    },
+    "note": {
+      "type": "string",
+      "description": "Scope note summarizing catalog coverage and naming conventions."
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sourcesMap",
+      "description": "Register of reference sources cited by manufacturer src entries."
+    },
+    "manufacturers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/manufacturerItem" },
+      "description": "List of canonical model-railway manufacturers and brands."
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/extensions",
+      "description": "Optional app-specific extension data."
+    }
+  },
+  "$defs": {
+    "manufacturerDomain": {
+      "type": "string",
+      "description": "Product domain covered by a model-railway manufacturer or brand.",
+      "enum": [
+        "TRACKS",
+        "VEHICLES",
+        "DIGITAL",
+        "SIGNALS",
+        "SCENERY",
+        "ACCESSORIES"
+      ]
+    },
+    "manufacturerItem": {
+      "type": "object",
+      "description": "One canonical model-railway manufacturer or brand.",
+      "required": ["id", "code", "shortName", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Globally unique manufacturer ID formatted as '<catalog-id>:<code>' (e.g. maker:maerklin)."
+        },
+        "code": {
+          "$ref": "common.schema.json#/$defs/slug",
+          "description": "URL-safe lowercase identifier unique within this catalog (e.g. maerklin)."
+        },
+        "shortName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Compact canonical brand name shown in badges and tables (e.g. Märklin, Roco, ESU)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Full official company or brand name in the catalog's primary language."
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Alternative spellings, legal names, or legacy labels for search and importer matching."
+        },
+        "i18n": {
+          "$ref": "common.schema.json#/$defs/railwayI18nMap",
+          "description": "Optional localized shortName, full name, and notes keyed by BCP 47 language tag."
+        },
+        "domains": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/manufacturerDomain" },
+          "description": "Product domains produced under this brand (TRACKS, VEHICLES, DIGITAL, SIGNALS, SCENERY, ACCESSORIES)."
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166-1 alpha-2 country code where the manufacturer is headquartered (e.g. DE, AT, JP, US)."
+        },
+        "founded": {
+          "type": "integer",
+          "minimum": 1800,
+          "maximum": 2100,
+          "description": "Year the manufacturer or brand was founded."
+        },
+        "dissolved": {
+          "type": "integer",
+          "minimum": 1800,
+          "maximum": 2100,
+          "description": "Year the manufacturer ceased independent operations or was dissolved."
+        },
+        "nmraManufacturerId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 255,
+          "description": "Official NMRA S-9.2.2 Appendix A DCC CV 8 manufacturer ID (1..255), when assigned."
+        },
+        "parentRef": {
+          "$ref": "common.schema.json#/$defs/globalId",
+          "description": "Optional global ID of the parent company or holding group (e.g. maker:maerklin for maker:trix)."
+        },
+        "predecessorRefs": {
+          "$ref": "common.schema.json#/$defs/makerRefList",
+          "description": "Optional global IDs of predecessor manufacturers merged or renamed into this entry."
+        },
+        "successorRefs": {
+          "$ref": "common.schema.json#/$defs/makerRefList",
+          "description": "Optional global IDs of successor manufacturers replacing this entry."
+        },
+        "wikidataId": {
+          "type": "string",
+          "pattern": "^Q[1-9][0-9]*$",
+          "description": "Optional verified Wikidata entity ID for cross-linking (e.g. Q312310)."
+        },
+        "website": {
+          "$ref": "common.schema.json#/$defs/httpUrl",
+          "description": "Optional official website URL."
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional key into catalog sources register."
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty",
+          "description": "Confidence level for the recorded manufacturer metadata."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional factual note on brand history, ownership, or disambiguation."
+        },
+        "extensions": {
+          "$ref": "common.schema.json#/$defs/extensions",
+          "description": "Optional app-specific extension data."
+        }
+      }
+    }
+  }
+}

@@ -11,7 +11,7 @@
 ## Format-Dokumentation (menschenlesbar + Beispiele)
 
 * **Deutsches Format-Handbuch:** [`docs/v0.1/README.de.md`](docs/v0.1/README.de.md)
-* **Vollständige Kapitel (EN, automatisch validierte JSON-Beispiele):** [Übersicht](docs/v0.1/README.md) · [Gleise](docs/v0.1/tracks.md) · [Fahrzeuge](docs/v0.1/vehicles.md) · [Vorbilder](docs/v0.1/prototypes.md) · [Bahnen](docs/v0.1/railways.md) · [Digital & Signale](docs/v0.1/digital.md) · [Anlagen](docs/v0.1/layouts.md)
+* **Vollständige Kapitel (EN, automatisch validierte JSON-Beispiele):** [Übersicht](docs/v0.1/README.md) · [Gleise](docs/v0.1/tracks.md) · [Fahrzeuge](docs/v0.1/vehicles.md) · [Vorbilder](docs/v0.1/prototypes.md) · [Bahnen](docs/v0.1/railways.md) · [Hersteller](docs/v0.1/manufacturers.md) · [Digital & Signale](docs/v0.1/digital.md) · [Anlagen](docs/v0.1/layouts.md)
 * **Im Browser:** Web-Portal → Tab **„Format & Doku“** (inkl. Koordinatensystem-Grafik & Kopier-Buttons)
 
 ## Was steckt in v0.1?
@@ -19,10 +19,11 @@
 - **4-Schichten-Schema (`spec/v0.1/`):**
   1. `common.schema.json` – Globale IDs, Einheiten (`mm`, `deg`, `km/h`), schlankes Quellenmodell (`sources`, `src`, `certainty`, `productUrl`, `manualUrl`), Mehrsprachigkeit (`lang`/`i18n`), Erweiterungen (`extensions`) und kanonische 2D-Geometrie (`ports`/`paths`/`states`).
   2. `track-system.schema.json`, `compatibility.schema.json` & `track-backlog.schema.json` – Gleiskataloge mit *parametrischen* Angaben **und** exakt berechneter Anschluss-/Pfadgeometrie (Geraden, Kreisbögen, kubische Bézier-Kurven), Elektrik (Herzstück, Antriebe), Zubehör, Fremdformat-Aliasen, Verträglichkeitsregeln und Backlog fehlender Gleisartikel.
-  3. `railway-catalog.schema.json`, `prototype-catalog.schema.json`, `vehicle-catalog.schema.json` & `digital-hardware.schema.json` – Bahngesellschaften & EVU (`railway:<slug>`, Aliase, Mehrsprachigkeit, Vorgänger/Nachfolger), Vorbild-Baureihen inkl. abstrakter SVG-Seitenansichten, Rollendes Material (mit `prototypeRef` & `railwayRefs`) sowie Zentralen, Booster, Rückmelder, Decoder/CVs, Weichenantriebe (verknüpft mit Gleissystemen), Kehrschleifenmodule, Signalsysteme & Signalartikel.
+  3. `manufacturer-catalog.schema.json`, `railway-catalog.schema.json`, `prototype-catalog.schema.json`, `vehicle-catalog.schema.json` & `digital-hardware.schema.json` – Modellbahn-Hersteller & Marken (`maker:<slug>`, NMRA CV 8, Konzerngenealogie, `makerRef`), Bahngesellschaften & EVU (`railway:<slug>`, Aliase, Mehrsprachigkeit, Vorgänger/Nachfolger), Vorbild-Baureihen inkl. abstrakter SVG-Seitenansichten, Rollendes Material (mit `prototypeRef` & `railwayRefs`) sowie Zentralen, Booster, Rückmelder, Decoder/CVs, Weichenantriebe (verknüpft mit Gleissystemen), Kehrschleifenmodule, Signalsysteme & Signalartikel.
   4. `layout.schema.json` – Anlagenaustausch (Gleise inkl. `guid`, `levelId`, `portHeightsMm`, `structure`, `segments`, Ebenen `levels`, Höhenpunkte `heightPoints`, Gruppen `groups`, Verbindungen, Digital-Ebene mit Blöcken/Meldern/Weichen/Signalen/Fahrstraßen, Züge und universelle Szenerie: `terrain` mit `contours`/`heightGrid`, `buildings`, `roads`, `areas`).
 - **Startdaten (`data/`):**
   - **102 Gleissysteme (2.547 Artikel)** über **Z, N, TT, H0, H0e, H0m, H0f, H0n3, OO, OO-9, S, 0, 0e, 0m, 1 und G** (inkl. Dreischienengleisen, `2L-DC` / `3L-AC`), Kompatibilitäts-Regelwerk (89 Overrides) & Backlog (77 Einträge, 0 offen).
+  - **1 Hersteller-Katalog (`maker`: 58 Modellbahn-Hersteller & Marken, davon 22 mit verifizierter NMRA-CV-8-Kennung, 22 mit verifizierter `wikidataId` & 49 Websites)** mit Aliasen, Produktbereichen und Konzern-/Vorgängerbeziehungen (`makerRef`; Vorbild-Hersteller und `sources.*.maker` bleiben ausgeklammert).
   - **1 Bahngesellschaften-Katalog (`railway`: 536 Einträge, davon 115 mit verifizierter `wikidataId` & 100 Websites)** mit mehrsprachigen Kürzeln (`SBB`/`CFF`/`FFS`, `SNCB`/`NMBS`), Aliasen, UIC-/VKM-Codes und Konzern-/Vorgängerbeziehungen.
   - **5 Vorbild-Kataloge (`de-rail`, `ch-at-rail`, `rail-plus`, `freight-cars`, `passenger-cars`: 1.321 Baureihen und Wagenbauarten, davon 1.029 mit verifizierter `wikidataId`)** mit Achsfolge, LüP, Vmax & SVG-Seitenansichten.
   - **37 Fahrzeugkataloge (23.309 Artikel)** mit schlanker Provenienz (`sources`/`src`, `certainty`, `productUrl`, `manualUrl`) und digitalen Funktionsrollen (`F0..F68`).

@@ -81,7 +81,7 @@ Every article uses the unified slim provenance model shared across OpenModelRail
 
 | Field | Type | Req. | Semantics |
 | --- | --- | --- | --- |
-| `omrail`, `revision`, `kind`, `id`, `name`, `lang`, `i18n`, `license`, `maker`, `extensions` | — | — | Standard envelope (`kind: "vehicle-catalog"`, optional immutable data `revision`). |
+| `omrail`, `revision`, `kind`, `id`, `name`, `lang`, `i18n`, `license`, `makerRef`, `extensions` | — | — | Standard envelope (`kind: "vehicle-catalog"`, optional immutable data `revision`, `makerRef` referencing `manufacturer-catalog`). |
 | `scale`, `scaleRatio`, `gaugeMm`, `powerSystem` | — | `scale`, `scaleRatio` | Scale code, denominator, track gauge (mm), and electrical system. |
 | `note` | string | no | Scope note summarizing catalog coverage. |
 | `defaults.coupler` | string | no | Default coupler standard applied when omitted on a unit (e.g. `NEM 355`). |
@@ -195,7 +195,7 @@ Shows both a single sound-equipped diesel locomotive (with `physics`, semantic f
   "name": "Demo Rolling Stock N",
   "lang": "en",
   "license": "CC0-1.0",
-  "maker": "Example Rail",
+  "makerRef": "maker:example-rail",
   "scale": "N",
   "scaleRatio": 160,
   "gaugeMm": 9.0,

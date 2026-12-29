@@ -527,6 +527,20 @@
       "maker": "Rail Cargo Group",
       "date": "2026-12-28",
       "url": "https://www.railcargo.com/en/services/rail-freight-transport/equipment/flat-wagons/sgmmns"
+    },
+    "brawa-fads-175-ref": {
+      "type": "MANUFACTURER",
+      "kind": "DATABASE",
+      "title": "BRAWA / DB Schüttgutwagen Fads 175 / Fals 175 / Fads 177",
+      "date": "2026-12-29",
+      "url": "https://www.brawa.de/"
+    },
+    "almetalbahn-g02": {
+      "type": "OTHER",
+      "kind": "DATABASE",
+      "title": "almetalbahn-online.de: Preußische gedeckte Güterwagen Musterblatt IIb/IId8 (G 02)",
+      "date": "2026-12-29",
+      "url": "https://www.almetalbahn-online.de/"
     }
   },
   "prototypes": [
@@ -1857,7 +1871,11 @@
       "class": "Sdgmns 743",
       "aliases": [
         "Taschenwagen T3",
-        "Sdgmnss 4587"
+        "Sdgmnss 4587",
+        "Sdgmns 33",
+        "Sdgmns 31",
+        "Sdgms 33",
+        "Talbot T 3"
       ],
       "name": "Taschenwagen T3",
       "kind": "CAR",
@@ -5577,7 +5595,8 @@
       "aliases": [
         "G 10",
         "G „München“",
-        "Verbandsbauart A2"
+        "Verbandsbauart A2",
+        "G10"
       ],
       "name": "Gedeckter Güterwagen, Verbandsbauart A2",
       "kind": "CAR",
@@ -22375,6 +22394,259 @@
       },
       "src": "railcargo-sgmmns-4505",
       "note": "Vierachsiger Schwerlast- und Containertragwagen (LüP 13.698 mm laut Rail Cargo Group / Wascosa)."
+    },
+    {
+      "id": "freight-cars:fads-175",
+      "code": "fads-175",
+      "class": "Fads 175",
+      "aliases": [
+        "Fals 175",
+        "Fads 177",
+        "Fals 177"
+      ],
+      "name": "Vierachsiger Großraum-Selbstentladewagen (Ganzzug-Schüttgutwagen)",
+      "kind": "CAR",
+      "category": "HOPPER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 11950,
+      "builtFrom": 1969,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:db",
+        "railway:db-ag"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 3975,
+        "bogies": [
+          [
+            0.1087,
+            0.3609
+          ],
+          [
+            0.6391,
+            0.8913
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.1478,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.3217,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.6783,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.8522,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#6d482e",
+        "roof": "#5a3c26",
+        "chassis": "#2c3035",
+        "label": "Schüttgut-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 42.28 L 22 42.28 L 10 22.17 L 10 15.17 L 190 15.17 L 190 22.17 L 178 42.28 L 194 42.28 L 194 45.28 L 154 45.28 L 146 47.16 L 54 47.16 L 46 45.28 Z",
+        "detailPaths": [
+          "M 47.75 15.17 L 48.25 15.17 L 48.25 42.28 L 47.75 42.28 Z",
+          "M 73.75 15.17 L 74.25 15.17 L 74.25 42.28 L 73.75 42.28 Z",
+          "M 99.75 15.17 L 100.25 15.17 L 100.25 42.28 L 99.75 42.28 Z",
+          "M 125.75 15.17 L 126.25 15.17 L 126.25 42.28 L 125.75 42.28 Z",
+          "M 151.75 15.17 L 152.25 15.17 L 152.25 42.28 L 151.75 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 33.79,
+            "r": 4.6
+          },
+          {
+            "cx": 66.49,
+            "r": 4.6
+          },
+          {
+            "cx": 133.51,
+            "r": 4.6
+          },
+          {
+            "cx": 166.21,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "brawa-fads-175-ref",
+      "note": "LüP 11.950 mm; ab 1980 als Fals 175 bezeichnet."
+    },
+    {
+      "id": "freight-cars:rmms-3960",
+      "code": "rmms-3960",
+      "class": "Rmms 3960",
+      "name": "Vierachsiger Schwerlast-/Rungenwagen der DR",
+      "kind": "CAR",
+      "category": "FLAT",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 12500,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:dr",
+        "railway:db-ag"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "heightMm": 2495,
+        "bogies": [
+          [
+            0.09,
+            0.28
+          ],
+          [
+            0.72,
+            0.91
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.12,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.25,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.75,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.88,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#5c4b39",
+        "roof": "#5c4b39",
+        "chassis": "#2c3035",
+        "label": "Flachwagen · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 42.28 L 194 42.28 L 194 45.28 L 6 45.28 Z",
+        "detailPaths": [
+          "M 10 30 L 11 30 L 11 42.28 L 10 42.28 Z",
+          "M 45 30 L 46 30 L 46 42.28 L 45 42.28 Z",
+          "M 80 30 L 81 30 L 81 42.28 L 80 42.28 Z",
+          "M 119 30 L 120 30 L 120 42.28 L 119 42.28 Z",
+          "M 154 30 L 155 30 L 155 42.28 L 154 42.28 Z",
+          "M 189 30 L 190 30 L 190 42.28 L 189 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 28,
+            "r": 4.6
+          },
+          {
+            "cx": 53,
+            "r": 4.6
+          },
+          {
+            "cx": 147,
+            "r": 4.6
+          },
+          {
+            "cx": 172,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "dybas-gueterwagen",
+      "note": "LüP 12.500 mm."
+    },
+    {
+      "id": "freight-cars:g-02",
+      "code": "g-02",
+      "class": "G 02",
+      "aliases": [
+        "G „Hannover“",
+        "G „Posen“"
+      ],
+      "name": "Gedeckter Güterwagen nach preußischem Musterblatt IIb/IId8",
+      "kind": "CAR",
+      "category": "BOX",
+      "traction": "NONE",
+      "axleFormula": "2",
+      "lengthMm": 9600,
+      "eras": [
+        "I",
+        "II",
+        "III",
+        "IV"
+      ],
+      "railwayRefs": [
+        "railway:kpev",
+        "railway:drg",
+        "railway:drb",
+        "railway:db",
+        "railway:dr"
+      ],
+      "appearance": {
+        "bodyStyle": "FREIGHT",
+        "wheels": [
+          {
+            "pos": 0.2656,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.7344,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#7a3e28",
+        "roof": "#6d7175",
+        "chassis": "#2c3035",
+        "label": "Güterwagen-Braun · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 6 45.28 L 6 18.93 Q 100 10.93 194 18.93 L 194 45.28 Z",
+        "detailPaths": [
+          "M 86 19.93 L 114 19.93 L 114 42.28 L 86 42.28 Z",
+          "M 26 18.93 L 26.5 18.93 L 26.5 42.28 L 26 42.28 Z",
+          "M 173.5 18.93 L 174 18.93 L 174 42.28 L 173.5 42.28 Z"
+        ],
+        "wheels": [
+          {
+            "cx": 55.94,
+            "r": 4.6
+          },
+          {
+            "cx": 144.06,
+            "r": 4.6
+          }
+        ]
+      },
+      "src": "almetalbahn-g02",
+      "note": "LüP 9.600 mm mit Bremserhaus (9.300 mm ohne Bremserhaus)."
     }
   ]
 }

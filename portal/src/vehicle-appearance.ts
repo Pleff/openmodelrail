@@ -84,6 +84,15 @@ export function roofFittings(app: VehicleAppearance) {
   return { fans, hoods };
 }
 
+export function isDoubleDeck(visual: Pick<ResolvedVehicleVisual, "heightMm" | "prototypeClass">): boolean {
+  return (
+    visual.heightMm >= 4550 ||
+    /\b(?:DBpza|DABpza|DBbzfa|DBpbzfa|DBmu|DBmue|Twindexx|Dosto|RABe\s*502|KISS|4705|4706)\b/i.test(
+      visual.prototypeClass ?? ""
+    )
+  );
+}
+
 export interface ResolvedVehicleVisual {
   appearance: VehicleAppearance;
   livery: Required<Pick<VehicleLivery, "body" | "roof" | "chassis" | "wheels">> &
@@ -475,6 +484,17 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
     label: baseLivery.label ?? protoLivery?.label,
   };
 
+  let joints: number[] | undefined;
+  if (appearance.articulated && (appearance.windows?.length ?? 0) >= 2) {
+    const sorted = [...appearance.windows!].sort((a, b) => a[0] - b[0]);
+    const derived: number[] = [];
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = sorted[i][0] - sorted[i - 1][1];
+      if (gap >= 0.012) derived.push(Number(((sorted[i - 1][1] + sorted[i][0]) / 2).toFixed(4)));
+    }
+    if (derived.length > 0) joints = derived;
+  }
+
   return {
     appearance,
     livery,
@@ -487,5 +507,6 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
     isPrototypeSpecific,
     hasInferredLivery: Boolean(!explicitLivery && inferredLivery),
     prototypeClass: proto?.class,
+    ...(joints ? { joints } : {}),
   };
 }

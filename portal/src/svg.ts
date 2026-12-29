@@ -1,4 +1,5 @@
 import {
+  isDoubleDeck,
   roofFittings,
   resolveVehicleVisual,
   type AppearanceWheel,
@@ -851,6 +852,12 @@ function drawBogie(xa: number, xb: number, topY: number, railY: number, chassisC
   const w = xb - xa;
   const dark = shadeHex(chassisColor, 0.72);
   const mid = (xa + xb) / 2;
+  if (w < 12) {
+    return [
+      `<rect x="${fmt(xa)}" y="${fmt(topY)}" width="${fmt(Math.max(3, w))}" height="4.4" rx="0.9" fill="${chassisColor}" stroke="#0f172a" stroke-width="0.4"/>`,
+      `<rect x="${fmt(mid - Math.min(2, w * 0.28))}" y="${fmt(topY + 1.2)}" width="${fmt(Math.min(4, w * 0.56))}" height="2" rx="0.5" fill="${dark}"/>`,
+    ].join("");
+  }
   return [
     `<rect x="${fmt(xa)}" y="${fmt(topY)}" width="${fmt(w)}" height="5.2" rx="1.2" fill="${chassisColor}" stroke="#0f172a" stroke-width="0.45"/>`,
     `<rect x="${fmt(xa + 2.5)}" y="${fmt(topY + 1.4)}" width="${fmt(Math.max(2, w - 5))}" height="2.2" rx="0.6" fill="${dark}"/>`,
@@ -944,12 +951,15 @@ function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): 
   const x0 = (280 - bodyW) / 2;
   const x1 = x0 + bodyW;
   const pxPerMm = bodyW / Math.max(1000, visual.lengthMm);
-  const pxH = Math.min(52, Math.max(30, visual.heightMm * pxPerMm));
+  const minPxH = Number.isFinite(maxBodyW) && visual.lengthMm >= 40000 ? 36 : 30;
+  const pxH = Math.min(52, Math.max(minPxH, visual.heightMm * pxPerMm));
   const roofTopY = Math.max(16, railY - pxH);
   const deckY = railY - Math.max(9.5, Math.min(12.5, pxH * 0.23));
 
   const mapX = (pos01: number): number => x0 + pos01 * bodyW;
-  const wheelRad = (dMm: number): number => Math.max(3.6, Math.min(11.5, (dMm / 2) * pxPerMm));
+  const wheelsCount = (app.wheels ?? []).length;
+  const minWheelR = wheelsCount >= 24 ? 1.8 : wheelsCount >= 12 ? 2.2 : 3.6;
+  const wheelRad = (dMm: number): number => Math.max(minWheelR, Math.min(11.5, (dMm / 2) * pxPerMm));
 
   const defs = `<defs>
     <linearGradient id="${glassGrad}" x1="0" y1="0" x2="1" y2="1">
@@ -1326,10 +1336,17 @@ function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): 
     const bodyTopY = roofY + 3.8;
     const bodyBotY = deckY + 1.2;
     const bodyH = bodyBotY - bodyTopY;
-    const slopePx = style === "COACH" ? 2 : style === "RAILBUS" ? 6 : Math.max(2, (app.frontSlope ?? 0.05) * bodyW);
+    const slopePx =
+      style === "COACH"
+        ? 2
+        : style === "RAILBUS"
+          ? 6
+          : style === "STREAMLINED"
+            ? Math.min(bodyW * 0.14, bodyH * 1.45, Math.max(10, (app.frontSlope ?? 0.08) * bodyW))
+            : Math.max(2, (app.frontSlope ?? 0.05) * bodyW);
     const bodyD =
       style === "STREAMLINED"
-        ? `M ${fmt(x0)} ${fmt(bodyBotY)} Q ${fmt(x0 + 2)} ${fmt(bodyBotY - bodyH * 0.5)} ${fmt(x0 + slopePx)} ${fmt(bodyTopY)} L ${fmt(x1 - slopePx)} ${fmt(bodyTopY)} Q ${fmt(x1 - 2)} ${fmt(bodyBotY - bodyH * 0.5)} ${fmt(x1)} ${fmt(bodyBotY)} Z`
+        ? `M ${fmt(x0)} ${fmt(bodyBotY)} C ${fmt(x0 - 0.8)} ${fmt(bodyBotY - bodyH * 0.36)} ${fmt(x0 + slopePx * 0.32)} ${fmt(bodyTopY + bodyH * 0.1)} ${fmt(x0 + slopePx)} ${fmt(bodyTopY)} L ${fmt(x1 - slopePx)} ${fmt(bodyTopY)} C ${fmt(x1 - slopePx * 0.32)} ${fmt(bodyTopY + bodyH * 0.1)} ${fmt(x1 + 0.8)} ${fmt(bodyBotY - bodyH * 0.36)} ${fmt(x1)} ${fmt(bodyBotY)} Z`
         : style === "RAILBUS"
           ? `M ${fmt(x0)} ${fmt(bodyBotY)} Q ${fmt(x0)} ${fmt(bodyTopY)} ${fmt(x0 + slopePx)} ${fmt(bodyTopY)} L ${fmt(x1 - slopePx)} ${fmt(bodyTopY)} Q ${fmt(x1)} ${fmt(bodyTopY)} ${fmt(x1)} ${fmt(bodyBotY)} Z`
           : `M ${fmt(x0)} ${fmt(bodyBotY)} L ${fmt(x0)} ${fmt(bodyBotY - bodyH * 0.42)} L ${fmt(x0 + slopePx)} ${fmt(bodyTopY)} L ${fmt(x1 - slopePx)} ${fmt(bodyTopY)} L ${fmt(x1)} ${fmt(bodyBotY - bodyH * 0.42)} L ${fmt(x1)} ${fmt(bodyBotY)} Z`;
@@ -1341,7 +1358,7 @@ function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): 
     const midTank = bodyW * 0.28;
     if (!app.articulated) parts.push(`<rect x="${fmt((x0 + x1) / 2 - midTank / 2)}" y="${fmt(bodyBotY + 1.5)}" width="${fmt(midTank)}" height="5.5" rx="1" fill="${shadeHex(liv.chassis, 0.8)}"/>`);
 
-    // Clip path for two-tone livery & stripe
+    // Clip path for two-tone livery, stripe, windows, louvres, and cab doors
     parts.push(`<clipPath id="${bodyClip}"><path d="${bodyD}"/></clipPath>`);
     // Main body
     parts.push(`<path d="${bodyD}" fill="${liv.body}"/>`);
@@ -1374,37 +1391,64 @@ function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): 
         parts.push(`<rect x="${fmt(vx - 3)}" y="${fmt(roofY - 1.6)}" width="6" height="1.8" rx="0.6" fill="${shadeHex(liv.roof, 0.78)}"/>`);
       }
     }
-    // Louvres
+    // Clipped body details: louvres, windows, cockpit glass, cab doors
     const winY = bodyTopY + bodyH * 0.14;
     const winH = bodyH * 0.38;
+    const clipped: string[] = [];
     for (const sp of app.louvres ?? []) {
       const lx = mapX(sp[0]), lw = mapX(sp[1]) - lx;
-      parts.push(drawLouvre(lx, winY + 0.5, lw, winH + 1.5, liv.secondary && (app.splitHeight ?? 0) < 0.4 ? liv.secondary : liv.body));
+      clipped.push(drawLouvre(lx, winY + 0.5, lw, winH + 1.5, liv.secondary && (app.splitHeight ?? 0) < 0.4 ? liv.secondary : liv.body));
     }
     // Windows (expand wide spans into individual framed coach/railcar windows)
-    for (const sp of app.windows ?? []) {
-      const wx0 = mapX(sp[0]), wx1 = mapX(sp[1]);
+    const doubleDeck = (style === "COACH" || style === "STREAMLINED") && isDoubleDeck(visual);
+    const safeMinX = style === "STREAMLINED" ? x0 + slopePx + 3.5 : -Infinity;
+    const safeMaxX = style === "STREAMLINED" ? x1 - slopePx - 3.5 : Infinity;
+    const drawWinRow = (wx0: number, wx1: number, y: number, h: number): string => {
       const spanW = wx1 - wx0;
       if (spanW > 28) {
         const count = Math.max(3, Math.floor(spanW / 18));
         const gap = 3.2;
         const unitW = (spanW - gap * (count - 1)) / count;
+        const out: string[] = [];
         for (let i = 0; i < count; i++) {
-          parts.push(drawWindow(wx0 + i * (unitW + gap), winY, unitW, winH, glassGrad));
+          out.push(drawWindow(wx0 + i * (unitW + gap), y, unitW, h, glassGrad));
         }
+        return out.join("");
+      }
+      return drawWindow(wx0, y, spanW, h, glassGrad);
+    };
+    const winParts: string[] = [];
+    for (const sp of app.windows ?? []) {
+      const wx0 = Math.max(safeMinX, mapX(sp[0]));
+      const wx1 = Math.min(safeMaxX, mapX(sp[1]));
+      if (wx1 - wx0 < 2.2) continue;
+      if (doubleDeck) {
+        winParts.push(drawWinRow(wx0, wx1, bodyTopY + bodyH * 0.11, bodyH * 0.31));
+        winParts.push(drawWinRow(wx0, wx1, bodyTopY + bodyH * 0.56, bodyH * 0.31));
       } else {
-        parts.push(drawWindow(wx0, winY, spanW, winH, glassGrad));
+        winParts.push(drawWinRow(wx0, wx1, winY, winH));
       }
     }
-    // Windshield hint on nose slope
-    if (style !== "COACH") {
-      parts.push(`<line x1="${fmt(x0 + slopePx * 0.28)}" y1="${fmt(bodyBotY - bodyH * 0.48)}" x2="${fmt(x0 + slopePx * 0.85)}" y2="${fmt(bodyTopY + 2)}" stroke="#1e2f3d" stroke-width="2.2" stroke-linecap="round"/>`);
-      parts.push(`<line x1="${fmt(x1 - slopePx * 0.28)}" y1="${fmt(bodyBotY - bodyH * 0.48)}" x2="${fmt(x1 - slopePx * 0.85)}" y2="${fmt(bodyTopY + 2)}" stroke="#1e2f3d" stroke-width="2.2" stroke-linecap="round"/>`);
+    if (doubleDeck && winParts.length > 0) {
+      clipped.push(`<g data-part="double-deck">${winParts.join("")}</g>`);
+    } else {
+      clipped.push(...winParts);
+    }
+    // Windshield / cockpit glass on nose slope
+    if (style === "STREAMLINED") {
+      clipped.push(`<path d="M ${fmt(x0 + slopePx * 0.34)} ${fmt(bodyTopY + bodyH * 0.44)} C ${fmt(x0 + slopePx * 0.5)} ${fmt(bodyTopY + bodyH * 0.22)} ${fmt(x0 + slopePx * 0.72)} ${fmt(bodyTopY + bodyH * 0.14)} ${fmt(x0 + slopePx * 1.02)} ${fmt(bodyTopY + bodyH * 0.14)} L ${fmt(x0 + slopePx * 1.02)} ${fmt(bodyTopY + bodyH * 0.44)} Z" fill="url(#${glassGrad})" stroke="#cbd5e1" stroke-width="0.45"/>`);
+      clipped.push(`<path d="M ${fmt(x1 - slopePx * 0.34)} ${fmt(bodyTopY + bodyH * 0.44)} C ${fmt(x1 - slopePx * 0.5)} ${fmt(bodyTopY + bodyH * 0.22)} ${fmt(x1 - slopePx * 0.72)} ${fmt(bodyTopY + bodyH * 0.14)} ${fmt(x1 - slopePx * 1.02)} ${fmt(bodyTopY + bodyH * 0.14)} L ${fmt(x1 - slopePx * 1.02)} ${fmt(bodyTopY + bodyH * 0.44)} Z" fill="url(#${glassGrad})" stroke="#cbd5e1" stroke-width="0.45"/>`);
+    } else if (style !== "COACH") {
+      clipped.push(`<line x1="${fmt(x0 + slopePx * 0.28)}" y1="${fmt(bodyBotY - bodyH * 0.48)}" x2="${fmt(x0 + slopePx * 0.85)}" y2="${fmt(bodyTopY + 2)}" stroke="#1e2f3d" stroke-width="2.2" stroke-linecap="round"/>`);
+      clipped.push(`<line x1="${fmt(x1 - slopePx * 0.28)}" y1="${fmt(bodyBotY - bodyH * 0.48)}" x2="${fmt(x1 - slopePx * 0.85)}" y2="${fmt(bodyTopY + 2)}" stroke="#1e2f3d" stroke-width="2.2" stroke-linecap="round"/>`);
     }
     // Cab doors on locomotives
     if (style !== "COACH" && style !== "RAILBUS" && style !== "STREAMLINED") {
-      parts.push(`<rect x="${fmt(x0 + slopePx + 13)}" y="${fmt(bodyTopY + 3)}" width="6" height="${fmt(bodyH - 4)}" fill="none" stroke="#0f172a" stroke-width="0.45" opacity="0.55"/>`);
-      parts.push(`<rect x="${fmt(x1 - slopePx - 19)}" y="${fmt(bodyTopY + 3)}" width="6" height="${fmt(bodyH - 4)}" fill="none" stroke="#0f172a" stroke-width="0.45" opacity="0.55"/>`);
+      clipped.push(`<rect x="${fmt(x0 + slopePx + 13)}" y="${fmt(bodyTopY + 3)}" width="6" height="${fmt(bodyH - 4)}" fill="none" stroke="#0f172a" stroke-width="0.45" opacity="0.55"/>`);
+      clipped.push(`<rect x="${fmt(x1 - slopePx - 19)}" y="${fmt(bodyTopY + 3)}" width="6" height="${fmt(bodyH - 4)}" fill="none" stroke="#0f172a" stroke-width="0.45" opacity="0.55"/>`);
+    }
+    if (clipped.length > 0) {
+      parts.push(`<g clip-path="url(#${bodyClip})">${clipped.join("")}</g>`);
     }
     // Bogies & wheels
     for (const bg of app.bogies ?? []) {
@@ -1413,9 +1457,11 @@ function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): 
     for (const wh of wheels) {
       parts.push(drawWheel(mapX(wh.pos), wheelRad(wh.diameterMm), railY, liv.wheels, Boolean(wh.spokes)));
     }
-    // Pantographs (raise rear pantograph for realism on 2-panto locos)
-    for (const pos of visual.joints ?? (app.articulated ? [0.5] : [])) {
-      parts.push(`<rect data-part="joint" x="${mapX(pos) - 2}" y="${roofY}" width="4" height="${bodyBotY - roofY}" fill="#252931" stroke="#525762"/>`);
+    // Articulation / inter-car gangways
+    const joints = visual.joints ?? (app.articulated ? [0.5] : []);
+    const jointW = joints.length >= 5 ? 2.6 : 3.6;
+    for (const pos of joints) {
+      parts.push(`<rect data-part="joint" x="${fmt(mapX(pos) - jointW / 2)}" y="${fmt(roofY)}" width="${fmt(jointW)}" height="${fmt(bodyBotY - roofY)}" fill="#252931" stroke="#525762" stroke-width="0.45"/>`);
     }
     if (app.roofAC) {
       parts.push(`<rect data-part="roof-ac" x="${mapX(0.14)}" y="${roofY - 3.5}" width="13" height="4" rx=".8" fill="${liv.roof}" stroke="#262932" stroke-width=".6"/>`);
@@ -1432,16 +1478,24 @@ function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): 
     for (const pos of new Set(hoods)) {
       parts.push(`<path data-part="exhaust-hood" d="M${mapX(pos) - 5} ${roofY + 1}l2 -6 h6 l2 6Z" fill="${liv.roof}" stroke="#1a2129" stroke-width=".6"/>`);
     }
+    // Pantographs (raise rear pantograph for realism on 2-panto locos)
     const pantos = app.pantographs ?? [];
     pantos.forEach((p, idx) => {
       parts.push(drawPantograph(mapX(p), roofY, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "SINGLE_ARM", idx === pantos.length - 1, app.collectorWidths?.[idx]));
     });
-    // Headlamps & tail lamps
-    if (style !== "COACH") {
-      parts.push(`<circle cx="${fmt(x0 + 2.2)}" cy="${fmt(bodyBotY - 4)}" r="1.5" fill="#fef08a" stroke="#1e293b" stroke-width="0.35"/>`);
-      parts.push(`<circle cx="${fmt(x1 - 2.2)}" cy="${fmt(bodyBotY - 4)}" r="1.2" fill="#ef4444" stroke="#1e293b" stroke-width="0.35"/>`);
+    // Headlamps, tail lamps, and buffers / Scharfenberg coupler seam
+    if (style === "STREAMLINED") {
+      parts.push(`<path d="M ${fmt(x0 + 0.5)} ${fmt(bodyBotY - 1.5)} L ${fmt(x0 + 5.5)} ${fmt(bodyBotY - 1.5)}" stroke="#334155" stroke-width="0.7" stroke-linecap="round"/>`);
+      parts.push(`<path d="M ${fmt(x1 - 5.5)} ${fmt(bodyBotY - 1.5)} L ${fmt(x1 - 0.5)} ${fmt(bodyBotY - 1.5)}" stroke="#334155" stroke-width="0.7" stroke-linecap="round"/>`);
+      parts.push(`<circle cx="${fmt(x0 + 4.5)}" cy="${fmt(bodyBotY - 3.2)}" r="1.4" fill="#fef08a" stroke="#1e293b" stroke-width="0.35"/>`);
+      parts.push(`<circle cx="${fmt(x1 - 4.5)}" cy="${fmt(bodyBotY - 3.2)}" r="1.2" fill="#ef4444" stroke="#1e293b" stroke-width="0.35"/>`);
+    } else {
+      if (style !== "COACH") {
+        parts.push(`<circle cx="${fmt(x0 + 2.2)}" cy="${fmt(bodyBotY - 4)}" r="1.5" fill="#fef08a" stroke="#1e293b" stroke-width="0.35"/>`);
+        parts.push(`<circle cx="${fmt(x1 - 2.2)}" cy="${fmt(bodyBotY - 4)}" r="1.2" fill="#ef4444" stroke="#1e293b" stroke-width="0.35"/>`);
+      }
+      parts.push(drawBuffers(x0, x1, bodyBotY + 1, liv.chassis));
     }
-    parts.push(drawBuffers(x0, x1, bodyBotY + 1, liv.chassis));
   }
 
   return { defs, body: parts.join("\n    "), x0, x1, pxPerMm };

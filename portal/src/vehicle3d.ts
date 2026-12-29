@@ -1,4 +1,4 @@
-import { roofFittings, type AppearanceWheel, type ResolvedVehicleVisual } from "./vehicle-appearance.js";
+import { roofFittings, isDoubleDeck, type AppearanceWheel, type ResolvedVehicleVisual } from "./vehicle-appearance.js";
 
 // Zero-dependency WebGL1 procedural 3D vehicle viewer for OpenModelRail portal.
 // Coordinate system: +X = front, +Y = right, +Z = up, railhead at Z = 0, scaled in meters (1 unit = 1 m).
@@ -693,7 +693,12 @@ export function buildVehicleMesh(
     const zBot = 1.08;
     const zTop = H - 0.48;
     const rise = style === "COACH" ? 0.52 : 0.46;
-    const slope = style === "COACH" ? 0.18 : Math.max(0.2, (app.frontSlope ?? 0.06) * bodyLen);
+    const slope =
+      style === "COACH"
+        ? 0.18
+        : style === "STREAMLINED"
+          ? Math.min(bodyLen * 0.14, 5.2, Math.max(1.2, (app.frontSlope ?? 0.08) * bodyLen))
+          : Math.max(0.2, (app.frontSlope ?? 0.06) * bodyLen);
     const full = camberedProfile(zBot, zTop, rise, hw);
     const beltZ = zBot + (zTop - zBot) * 0.42;
     const nose = full.map(([y, z]) => [y * 0.92, Math.min(z, beltZ)] as P2);
@@ -746,13 +751,15 @@ export function buildVehicleMesh(
       }
     }
     // Side windows & louvres
+    const doubleDeck = (style === "COACH" || style === "STREAMLINED") && isDoubleDeck(visual);
     const winZ0 = zBot + (zTop - zBot) * 0.44;
     const winZ1 = zBot + (zTop - zBot) * 0.82;
     for (const sp of app.louvres ?? []) {
       addSideLouvre(m, mapX(sp[1]), mapX(sp[0]), hw, winZ0 - 0.06, winZ1 + 0.06, body);
     }
-    for (const sp of app.windows ?? []) {
-      const xa = mapX(sp[1]), xb = mapX(sp[0]);
+    const safeMinX = style === "STREAMLINED" ? -xBody + slope + 0.4 : -Infinity;
+    const safeMaxX = style === "STREAMLINED" ? xBody - slope - 0.4 : Infinity;
+    const addWinRow3D = (xa: number, xb: number, wz0: number, wz1: number): void => {
       const spanLen = xb - xa;
       if (spanLen > 3.2) {
         const count = Math.max(3, Math.floor(spanLen / 1.9));
@@ -760,10 +767,22 @@ export function buildVehicleMesh(
         const wLen = (spanLen - gap * (count - 1)) / count;
         for (let i = 0; i < count; i++) {
           const sx0 = xa + i * (wLen + gap);
-          addSideWindow(m, sx0, sx0 + wLen, hw, winZ0, winZ1);
+          addSideWindow(m, sx0, sx0 + wLen, hw, wz0, wz1);
         }
       } else {
-        addSideWindow(m, xa, xb, hw, winZ0, winZ1);
+        addSideWindow(m, xa, xb, hw, wz0, wz1);
+      }
+    };
+    for (const sp of app.windows ?? []) {
+      const xa = Math.max(safeMinX, mapX(sp[1]));
+      const xb = Math.min(safeMaxX, mapX(sp[0]));
+      if (xb - xa < 0.3) continue;
+      if (doubleDeck) {
+        const bodyH3 = zTop - zBot;
+        addWinRow3D(xa, xb, zBot + bodyH3 * 0.14, zBot + bodyH3 * 0.42);
+        addWinRow3D(xa, xb, zBot + bodyH3 * 0.56, zBot + bodyH3 * 0.86);
+      } else {
+        addWinRow3D(xa, xb, winZ0, winZ1);
       }
     }
     // Bogies & wheels
@@ -799,7 +818,9 @@ export function buildVehicleMesh(
     pantos.forEach((p, idx) => {
       addPantograph3D(m, mapX(p), zTop + rise, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "SINGLE_ARM", idx === pantos.length - 1, app.collectorWidths?.[idx]);
     });
-    addBuffers(m, xBody, hw, chassis, 1.05);
+    if (style !== "STREAMLINED") {
+      addBuffers(m, xBody, hw, chassis, 1.05);
+    }
   }
 
   return { mesh: m, length: L };

@@ -859,7 +859,7 @@ test("a trainset prototype is drawn once for all its cars, other units stay sepa
     ["h0-maerklin", 2, "37719"],  // two complete LINT 41 in multiple
     ["h0-maerklin", 1, "37546"],  // six-car RABe with the prototype on the motor car only
     ["h0-piko-ac", 1, "52289"],     // two-part Desiro
-    ["h0-roco", 4, "7700017"],    // four of the eight cars of an ICE 3neo
+    ["h0-roco", 1, "7700017"],    // four of the eight cars of an ICE 3neo drawn as one articulated body
   ];
   for (const [catalog, bodies, number] of cases) {
     const c = catalogs("vehicles").find(c => c.id === catalog);
@@ -943,6 +943,73 @@ test("DQ-VISUAL-01: the ÖBB tender cabin has its own windows and rises above th
         && xyz[i + 1] * sign > 1.4 && xyz[i + 2] > 4);
       assert.equal(raisedSide, cab, number);
     }
+  }
+});
+
+test("DQ-VISUAL-02: streamlined, multi-car, ICE, and double-deck rendering invariants", () => {
+  const prototypes = catalogs("prototypes").flatMap(c => c.prototypes);
+  const byId = new Map(prototypes.map((p) => [p.id, p]));
+
+  // All STREAMLINED prototypes clip windows/doors and omit steel buffers
+  for (const p of prototypes.filter((p) => p.appearance?.bodyStyle === "STREAMLINED")) {
+    const svg = renderVehicleElevationSvg(resolveVehicleVisual({ prototype: p }));
+    assert.ok(svg.includes('clip-path="url(#'), `${p.id} should clip body details`);
+    assert.ok(!svg.includes('width="1.8" height="5.8"'), `${p.id} should not render steel buffer plates`);
+  }
+
+  // Articulated multi-car trains derive inter-car gangway joints from segmented windows
+  const br408 = byId.get("de-rail:br-408");
+  assert.ok(br408, "de-rail:br-408 exists");
+  const br408Visual = resolveVehicleVisual({ prototype: br408 });
+  const br408Svg = renderVehicleElevationSvg(br408Visual);
+  assert.ok((br408Svg.match(/data-part="joint"/g) ?? []).length >= 7, "ICE 3neo should show >= 7 inter-car joints");
+  assert.ok(br408Svg.includes("#c41e22"), "ICE 3neo should render red ICE stripe");
+
+  const twindexx3 = byId.get("de-rail:twindexx-vario-3tlg");
+  assert.ok(twindexx3, "de-rail:twindexx-vario-3tlg exists");
+  const twindexx3Svg = renderVehicleElevationSvg(resolveVehicleVisual({ prototype: twindexx3 }));
+  assert.ok((twindexx3Svg.match(/data-part="joint"/g) ?? []).length >= 2, "Twindexx 3-car should show >= 2 inter-car joints");
+
+  // All ICE trainsets and ICE coaches render the red ICE stripe (#c41e22)
+  for (const id of [
+    "de-rail:br-408",
+    "de-rail:br-407",
+    "de-rail:ice-4",
+    "de-rail:br-605",
+    "de-rail:ice-s",
+    "passenger-cars:ice-1-mittelwagen",
+    "passenger-cars:ice-2-mittelwagen",
+    "passenger-cars:ice-2-steuerwagen",
+    "passenger-cars:ice-3-mittelwagen",
+    "passenger-cars:ice-4-mittelwagen",
+  ]) {
+    const p = byId.get(id);
+    assert.ok(p, `${id} exists`);
+    assert.equal(p.livery?.stripe?.toLowerCase(), "#c41e22", `${id} has red ICE stripe`);
+    const svg = renderVehicleElevationSvg(resolveVehicleVisual({ prototype: p }));
+    assert.ok(svg.toLowerCase().includes("#c41e22"), `${id} SVG renders red ICE stripe`);
+  }
+
+  // BR 407 label fixed
+  assert.ok(!byId.get("de-rail:br-407")?.livery?.label?.includes("BR 408"), "BR 407 livery label must not say BR 408");
+
+  // Double-deck coaches and trainsets render two window rows
+  for (const id of [
+    "passenger-cars:twindexx-vario-mw",
+    "passenger-cars:dbbzfa-761",
+    "de-rail:twindexx-vario-3tlg",
+    "ch-at-rail:rabe-502",
+  ]) {
+    const p = byId.get(id);
+    assert.ok(p, `${id} exists`);
+    const svg = renderVehicleElevationSvg(resolveVehicleVisual({ prototype: p }));
+    assert.ok(svg.includes('data-part="double-deck"'), `${id} should render double-deck windows`);
+  }
+
+  // Electric railcars have pantographs
+  for (const id of ["ch-at-rail:rae-4-8", "ch-at-rail:rae-tee-ii", "de-rail:et-91", "rail-plus:ns-plan-v"]) {
+    const p = byId.get(id);
+    assert.ok((p?.appearance?.pantographs?.length ?? 0) >= 1, `${id} should have pantograph(s)`);
   }
 });
 

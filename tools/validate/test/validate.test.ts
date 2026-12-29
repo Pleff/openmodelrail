@@ -5772,3 +5772,48 @@ test("DQ-73: Roco H0 DC and AC archive expansion validates with clean DC/AC spli
   }
   assert.ok(totalArchiveLinks >= 1700, `expected >= 1700 DQ-73 links, got ${totalArchiveLinks}`);
 });
+
+test("DQ-74: prototype metadata hygiene and multi-strategy linking across all 39 vehicle catalogs", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    for (const p of read(`prototypes/${fn}.omrail.json`).prototypes) protos.set(p.id, p);
+  }
+
+  // Prototype metadata hygiene
+  assert.ok(protos.get("ch-at-rail:re-421")?.railwayRefs?.includes("railway:sbb"));
+  assert.ok(protos.get("de-rail:br-605")?.railwayRefs?.includes("railway:dsb"));
+  assert.ok(protos.get("de-rail:br-52")?.railwayRefs?.includes("railway:drg"));
+  assert.ok(protos.get("de-rail:e-94")?.eras?.includes("V"));
+  assert.ok(protos.get("rail-plus:br-186")?.eras?.includes("V") && protos.get("rail-plus:br-186")?.eras?.includes("VI"));
+  assert.ok(protos.get("rail-plus:br-146-2")?.eras?.includes("V") && protos.get("rail-plus:br-146-2")?.eras?.includes("VI"));
+  assert.ok(protos.get("rail-plus:br-187")?.eras?.includes("VI") && (protos.get("rail-plus:br-187")?.railwayRefs?.length ?? 0) >= 13);
+
+  // Total linked articles floor across all 39 vehicle catalogs
+  const vehicleDir = path.join(REPO_ROOT, "data", "vehicles");
+  let linked = 0;
+  let total = 0;
+  const byId = new Map<string, any>();
+  for (const file of fs.readdirSync(vehicleDir).filter((f) => f.endsWith(".omrail.json"))) {
+    const cat = read(`vehicles/${file}`);
+    for (const a of cat.articles) {
+      total++;
+      byId.set(a.id, a);
+      if (a.prototypeRef || (a.units ?? []).some((u: any) => u.prototypeRef)) linked++;
+    }
+  }
+  assert.equal(total, 34816);
+  assert.ok(linked >= 19300, `expected >= 19300 linked articles, got ${linked}`);
+
+  // Spot-check verified Pass 2 road-number links and uniform set resolution
+  assert.equal(byId.get("h0-roco-ac:68149")?.units?.[0]?.prototypeRef, "de-rail:br-52");
+  assert.equal(byId.get("h0-roco-ac:68542")?.units?.[0]?.prototypeRef, "ch-at-rail:rh-1042-5");
+  const s66125 = byId.get("h0-roco:66125");
+  assert.equal(s66125?.units?.length, 3);
+  assert.ok(s66125.units.every((u: any) => u.prototypeRef === "freight-cars:shimmns-718" && u.lengthMm === undefined));
+
+  // Verify mixed/wrong sets stay reverted without fabricated units
+  for (const id of ["h0-roco:64095", "h0-roco:64097", "h0-roco:64107", "h0-roco:66009", "h0-roco:66118"]) {
+    assert.equal(byId.get(id)?.units, undefined, `${id} should remain setLengthMm-only`);
+  }
+});

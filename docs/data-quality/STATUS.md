@@ -1,4 +1,6 @@
-# Stand der Datenqualität am 28.12.2026
+# Stand der Datenqualität am 29.12.2026
+
+**[DQ-64](DQ-64.md) abgeschlossen (Welle A).** Bestands-Anreicherung von **BEMO** (`+14` fehlende `manualUrl`s) und **Lenz** (`+2` fehlende `manualUrl`s, `+4` Funktionstabellen / `+58` Tasten) ohne Überschreiben von DQ-54/DQ-55; keine neuen Artikel ohne gedruckte LüP erfunden.
 
 **[DQ-63](DQ-63.md) abgeschlossen.** Zentraler Bahngesellschaften-Katalog `data/railways/railways.omrail.json` (`railway-catalog`) angelegt (**`535`** kanonische Einträge aus `559` Rohwerten, Homonyme `ÖBB`/`OeBB` und `NS`/`Norfolk Southern` getrennt, **`115`** eindeutige verifizierte `wikidataId`s & **`100`** Websites). Alle `5` Vorbildkataloge, `31` Fahrzeugkataloge und `9` Signalsysteme sauber auf `railwayRefs` migriert; Portal-Tab **Bahnen / Railways** mit Alias-Suche & lokalisierten Kürzeln (`SBB`/`CFF`/`FFS`, `SNCB`/`NMBS`) ergänzt.
 

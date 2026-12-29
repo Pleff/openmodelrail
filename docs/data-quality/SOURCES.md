@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-64 · 29.12.2026
+
+Abgeschlossene Herstellerarchive `BEMO_2026-12-28` (`Rollmaterial.csv`) und `Lenz_2026-12-28` (`Verzeichnis.csv`, Original-Anleitungen). Ergänzt fehlende `manualUrl`-Links und Funktionstabellen ohne Überschreiben der Bestandsdaten aus DQ-54/DQ-55.
+
 ## DQ-63 · 28.12.2026
 
 Zentraler Bahngesellschaften-Katalog `data/railways/railways.omrail.json` (`535` Einträge aus `559` Rohwerten, `115` eindeutige über die Wikidata-API verifizierte `wikidataId`s inkl. `P856`-Websites und mehrsprachiger Labels `de`/`en`/`fr`/`it`/`nl`).

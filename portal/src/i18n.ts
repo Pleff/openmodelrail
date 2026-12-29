@@ -115,7 +115,11 @@ const DICT: Record<string, { de: string; en: string }> = {
   railwayPrototypes: { de: "Vorbilder dieser Bahn", en: "Prototypes of this railway" },
   railwayVehicles: { de: "Fahrzeugmodelle dieser Bahn", en: "Vehicle models of this railway" },
   openInRailwayCatalog: { de: "Im Bahnen-Katalog öffnen", en: "Open in railway catalog" },
-  showAllInVehicles: { de: "Alle in Fahrzeuge anzeigen", en: "Show all in Vehicles" },
+  showAllInPrototypes: { de: "Alle in Vorbilder öffnen", en: "Open all in Prototypes" },
+  showAllInVehicles: { de: "Alle in Fahrzeuge öffnen", en: "Open all in Vehicles" },
+  breakdownByKind: { de: "Nach Gattung / Antrieb", en: "By kind / traction" },
+  breakdownByScale: { de: "Nach Spurweite", en: "By scale" },
+  breakdownByCatalog: { de: "Top-Kataloge", en: "Top catalogs" },
   noRailwayPrototypes: {
     de: "Keine Vorbilder mit dieser Bahn verknüpft.",
     en: "No prototypes linked to this railway.",

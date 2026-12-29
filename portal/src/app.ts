@@ -437,6 +437,9 @@ function getRailwayFullName(ref: string): string {
 function railwayMatchesQuery(ref: string, rawQuery: string): boolean {
   const q = normSearchText(rawQuery);
   if (!q) return true;
+  if (q.startsWith("railway:")) {
+    return normSearchText(ref) === q;
+  }
   if (normSearchText(ref).includes(q)) return true;
   const r = railwayById.get(ref);
   if (!r) return false;
@@ -1539,6 +1542,9 @@ function renderVehicleList(): SearchVehicle[] {
     if (era && !(v.eras ?? []).includes(era)) return false;
     if (digital && v.digitalDecoder !== digital) return false;
     if (!q) return true;
+    if (q.startsWith("railway:")) {
+      return v.railwayRefs?.some((r) => railwayMatchesQuery(r, q)) ?? false;
+    }
     return (
       v.article.toLowerCase().includes(q) ||
       v.name.toLowerCase().includes(q) ||
@@ -3502,31 +3508,57 @@ function showRailwayDetail(railwayId: string): void {
         .join("")
     : "";
 
+  const RAILWAY_INLINE_LIMIT = 20;
   const linkedProtos = (searchIndex.prototypes ?? []).filter((p) => (p.railwayRefs ?? []).includes(r.id));
-  const protoRows = linkedProtos
-    .slice(0, 60)
-    .map(
-      (p) => `<tr class="clickable-row" data-rw-jump-proto="${esc(p.id)}" data-rw-jump-cat="${esc(p.catalogId)}" style="cursor:pointer">
-        <td class="mono">${esc(p.class)}</td>
-        <td>${esc(p.name)}</td>
-        <td class="mono">${esc(p.axleFormula)}</td>
-        <td>${esc((p.eras ?? []).join(", "))}</td>
-      </tr>`
-    )
-    .join("");
+  const protoBreakdown = new Map<string, { label: string; kind: string; traction: string; count: number }>();
+  for (const p of linkedProtos) {
+    const trKey = p.kind === "LOCO" && p.traction && p.traction !== "NONE" ? p.traction : "";
+    const key = trKey ? `${p.kind}|${trKey}` : p.kind;
+    const label = trKey ? `${p.kind} · ${trKey}` : p.kind;
+    const cur = protoBreakdown.get(key);
+    if (cur) cur.count++;
+    else protoBreakdown.set(key, { label, kind: p.kind, traction: trKey, count: 1 });
+  }
+  const protoBreakdownSorted = [...protoBreakdown.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+
+  const protoRows =
+    linkedProtos.length <= RAILWAY_INLINE_LIMIT
+      ? linkedProtos
+          .map(
+            (p) => `<tr class="clickable-row" data-rw-jump-proto="${esc(p.id)}" data-rw-jump-cat="${esc(p.catalogId)}" style="cursor:pointer">
+              <td class="mono">${esc(p.class)}</td>
+              <td>${esc(p.name)}</td>
+              <td class="mono">${esc(p.axleFormula)}</td>
+              <td>${esc((p.eras ?? []).join(", "))}</td>
+            </tr>`
+          )
+          .join("")
+      : "";
 
   const linkedVehicles = searchIndex.vehicles.filter((v) => (v.railwayRefs ?? []).includes(r.id));
-  const vehicleRows = linkedVehicles
-    .slice(0, 60)
-    .map(
-      (v) => `<tr class="clickable-row" data-rw-jump-vehicle="${esc(v.id)}" data-rw-jump-cat="${esc(v.catalogId)}" style="cursor:pointer">
-        <td class="mono">${esc(v.article)}</td>
-        <td>${esc(v.name)}</td>
-        <td><span class="pill pill-mono">${esc(v.scale ?? "")}</span> ${esc(v.catalogId)}</td>
-        <td>${esc((v.eras ?? []).join(", "))}</td>
-      </tr>`
-    )
-    .join("");
+  const scaleCounts = new Map<string, number>();
+  const catalogCounts = new Map<string, number>();
+  for (const v of linkedVehicles) {
+    const sc = v.scale ?? "OTHER";
+    scaleCounts.set(sc, (scaleCounts.get(sc) ?? 0) + 1);
+    catalogCounts.set(v.catalogId, (catalogCounts.get(v.catalogId) ?? 0) + 1);
+  }
+  const scaleSorted = [...scaleCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const catalogSorted = [...catalogCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+
+  const vehicleRows =
+    linkedVehicles.length <= RAILWAY_INLINE_LIMIT
+      ? linkedVehicles
+          .map(
+            (v) => `<tr class="clickable-row" data-rw-jump-vehicle="${esc(v.id)}" data-rw-jump-cat="${esc(v.catalogId)}" style="cursor:pointer">
+              <td class="mono">${esc(v.article)}</td>
+              <td>${esc(v.name)}</td>
+              <td><span class="pill pill-mono">${esc(v.scale ?? "")}</span> ${esc(v.catalogId)}</td>
+              <td>${esc((v.eras ?? []).join(", "))}</td>
+            </tr>`
+          )
+          .join("")
+      : "";
 
   const hasGenealogy = Boolean(r.parentRef || r.predecessorRefs?.length || r.successorRefs?.length);
 
@@ -3611,15 +3643,31 @@ function showRailwayDetail(railwayId: string): void {
     }
 
     <div class="section-block">
-      <h3>${esc(t("railwayPrototypes"))} <span class="count-pill">${linkedProtos.length}</span></h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <h3 style="margin:0">${esc(t("railwayPrototypes"))} <span class="count-pill">${linkedProtos.length}</span></h3>
+        ${
+          linkedProtos.length > 0
+            ? `<button type="button" class="btn btn-sm" id="btn-show-rw-prototypes">${esc(t("showAllInPrototypes"))}</button>`
+            : ""
+        }
+      </div>
       ${
         linkedProtos.length === 0
           ? `<p style="font-size:13px;color:var(--muted);margin:0">${esc(t("noRailwayPrototypes"))}</p>`
-          : `<table class="data-table">
-              <thead><tr><th>Class</th><th>Name</th><th>Axles</th><th>Eras</th></tr></thead>
-              <tbody>${protoRows}</tbody>
-            </table>
-            ${linkedProtos.length > 60 ? `<div class="list-truncated">${esc(t("moreCount", { n: linkedProtos.length - 60 }))}</div>` : ""}`
+          : linkedProtos.length <= RAILWAY_INLINE_LIMIT
+            ? `<table class="data-table">
+                <thead><tr><th>Class</th><th>Name</th><th>Axles</th><th>Eras</th></tr></thead>
+                <tbody>${protoRows}</tbody>
+              </table>`
+            : `<div style="font-size:12px;color:var(--muted);margin-bottom:6px">${esc(t("breakdownByKind"))}</div>
+               <div class="pill-row">
+                 ${protoBreakdownSorted
+                   .map(
+                     (b) =>
+                       `<button type="button" class="btn btn-sm" data-rw-proto-kind="${esc(b.kind)}" data-rw-proto-traction="${esc(b.traction)}">${esc(b.label)} <span class="count-pill" style="margin-left:4px">${b.count}</span></button>`
+                   )
+                   .join("")}
+               </div>`
       }
     </div>
 
@@ -3635,11 +3683,29 @@ function showRailwayDetail(railwayId: string): void {
       ${
         linkedVehicles.length === 0
           ? `<p style="font-size:13px;color:var(--muted);margin:0">${esc(t("noRailwayVehicles"))}</p>`
-          : `<table class="data-table">
-              <thead><tr><th>Article</th><th>Name</th><th>Catalog</th><th>Eras</th></tr></thead>
-              <tbody>${vehicleRows}</tbody>
-            </table>
-            ${linkedVehicles.length > 60 ? `<div class="list-truncated">${esc(t("moreCount", { n: linkedVehicles.length - 60 }))}</div>` : ""}`
+          : linkedVehicles.length <= RAILWAY_INLINE_LIMIT
+            ? `<table class="data-table">
+                <thead><tr><th>Article</th><th>Name</th><th>Catalog</th><th>Eras</th></tr></thead>
+                <tbody>${vehicleRows}</tbody>
+              </table>`
+            : `<div style="font-size:12px;color:var(--muted);margin-bottom:6px">${esc(t("breakdownByScale"))}</div>
+               <div class="pill-row" style="margin-bottom:10px">
+                 ${scaleSorted
+                   .map(
+                     ([sc, cnt]) =>
+                       `<button type="button" class="btn btn-sm" data-rw-veh-scale="${esc(sc)}">${esc(sc)} <span class="count-pill" style="margin-left:4px">${cnt}</span></button>`
+                   )
+                   .join("")}
+               </div>
+               <div style="font-size:12px;color:var(--muted);margin-bottom:6px">${esc(t("breakdownByCatalog"))}</div>
+               <div class="pill-row">
+                 ${catalogSorted
+                   .map(([cid, cnt]) => {
+                     const meta = apiIndex.vehicles.find((c) => c.id === cid);
+                     return `<button type="button" class="btn btn-sm" data-rw-veh-cat="${esc(cid)}">${esc(meta?.name ?? cid)} <span class="count-pill" style="margin-left:4px">${cnt}</span></button>`;
+                   })
+                   .join("")}
+               </div>`
       }
     </div>
 
@@ -3655,11 +3721,85 @@ function showRailwayDetail(railwayId: string): void {
   });
   if (getActiveTab() === "railways") syncUrlHash("railways", r.id);
 
-  document.getElementById("btn-show-rw-vehicles")?.addEventListener("click", () => {
-    const input = document.getElementById("vehicle-search") as HTMLInputElement | null;
-    if (input) input.value = r.id;
+  const openFilteredPrototypes = (kind = "", traction = "") => {
+    (document.getElementById("prototype-catalog-filter") as HTMLSelectElement).value = "";
+    (document.getElementById("prototype-kind-filter") as HTMLSelectElement).value = kind;
+    (document.getElementById("prototype-traction-filter") as HTMLSelectElement).value = traction;
+    (document.getElementById("prototype-era-filter") as HTMLSelectElement).value = "";
+    (document.getElementById("prototype-search") as HTMLInputElement).value = r.id;
+    const first = (searchIndex.prototypes ?? []).find(
+      (p) =>
+        (p.railwayRefs ?? []).includes(r.id) &&
+        (!kind || p.kind === kind) &&
+        (!traction || p.traction === traction)
+    );
+    if (first) selectedPrototypeId = first.id;
+    switchToTab("prototypes");
+    renderPrototypeList();
+  };
+
+  const openFilteredVehicles = (catalogId = "", scale = "") => {
+    const clearGauge = () => {
+      if (globalGaugeFilter) {
+        globalGaugeFilter = "";
+        saveGaugeFilter("");
+        syncGlobalGaugeUi();
+        populateFilters();
+      }
+    };
+    if (scale) {
+      const sample = linkedVehicles.find((v) => (v.scale ?? "OTHER") === scale);
+      const gaugeSel = document.getElementById("global-gauge-filter") as HTMLSelectElement | null;
+      const sampleKeys = sample ? resolveGaugeKeys(sample) : [];
+      const optMatch = sampleKeys.find((k) =>
+        gaugeSel ? Array.from(gaugeSel.options).some((o) => o.value === k) : false
+      );
+      if (optMatch && globalGaugeFilter !== optMatch) {
+        globalGaugeFilter = optMatch;
+        saveGaugeFilter(optMatch);
+        syncGlobalGaugeUi();
+        populateFilters();
+      } else if (!optMatch) {
+        clearGauge();
+      }
+    } else if (catalogId) {
+      const catMeta = apiIndex.vehicles.find((c) => c.id === catalogId);
+      if (catMeta && globalGaugeFilter && !matchesGaugeFilter(catMeta, globalGaugeFilter)) {
+        clearGauge();
+      }
+    } else if (globalGaugeFilter && linkedVehicles.some((v) => !matchesGaugeFilter(v, globalGaugeFilter))) {
+      clearGauge();
+    }
+    (document.getElementById("vehicle-catalog-filter") as HTMLSelectElement).value = catalogId;
+    (document.getElementById("vehicle-kind-filter") as HTMLSelectElement).value = "";
+    (document.getElementById("vehicle-category-filter") as HTMLSelectElement).value = "";
+    (document.getElementById("vehicle-era-filter") as HTMLSelectElement).value = "";
+    (document.getElementById("vehicle-digital-filter") as HTMLSelectElement).value = "";
+    (document.getElementById("vehicle-search") as HTMLInputElement).value = r.id;
+    const first = linkedVehicles.find(
+      (v) =>
+        matchesGaugeFilter(v, globalGaugeFilter) &&
+        (!catalogId || v.catalogId === catalogId) &&
+        (!scale || (v.scale ?? "OTHER") === scale)
+    );
+    if (first) selectedVehicleId = first.id;
     switchToTab("vehicles");
     renderVehicleList();
+    if (first) void showVehicleDetail(first.catalogId, first.id);
+  };
+
+  document.getElementById("btn-show-rw-prototypes")?.addEventListener("click", () => openFilteredPrototypes());
+  document.getElementById("btn-show-rw-vehicles")?.addEventListener("click", () => openFilteredVehicles());
+  pane.querySelectorAll<HTMLButtonElement>("[data-rw-proto-kind]").forEach((btn) => {
+    btn.addEventListener("click", () =>
+      openFilteredPrototypes(btn.dataset.rwProtoKind ?? "", btn.dataset.rwProtoTraction ?? "")
+    );
+  });
+  pane.querySelectorAll<HTMLButtonElement>("[data-rw-veh-scale]").forEach((btn) => {
+    btn.addEventListener("click", () => openFilteredVehicles("", btn.dataset.rwVehScale ?? ""));
+  });
+  pane.querySelectorAll<HTMLButtonElement>("[data-rw-veh-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => openFilteredVehicles(btn.dataset.rwVehCat ?? "", ""));
   });
 
   pane.querySelectorAll<HTMLTableRowElement>("[data-rw-jump-proto]").forEach((row) => {
@@ -3703,6 +3843,9 @@ function renderPrototypeList(): void {
     if (traction && p.traction !== traction) return false;
     if (era && !(p.eras ?? []).includes(era)) return false;
     if (!q) return true;
+    if (q.startsWith("railway:")) {
+      return p.railwayRefs?.some((r) => railwayMatchesQuery(r, q)) ?? false;
+    }
     return (
       p.id.toLowerCase().includes(q) ||
       p.class.toLowerCase().includes(q) ||

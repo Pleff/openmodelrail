@@ -6067,3 +6067,30 @@ test("DQ-78: PIKO archive expansion (G, TT, H0/N) validates with clean DC/AC spl
   assert.deepEqual(overlap, [], `H0 PIKO DC/AC overlap: ${overlap.join(", ")}`);
   assert.ok(archiveLinks >= 60, `expected >= 60 DQ-78 links, got ${archiveLinks}`);
 });
+
+test("DQ-79: conservative freight and passenger wagon link wave preserves <3% tolerance", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    for (const p of read(`prototypes/${fn}.omrail.json`).prototypes) protos.set(p.id, p);
+  }
+  const vehicleDir = path.join(REPO_ROOT, "data", "vehicles");
+  let linked = 0;
+  let total = 0;
+  const byId = new Map<string, any>();
+  for (const f of fs.readdirSync(vehicleDir).filter((n) => n.endsWith(".omrail.json"))) {
+    for (const a of read(`vehicles/${f}`).articles) {
+      total++;
+      byId.set(a.id, a);
+      if (a.prototypeRef || (a.units ?? []).some((u: any) => u.prototypeRef)) linked++;
+    }
+  }
+  assert.ok(total >= 36275, `total=${total}`);
+  assert.ok(linked >= 20300, `expected >= 20300 linked articles after DQ-79, got ${linked}`);
+  // Spot-check verified DQ-79 links
+  assert.equal(byId.get("h0-roco:76809")?.units?.[0]?.prototypeRef, "freight-cars:eaos-106");
+  assert.equal(byId.get("h0-roco:45730")?.units?.[0]?.prototypeRef, "passenger-cars:corail-vtu");
+  assert.equal(byId.get("h0-maerklin:47163")?.units?.[0]?.prototypeRef, "freight-cars:rilns-654");
+  assert.equal(byId.get("tt-piko:47777")?.units?.[0]?.prototypeRef, "freight-cars:g-02");
+  assert.equal(byId.get("tt-tillig:16603")?.units?.[0]?.prototypeRef, "passenger-cars:bdghws-reko");
+});

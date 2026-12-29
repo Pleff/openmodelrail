@@ -1,5 +1,9 @@
 # Quellen und Nachweisstand
 
+## DQ-66 · 29.12.2026
+
+Abgeschlossenes Herstellerarchiv `LGB_2026-12-28` (`986` PDF-Datenblätter → `828` Artikel mit gedruckter LüP in `g-lgb`, `386` `manualUrl`s). `railway:wpyr` (White Pass and Yukon Route) in `data/railways/railways.omrail.json` ergänzt (`536` Einträge).
+
 ## DQ-65 · 29.12.2026
 
 Abgeschlossenes Herstellerarchiv `BRAWA_2026-12-28` (`6.517` PDF-Datenblätter → `1.367` Artikel mit gedruckter LüP in `h0-brawa`, `h0-brawa-ac`, `n-brawa`). Fünf neue Vorbilder aus der deutschen Wikipedia in fester Version mit verifizierter `wikidataId` ([Tabelle](DQ-65.md#neue-verifizierte-vorbilder-de-rail-5)).

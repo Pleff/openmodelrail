@@ -1,5 +1,7 @@
 # Stand der Datenqualität am 29.12.2026
 
+**[DQ-66](DQ-66.md) abgeschlossen (Welle B2).** LGB Spur G aufgenommen (`g-lgb`: `828` Artikel = `795` Einzel + `33` Sets, `40` verknüpft `< 3 %` inkl. `RhB Ge 2/4`, `Ge 4/6`, `G 4/5`; verkürzte Modelle bewusst offen; `railway:wpyr` ergänzt → `536` Bahngesellschaften).
+
 **[DQ-65](DQ-65.md) abgeschlossen (Welle B1).** BRAWA in drei Katalogen aufgenommen (`h0-brawa`: `1.130`, `h0-brawa-ac`: `186`, `n-brawa`: `51` → **`1.367` Artikel**, **`386` verknüpft**, `< 3 %`); fünf neue verifizierte Vorbilder in `de-rail` angelegt (`br-65-10`, `pr-g-10`, `br-02`, `br-425`, `br-426`).
 
 **[DQ-64](DQ-64.md) abgeschlossen (Welle A).** Bestands-Anreicherung von **BEMO** (`+14` fehlende `manualUrl`s) und **Lenz** (`+2` fehlende `manualUrl`s, `+4` Funktionstabellen / `+58` Tasten) ohne Überschreiben von DQ-54/DQ-55; keine neuen Artikel ohne gedruckte LüP erfunden.

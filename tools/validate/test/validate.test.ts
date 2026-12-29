@@ -5326,3 +5326,32 @@ test("DQ-65: BRAWA H0/H0-AC/N catalogs and five new de-rail prototypes validate 
     assert.ok(linked >= minLinked, `${cid}: linked=${linked} < ${minLinked}`);
   }
 });
+
+test("DQ-66: LGB Spur G catalog validates with <3% tolerance and clean decoder/function invariants", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const protos = new Map<string, any>(["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+    .flatMap(n => read("prototypes", n).prototypes).map((p: any) => [p.id, p]));
+  const doc = read("vehicles", "g-lgb");
+  assert.match(doc.name, /^G – /);
+  assert.ok(doc.articles.length >= 800, `g-lgb: ${doc.articles.length}`);
+  let linked = 0;
+  for (const a of doc.articles) {
+    for (const u of a.units ?? []) {
+      const fns = u.digital?.functions;
+      if (fns?.length) {
+        assert.equal(u.digital?.decoder, "INSTALLED", `${a.id}: functions require INSTALLED decoder`);
+      }
+      if (!u.prototypeRef) continue;
+      linked++;
+      const p = protos.get(u.prototypeRef);
+      assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+      if (p.lengthMm && u.lengthMm) {
+        assert.ok(Math.abs((u.lengthMm * 22.5) / p.lengthMm - 1) < 0.03, `${a.id} ${u.lengthMm} / ${p.id}`);
+      }
+    }
+  }
+  assert.ok(linked >= 40, `g-lgb: linked=${linked} < 40`);
+  const rw = read("railways", "railways");
+  assert.ok(rw.railways.some((r: any) => r.id === "railway:wpyr"), "missing railway:wpyr");
+});

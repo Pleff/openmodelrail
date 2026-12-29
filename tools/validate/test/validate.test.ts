@@ -6094,3 +6094,42 @@ test("DQ-79: conservative freight and passenger wagon link wave preserves <3% to
   assert.equal(byId.get("tt-piko:47777")?.units?.[0]?.prototypeRef, "freight-cars:g-02");
   assert.equal(byId.get("tt-tillig:16603")?.units?.[0]?.prototypeRef, "passenger-cars:bdghws-reko");
 });
+
+test("DQ-80: official decoder function tables preserve DQ-DIGITAL, mute, and manualUrl invariants", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const targets = [
+    "h0-roco", "h0-roco-ac",
+    "h0-piko", "h0-piko-ac", "n-piko", "g-piko", "tt-piko",
+    "h0-jaegerndorfer", "h0-jaegerndorfer-ac", "n-jaegerndorfer",
+  ];
+  let totalTables = 0;
+  let totalKeys = 0;
+  for (const cid of targets) {
+    const cat = read(`vehicles/${cid}.omrail.json`);
+    for (const a of cat.articles) {
+      for (const u of a.units ?? []) {
+        const fns = u.digital?.functions;
+        if (!fns?.length) continue;
+        totalTables++;
+        totalKeys += fns.length;
+        assert.equal(u.digital?.decoder, "INSTALLED", `${a.id}: functions require INSTALLED decoder`);
+        assert.ok(a.manualUrl, `${a.id}: functions require manualUrl`);
+        const keys = fns.map((f: any) => f.key);
+        assert.equal(new Set(keys).size, keys.length, `${a.id}: duplicate function key`);
+        for (const f of fns) {
+          assert.ok(f.key >= 0 && f.key <= 68, `${a.id}: invalid key ${f.key}`);
+          assert.ok(!/\sF\d{1,2}\s/.test(f.label), `${a.id} F${f.key}: embedded multi-column key in '${f.label}'`);
+          assert.equal(f.role === "SOUND_FADE", f.label === "Lautlos", `${a.id} F${f.key}: mute mismatch '${f.label}' / ${f.role}`);
+          if (f.role === "ENGINE_ROOM_LIGHT") {
+            assert.ok(!/tür|door|porta/i.test(f.label), `${a.id} F${f.key}: door mapped to ENGINE_ROOM_LIGHT`);
+          }
+          if (["PANTOGRAPH", "COUPLER", "FAN"].includes(f.role)) {
+            assert.ok(!/geräusch|\(ton\)|sound/i.test(f.label), `${a.id} F${f.key}: sound mapped to actuator ${f.role}`);
+          }
+        }
+      }
+    }
+  }
+  assert.ok(totalTables >= 2200, `expected >= 2200 tables, got ${totalTables}`);
+  assert.ok(totalKeys >= 47000, `expected >= 47000 keys, got ${totalKeys}`);
+});

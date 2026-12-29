@@ -1,4 +1,5 @@
 import { t, getLang } from "./i18n.js";
+import { buildAbsolutePermalink, domainToPermalinkTab } from "./permalink.js";
 
 const GITHUB_REPO = "https://github.com/Pleff/openmodelrail";
 const MAX_GITHUB_URL_LEN = 7500;
@@ -368,7 +369,13 @@ export function buildIssueMarkdown(p: ReportPayload): string {
     if (p.target) {
       const id = p.target.itemId || [p.target.catalog, p.target.article].filter(Boolean).join(":");
       lines.push(`- **Bereich:** \`${p.domain}\`${p.subtype ? ` (\`${p.subtype}\`)` : ""}`);
-      if (id) lines.push(`- **ID:** \`${id}\``);
+      if (id) {
+        lines.push(`- **ID:** \`${id}\``);
+        const tab = domainToPermalinkTab(p.domain);
+        if (tab) {
+          lines.push(`- **Permalink:** ${buildAbsolutePermalink(tab, id)}`);
+        }
+      }
       if (p.target.itemName) lines.push(`- **Name:** ${p.target.itemName}`);
     }
     if (p.changes && p.changes.length > 0) {

@@ -8,6 +8,11 @@ import test from "node:test";
 import { resolveVehicleVisual } from "../../../portal/src/vehicle-appearance.js";
 import { renderTrackSvg, renderTrainElevationSvg, renderVehicleElevationSvg } from "../../../portal/src/svg.js";
 import { renderSignalSvg } from "../../../portal/src/signal-svg.js";
+import {
+  buildAbsolutePermalink,
+  buildPermalinkHash,
+  parsePermalinkHash,
+} from "../../../portal/src/permalink.js";
 import { OpenModelRailClient } from "../../../examples/typescript-consumer/omrail-client.js";
 import {
   buildGithubIssueUrl,
@@ -1207,6 +1212,7 @@ test("unified reporting pure helpers compute diffs, parse F-keys, validate, and 
   const md = buildIssueMarkdown(payload);
   assert.match(md, /104\.5/);
   assert.match(md, /\*\*F0\*\* \| Spitzenlicht/);
+  assert.match(md, /https:\/\/pleff\.github\.io\/openmodelrail\/#vehicles\/n-minitrix:16233/);
   assert.doesNotMatch(md, /should-be-stripped/);
 
   const ghUrl = buildGithubIssueUrl(payload);
@@ -1240,4 +1246,39 @@ test("DQ-63: api index, search index, and field descriptions expose canonical ra
 
   const appSource = fs.readFileSync(path.join(REPO_ROOT, "portal", "src", "app.ts"), "utf8");
   assert.doesNotMatch(appSource, /valOrMuted\([^)]*renderRailwayBadges\(/);
+});
+
+test("permalinks round-trip all entity types, slashes, aliases, and invalid hashes", () => {
+  const cases: Array<["tracks" | "vehicles" | "prototypes" | "railways" | "signals" | "digital" | "layouts" | "backlog" | "tools" | "docs" | "api", string | undefined]> = [
+    ["tracks", "n-minitrix:14954"],
+    ["vehicles", "h0-maerklin:37526"],
+    ["vehicles", "n-fleischmann:6260006/2"],
+    ["prototypes", "ch-at-rail:ae-6-6"],
+    ["railways", "railway:sbb"],
+    ["signals", "de-hv:system|MAIN"],
+    ["digital", "esu-lokpilot:59619"],
+    ["layouts", "demo-oval"],
+    ["backlog", "n-minitrix:14999"],
+    ["tools", undefined],
+    ["docs", undefined],
+    ["api", undefined],
+  ];
+  for (const [tab, id] of cases) {
+    const hash = buildPermalinkHash(tab, id);
+    const parsed = parsePermalinkHash(hash);
+    assert.deepEqual(parsed, id ? { tab, id } : { tab }, hash);
+  }
+  assert.equal(buildPermalinkHash("vehicles", "h0-maerklin:37526"), "#vehicles/h0-maerklin:37526");
+  assert.equal(buildPermalinkHash("vehicles", "n-fleischmann:6260006/2"), "#vehicles/n-fleischmann:6260006/2");
+  assert.deepEqual(parsePermalinkHash("#vehicle/h0-maerklin:37526"), { tab: "vehicles", id: "h0-maerklin:37526" });
+  assert.deepEqual(parsePermalinkHash("#track/n-minitrix:14954"), { tab: "tracks", id: "n-minitrix:14954" });
+  assert.deepEqual(parsePermalinkHash("#prototype/de-rail:br-01"), { tab: "prototypes", id: "de-rail:br-01" });
+  assert.deepEqual(parsePermalinkHash("#railway/sbb"), { tab: "railways", id: "railway:sbb" });
+  assert.equal(
+    buildAbsolutePermalink("railways", "railway:sbb", "https://example.org/portal/#vehicles/x"),
+    "https://example.org/portal/#railways/railway:sbb"
+  );
+  assert.equal(parsePermalinkHash(""), null);
+  assert.equal(parsePermalinkHash("#"), null);
+  assert.equal(parsePermalinkHash("#unknown/foo"), null);
 });

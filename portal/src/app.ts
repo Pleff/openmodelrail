@@ -6,6 +6,12 @@ import {
   resolveGaugeKeys,
 } from "./gauge-filter.js";
 import { applyStaticTranslations, getLang, setLang, t } from "./i18n.js";
+import {
+  buildAbsolutePermalink,
+  buildPermalinkHash,
+  parsePermalinkHash,
+  type PermalinkTab,
+} from "./permalink.js";
 import { initReportModal, openReportModal, type DigitalSubtype } from "./report.js";
 import { renderSignalSvg, type SignalAspectInput } from "./signal-svg.js";
 import {
@@ -474,6 +480,187 @@ function renderRailwayBadges(refs: string[] | undefined, sep = " "): string {
 function formatRailwayPlain(refs: string[] | undefined, sep = " / "): string {
   if (!refs?.length) return "";
   return refs.map((ref) => getRailwayShortName(ref)).join(sep);
+}
+
+let applyingHash = false;
+let portalInitialized = false;
+
+function syncUrlHash(tab: PermalinkTab, id?: string | null, push = portalInitialized): void {
+  if (applyingHash) return;
+  const next = buildPermalinkHash(tab, id);
+  if (window.location.hash === next) return;
+  try {
+    if (push) {
+      window.history.pushState(null, "", next);
+    } else {
+      window.history.replaceState(null, "", next);
+    }
+  } catch {
+    // ignore restricted history environments
+  }
+}
+
+async function copyPermalink(btn: HTMLButtonElement, tab: PermalinkTab, id?: string | null): Promise<void> {
+  const url = buildAbsolutePermalink(tab, id, window.location.href);
+  await navigator.clipboard.writeText(url);
+  btn.textContent = t("linkCopied");
+  window.setTimeout(() => {
+    btn.textContent = t("copyLink");
+  }, 1800);
+}
+
+async function navigateToHash(rawHash: string): Promise<boolean> {
+  const parsed = parsePermalinkHash(rawHash);
+  if (!parsed || !apiIndex || !searchIndex) return false;
+  applyingHash = true;
+  try {
+    const clearGaugeIfHidden = (item: Parameters<typeof matchesGaugeFilter>[0]) => {
+      if (globalGaugeFilter && !matchesGaugeFilter(item, globalGaugeFilter)) {
+        globalGaugeFilter = "";
+        saveGaugeFilter("");
+        syncGlobalGaugeUi();
+        populateFilters();
+      }
+    };
+
+    switch (parsed.tab) {
+      case "tracks": {
+        if (parsed.id) {
+          const item = searchIndex.tracks.find((x) => x.id === parsed.id);
+          if (item) {
+            clearGaugeIfHidden(item);
+            selectedTrackId = item.id;
+            selectedTrackStateIdx = undefined;
+            switchToTab("tracks");
+            renderTrackList();
+            await showTrackDetail(item.catalogId, item.id);
+            document.querySelector(`#track-list .list-item[data-id="${CSS.escape(item.id)}"]`)?.scrollIntoView({ block: "nearest" });
+            return true;
+          }
+        }
+        switchToTab("tracks");
+        return true;
+      }
+      case "vehicles": {
+        if (parsed.id) {
+          const item = searchIndex.vehicles.find((x) => x.id === parsed.id);
+          if (item) {
+            clearGaugeIfHidden(item);
+            selectedVehicleId = item.id;
+            switchToTab("vehicles");
+            renderVehicleList();
+            await showVehicleDetail(item.catalogId, item.id);
+            document.querySelector(`#vehicle-list .list-item[data-id="${CSS.escape(item.id)}"]`)?.scrollIntoView({ block: "nearest" });
+            return true;
+          }
+        }
+        switchToTab("vehicles");
+        return true;
+      }
+      case "prototypes": {
+        if (parsed.id) {
+          const item = (searchIndex.prototypes ?? []).find((x) => x.id === parsed.id);
+          if (item) {
+            selectedPrototypeId = item.id;
+            switchToTab("prototypes");
+            renderPrototypeList();
+            await showPrototypeDetail(item.catalogId, item.id);
+            document.querySelector(`#prototype-list .list-item[data-id="${CSS.escape(item.id)}"]`)?.scrollIntoView({ block: "nearest" });
+            return true;
+          }
+        }
+        switchToTab("prototypes");
+        return true;
+      }
+      case "railways": {
+        if (parsed.id && railwayById.has(parsed.id)) {
+          selectedRailwayId = parsed.id;
+          switchToTab("railways");
+          renderRailwayList();
+          showRailwayDetail(parsed.id);
+          document.querySelector(`#railway-list .list-item[data-id="${CSS.escape(parsed.id)}"]`)?.scrollIntoView({ block: "nearest" });
+          return true;
+        }
+        switchToTab("railways");
+        return true;
+      }
+      case "signals": {
+        await ensureSignalsLoaded();
+        if (parsed.id) {
+          const protoMatch = signalProtoRows.find((r) => r.key === parsed.id || r.systemId === parsed.id);
+          if (protoMatch) {
+            signalSubMode = "prototypes";
+            selectedSignalProtoKey = protoMatch.key;
+            selectedSignalAspectIdx = 0;
+            switchToTab("signals");
+            renderSignalList();
+            showSignalDetail();
+            return true;
+          }
+          const artMatch = signalArticleRows.find((a) => a.id === parsed.id);
+          if (artMatch) {
+            signalSubMode = "articles";
+            selectedSignalArticleId = artMatch.id;
+            selectedSignalAspectIdx = 0;
+            switchToTab("signals");
+            renderSignalList();
+            showSignalDetail();
+            return true;
+          }
+        }
+        switchToTab("signals");
+        return true;
+      }
+      case "digital": {
+        if (parsed.id) {
+          await jumpToDigitalItem(parsed.id);
+        } else {
+          switchToTab("digital");
+        }
+        return true;
+      }
+      case "layouts": {
+        switchToTab("layouts");
+        await loadLayoutsTab();
+        if (parsed.id) {
+          const lEntry = apiIndex.layouts.find((l) => l.id === parsed.id);
+          if (lEntry) {
+            const sel = document.getElementById("layout-select") as HTMLSelectElement | null;
+            if (sel) sel.value = lEntry.url;
+            await showLayout(lEntry.url);
+          }
+        }
+        return true;
+      }
+      case "backlog": {
+        if (parsed.id) {
+          const item = (searchIndex.trackBacklog ?? []).find((x) => x.id === parsed.id);
+          if (item) {
+            clearGaugeIfHidden(item);
+            const statusSel = document.getElementById("backlog-status-filter") as HTMLSelectElement | null;
+            if (statusSel && statusSel.value && statusSel.value !== item.status) {
+              statusSel.value = "";
+            }
+            selectedBacklogId = item.id;
+            switchToTab("backlog");
+            renderBacklogList();
+            showBacklogDetail(item.id);
+            document.querySelector(`#backlog-list .list-item[data-id="${CSS.escape(item.id)}"]`)?.scrollIntoView({ block: "nearest" });
+            return true;
+          }
+        }
+        switchToTab("backlog");
+        return true;
+      }
+      case "tools":
+      case "docs":
+      case "api":
+        switchToTab(parsed.tab);
+        return true;
+    }
+  } finally {
+    applyingHash = false;
+  }
 }
 
 function wireRailwayJumpButtons(root: HTMLElement): void {
@@ -1067,6 +1254,7 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
           </div>
         </div>
         <div class="detail-actions">
+          <button type="button" class="btn btn-sm" id="btn-copy-track-link">${esc(t("copyLink"))}</button>
           <button type="button" class="btn btn-sm" id="btn-copy-track-json">${esc(t("copyJson"))}</button>
           <button type="button" class="btn btn-sm btn-primary" id="btn-report-track">${esc(t("reportError"))}</button>
         </div>
@@ -1303,10 +1491,14 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       });
     });
 
+    document.getElementById("btn-copy-track-link")?.addEventListener("click", (e) => {
+      void copyPermalink(e.currentTarget as HTMLButtonElement, "tracks", item.id);
+    });
     document.getElementById("btn-copy-track-json")?.addEventListener("click", async (e) => {
       await navigator.clipboard.writeText(JSON.stringify(item, null, 2));
       (e.currentTarget as HTMLButtonElement).textContent = t("copied");
     });
+    if (getActiveTab() === "tracks") syncUrlHash("tracks", item.id);
 
     document.getElementById("btn-report-track")?.addEventListener("click", () => openTrackReport());
     pane.querySelectorAll<HTMLButtonElement>("[data-jump-track]").forEach((btn) => {
@@ -1686,6 +1878,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           </div>
         </div>
         <div class="detail-actions">
+          <button type="button" class="btn btn-sm" id="btn-copy-vehicle-link">${esc(t("copyLink"))}</button>
           <button type="button" class="btn btn-sm" id="btn-copy-vehicle-json">${esc(t("copyJson"))}</button>
           <button type="button" class="btn btn-sm btn-primary" id="btn-report-vehicle">${esc(t("reportError"))}</button>
         </div>
@@ -1897,10 +2090,14 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       });
     });
 
+    document.getElementById("btn-copy-vehicle-link")?.addEventListener("click", (e) => {
+      void copyPermalink(e.currentTarget as HTMLButtonElement, "vehicles", v.id);
+    });
     document.getElementById("btn-copy-vehicle-json")?.addEventListener("click", async (e) => {
       await navigator.clipboard.writeText(JSON.stringify(v, null, 2));
       (e.currentTarget as HTMLButtonElement).textContent = t("copied");
     });
+    if (getActiveTab() === "vehicles") syncUrlHash("vehicles", v.id);
 
     document.getElementById("btn-report-vehicle")?.addEventListener("click", () => openVehicleReport());
     const jumpToPrototype = (protoId: string) => {
@@ -2245,7 +2442,10 @@ function showSignalDetail(): void {
           <span class="pill pill-mono">${esc(row.typeCode)}</span>
           <h2>${esc(row.systemName)} · ${esc(row.typeName)}</h2>
         </div>
-        <button type="button" class="btn btn-sm" id="btn-report-signal-proto">${esc(t("reportError"))}</button>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-sm" id="btn-copy-signal-proto-link">${esc(t("copyLink"))}</button>
+          <button type="button" class="btn btn-sm" id="btn-report-signal-proto">${esc(t("reportError"))}</button>
+        </div>
       </div>
       <div class="signal-detail-top">
         <div class="signal-preview-wrap">
@@ -2327,6 +2527,10 @@ function showSignalDetail(): void {
         showSignalDetail();
       });
     });
+    document.getElementById("btn-copy-signal-proto-link")?.addEventListener("click", (e) => {
+      void copyPermalink(e.currentTarget as HTMLButtonElement, "signals", row.key);
+    });
+    if (getActiveTab() === "signals") syncUrlHash("signals", row.key);
     document.getElementById("btn-report-signal-proto")?.addEventListener("click", () => {
       openReportModal({
         mode: "correction",
@@ -2378,7 +2582,10 @@ function showSignalDetail(): void {
           ${certaintyBadge(art.certainty)}
           <h2>${esc(art.name)}</h2>
         </div>
-        <button type="button" class="btn btn-sm" id="btn-report-signal-art">${esc(t("reportError"))}</button>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-sm" id="btn-copy-signal-art-link">${esc(t("copyLink"))}</button>
+          <button type="button" class="btn btn-sm" id="btn-report-signal-art">${esc(t("reportError"))}</button>
+        </div>
       </div>
       <div class="signal-detail-top">
         <div class="signal-preview-wrap">
@@ -2487,6 +2694,10 @@ function showSignalDetail(): void {
       renderSignalList();
       showSignalDetail();
     });
+    document.getElementById("btn-copy-signal-art-link")?.addEventListener("click", (e) => {
+      void copyPermalink(e.currentTarget as HTMLButtonElement, "signals", art.id);
+    });
+    if (getActiveTab() === "signals") syncUrlHash("signals", art.id);
     document.getElementById("btn-report-signal-art")?.addEventListener("click", () => {
       openReportModal({
         mode: "correction",
@@ -2615,6 +2826,7 @@ async function jumpToDigitalItem(itemId: string): Promise<void> {
   pendingDigitalHighlightId = itemId;
   switchToTab("digital");
   renderDigitalTab();
+  syncUrlHash("digital", itemId);
   const row = document.querySelector<HTMLElement>(`[data-digital-id="${CSS.escape(itemId)}"]`);
   if (row) {
     row.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -3066,6 +3278,7 @@ async function showLayout(url: string): Promise<void> {
           ${layout.description ? `<p style="font-size:13px;color:var(--muted);margin:8px 0 0">${esc(layout.description)}</p>` : ""}
         </div>
         <div class="detail-actions">
+          <button type="button" class="btn btn-sm" id="btn-copy-layout-link">${esc(t("copyLink"))}</button>
           <a class="btn btn-sm" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("downloadJson"))}</a>
         </div>
       </div>
@@ -3157,6 +3370,11 @@ async function showLayout(url: string): Promise<void> {
       </div>
     </div>
   `;
+
+  document.getElementById("btn-copy-layout-link")?.addEventListener("click", (e) => {
+    void copyPermalink(e.currentTarget as HTMLButtonElement, "layouts", layout.id);
+  });
+  if (getActiveTab() === "layouts") syncUrlHash("layouts", layout.id);
 }
 
 function renderApiTab(): void {
@@ -3325,6 +3543,7 @@ function showRailwayDetail(railwayId: string): void {
         </div>
       </div>
       <div class="detail-actions">
+        <button type="button" class="btn btn-sm" id="btn-copy-railway-link">${esc(t("copyLink"))}</button>
         <button type="button" class="btn btn-sm" id="btn-copy-railway-json">${esc(t("copyJson"))}</button>
       </div>
     </div>
@@ -3427,10 +3646,14 @@ function showRailwayDetail(railwayId: string): void {
     ${rawJsonBlock(r)}
   `;
 
+  document.getElementById("btn-copy-railway-link")?.addEventListener("click", (e) => {
+    void copyPermalink(e.currentTarget as HTMLButtonElement, "railways", r.id);
+  });
   document.getElementById("btn-copy-railway-json")?.addEventListener("click", async (e) => {
     await navigator.clipboard.writeText(JSON.stringify(r, null, 2));
     (e.currentTarget as HTMLButtonElement).textContent = t("copied");
   });
+  if (getActiveTab() === "railways") syncUrlHash("railways", r.id);
 
   document.getElementById("btn-show-rw-vehicles")?.addEventListener("click", () => {
     const input = document.getElementById("vehicle-search") as HTMLInputElement | null;
@@ -3591,6 +3814,7 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
           </div>
         </div>
         <div class="detail-actions">
+          <button type="button" class="btn btn-sm" id="btn-copy-proto-link">${esc(t("copyLink"))}</button>
           <button type="button" class="btn btn-sm" id="btn-copy-proto-json">${esc(t("copyJson"))}</button>
           <button type="button" class="btn btn-sm" id="btn-dl-proto-json">${esc(t("downloadJson"))}</button>
           <button type="button" class="btn btn-sm btn-primary" id="btn-report-prototype">${esc(t("reportError"))}</button>
@@ -3712,10 +3936,14 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
       });
     });
 
+    document.getElementById("btn-copy-proto-link")?.addEventListener("click", (e) => {
+      void copyPermalink(e.currentTarget as HTMLButtonElement, "prototypes", p.id);
+    });
     document.getElementById("btn-copy-proto-json")?.addEventListener("click", async (e) => {
       await navigator.clipboard.writeText(JSON.stringify(p, null, 2));
       (e.currentTarget as HTMLButtonElement).textContent = t("copied");
     });
+    if (getActiveTab() === "prototypes") syncUrlHash("prototypes", p.id);
 
     document.getElementById("btn-dl-proto-json")?.addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(p, null, 2)], { type: "application/json" });
@@ -3887,6 +4115,7 @@ function showBacklogDetail(itemId: string): void {
         </div>
       </div>
       <div class="detail-actions">
+        <button type="button" class="btn btn-sm" id="btn-copy-backlog-link">${esc(t("copyLink"))}</button>
         <button type="button" class="btn btn-sm" id="btn-copy-backlog-json">${esc(t("copyJson"))}</button>
         <button type="button" class="btn btn-sm btn-primary" id="btn-contribute-backlog">${esc(t("backlogContribute"))}</button>
       </div>
@@ -3928,10 +4157,14 @@ function showBacklogDetail(itemId: string): void {
     ${rawJsonBlock(item)}
   `;
 
+  document.getElementById("btn-copy-backlog-link")?.addEventListener("click", (e) => {
+    void copyPermalink(e.currentTarget as HTMLButtonElement, "backlog", item.id);
+  });
   document.getElementById("btn-copy-backlog-json")?.addEventListener("click", async (e) => {
     await navigator.clipboard.writeText(JSON.stringify(item, null, 2));
     (e.currentTarget as HTMLButtonElement).textContent = t("copied");
   });
+  if (getActiveTab() === "backlog") syncUrlHash("backlog", item.id);
 
   document.getElementById("btn-contribute-backlog")?.addEventListener("click", () => {
     openReportModal({
@@ -4102,9 +4335,19 @@ function switchToTab(target: string): void {
       document.getElementById("backlog-detail")!.innerHTML = `<div class="empty-state">${esc(emptyGaugeMessage())}</div>`;
     }
   }
-  if (target === "tools" && apiIndex) renderToolsTab({ fetchJson, getTrackCatalogUrls: () => apiIndex.tracks.map((c) => ({ id: c.id, url: c.url })) });
-  if (target === "docs") renderDocsTab();
-  if (target === "api") renderApiTab();
+  if (target === "tools" && apiIndex) {
+    renderToolsTab({ fetchJson, getTrackCatalogUrls: () => apiIndex.tracks.map((c) => ({ id: c.id, url: c.url })) });
+    syncUrlHash("tools");
+  }
+  if (target === "docs") {
+    renderDocsTab();
+    syncUrlHash("docs");
+  }
+  if (target === "api") {
+    renderApiTab();
+    syncUrlHash("api");
+  }
+  if (target === "digital") syncUrlHash("digital");
 }
 
 function wireTabs(): void {
@@ -4369,7 +4612,19 @@ async function init(): Promise<void> {
     );
     renderPrototypeList();
     renderRailwayList();
-    applyGlobalGaugeFilter(true);
+    const routed = window.location.hash ? await navigateToHash(window.location.hash) : false;
+    if (!routed) {
+      applyGlobalGaugeFilter(true);
+    } else {
+      populateFilters();
+      renderTrackList();
+      renderVehicleList();
+      renderBacklogList();
+    }
+    portalInitialized = true;
+    window.addEventListener("hashchange", () => {
+      if (!applyingHash) void navigateToHash(window.location.hash);
+    });
   } catch (e) {
     setStatus(`Error loading OpenModelRail data: ${(e as Error).message}`);
   }

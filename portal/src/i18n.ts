@@ -18,6 +18,8 @@ const DICT: Record<string, { de: string; en: string }> = {
   reportRowShort: { de: "Melden", en: "Report" },
   copyJson: { de: "JSON kopieren", en: "Copy JSON" },
   copied: { de: "Kopiert!", en: "Copied!" },
+  copyLink: { de: "Link kopieren", en: "Copy link" },
+  linkCopied: { de: "Link kopiert!", en: "Link copied!" },
   downloadJson: { de: "JSON", en: "JSON" },
   tabTracks: { de: "Gleise", en: "Tracks" },
   tabVehicles: { de: "Fahrzeuge", en: "Vehicles" },

@@ -8,28 +8,28 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 
 | Gruppe | Artikel | Einheiten | Mehrteilig | Ohne Einheiten | Teilweise | Verknüpft | Ohne Ref. | Nur ungültig | Ohne Quelle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Gesamt | 23309 | 28899 | 2640 | 55 | 2056 | 14700 | 8609 | 0 | 0 |
-| 0-km1 | 241 | 241 | 0 | 0 | 0 | 54 | 187 | 0 | 0 |
+| Gesamt | 23309 | 28899 | 2640 | 55 | 2056 | 15452 | 7857 | 0 | 0 |
+| 0-km1 | 241 | 241 | 0 | 0 | 0 | 109 | 132 | 0 | 0 |
 | 0-lenz | 642 | 727 | 47 | 0 | 8 | 599 | 43 | 0 | 0 |
 | 0m-bemo | 58 | 58 | 0 | 0 | 0 | 55 | 3 | 0 | 0 |
-| 1-km1 | 1488 | 1476 | 12 | 12 | 0 | 628 | 860 | 0 | 0 |
+| 1-km1 | 1488 | 1476 | 12 | 12 | 0 | 996 | 492 | 0 | 0 |
 | g-esu | 25 | 25 | 0 | 0 | 0 | 0 | 25 | 0 | 0 |
-| g-lgb | 828 | 795 | 33 | 33 | 0 | 40 | 788 | 0 | 0 |
+| g-lgb | 828 | 795 | 33 | 33 | 0 | 47 | 781 | 0 | 0 |
 | g-train-line-45 | 81 | 93 | 7 | 0 | 0 | 16 | 65 | 0 | 0 |
 | h0-bemo-ac | 73 | 85 | 4 | 0 | 4 | 73 | 0 | 0 | 0 |
 | h0-bemo | 73 | 85 | 4 | 0 | 4 | 73 | 0 | 0 | 0 |
-| h0-brawa-ac | 186 | 186 | 0 | 0 | 0 | 43 | 143 | 0 | 0 |
-| h0-brawa | 1130 | 1130 | 0 | 0 | 0 | 326 | 804 | 0 | 0 |
+| h0-brawa-ac | 186 | 186 | 0 | 0 | 0 | 49 | 137 | 0 | 0 |
+| h0-brawa | 1130 | 1130 | 0 | 0 | 0 | 422 | 708 | 0 | 0 |
 | h0-esu-ac | 10 | 10 | 0 | 0 | 0 | 10 | 0 | 0 | 0 |
 | h0-esu | 93 | 93 | 0 | 0 | 0 | 88 | 5 | 0 | 0 |
 | h0-fleischmann-ac | 41 | 41 | 0 | 0 | 3 | 34 | 7 | 0 | 0 |
-| h0-fleischmann | 785 | 789 | 3 | 0 | 114 | 194 | 591 | 0 | 0 |
+| h0-fleischmann | 785 | 789 | 3 | 0 | 114 | 230 | 555 | 0 | 0 |
 | h0-maerklin | 2042 | 3727 | 602 | 0 | 336 | 1726 | 316 | 0 | 0 |
 | h0-piko-ac | 437 | 537 | 52 | 0 | 36 | 432 | 5 | 0 | 0 |
 | h0-piko | 1782 | 2129 | 235 | 0 | 109 | 1544 | 238 | 0 | 0 |
 | h0-roco-ac | 477 | 630 | 57 | 0 | 47 | 474 | 3 | 0 | 0 |
 | h0-roco | 1911 | 2870 | 510 | 3 | 214 | 1773 | 138 | 0 | 0 |
-| h0-tillig | 849 | 849 | 0 | 0 | 94 | 245 | 604 | 0 | 0 |
+| h0-tillig | 849 | 849 | 0 | 0 | 94 | 256 | 593 | 0 | 0 |
 | h0-trix-express | 51 | 83 | 16 | 0 | 16 | 35 | 16 | 0 | 0 |
 | h0-trix | 881 | 1395 | 181 | 0 | 155 | 827 | 54 | 0 | 0 |
 | h0e-bemo | 107 | 107 | 0 | 0 | 0 | 70 | 37 | 0 | 0 |
@@ -38,24 +38,24 @@ Die Gruppen beziehen sich auf Artikel. Mehrteiler mit mehreren Fahrzeuggruppen s
 | h0f-busch | 55 | 76 | 20 | 0 | 0 | 5 | 50 | 0 | 0 |
 | h0m-bemo | 524 | 566 | 16 | 0 | 16 | 482 | 42 | 0 | 0 |
 | h0m-tillig | 137 | 137 | 0 | 0 | 25 | 10 | 127 | 0 | 0 |
-| n-brawa | 51 | 51 | 0 | 0 | 0 | 17 | 34 | 0 | 0 |
-| n-fleischmann | 2887 | 3487 | 332 | 0 | 269 | 1950 | 937 | 0 | 0 |
+| n-brawa | 51 | 51 | 0 | 0 | 0 | 19 | 32 | 0 | 0 |
+| n-fleischmann | 2887 | 3487 | 332 | 0 | 269 | 2011 | 876 | 0 | 0 |
 | n-minitrix | 807 | 1423 | 222 | 7 | 53 | 716 | 91 | 0 | 0 |
 | n-piko | 372 | 507 | 90 | 0 | 39 | 344 | 28 | 0 | 0 |
 | n-roco | 96 | 121 | 16 | 0 | 4 | 67 | 29 | 0 | 0 |
 | tt-busch | 36 | 36 | 0 | 0 | 0 | 28 | 8 | 0 | 0 |
 | tt-roco | 532 | 703 | 124 | 0 | 2 | 525 | 7 | 0 | 0 |
-| tt-tillig | 3241 | 3241 | 0 | 0 | 430 | 1074 | 2167 | 0 | 0 |
-| Lokomotiven | 9196 | 9249 | 51 | 0 | 142 | 7899 | 1297 | 0 | 0 |
-| Triebwagen | 459 | 485 | 26 | 0 | 56 | 301 | 158 | 0 | 0 |
-| Triebzüge | 410 | 1141 | 311 | 0 | 278 | 371 | 39 | 0 | 0 |
-| Personenwagen | 5592 | 7265 | 824 | 10 | 681 | 3041 | 2551 | 0 | 0 |
-| Güterwagen | 6846 | 9060 | 1112 | 44 | 685 | 2717 | 4129 | 0 | 0 |
-| Sonderfahrzeuge | 165 | 196 | 23 | 1 | 14 | 73 | 92 | 0 | 0 |
-| Unbestimmt | 367 | 398 | 19 | 0 | 8 | 45 | 322 | 0 | 0 |
+| tt-tillig | 3241 | 3241 | 0 | 0 | 430 | 1184 | 2057 | 0 | 0 |
+| Lokomotiven | 9238 | 9291 | 51 | 0 | 142 | 8340 | 898 | 0 | 0 |
+| Triebwagen | 459 | 485 | 26 | 0 | 56 | 304 | 155 | 0 | 0 |
+| Triebzüge | 410 | 1141 | 311 | 0 | 278 | 373 | 37 | 0 | 0 |
+| Personenwagen | 5592 | 7265 | 824 | 10 | 681 | 3174 | 2418 | 0 | 0 |
+| Güterwagen | 6804 | 9018 | 1112 | 44 | 685 | 2883 | 3921 | 0 | 0 |
+| Sonderfahrzeuge | 165 | 196 | 23 | 1 | 14 | 75 | 90 | 0 | 0 |
+| Unbestimmt | 367 | 398 | 19 | 0 | 8 | 50 | 317 | 0 | 0 |
 | Gemischt | 274 | 1105 | 274 | 0 | 192 | 253 | 21 | 0 | 0 |
 
-Gültige Verweise: 18374. Ungültige Verweise: 0. Dublettengruppen: 0.
+Gültige Verweise: 19126. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Fahrzeugfelder
 
@@ -66,25 +66,25 @@ Gültige Verweise: 18374. Ungültige Verweise: 0. Dublettengruppen: 0.
 | minRadiusMm | 28899 | 9590 | 19309 |
 | eras | 28954 | 28226 | 728 |
 | railwayRefs | 28954 | 26331 | 2623 |
-| traction | 11132 | 11117 | 15 |
-| powered | 11026 | 7145 | 3881 |
-| decoder | 10797 | 9817 | 980 |
-| functions | 6415 | 2660 | 3755 |
+| traction | 11174 | 11159 | 15 |
+| powered | 11068 | 7187 | 3881 |
+| decoder | 10839 | 9859 | 980 |
+| functions | 6457 | 2660 | 3797 |
 | setLengthMm | 55 | 55 | 0 |
 
 ### Fehlend / anwendbar nach Artikelgruppe
 
 | Feld | Lokomotiven | Triebwagen | Triebzüge | Personenwagen | Güterwagen | Sonderfahrzeuge | Unbestimmt | Gemischt |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| lengthMm | 170/9249 | 82/485 | 918/1141 | 1619/7265 | 1263/9060 | 32/196 | 16/398 | 833/1105 |
-| runningNumber | 4340/9249 | 275/485 | 995/1141 | 6285/7265 | 8109/9060 | 153/196 | 398/398 | 976/1105 |
-| minRadiusMm | 3581/9249 | 266/485 | 754/1141 | 5462/7265 | 7885/9060 | 124/196 | 390/398 | 847/1105 |
-| eras | 247/9249 | 6/485 | 0/1141 | 152/7275 | 259/9104 | 11/197 | 23/398 | 30/1105 |
-| railwayRefs | 884/9249 | 62/485 | 9/1141 | 499/7275 | 1004/9104 | 9/197 | 59/398 | 97/1105 |
-| traction | 0/9249 | 0/485 | 15/1141 | – | – | 0/19 | – | 0/238 |
-| powered | 2820/9249 | 129/459 | 810/1050 | – | – | 3/31 | – | 119/237 |
-| decoder | 787/9225 | 106/461 | 66/450 | 1/332 | 0/6 | 4/48 | 0/10 | 16/265 |
-| functions | 3266/5437 | 68/197 | 140/245 | 182/293 | 5/6 | 21/39 | 2/10 | 71/188 |
+| lengthMm | 170/9291 | 82/485 | 918/1141 | 1619/7265 | 1263/9018 | 32/196 | 16/398 | 833/1105 |
+| runningNumber | 4345/9291 | 275/485 | 995/1141 | 6285/7265 | 8104/9018 | 153/196 | 398/398 | 976/1105 |
+| minRadiusMm | 3581/9291 | 266/485 | 754/1141 | 5462/7265 | 7885/9018 | 124/196 | 390/398 | 847/1105 |
+| eras | 247/9291 | 6/485 | 0/1141 | 152/7275 | 259/9062 | 11/197 | 23/398 | 30/1105 |
+| railwayRefs | 887/9291 | 62/485 | 9/1141 | 499/7275 | 1001/9062 | 9/197 | 59/398 | 97/1105 |
+| traction | 0/9291 | 0/485 | 15/1141 | – | – | 0/19 | – | 0/238 |
+| powered | 2820/9291 | 129/459 | 810/1050 | – | – | 3/31 | – | 119/237 |
+| decoder | 787/9267 | 106/461 | 66/450 | 1/332 | 0/6 | 4/48 | 0/10 | 16/265 |
+| functions | 3308/5479 | 68/197 | 140/245 | 182/293 | 5/6 | 21/39 | 2/10 | 71/188 |
 | setLengthMm | – | – | – | 0/10 | 0/44 | 0/1 | – | – |
 
 ## Digitalfunktionen
@@ -597,25 +597,25 @@ Gültige Verweise: 18374. Ungültige Verweise: 0. Dublettengruppen: 0.
 
 ## Vorbilder
 
-1318 Baureihen, davon 4 ohne Modell. Potenzielle Dublettengruppen: 0.
+1321 Baureihen, davon 4 ohne Modell. Potenzielle Dublettengruppen: 0.
 
 | Feld | Anwendbar | Vorhanden | Fehlt |
 | --- | --- | --- | --- |
-| aliases | 1318 | 1171 | 147 |
-| axleFormula | 1318 | 1318 | 0 |
-| lengthMm | 1318 | 1060 | 258 |
-| weightTonnes | 1318 | 640 | 678 |
-| vmaxKmh | 1318 | 822 | 496 |
-| builtFrom | 1318 | 1026 | 292 |
-| builtTo | 1318 | 742 | 576 |
-| eras | 1318 | 1293 | 25 |
-| railwayRefs | 1318 | 1295 | 23 |
-| silhouette | 1318 | 1318 | 0 |
-| widthMm | 1318 | 495 | 823 |
-| heightMm | 1318 | 610 | 708 |
+| aliases | 1321 | 1174 | 147 |
+| axleFormula | 1321 | 1321 | 0 |
+| lengthMm | 1321 | 1082 | 239 |
+| weightTonnes | 1321 | 640 | 681 |
+| vmaxKmh | 1321 | 822 | 499 |
+| builtFrom | 1321 | 1027 | 294 |
+| builtTo | 1321 | 742 | 579 |
+| eras | 1321 | 1296 | 25 |
+| railwayRefs | 1321 | 1298 | 23 |
+| silhouette | 1321 | 1321 | 0 |
+| widthMm | 1321 | 495 | 826 |
+| heightMm | 1321 | 612 | 709 |
 | powerKw | 657 | 455 | 202 |
 | traction | 657 | 657 | 0 |
-| src | 1318 | 1318 | 0 |
+| src | 1321 | 1321 | 0 |
 
 ## Prüfhinweise
 
@@ -629,7 +629,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | ch-at-rail:ae-3-6-i | 14 |
 | ch-at-rail:ae-3-6-ii | 2 |
 | ch-at-rail:ae-4-7 | 3 |
-| ch-at-rail:ae-6-6 | 32 |
+| ch-at-rail:ae-6-6 | 33 |
 | ch-at-rail:ae-6-8 | 2 |
 | ch-at-rail:ae-8-14-11801 | 2 |
 | ch-at-rail:ae-8-14-11852 | 2 |
@@ -675,18 +675,18 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | ch-at-rail:rce-2-4 | 8 |
 | ch-at-rail:re-4-4-i | 10 |
 | ch-at-rail:re-4-4-i-2 | 10 |
-| ch-at-rail:re-4-4-ii | 51 |
+| ch-at-rail:re-4-4-ii | 57 |
 | ch-at-rail:re-4-4-ii-1 | 13 |
 | ch-at-rail:re-4-4-ii-swiss-express | 9 |
 | ch-at-rail:re-4-4-iii | 12 |
 | ch-at-rail:re-420-5 | 7 |
 | ch-at-rail:re-421 | 13 |
-| ch-at-rail:re-450 | 1 |
+| ch-at-rail:re-450 | 2 |
 | ch-at-rail:re-460 | 69 |
 | ch-at-rail:re-484 | 20 |
 | ch-at-rail:re-494 | 3 |
 | ch-at-rail:re-6-6 | 42 |
-| ch-at-rail:rh-1010 | 6 |
+| ch-at-rail:rh-1010 | 9 |
 | ch-at-rail:rh-1012 | 3 |
 | ch-at-rail:rh-1016 | 1 |
 | ch-at-rail:rh-1018 | 11 |
@@ -694,7 +694,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | ch-at-rail:rh-1041 | 11 |
 | ch-at-rail:rh-1042 | 6 |
 | ch-at-rail:rh-1042-5 | 15 |
-| ch-at-rail:rh-1043 | 5 |
+| ch-at-rail:rh-1043 | 6 |
 | ch-at-rail:rh-1044 | 37 |
 | ch-at-rail:rh-1046 | 6 |
 | ch-at-rail:rh-1067 | 6 |
@@ -722,9 +722,9 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | ch-at-rail:rhb-abe-4-16 | 16 |
 | ch-at-rail:rhb-abe-4-4-501 | 2 |
 | ch-at-rail:rhb-abe-4-4-i-kurz | 8 |
-| ch-at-rail:rhb-abe-4-4-i-lang | 6 |
+| ch-at-rail:rhb-abe-4-4-i-lang | 9 |
 | ch-at-rail:rhb-abe-4-4-ii | 6 |
-| ch-at-rail:rhb-abe-4-4-iii | 4 |
+| ch-at-rail:rhb-abe-4-4-iii | 6 |
 | ch-at-rail:rhb-abe-8-12 | 6 |
 | ch-at-rail:rhb-g-4-5 | 4 |
 | ch-at-rail:rhb-ge-2-4 | 10 |
@@ -763,40 +763,40 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-01-kurztender | 1 |
 | de-rail:br-01-witte | 22 |
 | de-rail:br-02 | 0 |
-| de-rail:br-03 | 86 |
+| de-rail:br-03 | 89 |
 | de-rail:br-03-10-db | 7 |
 | de-rail:br-03-10-dr | 4 |
 | de-rail:br-03-10-stromlinie | 2 |
-| de-rail:br-05-003 | 5 |
-| de-rail:br-05-stromlinie | 3 |
+| de-rail:br-05-003 | 23 |
+| de-rail:br-05-stromlinie | 15 |
 | de-rail:br-06 | 2 |
 | de-rail:br-06-stromlinie | 2 |
-| de-rail:br-10 | 33 |
+| de-rail:br-10 | 35 |
 | de-rail:br-101 | 93 |
 | de-rail:br-101-met | 7 |
 | de-rail:br-102-1 | 4 |
 | de-rail:br-103 | 45 |
-| de-rail:br-103-222 | 1 |
+| de-rail:br-103-222 | 2 |
 | de-rail:br-103-lang | 23 |
 | de-rail:br-108-dr | 5 |
 | de-rail:br-110 | 44 |
 | de-rail:br-110-3 | 52 |
-| de-rail:br-110-dr | 25 |
+| de-rail:br-110-dr | 32 |
 | de-rail:br-111 | 46 |
 | de-rail:br-111-dr | 8 |
 | de-rail:br-112-0 | 13 |
 | de-rail:br-112-1 | 12 |
-| de-rail:br-112-dr | 16 |
+| de-rail:br-112-dr | 18 |
 | de-rail:br-114-db | 7 |
-| de-rail:br-114-dr | 8 |
-| de-rail:br-119-dr | 17 |
+| de-rail:br-114-dr | 13 |
+| de-rail:br-119-dr | 19 |
 | de-rail:br-120 | 29 |
 | de-rail:br-120-0 | 15 |
 | de-rail:br-120-2 | 4 |
 | de-rail:br-120-dr | 54 |
 | de-rail:br-130 | 4 |
 | de-rail:br-131 | 5 |
-| de-rail:br-132 | 91 |
+| de-rail:br-132 | 97 |
 | de-rail:br-140 | 43 |
 | de-rail:br-141 | 57 |
 | de-rail:br-142 | 8 |
@@ -812,30 +812,30 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-17-0 | 3 |
 | de-rail:br-17-10 | 11 |
 | de-rail:br-18 | 17 |
-| de-rail:br-18-1 | 6 |
-| de-rail:br-18-201 | 48 |
+| de-rail:br-18-1 | 27 |
+| de-rail:br-18-201 | 51 |
 | de-rail:br-18-3 | 10 |
-| de-rail:br-18-314 | 20 |
-| de-rail:br-18-4-hochhaxige | 34 |
+| de-rail:br-18-314 | 26 |
+| de-rail:br-18-4-hochhaxige | 37 |
 | de-rail:br-18-6 | 2 |
 | de-rail:br-181-2 | 18 |
 | de-rail:br-183 | 7 |
-| de-rail:br-185-1 | 56 |
-| de-rail:br-185-2 | 74 |
-| de-rail:br-189 | 61 |
+| de-rail:br-185-1 | 58 |
+| de-rail:br-185-2 | 75 |
+| de-rail:br-189 | 64 |
 | de-rail:br-19-0 | 2 |
-| de-rail:br-193 | 267 |
+| de-rail:br-193 | 304 |
 | de-rail:br-193-ac | 44 |
 | de-rail:br-193-xload | 25 |
 | de-rail:br-203-1 | 2 |
-| de-rail:br-203-sri | 12 |
-| de-rail:br-212 | 71 |
+| de-rail:br-203-sri | 28 |
+| de-rail:br-212 | 73 |
 | de-rail:br-213 | 10 |
-| de-rail:br-215 | 33 |
+| de-rail:br-215 | 34 |
 | de-rail:br-217 | 2 |
 | de-rail:br-217-hutzen | 8 |
 | de-rail:br-217-prototyp | 6 |
-| de-rail:br-218 | 71 |
+| de-rail:br-218 | 72 |
 | de-rail:br-218-1-ohne-hutzen | 3 |
 | de-rail:br-218-2 | 33 |
 | de-rail:br-218-2-frueh | 9 |
@@ -846,7 +846,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-22 | 2 |
 | de-rail:br-221 | 42 |
 | de-rail:br-225 | 7 |
-| de-rail:br-23 | 35 |
+| de-rail:br-23 | 48 |
 | de-rail:br-233 | 6 |
 | de-rail:br-234 | 9 |
 | de-rail:br-24 | 32 |
@@ -854,7 +854,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-245 | 28 |
 | de-rail:br-246 | 6 |
 | de-rail:br-250-dr | 43 |
-| de-rail:br-252 | 8 |
+| de-rail:br-252 | 13 |
 | de-rail:br-35-1 | 7 |
 | de-rail:br-38 | 100 |
 | de-rail:br-38-wannentender | 1 |
@@ -866,13 +866,13 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-41-db-neubaukessel | 13 |
 | de-rail:br-41-reko | 1 |
 | de-rail:br-411 | 8 |
-| de-rail:br-42 | 22 |
+| de-rail:br-42 | 29 |
 | de-rail:br-42-90 | 3 |
 | de-rail:br-420 | 10 |
 | de-rail:br-425 | 6 |
 | de-rail:br-426 | 0 |
 | de-rail:br-43 | 8 |
-| de-rail:br-44 | 17 |
+| de-rail:br-44 | 29 |
 | de-rail:br-44-db | 24 |
 | de-rail:br-44-db-oel | 16 |
 | de-rail:br-44-dr | 15 |
@@ -884,13 +884,13 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-440-3-lang | 2 |
 | de-rail:br-45 | 5 |
 | de-rail:br-462 | 4 |
-| de-rail:br-50 | 130 |
+| de-rail:br-50 | 132 |
 | de-rail:br-50-40 | 31 |
 | de-rail:br-50-kabinentender | 14 |
 | de-rail:br-50-neubautender | 5 |
 | de-rail:br-50-wannentender | 2 |
 | de-rail:br-515 | 13 |
-| de-rail:br-52 | 53 |
+| de-rail:br-52 | 54 |
 | de-rail:br-52-80 | 4 |
 | de-rail:br-52-frostschutz | 2 |
 | de-rail:br-52-gr | 4 |
@@ -899,7 +899,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-54-15 | 8 |
 | de-rail:br-56-2-8 | 11 |
 | de-rail:br-58-30 | 4 |
-| de-rail:br-59 | 24 |
+| de-rail:br-59 | 36 |
 | de-rail:br-601 | 17 |
 | de-rail:br-602 | 7 |
 | de-rail:br-605 | 3 |
@@ -914,15 +914,15 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-716 | 1 |
 | de-rail:br-724 | 0 |
 | de-rail:br-724-003 | 6 |
-| de-rail:br-75-4 | 4 |
-| de-rail:br-78 | 60 |
+| de-rail:br-75-4 | 12 |
+| de-rail:br-78 | 61 |
 | de-rail:br-78-10 | 3 |
 | de-rail:br-80 | 16 |
 | de-rail:br-81 | 6 |
-| de-rail:br-82 | 16 |
+| de-rail:br-82 | 17 |
 | de-rail:br-83-10 | 3 |
 | de-rail:br-84 | 4 |
-| de-rail:br-85 | 12 |
+| de-rail:br-85 | 15 |
 | de-rail:br-86 | 52 |
 | de-rail:br-86-bissel-gebremst | 5 |
 | de-rail:br-86-frueh | 9 |
@@ -932,7 +932,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:br-86-windleitbleche | 3 |
 | de-rail:br-89 | 62 |
 | de-rail:br-89-80 | 2 |
-| de-rail:br-91-3 | 28 |
+| de-rail:br-91-3 | 65 |
 | de-rail:br-92 | 19 |
 | de-rail:br-93-0 | 19 |
 | de-rail:br-94-20 | 1 |
@@ -950,20 +950,20 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:d-xii | 5 |
 | de-rail:deutz-kg-230-b | 11 |
 | de-rail:dhg-500-c | 10 |
-| de-rail:e-04 | 2 |
+| de-rail:e-04 | 32 |
 | de-rail:e-10-12 | 15 |
 | de-rail:e-10-rheingold-1962 | 3 |
 | de-rail:e-11 | 13 |
-| de-rail:e-16 | 18 |
+| de-rail:e-16 | 27 |
 | de-rail:e-17 | 11 |
-| de-rail:e-18 | 34 |
+| de-rail:e-18 | 35 |
 | de-rail:e-19-0 | 9 |
 | de-rail:e-19-1 | 8 |
 | de-rail:e-32 | 15 |
 | de-rail:e-36 | 3 |
 | de-rail:e-410 | 7 |
 | de-rail:e-42 | 7 |
-| de-rail:e-44 | 66 |
+| de-rail:e-44 | 68 |
 | de-rail:e-44-5 | 10 |
 | de-rail:e-52 | 13 |
 | de-rail:e-60 | 3 |
@@ -993,7 +993,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:g-7-1 | 20 |
 | de-rail:g-8-1 | 22 |
 | de-rail:ghe-t1 | 5 |
-| de-rail:gt-2x4-4 | 8 |
+| de-rail:gt-2x4-4 | 38 |
 | de-rail:hf-110-c | 3 |
 | de-rail:ice-1 | 7 |
 | de-rail:ice-2 | 4 |
@@ -1001,7 +1001,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:ice-4 | 12 |
 | de-rail:ice-s | 2 |
 | de-rail:klv-12 | 2 |
-| de-rail:koe-1 | 2 |
+| de-rail:koe-1 | 26 |
 | de-rail:koef-2 | 26 |
 | de-rail:koef-3 | 14 |
 | de-rail:lag-895 | 2 |
@@ -1012,13 +1012,13 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:nwe-99-610 | 10 |
 | de-rail:pr-g-10 | 6 |
 | de-rail:pr-p-6 | 8 |
-| de-rail:pr-s-6 | 5 |
-| de-rail:pr-t-10 | 5 |
-| de-rail:ptl-2-2 | 33 |
+| de-rail:pr-s-6 | 6 |
+| de-rail:pr-t-10 | 6 |
+| de-rail:ptl-2-2 | 41 |
 | de-rail:ptl-2-2-1911 | 1 |
 | de-rail:r-3-3 | 2 |
 | de-rail:r-4-4 | 5 |
-| de-rail:s-2-6 | 14 |
+| de-rail:s-2-6 | 38 |
 | de-rail:saechsische-i-k | 1 |
 | de-rail:saechsische-iv-k | 23 |
 | de-rail:saechsische-vi-k | 9 |
@@ -1036,21 +1036,21 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:tssd-750 | 4 |
 | de-rail:v-100 | 65 |
 | de-rail:v-140-001 | 3 |
-| de-rail:v-160 | 73 |
+| de-rail:v-160 | 76 |
 | de-rail:v-160-lollo | 17 |
 | de-rail:v-180 | 43 |
 | de-rail:v-180-6a | 28 |
-| de-rail:v-200 | 22 |
+| de-rail:v-200 | 23 |
 | de-rail:v-200-vorserie | 8 |
 | de-rail:v-23 | 6 |
 | de-rail:v-240 | 3 |
 | de-rail:v-300 | 3 |
-| de-rail:v-300-starkenberger | 3 |
-| de-rail:v-320 | 5 |
-| de-rail:v-320-wiebe | 2 |
-| de-rail:v-51 | 19 |
+| de-rail:v-300-starkenberger | 5 |
+| de-rail:v-320 | 8 |
+| de-rail:v-320-wiebe | 5 |
+| de-rail:v-51 | 21 |
 | de-rail:v-60 | 140 |
-| de-rail:v-80 | 11 |
+| de-rail:v-80 | 12 |
 | de-rail:v-90 | 76 |
 | de-rail:v-90-291 | 1 |
 | de-rail:voith-gravita-10-bb | 10 |
@@ -1065,33 +1065,34 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | de-rail:vt-92-5 | 1 |
 | de-rail:vt-95 | 21 |
 | de-rail:vt-98 | 37 |
-| de-rail:wr-200-b-14 | 41 |
-| de-rail:wr-360-c14 | 34 |
+| de-rail:wr-200-b-14 | 44 |
+| de-rail:wr-360-c14 | 41 |
 | freight-cars:bierwagen-bay-422 | 3 |
 | freight-cars:csd-ds-k | 4 |
 | freight-cars:dampfschneeschleuder-henschel | 2 |
 | freight-cars:ddm-915 | 11 |
 | freight-cars:ddm-9880 | 4 |
 | freight-cars:dr-rollwagen-rf4 | 7 |
-| freight-cars:ealos-t-058 | 2 |
+| freight-cars:ealos-t-058 | 5 |
 | freight-cars:eanos-052 | 122 |
 | freight-cars:eaos-106 | 106 |
 | freight-cars:eas-066 | 31 |
 | freight-cars:eas-069 | 15 |
 | freight-cars:el-u-061 | 2 |
-| freight-cars:es-025 | 35 |
+| freight-cars:es-025 | 37 |
 | freight-cars:es-045 | 1 |
 | freight-cars:es-050 | 14 |
 | freight-cars:f-z-120 | 18 |
-| freight-cars:faals-150 | 15 |
+| freight-cars:faals-150 | 16 |
 | freight-cars:faals-151 | 2 |
 | freight-cars:faccnpps-48 | 2 |
 | freight-cars:faccns-126 | 19 |
 | freight-cars:facns-133 | 3 |
+| freight-cars:fads-175 | 30 |
 | freight-cars:fakks-127 | 7 |
 | freight-cars:fal-167 | 7 |
 | freight-cars:falns-182 | 2 |
-| freight-cars:falns-183 | 43 |
+| freight-cars:falns-183 | 48 |
 | freight-cars:falns-441v | 9 |
 | freight-cars:falrrs-152 | 2 |
 | freight-cars:fals-176 | 6 |
@@ -1102,9 +1103,10 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:fas-126 | 2 |
 | freight-cars:fc-086 | 20 |
 | freight-cars:fccpps-085 | 3 |
-| freight-cars:fcs-092 | 33 |
+| freight-cars:fcs-092 | 34 |
 | freight-cars:fo-gb-v | 2 |
-| freight-cars:g-kassel | 61 |
+| freight-cars:g-02 | 3 |
+| freight-cars:g-kassel | 67 |
 | freight-cars:gabs-uic | 9 |
 | freight-cars:gbs-252 | 72 |
 | freight-cars:gefluegelwagen-bay-433 | 2 |
@@ -1120,12 +1122,12 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:gmhs-53 | 6 |
 | freight-cars:gmhs-55 | 2 |
 | freight-cars:gmhs-56 | 4 |
-| freight-cars:gms-44 | 3 |
+| freight-cars:gms-44 | 5 |
 | freight-cars:gms-54 | 11 |
-| freight-cars:gos-245 | 7 |
+| freight-cars:gos-245 | 12 |
 | freight-cars:gr-kassel | 16 |
 | freight-cars:gs-210 | 20 |
-| freight-cars:gs-oppeln | 18 |
+| freight-cars:gs-oppeln | 19 |
 | freight-cars:habbiillnss | 6 |
 | freight-cars:habbiins-2739 | 10 |
 | freight-cars:habbillns-351 | 13 |
@@ -1133,19 +1135,19 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:habins-347 | 5 |
 | freight-cars:hbbillns-305 | 48 |
 | freight-cars:hbbins-306 | 5 |
-| freight-cars:hbcs-300 | 2 |
+| freight-cars:hbcs-300 | 5 |
 | freight-cars:hbils-297 | 1 |
 | freight-cars:hbils-sbb | 5 |
 | freight-cars:hbis-299 | 40 |
 | freight-cars:hccrrs-332 | 4 |
 | freight-cars:hes-358 | 1 |
 | freight-cars:himrrs-h27 | 2 |
-| freight-cars:hirrs-tt-325 | 2 |
+| freight-cars:hirrs-tt-325 | 4 |
 | freight-cars:hrz-bay-339 | 2 |
 | freight-cars:ial-dsb | 1 |
 | freight-cars:ibblps-379 | 5 |
 | freight-cars:ibblps-8256 | 3 |
-| freight-cars:ibdlps-383 | 24 |
+| freight-cars:ibdlps-383 | 25 |
 | freight-cars:k-verbandsbauart | 11 |
 | freight-cars:k-wuppertal | 4 |
 | freight-cars:kbs-442 | 42 |
@@ -1167,7 +1169,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:leichtbaukesselwagen-uerdingen | 22 |
 | freight-cars:lgs-580 | 19 |
 | freight-cars:nml-bay-281 | 3 |
-| freight-cars:o-halle | 6 |
+| freight-cars:o-halle | 7 |
 | freight-cars:o-nuernberg | 9 |
 | freight-cars:oebb-ggm-s | 11 |
 | freight-cars:oebb-oom-s | 5 |
@@ -1179,11 +1181,11 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:omm-37 | 5 |
 | freight-cars:omm-39 | 2 |
 | freight-cars:omm-43 | 4 |
-| freight-cars:omm-52 | 4 |
-| freight-cars:omm-linz | 22 |
+| freight-cars:omm-52 | 6 |
+| freight-cars:omm-linz | 65 |
 | freight-cars:ommr-42 | 1 |
 | freight-cars:ommu-klagenfurt | 5 |
-| freight-cars:ommu-villach | 39 |
+| freight-cars:ommu-villach | 58 |
 | freight-cars:oms-sj | 1 |
 | freight-cars:omu-reko | 2 |
 | freight-cars:oot-bay-376 | 4 |
@@ -1235,6 +1237,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:rlmmps-650 | 16 |
 | freight-cars:rlmmps-651 | 2 |
 | freight-cars:rm-stuttgart | 3 |
+| freight-cars:rmms-3960 | 4 |
 | freight-cars:rmms-663 | 7 |
 | freight-cars:rmms-ulm | 8 |
 | freight-cars:rnoos-644 | 6 |
@@ -1248,7 +1251,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:rs-stuttgart | 28 |
 | freight-cars:saadkms-690 | 30 |
 | freight-cars:sahimms-900 | 3 |
-| freight-cars:sammp-705 | 16 |
+| freight-cars:sammp-705 | 17 |
 | freight-cars:samms-709 | 19 |
 | freight-cars:samms-710 | 2 |
 | freight-cars:sbb-db-sputnik | 3 |
@@ -1256,9 +1259,9 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:sdggmrs-738 | 75 |
 | freight-cars:sdggmrs-t2000 | 30 |
 | freight-cars:sdgkms-707 | 23 |
-| freight-cars:sdgmns-743 | 29 |
+| freight-cars:sdgmns-743 | 55 |
 | freight-cars:sdgnss-t5 | 21 |
-| freight-cars:sggmrs-715 | 6 |
+| freight-cars:sggmrs-715 | 8 |
 | freight-cars:sggmrss-90 | 15 |
 | freight-cars:sggrss-733 | 10 |
 | freight-cars:sgmmns-40 | 1 |
@@ -1277,7 +1280,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:ssw-koeln | 11 |
 | freight-cars:ssy-koeln | 41 |
 | freight-cars:tadgs-959 | 17 |
-| freight-cars:tads-958 | 2 |
+| freight-cars:tads-958 | 4 |
 | freight-cars:taems-888 | 3 |
 | freight-cars:taems-889 | 3 |
 | freight-cars:taems-890 | 1 |
@@ -1287,7 +1290,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:tamns-893 | 9 |
 | freight-cars:tanoos-896 | 5 |
 | freight-cars:taoos-894 | 11 |
-| freight-cars:tbis-869 | 3 |
+| freight-cars:tbis-869 | 4 |
 | freight-cars:tbis-870 | 6 |
 | freight-cars:tbis-871 | 3 |
 | freight-cars:tcs-850 | 4 |
@@ -1298,12 +1301,12 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:tehs-50 | 6 |
 | freight-cars:tf-dsb | 1 |
 | freight-cars:tgpps-sbb | 6 |
-| freight-cars:tims-858 | 10 |
+| freight-cars:tims-858 | 11 |
 | freight-cars:tms-851 | 9 |
 | freight-cars:topfwagen-1928 | 15 |
 | freight-cars:uacns-70 | 10 |
 | freight-cars:uacns-82 | 4 |
-| freight-cars:uacs-4511 | 9 |
+| freight-cars:uacs-4511 | 11 |
 | freight-cars:uacs-8090 | 16 |
 | freight-cars:uahs-franco-belge | 18 |
 | freight-cars:uces-9120 | 1 |
@@ -1314,7 +1317,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | freight-cars:verbands-kesselwagen | 13 |
 | freight-cars:vomz-bay-301 | 2 |
 | freight-cars:wtm-matisa | 1 |
-| freight-cars:x-erfurt | 20 |
+| freight-cars:x-erfurt | 24 |
 | freight-cars:z-5 | 6 |
 | freight-cars:zacens-75 | 9 |
 | freight-cars:zags-110 | 26 |
@@ -1329,15 +1332,15 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:ab4ip-s | 4 |
 | passenger-cars:ab4ue-23 | 9 |
 | passenger-cars:ab4ue-28 | 20 |
-| passenger-cars:ab4ue-35 | 4 |
-| passenger-cars:ab4ue-38 | 18 |
+| passenger-cars:ab4ue-35 | 5 |
+| passenger-cars:ab4ue-38 | 23 |
 | passenger-cars:ab4ue-bay-02 | 12 |
 | passenger-cars:ab4yg | 24 |
 | passenger-cars:ab6ue-pr-06 | 1 |
 | passenger-cars:abc4ue-29 | 8 |
-| passenger-cars:abc4ue-35 | 3 |
-| passenger-cars:abc4ue-39 | 23 |
-| passenger-cars:abc4ue-pr-09 | 1 |
+| passenger-cars:abc4ue-35 | 4 |
+| passenger-cars:abc4ue-39 | 29 |
+| passenger-cars:abc4ue-pr-09 | 2 |
 | passenger-cars:abd-cfl | 1 |
 | passenger-cars:abge-modern | 3 |
 | passenger-cars:abm-223 | 6 |
@@ -1354,7 +1357,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:aimz-260 | 13 |
 | passenger-cars:am-201 | 6 |
 | passenger-cars:am-202 | 5 |
-| passenger-cars:am-203 | 19 |
+| passenger-cars:am-203 | 20 |
 | passenger-cars:ame-y | 58 |
 | passenger-cars:ampz-18-91 | 2 |
 | passenger-cars:ampz-19-75 | 1 |
@@ -1374,8 +1377,8 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:b-pr-21 | 1 |
 | passenger-cars:b1-sj | 3 |
 | passenger-cars:b3-pr | 12 |
-| passenger-cars:b3yg | 73 |
-| passenger-cars:b4i-30 | 2 |
+| passenger-cars:b3yg | 74 |
+| passenger-cars:b4i-30 | 3 |
 | passenger-cars:b4ip-s | 19 |
 | passenger-cars:b4ue-22 | 1 |
 | passenger-cars:b4ue-bay-29 | 1 |
@@ -1385,43 +1388,43 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:bb-c-114 | 2 |
 | passenger-cars:bc-21 | 5 |
 | passenger-cars:bc3-pr-03 | 2 |
-| passenger-cars:bc4-pr-04 | 3 |
+| passenger-cars:bc4-pr-04 | 4 |
 | passenger-cars:bc4i-35a | 1 |
-| passenger-cars:bc4i-37 | 4 |
+| passenger-cars:bc4i-37 | 6 |
 | passenger-cars:bc4i-pr-langenschwalbach | 2 |
 | passenger-cars:bc4ue-pr-11 | 1 |
 | passenger-cars:bc4uep-42a | 8 |
 | passenger-cars:bci-28 | 37 |
 | passenger-cars:bcl-bay-09 | 1 |
 | passenger-cars:bcm-241 | 6 |
-| passenger-cars:bcm-243 | 4 |
+| passenger-cars:bcm-243 | 6 |
 | passenger-cars:bcm-50-90-1 | 2 |
 | passenger-cars:bcme-y | 9 |
-| passenger-cars:bd3yg | 22 |
+| passenger-cars:bd3yg | 23 |
 | passenger-cars:bd4ip-s | 5 |
 | passenger-cars:bd4yg | 22 |
 | passenger-cars:bdghws-reko | 3 |
 | passenger-cars:bdms-272 | 8 |
-| passenger-cars:bdms-273 | 13 |
+| passenger-cars:bdms-273 | 14 |
 | passenger-cars:bdmse-y | 19 |
 | passenger-cars:bdmsz-82-70 | 1 |
 | passenger-cars:bdnf-738 | 9 |
 | passenger-cars:bdnrzf-740 | 27 |
-| passenger-cars:bdomsb-274 | 4 |
-| passenger-cars:bdylf-457 | 12 |
+| passenger-cars:bdomsb-274 | 5 |
+| passenger-cars:bdylf-457 | 13 |
 | passenger-cars:bfd-ab4-53 | 1 |
 | passenger-cars:bfd-c2 | 4 |
 | passenger-cars:bge-modern | 3 |
 | passenger-cars:bghw-reko | 23 |
-| passenger-cars:bi-29 | 11 |
+| passenger-cars:bi-29 | 12 |
 | passenger-cars:bi-s | 24 |
 | passenger-cars:bimdz-268 | 10 |
-| passenger-cars:bimdzf-269 | 8 |
+| passenger-cars:bimdzf-269 | 10 |
 | passenger-cars:bimz-259 | 2 |
 | passenger-cars:bimz-264 | 42 |
 | passenger-cars:bimz-546 | 2 |
 | passenger-cars:bm-232 | 17 |
-| passenger-cars:bm-234 | 108 |
+| passenger-cars:bm-234 | 111 |
 | passenger-cars:bme-y | 149 |
 | passenger-cars:bmh-halberstadt | 77 |
 | passenger-cars:bmpz-20-94 | 2 |
@@ -1429,11 +1432,11 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:bmpz-l | 8 |
 | passenger-cars:bmpz-s | 4 |
 | passenger-cars:bmz-21-70 | 2 |
-| passenger-cars:bn-719 | 86 |
+| passenger-cars:bn-719 | 87 |
 | passenger-cars:bnrdzf-480 | 22 |
 | passenger-cars:bnrkz-493 | 1 |
 | passenger-cars:bom-280 | 14 |
-| passenger-cars:bpmbzf-297 | 16 |
+| passenger-cars:bpmbzf-297 | 19 |
 | passenger-cars:bpmz-291 | 84 |
 | passenger-cars:bpostl-bay-01 | 1 |
 | passenger-cars:brbumh-282 | 4 |
@@ -1445,29 +1448,29 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:bvmz-185 | 32 |
 | passenger-cars:bx-794 | 6 |
 | passenger-cars:bxf-796 | 8 |
-| passenger-cars:bybdzf-482 | 6 |
+| passenger-cars:bybdzf-482 | 9 |
 | passenger-cars:bylb-421 | 27 |
 | passenger-cars:bylf-436 | 6 |
 | passenger-cars:c-pr-21 | 5 |
 | passenger-cars:c3-pr | 30 |
 | passenger-cars:c3ue-bay-99 | 2 |
-| passenger-cars:c4-pr-04 | 4 |
-| passenger-cars:c4i-30 | 13 |
+| passenger-cars:c4-pr-04 | 5 |
+| passenger-cars:c4i-30 | 18 |
 | passenger-cars:c4i-35a | 1 |
-| passenger-cars:c4i-36 | 16 |
+| passenger-cars:c4i-36 | 22 |
 | passenger-cars:c4i-43 | 1 |
 | passenger-cars:c4i-pr-langenschwalbach | 8 |
 | passenger-cars:c4itr-pr-langenschwalbach | 2 |
 | passenger-cars:c4ue-23 | 11 |
 | passenger-cars:c4ue-28 | 25 |
-| passenger-cars:c4ue-35 | 7 |
-| passenger-cars:c4ue-38 | 22 |
+| passenger-cars:c4ue-35 | 9 |
+| passenger-cars:c4ue-38 | 25 |
 | passenger-cars:c4ue-bay-29 | 1 |
-| passenger-cars:c4ue-pr-08 | 4 |
+| passenger-cars:c4ue-pr-08 | 5 |
 | passenger-cars:c4uep-42a | 13 |
 | passenger-cars:ccue-bay-08 | 14 |
 | passenger-cars:centoporte | 3 |
-| passenger-cars:ci-28 | 87 |
+| passenger-cars:ci-28 | 90 |
 | passenger-cars:ciwl-pullman-cote-d-azur | 1 |
 | passenger-cars:ciwl-pullman-etoile-du-nord | 1 |
 | passenger-cars:ciwl-teak-f | 6 |
@@ -1481,14 +1484,14 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:corail-b6du | 4 |
 | passenger-cars:corail-b7c7 | 3 |
 | passenger-cars:corail-vtu | 12 |
-| passenger-cars:corail-vu | 8 |
+| passenger-cars:corail-vu | 9 |
 | passenger-cars:crh3c-mittelwagen | 1 |
 | passenger-cars:d-21 | 6 |
 | passenger-cars:dabpza-758 | 5 |
 | passenger-cars:dabpza-785 | 16 |
 | passenger-cars:dabza-756 | 20 |
 | passenger-cars:dapza-687 | 5 |
-| passenger-cars:dbbzfa-761 | 6 |
+| passenger-cars:dbbzfa-761 | 10 |
 | passenger-cars:dbmq-1974 | 11 |
 | passenger-cars:dbmu-1974 | 34 |
 | passenger-cars:dbpbzfa-668 | 6 |
@@ -1513,7 +1516,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:ec-bpm | 13 |
 | passenger-cars:es-85 | 2 |
 | passenger-cars:eurofima-1kl | 60 |
-| passenger-cars:eurofima-2kl | 52 |
+| passenger-cars:eurofima-2kl | 62 |
 | passenger-cars:ew-i-a | 20 |
 | passenger-cars:ew-i-ab | 6 |
 | passenger-cars:ew-i-b | 27 |
@@ -1610,19 +1613,19 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:plan-d-c | 1 |
 | passenger-cars:plan-d-rd | 1 |
 | passenger-cars:plan-w | 1 |
-| passenger-cars:post-mr-a | 7 |
+| passenger-cars:post-mr-a | 9 |
 | passenger-cars:post4ue-22 | 1 |
 | passenger-cars:ppue-bay-06 | 9 |
 | passenger-cars:pw3-pr-11 | 10 |
 | passenger-cars:pw3ue-bay-95 | 3 |
 | passenger-cars:pw4i-31 | 1 |
-| passenger-cars:pw4i-32 | 1 |
+| passenger-cars:pw4i-32 | 4 |
 | passenger-cars:pw4ue-23 | 9 |
 | passenger-cars:pw4ue-28 | 14 |
-| passenger-cars:pw4ue-36 | 8 |
+| passenger-cars:pw4ue-36 | 31 |
 | passenger-cars:pw4ue-pr-04 | 3 |
 | passenger-cars:pw4uek-29 | 1 |
-| passenger-cars:pwi-30 | 21 |
+| passenger-cars:pwi-30 | 31 |
 | passenger-cars:pwpost4i-pr-langenschwalbach | 2 |
 | passenger-cars:pwpost4ue-28 | 7 |
 | passenger-cars:pwpostl-bay-00 | 3 |
@@ -1695,7 +1698,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:sncf-vru | 1 |
 | passenger-cars:spanten-2a | 6 |
 | passenger-cars:spw4ue-28 | 6 |
-| passenger-cars:t2s | 2 |
+| passenger-cars:t2s | 5 |
 | passenger-cars:tgv-duplex-endwagen | 4 |
 | passenger-cars:tgv-duplex-mittelwagen | 14 |
 | passenger-cars:tgv-reseau-endwagen | 7 |
@@ -1713,9 +1716,9 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | passenger-cars:wlabme-y | 63 |
 | passenger-cars:wlabmh-174 | 3 |
 | passenger-cars:wlabmz-72-90 | 1 |
-| passenger-cars:wr4ue-28 | 10 |
-| passenger-cars:wr4ue-35 | 3 |
-| passenger-cars:wr4ue-39 | 20 |
+| passenger-cars:wr4ue-28 | 19 |
+| passenger-cars:wr4ue-35 | 5 |
+| passenger-cars:wr4ue-39 | 26 |
 | passenger-cars:wr6ue | 4 |
 | passenger-cars:wrg-y | 5 |
 | passenger-cars:wrge-reko | 2 |
@@ -1749,7 +1752,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | rail-plus:br-103-0-misch | 1 |
 | rail-plus:br-139 | 20 |
 | rail-plus:br-146-2 | 20 |
-| rail-plus:br-186 | 95 |
+| rail-plus:br-186 | 101 |
 | rail-plus:br-187 | 43 |
 | rail-plus:br-210 | 5 |
 | rail-plus:br-248 | 38 |
@@ -1806,7 +1809,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | rail-plus:es44ac | 20 |
 | rail-plus:es64u2 | 126 |
 | rail-plus:es64u2-3p | 12 |
-| rail-plus:es64u4 | 64 |
+| rail-plus:es64u4 | 66 |
 | rail-plus:est-241-a | 4 |
 | rail-plus:euro9000 | 4 |
 | rail-plus:eurodual | 6 |
@@ -1883,7 +1886,7 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | rail-plus:pkp-su45 | 6 |
 | rail-plus:pkp-su46 | 9 |
 | rail-plus:pkp-tkt48 | 7 |
-| rail-plus:pt-2-3 | 19 |
+| rail-plus:pt-2-3 | 28 |
 | rail-plus:ram-tee | 5 |
 | rail-plus:re-465 | 28 |
 | rail-plus:renfe-252 | 1 |
@@ -1941,5 +1944,5 @@ Keine Schlüsselkonflikte oder fehlenden Quellverweise.
 | rail-plus:usatc-s160 | 3 |
 | rail-plus:usra-light-mikado | 4 |
 | rail-plus:vectron-dc | 18 |
-| rail-plus:vectron-de | 10 |
+| rail-plus:vectron-de | 11 |
 | rail-plus:whitcomb-65-de-19a | 27 |

@@ -6133,3 +6133,53 @@ test("DQ-80: official decoder function tables preserve DQ-DIGITAL, mute, and man
   assert.ok(totalTables >= 2200, `expected >= 2200 tables, got ${totalTables}`);
   assert.ok(totalKeys >= 47000, `expected >= 47000 keys, got ${totalKeys}`);
 });
+
+test("DQ-81: prototype quality sprint (specs, Wikidata, authentic base liveries, BATTERY fix, Twindexx relink)", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    for (const p of read(`prototypes/${fn}.omrail.json`).prototypes) protos.set(p.id, p);
+  }
+  assert.equal(protos.get("de-rail:bba-b-360")?.traction, "BATTERY");
+
+  // 0 electric traction prototypes without pantographs
+  let withWd = 0;
+  for (const p of protos.values()) {
+    if (p.wikidataId) withWd++;
+    if (p.kind !== "CAR" && p.traction === "ELECTRIC") {
+      assert.ok(p.appearance?.pantographs?.length > 0, `${p.id}: electric prototype missing pantographs`);
+    }
+  }
+  assert.ok(withWd >= 1140, `expected >= 1140 prototypes with wikidataId, got ${withWd}`);
+  assert.equal(protos.get("ch-at-rail:re-4-4-ii")?.wikidataId, "Q672390");
+  assert.equal(protos.get("ch-at-rail:re-460")?.wikidataId, "Q690293");
+  assert.equal(protos.get("de-rail:br-103")?.wikidataId, "Q388564");
+  assert.equal(protos.get("de-rail:br-86")?.wikidataId, "Q1155113");
+
+  // Authentic base liveries on top prototypes (none left schematic)
+  for (const [id, expectedLabel] of [
+    ["de-rail:br-185-2", "DB Verkehrsrot"],
+    ["de-rail:e-44", "DRG/DB Flaschengrün"],
+    ["rail-plus:rh-2016", "ÖBB Verkehrsrot (Hercules)"],
+    ["rail-plus:ns-1600", "NS Gelb/Grau"],
+    ["de-rail:br-18-201", "DR 18 201 Grün/Weiß"],
+    ["rail-plus:eurodual", "Stadler EuroDual Silber/Anthrazit"],
+  ] as const) {
+    assert.equal(protos.get(id)?.livery?.label, expectedLabel, id);
+  }
+
+  // Twindexx Vario 3-car links (strict <3%)
+  let twindexxLinks = 0;
+  for (const cid of ["h0-brawa", "h0-brawa-ac", "n-brawa"]) {
+    const cat = read(`vehicles/${cid}.omrail.json`);
+    for (const a of cat.articles) {
+      for (const u of a.units ?? []) {
+        if (u.prototypeRef !== "de-rail:twindexx-vario-3tlg") continue;
+        twindexxLinks++;
+        const dev = Math.abs((u.lengthMm * cat.scaleRatio) / 78760 - 1);
+        assert.ok(dev < 0.03, `${a.id}: dev=${dev.toFixed(4)}`);
+      }
+    }
+  }
+  assert.ok(twindexxLinks >= 17, `expected >= 17 twindexx-vario-3tlg links, got ${twindexxLinks}`);
+});

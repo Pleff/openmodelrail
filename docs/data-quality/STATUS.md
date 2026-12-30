@@ -1,4 +1,6 @@
-# Stand der Datenqualität am 29.12.2026
+# Stand der Datenqualität am 30.12.2026
+
+**[DQ-81](DQ-81.md) abgeschlossen (Vorbild-Qualitätssprint).** Aus `366/366` Wikipedia-`oldid`-Revisionen ergänzt (`DQ-51`/`DQ-52` geschützt): **`+58`** `weightTonnes`, **`+22`** `powerKw`, **`+14`** `heightMm`, **`+12`** `widthMm`, **`+4`** `lengthMm`, **`+1`** `builtFrom` (`9` konflikthafte `lengthMm` sicher übersprungen); `de-rail:bba-b-360` auf `BATTERY` korrigiert (`0` E-Fahrzeuge ohne Stromabnehmer). **`+75` live-verifizierte `wikidataId`s** → **`1.140 / 1.358` (`83,9 %`)**, Triebfahrzeuge **`99,6 %`**. **`45` Top-Triebfahrzeuge** mit authentischen Stamm-Lackierungslabels ausgestattet. **`+17` neue Twindexx-Vario-Links** → **`20.317 / 36.275` verknüpft (`56,0 %`)**, **`24.066` gültige Verweise**.
 
 **[DQ-80](DQ-80.md) abgeschlossen (Funktionstabellen-Ausbau).** **`+2.230` offizielle Decoder-Funktionstabellen** (**`+48.028` Tasten**, inkl. `+1.107` aufgetrennten PIKO-Spalten) aus Hersteller-PDFs über `10` Kataloge eingearbeitet: **Roco H0** (`+1.897`: `h0-roco` `+1.086`, `h0-roco-ac` `+811`), **PIKO** (`+274`: `h0-piko` `+115`, `h0-piko-ac` `+89`, `n-piko` `+32`, `tt-piko` `+21`, `g-piko` `+17`), **Jägerndorfer** (`+59`: `h0` `+28`, `h0-ac` `+27`, `n` `+4`). Bereinigt (`0` Mute-, Duplikat-, `manualUrl`-, Tür-/Licht- oder Sound-/Aktor-Verstöße).
 

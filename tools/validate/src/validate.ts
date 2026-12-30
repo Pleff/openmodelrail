@@ -1233,7 +1233,8 @@ export function checkVehicleCatalog(
   errors: ValidationIssue[],
   knownPrototypeIds?: Set<string>,
   knownRailwayIds?: Set<string>,
-  knownMakerIds?: Set<string>
+  knownMakerIds?: Set<string>,
+  knownPrototypeLengths?: Map<string, number>
 ): Set<string> {
   if (knownMakerIds && typeof doc.makerRef === "string" && !knownMakerIds.has(doc.makerRef)) {
     errors.push({
@@ -1251,6 +1252,7 @@ export function checkVehicleCatalog(
     prototypeRef?: string;
     railwayRefs?: string[];
     setLengthMm?: number;
+    extensions?: Record<string, unknown>;
     units?: Array<{ id?: string; prototypeRef?: string; railwayRefs?: string[]; lengthMm?: number }>;
   }>;
   const ids = new Set<string>();
@@ -1297,12 +1299,17 @@ export function checkVehicleCatalog(
           seenUnitIds.add(u.id);
         }
         if (u.lengthMm === undefined && art.setLengthMm === undefined) {
-          errors.push({
-            file: fileLabel,
-            severity: "error",
-            code: "E_MISSING_LENGTH",
-            message: `${art.id}.units[${i}]: lengthMm is required when article has no setLengthMm`,
-          });
+          const ref = u.prototypeRef ?? art.prototypeRef;
+          const hasProtoLength = Boolean(ref && knownPrototypeLengths?.has(ref));
+          const lengthNotPublished = art.extensions?.lengthNotPublished === true;
+          if (!hasProtoLength && !lengthNotPublished) {
+            errors.push({
+              file: fileLabel,
+              severity: "error",
+              code: "E_MISSING_LENGTH",
+              message: `${art.id}.units[${i}]: lengthMm is required when article has no setLengthMm`,
+            });
+          }
         }
       }
     }
@@ -2875,13 +2882,19 @@ export function validateRepository(repoRoot: string): ValidationSummary {
     checkRailwayCatalog(doc, file, summary.errors, summary.warnings, allRailwayIds);
   }
 
+  const allPrototypeLengths = new Map<string, number>();
   for (const { file, doc } of prototypeDocs) {
     const pids = checkPrototypeCatalog(doc, file, summary.errors, allRailwayIds);
     for (const pid of pids) allPrototypeIds.add(pid);
+    for (const p of (doc.prototypes as Array<{ id?: string; lengthMm?: number }> | undefined) ?? []) {
+      if (p.id && typeof p.lengthMm === "number" && p.lengthMm > 0) {
+        allPrototypeLengths.set(p.id, p.lengthMm);
+      }
+    }
   }
 
   for (const { file, doc } of vehicleDocs) {
-    const vids = checkVehicleCatalog(doc, file, summary.errors, allPrototypeIds, allRailwayIds, allMakerIds);
+    const vids = checkVehicleCatalog(doc, file, summary.errors, allPrototypeIds, allRailwayIds, allMakerIds, allPrototypeLengths);
     for (const vid of vids) allVehicleIds.add(vid);
     const catalogGaugeMm = typeof doc.gaugeMm === "number" ? doc.gaugeMm : undefined;
     for (const art of (doc.articles as Array<{ id: string; gaugeMm?: number; units?: Array<{ id?: string; gaugeMm?: number }> }>)) {

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://openmodelrail.org/schema/v0.1/vehicle-catalog.schema.json",
+  "omrail": "0.1.0",
+  "kind": "vehicle-catalog",
+  "id": "h0-electrotren-ac",
+  "name": "H0 – Electrotren Fahrzeuge für Wechselstrom",
+  "lang": "en",
+  "license": "CC0-1.0",
+  "makerRef": "maker:electrotren",
+  "scale": "H0",
+  "scaleRatio": 87,
+  "gaugeMm": 16.5,
+  "powerSystem": "3L-AC",
+  "note": "Import aus dem Hornby-Gruppe-Gesamtarchiv (Stand 2026-12-29). Nicht-Fahrzeuge sowie Test/Bassett-Lowke/Humbrol wurden ausgeschlossen.",
+  "sources": {
+    "hornby-archiv-2026-12-29": {
+      "type": "MANUFACTURER",
+      "kind": "PRODUCT_PAGE",
+      "title": "H0 – Electrotren Fahrzeuge für Wechselstrom – Hornby-Gruppe Produktseitenarchiv (2026-12-29)",
+      "maker": "Electrotren",
+      "date": "2026-12-29",
+      "url": "https://uk.hornby.com/"
+    }
+  },
+  "articles": [
+    {
+      "id": "h0-electrotren-ac:HE2500A",
+      "article": "HE2500A",
+      "name": "RENFE, diesel railcar 596, \"Regionales R1\" livery, 9-596-006-7, period V",
+      "src": "hornby-archiv-2026-12-29",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://uk.electrotren.com/products/renfe-diesel-railcar-596-regionales-r1-livery-9-596-006-7-period-v-he2500a",
+      "units": [
+        {
+          "kind": "RAILCAR",
+          "traction": "DIESEL",
+          "railwayRefs": [
+            "railway:renfe"
+          ],
+          "eras": [
+            "V"
+          ],
+          "digital": {
+            "decoder": "PREPARED",
+            "interface": "MTC21"
+          }
+        }
+      ],
+      "extensions": {
+        "lengthNotPublished": true
+      }
+    },
+    {
+      "id": "h0-electrotren-ac:HE2501A",
+      "article": "HE2501A",
+      "name": "RENFE, diesel railcar 9-596-003-4, “Media Distancia” livery, ep. VI",
+      "src": "hornby-archiv-2026-12-29",
+      "certainty": "CONFIRMED",
+      "productUrl": "https://uk.electrotren.com/products/renfe-diesel-railcar-9-596-003-4-tamagotchi-media-distancia-livery-ep-vi-he2501a",
+      "units": [
+        {
+          "kind": "RAILCAR",
+          "traction": "DIESEL",
+          "railwayRefs": [
+            "railway:renfe"
+          ],
+          "eras": [
+            "VI"
+          ],
+          "digital": {
+            "decoder": "PREPARED",
+            "interface": "MTC21"
+          }
+        }
+      ],
+      "extensions": {
+        "lengthNotPublished": true
+      }
+    }
+  ]
+}

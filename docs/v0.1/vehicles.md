@@ -103,7 +103,7 @@ Every article uses the unified slim provenance model shared across OpenModelRail
 | `category`, `railwayRefs`, `eras`, `coupler`, `lighting` | — | no | Article-level metadata used when `units` is omitted or shared across units. |
 | `appearance` | `appearanceSpec` | no | Optional article-level parametric 2D/3D body proportions (defined in `common.schema.json`) overriding linked prototype appearance. |
 | `livery` | `livery` | no | Optional article-level color scheme (`body`, `secondary?`, `roof?`, `chassis?`, `wheels?`, `stripe?`, `label?`) overriding the linked prototype livery. |
-| `setLengthMm` | number > 0 | no | Required when `units` is omitted or any unit lacks `lengthMm`; otherwise set when coupled length differs from `sum(units[].lengthMm)`. |
+| `setLengthMm` | number > 0 | no | Required when `units` is omitted or any unit lacks `lengthMm`, unless a linked prototype carries `lengthMm` or `extensions.lengthNotPublished: true` is set; otherwise set when coupled length differs from `sum(units[].lengthMm)`. |
 | `gaugeMm` | number > 0 | no | Optional article-level model track gauge override in mm (for mixed-gauge catalogs). |
 | `fixedConsist` | boolean | no | `true` for operationally indivisible fixed trainsets (`false` when units can be uncoupled and run separately). |
 | `complements` | string[] | no | Article numbers of base trainsets/packs this expansion article complements. |
@@ -129,7 +129,7 @@ Every article uses the unified slim provenance model shared across OpenModelRail
 | `axleFormula` | string | no | Standard UIC wheel arrangement (e.g. `Bo'Bo'`, `2'C1'`, `B'B'`) overriding linked prototype `axleFormula` when set. |
 | `railwayRefs` | globalId[] | no | Model-specific prototype railway operator(s)/administration(s) referencing `railway-catalog` IDs (e.g. `["railway:db"]`, `["railway:mrce", "railway:sbb-cargo"]`), using shared `railwayRefList` from `common.schema.json`. Identical to `prototype-catalog`; overrides linked prototype `railwayRefs` when set. |
 | `eras` | string[] | no | Model-specific NEM 800 era code(s) (e.g. `["III"]`, `["V", "VI"]`), using shared `eraList` from `common.schema.json`. Identical to `prototype-catalog`; overrides linked prototype `eras` when set. |
-| `lengthMm` | number > 0 | conditional | Length over buffers of this single physical unit in mm (may be omitted when `setLengthMm` is given on the parent article). |
+| `lengthMm` | number > 0 | conditional | Length over buffers of this single physical unit in mm (may be omitted when `setLengthMm` is given on the parent article, a linked prototype carries `lengthMm`, or `extensions.lengthNotPublished: true` marks an unpublished manufacturer length). |
 | `gaugeMm` | number > 0 | no | Optional unit-level model track gauge override in mm (overrides article and catalog `gaugeMm`). |
 | `vmaxKmh` | int > 0 | no | Prototype maximum operating speed in km/h (omitted on linked models when identical to the prototype). |
 | `minRadiusMm` | number > 0 | no | Minimum traversable track centerline radius in mm. |

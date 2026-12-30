@@ -6298,3 +6298,175 @@ test("DQ-82: 9 verified European prototypes, Sudexpress classification fixes, an
   assert.ok(total >= 36275, `expected >= 36275 articles, got ${total}`);
   assert.ok(linked >= 20500, `expected >= 20500 linked articles after DQ-82, got ${linked}`);
 });
+
+test("DQ-83: Hornby Group catalogs (11 catalogs, 2,821 articles), 2 makers, 13 railways, and 22 verified prototypes", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const mDoc = read("manufacturers/manufacturers.omrail.json");
+  const makers = new Map<string, any>(mDoc.manufacturers.map((m: any) => [m.id, m]));
+  assert.ok(makers.size >= 63, `manufacturers=${makers.size}`);
+  assert.equal(makers.get("maker:rivarossi")?.parentRef, "maker:hornby");
+  assert.equal(makers.get("maker:rivarossi")?.wikidataId, "Q2005933");
+  assert.equal(makers.get("maker:electrotren")?.parentRef, "maker:hornby");
+  assert.equal(makers.get("maker:electrotren")?.wikidataId, "Q1326186");
+  for (const id of ["maker:hornby", "maker:arnold", "maker:jouef", "maker:lima"]) {
+    assert.ok(makers.get(id)?.domains?.includes("VEHICLES"), `${id}: missing VEHICLES domain`);
+  }
+
+  const rwDoc = read("railways/railways.omrail.json");
+  const rws = new Map<string, any>(rwDoc.railways.map((r: any) => [r.id, r]));
+  assert.ok(rws.size >= 549, `railways=${rws.size}`);
+  for (const id of ["railway:gwr", "railway:lms", "railway:sr", "railway:gbrf", "railway:drs", "railway:trenord", "railway:adif"]) {
+    assert.ok(rws.has(id), `missing ${id}`);
+  }
+  assert.ok(rws.get("railway:db-cargo-uk")?.aliases?.includes("EWS"));
+
+  const protos = new Map<string, any>();
+  const srcUrls = new Map<string, string>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    const doc = read(`prototypes/${fn}.omrail.json`);
+    for (const p of doc.prototypes) {
+      protos.set(p.id, p);
+      if (p.src && doc.sources?.[p.src]?.url) srcUrls.set(p.id, doc.sources[p.src].url);
+    }
+  }
+  assert.ok(protos.size >= 1389, `prototypes=${protos.size}`);
+
+  const newProtos: Array<[string, number, string]> = [
+    ["rail-plus:lner-a4", 21650, "Q938253"],
+    ["rail-plus:lbscr-a1x-terrier", 7938, "Q6457227"],
+    ["rail-plus:gwr-castle", 19863, "Q5514956"],
+    ["rail-plus:br-9f", 20168, "Q4034744"],
+    ["rail-plus:br-class-37", 18745, "Q3306037"],
+    ["rail-plus:br-class-47", 19380, "Q3246420"],
+    ["rail-plus:br-class-50", 20879, "Q4970826"],
+    ["rail-plus:br-class-55-deltic", 21184, "Q796898"],
+    ["rail-plus:br-class-60", 21340, "Q2975723"],
+    ["rail-plus:br-class-91", 19400, "Q1114573"],
+    ["rail-plus:fs-e464", 15930, "Q898467"],
+    ["rail-plus:fs-etr-470", 236600, "Q668075"],
+    ["rail-plus:fs-etr-610", 187400, "Q1023756"],
+    ["rail-plus:renfe-444", 78350, "Q3425403"],
+    ["rail-plus:renfe-440", 80164, "Q788189"],
+    ["rail-plus:renfe-591", 13298, "Q3425418"],
+    ["rail-plus:renfe-309", 9960, "Q2736163"],
+    ["rail-plus:sncf-241-p", 27117, "Q2815194"],
+    ["rail-plus:sncf-bb-36000", 19110, "Q945370"],
+    ["rail-plus:sncf-x-73500", 28900, "Q445916"],
+    ["ch-at-rail:rh-1040", 12920, "Q293631"],
+    ["de-rail:br-627-0", 22500, "Q325311"],
+  ];
+  const newIds = new Set(newProtos.map(([id]) => id));
+  const usage = new Map<string, number>();
+
+  const specs: Array<[string, number, number]> = [
+    ["oo-hornby", 863, 76.2],
+    ["tt-hornby", 171, 120],
+    ["n-arnold", 630, 160],
+    ["tt-arnold", 92, 120],
+    ["h0-rivarossi", 460, 87],
+    ["h0-rivarossi-ac", 15, 87],
+    ["h0-jouef", 263, 87],
+    ["h0-jouef-ac", 1, 87],
+    ["h0-electrotren", 243, 87],
+    ["h0-electrotren-ac", 2, 87],
+    ["h0-lima", 81, 87],
+  ];
+  const byCid = new Map<string, any>();
+  let hornbyLinked = 0;
+  for (const [cid, minCount, ratio] of specs) {
+    const cat = read(`vehicles/${cid}.omrail.json`);
+    byCid.set(cid, cat);
+    assert.match(cat.name, /^(Z|N|TT|H0[efm]?|0[em]?|1|G|S|00|OO) – /, `${cid}: name`);
+    assert.ok(cat.articles.length >= minCount, `${cid}: ${cat.articles.length} < ${minCount}`);
+    for (const a of cat.articles) {
+      assert.doesNotMatch(a.name, /Test Train \d|Steampunk Paint Pack|Acrylic Paint/i, a.id);
+      for (const u of a.units ?? []) {
+        if (!u.prototypeRef) continue;
+        const p = protos.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+        if (u.lengthMm && p.lengthMm) {
+          const dev = Math.abs((u.lengthMm * ratio) / p.lengthMm - 1);
+          assert.ok(dev < 0.03, `${a.id} ${u.lengthMm}mm * ${ratio} vs ${p.id} ${p.lengthMm}mm (dev=${dev.toFixed(4)})`);
+        }
+        for (const r of u.railwayRefs ?? []) {
+          assert.ok(!p.railwayRefs?.length || p.railwayRefs.includes(r), `${a.id} railway ${r} not in ${p.id}`);
+        }
+        for (const e of u.eras ?? []) {
+          assert.ok(!p.eras?.length || p.eras.includes(e), `${a.id} era ${e} not in ${p.id}`);
+        }
+        if (newIds.has(u.prototypeRef)) usage.set(u.prototypeRef, (usage.get(u.prototypeRef) ?? 0) + 1);
+        hornbyLinked++;
+      }
+    }
+  }
+
+  for (const [dcId, acId] of [
+    ["h0-rivarossi", "h0-rivarossi-ac"],
+    ["h0-jouef", "h0-jouef-ac"],
+    ["h0-electrotren", "h0-electrotren-ac"],
+  ] as const) {
+    const dcSet = new Set<string>(byCid.get(dcId).articles.map((a: any) => a.article));
+    const overlap = byCid.get(acId).articles.filter((a: any) => dcSet.has(a.article)).map((a: any) => a.article);
+    assert.deepEqual(overlap, [], `${dcId}/${acId} overlap: ${overlap.join(", ")}`);
+  }
+
+  for (const [id, len, wd] of newProtos) {
+    const p = protos.get(id);
+    assert.ok(p, id);
+    assert.equal(p.lengthMm, len, id);
+    assert.equal(p.wikidataId, wd, id);
+    assert.match(srcUrls.get(id) ?? "", /oldid=\d+/, `${id}: source must use pinned oldid`);
+    assert.ok(p.appearance?.bodyStyle && p.livery?.body && p.silhouette?.bodyPath, id);
+    if (p.traction === "ELECTRIC") {
+      assert.ok(p.appearance?.pantographs?.length > 0, `${id}: electric prototype missing pantographs`);
+    }
+    assert.ok((usage.get(id) ?? 0) >= 1, `${id}: expected >= 1 linked Hornby article`);
+  }
+  assert.ok(hornbyLinked >= 350, `expected >= 350 Hornby Group links, got ${hornbyLinked}`);
+
+  // Option C: E_MISSING_LENGTH relaxed only when linked prototype has lengthMm or extensions.lengthNotPublished === true
+  const baseDoc = {
+    omrail: "0.1.0",
+    kind: "vehicle-catalog",
+    id: "n-optc",
+    name: "N – Test",
+    lang: "en",
+    scale: "N",
+    scaleRatio: 160,
+    sources: { s1: { type: "MANUFACTURER", title: "Test" } },
+  };
+  const protoLens = new Map<string, number>([["rail-plus:fs-e464", 15930]]);
+  const okProto: ValidationIssue[] = [];
+  checkVehicleCatalog(
+    { ...baseDoc, articles: [{ id: "n-optc:1", article: "1", name: "Linked", src: "s1", units: [{ kind: "LOCO", prototypeRef: "rail-plus:fs-e464" }] }] },
+    "optc-proto.omrail.json",
+    okProto,
+    new Set(["rail-plus:fs-e464"]),
+    undefined,
+    undefined,
+    protoLens
+  );
+  assert.equal(okProto.length, 0, JSON.stringify(okProto));
+  const okFlag: ValidationIssue[] = [];
+  checkVehicleCatalog(
+    { ...baseDoc, articles: [{ id: "n-optc:2", article: "2", name: "Unpublished", src: "s1", extensions: { lengthNotPublished: true }, units: [{ kind: "CAR" }] }] },
+    "optc-flag.omrail.json",
+    okFlag,
+    new Set(),
+    undefined,
+    undefined,
+    protoLens
+  );
+  assert.equal(okFlag.length, 0, JSON.stringify(okFlag));
+  const stillErr: ValidationIssue[] = [];
+  checkVehicleCatalog(
+    { ...baseDoc, articles: [{ id: "n-optc:3", article: "3", name: "Missing", src: "s1", units: [{ kind: "CAR" }] }] },
+    "optc-err.omrail.json",
+    stillErr,
+    new Set(),
+    undefined,
+    undefined,
+    protoLens
+  );
+  assert.ok(stillErr.some((e) => e.code === "E_MISSING_LENGTH"));
+});

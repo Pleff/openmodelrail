@@ -6470,3 +6470,106 @@ test("DQ-83: Hornby Group catalogs (11 catalogs, 2,821 articles), 2 makers, 13 r
   );
   assert.ok(stillErr.some((e) => e.code === "E_MISSING_LENGTH"));
 });
+
+test("DQ-84: Hornby Group linking offensive, UK blister-length cleanup, and 20 new UK/EU prototypes", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  const srcUrls = new Map<string, string>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    const doc = read(`prototypes/${fn}.omrail.json`);
+    for (const p of doc.prototypes) {
+      protos.set(p.id, p);
+      if (p.src && doc.sources?.[p.src]?.url) srcUrls.set(p.id, doc.sources[p.src].url);
+    }
+  }
+  assert.ok(protos.size >= 1409, `expected >= 1409 prototypes, got ${protos.size}`);
+
+  const newProtos: Array<[string, number, string]> = [
+    ["rail-plus:lms-coronation", 22498, "Q6459091"],
+    ["rail-plus:lms-princess-royal", 22663, "Q6459129"],
+    ["rail-plus:sr-merchant-navy", 21234, "Q7392898"],
+    ["rail-plus:lms-black-5", 19399, "Q6459158"],
+    ["rail-plus:br-class-08", 8915, "Q12053606"],
+    ["rail-plus:br-class-31", 17297, "Q4970767"],
+    ["rail-plus:br-class-73", 16360, "Q4970846"],
+    ["rail-plus:br-class-87", 17831, "Q3306530"],
+    ["rail-plus:br-class-90", 18745, "Q2401812"],
+    ["rail-plus:br-mk1", 19355, "Q4970953"],
+    ["rail-plus:br-mk2", 19660, "Q3301225"],
+    ["rail-plus:br-mk3", 23000, "Q2271383"],
+    ["rail-plus:br-mk4", 23000, "Q4970934"],
+    ["rail-plus:fs-e652", 17800, "Q577882"],
+    ["rail-plus:fs-aln-668", 22110, "Q948511"],
+    ["rail-plus:fs-d245", 9240, "Q3836081"],
+    ["rail-plus:renfe-443", 107170, "Q732849"],
+    ["rail-plus:renfe-592", 70214, "Q851594"],
+    ["rail-plus:renfe-277", 20567, "Q3425362"],
+    ["rail-plus:cc-21000", 20190, "Q823904"],
+  ];
+  const newIds = new Set(newProtos.map(([id]) => id));
+  const usage = new Map<string, number>();
+
+  const hornbyCids = [
+    "oo-hornby", "tt-hornby", "n-arnold", "tt-arnold",
+    "h0-rivarossi", "h0-rivarossi-ac", "h0-jouef", "h0-jouef-ac",
+    "h0-electrotren", "h0-electrotren-ac", "h0-lima",
+  ];
+  const byId = new Map<string, any>();
+  let hornbyLinked = 0;
+  for (const cid of hornbyCids) {
+    const cat = read(`vehicles/${cid}.omrail.json`);
+    const ratio = cat.scaleRatio as number;
+    for (const a of cat.articles) {
+      byId.set(a.id, a);
+      assert.equal(a.extensions?.shopLengthCm, undefined, `${a.id}: shopLengthCm must not exist`);
+      for (const u of a.units ?? []) {
+        if (!u.prototypeRef) continue;
+        const p = protos.get(u.prototypeRef);
+        assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+        if (u.lengthMm && p.lengthMm) {
+          const dev = Math.abs((u.lengthMm * ratio) / p.lengthMm - 1);
+          assert.ok(dev < 0.03, `${a.id} ${u.lengthMm}mm * ${ratio} vs ${p.id} ${p.lengthMm}mm (dev=${dev.toFixed(4)})`);
+        }
+        for (const r of u.railwayRefs ?? []) {
+          assert.ok(!p.railwayRefs?.length || p.railwayRefs.includes(r), `${a.id} railway ${r} not in ${p.id}`);
+        }
+        for (const e of u.eras ?? []) {
+          assert.ok(!p.eras?.length || p.eras.includes(e), `${a.id} era ${e} not in ${p.id}`);
+        }
+        if (newIds.has(u.prototypeRef)) usage.set(u.prototypeRef, (usage.get(u.prototypeRef) ?? 0) + 1);
+        hornbyLinked++;
+      }
+    }
+  }
+
+  for (const [id, len, wd] of newProtos) {
+    const p = protos.get(id);
+    assert.ok(p, id);
+    assert.equal(p.lengthMm, len, id);
+    assert.equal(p.wikidataId, wd, id);
+    assert.match(srcUrls.get(id) ?? "", /oldid=\d+/, `${id}: source must use pinned oldid`);
+    assert.ok(p.appearance?.bodyStyle && p.livery?.body && p.silhouette?.bodyPath, id);
+    if (p.traction === "ELECTRIC") {
+      assert.ok(p.appearance?.pantographs?.length > 0, `${id}: electric prototype missing pantographs`);
+    }
+    assert.ok((usage.get(id) ?? 0) >= 1, `${id}: expected >= 1 linked article`);
+  }
+
+  // Spot-checks including Class 08 diesel/FGW fix, blister-length removal, UK coaches, EU locos
+  assert.equal(byId.get("oo-hornby:R3899")?.units?.[0]?.traction, "DIESEL");
+  assert.equal(byId.get("oo-hornby:R3899")?.units?.[0]?.prototypeRef, "rail-plus:br-class-08");
+  assert.equal(byId.get("oo-hornby:R3900")?.units?.[0]?.prototypeRef, "rail-plus:br-class-08");
+  assert.equal(byId.get("oo-hornby:R30041TTS")?.units?.[0]?.prototypeRef, "rail-plus:br-class-37");
+  assert.equal(byId.get("oo-hornby:R30041TTS")?.units?.[0]?.lengthMm, undefined);
+  assert.equal(byId.get("tt-hornby:TT3011M")?.units?.[0]?.prototypeRef, "rail-plus:lms-coronation");
+  assert.equal(byId.get("oo-hornby:R4847")?.units?.[0]?.prototypeRef, "rail-plus:br-mk1");
+  assert.equal(byId.get("oo-hornby:R40494")?.units?.[0]?.prototypeRef, "rail-plus:br-mk3");
+  assert.equal(byId.get("h0-rivarossi:HR2701")?.units?.[0]?.prototypeRef, "rail-plus:fs-e652");
+  assert.equal(byId.get("n-arnold:HN2491S")?.units?.[0]?.prototypeRef, "de-rail:br-181-2");
+  assert.equal(byId.get("n-arnold:HN2648S")?.units?.[0]?.prototypeRef, "rail-plus:cc-21000");
+  assert.equal(byId.get("h0-electrotren:E3420D")?.units?.[0]?.prototypeRef, "rail-plus:renfe-592");
+  assert.equal(byId.get("n-arnold:HN6426")?.units?.[0]?.prototypeRef, undefined);
+  assert.equal(byId.get("h0-rivarossi:HR4410")?.units?.[0]?.prototypeRef, undefined);
+
+  assert.ok(hornbyLinked >= 720, `expected >= 720 Hornby Group links after DQ-84, got ${hornbyLinked}`);
+});

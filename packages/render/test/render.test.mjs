@@ -140,6 +140,18 @@ test("resolves narrow-gauge Feldbahn proportions with true length and axle count
   assert.ok(mesh.pos.every((n) => Number.isFinite(n)));
 });
 
+test("renders long multi-car trainset at true scale in scrollable SVG", () => {
+  const prototypes = readJson("data/prototypes/de-rail.omrail.json").prototypes;
+  const ice4 = prototypes.find((p) => p.id === "de-rail:ice-4");
+  assert.ok(ice4, "expected de-rail:ice-4");
+  const visual = resolveVehicleVisual({ prototype: ice4 });
+  const svg = renderVehicleElevationSvg(visual);
+  assert.ok(svg.includes('data-scrollable="true"'));
+  const vbMatch = svg.match(/viewBox="0 0 (\d+) 86"/);
+  assert.ok(vbMatch && Number(vbMatch[1]) >= 3000, `expected wide viewBox, got ${vbMatch?.[1]}`);
+  assert.doesNotMatch(svg, /NaN|undefined|Infinity|(?:width|height|r)="-/);
+});
+
 test("resolves track compatibility between h0-maerklin-c and h0-trix-c", () => {
   const maerklinC = readJson("data/tracks/h0-maerklin-c.omrail.json");
   const trixC = readJson("data/tracks/h0-trix-c.omrail.json");

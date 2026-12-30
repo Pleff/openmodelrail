@@ -884,35 +884,50 @@ function drawBogie(xa: number, xb: number, topY: number, railY: number, chassisC
   ].join("");
 }
 
-function drawPantograph(cx: number, roofY: number, style: "DIAMOND" | "SINGLE_ARM", raised: boolean, width?: "NARROW" | "WIDE"): string {
-  const h = raised ? 12.5 : 4.2;
+function drawPantograph(
+  cx: number,
+  roofY: number,
+  style: "DIAMOND" | "SINGLE_ARM",
+  raised: boolean,
+  width?: "NARROW" | "WIDE",
+  pxPerMm = 0.0115
+): string {
+  const pScale = Math.max(0.55, Math.min(1.05, pxPerMm / 0.0115));
+  const sw = Math.max(0.75, pScale);
+  const h = (raised ? 9.6 : 3.1) * pScale;
+  const insW = 1.6 * pScale;
+  const insH = 1.4 * pScale;
+  const baseY = roofY - insH;
+  const baseHW = 6.2 * pScale;
   const topY = roofY - h;
   const col = "#b91c1c";
   const parts: string[] = [
     // Insulators & base frame
-    `<rect x="${fmt(cx - 8.5)}" y="${fmt(roofY - 1.6)}" width="2.2" height="1.8" fill="#7c2d12"/>`,
-    `<rect x="${fmt(cx + 6.3)}" y="${fmt(roofY - 1.6)}" width="2.2" height="1.8" fill="#7c2d12"/>`,
-    `<line x1="${fmt(cx - 9)}" y1="${fmt(roofY - 1.6)}" x2="${fmt(cx + 9)}" y2="${fmt(roofY - 1.6)}" stroke="${col}" stroke-width="1.2"/>`,
+    `<rect x="${fmt(cx - baseHW + 0.3 * pScale)}" y="${fmt(baseY)}" width="${fmt(insW)}" height="${fmt(insH + 0.2 * pScale)}" fill="#7c2d12"/>`,
+    `<rect x="${fmt(cx + baseHW - insW - 0.3 * pScale)}" y="${fmt(baseY)}" width="${fmt(insW)}" height="${fmt(insH + 0.2 * pScale)}" fill="#7c2d12"/>`,
+    `<line x1="${fmt(cx - baseHW)}" y1="${fmt(baseY)}" x2="${fmt(cx + baseHW)}" y2="${fmt(baseY)}" stroke="${col}" stroke-width="${fmt(1.05 * sw)}"/>`,
   ];
   if (style === "DIAMOND") {
-    const midY = (roofY - 1.6 + topY) / 2;
-    const hw = raised ? 9.5 : 10.5;
+    const midY = (baseY + topY) / 2;
+    const hw = (raised ? 6.8 : 7.6) * pScale;
     parts.push(
-      `<path d="M ${fmt(cx - 5.5)} ${fmt(roofY - 1.6)} L ${fmt(cx - hw)} ${fmt(midY)} L ${fmt(cx - 3.5)} ${fmt(topY)} M ${fmt(cx + 5.5)} ${fmt(roofY - 1.6)} L ${fmt(cx + hw)} ${fmt(midY)} L ${fmt(cx + 3.5)} ${fmt(topY)}" fill="none" stroke="${col}" stroke-width="1.15" stroke-linejoin="round"/>`,
-      `<line x1="${fmt(cx - 4.5)}" y1="${fmt(midY)}" x2="${fmt(cx + 4.5)}" y2="${fmt(midY)}" stroke="${col}" stroke-width="0.7" opacity="0.8"/>`
+      `<path d="M ${fmt(cx - 3.8 * pScale)} ${fmt(baseY)} L ${fmt(cx - hw)} ${fmt(midY)} L ${fmt(cx - 2.4 * pScale)} ${fmt(topY)} M ${fmt(cx + 3.8 * pScale)} ${fmt(baseY)} L ${fmt(cx + hw)} ${fmt(midY)} L ${fmt(cx + 2.4 * pScale)} ${fmt(topY)}" fill="none" stroke="${col}" stroke-width="${fmt(0.95 * sw)}" stroke-linejoin="round"/>`,
+      `<line x1="${fmt(cx - 3.2 * pScale)}" y1="${fmt(midY)}" x2="${fmt(cx + 3.2 * pScale)}" y2="${fmt(midY)}" stroke="${col}" stroke-width="${fmt(0.6 * sw)}" opacity="0.8"/>`
     );
   } else {
-    const midY = (roofY - 1.6 + topY) / 2;
-    const kneeX = cx + (raised ? 9.5 : 11);
+    const midY = (baseY + topY) / 2;
+    const kneeX = cx + (raised ? 6.8 : 7.8) * pScale;
     parts.push(
-      `<path d="M ${fmt(cx - 4.5)} ${fmt(roofY - 1.6)} L ${fmt(kneeX)} ${fmt(midY)} L ${fmt(cx - 1.5)} ${fmt(topY)}" fill="none" stroke="${col}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>`,
-      `<line x1="${fmt(cx + 1)}" y1="${fmt(roofY - 1.6)}" x2="${fmt(kneeX - 1.5)}" y2="${fmt(midY)}" stroke="${col}" stroke-width="0.65" opacity="0.7"/>`
+      `<path d="M ${fmt(cx - 3.2 * pScale)} ${fmt(baseY)} L ${fmt(kneeX)} ${fmt(midY)} L ${fmt(cx - 1.0 * pScale)} ${fmt(topY)}" fill="none" stroke="${col}" stroke-width="${fmt(1.05 * sw)}" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<line x1="${fmt(cx + 0.8 * pScale)}" y1="${fmt(baseY)}" x2="${fmt(kneeX - 1.2 * pScale)}" y2="${fmt(midY)}" stroke="${col}" stroke-width="${fmt(0.55 * sw)}" opacity="0.7"/>`
     );
   }
   // Exaggerate the transverse width difference in side elevation.
-  const half = width === "WIDE" ? 10 : width === "NARROW" ? 7 : 8.5;
+  const half = (width === "WIDE" ? 7.6 : width === "NARROW" ? 5.2 : 6.4) * pScale;
+  const hornDrop = 0.7 * pScale;
+  const hornInset = 1.3 * pScale;
   parts.push(
-    `<path d="M ${fmt(cx - half)} ${fmt(topY + 0.8)} L ${fmt(cx - half + 1.7)} ${fmt(topY)} L ${fmt(cx + half - 1.7)} ${fmt(topY)} L ${fmt(cx + half)} ${fmt(topY + 0.8)}" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round"/>`
+    `<path d="M ${fmt(cx - half)} ${fmt(topY + hornDrop)} L ${fmt(cx - half + hornInset)} ${fmt(topY)} L ${fmt(cx + half - hornInset)} ${fmt(topY)} L ${fmt(cx + half)} ${fmt(topY + hornDrop)}" fill="none" stroke="#334155" stroke-width="${fmt(1.1 * sw)}" stroke-linecap="round"/>`
   );
   return parts.join("");
 }
@@ -957,11 +972,12 @@ function effectiveElevationHeightMm(visual: ResolvedVehicleVisual): number {
   return visual.heightMm;
 }
 
-/** Draws one vehicle without track, centred on x = 140 and standing on ELEVATION_RAIL_Y. */
+/** Draws one vehicle without track, centred on canvasWidth / 2 and standing on ELEVATION_RAIL_Y. */
 function drawVehicleElevation(
   visual: ResolvedVehicleVisual,
   maxBodyW: number,
-  forcedPxPerMm?: number
+  forcedPxPerMm?: number,
+  canvasWidth = 280
 ): VehicleElevation {
   const uid = `omr-ev-${++elevUid}`;
   const glassGrad = `${uid}-g`;
@@ -976,7 +992,7 @@ function drawVehicleElevation(
   const gScale = Math.max(0.42, Math.min(1, (visual.prototypeGaugeMm ?? 1435) / 1435));
   const effectiveH = effectiveElevationHeightMm(visual);
 
-  // Preserve true L:H aspect ratio within viewBox (0 0 280 86) without stretching short vehicles
+  // Preserve true L:H aspect ratio without stretching short vehicles or squashing long trains
   const scaleByW = Number.isFinite(maxBodyW) ? maxBodyW / Math.max(1500, visual.lengthMm) : Infinity;
   const scaleByH = 50 / Math.max(1100, effectiveH);
   const pxPerMm = forcedPxPerMm !== undefined ? forcedPxPerMm : Math.min(scaleByW, scaleByH);
@@ -984,11 +1000,11 @@ function drawVehicleElevation(
     24,
     Number.isFinite(maxBodyW) ? Math.min(maxBodyW, visual.lengthMm * pxPerMm) : visual.lengthMm * pxPerMm
   );
-  const x0 = (280 - bodyW) / 2;
+  const x0 = (canvasWidth - bodyW) / 2;
   const x1 = x0 + bodyW;
   const rawPxH = effectiveH * pxPerMm;
   const pxH =
-    Number.isFinite(maxBodyW) && visual.lengthMm >= 40000 && rawPxH < 24
+    forcedPxPerMm === undefined && Number.isFinite(maxBodyW) && visual.lengthMm >= 40000 && rawPxH < 24
       ? Math.min(34, Math.max(24, rawPxH))
       : Math.min(52, Math.max(12, rawPxH));
   const roofTopY = Math.max(14, railY - pxH);
@@ -1336,7 +1352,7 @@ function drawVehicleElevation(
     // Pantographs (Crocodile)
     const pantos = app.pantographs ?? [];
     pantos.forEach((p, idx) => {
-      parts.push(drawPantograph(mapX(p), cabTopY - 2, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "DIAMOND", idx === pantos.length - 1, app.collectorWidths?.[idx]));
+      parts.push(drawPantograph(mapX(p), cabTopY - 2, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "DIAMOND", idx === pantos.length - 1, app.collectorWidths?.[idx], pxPerMm));
     });
     // Headlamps
     const lampR = Math.max(0.9, Math.min(1.4, gScale * 1.4));
@@ -1569,7 +1585,12 @@ function drawVehicleElevation(
     }
     // Articulation / inter-car gangways
     const joints = visual.joints ?? (app.articulated ? [0.5] : []);
-    const jointW = joints.length >= 5 ? 2.6 : 3.6;
+    const jointW =
+      forcedPxPerMm !== undefined || bodyW > 400
+        ? Math.max(3.0, Math.min(5.0, 480 * pxPerMm))
+        : joints.length >= 5
+          ? 2.6
+          : 3.6;
     for (const pos of joints) {
       parts.push(`<rect data-part="joint" x="${fmt(mapX(pos) - jointW / 2)}" y="${fmt(roofY)}" width="${fmt(jointW)}" height="${fmt(bodyBotY - roofY)}" fill="#252931" stroke="#525762" stroke-width="0.45"/>`);
     }
@@ -1591,7 +1612,7 @@ function drawVehicleElevation(
     // Pantographs (raise rear pantograph for realism on 2-panto locos)
     const pantos = app.pantographs ?? [];
     pantos.forEach((p, idx) => {
-      parts.push(drawPantograph(mapX(p), roofY, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "SINGLE_ARM", idx === pantos.length - 1, app.collectorWidths?.[idx]));
+      parts.push(drawPantograph(mapX(p), roofY, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "SINGLE_ARM", idx === pantos.length - 1, app.collectorWidths?.[idx], pxPerMm));
     });
     // Headlamps, tail lamps, and buffers / Scharfenberg coupler seam
     if (style === "STREAMLINED") {
@@ -1611,10 +1632,25 @@ function drawVehicleElevation(
   return { defs, body: parts.join("\n    "), x0, x1, pxPerMm, bufferOverhang };
 }
 
+const TRAIN_PX_PER_MM = 0.0095;
+const LONG_VEHICLE_THRESHOLD_MM = 29000;
+
 export function renderVehicleElevationSvg(
   visual: ResolvedVehicleVisual,
   opts?: { label?: string; fallbackSilhouette?: PrototypeSilhouette }
 ): string {
+  if (visual.lengthMm > LONG_VEHICLE_THRESHOLD_MM) {
+    const effectiveH = effectiveElevationHeightMm(visual);
+    const trainPxPerMm = Math.min(50 / Math.max(1100, effectiveH), TRAIN_PX_PER_MM);
+    const bodyW = Math.max(24, visual.lengthMm * trainPxPerMm);
+    const svgWidth = Math.ceil(bodyW + 42);
+    const { defs, body, x0, x1 } = drawVehicleElevation(visual, Infinity, trainPxPerMm, svgWidth);
+    return `<svg viewBox="0 0 ${svgWidth} 86" data-scrollable="true" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttr(opts?.label ?? "Vehicle elevation")}" style="width:${Math.round(svgWidth * 1.5)}px;max-width:none;height:auto;display:block;margin:0 auto">
+    ${defs}
+    ${drawTrackBed([[x0, x1]], ELEVATION_RAIL_Y, svgWidth)}
+    ${body}
+  </svg>`;
+  }
   const { defs, body, x0, x1 } = drawVehicleElevation(visual, 238);
   const trackSpan: [number, number] | undefined =
     x0 > 48 ? [Math.max(2, x0 - 46), Math.min(278, x1 + 46)] : undefined;
@@ -1624,8 +1660,6 @@ export function renderVehicleElevationSvg(
     ${body}
   </svg>`;
 }
-
-const TRAIN_PX_PER_MM = 0.0095;
 
 /**
  * Draws several coupled vehicles at one common scale, first vehicle on the left.
@@ -1664,7 +1698,11 @@ export function renderTrainElevationSvg(
     </g>`);
   });
   const width = Math.ceil(x + 12);
-  return `<svg viewBox="0 0 ${width} 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttr(opts?.label ?? "Train elevation")}" style="width:100%;max-height:175px;min-width:${Math.round(width * 0.55)}px;max-width:${Math.max(width, Math.round(width * 1.65))}px">
+  const styleAttr =
+    width > 280
+      ? `width:${Math.round(width * 1.45)}px;max-width:none;height:auto;display:block;margin:0 auto`
+      : `width:100%;max-height:175px;min-width:${Math.round(width * 0.55)}px;max-width:${Math.max(width, Math.round(width * 1.65))}px`;
+  return `<svg viewBox="0 0 ${width} 104"${width > 280 ? ' data-scrollable="true"' : ""} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttr(opts?.label ?? "Train elevation")}" style="${styleAttr}">
     ${defs.join("\n    ")}
     ${drawTrackBed(bodies, railY, width)}
     ${groups.join("\n    ")}

@@ -241,6 +241,10 @@ const DICT: Record<string, { de: string; en: string }> = {
   autoRotate3d: { de: "Auto-Drehung", en: "Auto-rotate" },
   resetView3d: { de: "Reset", en: "Reset" },
   dragHint3d: { de: "Ziehen zum Drehen · Scrollen zum Zoomen", en: "Drag to orbit · Scroll to zoom" },
+  scrollTrainHint: {
+    de: "↔ Horizontal scrollen für volle Zuglänge (maßstäblich)",
+    en: "↔ Scroll horizontally for full train length (true scale)",
+  },
   webglFallback: { de: "WebGL ist in diesem Browser nicht verfügbar.", en: "WebGL is not available in this browser." },
   idealModelLength: { de: "Soll-Modelllänge (Vorbild / Maßstab)", en: "Ideal scaled length (prototype / scale)" },
   prototypeOverrideNote: {

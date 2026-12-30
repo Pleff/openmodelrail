@@ -1126,6 +1126,21 @@ function formatScaleGaugeBadge(
   return parts.join(" · ");
 }
 
+function renderScrollableElevation(vp: HTMLElement, svgHtml: string): void {
+  vp.innerHTML = `<div class="train-scroll">${svgHtml}</div>`;
+  const scrollEl = vp.querySelector<HTMLElement>(".train-scroll");
+  if (!scrollEl) return;
+  requestAnimationFrame(() => {
+    if (!scrollEl.isConnected) return;
+    if (scrollEl.scrollWidth > scrollEl.clientWidth + 4 && !vp.querySelector(".train-scroll-hint")) {
+      const hint = document.createElement("div");
+      hint.className = "train-scroll-hint";
+      hint.textContent = t("scrollTrainHint");
+      vp.appendChild(hint);
+    }
+  });
+}
+
 async function showTrackDetail(catalogId: string, itemId: string): Promise<void> {
   const pane = document.getElementById("track-detail")!;
   const entry = apiIndex.tracks.find((c) => c.id === catalogId);
@@ -2165,7 +2180,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       <span class="pill ${vis.isPrototypeSpecific ? "pill-accent" : ""}">${esc(
         vis.isPrototypeSpecific ? `${t("prototypeProfileBadge")}: ${p?.class ?? ""}` : t("genericProfileBadge")
       )}</span>
-      ${axle ? `<span class="pill pill-mono">${esc(axle)}</span>` : ""}
+      ${axle ? `<span class="pill pill-mono pill-axle" title="${esc(axle)}">${esc(axle)}</span>` : ""}
       <span class="pill"><span class="livery-dot" style="background:${esc(vis.livery.body)}"></span>${esc(vis.livery.label ?? vis.livery.body)}</span>`;
     };
 
@@ -2209,18 +2224,24 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
         });
         activeVehicle3dDestroy = handle.destroy;
       } else if (showTrain) {
-        vp.innerHTML = `<div class="train-scroll">${renderTrainElevationSvg(
-          setParts.map((p) => ({ visual: p.visual, badge: partNumber(p), label: `${partNumber(p)}: ${partName(p)}` })),
-          { label: v.name }
-        )}</div>`;
+        renderScrollableElevation(
+          vp,
+          renderTrainElevationSvg(
+            setParts.map((p) => ({ visual: p.visual, badge: partNumber(p), label: `${partNumber(p)}: ${partName(p)}` })),
+            { label: v.name }
+          )
+        );
         vp.querySelectorAll<SVGGElement>("[data-train-part]").forEach((g) => {
           g.addEventListener("click", () => showPart(Number(g.dataset.trainPart)));
         });
       } else {
-        vp.innerHTML = renderVehicleElevationSvg(shownVisual, {
-          label: shownProto ? `${shownProto.class} — ${v.name}` : v.name,
-          fallbackSilhouette: shownProto?.silhouette,
-        });
+        renderScrollableElevation(
+          vp,
+          renderVehicleElevationSvg(shownVisual, {
+            label: shownProto ? `${shownProto.class} — ${v.name}` : v.name,
+            fallbackSilhouette: shownProto?.silhouette,
+          })
+        );
       }
     };
     const showPart = (index: number | null) => {
@@ -4352,7 +4373,7 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
             <span class="pill pill-mono pill-accent">1:1 · ${esc(visual.prototypeGaugeMm)} mm</span>
             ${p.lengthMm !== undefined ? `<span class="pill pill-mono">LüP ${esc((p.lengthMm / 1000).toFixed(2).replace(".", getLang() === "de" ? "," : "."))} m</span>` : ""}
             <span class="pill pill-accent">${esc(t("prototypeProfileBadge"))}: ${esc(p.class)}</span>
-            <span class="pill pill-mono">${esc(p.axleFormula)}</span>
+            <span class="pill pill-mono pill-axle" title="${esc(p.axleFormula)}">${esc(p.axleFormula)}</span>
             <span class="pill"><span class="livery-dot" style="background:${esc(visual.livery.body)}"></span>${esc(visual.livery.label ?? visual.livery.body)}</span>
           </div>
           <div class="view-toggle" role="group" aria-label="2D / 3D">
@@ -4443,10 +4464,13 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
         });
         activeVehicle3dDestroy = handle.destroy;
       } else {
-        vp.innerHTML = renderVehicleElevationSvg(visual, {
-          label: `${p.class} — ${p.name}`,
-          fallbackSilhouette: p.silhouette,
-        });
+        renderScrollableElevation(
+          vp,
+          renderVehicleElevationSvg(visual, {
+            label: `${p.class} — ${p.name}`,
+            fallbackSilhouette: p.silhouette,
+          })
+        );
       }
     };
     mountPreview();

@@ -1492,3 +1492,68 @@ test("DQ-VISUAL-03: narrow-gauge & short-vehicle proportions in 2D and 3D", () =
   }
   assert.ok(checkedSets > 2000);
 });
+
+test("DQ-VISUAL-04: long multi-car trainsets render scrollable true-scale 2D elevations with sleek pantographs", () => {
+  const prototypes = new Map(catalogs("prototypes").flatMap((c) => c.prototypes).map((p) => [p.id, p]));
+  const vehicleCatalogs = catalogs("vehicles");
+
+  for (const [id, minViewBoxW] of [
+    ["de-rail:ice-4", 3000],
+    ["de-rail:br-408", 1800],
+    ["rail-plus:stadler-kiss-6", 1350],
+  ] as const) {
+    const proto = prototypes.get(id);
+    assert.ok(proto, id);
+    const vis = resolveVehicleVisual({ prototype: proto });
+    const svg = renderVehicleElevationSvg(vis);
+    assert.ok(svg.includes('data-scrollable="true"'), `${id} should be scrollable`);
+    const vbMatch = svg.match(/viewBox="0 0 (\d+) 86"/);
+    assert.ok(vbMatch && Number(vbMatch[1]) >= minViewBoxW, `${id} viewBox width ${vbMatch?.[1]} < ${minViewBoxW}`);
+    assert.doesNotMatch(svg, /NaN|undefined|Infinity|(?:width|height|r)="-/, id);
+    // Verify pantographs stay sleek above roof (height < 11 px in viewBox units)
+    const pantoSpans = [...svg.matchAll(/stroke="#b91c1c"[^>]*\/>/g)];
+    assert.ok(pantoSpans.length >= 2, `${id} should render pantographs`);
+    const baseYs = [...svg.matchAll(/x1="[\d.]+" y1="([\d.]+)" x2="[\d.]+" y2="\1" stroke="#b91c1c"/g)].map((m) => Number(m[1]));
+    const panTopYs = [...svg.matchAll(/stroke="#334155" stroke-width="[\d.]+" stroke-linecap="round"\/>/g)];
+    assert.ok(baseYs.length >= 1 && panTopYs.length >= 1, id);
+    const panYMatches = [...svg.matchAll(/L [\d.]+ ([\d.]+) L [\d.]+ \1 L [\d.]+ [\d.]+" fill="none" stroke="#334155"/g)].map((m) => Number(m[1]));
+    for (let i = 0; i < Math.min(baseYs.length, panYMatches.length); i++) {
+      const rise = baseYs[i] - panYMatches[i];
+      assert.ok(rise > 0 && rise < 11, `${id} pantograph rise ${rise} should be between 0 and 11`);
+    }
+  }
+
+  // Standard single vehicles stay compact without data-scrollable
+  const br101 = prototypes.get("de-rail:br-101");
+  assert.ok(br101, "de-rail:br-101");
+  const br101Svg = renderVehicleElevationSvg(resolveVehicleVisual({ prototype: br101 }));
+  assert.ok(!br101Svg.includes('data-scrollable="true"'), "BR 101 should not be scrollable");
+  assert.ok(br101Svg.includes('viewBox="0 0 280 86"'), "BR 101 keeps compact 280x86 viewBox");
+  const br101BaseYs = [...br101Svg.matchAll(/x1="[\d.]+" y1="([\d.]+)" x2="[\d.]+" y2="\1" stroke="#b91c1c"/g)].map((m) => Number(m[1]));
+  const br101PanYs = [...br101Svg.matchAll(/L [\d.]+ ([\d.]+) L [\d.]+ \1 L [\d.]+ [\d.]+" fill="none" stroke="#334155"/g)].map((m) => Number(m[1]));
+  assert.ok(br101BaseYs.length >= 1 && br101PanYs.length >= 1);
+  for (let i = 0; i < Math.min(br101BaseYs.length, br101PanYs.length); i++) {
+    const rise = br101BaseYs[i] - br101PanYs[i];
+    assert.ok(rise > 0 && rise < 11, `BR 101 pantograph rise ${rise} should be between 0 and 11`);
+  }
+
+  const h0f = vehicleCatalogs.find((c) => c.id === "h0f-busch");
+  const gmeinder = h0f.articles.find((a: { id: string }) => a.id === "h0f-busch:12116");
+  const gSvg = renderVehicleElevationSvg(
+    resolveVehicleVisual({ unit: gmeinder.units[0], article: gmeinder, scale: h0f.scale, scaleRatio: h0f.scaleRatio, gaugeMm: h0f.gaugeMm })
+  );
+  assert.ok(!gSvg.includes('data-scrollable="true"'), "Gmeinder 15/18 should not be scrollable");
+  assert.ok(gSvg.includes('viewBox="0 0 280 86"'));
+
+  // All 79 long prototypes (> 29 m) render clean scrollable SVGs
+  let longCount = 0;
+  for (const p of prototypes.values()) {
+    if ((p.lengthMm ?? 0) > 29000) {
+      const svg = renderVehicleElevationSvg(resolveVehicleVisual({ prototype: p }));
+      assert.ok(svg.includes('data-scrollable="true"'), `${p.id} (${p.lengthMm} mm) should be scrollable`);
+      assert.doesNotMatch(svg, /NaN|undefined|Infinity|(?:width|height|r)="-/, p.id);
+      longCount++;
+    }
+  }
+  assert.ok(longCount >= 75, `expected >= 75 long prototypes, got ${longCount}`);
+});

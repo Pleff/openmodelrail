@@ -343,42 +343,49 @@ function addPantograph3D(
   zRoof: number,
   style: "DIAMOND" | "SINGLE_ARM",
   raised: boolean,
-  width?: "NARROW" | "WIDE"
+  width?: "NARROW" | "WIDE",
+  gScale = 1
 ): void {
-  const h = raised ? 1.15 : 0.34;
+  const pScale = Math.max(0.72, gScale);
+  const h = (raised ? 0.95 : 0.28) * pScale;
+  const insX = 0.48 * pScale;
+  const insY = 0.42 * pScale;
+  const baseZ = zRoof + 0.1 * pScale;
   // Porcelain insulators
-  for (const dx of [-0.55, 0.55]) {
-    for (const y of [-0.5, 0.5]) {
-      m.lathe("z", [x + dx, y, 0], [[zRoof - 0.12, 0.08], [zRoof + 0.1, 0.06]], MAT.insul, 8, null, MAT.insul, 0.4);
+  for (const dx of [-insX, insX]) {
+    for (const y of [-insY, insY]) {
+      m.lathe("z", [x + dx, y, 0], [[zRoof - 0.1 * pScale, 0.068 * pScale], [baseZ - 0.02 * pScale, 0.052 * pScale]], MAT.insul, 8, null, MAT.insul, 0.4);
     }
   }
   // Base frame
-  for (const y of [-0.5, 0.5]) m.rod([x - 0.62, y, zRoof + 0.12], [x + 0.62, y, zRoof + 0.12], 0.032, MAT.red, 0.45);
-  for (const dx of [-0.55, 0.55]) m.rod([x + dx, -0.5, zRoof + 0.12], [x + dx, 0.5, zRoof + 0.12], 0.032, MAT.red, 0.45);
+  for (const y of [-insY, insY]) m.rod([x - 0.54 * pScale, y, baseZ], [x + 0.54 * pScale, y, baseZ], 0.026 * pScale, MAT.red, 0.45);
+  for (const dx of [-insX, insX]) m.rod([x + dx, -insY, baseZ], [x + dx, insY, baseZ], 0.026 * pScale, MAT.red, 0.45);
 
   if (style === "DIAMOND") {
-    const midZ = zRoof + 0.14 + h * 0.5;
-    const dxMid = raised ? 0.78 : 0.85;
-    for (const y of [-0.4, 0.4]) {
-      m.rod([x - 0.42, y, zRoof + 0.14], [x - dxMid, y * 0.7, midZ], 0.026, MAT.red, 0.45);
-      m.rod([x + 0.42, y, zRoof + 0.14], [x + dxMid, y * 0.7, midZ], 0.026, MAT.red, 0.45);
-      m.rod([x - dxMid, y * 0.7, midZ], [x - 0.15, y * 0.65, zRoof + 0.14 + h], 0.024, MAT.red, 0.45);
-      m.rod([x + dxMid, y * 0.7, midZ], [x + 0.15, y * 0.65, zRoof + 0.14 + h], 0.024, MAT.red, 0.45);
+    const midZ = baseZ + 0.02 * pScale + h * 0.5;
+    const dxMid = (raised ? 0.72 : 0.8) * pScale;
+    const ay = 0.34 * pScale;
+    for (const y of [-ay, ay]) {
+      m.rod([x - 0.36 * pScale, y, baseZ + 0.02 * pScale], [x - dxMid, y * 0.7, midZ], 0.022 * pScale, MAT.red, 0.45);
+      m.rod([x + 0.36 * pScale, y, baseZ + 0.02 * pScale], [x + dxMid, y * 0.7, midZ], 0.022 * pScale, MAT.red, 0.45);
+      m.rod([x - dxMid, y * 0.7, midZ], [x - 0.12 * pScale, y * 0.65, baseZ + 0.02 * pScale + h], 0.02 * pScale, MAT.red, 0.45);
+      m.rod([x + dxMid, y * 0.7, midZ], [x + 0.12 * pScale, y * 0.65, baseZ + 0.02 * pScale + h], 0.02 * pScale, MAT.red, 0.45);
     }
-    m.rod([x - dxMid, -0.28, midZ], [x - dxMid, 0.28, midZ], 0.024, MAT.red, 0.45);
-    m.rod([x + dxMid, -0.28, midZ], [x + dxMid, 0.28, midZ], 0.024, MAT.red, 0.45);
+    m.rod([x - dxMid, -0.24 * pScale, midZ], [x - dxMid, 0.24 * pScale, midZ], 0.02 * pScale, MAT.red, 0.45);
+    m.rod([x + dxMid, -0.24 * pScale, midZ], [x + dxMid, 0.24 * pScale, midZ], 0.02 * pScale, MAT.red, 0.45);
   } else {
-    const midZ = zRoof + 0.14 + h * 0.5;
-    const kneeX = x + (raised ? 0.88 : 1.05);
-    for (const y of [-0.36, 0.36]) {
-      m.rod([x - 0.45, y, zRoof + 0.14], [kneeX, y * 0.55, midZ], 0.03, MAT.red, 0.45);
-      m.rod([kneeX, y * 0.55, midZ], [x - 0.1, y * 0.7, zRoof + 0.14 + h], 0.026, MAT.red, 0.45);
+    const midZ = baseZ + 0.02 * pScale + h * 0.5;
+    const kneeX = x + (raised ? 0.72 : 0.85) * pScale;
+    const ay = 0.31 * pScale;
+    for (const y of [-ay, ay]) {
+      m.rod([x - 0.38 * pScale, y, baseZ + 0.02 * pScale], [kneeX, y * 0.55, midZ], 0.025 * pScale, MAT.red, 0.45);
+      m.rod([kneeX, y * 0.55, midZ], [x - 0.08 * pScale, y * 0.7, baseZ + 0.02 * pScale + h], 0.022 * pScale, MAT.red, 0.45);
     }
-    m.rod([kneeX, -0.2, midZ], [kneeX, 0.2, midZ], 0.025, MAT.red, 0.45);
+    m.rod([kneeX, -0.17 * pScale, midZ], [kneeX, 0.17 * pScale, midZ], 0.02 * pScale, MAT.red, 0.45);
   }
-  const half = width === "WIDE" ? 0.975 : width === "NARROW" ? 0.725 : 0.82;
-  for (const dx of [-0.14, 0.14]) {
-    m.rod([x + dx, -half, zRoof + 0.16 + h], [x + dx, half, zRoof + 0.16 + h], 0.026, MAT.steel, 0.85);
+  const half = (width === "WIDE" ? 0.92 : width === "NARROW" ? 0.68 : 0.78) * pScale;
+  for (const dx of [-0.12 * pScale, 0.12 * pScale]) {
+    m.rod([x + dx, -half, baseZ + 0.04 * pScale + h], [x + dx, half, baseZ + 0.04 * pScale + h], 0.022 * pScale, MAT.steel, 0.85);
   }
 }
 
@@ -716,7 +723,7 @@ export function buildVehicleMesh(
       }
     }
     const pantos = app.pantographs ?? [];
-    pantos.forEach((p, idx) => addPantograph3D(m, mapX(p), hCab + cabRoofRise, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "DIAMOND", idx === pantos.length - 1, app.collectorWidths?.[idx]));
+    pantos.forEach((p, idx) => addPantograph3D(m, mapX(p), hCab + cabRoofRise, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "DIAMOND", idx === pantos.length - 1, app.collectorWidths?.[idx], gScale));
     const lampY = Math.min(0.82, hw * 0.58);
     const lampR = 0.14 * gScale;
     for (const s of [-1, 1]) {
@@ -915,7 +922,7 @@ export function buildVehicleMesh(
     // Pantographs (raise rear pantograph on 2-panto locos)
     const pantos = app.pantographs ?? [];
     pantos.forEach((p, idx) => {
-      addPantograph3D(m, mapX(p), zTop + rise, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "SINGLE_ARM", idx === pantos.length - 1, app.collectorWidths?.[idx]);
+      addPantograph3D(m, mapX(p), zTop + rise, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "SINGLE_ARM", idx === pantos.length - 1, app.collectorWidths?.[idx], gScale);
     });
     if (style !== "STREAMLINED") {
       addBuffers(m, xBody, hw, chassis, Math.min(1.05 * gScale, zBot - 0.03 * gScale), bufferLen, isNarrow, gScale);
@@ -1134,21 +1141,22 @@ export function mountVehicle3D(
   gl.clearColor(0.933, 0.949, 0.969, 1.0); // #eef2f7 studio backdrop
 
   // A train is shown from the side and standing still, far enough away that both ends are in view.
-  const defaultYaw = isTrain ? 1.35 : 0.62;
+  const isLongView = isTrain || length >= 45;
+  const defaultYaw = isTrain ? 1.35 : isLongView ? 1.15 : 0.62;
   const halfWidthPerDist = Math.tan((19 * Math.PI) / 180) * (Math.max(100, canvas.clientWidth) / Math.max(100, canvas.clientHeight));
   const trainPad = Math.max(0.9, Math.min(2, length * 0.22));
   const trainDist = (length / 2 + trainPad) * (Math.sin(defaultYaw) / halfWidthPerDist + Math.cos(defaultYaw));
   const defaultDist = isTrain
     ? Math.max(4.8, trainDist, height * 2.3)
     : Math.max(4.0, Math.max(length * 1.05, height * 2.3, width * 2.6));
-  const minDist = Math.max(2.0, defaultDist * 0.32);
+  const minDist = Math.max(2.0, Math.min(defaultDist * 0.32, height * 3.5));
   const targetZ = Math.max(0.45, height * 0.45);
-  const defaultPitch = isTrain ? 0.2 : 0.28;
+  const defaultPitch = isLongView ? 0.2 : 0.28;
   const maxDist = defaultDist * 2.4;
   let yaw = defaultYaw;
   let pitch = defaultPitch;
   let dist = defaultDist;
-  let autoRotate = !isTrain;
+  let autoRotate = !isLongView;
   let dragging = false;
   let lastX = 0, lastY = 0;
   let rafId = 0;

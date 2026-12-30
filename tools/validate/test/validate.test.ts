@@ -6183,3 +6183,118 @@ test("DQ-81: prototype quality sprint (specs, Wikidata, authentic base liveries,
   }
   assert.ok(twindexxLinks >= 17, `expected >= 17 twindexx-vario-3tlg links, got ${twindexxLinks}`);
 });
+
+test("DQ-82: 9 verified European prototypes, Sudexpress classification fixes, and conservative link wave", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  const sourceUrls = new Map<string, string>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    const doc = read(`prototypes/${fn}.omrail.json`);
+    for (const p of doc.prototypes) {
+      protos.set(p.id, p);
+      if (p.src && doc.sources?.[p.src]?.url) sourceUrls.set(p.id, doc.sources[p.src].url);
+    }
+  }
+  assert.ok(protos.size >= 1367, `expected >= 1367 prototypes, got ${protos.size}`);
+
+  const newProtos: Array<[string, number, string]> = [
+    ["de-rail:br-423", 67400, "Q256736"],
+    ["de-rail:br-704", 23400, "Q1151836"],
+    ["ch-at-rail:rh-4010", 149120, "Q293688"],
+    ["ch-at-rail:kkstb-170", 17428, "Q288770"],
+    ["ch-at-rail:re-4-4-iv", 15800, "Q444985"],
+    ["rail-plus:stadler-kiss-3", 79840, "Q672992"],
+    ["rail-plus:stadler-kiss-6", 150000, "Q3722002"],
+    ["rail-plus:flirt-1-3", 58166, "Q668935"],
+    ["rail-plus:flirt-1-4", 74266, "Q668935"],
+  ];
+  const newIds = new Set(newProtos.map(([id]) => id));
+  const usage = new Map<string, number>();
+  const byId = new Map<string, any>();
+  let linked = 0;
+  let total = 0;
+
+  for (const file of fs.readdirSync(path.join(REPO_ROOT, "data", "vehicles")).filter((f) => f.endsWith(".omrail.json"))) {
+    const cat = read(`vehicles/${file}`);
+    const ratio = cat.scaleRatio as number;
+    for (const a of cat.articles) {
+      total++;
+      byId.set(a.id, a);
+      const refs = new Set<string>();
+      if (a.prototypeRef) refs.add(a.prototypeRef);
+      for (const u of a.units ?? []) {
+        if (!u.prototypeRef) continue;
+        refs.add(u.prototypeRef);
+        if (newIds.has(u.prototypeRef)) {
+          const p = protos.get(u.prototypeRef);
+          assert.ok(p, `${a.id} unknown ${u.prototypeRef}`);
+          if (u.lengthMm && p.lengthMm) {
+            const dev = Math.abs((u.lengthMm * ratio) / p.lengthMm - 1);
+            assert.ok(dev < 0.03, `${a.id} ${u.lengthMm}mm * ${ratio} vs ${p.id} ${p.lengthMm}mm (dev=${dev.toFixed(4)})`);
+          }
+          for (const r of u.railwayRefs ?? []) {
+            assert.ok(!p.railwayRefs?.length || p.railwayRefs.includes(r), `${a.id} railway ${r} not in ${p.id}`);
+          }
+          for (const e of u.eras ?? []) {
+            assert.ok(!p.eras?.length || p.eras.includes(e), `${a.id} era ${e} not in ${p.id}`);
+          }
+        }
+      }
+      if (refs.size > 0) linked++;
+      for (const r of refs) usage.set(r, (usage.get(r) ?? 0) + 1);
+    }
+  }
+
+  for (const [id, len, wd] of newProtos) {
+    const p = protos.get(id);
+    assert.ok(p, id);
+    assert.equal(p.lengthMm, len, id);
+    assert.equal(p.wikidataId, wd, id);
+    assert.match(sourceUrls.get(id) ?? "", /oldid=\d+/, `${id}: source must use pinned oldid`);
+    assert.ok(p.appearance?.bodyStyle && p.livery?.body && p.silhouette?.bodyPath, id);
+    if (p.traction === "ELECTRIC") {
+      assert.ok(p.appearance?.pantographs?.length > 0, `${id}: electric prototype missing pantographs`);
+    }
+    assert.ok((usage.get(id) ?? 0) >= 1, `${id}: expected >= 1 linked article`);
+  }
+
+  // Sudexpress classification fixes
+  const sud = read("vehicles/h0-sudexpress.omrail.json");
+  for (const a of sud.articles) {
+    if (/(?:CP Sgs|CP Lyv|CP Kbs)/.test(a.name) && a.units?.length === 1 && a.units[0].lengthMm === 162) {
+      assert.equal(a.units[0].kind, "CAR", a.id);
+      assert.equal(a.units[0].traction, "NONE", a.id);
+    }
+  }
+  assert.equal(byId.get("h0-sudexpress:146417DC")?.units?.[0]?.traction, "DIESEL");
+  assert.equal(byId.get("h0-sudexpress:MB-SE1")?.units?.[0]?.traction, "DIESEL");
+  assert.equal(byId.get("h0-sudexpress:MB-SE1-S")?.units?.[0]?.traction, "DIESEL");
+  assert.equal(byId.get("h0-sudexpress:NMJE89902")?.units?.[0]?.traction, "DIESEL");
+  assert.equal(byId.get("h0-sudexpress:NMJE89902")?.units?.[0]?.prototypeRef, "rail-plus:euro4000");
+
+  // Spot-checks across new and existing prototypes
+  const checks: Array<[string, string]> = [
+    ["h0-jaegerndorfer:27010", "de-rail:br-193"],
+    ["h0-roco:72994", "de-rail:wr-360-c14"],
+    ["h0-roco:72120", "ch-at-rail:sb-109"],
+    ["h0-roco:63183", "rail-plus:br-650"],
+    ["h0-roco-ac:79255", "ch-at-rail:re-4-4-ii"],
+    ["h0-maerklin:47802", "freight-cars:sggrss-733"],
+    ["h0-roco:63934", "de-rail:v-200-vorserie"],
+    ["h0-liliput:L133240", "de-rail:br-704"],
+    ["h0-liliput:L133860", "rail-plus:stadler-kiss-3"],
+    ["h0-liliput:L133862", "rail-plus:flirt-1-3"],
+    ["h0-liliput:L133863", "rail-plus:flirt-1-4"],
+    ["h0-liliput:L133864", "rail-plus:stadler-kiss-6"],
+    ["h0-roco:63052", "de-rail:br-423"],
+    ["h0-roco-ac:69043", "ch-at-rail:rh-4010"],
+    ["h0-piko:50803", "ch-at-rail:kkstb-170"],
+    ["h0-maerklin:37301", "ch-at-rail:re-4-4-iv"],
+  ];
+  for (const [aid, expectedRef] of checks) {
+    assert.equal(byId.get(aid)?.units?.[0]?.prototypeRef, expectedRef, aid);
+  }
+
+  assert.ok(total >= 36275, `expected >= 36275 articles, got ${total}`);
+  assert.ok(linked >= 20500, `expected >= 20500 linked articles after DQ-82, got ${linked}`);
+});

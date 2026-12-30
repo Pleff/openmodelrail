@@ -79,9 +79,12 @@ const NOSE_REFERENCE_MM = 27000;
 export function resolveVehicleSet<P extends SetPrototype>(
   article: SetArticleInput,
   scaleRatio: number | undefined,
-  lookupPrototype: (id: string) => P | undefined
+  lookupPrototype: (id: string) => P | undefined,
+  opts?: { scale?: string; gaugeMm?: number }
 ): VehicleSetPart<P>[] {
   const ratio = scaleRatio ?? 160;
+  const scale = opts?.scale;
+  const gaugeMm = opts?.gaugeMm;
   // A railcar set often names its trainset prototype on the motor car only.
   const refs = new Set((article.units ?? []).flatMap((u) => u.prototypeRef ?? []));
   const [soleRef] = refs;
@@ -102,7 +105,7 @@ export function resolveVehicleSet<P extends SetPrototype>(
   const open = documented.filter((l) => l === undefined).length;
   if (setLength && open > 0) {
     const share = (setLength - sum(documented.map((l) => l ?? 0))) / open;
-    if (share >= 4000 && share <= 45000) {
+    if (share >= 1500 && share <= 45000) {
       units = units.map((u, i) => (documented[i] === undefined ? { ...u, lengthMm: share / ratio } : u));
     }
   }
@@ -114,7 +117,7 @@ export function resolveVehicleSet<P extends SetPrototype>(
     const prototype = protoOf(u);
     const nominal = u.lengthMm
       ? u.lengthMm * ratio
-      : resolveVehicleVisual({ prototype, unit: u, article, scaleRatio }).lengthMm;
+      : resolveVehicleVisual({ prototype, unit: u, article, scale, scaleRatio, gaugeMm }).lengthMm;
     const run = runs.at(-1);
     if (run && prototype && ref === lastRef) {
       run.count++;
@@ -159,7 +162,7 @@ export function resolveVehicleSet<P extends SetPrototype>(
     for (let b = 0; b < bodies; b++) {
       const firstUnit = run.first + b * unitsPerBody;
       const unit = units[firstUnit];
-      let visual = resolveVehicleVisual({ prototype: run.prototype, unit, article, scaleRatio });
+      let visual = resolveVehicleVisual({ prototype: run.prototype, unit, article, scale, scaleRatio, gaugeMm });
       let ownLength = visual.lengthMm;
       const sections = axleSections(run.prototype);
       const otherCarCount = sections > 1 && sections !== unitsPerBody && Boolean(runLength);
@@ -171,7 +174,9 @@ export function resolveVehicleSet<P extends SetPrototype>(
           ...resolveVehicleVisual({
             unit: { kind: "CAR", category: "PASSENGER", lengthMm: ownLength / ratio },
             article: { name: article.name },
+            scale,
             scaleRatio,
+            gaugeMm,
           }),
           livery: visual.livery,
         };
@@ -189,7 +194,7 @@ export function resolveVehicleSet<P extends SetPrototype>(
         };
       }
       parts.push({
-        visual: { ...visual, lengthMm: Math.max(4000, Math.round(ownLength)) },
+        visual: { ...visual, lengthMm: Math.max(1500, Math.round(ownLength)) },
         firstUnit,
         lastUnit: firstUnit + unitsPerBody - 1,
         prototype: run.prototype,

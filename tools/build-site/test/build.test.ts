@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { resolveVehicleVisual } from "../../../portal/src/vehicle-appearance.js";
+import { resolvePrototypeGaugeMm, resolveVehicleVisual } from "../../../portal/src/vehicle-appearance.js";
 import { renderTrackSvg, renderTrainElevationSvg, renderVehicleElevationSvg } from "../../../portal/src/svg.js";
 import { renderSignalSvg } from "../../../portal/src/signal-svg.js";
 import {
@@ -1396,4 +1396,99 @@ test("permalinks round-trip all entity types, slashes, aliases, and invalid hash
   assert.equal(parsePermalinkHash(""), null);
   assert.equal(parsePermalinkHash("#"), null);
   assert.equal(parsePermalinkHash("#unknown/foo"), null);
+});
+
+test("DQ-VISUAL-03: narrow-gauge & short-vehicle proportions in 2D and 3D", () => {
+  const vehicleCatalogs = catalogs("vehicles");
+  const byCat = new Map(vehicleCatalogs.map((c) => [c.id, c]));
+  const prototypes = new Map(catalogs("prototypes").flatMap((c) => c.prototypes).map((p) => [p.id, p]));
+
+  // NEM 010 / NMRA prototype gauge mapping (including OO at 16.5 mm -> 1435 mm)
+  assert.equal(resolvePrototypeGaugeMm({ scale: "H0", scaleRatio: 87, gaugeMm: 6.5 }), 600);
+  assert.equal(resolvePrototypeGaugeMm({ scale: "H0", scaleRatio: 87, gaugeMm: 9 }), 750);
+  assert.equal(resolvePrototypeGaugeMm({ scale: "H0", scaleRatio: 87, gaugeMm: 12 }), 1000);
+  assert.equal(resolvePrototypeGaugeMm({ scale: "G", scaleRatio: 22.5, gaugeMm: 45 }), 1000);
+  assert.equal(resolvePrototypeGaugeMm({ scale: "OO", scaleRatio: 76.2, gaugeMm: 16.5 }), 1435);
+
+  for (const [catId, expectedProtoGauge] of [
+    ["oo-hornby", 1435],
+    ["h0m-bemo", 1000],
+    ["h0e-bemo", 750],
+    ["g-lgb", 1000],
+    ["h0f-busch", 600],
+  ] as const) {
+    const c = byCat.get(catId);
+    assert.ok(c, catId);
+    const a = c.articles[0];
+    const vis = resolveVehicleVisual({
+      unit: a.units?.[0],
+      article: a,
+      scale: c.scale,
+      scaleRatio: c.scaleRatio,
+      gaugeMm: c.gaugeMm,
+    });
+    assert.equal(vis.prototypeGaugeMm, expectedProtoGauge, catId);
+  }
+
+  // h0f-busch:12116 — Gmeinder 15/18 (35 mm in 1:87 = 3045 mm, axleFormula "B", 600 mm gauge)
+  const h0f = byCat.get("h0f-busch");
+  const gmeinder = h0f.articles.find((a: { id: string }) => a.id === "h0f-busch:12116");
+  assert.ok(gmeinder, "h0f-busch:12116");
+  const gVis = resolveVehicleVisual({
+    unit: gmeinder.units[0],
+    article: gmeinder,
+    scale: h0f.scale,
+    scaleRatio: h0f.scaleRatio,
+    gaugeMm: h0f.gaugeMm,
+  });
+  assert.equal(gVis.prototypeGaugeMm, 600);
+  assert.equal(gVis.lengthMm, 3045);
+  assert.ok(gVis.widthMm < 1600, `widthMm=${gVis.widthMm}`);
+  assert.ok(gVis.heightMm < 2600, `heightMm=${gVis.heightMm}`);
+  assert.equal(gVis.appearance.bodyStyle, "SHUNTER");
+  assert.equal(gVis.appearance.wheels?.length, 2);
+
+  const gSvg = renderVehicleElevationSvg(gVis);
+  assert.doesNotMatch(gSvg, /NaN|undefined|Infinity|(?:width|height|r)="-/);
+  const { mesh: gMesh } = buildVehicleMesh(gVis);
+  let maxAbsY = 0;
+  for (let i = 1; i < gMesh.pos.length; i += 3) {
+    maxAbsY = Math.max(maxAbsY, Math.abs(gMesh.pos[i]));
+  }
+  assert.ok(maxAbsY < 0.9, `expected narrow-gauge 3D max|y| < 0.9, got ${maxAbsY}`);
+  assert.ok(gMesh.pos.every(Number.isFinite));
+
+  // h0f-busch:12218 — 2-wagon Feldbahn flatcar set (29 mm each = 2523 mm, 600 mm gauge)
+  const flatSet = h0f.articles.find((a: { id: string }) => a.id === "h0f-busch:12218");
+  assert.ok(flatSet, "h0f-busch:12218");
+  const parts = resolveVehicleSet(flatSet, h0f.scaleRatio, (id) => prototypes.get(id), {
+    scale: h0f.scale,
+    gaugeMm: h0f.gaugeMm,
+  });
+  assert.equal(parts.length, 2);
+  for (const part of parts) {
+    assert.equal(part.visual.lengthMm, 2523);
+    assert.equal(part.visual.prototypeGaugeMm, 600);
+  }
+  const trainSvg = renderTrainElevationSvg(parts.map((p, i) => ({ visual: p.visual, badge: String(i + 1) })));
+  const vbMatch = trainSvg.match(/viewBox="0 0 (\d+) 104"/);
+  assert.ok(vbMatch && Number(vbMatch[1]) >= 180, `expected train viewBox width >= 180, got ${vbMatch?.[1]}`);
+  assert.doesNotMatch(trainSvg, /NaN|undefined|Infinity|(?:width|height|r)="-/);
+  const trainMesh = buildTrainMesh(parts.map((p) => p.visual));
+  assert.ok(trainMesh.mesh.pos.every(Number.isFinite));
+
+  // Verify every set across all 63 vehicle catalogs renders cleanly with gauge/scale context
+  let checkedSets = 0;
+  for (const c of vehicleCatalogs) {
+    for (const a of c.articles.filter((x: any) => (x.units?.length ?? 0) > 1)) {
+      const setParts = resolveVehicleSet(a, c.scaleRatio, (id) => prototypes.get(id), {
+        scale: c.scale,
+        gaugeMm: c.gaugeMm,
+      });
+      const svg = renderTrainElevationSvg(setParts.map((p, i) => ({ visual: p.visual, badge: String(i + 1) })));
+      assert.doesNotMatch(svg, /NaN|undefined|Infinity|(?:width|height|r)="-/, a.id);
+      checkedSets++;
+    }
+  }
+  assert.ok(checkedSets > 2000);
 });

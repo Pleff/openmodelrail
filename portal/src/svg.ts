@@ -796,16 +796,25 @@ function fmt(n: number): string {
   return Number.isFinite(n) ? n.toFixed(1) : "0.0";
 }
 
-function drawTrackBed(bodies: Array<[number, number]>, railY: number, width = 280): string {
+function drawTrackBed(
+  bodies: Array<[number, number]>,
+  railY: number,
+  width = 280,
+  span?: [number, number]
+): string {
+  const xStart = span ? Math.max(2, span[0]) : 2;
+  const xEnd = span ? Math.min(width - 2, span[1]) : width - 2;
+  const spanW = Math.max(20, xEnd - xStart);
   const sleepers: string[] = [];
-  for (let x = 8; x <= width - 8; x += 9) {
-    sleepers.push(`<rect x="${x}" y="${railY + 2}" width="4" height="3" rx="0.5" fill="#6b5e51" opacity="0.75"/>`);
+  for (let x = xStart + 6; x <= xEnd - 6; x += 9) {
+    sleepers.push(`<rect x="${fmt(x)}" y="${railY + 2}" width="4" height="3" rx="0.5" fill="#6b5e51" opacity="0.75"/>`);
   }
+  const slopeInset = Math.min(8, spanW * 0.08);
   return [
-    `<polygon points="2,${railY + 10} 10,${railY + 2.5} ${width - 10},${railY + 2.5} ${width - 2},${railY + 10}" fill="#cbd5e1" opacity="0.65"/>`,
+    `<polygon points="${fmt(xStart)},${railY + 10} ${fmt(xStart + slopeInset)},${railY + 2.5} ${fmt(xEnd - slopeInset)},${railY + 2.5} ${fmt(xEnd)},${railY + 10}" fill="#cbd5e1" opacity="0.65"/>`,
     sleepers.join(""),
-    `<rect x="2" y="${railY}" width="${width - 4}" height="2.4" rx="0.6" fill="#475569"/>`,
-    `<line x1="2" y1="${railY + 0.4}" x2="${width - 2}" y2="${railY + 0.4}" stroke="#cbd5e1" stroke-width="0.7"/>`,
+    `<rect x="${fmt(xStart)}" y="${railY}" width="${fmt(spanW)}" height="2.4" rx="0.6" fill="#475569"/>`,
+    `<line x1="${fmt(xStart)}" y1="${railY + 0.4}" x2="${fmt(xEnd)}" y2="${railY + 0.4}" stroke="#cbd5e1" stroke-width="0.7"/>`,
     ...bodies.map(
       ([x0, x1]) =>
         `<ellipse cx="${fmt((x0 + x1) / 2)}" cy="${railY + 0.6}" rx="${fmt((x1 - x0) * 0.48)}" ry="1.8" fill="#0f172a" opacity="0.2"/>`
@@ -813,17 +822,23 @@ function drawTrackBed(bodies: Array<[number, number]>, railY: number, width = 28
   ].join("");
 }
 
-function drawBuffers(x0: number, x1: number, beamY: number, chassisColor: string): string {
+function drawBuffers(x0: number, x1: number, beamY: number, chassisColor: string, bufLen = 5.2): string {
+  const bl = Math.max(2.0, bufLen);
+  const shankH = Math.max(1.4, Math.min(2.4, bl * 0.46));
+  const plateW = Math.max(1.2, Math.min(1.8, bl * 0.35));
+  const plateH = Math.max(3.6, Math.min(5.8, bl * 1.12));
+  const beamW = Math.max(2.0, Math.min(3.5, bl * 0.67));
+  const beamH = Math.max(3.8, Math.min(6.8, bl * 1.3));
   return [
     // Left buffer & hook
-    `<rect x="${fmt(x0 - 5.2)}" y="${fmt(beamY - 1.2)}" width="5.2" height="2.4" fill="#334155"/>`,
-    `<rect x="${fmt(x0 - 6.6)}" y="${fmt(beamY - 2.9)}" width="1.8" height="5.8" rx="0.5" fill="#64748b" stroke="#1e293b" stroke-width="0.4"/>`,
+    `<rect x="${fmt(x0 - bl)}" y="${fmt(beamY - shankH / 2)}" width="${fmt(bl)}" height="${fmt(shankH)}" fill="#334155"/>`,
+    `<rect x="${fmt(x0 - bl - plateW * 0.78)}" y="${fmt(beamY - plateH / 2)}" width="${fmt(plateW)}" height="${fmt(plateH)}" rx="0.5" fill="#64748b" stroke="#1e293b" stroke-width="0.4"/>`,
     // Right buffer & hook
-    `<rect x="${fmt(x1)}" y="${fmt(beamY - 1.2)}" width="5.2" height="2.4" fill="#334155"/>`,
-    `<rect x="${fmt(x1 + 4.8)}" y="${fmt(beamY - 2.9)}" width="1.8" height="5.8" rx="0.5" fill="#64748b" stroke="#1e293b" stroke-width="0.4"/>`,
+    `<rect x="${fmt(x1)}" y="${fmt(beamY - shankH / 2)}" width="${fmt(bl)}" height="${fmt(shankH)}" fill="#334155"/>`,
+    `<rect x="${fmt(x1 + bl - plateW * 0.22)}" y="${fmt(beamY - plateH / 2)}" width="${fmt(plateW)}" height="${fmt(plateH)}" rx="0.5" fill="#64748b" stroke="#1e293b" stroke-width="0.4"/>`,
     // Buffer beams
-    `<rect x="${fmt(x0)}" y="${fmt(beamY - 3.2)}" width="3.5" height="6.8" rx="0.5" fill="${chassisColor}"/>`,
-    `<rect x="${fmt(x1 - 3.5)}" y="${fmt(beamY - 3.2)}" width="3.5" height="6.8" rx="0.5" fill="${chassisColor}"/>`,
+    `<rect x="${fmt(x0)}" y="${fmt(beamY - beamH * 0.47)}" width="${fmt(beamW)}" height="${fmt(beamH)}" rx="0.5" fill="${chassisColor}"/>`,
+    `<rect x="${fmt(x1 - beamW)}" y="${fmt(beamY - beamH * 0.47)}" width="${fmt(beamW)}" height="${fmt(beamH)}" rx="0.5" fill="${chassisColor}"/>`,
   ].join("");
 }
 
@@ -929,10 +944,25 @@ interface VehicleElevation {
   x0: number;
   x1: number;
   pxPerMm: number;
+  bufferOverhang: number;
+}
+
+function effectiveElevationHeightMm(visual: ResolvedVehicleVisual): number {
+  const gScale = Math.max(0.42, Math.min(1, (visual.prototypeGaugeMm ?? 1435) / 1435));
+  if (visual.appearance.bodyStyle === "FREIGHT" && visual.freightSubtype === "FLAT") {
+    const deckMm = Math.round(1150 * gScale);
+    const stakeMm = Math.round(1100 * gScale);
+    return Math.max(visual.heightMm, deckMm + stakeMm);
+  }
+  return visual.heightMm;
 }
 
 /** Draws one vehicle without track, centred on x = 140 and standing on ELEVATION_RAIL_Y. */
-function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): VehicleElevation {
+function drawVehicleElevation(
+  visual: ResolvedVehicleVisual,
+  maxBodyW: number,
+  forcedPxPerMm?: number
+): VehicleElevation {
   const uid = `omr-ev-${++elevUid}`;
   const glassGrad = `${uid}-g`;
   const boilerGrad = `${uid}-b`;
@@ -943,23 +973,45 @@ function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): 
   const app = visual.appearance;
   const liv = visual.livery;
   const railY = ELEVATION_RAIL_Y;
+  const gScale = Math.max(0.42, Math.min(1, (visual.prototypeGaugeMm ?? 1435) / 1435));
+  const effectiveH = effectiveElevationHeightMm(visual);
 
-  // Map real-world length/height into viewBox (0 0 280 86) with realistic aspect clamping
-  const targetH = Math.min(54, Math.max(26, visual.heightMm * 0.0112));
-  const rawW = (visual.lengthMm / Math.max(1800, visual.heightMm)) * targetH;
-  const bodyW = Math.min(maxBodyW, Math.max(115, rawW));
+  // Preserve true L:H aspect ratio within viewBox (0 0 280 86) without stretching short vehicles
+  const scaleByW = Number.isFinite(maxBodyW) ? maxBodyW / Math.max(1500, visual.lengthMm) : Infinity;
+  const scaleByH = 50 / Math.max(1100, effectiveH);
+  const pxPerMm = forcedPxPerMm !== undefined ? forcedPxPerMm : Math.min(scaleByW, scaleByH);
+  const bodyW = Math.max(
+    24,
+    Number.isFinite(maxBodyW) ? Math.min(maxBodyW, visual.lengthMm * pxPerMm) : visual.lengthMm * pxPerMm
+  );
   const x0 = (280 - bodyW) / 2;
   const x1 = x0 + bodyW;
-  const pxPerMm = bodyW / Math.max(1000, visual.lengthMm);
-  const minPxH = Number.isFinite(maxBodyW) && visual.lengthMm >= 40000 ? 36 : 30;
-  const pxH = Math.min(52, Math.max(minPxH, visual.heightMm * pxPerMm));
-  const roofTopY = Math.max(16, railY - pxH);
-  const deckY = railY - Math.max(9.5, Math.min(12.5, pxH * 0.23));
+  const rawPxH = effectiveH * pxPerMm;
+  const pxH =
+    Number.isFinite(maxBodyW) && visual.lengthMm >= 40000 && rawPxH < 24
+      ? Math.min(34, Math.max(24, rawPxH))
+      : Math.min(52, Math.max(12, rawPxH));
+  const roofTopY = Math.max(14, railY - pxH);
 
   const mapX = (pos01: number): number => x0 + pos01 * bodyW;
-  const wheelsCount = (app.wheels ?? []).length;
-  const minWheelR = wheelsCount >= 24 ? 1.8 : wheelsCount >= 12 ? 2.2 : 3.6;
+  const wheels: AppearanceWheel[] = app.wheels ?? [];
+  const wheelsCount = wheels.length;
+  const minWheelR = wheelsCount >= 24 ? 1.6 : wheelsCount >= 12 ? 2.0 : 2.2;
   const wheelRad = (dMm: number): number => Math.max(minWheelR, Math.min(11.5, (dMm / 2) * pxPerMm));
+  const maxWR = wheels.length ? Math.max(...wheels.map((w) => wheelRad(w.diameterMm))) : 4;
+  const deckY =
+    app.bodyStyle === "FREIGHT" && visual.freightSubtype === "FLAT"
+      ? railY - Math.max(maxWR * 2 + 1.5, Math.min(pxH * 0.56, 1150 * gScale * pxPerMm))
+      : (() => {
+          const baseDeckMm = (app.bodyStyle === "FREIGHT" ? 1150 : app.bodyStyle === "COACH" ? 1080 : 1220) * gScale;
+          const deckPx = Math.max(
+            Math.min(11, maxWR * 2 + 0.8),
+            Math.min(pxH * 0.34, Math.max(6, baseDeckMm * pxPerMm))
+          );
+          return railY - deckPx;
+        })();
+  const bufLen = Math.max(2.4, Math.min(5.8, 520 * gScale * pxPerMm));
+  const bufferOverhang = bufLen + 1.2;
 
   const defs = `<defs>
     <linearGradient id="${glassGrad}" x1="0" y1="0" x2="1" y2="1">
@@ -986,7 +1038,6 @@ function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): 
   </defs>`;
 
   const parts: string[] = [];
-  const wheels: AppearanceWheel[] = app.wheels ?? [];
 
   if (app.bodyStyle === "STEAM_TENDER" || app.bodyStyle === "STEAM_TANK") {
     const isTank = app.bodyStyle === "STEAM_TANK";
@@ -1181,56 +1232,81 @@ function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): 
     }
     // Warm headlamp
     parts.push(`<circle cx="${fmt(x0 + 3.5)}" cy="${fmt(frameY - 3.6)}" r="1.7" fill="#fef08a" stroke="#1e293b" stroke-width="0.4"/>`);
-    parts.push(drawBuffers(x0, x1, frameY + 2.2, liv.chassis));
+    parts.push(drawBuffers(x0, x1, frameY + 2.2, liv.chassis, bufLen));
   } else if (app.bodyStyle === "CENTER_CAB" || app.bodyStyle === "SHUNTER" || app.bodyStyle === "CROCODILE") {
     const frameY = deckY + 0.5;
     const isShunter = app.bodyStyle === "SHUNTER";
     const isCroc = app.bodyStyle === "CROCODILE";
-    const cabX0 = app.cabLayout ? mapX(0.06) : isShunter ? mapX(0.62) : isCroc ? mapX(0.30) : mapX(0.35);
-    const cabX1 = app.cabLayout ? mapX(0.21) : isShunter ? x1 - 3 : isCroc ? mapX(0.70) : mapX(0.57);
+    const endInset = Math.min(3, bodyW * 0.04);
+    const cabX0 = app.cabLayout
+      ? mapX(0.06)
+      : isShunter
+        ? mapX(visual.lengthMm < 6000 ? 0.56 : 0.62)
+        : isCroc
+          ? mapX(0.30)
+          : mapX(0.35);
+    const cabX1 = app.cabLayout ? mapX(0.21) : isShunter ? x1 - endInset : isCroc ? mapX(0.70) : mapX(0.57);
     const cabTopY = roofTopY + 1;
-    const hoodTopY = isCroc ? cabTopY + 15 : isShunter ? cabTopY + 12 : cabTopY + 11.5;
+    const hoodTopY = cabTopY + Math.max(4, (frameY - cabTopY) * (isCroc ? 0.50 : isShunter ? 0.44 : 0.40));
+    const frameH = Math.max(2.6, Math.min(5.8, (railY - frameY) * 0.52));
 
     // Frame
-    parts.push(`<rect x="${fmt(x0)}" y="${fmt(frameY)}" width="${fmt(bodyW)}" height="5.8" rx="0.8" fill="${liv.chassis}" stroke="#0f172a" stroke-width="0.45"/>`);
+    parts.push(`<rect x="${fmt(x0)}" y="${fmt(frameY)}" width="${fmt(bodyW)}" height="${fmt(frameH)}" rx="0.8" fill="${liv.chassis}" stroke="#0f172a" stroke-width="0.45"/>`);
     // Hoods
+    const hoodH = Math.max(1, frameY - hoodTopY);
+    const frontHoodW = cabX0 - (x0 + endInset);
+    const rearHoodW = x1 - endInset - cabX1;
     if (isCroc) {
       parts.push(`<polygon points="${fmt(x0 + 1)},${fmt(frameY)} ${fmt(x0 + 2)},${fmt(hoodTopY + 4)} ${fmt(cabX0)},${fmt(hoodTopY)} ${fmt(cabX0)},${fmt(frameY)}" fill="${liv.body}" stroke="#0f172a" stroke-width="0.45"/>`);
       parts.push(`<polygon points="${fmt(cabX1)},${fmt(frameY)} ${fmt(cabX1)},${fmt(hoodTopY)} ${fmt(x1 - 2)},${fmt(hoodTopY + 4)} ${fmt(x1 - 1)},${fmt(frameY)}" fill="${liv.body}" stroke="#0f172a" stroke-width="0.45"/>`);
     } else {
-      parts.push(`<rect x="${fmt(x0 + 3)}" y="${fmt(hoodTopY)}" width="${fmt(cabX0 - x0 - 3)}" height="${fmt(frameY - hoodTopY)}" rx="1.6" fill="${liv.body}" stroke="#0f172a" stroke-width="0.45"/>`);
-      if (!isShunter) {
-        parts.push(`<rect x="${fmt(cabX1)}" y="${fmt(hoodTopY)}" width="${fmt(x1 - cabX1 - 3)}" height="${fmt(frameY - hoodTopY)}" rx="1.6" fill="${liv.body}" stroke="#0f172a" stroke-width="0.45"/>`);
+      if (frontHoodW >= 1) {
+        parts.push(`<rect x="${fmt(x0 + endInset)}" y="${fmt(hoodTopY)}" width="${fmt(frontHoodW)}" height="${fmt(hoodH)}" rx="1.4" fill="${liv.body}" stroke="#0f172a" stroke-width="0.45"/>`);
+      }
+      if (!isShunter && rearHoodW >= 1) {
+        parts.push(`<rect x="${fmt(cabX1)}" y="${fmt(hoodTopY)}" width="${fmt(rearHoodW)}" height="${fmt(hoodH)}" rx="1.4" fill="${liv.body}" stroke="#0f172a" stroke-width="0.45"/>`);
       }
     }
     // Louvres
+    const louvreH = Math.max(2, hoodH - Math.min(8, hoodH * 0.35));
+    const louvreY = hoodTopY + (hoodH - louvreH) / 2;
     for (const sp of app.louvres ?? []) {
       const lx = mapX(sp[0]), lw = mapX(sp[1]) - lx;
-      parts.push(drawLouvre(lx, hoodTopY + 3.5, lw, Math.max(6, frameY - hoodTopY - 8), liv.body));
+      if (lw >= 2 && louvreH >= 2) {
+        parts.push(drawLouvre(lx, louvreY, lw, louvreH, liv.body));
+      }
     }
     // Raised cab
-    parts.push(`<rect x="${fmt(cabX0)}" y="${fmt(cabTopY)}" width="${fmt(cabX1 - cabX0)}" height="${fmt(frameY - cabTopY)}" rx="1" fill="${liv.body}" stroke="#0f172a" stroke-width="0.5"/>`);
-    parts.push(`<rect x="${fmt(cabX0)}" y="${fmt(cabTopY)}" width="${fmt(cabX1 - cabX0)}" height="${fmt(frameY - cabTopY)}" rx="1" fill="url(#${bodyShadeGrad})"/>`);
-    parts.push(`<rect x="${fmt(cabX0 - 1.5)}" y="${fmt(cabTopY - 2)}" width="${fmt(cabX1 - cabX0 + 3)}" height="2.6" rx="1" fill="url(#${roofShadeGrad})" stroke="#0f172a" stroke-width="0.4"/>`);
+    const cw = Math.max(4, cabX1 - cabX0);
+    const cabH = Math.max(4, frameY - cabTopY);
+    const roofOver = Math.min(1.5, cw * 0.08);
+    parts.push(`<rect x="${fmt(cabX0)}" y="${fmt(cabTopY)}" width="${fmt(cw)}" height="${fmt(cabH)}" rx="1" fill="${liv.body}" stroke="#0f172a" stroke-width="0.5"/>`);
+    parts.push(`<rect x="${fmt(cabX0)}" y="${fmt(cabTopY)}" width="${fmt(cw)}" height="${fmt(cabH)}" rx="1" fill="url(#${bodyShadeGrad})"/>`);
+    parts.push(`<rect x="${fmt(cabX0 - roofOver)}" y="${fmt(cabTopY - 2)}" width="${fmt(cw + roofOver * 2)}" height="2.6" rx="1" fill="url(#${roofShadeGrad})" stroke="#0f172a" stroke-width="0.4"/>`);
     // Cab windows
+    const cabWinH = Math.max(3.2, Math.min(7.5, (hoodTopY - cabTopY) * 0.62));
+    const cabWinY = cabTopY + Math.max(1.8, (hoodTopY - cabTopY - cabWinH) / 2);
+    const winPad = Math.min(2.5, cw * 0.10);
+    const cabWinW = Math.max(1.8, (cw - winPad * 3) / 2);
     if (app.cabLayout === "BOTH_ENDS") {
-      const rear = mapX(0.79), w = cabX1 - cabX0;
-      parts.push(`<rect x="${rear}" y="${cabTopY}" width="${w}" height="${frameY - cabTopY}" fill="${liv.body}"/>
-        <rect x="${rear - 1}" y="${cabTopY - 2}" width="${w + 2}" height="2.6" fill="${liv.roof}"/>`);
-      parts.push(drawWindow(rear + 2.5, cabTopY + 4.5, w * 0.42 - 2, 7.5, glassGrad));
-      parts.push(drawWindow(rear + w * 0.52, cabTopY + 4.5, w * 0.42 - 2, 7.5, glassGrad));
+      const rear = mapX(0.79);
+      parts.push(`<rect x="${fmt(rear)}" y="${fmt(cabTopY)}" width="${fmt(cw)}" height="${fmt(cabH)}" fill="${liv.body}"/>
+        <rect x="${fmt(rear - roofOver)}" y="${fmt(cabTopY - 2)}" width="${fmt(cw + roofOver * 2)}" height="2.6" fill="${liv.roof}"/>`);
+      parts.push(drawWindow(rear + winPad, cabWinY, cabWinW, cabWinH, glassGrad));
+      parts.push(drawWindow(rear + winPad * 2 + cabWinW, cabWinY, cabWinW, cabWinH, glassGrad));
     }
-    const cw = cabX1 - cabX0;
     if (isCroc) {
-      parts.push(drawWindow(cabX0 + 3, cabTopY + 4.5, cw * 0.22, 7.5, glassGrad));
-      parts.push(drawWindow(cabX1 - 3 - cw * 0.22, cabTopY + 4.5, cw * 0.22, 7.5, glassGrad));
-      parts.push(drawLouvre(cabX0 + cw * 0.34, cabTopY + 5, cw * 0.32, 9, liv.body));
+      parts.push(drawWindow(cabX0 + winPad, cabWinY, cw * 0.22, cabWinH, glassGrad));
+      parts.push(drawWindow(cabX1 - winPad - cw * 0.22, cabWinY, cw * 0.22, cabWinH, glassGrad));
+      parts.push(drawLouvre(cabX0 + cw * 0.34, cabWinY + 0.5, cw * 0.32, Math.max(3, cabWinH + 1.5), liv.body));
+    } else if (cw >= 7) {
+      parts.push(drawWindow(cabX0 + winPad, cabWinY, cabWinW, cabWinH, glassGrad));
+      parts.push(drawWindow(cabX0 + winPad * 2 + cabWinW, cabWinY, cabWinW, cabWinH, glassGrad));
     } else {
-      parts.push(drawWindow(cabX0 + 2.5, cabTopY + 4.5, cw * 0.42 - 2, 7.5, glassGrad));
-      parts.push(drawWindow(cabX0 + cw * 0.52, cabTopY + 4.5, cw * 0.42 - 2, 7.5, glassGrad));
+      parts.push(drawWindow(cabX0 + winPad, cabWinY, Math.max(1.8, cw - winPad * 2), cabWinH, glassGrad));
     }
-    if (liv.stripe) {
-      parts.push(`<rect x="${fmt(x0 + 3)}" y="${fmt(frameY - 3.4)}" width="${fmt(bodyW - 6)}" height="1.8" fill="${liv.stripe}"/>`);
+    if (liv.stripe && bodyW > 8) {
+      parts.push(`<rect x="${fmt(x0 + endInset)}" y="${fmt(frameY - Math.min(3.4, hoodH * 0.45))}" width="${fmt(Math.max(2, bodyW - endInset * 2))}" height="${fmt(Math.min(1.8, Math.max(0.9, hoodH * 0.14)))}" fill="${liv.stripe}"/>`);
     }
     // Bogies & wheels
     for (const bg of app.bogies ?? []) {
@@ -1254,7 +1330,7 @@ function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): 
       for (const g of groups) {
         if (g.length < 2) continue;
         const ry = railY - g[0].r * 0.65;
-        parts.push(`<line x1="${fmt(g[0].cx)}" y1="${fmt(ry)}" x2="${fmt(g[g.length - 1].cx)}" y2="${fmt(ry)}" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/>`);
+        parts.push(`<line x1="${fmt(g[0].cx)}" y1="${fmt(ry)}" x2="${fmt(g[g.length - 1].cx)}" y2="${fmt(ry)}" stroke="#cbd5e1" stroke-width="${fmt(Math.max(1.0, Math.min(1.8, g[0].r * 0.28)))}" stroke-linecap="round"/>`);
       }
     }
     // Pantographs (Crocodile)
@@ -1263,63 +1339,97 @@ function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): 
       parts.push(drawPantograph(mapX(p), cabTopY - 2, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "DIAMOND", idx === pantos.length - 1, app.collectorWidths?.[idx]));
     });
     // Headlamps
-    parts.push(`<circle cx="${fmt(x0 + 2)}" cy="${fmt(frameY - 1.5)}" r="1.4" fill="#fef08a"/>`);
-    parts.push(`<circle cx="${fmt(x1 - 2)}" cy="${fmt(frameY - 1.5)}" r="1.4" fill="#fef08a"/>`);
-    parts.push(drawBuffers(x0, x1, frameY + 2.5, liv.chassis));
+    const lampR = Math.max(0.9, Math.min(1.4, gScale * 1.4));
+    parts.push(`<circle cx="${fmt(x0 + Math.min(2, bodyW * 0.04))}" cy="${fmt(frameY - lampR)}" r="${fmt(lampR)}" fill="#fef08a"/>`);
+    parts.push(`<circle cx="${fmt(x1 - Math.min(2, bodyW * 0.04))}" cy="${fmt(frameY - lampR)}" r="${fmt(lampR)}" fill="#fef08a"/>`);
+    parts.push(drawBuffers(x0, x1, frameY + frameH * 0.45, liv.chassis, bufLen));
   } else if (app.bodyStyle === "FREIGHT") {
     const frameY = deckY + 1;
+    const frameH = Math.max(2.4, Math.min(4.8, (railY - frameY) * 0.42));
     const sub = visual.freightSubtype;
-    parts.push(`<rect x="${fmt(x0)}" y="${fmt(frameY)}" width="${fmt(bodyW)}" height="4.8" rx="0.6" fill="${liv.chassis}" stroke="#0f172a" stroke-width="0.45"/>`);
+    parts.push(`<rect x="${fmt(x0)}" y="${fmt(frameY)}" width="${fmt(bodyW)}" height="${fmt(frameH)}" rx="0.6" fill="${liv.chassis}" stroke="#0f172a" stroke-width="0.45"/>`);
     if (sub === "TANK") {
-      const ty = roofTopY + 5;
-      const th = frameY - ty - 1.5;
-      const tx0 = x0 + 8, tx1 = x1 - 8;
-      parts.push(`<rect x="${fmt(tx0)}" y="${fmt(ty)}" width="${fmt(tx1 - tx0)}" height="${fmt(th)}" rx="${fmt(th / 2)}" fill="url(#${boilerGrad})" stroke="#0f172a" stroke-width="0.5"/>`);
+      const tankInset = Math.min(8, bodyW * 0.09);
+      const tx0 = x0 + tankInset, tx1 = x1 - tankInset;
+      const tankW = Math.max(6, tx1 - tx0);
+      const ty = Math.min(frameY - 8, roofTopY + 5);
+      const th = Math.max(6, frameY - ty - 1.5);
+      const domeW = Math.min(14, tankW * 0.22);
+      parts.push(`<rect x="${fmt(tx0)}" y="${fmt(ty)}" width="${fmt(tankW)}" height="${fmt(th)}" rx="${fmt(th / 2)}" fill="url(#${boilerGrad})" stroke="#0f172a" stroke-width="0.5"/>`);
       // Tank dome & walkway
-      parts.push(`<rect x="${fmt((tx0 + tx1) / 2 - 7)}" y="${fmt(ty - 4.2)}" width="14" height="5" rx="1" fill="${shadeHex(liv.body, 0.85)}" stroke="#0f172a" stroke-width="0.4"/>`);
-      parts.push(`<rect x="${fmt(tx0 + 12)}" y="${fmt(ty - 1)}" width="${fmt(tx1 - tx0 - 24)}" height="1.4" fill="#475569"/>`);
-      parts.push(`<line x1="${fmt(tx0 + 14)}" y1="${fmt(ty - 1)}" x2="${fmt(tx0 + 14)}" y2="${fmt(frameY)}" stroke="#334155" stroke-width="0.8"/>`);
-      parts.push(`<line x1="${fmt(tx1 - 14)}" y1="${fmt(ty - 1)}" x2="${fmt(tx1 - 14)}" y2="${fmt(frameY)}" stroke="#334155" stroke-width="0.8"/>`);
+      parts.push(`<rect x="${fmt((tx0 + tx1) / 2 - domeW / 2)}" y="${fmt(ty - 4.2)}" width="${fmt(domeW)}" height="5" rx="1" fill="${shadeHex(liv.body, 0.85)}" stroke="#0f172a" stroke-width="0.4"/>`);
+      if (tankW > 28) {
+        const walkInset = Math.min(12, tankW * 0.14);
+        parts.push(`<rect x="${fmt(tx0 + walkInset)}" y="${fmt(ty - 1)}" width="${fmt(tankW - walkInset * 2)}" height="1.4" fill="#475569"/>`);
+        parts.push(`<line x1="${fmt(tx0 + walkInset + 2)}" y1="${fmt(ty - 1)}" x2="${fmt(tx0 + walkInset + 2)}" y2="${fmt(frameY)}" stroke="#334155" stroke-width="0.8"/>`);
+        parts.push(`<line x1="${fmt(tx1 - walkInset - 2)}" y1="${fmt(ty - 1)}" x2="${fmt(tx1 - walkInset - 2)}" y2="${fmt(frameY)}" stroke="#334155" stroke-width="0.8"/>`);
+      }
     } else if (sub === "HOPPER") {
-      const hy = roofTopY + 3;
-      parts.push(`<polygon points="${fmt(x0 + 4)},${fmt(hy)} ${fmt(x1 - 4)},${fmt(hy)} ${fmt(x1 - 12)},${fmt(frameY)} ${fmt(x1 - 36)},${fmt(frameY + 5)} ${fmt(x0 + 36)},${fmt(frameY + 5)} ${fmt(x0 + 12)},${fmt(frameY)}" fill="${liv.body}" stroke="#0f172a" stroke-width="0.5"/>`);
+      const hy = Math.min(frameY - 6, roofTopY + 3);
+      const topIn = Math.min(4, bodyW * 0.05);
+      const midIn = Math.min(12, bodyW * 0.14);
+      const botIn = Math.min(36, bodyW * 0.28);
+      const hopDrop = Math.min(5, Math.max(2, frameH * 0.9));
+      parts.push(`<polygon points="${fmt(x0 + topIn)},${fmt(hy)} ${fmt(x1 - topIn)},${fmt(hy)} ${fmt(x1 - midIn)},${fmt(frameY)} ${fmt(x1 - botIn)},${fmt(frameY + hopDrop)} ${fmt(x0 + botIn)},${fmt(frameY + hopDrop)} ${fmt(x0 + midIn)},${fmt(frameY)}" fill="${liv.body}" stroke="#0f172a" stroke-width="0.5"/>`);
+      const ribSpan = Math.max(4, bodyW - topIn * 3);
       for (let i = 1; i <= 4; i++) {
-        const rx = x0 + 6 + ((bodyW - 12) * i) / 5;
-        parts.push(`<line x1="${fmt(rx)}" y1="${fmt(hy)}" x2="${fmt(rx)}" y2="${fmt(frameY + 3)}" stroke="${shadeHex(liv.body, 0.6)}" stroke-width="1"/>`);
+        const rx = x0 + topIn * 1.5 + (ribSpan * i) / 5;
+        parts.push(`<line x1="${fmt(rx)}" y1="${fmt(hy)}" x2="${fmt(rx)}" y2="${fmt(frameY + hopDrop * 0.6)}" stroke="${shadeHex(liv.body, 0.6)}" stroke-width="1"/>`);
       }
     } else if (sub === "OPEN") {
-      const oy = frameY - 17;
-      parts.push(`<path d="M ${fmt(x0 + 5)} ${fmt(oy)} Q ${fmt((x0 + x1) / 2)} ${fmt(oy - 6)} ${fmt(x1 - 5)} ${fmt(oy)} Z" fill="#2c2824"/>`);
-      parts.push(`<rect x="${fmt(x0 + 2)}" y="${fmt(oy)}" width="${fmt(bodyW - 4)}" height="17.2" rx="0.6" fill="${liv.body}" stroke="#0f172a" stroke-width="0.5"/>`);
-      parts.push(`<rect x="${fmt(x0 + 2)}" y="${fmt(oy)}" width="${fmt(bodyW - 4)}" height="17.2" rx="0.6" fill="url(#${bodyShadeGrad})"/>`);
-      for (let i = 1; i <= 5; i++) {
-        const rx = x0 + 2 + ((bodyW - 4) * i) / 6;
-        parts.push(`<rect x="${fmt(rx - 0.8)}" y="${fmt(oy)}" width="1.6" height="17.2" fill="${shadeHex(liv.body, 0.68)}"/>`);
+      const openH = Math.max(6, (visual.heightMm - 1150 * gScale) * pxPerMm);
+      const oy = Math.min(frameY - 4, Math.max(roofTopY + 1, frameY - openH));
+      const sideH = Math.max(4, frameY - oy + 0.2);
+      const endIn = Math.min(2, bodyW * 0.04);
+      const loadIn = Math.min(5, bodyW * 0.09);
+      const loadRise = Math.min(6, Math.max(2, sideH * 0.35));
+      parts.push(`<path d="M ${fmt(x0 + loadIn)} ${fmt(oy)} Q ${fmt((x0 + x1) / 2)} ${fmt(oy - loadRise)} ${fmt(x1 - loadIn)} ${fmt(oy)} Z" fill="#2c2824"/>`);
+      parts.push(`<rect x="${fmt(x0 + endIn)}" y="${fmt(oy)}" width="${fmt(Math.max(4, bodyW - endIn * 2))}" height="${fmt(sideH)}" rx="0.6" fill="${liv.body}" stroke="#0f172a" stroke-width="0.5"/>`);
+      parts.push(`<rect x="${fmt(x0 + endIn)}" y="${fmt(oy)}" width="${fmt(Math.max(4, bodyW - endIn * 2))}" height="${fmt(sideH)}" rx="0.6" fill="url(#${bodyShadeGrad})"/>`);
+      const ribs = Math.max(2, Math.min(5, Math.floor(bodyW / 14)));
+      for (let i = 1; i <= ribs; i++) {
+        const rx = x0 + endIn + ((bodyW - endIn * 2) * i) / (ribs + 1);
+        parts.push(`<rect x="${fmt(rx - 0.8)}" y="${fmt(oy)}" width="1.6" height="${fmt(sideH)}" fill="${shadeHex(liv.body, 0.68)}"/>`);
       }
     } else if (sub === "FLAT") {
-      parts.push(`<rect x="${fmt(x0 + 1)}" y="${fmt(frameY - 2.6)}" width="${fmt(bodyW - 2)}" height="3" fill="${liv.body}" stroke="#0f172a" stroke-width="0.4"/>`);
-      for (let i = 0; i <= 6; i++) {
-        const sx = x0 + 8 + ((bodyW - 16) * i) / 6;
-        parts.push(`<rect x="${fmt(sx - 0.9)}" y="${fmt(frameY - 17)}" width="1.8" height="14.6" fill="#475569"/>`);
+      const deckH = Math.max(2.0, 200 * gScale * pxPerMm);
+      const deckTopY = frameY - deckH;
+      const stakeH = Math.max(4, Math.min(pxH - (railY - frameY), 1050 * gScale * pxPerMm));
+      const stakeInset = Math.min(8, bodyW * 0.08);
+      const stakeCount = Math.max(3, Math.min(7, Math.round(visual.lengthMm / (2100 * gScale)) + 1));
+      const stakeW = Math.max(1.2, Math.min(1.8, 110 * gScale * pxPerMm));
+      parts.push(`<rect x="${fmt(x0 + 1)}" y="${fmt(deckTopY)}" width="${fmt(Math.max(4, bodyW - 2))}" height="${fmt(deckH + 0.4)}" fill="${liv.body}" stroke="#0f172a" stroke-width="0.4"/>`);
+      for (let i = 0; i < stakeCount; i++) {
+        const sx =
+          stakeCount === 1
+            ? (x0 + x1) / 2
+            : x0 + stakeInset + ((bodyW - stakeInset * 2) * i) / (stakeCount - 1);
+        parts.push(`<rect x="${fmt(sx - stakeW / 2)}" y="${fmt(deckTopY - stakeH)}" width="${fmt(stakeW)}" height="${fmt(stakeH + 0.3)}" fill="#475569"/>`);
       }
     } else if (sub === "CONTAINER") {
-      const cy = roofTopY + 5;
-      const cw = (bodyW - 14) / 2;
-      parts.push(`<rect x="${fmt(x0 + 5)}" y="${fmt(cy)}" width="${fmt(cw)}" height="${fmt(frameY - cy)}" rx="0.6" fill="${liv.body}" stroke="#0f172a" stroke-width="0.45"/>`);
-      parts.push(`<rect x="${fmt(x0 + 9 + cw)}" y="${fmt(cy)}" width="${fmt(cw)}" height="${fmt(frameY - cy)}" rx="0.6" fill="#9a3412" stroke="#0f172a" stroke-width="0.45"/>`);
+      const cy = Math.min(frameY - 6, roofTopY + 5);
+      const cw = Math.max(4, (bodyW - 14) / 2);
+      const ch = Math.max(4, frameY - cy);
+      parts.push(`<rect x="${fmt(x0 + 5)}" y="${fmt(cy)}" width="${fmt(cw)}" height="${fmt(ch)}" rx="0.6" fill="${liv.body}" stroke="#0f172a" stroke-width="0.45"/>`);
+      parts.push(`<rect x="${fmt(x0 + 9 + cw)}" y="${fmt(cy)}" width="${fmt(cw)}" height="${fmt(ch)}" rx="0.6" fill="#9a3412" stroke="#0f172a" stroke-width="0.45"/>`);
     } else {
       // BOX / SLIDING / REEFER
-      const by = roofTopY + 3.5;
-      parts.push(`<path d="M ${fmt(x0 + 2)} ${fmt(by)} Q ${fmt((x0 + x1) / 2)} ${fmt(by - 5.5)} ${fmt(x1 - 2)} ${fmt(by)} Z" fill="url(#${roofShadeGrad})" stroke="#0f172a" stroke-width="0.45"/>`);
-      parts.push(`<rect x="${fmt(x0 + 2)}" y="${fmt(by)}" width="${fmt(bodyW - 4)}" height="${fmt(frameY - by)}" rx="0.8" fill="${liv.body}" stroke="#0f172a" stroke-width="0.5"/>`);
-      parts.push(`<rect x="${fmt(x0 + 2)}" y="${fmt(by)}" width="${fmt(bodyW - 4)}" height="${fmt(frameY - by)}" rx="0.8" fill="url(#${bodyShadeGrad})"/>`);
-      const ribs = sub === "SLIDING" ? 2 : 6;
+      const endIn = Math.min(2, bodyW * 0.04);
+      const by = Math.min(frameY - 6, roofTopY + 3.5);
+      const bh = Math.max(4, frameY - by);
+      const roofRise = Math.min(5.5, Math.max(2, bh * 0.24));
+      const innerW = Math.max(4, bodyW - endIn * 2);
+      parts.push(`<path d="M ${fmt(x0 + endIn)} ${fmt(by)} Q ${fmt((x0 + x1) / 2)} ${fmt(by - roofRise)} ${fmt(x1 - endIn)} ${fmt(by)} Z" fill="url(#${roofShadeGrad})" stroke="#0f172a" stroke-width="0.45"/>`);
+      parts.push(`<rect x="${fmt(x0 + endIn)}" y="${fmt(by)}" width="${fmt(innerW)}" height="${fmt(bh)}" rx="0.8" fill="${liv.body}" stroke="#0f172a" stroke-width="0.5"/>`);
+      parts.push(`<rect x="${fmt(x0 + endIn)}" y="${fmt(by)}" width="${fmt(innerW)}" height="${fmt(bh)}" rx="0.8" fill="url(#${bodyShadeGrad})"/>`);
+      const ribs = sub === "SLIDING" ? 2 : Math.max(2, Math.min(6, Math.floor(innerW / 12)));
       for (let i = 1; i < ribs; i++) {
-        const rx = x0 + 2 + ((bodyW - 4) * i) / ribs;
+        const rx = x0 + endIn + (innerW * i) / ribs;
         parts.push(`<line x1="${fmt(rx)}" y1="${fmt(by)}" x2="${fmt(rx)}" y2="${fmt(frameY)}" stroke="${shadeHex(liv.body, 0.6)}" stroke-width="0.9"/>`);
       }
       if (sub === "BOX") {
-        parts.push(`<rect x="${fmt((x0 + x1) / 2 - 12)}" y="${fmt(by + 2)}" width="24" height="${fmt(frameY - by - 3)}" fill="none" stroke="${shadeHex(liv.body, 0.5)}" stroke-width="0.9"/>`);
+        const doorW = Math.min(24, innerW * 0.28);
+        parts.push(`<rect x="${fmt((x0 + x1) / 2 - doorW / 2)}" y="${fmt(by + 2)}" width="${fmt(doorW)}" height="${fmt(Math.max(2, bh - 3))}" fill="none" stroke="${shadeHex(liv.body, 0.5)}" stroke-width="0.9"/>`);
       }
     }
     for (const bg of app.bogies ?? []) {
@@ -1328,7 +1438,7 @@ function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): 
     for (const wh of wheels) {
       parts.push(drawWheel(mapX(wh.pos), wheelRad(wh.diameterMm), railY, liv.wheels, Boolean(wh.spokes)));
     }
-    parts.push(drawBuffers(x0, x1, frameY + 2, liv.chassis));
+    parts.push(drawBuffers(x0, x1, frameY + frameH * 0.42, liv.chassis, bufLen));
   } else {
     // BOX, SLOPE, MODERN, RAILBUS, STREAMLINED, COACH
     const style = app.bodyStyle;
@@ -1494,11 +1604,11 @@ function drawVehicleElevation(visual: ResolvedVehicleVisual, maxBodyW: number): 
         parts.push(`<circle cx="${fmt(x0 + 2.2)}" cy="${fmt(bodyBotY - 4)}" r="1.5" fill="#fef08a" stroke="#1e293b" stroke-width="0.35"/>`);
         parts.push(`<circle cx="${fmt(x1 - 2.2)}" cy="${fmt(bodyBotY - 4)}" r="1.2" fill="#ef4444" stroke="#1e293b" stroke-width="0.35"/>`);
       }
-      parts.push(drawBuffers(x0, x1, bodyBotY + 1, liv.chassis));
+      parts.push(drawBuffers(x0, x1, bodyBotY + 1, liv.chassis, bufLen));
     }
   }
 
-  return { defs, body: parts.join("\n    "), x0, x1, pxPerMm };
+  return { defs, body: parts.join("\n    "), x0, x1, pxPerMm, bufferOverhang };
 }
 
 export function renderVehicleElevationSvg(
@@ -1506,15 +1616,15 @@ export function renderVehicleElevationSvg(
   opts?: { label?: string; fallbackSilhouette?: PrototypeSilhouette }
 ): string {
   const { defs, body, x0, x1 } = drawVehicleElevation(visual, 238);
+  const trackSpan: [number, number] | undefined =
+    x0 > 48 ? [Math.max(2, x0 - 46), Math.min(278, x1 + 46)] : undefined;
   return `<svg viewBox="0 0 280 86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttr(opts?.label ?? "Vehicle elevation")}" style="width:100%;max-height:150px">
     ${defs}
-    ${drawTrackBed([[x0, x1]], ELEVATION_RAIL_Y)}
+    ${drawTrackBed([[x0, x1]], ELEVATION_RAIL_Y, 280, trackSpan)}
     ${body}
   </svg>`;
 }
 
-/** Overhang of the drawn buffers beyond each body end, in elevation units. */
-const BUFFER_OVERHANG = 6.6;
 const TRAIN_PX_PER_MM = 0.0095;
 
 /**
@@ -1526,16 +1636,20 @@ export function renderTrainElevationSvg(
   opts?: { label?: string }
 ): string {
   const railY = ELEVATION_RAIL_Y;
+  const totalLengthMm = vehicles.reduce((sum, v) => sum + v.visual.lengthMm, 0);
+  const maxEffectiveH = Math.max(1100, ...vehicles.map((v) => effectiveElevationHeightMm(v.visual)));
+  const maxByH = 50 / maxEffectiveH;
+  const trainPxPerMm = Math.min(maxByH, Math.max(TRAIN_PX_PER_MM, 260 / Math.max(1500, totalLengthMm)));
+
   let x = 12;
   const defs: string[] = [];
   const groups: string[] = [];
   const bodies: Array<[number, number]> = [];
   vehicles.forEach(({ visual, badge, label }, i) => {
-    const e = drawVehicleElevation(visual, Infinity);
-    const k = TRAIN_PX_PER_MM / e.pxPerMm;
+    const e = drawVehicleElevation(visual, Infinity, trainPxPerMm);
     const start = x;
-    const w = (e.x1 - e.x0) * k;
-    const overhang = BUFFER_OVERHANG * k;
+    const w = e.x1 - e.x0;
+    const overhang = e.bufferOverhang;
     x += w + 2 * overhang;
     bodies.push([start + overhang, start + overhang + w]);
     defs.push(e.defs);
@@ -1543,14 +1657,14 @@ export function renderTrainElevationSvg(
     groups.push(`<g class="train-part" data-train-part="${i}">
       ${label ? `<title>${escapeAttr(label)}</title>` : ""}
       <rect class="train-part-hit" x="${fmt(start)}" y="4" width="${fmt(x - start)}" height="98" fill="transparent"/>
-      <g transform="translate(${fmt(start + overhang - e.x0 * k)} ${fmt(railY * (1 - k))}) scale(${k.toFixed(4)})">
+      <g transform="translate(${fmt(start + overhang - e.x0)} 0)">
     ${e.body}
       </g>
       ${badge ? `<text x="${fmt(cx)}" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">${escapeAttr(badge)}</text>` : ""}
     </g>`);
   });
   const width = Math.ceil(x + 12);
-  return `<svg viewBox="0 0 ${width} 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttr(opts?.label ?? "Train elevation")}" style="width:100%;min-width:${Math.round(width * 0.55)}px;max-width:${width}px">
+  return `<svg viewBox="0 0 ${width} 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeAttr(opts?.label ?? "Train elevation")}" style="width:100%;max-height:175px;min-width:${Math.round(width * 0.55)}px;max-width:${Math.max(width, Math.round(width * 1.65))}px">
     ${defs.join("\n    ")}
     ${drawTrackBed(bodies, railY, width)}
     ${groups.join("\n    ")}

@@ -15,6 +15,7 @@ import {
   renderVehicleElevationSvg,
   resolveTrackCompatibility,
   resolveTrackProfile,
+  resolvePrototypeGaugeMm,
   resolveVehicleSet,
   resolveVehicleVisual,
 } from "../dist/index.js";
@@ -115,6 +116,28 @@ test("renders every unit of a set as one train", () => {
   assert.equal(svg.match(/data-train-part=/g).length, article.units.length);
   assert.doesNotMatch(svg, /NaN|undefined|Infinity/);
   assert.ok(buildTrainMesh(parts.map((p) => p.visual)).mesh.pos.every((n) => Number.isFinite(n)));
+});
+
+test("resolves narrow-gauge Feldbahn proportions with true length and axle count", () => {
+  const h0f = readJson("data/vehicles/h0f-busch.omrail.json");
+  const gmeinder = h0f.articles.find((a) => a.article === "12116");
+  assert.ok(gmeinder, "expected h0f-busch:12116");
+  assert.equal(resolvePrototypeGaugeMm({ scale: h0f.scale, scaleRatio: h0f.scaleRatio, gaugeMm: h0f.gaugeMm }), 600);
+  const visual = resolveVehicleVisual({
+    unit: gmeinder.units[0],
+    article: gmeinder,
+    scale: h0f.scale,
+    scaleRatio: h0f.scaleRatio,
+    gaugeMm: h0f.gaugeMm,
+  });
+  assert.equal(visual.prototypeGaugeMm, 600);
+  assert.equal(visual.lengthMm, 3045);
+  assert.equal(visual.appearance.bodyStyle, "SHUNTER");
+  assert.equal(visual.appearance.wheels.length, 2);
+  const svg = renderVehicleElevationSvg(visual);
+  assert.doesNotMatch(svg, /NaN|undefined|Infinity|(?:width|height|r)="-/);
+  const { mesh } = buildVehicleMesh(visual);
+  assert.ok(mesh.pos.every((n) => Number.isFinite(n)));
 });
 
 test("resolves track compatibility between h0-maerklin-c and h0-trix-c", () => {

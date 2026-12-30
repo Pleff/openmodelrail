@@ -364,6 +364,8 @@ interface VehicleCatalogDoc {
   makerRef?: string;
   scale?: string;
   scaleRatio?: number;
+  gaugeMm?: number;
+  powerSystem?: string;
   sources: Record<string, SourceEntry>;
   articles: Array<{
     id: string;
@@ -1097,6 +1099,33 @@ function renderTrackList(): SearchTrack[] {
   return matches;
 }
 
+function formatNumberLocale(n: number): string {
+  const s = Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+  return getLang() === "de" ? s.replace(".", ",") : s;
+}
+
+function formatScaleGaugeBadge(
+  scale?: string,
+  scaleRatio?: number,
+  gaugeMm?: number,
+  additionalGaugesMm?: number[]
+): string {
+  const keys = resolveGaugeKeys({ scale, gaugeMm, additionalGaugesMm });
+  const parts: string[] = [];
+  if (keys.length > 0) parts.push(keys.join("/"));
+  else if (scale) parts.push(scale);
+  if (typeof scaleRatio === "number" && Number.isFinite(scaleRatio) && scaleRatio > 0) {
+    parts.push(`1:${formatNumberLocale(scaleRatio)}`);
+  }
+  const gauges = [gaugeMm, ...(additionalGaugesMm ?? [])].filter(
+    (g): g is number => typeof g === "number" && Number.isFinite(g) && g > 0
+  );
+  if (gauges.length > 0) {
+    parts.push(`${gauges.map(formatNumberLocale).join(" / ")} mm`);
+  }
+  return parts.join(" · ");
+}
+
 async function showTrackDetail(catalogId: string, itemId: string): Promise<void> {
   const pane = document.getElementById("track-detail")!;
   const entry = apiIndex.tracks.find((c) => c.id === catalogId);
@@ -1358,7 +1387,7 @@ async function showTrackDetail(catalogId: string, itemId: string): Promise<void>
       <div class="svg-box vehicle-preview-box">
         <div class="vehicle-preview-bar">
           <div class="pill-row">
-            <span class="pill pill-mono">${esc(t("badgeGauge"))} ${esc(profile.gaugesMm.join(" / "))} mm</span>
+            <span class="pill pill-mono pill-accent">${esc(formatScaleGaugeBadge(doc.gaugeDesignation ?? doc.scale, doc.scaleRatio, doc.gaugeMm, doc.additionalGaugesMm) || `${t("badgeGauge")} ${profile.gaugesMm.join(" / ")} mm`)}</span>
             ${doc.powerSystem ? `<span class="pill">${esc(doc.powerSystem)}</span>` : ""}
             ${profile.railCode !== undefined ? `<span class="pill pill-mono">Code ${esc(profile.railCode)}</span>` : `<span class="pill">${esc(t(profile.railShape === "HOLLOW" ? "railShapeHollow" : profile.railShape === "GROOVED" ? "railShapeGrooved" : "railShapeVignoles"))}</span>`}
             <span class="pill pill-mono">${esc(t("badgeRail"))} ${profile.exact.railHeight ? "" : "~"}${esc(profile.railHeightMm)} mm</span>
@@ -1746,9 +1775,19 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       prototype: proto,
       unit: isUnsplit ? undefined : u0,
       article: v,
+      scale: doc.scale,
       scaleRatio: doc.scaleRatio,
+      gaugeMm: doc.gaugeMm,
     });
-    const setParts = units.length > 1 ? resolveVehicleSet(v, doc.scaleRatio, (id) => prototypeMap.get(id)) : [];
+    const setParts =
+      units.length > 1
+        ? resolveVehicleSet(v, doc.scaleRatio, (id) => prototypeMap.get(id), {
+            scale: doc.scale,
+            gaugeMm: doc.gaugeMm,
+          })
+        : [];
+    const scaleGaugePill = formatScaleGaugeBadge(doc.scale, doc.scaleRatio, doc.gaugeMm);
+    const scaleGaugeFull = [scaleGaugePill, doc.powerSystem].filter(Boolean).join(" · ");
     const isTrain = setParts.length > 1;
     const partNumber = (p: (typeof setParts)[number]) =>
       p.firstUnit === p.lastUnit ? `${p.firstUnit + 1}` : `${p.firstUnit + 1}–${p.lastUnit + 1}`;
@@ -1882,6 +1921,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       ? [
           kvRow("name", valOrMuted(v.name), "name", false, "vehicle"),
           ...(doc.makerRef ? [kvRow("makerRef", renderMakerBadge(doc.makerRef), "makerRef", false, "vehicle")] : []),
+          ...(scaleGaugeFull ? [kvRow(t("scaleAndGauge"), esc(scaleGaugeFull), "scale / gaugeMm", true, "vehicle")] : []),
           kvRow("ean", valOrMuted(v.ean), "ean", true, "vehicle"),
           kvRow("family", valOrMuted(v.family), "family", true, "vehicle"),
           kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true, "vehicle"),
@@ -1896,6 +1936,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       : [
           kvRow("name", valOrMuted(v.name), "name", false, "vehicle"),
           ...(doc.makerRef ? [kvRow("makerRef", renderMakerBadge(doc.makerRef), "makerRef", false, "vehicle")] : []),
+          ...(scaleGaugeFull ? [kvRow(t("scaleAndGauge"), esc(scaleGaugeFull), "scale / gaugeMm", true, "vehicle")] : []),
           kvRow("ean", valOrMuted(v.ean), "ean", true, "vehicle"),
           kvRow("family", valOrMuted(v.family), "family", true, "vehicle"),
           kvRow("setLengthMm", valOrMuted(v.setLengthMm, " mm"), "setLengthMm", true, "vehicle"),
@@ -2012,7 +2053,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       </div>
 
       <div class="section-block">
-        <h3>${esc(t("modelSection"))} <span class="pill pill-mono">${esc(doc.scale ?? "")}</span></h3>
+        <h3>${esc(t("modelSection"))} <span class="pill pill-mono">${esc(scaleGaugePill || doc.scale || "")}</span></h3>
         <table class="kv-table"><tbody>${specRows}</tbody></table>
       </div>
 
@@ -2114,17 +2155,29 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     // null shows the whole set, a number one of its vehicles
     let shownPart: number | null = isTrain ? null : 0;
 
-    const previewPills = (vis: typeof visual, p: typeof proto) => `
+    const previewPills = (vis: typeof visual, p: typeof proto, unit?: (typeof units)[number]) => {
+      const unitLen = unit?.lengthMm ?? (units.length === 1 ? u0.lengthMm : undefined);
+      const axle = unit?.axleFormula ?? p?.axleFormula;
+      const protoM = `${(vis.lengthMm / 1000).toFixed(2).replace(".", getLang() === "de" ? "," : ".")} m`;
+      return `
+      ${scaleGaugePill ? `<span class="pill pill-mono pill-accent">${esc(scaleGaugePill)}</span>` : ""}
+      ${unitLen !== undefined ? `<span class="pill pill-mono" title="1:1 ≈ ${esc(protoM)}">LüP ${esc(formatNumberLocale(unitLen))} mm</span>` : ""}
       <span class="pill ${vis.isPrototypeSpecific ? "pill-accent" : ""}">${esc(
         vis.isPrototypeSpecific ? `${t("prototypeProfileBadge")}: ${p?.class ?? ""}` : t("genericProfileBadge")
       )}</span>
-      ${p ? `<span class="pill pill-mono">${esc(p.axleFormula)}</span>` : ""}
+      ${axle ? `<span class="pill pill-mono">${esc(axle)}</span>` : ""}
       <span class="pill"><span class="livery-dot" style="background:${esc(vis.livery.body)}"></span>${esc(vis.livery.label ?? vis.livery.body)}</span>`;
+    };
 
     const setPills = () => {
       const covered = (list: typeof setParts) => list.reduce((n, p) => n + p.lastUnit - p.firstUnit + 1, 0);
       const specific = covered(setParts.filter((p) => p.visual.isPrototypeSpecific));
+      const totalProtoMm = setParts.reduce((s, p) => s + p.visual.lengthMm, 0);
+      const setLen = v.setLengthMm ?? (doc.scaleRatio ? Math.round(totalProtoMm / doc.scaleRatio) : undefined);
+      const protoM = `${(totalProtoMm / 1000).toFixed(2).replace(".", getLang() === "de" ? "," : ".")} m`;
       return `
+        ${scaleGaugePill ? `<span class="pill pill-mono pill-accent">${esc(scaleGaugePill)}</span>` : ""}
+        ${setLen !== undefined ? `<span class="pill pill-mono" title="1:1 ≈ ${esc(protoM)}">Set ${esc(formatNumberLocale(setLen))} mm</span>` : ""}
         <span class="pill">${esc(t("unitCountLabel", { n: units.length }))}</span>
         <span class="pill ${specific === units.length ? "pill-accent" : ""}">${esc(
           t("prototypeProfileCount", { n: specific, total: units.length })
@@ -2139,8 +2192,9 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
       const part = isTrain && shownPart !== null ? setParts[shownPart] : undefined;
       const shownVisual = part?.visual ?? visual;
       const shownProto = part ? part.prototype : proto;
+      const shownUnit = part ? units[part.firstUnit] : isUnsplit ? undefined : u0;
       const showTrain = isTrain && !part;
-      pills.innerHTML = showTrain ? setPills() : previewPills(shownVisual, shownProto);
+      pills.innerHTML = showTrain ? setPills() : previewPills(shownVisual, shownProto, shownUnit);
       pane.querySelectorAll<HTMLButtonElement>("[data-set-part]").forEach((b) => {
         const active = b.dataset.setPart === (shownPart === null ? "all" : String(shownPart));
         b.classList.toggle("active", active);
@@ -4295,6 +4349,8 @@ async function showPrototypeDetail(catalogId: string, protoId: string): Promise<
       <div class="svg-box vehicle-preview-box">
         <div class="vehicle-preview-bar">
           <div class="pill-row">
+            <span class="pill pill-mono pill-accent">1:1 · ${esc(visual.prototypeGaugeMm)} mm</span>
+            ${p.lengthMm !== undefined ? `<span class="pill pill-mono">LüP ${esc((p.lengthMm / 1000).toFixed(2).replace(".", getLang() === "de" ? "," : "."))} m</span>` : ""}
             <span class="pill pill-accent">${esc(t("prototypeProfileBadge"))}: ${esc(p.class)}</span>
             <span class="pill pill-mono">${esc(p.axleFormula)}</span>
             <span class="pill"><span class="livery-dot" style="background:${esc(visual.livery.body)}"></span>${esc(visual.livery.label ?? visual.livery.body)}</span>

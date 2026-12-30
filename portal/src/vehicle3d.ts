@@ -219,34 +219,55 @@ function camberedProfile(z0: number, z1: number, rise: number, hw: number): P2[]
   return pts;
 }
 
-function addTrackPlinth(m: MeshBuilder, L: number): void {
-  const hx = L / 2 + 1.9;
+function addTrackPlinth(m: MeshBuilder, L: number, gaugeHalf = GAUGE_HALF, gScale = 1): void {
+  const pad = Math.max(0.8, Math.min(1.9, L * 0.22 + 0.4 * gScale));
+  const hx = L / 2 + pad;
+  const botHW = gaugeHalf + 0.93 * gScale;
+  const topHW = gaugeHalf + 0.50 * gScale;
+  const bedBotZ = -0.52 * gScale;
+  const bedTopZ = -0.14 * gScale;
+  const slScale = Math.max(0.65, gScale);
+  const slHalfLen = gaugeHalf + 0.48 * gScale;
+  const slPitch = 0.62 * slScale;
+  const slHalfW = 0.13 * slScale;
+  const railHalfW = 0.045 * Math.max(0.6, gScale);
+  const railBotZ = -0.09 * gScale;
   // Trapezoidal gravel ballast bed
   m.loft(
     [
-      { x: -hx, pts: [[-1.65, -0.52], [1.65, -0.52], [1.22, -0.14], [-1.22, -0.14]] },
-      { x: hx, pts: [[-1.65, -0.52], [1.65, -0.52], [1.22, -0.14], [-1.22, -0.14]] },
+      { x: -hx, pts: [[-botHW, bedBotZ], [botHW, bedBotZ], [topHW, bedTopZ], [-topHW, bedTopZ]] },
+      { x: hx, pts: [[-botHW, bedBotZ], [botHW, bedBotZ], [topHW, bedTopZ], [-topHW, bedTopZ]] },
     ],
     () => MAT.ballast,
     () => 0.04
   );
   // Wooden sleepers
-  for (let x = -hx + 0.35; x <= hx - 0.35; x += 0.62) {
-    m.box(x - 0.13, x + 0.13, -1.2, 1.2, -0.18, -0.09, MAT.sleeper, 0.05);
+  for (let x = -hx + 0.35 * slScale; x <= hx - 0.35 * slScale; x += slPitch) {
+    m.box(x - slHalfW, x + slHalfW, -slHalfLen, slHalfLen, -0.18 * gScale, railBotZ, MAT.sleeper, 0.05);
   }
   // Twin steel rails
-  m.pair(-hx, hx, GAUGE_HALF - 0.045, GAUGE_HALF + 0.045, -0.09, 0.0, MAT.steel, 0.85);
+  m.pair(-hx, hx, gaugeHalf - railHalfW, gaugeHalf + railHalfW, railBotZ, 0.0, MAT.steel, 0.85);
 }
 
-function addAxle(m: MeshBuilder, x: number, r: number, wheelColor: RGB, spokes: boolean): void {
+function addAxle(
+  m: MeshBuilder,
+  x: number,
+  r: number,
+  wheelColor: RGB,
+  spokes: boolean,
+  gaugeHalf = GAUGE_HALF,
+  gScale = 1
+): void {
   const n = 20;
-  const yi = GAUGE_HALF - 0.07;
-  const yo = GAUGE_HALF + 0.08;
+  const yi = Math.max(0.06, gaugeHalf - 0.07 * gScale);
+  const yo = gaugeHalf + 0.08 * gScale;
+  const flangeW = 0.035 * gScale;
+  const flangeH = 0.055 * gScale;
   for (const s of [-1, 1]) {
     // Tread and inner flange
     m.lathe("y", [x, 0, r], [[s * yi, r], [s * yo, r]], MAT.tyre, n, MAT.tyre, MAT.tyre, 0.72);
-    m.lathe("y", [x, 0, r], [[s * (yi - 0.035), r + 0.055], [s * yi, r + 0.055]], MAT.tyre, n, MAT.frame, MAT.tyre, 0.72);
-    const yf = s * (yo + 0.015);
+    m.lathe("y", [x, 0, r], [[s * (yi - flangeW), r + flangeH], [s * yi, r + flangeH]], MAT.tyre, n, MAT.frame, MAT.tyre, 0.72);
+    const yf = s * (yo + 0.015 * gScale);
     const disc: P3[] = [];
     for (let k = 0; k < n; k++) {
       const a = (k / n) * Math.PI * 2;
@@ -258,38 +279,62 @@ function addAxle(m: MeshBuilder, x: number, r: number, wheelColor: RGB, spokes: 
       for (let k = 0; k < numSpokes; k++) {
         const a = (k / numSpokes) * Math.PI * 2;
         m.rod(
-          [x, yf + s * 0.018, r],
-          [x + Math.cos(a) * r * 0.84, yf + s * 0.018, r + Math.sin(a) * r * 0.84],
-          0.025,
+          [x, yf + s * 0.018 * gScale, r],
+          [x + Math.cos(a) * r * 0.84, yf + s * 0.018 * gScale, r + Math.sin(a) * r * 0.84],
+          0.025 * gScale,
           wheelColor,
           0.3
         );
       }
     }
-    m.lathe("y", [x, 0, r], [[s * yo, r * 0.24], [s * (yo + 0.06), r * 0.2]], spokes ? wheelColor : MAT.steel, 10, null, MAT.steel, 0.5);
+    m.lathe("y", [x, 0, r], [[s * yo, r * 0.24], [s * (yo + 0.06 * gScale), r * 0.2]], spokes ? wheelColor : MAT.steel, 10, null, MAT.steel, 0.5);
   }
-  m.lathe("y", [x, 0, r], [[-yi, 0.08], [yi, 0.08]], MAT.frame, 8, null, null, 0.2);
+  m.lathe("y", [x, 0, r], [[-yi, Math.max(0.03, 0.08 * gScale)], [yi, Math.max(0.03, 0.08 * gScale)]], MAT.frame, 8, null, null, 0.2);
 }
 
-function addBuffers(m: MeshBuilder, xBody: number, hw: number, chassis: RGB, zBeam = 1.05): void {
+function addBuffers(
+  m: MeshBuilder,
+  xBody: number,
+  hw: number,
+  chassis: RGB,
+  zBeam = 1.05,
+  bufferLen = BUFFER_LEN,
+  isNarrow = false,
+  gScale = 1
+): void {
+  const beamThick = 0.14 * gScale;
+  const beamDown = 0.24 * gScale;
+  const beamUp = 0.20 * gScale;
+  const shankLen = bufferLen * 0.65;
+  const plateLen = bufferLen * 0.95;
+  const ys = isNarrow ? [0] : [-Math.min(0.88, hw * 0.62), Math.min(0.88, hw * 0.62)];
   for (const s of [-1, 1]) {
     const x = s * xBody;
-    m.box(x - s * 0.14, x, -hw * 0.92, hw * 0.92, zBeam - 0.24, zBeam + 0.2, chassis, 0.25);
-    for (const y of [-0.88, 0.88]) {
-      m.lathe("x", [0, y, zBeam], [[x, 0.1], [x + s * 0.36, 0.085]], MAT.buffer, 10, null, null, 0.45);
-      m.lathe("x", [0, y, zBeam], [[x + s * 0.36, 0.21], [x + s * 0.52, 0.2]], MAT.steel, 14, MAT.steel, MAT.steel, 0.72);
+    m.box(x - s * beamThick, x, -hw * 0.92, hw * 0.92, zBeam - beamDown, zBeam + beamUp, chassis, 0.25);
+    for (const y of ys) {
+      m.lathe("x", [0, y, zBeam], [[x, 0.1 * gScale], [x + s * shankLen, 0.085 * gScale]], MAT.buffer, 10, null, null, 0.45);
+      m.lathe("x", [0, y, zBeam], [[x + s * shankLen, 0.21 * gScale], [x + s * plateLen, 0.2 * gScale]], MAT.steel, 14, MAT.steel, MAT.steel, 0.72);
     }
-    m.box(x, x + s * 0.42, -0.1, 0.1, zBeam - 0.18, zBeam - 0.02, MAT.black, 0.3);
+    m.box(x, x + s * bufferLen * 0.76, -0.1 * gScale, 0.1 * gScale, zBeam - 0.18 * gScale, zBeam - 0.02 * gScale, MAT.black, 0.3);
   }
 }
 
-function addBogieFrame(m: MeshBuilder, x0: number, x1: number, hw: number, chassis: RGB): void {
+function addBogieFrame(
+  m: MeshBuilder,
+  x0: number,
+  x1: number,
+  hw: number,
+  chassis: RGB,
+  gaugeHalf = GAUGE_HALF,
+  gScale = 1
+): void {
   const mx = (x0 + x1) / 2;
-  const sideY0 = GAUGE_HALF + 0.14;
-  const sideY1 = Math.min(hw - 0.15, GAUGE_HALF + 0.34);
-  m.pair(x0, x1, sideY0, sideY1, 0.52, 0.84, chassis, 0.22);
-  m.pair(mx - 0.45, mx + 0.45, sideY0, sideY1 + 0.06, 0.42, 0.72, dim(chassis, 0.8), 0.2);
-  m.box(mx - 0.25, mx + 0.25, -sideY0, sideY0, 0.58, 0.86, chassis, 0.2);
+  const sideY0 = gaugeHalf + 0.14 * gScale;
+  const sideY1 = Math.max(sideY0 + 0.04 * gScale, Math.min(hw - 0.04, gaugeHalf + 0.34 * gScale));
+  const halfMid = Math.min(0.45 * gScale, Math.abs(x1 - x0) * 0.25);
+  m.pair(x0, x1, sideY0, sideY1, 0.52 * gScale, 0.84 * gScale, chassis, 0.22);
+  m.pair(mx - halfMid, mx + halfMid, sideY0, sideY1 + 0.06 * gScale, 0.42 * gScale, 0.72 * gScale, dim(chassis, 0.8), 0.2);
+  m.box(mx - 0.25 * gScale, mx + 0.25 * gScale, -sideY0, sideY0, 0.58 * gScale, 0.86 * gScale, chassis, 0.2);
 }
 
 function addPantograph3D(
@@ -354,7 +399,7 @@ function addSideLouvre(m: MeshBuilder, x0: number, x1: number, hw: number, z0: n
 export function buildVehicleMesh(
   visual: ResolvedVehicleVisual,
   opts: { track?: boolean } = {}
-): { mesh: MeshBuilder; length: number } {
+): { mesh: MeshBuilder; length: number; height: number; width: number } {
   const m = new MeshBuilder();
   const app = visual.appearance;
   const liv = visual.livery;
@@ -368,14 +413,22 @@ export function buildVehicleMesh(
   const L = visual.lengthMm / 1000;
   const hw = (visual.widthMm / 1000) / 2;
   const H = visual.heightMm / 1000;
-  const xBody = L / 2 - BUFFER_LEN;
+  const gaugeM = Math.max(0.5, (visual.prototypeGaugeMm ?? 1435) / 1000);
+  const gaugeHalf = Math.min(gaugeM / 2, hw * 0.72);
+  const gScale = Math.max(0.42, Math.min(1.0, gaugeM / 1.435));
+  const isNarrow = gaugeM < 1.2;
+  const bufferLen = gScale >= 0.95 ? BUFFER_LEN : Math.min(BUFFER_LEN * gScale, L * 0.11);
+  const xBody = L / 2 - bufferLen;
   const bodyLen = xBody * 2;
   // Note: appearance pos=0 is front (+X), pos=1 is rear (-X)
   const mapX = (pos01: number): number => xBody - pos01 * bodyLen;
 
-  if (opts.track !== false) addTrackPlinth(m, L);
+  if (opts.track !== false) addTrackPlinth(m, L, gaugeHalf, gScale);
 
   const wheels: AppearanceWheel[] = app.wheels ?? [];
+  const maxWheelDia = wheels.length ? Math.max(...wheels.map((w) => w.diameterMm / 1000)) : 0.9 * gScale;
+  const zFrameBase = (base: number) =>
+    gScale >= 0.95 ? base : Math.max(maxWheelDia + 0.08, Math.min(base * gScale + 0.10, H * 0.36));
 
   if (app.bodyStyle === "STEAM_TENDER" || app.bodyStyle === "STEAM_TANK") {
     const isTank = app.bodyStyle === "STEAM_TANK";
@@ -396,8 +449,9 @@ export function buildVehicleMesh(
     );
     const zBoard = Math.min(zBoiler - boilerR + 0.15, Math.max(zFrame + 0.15, maxDrvDia + 0.16));
 
+    const frameHW = gScale >= 0.95 ? 0.58 : Math.min(0.58, hw * 0.5);
     // Red bar frame & elevated side running boards (stepping down at front to buffer beam)
-    m.box(locoBack, xBody, -0.58, 0.58, 0.55, zFrame + 0.1, chassis, 0.22);
+    m.box(locoBack, xBody, -frameHW, frameHW, 0.55 * gScale, zFrame + 0.1 * gScale, chassis, 0.22);
     // Main elevated running board along boiler sides
     m.pair(locoBack, smokeBack + 0.2, 0.5, hw, zBoard, zBoard + 0.12, MAT.black, 0.25);
     m.pair(locoBack, smokeBack + 0.2, hw - 0.08, hw + 0.02, zBoard - 0.08, zBoard + 0.03, chassis, 0.25);
@@ -536,8 +590,8 @@ export function buildVehicleMesh(
         m.pair(tBack + 0.12, tFront - 0.12, 0.92, hw - 0.16, 0.87, 1.24, chassis);
       } else {
         const tMid = (tBack + tFront) / 2;
-        addBogieFrame(m, tMid + 0.35, tFront - 0.35, hw, chassis);
-        addBogieFrame(m, tBack + 0.35, tMid - 0.35, hw, chassis);
+        addBogieFrame(m, tMid + 0.35 * gScale, tFront - 0.35 * gScale, hw, chassis, gaugeHalf, gScale);
+        addBogieFrame(m, tBack + 0.35 * gScale, tMid - 0.35 * gScale, hw, chassis, gaugeHalf, gScale);
       }
     }
     // Wheels + cylinders + coupling/connecting rods
@@ -545,14 +599,14 @@ export function buildVehicleMesh(
     for (const wh of wheels) {
       const wx = mapX(wh.pos);
       const wr = (wh.diameterMm / 1000) / 2;
-      addAxle(m, wx, wr, wheelCol, Boolean(wh.spokes));
+      addAxle(m, wx, wr, wheelCol, Boolean(wh.spokes), gaugeHalf, gScale);
       if (wh.driven && steam.boxpok) {
         for (let k = 0; k < 10; k++) {
           const a = k * Math.PI / 5;
           for (const sign of [-1, 1]) {
-            const y = sign * (GAUGE_HALF + 0.098);
+            const y = sign * (gaugeHalf + 0.098 * gScale);
             m.lathe("y", [wx + Math.cos(a) * wr * 0.55, 0, wr + Math.sin(a) * wr * 0.55],
-              [[y, wr * 0.14], [y + sign * 0.008, wr * 0.14]], MAT.black, 10, null, MAT.black);
+              [[y, wr * 0.14], [y + sign * 0.008 * gScale, wr * 0.14]], MAT.black, 10, null, MAT.black);
           }
         }
       }
@@ -562,60 +616,89 @@ export function buildVehicleMesh(
       const minX = Math.min(...driven.map((d) => d.x));
       const maxX = Math.max(...driven.map((d) => d.x));
       const rAvg = driven[0].r;
-      const yRod = GAUGE_HALF + 0.2;
+      const yRod = gaugeHalf + 0.2 * gScale;
       const zRod = rAvg * 0.7;
+      const cylY = gScale >= 0.95 ? hw - 0.28 : hw - 0.22 * gScale;
       for (const s of [-1, 1]) {
-        m.lathe("x", [0, s * (hw - 0.28), rAvg * 0.72], [[xBody - 2.1, 0.36], [xBody - 0.85, 0.36]], MAT.black, 14, MAT.black, MAT.black, 0.22);
-        m.rod([minX, s * yRod, zRod], [maxX, s * yRod, zRod], 0.055, MAT.steel, 0.82);
+        m.lathe("x", [0, s * cylY, rAvg * 0.72], [[xBody - 2.1 * gScale, 0.36 * gScale], [xBody - 0.85 * gScale, 0.36 * gScale]], MAT.black, 14, MAT.black, MAT.black, 0.22);
+        m.rod([minX, s * yRod, zRod], [maxX, s * yRod, zRod], 0.055 * gScale, MAT.steel, 0.82);
         const main = driven[Math.floor(driven.length / 2)];
-        m.rod([main.x, s * (yRod + 0.06), zRod], [xBody - 2.1, s * (hw - 0.28), rAvg * 0.72], 0.05, MAT.steel, 0.82);
+        m.rod([main.x, s * (yRod + 0.06 * gScale), zRod], [xBody - 2.1 * gScale, s * cylY, rAvg * 0.72], 0.05 * gScale, MAT.steel, 0.82);
       }
     }
     // 3-point warm headlamps at front
-    for (const y of [-0.88, 0.88]) m.lathe("x", [0, y, zFrame + 0.3], [[xBody - 0.2, 0.16], [xBody + 0.06, 0.16]], MAT.lamp, 10, MAT.black, MAT.lamp, 0.9);
-    m.lathe("x", [0, 0, zBoiler + boilerR * 0.85], [[smokeFront - 0.15, 0.14], [smokeFront + 0.14, 0.14]], MAT.lamp, 10, MAT.black, MAT.lamp, 0.9);
-    addBuffers(m, xBody, hw, chassis, 1.05);
+    const sLampY = Math.min(0.88, hw * 0.58);
+    for (const y of [-sLampY, sLampY]) m.lathe("x", [0, y, zFrame + 0.3 * gScale], [[xBody - 0.2 * gScale, 0.16 * gScale], [xBody + 0.06 * gScale, 0.16 * gScale]], MAT.lamp, 10, MAT.black, MAT.lamp, 0.9);
+    m.lathe("x", [0, 0, zBoiler + boilerR * 0.85], [[smokeFront - 0.15 * gScale, 0.14 * gScale], [smokeFront + 0.14 * gScale, 0.14 * gScale]], MAT.lamp, 10, MAT.black, MAT.lamp, 0.9);
+    addBuffers(m, xBody, hw, chassis, 1.05 * gScale, bufferLen, isNarrow, gScale);
   } else if (app.bodyStyle === "CENTER_CAB" || app.bodyStyle === "SHUNTER" || app.bodyStyle === "CROCODILE") {
     const isShunter = app.bodyStyle === "SHUNTER";
     const isCroc = app.bodyStyle === "CROCODILE";
-    const cabFront = app.cabLayout ? mapX(0.06) : isShunter ? mapX(0.62) : isCroc ? mapX(0.30) : mapX(0.35);
-    const cabBack = app.cabLayout ? mapX(0.21) : isShunter ? -xBody + 0.25 : isCroc ? mapX(0.70) : mapX(0.57);
-    const zFrame = 1.25;
-    const hHood = isCroc ? 2.45 : isShunter ? 2.55 : 2.75;
-    const hCab = H - 0.32;
+    const endInset = Math.min(0.25, bodyLen * 0.05);
+    const cabFront = app.cabLayout
+      ? mapX(0.06)
+      : isShunter
+        ? mapX(L < 6.0 ? 0.56 : 0.62)
+        : isCroc
+          ? mapX(0.30)
+          : mapX(0.35);
+    const cabBack = app.cabLayout ? mapX(0.21) : isShunter ? -xBody + endInset : isCroc ? mapX(0.70) : mapX(0.57);
+    const zFrame = zFrameBase(1.25);
+    const cabRoofRise = Math.min(0.32, Math.max(0.10, (H - zFrame) * 0.11));
+    const hCab = H - cabRoofRise;
+    const hHood =
+      gScale >= 0.95
+        ? isCroc ? 2.45 : isShunter ? 2.55 : 2.75
+        : zFrame + (hCab - zFrame) * (isCroc ? 0.45 : isShunter ? 0.50 : 0.56);
     const hoodHW = hw * 0.76;
+    const frameBot = Math.max(0.3, zFrame - 0.33 * gScale);
 
-    m.box(-xBody, xBody, -hw + 0.06, hw - 0.06, 0.92, zFrame, chassis, 0.22);
+    m.box(-xBody, xBody, -hw + 0.06 * gScale, hw - 0.06 * gScale, frameBot, zFrame, chassis, 0.22);
     // Hoods
-    m.loft([{ x: cabFront, pts: camberedProfile(zFrame, hHood, 0.16, hoodHW) }, { x: xBody - 0.15, pts: camberedProfile(zFrame, isCroc ? hHood - 0.45 : hHood, 0.16, hoodHW) }], (i) => (i >= 2 && i < 2 + ROOF_N ? dim(body, 0.9) : body));
+    const hoodRise = Math.min(0.16, Math.max(0.06, (hHood - zFrame) * 0.12));
+    const hoodInset = Math.min(0.15, bodyLen * 0.04);
+    m.loft([{ x: cabFront, pts: camberedProfile(zFrame, hHood, hoodRise, hoodHW) }, { x: xBody - hoodInset, pts: camberedProfile(zFrame, isCroc ? hHood - 0.45 * gScale : hHood, hoodRise, hoodHW) }], (i) => (i >= 2 && i < 2 + ROOF_N ? dim(body, 0.9) : body));
     if (!isShunter) {
-      m.loft([{ x: -xBody + 0.15, pts: camberedProfile(zFrame, isCroc ? hHood - 0.45 : hHood, 0.16, hoodHW) }, { x: cabBack, pts: camberedProfile(zFrame, hHood, 0.16, hoodHW) }], (i) => (i >= 2 && i < 2 + ROOF_N ? dim(body, 0.9) : body));
+      m.loft([{ x: -xBody + hoodInset, pts: camberedProfile(zFrame, isCroc ? hHood - 0.45 * gScale : hHood, hoodRise, hoodHW) }, { x: cabBack, pts: camberedProfile(zFrame, hHood, hoodRise, hoodHW) }], (i) => (i >= 2 && i < 2 + ROOF_N ? dim(body, 0.9) : body));
     }
     // Louvres
-    for (const sp of app.louvres ?? []) {
-      addSideLouvre(m, mapX(sp[1]), mapX(sp[0]), hoodHW, zFrame + 0.32, hHood - 0.38, body);
+    const lPad = Math.min(0.32, (hHood - zFrame) * 0.18);
+    if (hHood - zFrame > lPad * 2 + 0.12) {
+      for (const sp of app.louvres ?? []) {
+        addSideLouvre(m, mapX(sp[1]), mapX(sp[0]), hoodHW, zFrame + lPad, hHood - lPad, body);
+      }
     }
     // Raised cab
-    m.loft([{ x: cabBack, pts: camberedProfile(zFrame, hCab, 0.32, hw) }, { x: cabFront, pts: camberedProfile(zFrame, hCab, 0.32, hw) }], (i) => (i >= 2 && i < 2 + ROOF_N ? roof : body));
-    addSideWindow(m, cabBack + 0.35, cabFront - 0.35, hw, hHood + 0.18, hCab - 0.28, MAT.trim);
+    const cabSpan = Math.abs(cabFront - cabBack);
+    const winPadX = Math.min(0.35, cabSpan * 0.16);
+    const winZ0 = hHood + Math.min(0.18, (hCab - hHood) * 0.16);
+    const winZ1 = hCab - Math.min(0.28, (hCab - hHood) * 0.18);
+    m.loft([{ x: cabBack, pts: camberedProfile(zFrame, hCab, cabRoofRise, hw) }, { x: cabFront, pts: camberedProfile(zFrame, hCab, cabRoofRise, hw) }], (i) => (i >= 2 && i < 2 + ROOF_N ? roof : body));
+    if (cabSpan - winPadX * 2 > 0.1 && winZ1 - winZ0 > 0.1) {
+      addSideWindow(m, cabBack + winPadX, cabFront - winPadX, hw, winZ0, winZ1, MAT.trim);
+    }
     if (app.cabLayout === "BOTH_ENDS") {
       const rear = mapX(0.94), front = mapX(0.79);
-      m.loft([{ x: rear, pts: camberedProfile(zFrame, hCab, 0.32, hw) }, { x: front, pts: camberedProfile(zFrame, hCab, 0.32, hw) }], i => i >= 2 && i < 2 + ROOF_N ? roof : body);
-      addSideWindow(m, rear + 0.35, front - 0.35, hw, hHood + 0.18, hCab - 0.28);
-      m.pair(rear - 0.04, rear + 0.04, 0.2, 0.9, hHood + 0.18, hCab - 0.28, MAT.glass);
+      m.loft([{ x: rear, pts: camberedProfile(zFrame, hCab, cabRoofRise, hw) }, { x: front, pts: camberedProfile(zFrame, hCab, cabRoofRise, hw) }], i => i >= 2 && i < 2 + ROOF_N ? roof : body);
+      addSideWindow(m, rear + winPadX, front - winPadX, hw, winZ0, winZ1);
+      m.pair(rear - 0.04, rear + 0.04, 0.2 * gScale, Math.min(0.9, hw * 0.65), winZ0, winZ1, MAT.glass);
     }
     // Front/rear cab windows
-    for (const y of [-0.55, 0.55]) {
-      m.box(cabFront - 0.04, cabFront + 0.06, y - 0.34, y + 0.34, hHood + 0.18, hCab - 0.28, MAT.glass, 0.92);
-      m.box(cabBack - 0.06, cabBack + 0.04, y - 0.34, y + 0.34, hHood + 0.18, hCab - 0.28, MAT.glass, 0.92);
+    const fwY = hw * 0.38;
+    const fwHW = hw * 0.22;
+    if (winZ1 - winZ0 > 0.1) {
+      for (const y of [-fwY, fwY]) {
+        m.box(cabFront - 0.04, cabFront + 0.06, y - fwHW, y + fwHW, winZ0, winZ1, MAT.glass, 0.92);
+        m.box(cabBack - 0.06, cabBack + 0.04, y - fwHW, y + fwHW, winZ0, winZ1, MAT.glass, 0.92);
+      }
     }
-    if (stripe) m.pair(-xBody + 0.1, xBody - 0.1, hoodHW + 0.01, hw + 0.02, zFrame + 0.16, zFrame + 0.32, stripe, 0.4);
-    for (const bg of app.bogies ?? []) addBogieFrame(m, mapX(bg[1]), mapX(bg[0]), hw, chassis);
+    if (stripe) m.pair(-xBody + hoodInset, xBody - hoodInset, hoodHW + 0.01, hw + 0.02, zFrame + 0.16 * gScale, zFrame + 0.32 * gScale, stripe, 0.4);
+    for (const bg of app.bogies ?? []) addBogieFrame(m, mapX(bg[1]), mapX(bg[0]), hw, chassis, gaugeHalf, gScale);
     const driven: Array<{ x: number; r: number }> = [];
     for (const wh of wheels) {
       const wx = mapX(wh.pos);
       const wr = (wh.diameterMm / 1000) / 2;
-      addAxle(m, wx, wr, wheelCol, Boolean(wh.spokes));
+      addAxle(m, wx, wr, wheelCol, Boolean(wh.spokes), gaugeHalf, gScale);
       if (wh.driven) driven.push({ x: wx, r: wr });
     }
     if (driven.length >= 2) {
@@ -629,70 +712,86 @@ export function buildVehicleMesh(
         if (g.length < 2) continue;
         const minX = Math.min(...g.map((v) => v.x));
         const maxX = Math.max(...g.map((v) => v.x));
-        for (const s of [-1, 1]) m.rod([minX, s * (GAUGE_HALF + 0.19), g[0].r * 0.68], [maxX, s * (GAUGE_HALF + 0.19), g[0].r * 0.68], 0.05, MAT.steel, 0.8);
+        for (const s of [-1, 1]) m.rod([minX, s * (gaugeHalf + 0.19 * gScale), g[0].r * 0.68], [maxX, s * (gaugeHalf + 0.19 * gScale), g[0].r * 0.68], 0.05 * gScale, MAT.steel, 0.8);
       }
     }
     const pantos = app.pantographs ?? [];
-    pantos.forEach((p, idx) => addPantograph3D(m, mapX(p), hCab + 0.32, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "DIAMOND", idx === pantos.length - 1, app.collectorWidths?.[idx]));
+    pantos.forEach((p, idx) => addPantograph3D(m, mapX(p), hCab + cabRoofRise, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "DIAMOND", idx === pantos.length - 1, app.collectorWidths?.[idx]));
+    const lampY = Math.min(0.82, hw * 0.58);
+    const lampR = 0.14 * gScale;
     for (const s of [-1, 1]) {
-      for (const y of [-0.82, 0.82]) m.lathe("x", [0, y, zFrame + 0.25], [[s * (xBody - 0.12), 0.14], [s * (xBody + 0.04), 0.14]], MAT.lamp, 10, MAT.black, MAT.lamp, 0.9);
+      for (const y of [-lampY, lampY]) m.lathe("x", [0, y, zFrame + 0.25 * gScale], [[s * (xBody - 0.12 * gScale), lampR], [s * (xBody + 0.04 * gScale), lampR]], MAT.lamp, 10, MAT.black, MAT.lamp, 0.9);
     }
-    addBuffers(m, xBody, hw, chassis, 1.05);
+    addBuffers(m, xBody, hw, chassis, Math.min(1.05 * gScale, zFrame - 0.08 * gScale), bufferLen, isNarrow, gScale);
   } else if (app.bodyStyle === "FREIGHT") {
-    const zFrame = 1.15;
     const sub = visual.freightSubtype;
-    m.box(-xBody, xBody, -hw + 0.08, hw - 0.08, 0.88, zFrame, chassis, 0.22);
+    const zFrame =
+      sub === "FLAT"
+        ? gScale >= 0.95 ? 1.15 : Math.max(maxWheelDia + 0.06, Math.min(H * 0.85, 1.15 * gScale))
+        : zFrameBase(1.15);
+    const frameBot = Math.max(maxWheelDia * 0.55, zFrame - 0.27 * gScale);
+    m.box(-xBody, xBody, -hw + 0.08 * gScale, hw - 0.08 * gScale, frameBot, zFrame, chassis, 0.22);
     if (sub === "TANK") {
-      const rTank = Math.min(hw - 0.08, (H - zFrame - 0.35) / 2);
-      const zc = zFrame + rTank + 0.1;
-      const hxT = xBody - 0.65;
-      m.lathe("x", [0, 0, zc], [[-hxT - 0.35, rTank * 0.5], [-hxT, rTank], [hxT, rTank], [hxT + 0.35, rTank * 0.5]], body, 24, body, body, 0.45);
-      m.lathe("z", [0, 0, 0], [[zc + rTank - 0.12, 0.52], [zc + rTank + 0.45, 0.48]], dim(body, 0.86), 16, null, MAT.steel, 0.4);
-      m.box(-hxT + 0.8, hxT - 0.8, -0.35, 0.35, zc + rTank - 0.04, zc + rTank + 0.08, MAT.frame, 0.3);
+      const rTank = Math.min(hw - 0.08 * gScale, (H - zFrame - 0.35 * gScale) / 2);
+      const zc = zFrame + rTank + 0.1 * gScale;
+      const hxT = xBody - Math.min(0.65, bodyLen * 0.10);
+      m.lathe("x", [0, 0, zc], [[-hxT - 0.35 * gScale, rTank * 0.5], [-hxT, rTank], [hxT, rTank], [hxT + 0.35 * gScale, rTank * 0.5]], body, 24, body, body, 0.45);
+      m.lathe("z", [0, 0, 0], [[zc + rTank - 0.12 * gScale, 0.52 * gScale], [zc + rTank + 0.45 * gScale, 0.48 * gScale]], dim(body, 0.86), 16, null, MAT.steel, 0.4);
+      m.box(-hxT + 0.8 * gScale, hxT - 0.8 * gScale, -0.35 * gScale, 0.35 * gScale, zc + rTank - 0.04 * gScale, zc + rTank + 0.08 * gScale, MAT.frame, 0.3);
     } else if (sub === "HOPPER") {
+      const hIn = Math.min(0.4, bodyLen * 0.08);
       m.loft(
         [
-          { x: -xBody + 0.4, pts: [[-hw * 0.55, zFrame - 0.35], [hw * 0.55, zFrame - 0.35], [hw, H - 0.15], [-hw, H - 0.15]] },
-          { x: xBody - 0.4, pts: [[-hw * 0.55, zFrame - 0.35], [hw * 0.55, zFrame - 0.35], [hw, H - 0.15], [-hw, H - 0.15]] },
+          { x: -xBody + hIn, pts: [[-hw * 0.55, zFrame - 0.35 * gScale], [hw * 0.55, zFrame - 0.35 * gScale], [hw, H - 0.15 * gScale], [-hw, H - 0.15 * gScale]] },
+          { x: xBody - hIn, pts: [[-hw * 0.55, zFrame - 0.35 * gScale], [hw * 0.55, zFrame - 0.35 * gScale], [hw, H - 0.15 * gScale], [-hw, H - 0.15 * gScale]] },
         ],
         () => body
       );
     } else if (sub === "OPEN") {
-      const topZ = zFrame + 1.65;
-      m.box(-xBody + 0.2, xBody - 0.2, -hw, hw, zFrame, topZ, body, 0.2);
-      m.box(-xBody + 0.45, xBody - 0.45, -hw + 0.2, hw - 0.2, topZ - 0.08, topZ + 0.32, MAT.coal, 0.05);
-      for (let i = 1; i <= 5; i++) {
-        const rx = -xBody + (bodyLen * i) / 6;
-        m.pair(rx - 0.08, rx + 0.08, hw - 0.02, hw + 0.05, zFrame, topZ, dim(body, 0.68), 0.22);
+      const endIn = Math.min(0.2, bodyLen * 0.05);
+      const topZ = gScale >= 0.95 ? zFrame + 1.65 : Math.max(zFrame + 0.45 * gScale, H);
+      m.box(-xBody + endIn, xBody - endIn, -hw, hw, zFrame, topZ, body, 0.2);
+      m.box(-xBody + endIn * 2, xBody - endIn * 2, -hw + 0.2 * gScale, hw - 0.2 * gScale, topZ - 0.08 * gScale, topZ + 0.32 * gScale, MAT.coal, 0.05);
+      const ribs = Math.max(2, Math.min(5, Math.round(bodyLen / (1.8 * gScale))));
+      for (let i = 1; i <= ribs; i++) {
+        const rx = -xBody + (bodyLen * i) / (ribs + 1);
+        m.pair(rx - 0.08 * gScale, rx + 0.08 * gScale, hw - 0.02 * gScale, hw + 0.05 * gScale, zFrame, topZ, dim(body, 0.68), 0.22);
       }
     } else if (sub === "FLAT") {
-      m.box(-xBody + 0.1, xBody - 0.1, -hw, hw, zFrame, zFrame + 0.18, MAT.wood, 0.12);
-      for (let i = 0; i <= 6; i++) {
-        const sx = -xBody + 0.6 + ((bodyLen - 1.2) * i) / 6;
-        m.pair(sx - 0.07, sx + 0.07, hw - 0.06, hw + 0.05, zFrame, zFrame + 1.5, MAT.frame, 0.3);
+      const deckH = 0.16 * gScale;
+      const stakeH = Math.min(1.4, Math.max(0.42, 1.25 * gScale));
+      const stakeMargin = Math.min(0.55, bodyLen * 0.12);
+      const stakeCount = Math.max(2, Math.min(6, Math.round(bodyLen / (2.0 * gScale))));
+      const stakeHalf = 0.055 * gScale;
+      m.box(-xBody + 0.1 * gScale, xBody - 0.1 * gScale, -hw, hw, zFrame, zFrame + deckH, MAT.wood, 0.12);
+      for (let i = 0; i <= stakeCount; i++) {
+        const sx = -xBody + stakeMargin + ((bodyLen - stakeMargin * 2) * i) / stakeCount;
+        m.pair(sx - stakeHalf, sx + stakeHalf, hw - 0.06 * gScale, hw + 0.05 * gScale, zFrame, zFrame + stakeH, MAT.frame, 0.3);
       }
     } else if (sub === "CONTAINER") {
-      const cw = (bodyLen - 1.0) / 2;
-      m.box(0.25, 0.25 + cw, -hw + 0.12, hw - 0.12, zFrame, H - 0.1, body, 0.28);
-      m.box(-0.25 - cw, -0.25, -hw + 0.12, hw - 0.12, zFrame, H - 0.1, parseHex("#9a3412"), 0.28);
+      const cw = (bodyLen - 1.0 * gScale) / 2;
+      m.box(0.25 * gScale, 0.25 * gScale + cw, -hw + 0.12 * gScale, hw - 0.12 * gScale, zFrame, H - 0.1 * gScale, body, 0.28);
+      m.box(-0.25 * gScale - cw, -0.25 * gScale, -hw + 0.12 * gScale, hw - 0.12 * gScale, zFrame, H - 0.1 * gScale, parseHex("#9a3412"), 0.28);
     } else {
-      const topZ = H - 0.45;
-      m.loft([{ x: -xBody + 0.15, pts: camberedProfile(zFrame, topZ, 0.42, hw) }, { x: xBody - 0.15, pts: camberedProfile(zFrame, topZ, 0.42, hw) }], (i) => (i >= 2 && i < 2 + ROOF_N ? roof : body));
+      const topZ = H - 0.45 * gScale;
+      const rise = 0.42 * gScale;
+      const endIn = Math.min(0.15, bodyLen * 0.04);
+      m.loft([{ x: -xBody + endIn, pts: camberedProfile(zFrame, topZ, rise, hw) }, { x: xBody - endIn, pts: camberedProfile(zFrame, topZ, rise, hw) }], (i) => (i >= 2 && i < 2 + ROOF_N ? roof : body));
       const ribs = sub === "SLIDING" ? 2 : 6;
       for (let i = 1; i < ribs; i++) {
         const rx = -xBody + (bodyLen * i) / ribs;
-        m.pair(rx - 0.06, rx + 0.06, hw - 0.02, hw + 0.045, zFrame, topZ, dim(body, 0.65), 0.22);
+        m.pair(rx - 0.06 * gScale, rx + 0.06 * gScale, hw - 0.02 * gScale, hw + 0.045 * gScale, zFrame, topZ, dim(body, 0.65), 0.22);
       }
     }
-    for (const bg of app.bogies ?? []) addBogieFrame(m, mapX(bg[1]), mapX(bg[0]), hw, chassis);
-    for (const wh of wheels) addAxle(m, mapX(wh.pos), (wh.diameterMm / 1000) / 2, wheelCol, Boolean(wh.spokes));
-    addBuffers(m, xBody, hw, chassis, 1.05);
+    for (const bg of app.bogies ?? []) addBogieFrame(m, mapX(bg[1]), mapX(bg[0]), hw, chassis, gaugeHalf, gScale);
+    for (const wh of wheels) addAxle(m, mapX(wh.pos), (wh.diameterMm / 1000) / 2, wheelCol, Boolean(wh.spokes), gaugeHalf, gScale);
+    addBuffers(m, xBody, hw, chassis, Math.min(1.05 * gScale, zFrame - 0.06 * gScale), bufferLen, isNarrow, gScale);
   } else {
     // BOX, SLOPE, MODERN, RAILBUS, STREAMLINED, COACH
     const style = app.bodyStyle;
-    const zBot = 1.08;
-    const zTop = H - 0.48;
-    const rise = style === "COACH" ? 0.52 : 0.46;
+    const zBot = zFrameBase(1.08);
+    const zTop = H - 0.48 * gScale;
+    const rise = (style === "COACH" ? 0.52 : 0.46) * gScale;
     const slope =
       style === "COACH"
         ? 0.18
@@ -786,8 +885,8 @@ export function buildVehicleMesh(
       }
     }
     // Bogies & wheels
-    for (const bg of app.bogies ?? []) addBogieFrame(m, mapX(bg[1]), mapX(bg[0]), hw, chassis);
-    for (const wh of wheels) addAxle(m, mapX(wh.pos), (wh.diameterMm / 1000) / 2, wheelCol, Boolean(wh.spokes));
+    for (const bg of app.bogies ?? []) addBogieFrame(m, mapX(bg[1]), mapX(bg[0]), hw, chassis, gaugeHalf, gScale);
+    for (const wh of wheels) addAxle(m, mapX(wh.pos), (wh.diameterMm / 1000) / 2, wheelCol, Boolean(wh.spokes), gaugeHalf, gScale);
     for (const pos of visual.joints ?? (app.articulated ? [0.5] : [])) {
       m.box(mapX(pos) - 0.2, mapX(pos) + 0.2, -hw - 0.06, hw + 0.06, zBot, zTop + rise + 0.02, MAT.frame);
     }
@@ -819,25 +918,31 @@ export function buildVehicleMesh(
       addPantograph3D(m, mapX(p), zTop + rise, app.pantographStyles?.[idx] ?? app.pantographStyle ?? "SINGLE_ARM", idx === pantos.length - 1, app.collectorWidths?.[idx]);
     });
     if (style !== "STREAMLINED") {
-      addBuffers(m, xBody, hw, chassis, 1.05);
+      addBuffers(m, xBody, hw, chassis, Math.min(1.05 * gScale, zBot - 0.03 * gScale), bufferLen, isNarrow, gScale);
     }
   }
 
-  return { mesh: m, length: L };
+  return { mesh: m, length: L, height: H, width: hw * 2 };
 }
 
 /** Coupled vehicles on one track, first vehicle in front (+X). */
-export function buildTrainMesh(visuals: ResolvedVehicleVisual[]): { mesh: MeshBuilder; length: number } {
+export function buildTrainMesh(visuals: ResolvedVehicleVisual[]): { mesh: MeshBuilder; length: number; height: number; width: number } {
   const m = new MeshBuilder();
   const vehicles = visuals.map((v) => buildVehicleMesh(v, { track: false }));
   const length = vehicles.reduce((sum, v) => sum + v.length, 0);
-  addTrackPlinth(m, length);
+  const height = Math.max(0.9, ...vehicles.map((v) => v.height));
+  const width = Math.max(0.9, ...vehicles.map((v) => v.width));
+  const first = visuals[0];
+  const gaugeM = Math.max(0.5, (first?.prototypeGaugeMm ?? 1435) / 1000);
+  const gaugeHalf = Math.min(gaugeM / 2, (width / 2) * 0.72);
+  const gScale = Math.max(0.42, Math.min(1.0, gaugeM / 1.435));
+  addTrackPlinth(m, length, gaugeHalf, gScale);
   let front = length / 2;
   for (const v of vehicles) {
     m.append(v.mesh, front - v.length / 2);
     front -= v.length;
   }
-  return { mesh: m, length };
+  return { mesh: m, length, height, width };
 }
 
 function perspectiveMatrix(fovRad: number, aspect: number, near: number, far: number): Float32Array {
@@ -997,7 +1102,7 @@ export function mountVehicle3D(
   gl.useProgram(prog);
 
   const isTrain = Array.isArray(visual);
-  const { mesh, length } = isTrain ? buildTrainMesh(visual) : buildVehicleMesh(visual);
+  const { mesh, length, height, width } = isTrain ? buildTrainMesh(visual) : buildVehicleMesh(visual);
   const makeBuf = (arr: number[]): WebGLBuffer => {
     const b = gl.createBuffer()!;
     gl.bindBuffer(gl.ARRAY_BUFFER, b);
@@ -1031,8 +1136,13 @@ export function mountVehicle3D(
   // A train is shown from the side and standing still, far enough away that both ends are in view.
   const defaultYaw = isTrain ? 1.35 : 0.62;
   const halfWidthPerDist = Math.tan((19 * Math.PI) / 180) * (Math.max(100, canvas.clientWidth) / Math.max(100, canvas.clientHeight));
-  const trainDist = (length / 2 + 2) * (Math.sin(defaultYaw) / halfWidthPerDist + Math.cos(defaultYaw));
-  const defaultDist = Math.max(12, isTrain ? trainDist : length * 1.02);
+  const trainPad = Math.max(0.9, Math.min(2, length * 0.22));
+  const trainDist = (length / 2 + trainPad) * (Math.sin(defaultYaw) / halfWidthPerDist + Math.cos(defaultYaw));
+  const defaultDist = isTrain
+    ? Math.max(4.8, trainDist, height * 2.3)
+    : Math.max(4.0, Math.max(length * 1.05, height * 2.3, width * 2.6));
+  const minDist = Math.max(2.0, defaultDist * 0.32);
+  const targetZ = Math.max(0.45, height * 0.45);
   const defaultPitch = isTrain ? 0.2 : 0.28;
   const maxDist = defaultDist * 2.4;
   let yaw = defaultYaw;
@@ -1079,7 +1189,7 @@ export function mountVehicle3D(
   };
   const onWheel = (e: WheelEvent) => {
     e.preventDefault();
-    dist = Math.max(5.5, Math.min(maxDist, dist * (1 + e.deltaY * 0.001)));
+    dist = Math.max(minDist, Math.min(maxDist, dist * (1 + e.deltaY * 0.001)));
   };
 
   btnAuto.addEventListener("click", onAutoClick);
@@ -1106,13 +1216,13 @@ export function mountVehicle3D(
     }
 
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    const target: P3 = [0, 0, 1.85];
+    const target: P3 = [0, 0, targetZ];
     const eye: P3 = [
       target[0] + dist * Math.cos(pitch) * Math.cos(yaw),
       target[1] + dist * Math.cos(pitch) * Math.sin(yaw),
       target[2] + dist * Math.sin(pitch),
     ];
-    const proj = perspectiveMatrix((38 * Math.PI) / 180, w / h, 0.2, Math.max(200, maxDist + length));
+    const proj = perspectiveMatrix((38 * Math.PI) / 180, w / h, 0.1, Math.max(200, maxDist + length));
     const view = lookAtMatrix(eye, target, [0, 0, 1]);
     const mvp = mulMat4(proj, view);
     gl.uniformMatrix4fv(uMvp, false, mvp);

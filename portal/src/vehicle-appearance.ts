@@ -100,6 +100,7 @@ export interface ResolvedVehicleVisual {
   lengthMm: number;
   widthMm: number;
   heightMm: number;
+  prototypeGaugeMm: number;
   freightSubtype: FreightSubtype;
   isElectric: boolean;
   isBaggage: boolean;
@@ -116,6 +117,7 @@ export interface ResolveVisualInput {
     kind?: string;
     category?: string;
     traction?: string;
+    axleFormula?: string;
     lengthMm?: number;
     eras?: string[];
     railways?: string[];
@@ -127,6 +129,7 @@ export interface ResolveVisualInput {
     kind?: string;
     category?: string;
     traction?: string;
+    axleFormula?: string;
     lengthMm?: number;
     eras?: string[];
     railways?: string[];
@@ -144,7 +147,158 @@ export interface ResolveVisualInput {
     appearance?: VehicleAppearance;
     livery?: VehicleLivery;
   };
+  scale?: string;
   scaleRatio?: number;
+  gaugeMm?: number;
+  prototypeGaugeMm?: number;
+}
+
+const SCALE_PROTO_GAUGE_TABLE: Record<string, Array<[number, number]>> = {
+  H0: [
+    [16.5, 1435],
+    [12, 1000],
+    [10.5, 914],
+    [9, 750],
+    [6.5, 600],
+  ],
+  OO: [
+    [16.5, 1435],
+    [12, 914],
+    [9, 750],
+  ],
+  N: [
+    [9, 1435],
+    [6.5, 1000],
+    [4.5, 750],
+  ],
+  TT: [
+    [12, 1435],
+    [9, 1000],
+    [6.5, 750],
+  ],
+  Z: [[6.5, 1435]],
+  "0": [
+    [32, 1435],
+    [22.5, 1000],
+    [16.5, 750],
+  ],
+  "1": [
+    [45, 1435],
+    [32, 1000],
+  ],
+  G: [[45, 1000]],
+  IIm: [[45, 1000]],
+  S: [[22.5, 1435]],
+};
+
+function normalizeScaleCode(scale?: string): string | undefined {
+  if (!scale) return undefined;
+  const trimmed = scale.trim();
+  if (!trimmed) return undefined;
+  if (trimmed === "HO") return "H0";
+  if (trimmed === "O") return "0";
+  if (trimmed === "IIm") return "G";
+  return trimmed;
+}
+
+export function resolvePrototypeGaugeMm(opts: {
+  scale?: string;
+  scaleRatio?: number;
+  gaugeMm?: number;
+  prototypeGaugeMm?: number;
+  widthMm?: number;
+}): number {
+  if (typeof opts.prototypeGaugeMm === "number" && Number.isFinite(opts.prototypeGaugeMm) && opts.prototypeGaugeMm > 0) {
+    return Math.round(opts.prototypeGaugeMm);
+  }
+  const scale = normalizeScaleCode(opts.scale);
+  if (scale && typeof opts.gaugeMm === "number" && Number.isFinite(opts.gaugeMm) && opts.gaugeMm > 0) {
+    const entries = SCALE_PROTO_GAUGE_TABLE[scale];
+    if (entries) {
+      for (const [modelMm, protoMm] of entries) {
+        if (Math.abs(opts.gaugeMm - modelMm) < 0.05) return protoMm;
+      }
+    }
+  }
+  if (
+    typeof opts.gaugeMm === "number" &&
+    Number.isFinite(opts.gaugeMm) &&
+    opts.gaugeMm > 0 &&
+    typeof opts.scaleRatio === "number" &&
+    Number.isFinite(opts.scaleRatio) &&
+    opts.scaleRatio > 0
+  ) {
+    return Math.max(500, Math.min(1676, Math.round(opts.gaugeMm * opts.scaleRatio)));
+  }
+  if (typeof opts.widthMm === "number" && Number.isFinite(opts.widthMm) && opts.widthMm > 0) {
+    if (opts.widthMm < 1600) return 600;
+    if (opts.widthMm < 2150) return 750;
+    if (opts.widthMm < 2560) return 1000;
+  }
+  return 1435;
+}
+
+function loadingGaugeFactors(prototypeGaugeMm: number): {
+  widthFactor: number;
+  heightFactor: number;
+  wheelFactor: number;
+} {
+  if (prototypeGaugeMm >= 1300) return { widthFactor: 1, heightFactor: 1, wheelFactor: 1 };
+  if (prototypeGaugeMm >= 900) return { widthFactor: 0.82, heightFactor: 0.83, wheelFactor: 0.78 };
+  if (prototypeGaugeMm >= 675) return { widthFactor: 0.72, heightFactor: 0.76, wheelFactor: 0.65 };
+  return { widthFactor: 0.44, heightFactor: 0.56, wheelFactor: 0.42 };
+}
+
+function parseSimpleAxleFormula(formula?: string): { rigid?: number; bogies?: [number, number] } | null {
+  if (!formula) return null;
+  const f = formula.trim().replace(/[()]/g, "").replace(/\s+/g, "");
+  if (!f) return null;
+  if (/^(1|A|Ao)$/i.test(f)) return { rigid: 1 };
+  if (/^(B|Bo|2)$/i.test(f)) return { rigid: 2 };
+  if (/^(C|Co|3)$/i.test(f)) return { rigid: 3 };
+  if (/^(D|Do|4)$/i.test(f)) return { rigid: 4 };
+  if (/^(Bo'?Bo'|B'?B'|2'?2'|B'?2'|2'?B')$/i.test(f)) return { bogies: [2, 2] };
+  if (/^(Co'?Co'|C'?C'|3'?3')$/i.test(f)) return { bogies: [3, 3] };
+  return null;
+}
+
+function synthesizeWheelsFromAxleFormula(
+  axleFormula: string | undefined,
+  fallbackWheels: AppearanceWheel[],
+  fallbackBogies: Span01[] | undefined,
+  wheelDiaMm: number,
+  driven: boolean,
+  spokes: boolean
+): { wheels: AppearanceWheel[]; bogies?: Span01[] } {
+  const parsed = parseSimpleAxleFormula(axleFormula);
+  if (!parsed) return { wheels: fallbackWheels, bogies: fallbackBogies };
+  const makeWheel = (pos: number): AppearanceWheel => ({
+    pos,
+    diameterMm: wheelDiaMm,
+    ...(driven ? { driven: true } : {}),
+    ...(spokes ? { spokes: true } : {}),
+  });
+  if (parsed.rigid !== undefined) {
+    const positions =
+      parsed.rigid === 1
+        ? [0.5]
+        : parsed.rigid === 2
+          ? [0.25, 0.75]
+          : parsed.rigid === 3
+            ? [0.22, 0.5, 0.78]
+            : [0.18, 0.39, 0.61, 0.82];
+    return { wheels: positions.map(makeWheel), bogies: undefined };
+  }
+  if (parsed.bogies?.[0] === 2 && parsed.bogies?.[1] === 2) {
+    return {
+      bogies: [[0.14, 0.35], [0.65, 0.86]],
+      wheels: [0.17, 0.32, 0.68, 0.83].map(makeWheel),
+    };
+  }
+  return {
+    bogies: [[0.12, 0.37], [0.63, 0.88]],
+    wheels: [0.15, 0.245, 0.34, 0.66, 0.755, 0.85].map(makeWheel),
+  };
 }
 
 const DEFAULT_LIVERIES: Record<string, VehicleLivery> = {
@@ -256,17 +410,24 @@ function synthesizeGenericAppearance(
   category: string,
   traction: string,
   lengthMm: number,
-  freightSubtype: FreightSubtype
+  freightSubtype: FreightSubtype,
+  axleFormula: string | undefined,
+  prototypeGaugeMm: number
 ): VehicleAppearance {
+  const { widthFactor, heightFactor, wheelFactor } = loadingGaugeFactors(prototypeGaugeMm);
+  const sw = (mm: number) => Math.round(mm * widthFactor);
+  const sh = (mm: number) => Math.round(mm * heightFactor);
+  const sd = (mm: number) => Math.max(300, Math.round(mm * wheelFactor));
+
   if (category === "STEAM" || traction === "STEAM") {
     const isTank = lengthMm < 15000;
     return {
       bodyStyle: isTank ? "STEAM_TANK" : "STEAM_TENDER",
-      widthMm: 3000,
-      heightMm: 4300,
+      widthMm: sw(3000),
+      heightMm: sh(4300),
       steam: {
-        boilerDiameterMm: 1650,
-        boilerCenterHeightMm: 2850,
+        boilerDiameterMm: sh(1650),
+        boilerCenterHeightMm: sh(2850),
         windDeflectors: isTank ? "NONE" : "WITTE",
         domes: 2,
         tenderStyle: isTank ? "NONE" : "BOX",
@@ -274,126 +435,183 @@ function synthesizeGenericAppearance(
       },
       wheels: isTank
         ? [
-            { pos: 0.16, diameterMm: 900, spokes: true },
-            { pos: 0.34, diameterMm: 1450, spokes: true, driven: true },
-            { pos: 0.50, diameterMm: 1450, spokes: true, driven: true },
-            { pos: 0.66, diameterMm: 1450, spokes: true, driven: true },
-            { pos: 0.84, diameterMm: 900, spokes: true },
+            { pos: 0.16, diameterMm: sd(900), spokes: true },
+            { pos: 0.34, diameterMm: sd(1450), spokes: true, driven: true },
+            { pos: 0.50, diameterMm: sd(1450), spokes: true, driven: true },
+            { pos: 0.66, diameterMm: sd(1450), spokes: true, driven: true },
+            { pos: 0.84, diameterMm: sd(900), spokes: true },
           ]
         : [
-            { pos: 0.12, diameterMm: 900, spokes: true },
-            { pos: 0.24, diameterMm: 1550, spokes: true, driven: true },
-            { pos: 0.35, diameterMm: 1550, spokes: true, driven: true },
-            { pos: 0.46, diameterMm: 1550, spokes: true, driven: true },
-            { pos: 0.69, diameterMm: 1000, spokes: true },
-            { pos: 0.77, diameterMm: 1000, spokes: true },
-            { pos: 0.85, diameterMm: 1000, spokes: true },
-            { pos: 0.92, diameterMm: 1000, spokes: true },
+            { pos: 0.12, diameterMm: sd(900), spokes: true },
+            { pos: 0.24, diameterMm: sd(1550), spokes: true, driven: true },
+            { pos: 0.35, diameterMm: sd(1550), spokes: true, driven: true },
+            { pos: 0.46, diameterMm: sd(1550), spokes: true, driven: true },
+            { pos: 0.69, diameterMm: sd(1000), spokes: true },
+            { pos: 0.77, diameterMm: sd(1000), spokes: true },
+            { pos: 0.85, diameterMm: sd(1000), spokes: true },
+            { pos: 0.92, diameterMm: sd(1000), spokes: true },
           ],
     };
   }
 
   if (category === "ELECTRIC" || (kind === "LOCO" && traction === "ELECTRIC")) {
+    const running = synthesizeWheelsFromAxleFormula(
+      axleFormula,
+      [
+        { pos: 0.17, diameterMm: sd(1250) },
+        { pos: 0.32, diameterMm: sd(1250) },
+        { pos: 0.68, diameterMm: sd(1250) },
+        { pos: 0.83, diameterMm: sd(1250) },
+      ],
+      [[0.14, 0.35], [0.65, 0.86]],
+      sd(1250),
+      false,
+      false
+    );
     return {
       bodyStyle: "BOX",
-      widthMm: 3050,
-      heightMm: 4380,
+      widthMm: sw(3050),
+      heightMm: sh(4380),
       frontSlope: 0.04,
       pantographs: [0.28, 0.72],
       pantographStyle: "SINGLE_ARM",
       windows: [[0.08, 0.14], [0.86, 0.92]],
       louvres: [[0.25, 0.40], [0.60, 0.75]],
-      bogies: [[0.14, 0.35], [0.65, 0.86]],
-      wheels: [
-        { pos: 0.17, diameterMm: 1250 },
-        { pos: 0.32, diameterMm: 1250 },
-        { pos: 0.68, diameterMm: 1250 },
-        { pos: 0.83, diameterMm: 1250 },
-      ],
+      bogies: running.bogies,
+      wheels: running.wheels,
     };
   }
 
   if (category === "DIESEL" || (kind === "LOCO" && traction === "DIESEL")) {
-    const isShort = lengthMm < 13000;
-    return {
-      bodyStyle: isShort ? "CENTER_CAB" : "SLOPE",
-      widthMm: 3020,
-      heightMm: 4250,
-      frontSlope: isShort ? 0 : 0.08,
-      windows: isShort ? [[0.38, 0.54]] : [[0.10, 0.16], [0.84, 0.90]],
-      louvres: isShort ? [[0.10, 0.31], [0.61, 0.89]] : [[0.28, 0.43], [0.57, 0.72]],
-      bogies: isShort ? undefined : [[0.14, 0.36], [0.64, 0.86]],
-      wheels: isShort
+    const parsedAxles = parseSimpleAxleFormula(axleFormula);
+    const isShunter = lengthMm < 7500 || (lengthMm < 9500 && parsedAxles?.rigid === 2);
+    const isShort = !isShunter && lengthMm < 13000;
+    const bodyStyle: BodyStyle = isShunter ? "SHUNTER" : isShort ? "CENTER_CAB" : "SLOPE";
+    const defaultDia = sd(isShunter ? 950 : isShort ? 1100 : 1000);
+    const fallbackWheels = isShunter
+      ? [
+          { pos: 0.25, diameterMm: defaultDia, driven: true },
+          { pos: 0.75, diameterMm: defaultDia, driven: true },
+        ]
+      : isShort
         ? [
-            { pos: 0.22, diameterMm: 1100, driven: true },
-            { pos: 0.50, diameterMm: 1100, driven: true },
-            { pos: 0.78, diameterMm: 1100, driven: true },
+            { pos: 0.22, diameterMm: defaultDia, driven: true },
+            { pos: 0.50, diameterMm: defaultDia, driven: true },
+            { pos: 0.78, diameterMm: defaultDia, driven: true },
           ]
         : [
-            { pos: 0.17, diameterMm: 1000 },
-            { pos: 0.33, diameterMm: 1000 },
-            { pos: 0.67, diameterMm: 1000 },
-            { pos: 0.83, diameterMm: 1000 },
-          ],
+            { pos: 0.17, diameterMm: defaultDia },
+            { pos: 0.33, diameterMm: defaultDia },
+            { pos: 0.67, diameterMm: defaultDia },
+            { pos: 0.83, diameterMm: defaultDia },
+          ];
+    const fallbackBogies: Span01[] | undefined = isShunter || isShort ? undefined : [[0.14, 0.36], [0.64, 0.86]];
+    const running = synthesizeWheelsFromAxleFormula(
+      axleFormula,
+      fallbackWheels,
+      fallbackBogies,
+      defaultDia,
+      isShunter || isShort,
+      false
+    );
+    return {
+      bodyStyle,
+      widthMm: sw(3020),
+      heightMm: sh(isShunter ? 3500 : 4250),
+      frontSlope: isShunter || isShort ? 0 : 0.08,
+      windows: isShunter ? [[0.62, 0.88]] : isShort ? [[0.38, 0.54]] : [[0.10, 0.16], [0.84, 0.90]],
+      louvres: isShunter
+        ? [[0.10, 0.50]]
+        : isShort
+          ? [[0.10, 0.31], [0.61, 0.89]]
+          : [[0.28, 0.43], [0.57, 0.72]],
+      bogies: running.bogies,
+      wheels: running.wheels,
     };
   }
 
   if (category === "RAILCAR" || kind === "RAILCAR") {
+    const running = synthesizeWheelsFromAxleFormula(
+      axleFormula,
+      [
+        { pos: 0.19, diameterMm: sd(950) },
+        { pos: 0.27, diameterMm: sd(950) },
+        { pos: 0.73, diameterMm: sd(950) },
+        { pos: 0.81, diameterMm: sd(950) },
+      ],
+      [[0.15, 0.31], [0.69, 0.85]],
+      sd(950),
+      false,
+      false
+    );
     return {
       bodyStyle: "STREAMLINED",
-      widthMm: 2950,
-      heightMm: 4050,
+      widthMm: sw(2950),
+      heightMm: sh(4050),
       frontSlope: 0.14,
       windows: [[0.12, 0.90]],
-      bogies: [[0.15, 0.31], [0.69, 0.85]],
-      wheels: [
-        { pos: 0.19, diameterMm: 950 },
-        { pos: 0.27, diameterMm: 950 },
-        { pos: 0.73, diameterMm: 950 },
-        { pos: 0.81, diameterMm: 950 },
-      ],
+      bogies: running.bogies,
+      wheels: running.wheels,
     };
   }
 
   if (COACH_CATEGORIES.has(category) || category === "BAGGAGE") {
-    const isLong = lengthMm >= 17000;
-    return {
-      bodyStyle: "COACH",
-      widthMm: 2880,
-      heightMm: 4050,
-      windows: category === "BAGGAGE" ? [[0.08, 0.16], [0.84, 0.92]] : [[0.08, 0.92]],
-      bogies: isLong ? [[0.11, 0.26], [0.74, 0.89]] : undefined,
-      wheels: isLong
+    const isLong = lengthMm >= 17000 || (prototypeGaugeMm < 1300 && lengthMm >= 11500);
+    const coachDia = sd(isLong ? 920 : 950);
+    const running = synthesizeWheelsFromAxleFormula(
+      axleFormula,
+      isLong
         ? [
-            { pos: 0.14, diameterMm: 920 },
-            { pos: 0.23, diameterMm: 920 },
-            { pos: 0.77, diameterMm: 920 },
-            { pos: 0.86, diameterMm: 920 },
+            { pos: 0.14, diameterMm: coachDia },
+            { pos: 0.23, diameterMm: coachDia },
+            { pos: 0.77, diameterMm: coachDia },
+            { pos: 0.86, diameterMm: coachDia },
           ]
         : [
-            { pos: 0.23, diameterMm: 950 },
-            { pos: 0.77, diameterMm: 950 },
+            { pos: 0.23, diameterMm: coachDia },
+            { pos: 0.77, diameterMm: coachDia },
           ],
+      isLong ? [[0.11, 0.26], [0.74, 0.89]] : undefined,
+      coachDia,
+      false,
+      false
+    );
+    return {
+      bodyStyle: "COACH",
+      widthMm: sw(2880),
+      heightMm: sh(4050),
+      windows: category === "BAGGAGE" ? [[0.08, 0.16], [0.84, 0.92]] : [[0.08, 0.92]],
+      bogies: running.bogies,
+      wheels: running.wheels,
     };
   }
 
   const isBogieWagon = lengthMm >= 13500 || freightSubtype === "CONTAINER" || freightSubtype === "SLIDING";
-  return {
-    bodyStyle: "FREIGHT",
-    widthMm: 2920,
-    heightMm: freightSubtype === "FLAT" ? 1300 : freightSubtype === "OPEN" ? 2850 : 3950,
-    bogies: isBogieWagon ? [[0.12, 0.28], [0.72, 0.88]] : undefined,
-    wheels: isBogieWagon
+  const freightDia = sd(920);
+  const running = synthesizeWheelsFromAxleFormula(
+    axleFormula,
+    isBogieWagon
       ? [
-          { pos: 0.15, diameterMm: 920 },
-          { pos: 0.25, diameterMm: 920 },
-          { pos: 0.75, diameterMm: 920 },
-          { pos: 0.85, diameterMm: 920 },
+          { pos: 0.15, diameterMm: freightDia },
+          { pos: 0.25, diameterMm: freightDia },
+          { pos: 0.75, diameterMm: freightDia },
+          { pos: 0.85, diameterMm: freightDia },
         ]
       : [
-          { pos: 0.24, diameterMm: 920 },
-          { pos: 0.76, diameterMm: 920 },
+          { pos: 0.24, diameterMm: freightDia },
+          { pos: 0.76, diameterMm: freightDia },
         ],
+    isBogieWagon ? [[0.12, 0.28], [0.72, 0.88]] : undefined,
+    freightDia,
+    false,
+    false
+  );
+  return {
+    bodyStyle: "FREIGHT",
+    widthMm: sw(2920),
+    heightMm: freightSubtype === "FLAT" ? sh(1300) : freightSubtype === "OPEN" ? sh(2850) : sh(3950),
+    bogies: running.bogies,
+    wheels: running.wheels,
   };
 }
 
@@ -434,11 +652,20 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
         : defaultLengthFor(category, kind, traction));
 
   const explicitAppearance = unit?.appearance ?? article?.appearance;
+  const prototypeGaugeMm = resolvePrototypeGaugeMm({
+    scale: input.scale,
+    scaleRatio: input.scaleRatio,
+    gaugeMm: input.gaugeMm,
+    prototypeGaugeMm: input.prototypeGaugeMm,
+    widthMm: explicitAppearance?.widthMm ?? proto?.appearance?.widthMm,
+  });
+  const { widthFactor, heightFactor } = loadingGaugeFactors(prototypeGaugeMm);
+  const axleFormula = unit?.axleFormula ?? proto?.axleFormula;
   const isPrototypeSpecific = Boolean(explicitAppearance || proto?.appearance);
   const appearance =
     explicitAppearance ??
     proto?.appearance ??
-    synthesizeGenericAppearance(kind, category, traction, lengthMm, freightSubtype);
+    synthesizeGenericAppearance(kind, category, traction, lengthMm, freightSubtype, axleFormula, prototypeGaugeMm);
 
   const isSteam = appearance.bodyStyle === "STEAM_TENDER" || appearance.bodyStyle === "STEAM_TANK";
   const isElectric =
@@ -495,12 +722,14 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
     if (derived.length > 0) joints = derived;
   }
 
+  const drawnHeightFallback = Math.round((DRAWN_HEIGHT_MM[appearance.bodyStyle] ?? 4300) * heightFactor);
   return {
     appearance,
     livery,
-    lengthMm: Math.max(5500, lengthMm),
-    widthMm: appearance.widthMm ?? 3000,
-    heightMm: appearance.heightMm ?? DRAWN_HEIGHT_MM[appearance.bodyStyle] ?? 4300,
+    lengthMm: Math.max(1500, lengthMm),
+    widthMm: appearance.widthMm ?? Math.round(3000 * widthFactor),
+    heightMm: appearance.heightMm ?? drawnHeightFallback,
+    prototypeGaugeMm,
     freightSubtype,
     isElectric,
     isBaggage,

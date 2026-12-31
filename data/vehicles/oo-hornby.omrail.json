@@ -51,7 +51,8 @@
       "productUrl": "https://uk.rivarossi.com/products/eurostar-train-set-europe-euro-plug-fitted-r1176p",
       "units": [
         {
-          "kind": "LOCO"
+          "kind": "LOCO",
+          "traction": "ELECTRIC"
         }
       ],
       "extensions": {
@@ -160,7 +161,8 @@
       "productUrl": "https://uk.limamodel.it/products/eurostar-yellow-submarine-train-set-euro-2-pin-plug-r1253p",
       "units": [
         {
-          "kind": "LOCO"
+          "kind": "LOCO",
+          "traction": "ELECTRIC"
         }
       ],
       "extensions": {
@@ -201,7 +203,8 @@
       "productUrl": "https://uk.rivarossi.com/products/flying-scotsman-train-set-europe-euro-plug-fitted-r1255p",
       "units": [
         {
-          "kind": "LOCO"
+          "kind": "LOCO",
+          "traction": "STEAM"
         }
       ],
       "extensions": {
@@ -222,7 +225,10 @@
           "railwayRefs": [
             "railway:br"
           ],
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "physics": {
+            "weightGrams": 780
+          }
         }
       ],
       "extensions": {
@@ -454,7 +460,10 @@
             "railway:br"
           ],
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "physics": {
+            "weightGrams": 780
+          }
         }
       ],
       "extensions": {
@@ -482,7 +491,8 @@
           "lengthMm": 100.0,
           "physics": {
             "weightGrams": 50.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -500,7 +510,10 @@
           "eras": [
             "II"
           ],
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "physics": {
+            "weightGrams": 780
+          }
         }
       ],
       "extensions": {
@@ -779,7 +792,8 @@
             "decoder": "PREPARED",
             "interface": "NEM652"
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "DIESEL"
         }
       ]
     },
@@ -1505,7 +1519,8 @@
             "decoder": "PREPARED",
             "interface": "NEM652"
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "DIESEL"
         }
       ]
     },
@@ -1533,7 +1548,8 @@
             "decoder": "PREPARED",
             "interface": "MTC21"
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "DIESEL"
         }
       ]
     },
@@ -1832,7 +1848,8 @@
           ],
           "lengthMm": 300.0,
           "prototypeRef": "rail-plus:lms-princess-royal",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "STEAM"
         }
       ]
     },
@@ -1855,7 +1872,8 @@
             "sound": "INSTALLED"
           },
           "prototypeRef": "rail-plus:lms-princess-royal",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "STEAM"
         }
       ]
     },
@@ -2477,7 +2495,8 @@
             "interface": "MTC21"
           },
           "prototypeRef": "rail-plus:lner-a4",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "STEAM"
         }
       ]
     },
@@ -2583,7 +2602,8 @@
           ],
           "prototypeRef": "rail-plus:lner-a3",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "STEAM"
         }
       ],
       "extensions": {
@@ -3174,7 +3194,8 @@
           },
           "prototypeRef": "rail-plus:br-class-90",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "ELECTRIC"
         }
       ]
     },
@@ -3198,7 +3219,8 @@
           },
           "prototypeRef": "rail-plus:br-class-90",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "ELECTRIC"
         }
       ]
     },
@@ -3222,7 +3244,8 @@
           },
           "prototypeRef": "rail-plus:br-class-90",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "ELECTRIC"
         }
       ]
     },
@@ -3246,7 +3269,8 @@
           },
           "prototypeRef": "rail-plus:br-class-90",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "ELECTRIC"
         }
       ]
     },
@@ -4716,7 +4740,8 @@
             "decoder": "PREPARED",
             "interface": "NEM652"
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "ELECTRIC"
         }
       ]
     },
@@ -5886,7 +5911,8 @@
             "decoder": "PREPARED",
             "interface": "NEM652"
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "DIESEL"
         }
       ]
     },
@@ -6340,7 +6366,8 @@
             "decoder": "PREPARED",
             "interface": "NEM652"
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "DIESEL"
         }
       ]
     },
@@ -6368,7 +6395,8 @@
             "decoder": "PREPARED",
             "interface": "NEM652"
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "DIESEL"
         }
       ]
     },
@@ -6479,7 +6507,8 @@
             "interface": "NEM652"
           },
           "prototypeRef": "rail-plus:br-class-90",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "ELECTRIC"
         }
       ]
     },
@@ -7060,7 +7089,8 @@
             "decoder": "PREPARED",
             "interface": "NEM652"
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "STEAM"
         }
       ]
     },
@@ -7088,7 +7118,8 @@
             "decoder": "PREPARED",
             "interface": "NEM652"
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "traction": "STEAM"
         }
       ]
     },
@@ -7285,7 +7316,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk3"
+          "prototypeRef": "rail-plus:br-mk3",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7311,7 +7343,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk3"
+          "prototypeRef": "rail-plus:br-mk3",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7337,7 +7370,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk3"
+          "prototypeRef": "rail-plus:br-mk3",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7363,7 +7397,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk3"
+          "prototypeRef": "rail-plus:br-mk3",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7387,7 +7422,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7411,7 +7447,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7435,7 +7472,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7460,7 +7498,8 @@
           "physics": {
             "weightGrams": 140.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7485,7 +7524,8 @@
           "physics": {
             "weightGrams": 140.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7510,7 +7550,8 @@
           "physics": {
             "weightGrams": 140.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7535,7 +7576,8 @@
           "physics": {
             "weightGrams": 140.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7560,7 +7602,8 @@
           "physics": {
             "weightGrams": 140.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7585,7 +7628,8 @@
           "physics": {
             "weightGrams": 140.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7610,7 +7654,8 @@
           "physics": {
             "weightGrams": 140.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7635,7 +7680,8 @@
           "physics": {
             "weightGrams": 140.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7657,7 +7703,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "DINING"
         }
       ]
     },
@@ -7770,7 +7817,8 @@
           "physics": {
             "weightGrams": 130.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "DINING"
         }
       ]
     },
@@ -7795,7 +7843,8 @@
           "physics": {
             "weightGrams": 130.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "DINING"
         }
       ]
     },
@@ -7820,7 +7869,8 @@
           "physics": {
             "weightGrams": 130.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "DINING"
         }
       ]
     },
@@ -7896,7 +7946,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7922,7 +7973,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7948,7 +8000,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -7974,7 +8027,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8000,7 +8054,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8026,7 +8081,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8052,7 +8108,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8078,7 +8135,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8104,7 +8162,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8130,7 +8189,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8157,7 +8217,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8184,7 +8245,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8211,7 +8273,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8234,7 +8297,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8257,7 +8321,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8282,7 +8347,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8307,7 +8373,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8332,7 +8399,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8357,7 +8425,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8382,7 +8451,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "DINING"
         }
       ]
     },
@@ -8404,7 +8474,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8426,7 +8497,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8448,7 +8520,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8470,7 +8543,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8492,7 +8566,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8514,7 +8589,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8536,7 +8612,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8558,7 +8635,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8580,7 +8658,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8605,7 +8684,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8630,7 +8710,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8655,7 +8736,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8680,7 +8762,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8705,7 +8788,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8727,7 +8811,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8749,7 +8834,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8771,7 +8857,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8793,7 +8880,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8815,7 +8903,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8837,7 +8926,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8859,7 +8949,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8881,7 +8972,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8903,7 +8995,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8928,7 +9021,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8953,7 +9047,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -8978,7 +9073,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9003,7 +9099,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9028,7 +9125,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9053,7 +9151,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9078,7 +9177,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9103,7 +9203,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9128,7 +9229,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9153,7 +9255,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9178,7 +9281,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9203,7 +9307,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9228,7 +9333,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9253,7 +9359,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9275,7 +9382,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9297,7 +9405,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9341,7 +9450,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9363,7 +9473,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9429,7 +9540,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9451,7 +9563,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9473,7 +9586,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9495,7 +9609,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9517,7 +9632,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9539,7 +9655,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9561,7 +9678,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9583,7 +9701,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9608,7 +9727,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9633,7 +9753,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9658,7 +9779,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9683,7 +9805,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9705,7 +9828,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9727,7 +9851,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9749,7 +9874,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9771,7 +9897,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9793,7 +9920,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9815,7 +9943,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9837,7 +9966,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9859,7 +9989,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9884,7 +10015,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9909,7 +10041,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9934,7 +10067,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9959,7 +10093,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -9984,7 +10119,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10009,7 +10145,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10034,7 +10171,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10059,7 +10197,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10084,7 +10223,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10109,7 +10249,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10134,7 +10275,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10159,7 +10301,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10181,7 +10324,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10203,7 +10347,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10247,7 +10392,8 @@
           "physics": {
             "weightGrams": 70.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10269,7 +10415,8 @@
             "weightGrams": 130.0
           },
           "prototypeRef": "rail-plus:br-mk2",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10291,7 +10438,8 @@
             "weightGrams": 130.0
           },
           "prototypeRef": "rail-plus:br-mk2",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10316,7 +10464,8 @@
             "weightGrams": 200.0
           },
           "prototypeRef": "rail-plus:br-mk4",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10341,7 +10490,8 @@
           "physics": {
             "weightGrams": 200.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10366,7 +10516,8 @@
           "physics": {
             "weightGrams": 200.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10391,7 +10542,8 @@
           "physics": {
             "weightGrams": 200.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10416,7 +10568,8 @@
           "physics": {
             "weightGrams": 200.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10441,7 +10594,8 @@
           "physics": {
             "weightGrams": 200.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10466,7 +10620,8 @@
           "physics": {
             "weightGrams": 200.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10491,7 +10646,8 @@
           "physics": {
             "weightGrams": 200.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10516,7 +10672,8 @@
             "weightGrams": 200.0
           },
           "prototypeRef": "rail-plus:br-mk4",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10541,7 +10698,8 @@
             "weightGrams": 200.0
           },
           "prototypeRef": "rail-plus:br-mk4",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10566,7 +10724,8 @@
             "weightGrams": 200.0
           },
           "prototypeRef": "rail-plus:br-mk4",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10588,7 +10747,8 @@
             "weightGrams": 200.0
           },
           "prototypeRef": "rail-plus:br-mk4",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10610,7 +10770,8 @@
             "weightGrams": 200.0
           },
           "prototypeRef": "rail-plus:br-mk4",
-          "minRadiusMm": 505
+          "minRadiusMm": 505,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10632,7 +10793,8 @@
             "weightGrams": 200.0
           },
           "prototypeRef": "rail-plus:br-mk4",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10654,7 +10816,8 @@
             "weightGrams": 200.0
           },
           "prototypeRef": "rail-plus:br-mk4",
-          "minRadiusMm": 505
+          "minRadiusMm": 505,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10676,7 +10839,8 @@
             "weightGrams": 200.0
           },
           "prototypeRef": "rail-plus:br-mk4",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10698,7 +10862,8 @@
             "weightGrams": 200.0
           },
           "prototypeRef": "rail-plus:br-mk4",
-          "minRadiusMm": 505
+          "minRadiusMm": 505,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10723,7 +10888,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10748,7 +10914,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10773,7 +10940,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10798,7 +10966,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10823,7 +10992,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10848,7 +11018,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "DINING"
         }
       ]
     },
@@ -10873,7 +11044,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10898,7 +11070,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10943,7 +11116,8 @@
             "railway:gwr"
           ],
           "lengthMm": 853.0,
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10969,7 +11143,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -10995,7 +11170,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11021,7 +11197,8 @@
             "weightGrams": 190.0
           },
           "prototypeRef": "rail-plus:br-mk3",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11061,7 +11238,8 @@
           "physics": {
             "weightGrams": 620.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11077,7 +11255,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "lengthMm": 632.0,
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11099,7 +11278,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11121,7 +11301,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "DINING"
         }
       ]
     },
@@ -11143,7 +11324,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11165,7 +11347,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11187,7 +11370,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11209,7 +11393,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11275,7 +11460,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11297,7 +11483,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11319,7 +11506,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11341,7 +11529,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11363,7 +11552,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11383,7 +11573,8 @@
           ],
           "lengthMm": 530.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "DINING"
         }
       ]
     },
@@ -11403,7 +11594,8 @@
           ],
           "lengthMm": 530.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "DINING"
         }
       ]
     },
@@ -11423,7 +11615,8 @@
           ],
           "lengthMm": 291.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11443,7 +11636,8 @@
           ],
           "lengthMm": 291.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11463,7 +11657,8 @@
           ],
           "lengthMm": 291.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11479,7 +11674,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "lengthMm": 632.0,
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11498,7 +11694,8 @@
             "railway:gwr"
           ],
           "lengthMm": 341.0,
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11519,7 +11716,8 @@
           "lengthMm": 300.0,
           "prototypeRef": "rail-plus:br-mk3",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11540,7 +11738,8 @@
           "lengthMm": 300.0,
           "prototypeRef": "rail-plus:br-mk3",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11561,7 +11760,8 @@
           "lengthMm": 300.0,
           "prototypeRef": "rail-plus:br-mk3",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11580,7 +11780,8 @@
             "railway:lner"
           ],
           "lengthMm": 341.0,
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11599,7 +11800,8 @@
             "railway:lner"
           ],
           "lengthMm": 341.0,
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11618,7 +11820,8 @@
             "railway:gwr"
           ],
           "lengthMm": 341.0,
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11637,7 +11840,8 @@
             "railway:gwr"
           ],
           "lengthMm": 341.0,
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11656,7 +11860,8 @@
             "railway:lner"
           ],
           "lengthMm": 341.0,
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11677,7 +11882,8 @@
           "lengthMm": 303.0,
           "prototypeRef": "rail-plus:br-mk3",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11698,7 +11904,8 @@
           "lengthMm": 303.0,
           "prototypeRef": "rail-plus:br-mk3",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11719,7 +11926,8 @@
           "lengthMm": 303.0,
           "prototypeRef": "rail-plus:br-mk3",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11740,7 +11948,8 @@
           "lengthMm": 303.0,
           "prototypeRef": "rail-plus:br-mk3",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11760,7 +11969,8 @@
           ],
           "lengthMm": 330.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11780,7 +11990,8 @@
           ],
           "lengthMm": 330.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11800,7 +12011,8 @@
           ],
           "lengthMm": 330.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11820,7 +12032,8 @@
           ],
           "lengthMm": 330.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11840,7 +12053,8 @@
           ],
           "lengthMm": 330.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11860,7 +12074,8 @@
           ],
           "lengthMm": 330.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "DINING"
         }
       ]
     },
@@ -11880,7 +12095,8 @@
           ],
           "lengthMm": 330.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11900,7 +12116,8 @@
           ],
           "lengthMm": 330.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11920,7 +12137,8 @@
           ],
           "lengthMm": 330.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11940,7 +12158,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11960,7 +12179,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -11980,7 +12200,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12000,7 +12221,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12020,7 +12242,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12040,7 +12263,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12060,7 +12284,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12080,7 +12305,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12100,7 +12326,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12120,7 +12347,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12140,7 +12368,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12160,7 +12389,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12180,7 +12410,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12200,7 +12431,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12220,7 +12452,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12240,7 +12473,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk1",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12260,7 +12494,8 @@
           ],
           "lengthMm": 530.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "DINING"
         }
       ]
     },
@@ -12280,7 +12515,8 @@
           ],
           "lengthMm": 530.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "DINING"
         }
       ]
     },
@@ -12296,7 +12532,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "lengthMm": 160.0,
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12312,7 +12549,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "lengthMm": 160.0,
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12328,7 +12566,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "lengthMm": 160.0,
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12344,7 +12583,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "lengthMm": 160.0,
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12360,7 +12600,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "prototypeRef": "rail-plus:br-mk1",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12376,7 +12617,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "prototypeRef": "rail-plus:br-mk1",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12434,7 +12676,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk4",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12454,7 +12697,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk4",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12474,7 +12718,8 @@
           ],
           "prototypeRef": "rail-plus:br-mk4",
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12525,7 +12770,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "lengthMm": 341.0,
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12541,7 +12787,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "lengthMm": 341.0,
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12557,7 +12804,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "lengthMm": 341.0,
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12573,7 +12821,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "lengthMm": 341.0,
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12593,7 +12842,8 @@
           ],
           "lengthMm": 303.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12609,7 +12859,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "lengthMm": 341.0,
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12625,7 +12876,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "lengthMm": 341.0,
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12641,7 +12893,8 @@
           "kind": "CAR",
           "traction": "NONE",
           "lengthMm": 341.0,
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12665,7 +12918,8 @@
           "lengthMm": 360.0,
           "physics": {
             "weightGrams": 240.0
-          }
+          },
+          "category": "DINING"
         }
       ]
     },
@@ -12689,7 +12943,8 @@
           "lengthMm": 360.0,
           "physics": {
             "weightGrams": 260.0
-          }
+          },
+          "category": "DINING"
         }
       ]
     },
@@ -12750,7 +13005,8 @@
           "physics": {
             "weightGrams": 130.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12775,7 +13031,8 @@
           "physics": {
             "weightGrams": 130.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12800,7 +13057,8 @@
             "weightGrams": 140.0
           },
           "prototypeRef": "rail-plus:br-mk1",
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12825,7 +13083,8 @@
           "physics": {
             "weightGrams": 130.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12873,7 +13132,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12897,7 +13157,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12921,7 +13182,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12969,7 +13231,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -12993,7 +13256,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13017,7 +13281,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13041,7 +13306,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 190.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13065,7 +13331,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 190.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13089,7 +13356,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 190.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13114,7 +13382,8 @@
           "physics": {
             "weightGrams": 130.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13138,7 +13407,8 @@
           "lengthMm": 360.0,
           "physics": {
             "weightGrams": 470.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13159,7 +13429,8 @@
           "lengthMm": 360.0,
           "physics": {
             "weightGrams": 490.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13184,7 +13455,8 @@
           "physics": {
             "weightGrams": 50.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13209,7 +13481,8 @@
           "physics": {
             "weightGrams": 50.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13234,7 +13507,8 @@
           "physics": {
             "weightGrams": 50.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13258,7 +13532,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13282,7 +13557,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13306,7 +13582,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13330,7 +13607,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13354,7 +13632,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13378,7 +13657,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13402,7 +13682,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13426,7 +13707,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13450,7 +13732,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13474,7 +13757,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13498,7 +13782,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13522,7 +13807,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13546,7 +13832,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13570,7 +13857,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13594,7 +13882,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13618,7 +13907,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13642,7 +13932,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13666,7 +13957,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13690,7 +13982,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13714,7 +14007,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13738,7 +14032,8 @@
           "physics": {
             "weightGrams": 220.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13762,7 +14057,8 @@
           "lengthMm": 365.0,
           "physics": {
             "weightGrams": 270.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13786,7 +14082,8 @@
           "lengthMm": 365.0,
           "physics": {
             "weightGrams": 270.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13810,7 +14107,8 @@
           "lengthMm": 365.0,
           "physics": {
             "weightGrams": 270.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13834,7 +14132,8 @@
           "lengthMm": 365.0,
           "physics": {
             "weightGrams": 270.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13858,7 +14157,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13882,7 +14182,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13906,7 +14207,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13930,7 +14232,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13954,7 +14257,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -13978,7 +14282,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14002,7 +14307,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14026,7 +14332,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14050,7 +14357,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14074,7 +14382,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14098,7 +14407,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14122,7 +14432,8 @@
           "lengthMm": 360.0,
           "physics": {
             "weightGrams": 250.0
-          }
+          },
+          "category": "DINING"
         }
       ]
     },
@@ -14146,7 +14457,8 @@
           "physics": {
             "weightGrams": 260.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14171,7 +14483,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14196,7 +14509,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14220,7 +14534,8 @@
           "lengthMm": 365.0,
           "physics": {
             "weightGrams": 270.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14244,7 +14559,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 240.0
-          }
+          },
+          "category": "DINING"
         }
       ]
     },
@@ -14268,7 +14584,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 240.0
-          }
+          },
+          "category": "DINING"
         }
       ]
     },
@@ -14292,7 +14609,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14316,7 +14634,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14340,7 +14659,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14364,7 +14684,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 240.0
-          }
+          },
+          "category": "DINING"
         }
       ]
     },
@@ -14436,7 +14757,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 240.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14460,7 +14782,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 240.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14484,7 +14807,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 240.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14508,7 +14832,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 240.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14532,7 +14857,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 240.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14556,7 +14882,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 240.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14604,7 +14931,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14628,7 +14956,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14652,7 +14981,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14676,7 +15006,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14700,7 +15031,8 @@
           "physics": {
             "weightGrams": 210.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14724,7 +15056,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk3"
+          "prototypeRef": "rail-plus:br-mk3",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14748,7 +15081,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk3"
+          "prototypeRef": "rail-plus:br-mk3",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14772,7 +15106,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 210.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14796,7 +15131,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 210.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14820,7 +15156,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 210.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14844,7 +15181,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 210.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14868,7 +15206,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 210.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14892,7 +15231,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 210.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14916,7 +15256,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 210.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14940,7 +15281,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 210.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14964,7 +15306,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -14988,7 +15331,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15012,7 +15356,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15036,7 +15381,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15060,7 +15406,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15084,7 +15431,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15108,7 +15456,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15132,7 +15481,8 @@
           "lengthMm": 315.0,
           "physics": {
             "weightGrams": 220.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15156,7 +15506,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15180,7 +15531,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15204,7 +15556,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15228,7 +15581,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15252,7 +15606,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15276,7 +15631,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15300,7 +15656,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15324,7 +15681,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15349,7 +15707,8 @@
           "physics": {
             "weightGrams": 130.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15373,7 +15732,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15397,7 +15757,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15421,7 +15782,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15445,7 +15807,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 230.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15470,7 +15833,8 @@
           "physics": {
             "weightGrams": 130.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15495,7 +15859,8 @@
           "physics": {
             "weightGrams": 130.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15516,7 +15881,8 @@
           "physics": {
             "weightGrams": 220.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15540,7 +15906,8 @@
           "lengthMm": 365.0,
           "physics": {
             "weightGrams": 270.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15564,7 +15931,8 @@
           "physics": {
             "weightGrams": 220.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15588,7 +15956,8 @@
           "physics": {
             "weightGrams": 220.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15612,7 +15981,8 @@
           "physics": {
             "weightGrams": 220.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15637,7 +16007,8 @@
           "physics": {
             "weightGrams": 220.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15662,7 +16033,8 @@
           "physics": {
             "weightGrams": 220.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15687,7 +16059,8 @@
           "physics": {
             "weightGrams": 220.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15711,7 +16084,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 250.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15735,7 +16109,8 @@
           "lengthMm": 360.0,
           "physics": {
             "weightGrams": 240.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15759,7 +16134,8 @@
           "lengthMm": 360.0,
           "physics": {
             "weightGrams": 240.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15783,7 +16159,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 250.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15807,7 +16184,8 @@
           "lengthMm": 310.0,
           "physics": {
             "weightGrams": 250.0
-          }
+          },
+          "category": "DINING"
         }
       ]
     },
@@ -15831,7 +16209,8 @@
           "lengthMm": 360.0,
           "physics": {
             "weightGrams": 240.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15853,7 +16232,8 @@
           "physics": {
             "weightGrams": 260.0
           },
-          "prototypeRef": "rail-plus:br-mk3"
+          "prototypeRef": "rail-plus:br-mk3",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15877,7 +16257,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15901,7 +16282,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15925,7 +16307,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15949,7 +16332,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15973,7 +16357,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -15997,7 +16382,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16021,7 +16407,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk2"
+          "prototypeRef": "rail-plus:br-mk2",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16270,7 +16657,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16294,7 +16682,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16318,7 +16707,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16342,7 +16732,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16366,7 +16757,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16390,7 +16782,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16415,7 +16808,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16440,7 +16834,8 @@
           "physics": {
             "weightGrams": 230.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16464,7 +16859,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16488,7 +16884,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16512,7 +16909,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16536,7 +16934,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16560,7 +16959,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16584,7 +16984,8 @@
           "physics": {
             "weightGrams": 250.0
           },
-          "prototypeRef": "rail-plus:br-mk1"
+          "prototypeRef": "rail-plus:br-mk1",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16609,7 +17010,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "prototypeRef": "rail-plus:br-mk3"
+          "prototypeRef": "rail-plus:br-mk3",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16634,7 +17036,8 @@
           "physics": {
             "weightGrams": 190.0
           },
-          "prototypeRef": "rail-plus:br-mk3"
+          "prototypeRef": "rail-plus:br-mk3",
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16705,7 +17108,8 @@
           "lengthMm": 263.0,
           "physics": {
             "weightGrams": 620.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ]
     },
@@ -16740,7 +17144,8 @@
           "physics": {
             "weightGrams": 30.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -16759,7 +17164,8 @@
           "physics": {
             "weightGrams": 30.0
           },
-          "minRadiusMm": 505
+          "minRadiusMm": 505,
+          "category": "BOX"
         }
       ]
     },
@@ -16803,7 +17209,8 @@
           "physics": {
             "weightGrams": 100.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -16828,7 +17235,8 @@
           "physics": {
             "weightGrams": 100.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -16853,7 +17261,8 @@
           "physics": {
             "weightGrams": 100.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -16878,7 +17287,8 @@
           "physics": {
             "weightGrams": 20.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "OPEN"
         }
       ]
     },
@@ -16922,7 +17332,8 @@
           "physics": {
             "weightGrams": 40.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -16944,7 +17355,8 @@
           "physics": {
             "weightGrams": 40.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -16966,7 +17378,8 @@
           "physics": {
             "weightGrams": 40.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -16988,7 +17401,8 @@
           "physics": {
             "weightGrams": 40.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -17010,7 +17424,8 @@
           "physics": {
             "weightGrams": 30.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -17033,7 +17448,8 @@
           "physics": {
             "weightGrams": 50.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -17080,7 +17496,8 @@
           "lengthMm": 160.0,
           "physics": {
             "weightGrams": 60.0
-          }
+          },
+          "category": "FLAT"
         }
       ]
     },
@@ -17101,7 +17518,8 @@
           "lengthMm": 160.0,
           "physics": {
             "weightGrams": 60.0
-          }
+          },
+          "category": "FLAT"
         }
       ]
     },
@@ -17122,7 +17540,8 @@
           "lengthMm": 160.0,
           "physics": {
             "weightGrams": 60.0
-          }
+          },
+          "category": "FLAT"
         }
       ]
     },
@@ -17143,7 +17562,8 @@
           "lengthMm": 160.0,
           "physics": {
             "weightGrams": 60.0
-          }
+          },
+          "category": "FLAT"
         }
       ]
     },
@@ -17165,7 +17585,8 @@
           "physics": {
             "weightGrams": 20.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "FLAT"
         }
       ]
     },
@@ -17187,7 +17608,8 @@
           "physics": {
             "weightGrams": 20.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "FLAT"
         }
       ]
     },
@@ -17253,7 +17675,8 @@
           "physics": {
             "weightGrams": 40.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "OPEN"
         }
       ]
     },
@@ -17275,7 +17698,8 @@
           "physics": {
             "weightGrams": 30.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -17297,7 +17721,8 @@
           "physics": {
             "weightGrams": 30.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "BOX"
         }
       ]
     },
@@ -17319,7 +17744,8 @@
           "physics": {
             "weightGrams": 40.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "BOX"
         }
       ]
     },
@@ -17466,7 +17892,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "FLAT"
         }
       ]
     },
@@ -17488,7 +17915,8 @@
           "physics": {
             "weightGrams": 60.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "FLAT"
         }
       ]
     },
@@ -17546,7 +17974,8 @@
           "physics": {
             "weightGrams": 90.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "HOPPER"
         }
       ]
     },
@@ -17568,7 +17997,8 @@
           "physics": {
             "weightGrams": 90.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "HOPPER"
         }
       ]
     },
@@ -17611,7 +18041,8 @@
           "physics": {
             "weightGrams": 80.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "HOPPER"
         }
       ]
     },
@@ -17669,7 +18100,8 @@
           "traction": "NONE",
           "lengthMm": 98.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "OPEN"
         }
       ]
     },
@@ -17686,7 +18118,8 @@
           "traction": "NONE",
           "lengthMm": 98.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "OPEN"
         }
       ]
     },
@@ -17703,7 +18136,8 @@
           "traction": "NONE",
           "lengthMm": 98.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "OPEN"
         }
       ]
     },
@@ -17723,7 +18157,8 @@
             "weightGrams": 140.0
           },
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "BOX"
         }
       ]
     },
@@ -17743,7 +18178,8 @@
             "weightGrams": 140.0
           },
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "BOX"
         }
       ]
     },
@@ -17763,7 +18199,8 @@
             "weightGrams": 140.0
           },
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "BOX"
         }
       ]
     },
@@ -17890,7 +18327,8 @@
           "traction": "NONE",
           "lengthMm": 76.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "OPEN"
         }
       ]
     },
@@ -18089,7 +18527,8 @@
           "traction": "NONE",
           "lengthMm": 120.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -18106,7 +18545,8 @@
           "traction": "NONE",
           "lengthMm": 120.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -18123,7 +18563,8 @@
           "traction": "NONE",
           "lengthMm": 96.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -18140,7 +18581,8 @@
           "traction": "NONE",
           "lengthMm": 96.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -18157,7 +18599,8 @@
           "traction": "NONE",
           "lengthMm": 96.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -18191,7 +18634,8 @@
           "traction": "NONE",
           "lengthMm": 76.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "OPEN"
         }
       ]
     },
@@ -18208,7 +18652,8 @@
           "traction": "NONE",
           "lengthMm": 76.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "OPEN"
         }
       ]
     },
@@ -18228,7 +18673,8 @@
           ],
           "lengthMm": 156.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "HOPPER"
         }
       ]
     },
@@ -18245,7 +18691,8 @@
           "traction": "NONE",
           "lengthMm": 470.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "HOPPER"
         }
       ]
     },
@@ -18262,7 +18709,8 @@
           "traction": "NONE",
           "lengthMm": 97.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "BOX"
         }
       ]
     },
@@ -18279,7 +18727,8 @@
           "traction": "NONE",
           "lengthMm": 78.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "BOX"
         }
       ]
     },
@@ -18299,7 +18748,8 @@
           ],
           "lengthMm": 110.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -18316,7 +18766,8 @@
           "traction": "NONE",
           "lengthMm": 195.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -18333,7 +18784,8 @@
           "traction": "NONE",
           "lengthMm": 195.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "BOX"
         }
       ]
     },
@@ -18350,7 +18802,8 @@
           "traction": "NONE",
           "lengthMm": 80.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "BOX"
         }
       ]
     },
@@ -18367,7 +18820,8 @@
           "traction": "NONE",
           "lengthMm": 100.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "OPEN"
         }
       ]
     },
@@ -18384,7 +18838,8 @@
           "traction": "NONE",
           "lengthMm": 100.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "OPEN"
         }
       ]
     },
@@ -18404,7 +18859,8 @@
           ],
           "lengthMm": 180.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "FLAT"
         }
       ]
     },
@@ -18436,7 +18892,8 @@
           "traction": "NONE",
           "lengthMm": 180.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -18453,7 +18910,8 @@
           "traction": "NONE",
           "lengthMm": 180.0,
           "coupler": "Tension Lock",
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -18478,7 +18936,8 @@
           "physics": {
             "weightGrams": 40.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -18528,7 +18987,8 @@
           "physics": {
             "weightGrams": 160.0
           },
-          "minRadiusMm": 438
+          "minRadiusMm": 438,
+          "category": "FLAT"
         }
       ]
     },
@@ -18574,7 +19034,8 @@
           "lengthMm": 156.0,
           "physics": {
             "weightGrams": 110.0
-          }
+          },
+          "category": "HOPPER"
         }
       ]
     },
@@ -18595,7 +19056,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 80.0
-          }
+          },
+          "category": "OPEN"
         }
       ]
     },
@@ -18694,7 +19156,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 100.0
-          }
+          },
+          "category": "BOX"
         }
       ]
     },
@@ -18718,7 +19181,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 100.0
-          }
+          },
+          "category": "BOX"
         }
       ]
     },
@@ -18763,7 +19227,8 @@
           "lengthMm": 156.0,
           "physics": {
             "weightGrams": 250.0
-          }
+          },
+          "category": "OPEN"
         }
       ]
     },
@@ -18784,7 +19249,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 80.0
-          }
+          },
+          "category": "OPEN"
         }
       ]
     },
@@ -18875,7 +19341,8 @@
           "lengthMm": 154.0,
           "physics": {
             "weightGrams": 70.0
-          }
+          },
+          "category": "OPEN"
         }
       ]
     },
@@ -18924,7 +19391,8 @@
           "lengthMm": 154.0,
           "physics": {
             "weightGrams": 80.0
-          }
+          },
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -18948,7 +19416,8 @@
           "lengthMm": 154.0,
           "physics": {
             "weightGrams": 80.0
-          }
+          },
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -18972,7 +19441,8 @@
           "lengthMm": 154.0,
           "physics": {
             "weightGrams": 90.0
-          }
+          },
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -18996,7 +19466,8 @@
           "lengthMm": 154.0,
           "physics": {
             "weightGrams": 90.0
-          }
+          },
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -19017,7 +19488,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 80.0
-          }
+          },
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -19038,7 +19510,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 80.0
-          }
+          },
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -19059,7 +19532,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 80.0
-          }
+          },
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -19083,7 +19557,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 80.0
-          }
+          },
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -19102,7 +19577,8 @@
           "physics": {
             "weightGrams": 50.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -19121,7 +19597,8 @@
           "physics": {
             "weightGrams": 50.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "BOX"
         }
       ]
     },
@@ -19145,7 +19622,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 100.0
-          }
+          },
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -19169,7 +19647,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 100.0
-          }
+          },
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -19193,7 +19672,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 100.0
-          }
+          },
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -19217,7 +19697,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 110.0
-          }
+          },
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -19242,7 +19723,8 @@
           "lengthMm": 156.0,
           "physics": {
             "weightGrams": 90.0
-          }
+          },
+          "category": "BAGGAGE"
         }
       ]
     },
@@ -19288,7 +19770,8 @@
           "lengthMm": 156.0,
           "physics": {
             "weightGrams": 90.0
-          }
+          },
+          "category": "HOPPER"
         }
       ]
     },
@@ -19313,7 +19796,8 @@
           "lengthMm": 156.0,
           "physics": {
             "weightGrams": 90.0
-          }
+          },
+          "category": "HOPPER"
         }
       ]
     },
@@ -19334,7 +19818,8 @@
           "lengthMm": 156.0,
           "physics": {
             "weightGrams": 110.0
-          }
+          },
+          "category": "TANK"
         }
       ]
     },
@@ -19482,7 +19967,8 @@
           "lengthMm": 231.0,
           "physics": {
             "weightGrams": 180.0
-          }
+          },
+          "category": "FLAT"
         }
       ]
     },
@@ -19526,7 +20012,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 360.0
-          }
+          },
+          "category": "TANK"
         }
       ]
     },
@@ -19544,7 +20031,8 @@
           "lengthMm": 155.0,
           "physics": {
             "weightGrams": 360.0
-          }
+          },
+          "category": "TANK"
         }
       ]
     },
@@ -19566,7 +20054,8 @@
           "physics": {
             "weightGrams": 30.0
           },
-          "minRadiusMm": 371
+          "minRadiusMm": 371,
+          "category": "TANK"
         }
       ]
     },
@@ -19617,7 +20106,8 @@
           "traction": "NONE",
           "physics": {
             "weightGrams": 50.0
-          }
+          },
+          "category": "PASSENGER"
         }
       ],
       "extensions": {
@@ -19685,7 +20175,8 @@
       "units": [
         {
           "kind": "CAR",
-          "traction": "NONE"
+          "traction": "NONE",
+          "category": "PASSENGER"
         }
       ],
       "extensions": {
@@ -19702,7 +20193,8 @@
       "units": [
         {
           "kind": "CAR",
-          "traction": "NONE"
+          "traction": "NONE",
+          "category": "OPEN"
         }
       ],
       "extensions": {
@@ -19719,7 +20211,8 @@
       "units": [
         {
           "kind": "CAR",
-          "traction": "NONE"
+          "traction": "NONE",
+          "category": "PASSENGER"
         }
       ],
       "extensions": {
@@ -19735,7 +20228,8 @@
       "productUrl": "https://uk.limamodel.it/products/santas-express-train-set-rechargeable-battery-r9363m",
       "units": [
         {
-          "kind": "LOCO"
+          "kind": "LOCO",
+          "traction": "BATTERY"
         }
       ],
       "extensions": {

@@ -330,6 +330,8 @@ const DEFAULT_LIVERIES: Record<string, VehicleLivery> = {
   DIESEL: { body: "#7a2326", roof: "#7d8288", chassis: "#2b2f35", wheels: "#2b2f35", stripe: "#d8dce0", label: "Diesel-Standard" },
   RAILCAR: { body: "#8c262a", roof: "#858a90", chassis: "#2d3138", wheels: "#2d3138", stripe: "#e4d8bd", label: "Triebwagen-Rot" },
   PASSENGER: { body: "#2d5a3b", roof: "#7b8085", chassis: "#282c32", wheels: "#282c32", stripe: "#c8cdd2", label: "Reisezug-Grün" },
+  DINING: { body: "#8c1d24", roof: "#7d8288", chassis: "#282c32", wheels: "#282c32", stripe: "#d4af37", label: "Speisewagen-Rot" },
+  SLEEPING: { body: "#1e3a6d", roof: "#7d8288", chassis: "#282c32", wheels: "#282c32", stripe: "#d4af37", label: "Schlafwagen-Blau" },
   BAGGAGE: { body: "#2d5a3b", roof: "#7b8085", chassis: "#282c32", wheels: "#282c32", label: "Gepäckwagen-Grün" },
   BOX: { body: "#7a3e28", roof: "#6d7175", chassis: "#2b2e33", wheels: "#2b2e33", label: "Güterwagen-Braun" },
   SLIDING: { body: "#8b3b2c", roof: "#767a7e", chassis: "#2b2e33", wheels: "#2b2e33", label: "Schiebewand-Braun" },
@@ -341,15 +343,19 @@ const DEFAULT_LIVERIES: Record<string, VehicleLivery> = {
   CONTAINER: { body: "#2d608e", roof: "#245076", chassis: "#2c3035", wheels: "#2c3035", stripe: "#d4dce4", label: "Container-Blau" },
 };
 
-function inferFreightSubtype(category: string, name: string): FreightSubtype {
+function inferFreightSubtype(category: string, name: string, protoCategory?: string): FreightSubtype {
   const n = name.toLowerCase();
-  if (category === "TANK" || /kesselwagen|tankwagen|silo|staubgut/.test(n)) return "TANK";
-  if (category === "HOPPER" || /schüttgut|selbstentlade|erzwagen|trichter|hopper/.test(n)) return "HOPPER";
+  const effCat =
+    category && !["OTHER", "FREIGHT", "FREIGHTMIX", "UNIVERSAL"].includes(category)
+      ? category
+      : (protoCategory ?? category);
+  if (effCat === "TANK" || /kesselwagen|tankwagen|silo|staubgut/.test(n)) return "TANK";
+  if (effCat === "HOPPER" || /schüttgut|selbstentlade|erzwagen|trichter|hopper|schwenkdach|tadgs?|tads|tdgs?|getreidesilo/.test(n)) return "HOPPER";
   if (/container|tragwagen|taschenwagen|wechselbrücke|sggm|sdgg/.test(n)) return "CONTAINER";
-  if (/schiebewand|haubenwagen|teleskop/.test(n)) return "SLIDING";
+  if (/schiebewand|haubenwagen|teleskop|schiebedach|kmmks/.test(n)) return "SLIDING";
   if (/kühlwagen|interfrigo|bieran|bierwagen/.test(n)) return "REEFER";
-  if (category === "OPEN" || /offener güterwagen|hochbord|niederbord/.test(n)) return "OPEN";
-  if (category === "FLAT" || /flachwagen|rungenwagen|schwerlast|tieflade/.test(n)) return "FLAT";
+  if (effCat === "OPEN" || /offener güterwagen|hochbord|niederbord/.test(n)) return "OPEN";
+  if (effCat === "FLAT" || /flachwagen|rungenwagen|schwerlast|tieflade/.test(n)) return "FLAT";
   return "BOX";
 }
 
@@ -379,10 +385,19 @@ function inferLiveryFromMetadata(
       return { body: "#e5e7eb", secondary: "#1f2937", roof: "#6b7280", chassis: "#2b2f35", wheels: "#2b2f35", stripe: "#c81e1e", label: "SBB IC2000" };
     }
     if (/\bmetronom\b/.test(t)) {
-      return { body: "#e6b800", secondary: "#1b467a", roof: "#6e737a", chassis: "#2b2f35", wheels: "#2b2f35", stripe: "#f3f4f6", label: "Metronom Gelb / Blau" };
+      return { body: "#eef1f5", secondary: "#1b467a", roof: "#1b467a", chassis: "#2b2f35", wheels: "#2b2f35", stripe: "#e6b800", label: "Metronom Weiß / Blau / Gelb" };
     }
   } else if (!hasProtoLivery && /\bmetronom\b/.test(t)) {
-    return { body: "#e6b800", secondary: "#1b467a", roof: "#6e737a", chassis: "#2b2f35", wheels: "#2b2f35", stripe: "#f3f4f6", label: "Metronom Gelb / Blau" };
+    return { body: "#eef1f5", secondary: "#1b467a", roof: "#1b467a", chassis: "#2b2f35", wheels: "#2b2f35", stripe: "#e6b800", label: "Metronom Weiß / Blau / Gelb" };
+  }
+  if (/\bouigo\b/.test(t)) {
+    return { body: "#2096c4", secondary: "#d82678", roof: "#6e747a", chassis: "#2e333a", wheels: "#2e333a", stripe: "#f0f2f4", label: "OUIGO Türkis / Pink" };
+  }
+  if (/\bthalys\b/.test(t)) {
+    return { body: "#7b1d2e", secondary: "#b8bdc4", roof: "#6e747a", chassis: "#2e333a", wheels: "#2e333a", stripe: "#e0e3e7", label: "Thalys Bordeaux" };
+  }
+  if (/\b(?:tgv|inoui|eurostar)\b/.test(t) && !/orange/.test(t)) {
+    return { body: "#d9dde2", secondary: "#2a3548", roof: "#7e848b", chassis: "#2e333a", wheels: "#2e333a", stripe: "#c41e3a", label: "TGV / Eurostar Silber" };
   }
 
   if (/verkehrsrot/.test(t)) {
@@ -598,6 +613,93 @@ function synthesizeGenericAppearance(
     };
   }
 
+  if (kind === "LOCO" && traction === "HYBRID") {
+    const isCoCo = lengthMm >= 21000 || /co'?co'/i.test(axleFormula ?? "");
+    const defaultDia = sd(1200);
+    const running = synthesizeWheelsFromAxleFormula(
+      axleFormula,
+      isCoCo
+        ? [
+            { pos: 0.14, diameterMm: defaultDia },
+            { pos: 0.24, diameterMm: defaultDia },
+            { pos: 0.34, diameterMm: defaultDia },
+            { pos: 0.66, diameterMm: defaultDia },
+            { pos: 0.76, diameterMm: defaultDia },
+            { pos: 0.86, diameterMm: defaultDia },
+          ]
+        : [
+            { pos: 0.17, diameterMm: defaultDia },
+            { pos: 0.32, diameterMm: defaultDia },
+            { pos: 0.68, diameterMm: defaultDia },
+            { pos: 0.83, diameterMm: defaultDia },
+          ],
+      isCoCo ? [[0.11, 0.37], [0.63, 0.89]] : [[0.14, 0.35], [0.65, 0.86]],
+      defaultDia,
+      false,
+      false
+    );
+    return {
+      bodyStyle: "MODERN",
+      widthMm: sw(3050),
+      heightMm: sh(4320),
+      frontSlope: 0.08,
+      pantographs: [0.26, 0.74],
+      pantographStyle: "SINGLE_ARM",
+      exhaustHoods: "OFFSET",
+      windows: [[0.08, 0.14], [0.86, 0.92]],
+      louvres: [[0.24, 0.42], [0.58, 0.76]],
+      bogies: running.bogies,
+      wheels: running.wheels,
+    };
+  }
+
+  if (kind === "LOCO") {
+    const isShunter = lengthMm < 9500 || category === "SHUNTING";
+    const isShort = !isShunter && lengthMm < 13500;
+    const bodyStyle: BodyStyle = isShunter ? "SHUNTER" : isShort ? "CENTER_CAB" : "SLOPE";
+    const defaultDia = sd(isShunter ? 950 : isShort ? 1100 : 1050);
+    const fallbackWheels = isShunter
+      ? [
+          { pos: 0.25, diameterMm: defaultDia, driven: true },
+          { pos: 0.75, diameterMm: defaultDia, driven: true },
+        ]
+      : isShort
+        ? [
+            { pos: 0.22, diameterMm: defaultDia, driven: true },
+            { pos: 0.50, diameterMm: defaultDia, driven: true },
+            { pos: 0.78, diameterMm: defaultDia, driven: true },
+          ]
+        : [
+            { pos: 0.17, diameterMm: defaultDia },
+            { pos: 0.33, diameterMm: defaultDia },
+            { pos: 0.67, diameterMm: defaultDia },
+            { pos: 0.83, diameterMm: defaultDia },
+          ];
+    const fallbackBogies: Span01[] | undefined = isShunter || isShort ? undefined : [[0.14, 0.36], [0.64, 0.86]];
+    const running = synthesizeWheelsFromAxleFormula(
+      axleFormula,
+      fallbackWheels,
+      fallbackBogies,
+      defaultDia,
+      isShunter || isShort,
+      false
+    );
+    return {
+      bodyStyle,
+      widthMm: sw(3020),
+      heightMm: sh(isShunter ? 3500 : 4250),
+      frontSlope: isShunter || isShort ? 0 : 0.08,
+      windows: isShunter ? [[0.62, 0.88]] : isShort ? [[0.38, 0.54]] : [[0.10, 0.16], [0.84, 0.90]],
+      louvres: isShunter
+        ? [[0.10, 0.50]]
+        : isShort
+          ? [[0.10, 0.31], [0.61, 0.89]]
+          : [[0.28, 0.43], [0.57, 0.72]],
+      bogies: running.bogies,
+      wheels: running.wheels,
+    };
+  }
+
   if (category === "RAILCAR" || kind === "RAILCAR") {
     const running = synthesizeWheelsFromAxleFormula(
       axleFormula,
@@ -709,7 +811,7 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
   const railway = hasModelContext ? modelRailway : (proto?.railways ?? proto?.railwayRefs ?? []).join(" ");
   const scaleRatio = input.scaleRatio ?? 160;
 
-  const freightSubtype = inferFreightSubtype(category, name);
+  const freightSubtype = inferFreightSubtype(category, name, proto?.category);
   // Drawing fallback only: tank engines without a documented length are sized by their axle count.
   const protoTankAxles = proto?.appearance?.bodyStyle === "STEAM_TANK" ? proto.appearance.wheels?.length : undefined;
   const lengthMm =
@@ -798,6 +900,14 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
       !/grün|historisch|museum/i.test(name)
     ) {
       adaptedProtoLivery = { ...protoLivery, body: "#b81c22", label: "RhB Rot (Ep. V/VI)" };
+    } else if (
+      rgb &&
+      rgb[1] > rgb[0] + 10 &&
+      (category === "DINING" || category === "SLEEPING") &&
+      proto?.category === "PASSENGER" &&
+      !/grün/i.test(name)
+    ) {
+      adaptedProtoLivery = category === "DINING" ? DEFAULT_LIVERIES.DINING : DEFAULT_LIVERIES.SLEEPING;
     }
   }
 
@@ -805,15 +915,21 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
     ? "STEAM"
     : isElectric
       ? "ELECTRIC"
-      : COACH_CATEGORIES.has(category)
-        ? "PASSENGER"
-        : category === "BAGGAGE"
-          ? "BAGGAGE"
-          : kind === "RAILCAR" || category === "RAILCAR"
-            ? "RAILCAR"
-            : traction === "DIESEL" || category === "DIESEL"
-              ? "DIESEL"
-              : freightSubtype;
+      : category === "DINING"
+        ? "DINING"
+        : category === "SLEEPING"
+          ? "SLEEPING"
+          : COACH_CATEGORIES.has(category)
+            ? "PASSENGER"
+            : category === "BAGGAGE"
+              ? "BAGGAGE"
+              : kind === "RAILCAR" || category === "RAILCAR"
+                ? "RAILCAR"
+                : traction === "DIESEL" || category === "DIESEL"
+                  ? "DIESEL"
+                  : kind === "LOCO"
+                    ? "DIESEL"
+                    : freightSubtype;
   const baseLivery =
     explicitLivery ??
     inferredLivery ??

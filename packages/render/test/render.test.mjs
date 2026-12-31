@@ -190,3 +190,26 @@ test("renders asymmetric control trailer, stake-free flatcar, gas tank, and vint
   const e52 = readJson("data/prototypes/de-rail.omrail.json").prototypes.find((p) => p.id === "de-rail:e-52");
   assert.ok(renderVehicleElevationSvg(resolveVehicleVisual({ prototype: e52 })).includes('data-part="coupling-rod"'));
 });
+
+test("renders battery/hybrid locos as locos, dining/sleeping colors, and Schwenkdach hopper", () => {
+  const batt = resolveVehicleVisual({
+    unit: { kind: "LOCO", traction: "BATTERY", lengthMm: 74 },
+    article: { name: "Akku-Lokomotive BR Ka" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(batt.appearance.bodyStyle, "SHUNTER");
+
+  const dining = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "DINING", lengthMm: 303 },
+    article: { name: "Speisewagen" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(dining.livery.body, "#8c1d24");
+
+  const tadgs = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "OTHER", lengthMm: 159 },
+    article: { name: "Schwenkdachwagen Tadgs-y" },
+    scale: "TT", scaleRatio: 120, gaugeMm: 12,
+  });
+  assert.equal(tadgs.freightSubtype, "HOPPER");
+});

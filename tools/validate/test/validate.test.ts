@@ -6871,3 +6871,92 @@ test("DQ-87: official PDF enrichment preserves schema validity, scale radius bou
   assert.equal(lgb20121?.units[0].lighting?.technology, "LED");
   assert.equal(lgb20121?.units[0].lighting?.directional, true);
 });
+
+test("DQ-88: Round 2 targeted fixes, category alignment, missing category/traction cleanup", () => {
+  const vehDir = path.join(REPO_ROOT, "data", "vehicles");
+  const readCat = (name: string) => JSON.parse(fs.readFileSync(path.join(vehDir, `${name}.omrail.json`), "utf8"));
+  const files = fs.readdirSync(vehDir).filter((f) => f.endsWith(".omrail.json"));
+
+  const t96112 = readCat("tt-tillig").articles.find((a: any) => a.id === "tt-tillig:96112");
+  assert.equal(t96112.name, "Diesellokomotive V 60 DR");
+  assert.deepEqual(t96112.units[0].railwayRefs, ["railway:dr"]);
+
+  const m26800 = readCat("h0-maerklin").articles.find((a: any) => a.id === "h0-maerklin:26800");
+  assert.ok(m26800.units.filter((u: any) => u.kind === "LOCO").every((u: any) => u.traction !== "NONE"));
+
+  const fl564204 = readCat("h0-fleischmann").articles.find((a: any) => a.id === "h0-fleischmann:564204");
+  assert.equal(fl564204.units.length, 2);
+  assert.equal(fl564204.units[0].category, "PASSENGER");
+
+  const t01034 = readCat("tt-tillig").articles.find((a: any) => a.id === "tt-tillig:01034");
+  assert.equal(t01034.units.length, 2);
+  assert.equal(t01034.units[0].category, "BOX");
+
+  const h70083 = readCat("h0-tillig").articles.find((a: any) => a.id === "h0-tillig:70083");
+  assert.equal(h70083.units.length, 3);
+  assert.equal(h70083.units[0].category, "CONTROL_TRAILER");
+  assert.equal(h70083.units[1].category, "PASSENGER");
+  assert.equal(h70083.units[1].lighting?.headlights, undefined);
+
+  const klv = readCat("1-km1").articles.find((a: any) => a.id === "1-km1:101201");
+  assert.equal(klv.units[0].kind, "RAILCAR");
+  assert.equal(klv.units[0].category, "MAINTENANCE");
+  assert.equal(klv.units[0].traction, "DIESEL");
+
+  const m47801 = readCat("h0-maerklin").articles.find((a: any) => a.id === "h0-maerklin:47801");
+  assert.equal(m47801.units[0].category, "FLAT");
+
+  let carMissingCat = 0;
+  let locoMissingTr = 0;
+  for (const file of files) {
+    const doc = JSON.parse(fs.readFileSync(path.join(vehDir, file), "utf8"));
+    for (const art of doc.articles) {
+      for (const u of art.units ?? []) {
+        if (u.kind === "CAR" && !u.category && !art.category) carMissingCat++;
+        if ((u.kind === "LOCO" || u.kind === "RAILCAR") && !u.traction) locoMissingTr++;
+      }
+    }
+  }
+  assert.ok(carMissingCat <= 500, `expected <= 500 cars missing category, got ${carMissingCat}`);
+  assert.ok(locoMissingTr <= 210, `expected <= 210 locos/railcars missing traction, got ${locoMissingTr}`);
+});
+
+test("DQ-89: Wave 2 PDF enrichment baselines across 17 archives and control-trailer interfaces", () => {
+  const vehDir = path.join(REPO_ROOT, "data", "vehicles");
+  const files = fs.readdirSync(vehDir).filter((f) => f.endsWith(".omrail.json"));
+  const byId = new Map<string, any>();
+  let coupler = 0;
+  let lighting = 0;
+  let minRadiusMm = 0;
+  let digitalInterface = 0;
+  let weightGrams = 0;
+
+  for (const file of files) {
+    const doc = JSON.parse(fs.readFileSync(path.join(vehDir, file), "utf8"));
+    const defCpl = Boolean(doc.defaults?.coupler);
+    for (const art of doc.articles) {
+      byId.set(art.id, art);
+      for (const u of art.units ?? []) {
+        if (defCpl || art.coupler || u.coupler) coupler++;
+        const lgt = u.lighting ?? art.lighting;
+        if (lgt && Object.keys(lgt).length > 0) lighting++;
+        if (u.minRadiusMm !== undefined) minRadiusMm++;
+        if (u.digital?.interface) digitalInterface++;
+        if (u.physics?.weightGrams !== undefined) weightGrams++;
+      }
+    }
+  }
+
+  assert.ok(coupler >= 32600, `expected >= 32600 coupler units, got ${coupler}`);
+  assert.ok(lighting >= 23400, `expected >= 23400 lighting units, got ${lighting}`);
+  assert.ok(minRadiusMm >= 15700, `expected >= 15700 minRadiusMm units, got ${minRadiusMm}`);
+  assert.ok(digitalInterface >= 10600, `expected >= 10600 digital.interface units, got ${digitalInterface}`);
+  assert.ok(weightGrams >= 710, `expected >= 710 weightGrams units, got ${weightGrams}`);
+
+  assert.equal(byId.get("h0-piko:55050")?.units[0].coupler, "NEM 362 mit KK-Kinematik");
+  assert.equal(byId.get("h0-piko:55050")?.units[0].minRadiusMm, 358);
+  assert.equal(byId.get("h0-sudexpress:S1592170")?.units[0].coupler, "NEM 362 mit KK-Kinematik");
+  assert.equal(byId.get("tt-hornby:TT3011M")?.units[0].minRadiusMm, 310);
+  assert.equal(byId.get("tt-hornby:TT3011M")?.units[0].physics?.weightGrams, 160);
+  assert.equal(byId.get("tt-tillig:16809")?.units[0].digital?.interface, "NEM 651");
+});

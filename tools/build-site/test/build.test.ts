@@ -1683,7 +1683,7 @@ test("DQ-VISUAL-05: control trailers, stakes, pressure-gas tanks, double-deck, e
     unit: { kind: "CAR", category: "PASSENGER", lengthMm: 308 },
     article: { name: "Doppelstockwagen Metronom" },
   });
-  assert.equal(metronom.livery.label, "Metronom Gelb / Blau");
+  assert.equal(metronom.livery.label, "Metronom Weiß / Blau / Gelb");
 
   // 6. Small unlinked steam tank, short Drehgestell car, and RAILCAR with COACH style
   const tinySteam = resolveVehicleVisual({
@@ -1723,4 +1723,61 @@ test("DQ-VISUAL-05: control trailers, stakes, pressure-gas tanks, double-deck, e
     assert.equal(v.livery.wheels, "#9e2320", pid);
     assert.ok(renderVehicleElevationSvg(v).includes('data-part="coupling-rod"'), pid);
   }
+});
+
+test("DQ-VISUAL-06: battery/hybrid/untyped locos never render as freight boxcars; dining/sleeping/hopper/TGV fixes", () => {
+  const prototypes = new Map(catalogs("prototypes").flatMap((c) => c.prototypes).map((p) => [p.id, p]));
+  const vehById = (cid: string, aid: string) => {
+    const cat = catalogs("vehicles").find((c) => c.id === cid);
+    const art = cat.articles.find((a: { id: string }) => a.id === aid);
+    return { cat, art };
+  };
+
+  // 1. h0-trix:22120 (BATTERY), unlinked HYBRID, and untyped LOCO never render as FREIGHT
+  const { cat: trix, art: ka } = vehById("h0-trix", "h0-trix:22120");
+  const kaVisual = resolveVehicleVisual({ unit: ka.units[0], article: ka, scale: trix.scale, scaleRatio: trix.scaleRatio, gaugeMm: trix.gaugeMm });
+  assert.equal(kaVisual.appearance.bodyStyle, "SHUNTER");
+  assert.notEqual(kaVisual.appearance.bodyStyle, "FREIGHT");
+  assert.ok(buildVehicleMesh(kaVisual).mesh.pos.every((n) => Number.isFinite(n)));
+
+  const hybridVisual = resolveVehicleVisual({
+    unit: { kind: "LOCO", traction: "HYBRID", lengthMm: 265 },
+    article: { name: "Unbekannte Zweikraftlok" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(hybridVisual.appearance.bodyStyle, "MODERN");
+  assert.equal(hybridVisual.appearance.pantographs?.length, 2);
+
+  const untypedLoco = resolveVehicleVisual({
+    unit: { kind: "LOCO", lengthMm: 200 },
+    article: { name: "Unbekannte Lokomotive" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(untypedLoco.appearance.bodyStyle, "SLOPE");
+
+  // 2. DINING & SLEEPING authentic defaults (incl. green Y/B 70 prototype override)
+  const diningVisual = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "DINING", lengthMm: 303 },
+    article: { name: "Speisewagen WR" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(diningVisual.livery.body, "#8c1d24");
+
+  const { cat: ttti, art: a16404 } = vehById("tt-tillig", "tt-tillig:16404");
+  const yb70 = prototypes.get(a16404.units[0].prototypeRef);
+  const sleepVisual = resolveVehicleVisual({ prototype: yb70, unit: a16404.units[0], article: a16404, scale: ttti.scale, scaleRatio: ttti.scaleRatio, gaugeMm: ttti.gaugeMm });
+  assert.equal(sleepVisual.livery.body, "#1e3a6d");
+
+  // 3. Schwenkdachwagen Tadgs-y -> HOPPER
+  const { art: a15350 } = vehById("tt-tillig", "tt-tillig:15350");
+  const tadgsProto = prototypes.get(a15350.units[0].prototypeRef);
+  const tadgsVisual = resolveVehicleVisual({ prototype: tadgsProto, unit: a15350.units[0], article: a15350, scale: ttti.scale, scaleRatio: ttti.scaleRatio, gaugeMm: ttti.gaugeMm });
+  assert.equal(tadgsVisual.freightSubtype, "HOPPER");
+
+  // 4. TGV inOui (h0-jouef:HJ1060) -> ELECTRIC + pantograph + TGV silver
+  const { cat: jf, art: hj1060 } = vehById("h0-jouef", "h0-jouef:HJ1060");
+  const tgvVisual = resolveVehicleVisual({ unit: hj1060.units[0], article: hj1060, scale: jf.scale, scaleRatio: jf.scaleRatio, gaugeMm: jf.gaugeMm });
+  assert.equal(tgvVisual.isElectric, true);
+  assert.ok((tgvVisual.appearance.pantographs?.length ?? 0) >= 1);
+  assert.equal(tgvVisual.livery.label, "TGV / Eurostar Silber");
 });

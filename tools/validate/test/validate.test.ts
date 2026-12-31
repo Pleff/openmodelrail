@@ -3501,13 +3501,13 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
   // No independent source for the type, or the type cannot be told from the model, see DQ-33 and DQ-34
   const open = new Set(("34068 46400 71003 76315 76323 76555 76602 76604 76844 77021 77038 77047 5540001 " +
     "5550001 6200010 6200266 6200291 6210277 6600014 6600018 6600037 6600039 " +
-    "6600044 6600046 6600056 6600060 6600062 6600073 6600074 6600079 6600082 6600086 " +
+    "6600044 6600046 6600056 6600060 6600062 6600073 6600079 6600082 6600086 " +
     "6600088 6600090 6600092 6600093 6600094 6600101 6600114 6600126 6600140 6600148 6600162 " +
     "6600163 6600174 6600176 6600193 6600195 6600196 6600199 6600203 6600218 6600223 6600224 " +
     "6600229 6600233 6600245 6600246 6600247 6600249 6600251 6600255 6600258 6600259 6600261 " +
     "6600266 6600276 6600280 6600287 6600302 6600309 6600328 6600345 " +
     "6600347 6600350 6600358 6600367 6600372 6600378 6600379 6600382 6600383 6600384 6600387 " +
-    "6600395 6600420 6600422 6600423 6600428 6600438 6600465 6600467 6600469 " +
+    "6600395 6600420 6600422 6600423 6600438 6600465 6600467 6600469 " +
     "6600474 6600484 6640001 6640002 6640003 6640004 6640005 6640007 6640008 6640009 " +
     // Set without a list of its wagons, see DQ-28
     "6200134 " +
@@ -3524,12 +3524,12 @@ test("DQ-33: every freight wagon has a prototype unless it is a documented excep
     "26077 26614 26621 26833 37869 39935 39973 44126 44218 44219 44221 44222 44223 44224 44225 " +
     "44226 44227 44234 44251 44252 44253 44254 44292 44293 44295 44296 44297 44404 44506 44752 " +
     "44825 44827 44828 44829 44830 44831 44832 44952 45028 45029 45030 45031 45033 45040 45041 " +
-    "45080 45600 45665 45666 45667 45707 45712 45713 45900 45901 45902 45903 45904 45905 45906 " +
+    "45080 45600 45665 45666 45667 45712 45900 45901 45902 45903 45904 45905 45906 " +
     "45907 45908 45909 45910 46015 46018 46067 46102 46146 46173 " +
     "46268 46269 46270 46278 46279 46336 46345 46346 46351 46358 46394 " +
     "46432 46463 46464 46465 46472 " +
     "46491 46530 46545 46564 46567 46568 46575 46628 46632 46719 46720 " +
-    "46755 46805 46890 46930 47111 47120 47349 47365 " +
+    "46755 46805 46890 46930 47111 47120 47349 " +
     "47370 47401 47430 47431 47432 47438 47439 47568 47569 47621 47623 47624 " +
     "47625 47626 47680 47690 47918 47946 48063 48065 48126 48165 48166 48170 48171 " +
     "48174 48176 48263 48264 48422 48433 48458 48459 48460 48480 48487 " +
@@ -6688,5 +6688,100 @@ test("DQ-85: verified single-unit sets split into individual units with <3% prot
       assert.equal(u.prototypeRef, "passenger-cars:ice-1-mittelwagen", id);
     }
     checkTolerance(ttti.scaleRatio, a);
+  }
+});
+
+test("DQ-86: traction fixes, dirty title cleanup, category reclassification, and mis-imported multi-car set splits", () => {
+  const vehDir = path.join(REPO_ROOT, "data", "vehicles");
+  const files = fs.readdirSync(vehDir).filter((f) => f.endsWith(".omrail.json"));
+  const readCat = (name: string) => JSON.parse(fs.readFileSync(path.join(vehDir, `${name}.omrail.json`), "utf8"));
+  const prototypes = new Map<string, any>(
+    ["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+      .flatMap((n) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", "prototypes", `${n}.omrail.json`), "utf8")).prototypes)
+      .map((p: any) => [p.id, p])
+  );
+
+  for (const file of files) {
+    const doc = JSON.parse(fs.readFileSync(path.join(vehDir, file), "utf8"));
+    for (const art of doc.articles) {
+      assert.doesNotMatch(art.name, /\bwerksseitig(?:\s+ausverkauft)?\s*-?\s*$/i, `dirty title: ${art.id} => ${art.name}`);
+      for (const u of art.units ?? []) {
+        if ((u.kind === "LOCO" || u.kind === "RAILCAR") && u.traction === "ELECTRIC") {
+          const text = `${u.name ?? ""} ${art.name}`;
+          const isHybrid = /zweikraft|hybrid|dual[- ]?mode|bi-?mode/i.test(text);
+          const isTrailer = /\b(?:beiwagen|steuerwagen|mittelwagen|ohne\s+antrieb|dummy)\b/i.test(u.name ?? "");
+          if (!isHybrid && !isTrailer) {
+            assert.doesNotMatch(
+              text,
+              /\b(?:dieselloks?(?:omotive)?|dieseltriebwagen|dieseltriebzug|diesel-?rangierlok|diesel-?doppellok(?:omotive)?|diesel-?hydraulisch\w*|diesel-?elektrisch\w*)\b/i,
+              `diesel mistagged ELECTRIC: ${art.id} => ${text}`
+            );
+          }
+        }
+      }
+    }
+  }
+
+  // Verified split sets & <3% prototype length match
+  const checks: Array<[string, string, number]> = [
+    ["tt-tillig", "tt-tillig:01061", 2],
+    ["tt-tillig", "tt-tillig:01611", 3],
+    ["tt-tillig", "tt-tillig:01612", 3],
+    ["h0-maerklin", "h0-maerklin:43172", 2],
+    ["h0-maerklin", "h0-maerklin:43173", 2],
+    ["h0-fleischmann", "h0-fleischmann:509601", 2],
+    ["1-maerklin", "1-maerklin:55303", 2],
+    ["h0-piko", "h0-piko:96854", 2],
+    ["h0-brawa-ac", "h0-brawa-ac:44577", 3],
+    ["n-brawa", "n-brawa:64545", 3],
+    ["h0-roco", "h0-roco:67028", 2],
+  ];
+  for (const [catName, aid, expectedUnits] of checks) {
+    const cat = readCat(catName);
+    const art = cat.articles.find((a: any) => a.id === aid);
+    assert.ok(art, `missing ${aid}`);
+    assert.equal(art.units.length, expectedUnits, `${aid} unit count`);
+    for (let i = 1; i < art.units.length; i++) {
+      assert.equal(art.units[i].digital, undefined, `${aid}.units[${i}] must not duplicate digital`);
+    }
+    for (const u of art.units) {
+      if (u.prototypeRef) {
+        const p = prototypes.get(u.prototypeRef);
+        assert.ok(p, `${aid} unknown ${u.prototypeRef}`);
+        if (p.lengthMm && u.lengthMm) {
+          assert.ok(Math.abs((u.lengthMm * cat.scaleRatio) / p.lengthMm - 1) < 0.03,
+            `${aid}: ${u.lengthMm} * ${cat.scaleRatio} vs ${p.id} ${p.lengthMm}`);
+        }
+      }
+    }
+  }
+
+  // Category & traction spot-checks
+  const m1 = readCat("1-maerklin").articles.find((a: any) => a.id === "1-maerklin:55303");
+  assert.equal(m1.units[0].traction, "DIESEL");
+  assert.equal(m1.units[0].powered, true);
+  assert.equal(m1.units[1].powered, false);
+  const iceAdd = readCat("tt-tillig").articles.find((a: any) => a.id === "tt-tillig:01611");
+  assert.equal(iceAdd.units[0].kind, "CAR");
+  assert.equal(iceAdd.units[0].prototypeRef, "passenger-cars:ice-1-mittelwagen");
+  assert.equal(iceAdd.units[2].category, "DINING");
+  const npz = readCat("h0-piko").articles.find((a: any) => a.id === "h0-piko:96854");
+  assert.equal(npz.units[0].kind, "RAILCAR");
+  assert.equal(npz.units[1].category, "CONTROL_TRAILER");
+  const metro = readCat("h0-brawa-ac").articles.find((a: any) => a.id === "h0-brawa-ac:44577");
+  assert.equal(metro.units[0].category, "CONTROL_TRAILER");
+  const h0b = readCat("h0-brawa").articles.find((a: any) => a.id === "h0-brawa:46635");
+  if (h0b) assert.notEqual(h0b.units[0].category, "BOX");
+  const m58 = readCat("1-maerklin").articles.find((a: any) => a.id === "1-maerklin:58119");
+  if (m58) assert.notEqual(m58.units[0].category, "BOX");
+
+  // DQ-86 prototype updates
+  const rhbGe66 = prototypes.get("ch-at-rail:rhb-ge-6-6-ii");
+  assert.equal(rhbGe66.appearance.articulated, true);
+  for (const pid of ["de-rail:e-52", "de-rail:e-77", "de-rail:e-91"]) {
+    const p = prototypes.get(pid);
+    assert.equal(p.livery.wheels, "#9e2320", pid);
+    assert.ok(p.appearance.wheels.every((w: any) => w.spokes === true), `${pid} spokes`);
+    assert.ok(p.appearance.wheels.some((w: any) => w.driven === true), `${pid} driven`);
   }
 });

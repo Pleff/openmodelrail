@@ -1584,3 +1584,143 @@ test("DQ-85: split ICE 1 set resolves to 2 prototype power cars and electric gen
   assert.equal(genericElecRailcar.appearance.pantographStyle, "SINGLE_ARM");
   assert.ok(renderVehicleElevationSvg(genericElecRailcar).includes("#b91c1c"));
 });
+
+test("DQ-VISUAL-05: control trailers, stakes, pressure-gas tanks, double-deck, era liveries, and vintage rods", () => {
+  const prototypes = new Map(catalogs("prototypes").flatMap((c) => c.prototypes).map((p) => [p.id, p]));
+
+  // 1. Asymmetric CONTROL_TRAILER vs regular COACH in 2D and 3D
+  const regularCoach = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "PASSENGER", lengthMm: 303 },
+    article: { name: "Reisezugwagen 2. Klasse" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  const controlTrailer = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "CONTROL_TRAILER", lengthMm: 303 },
+    article: { name: "Steuerwagen IC" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(regularCoach.isControlTrailer, false);
+  assert.equal(controlTrailer.isControlTrailer, true);
+  const ctSvg = renderVehicleElevationSvg(controlTrailer);
+  assert.ok(ctSvg.includes('data-part="control-cab"'));
+  assert.notEqual(
+    buildVehicleMesh(regularCoach).mesh.pos.length,
+    buildVehicleMesh(controlTrailer).mesh.pos.length
+  );
+
+  // 2. Stakes only on true stake/timber flatcars
+  const autoFlat = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "FLAT", lengthMm: 300 },
+    article: { name: "Autotransportwagen Offs 55" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  const stakeFlat = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "FLAT", lengthMm: 229 },
+    article: { name: "Rungenwagen Rs 680" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(autoFlat.hasStakes, false);
+  assert.equal(stakeFlat.hasStakes, true);
+  assert.ok(!renderVehicleElevationSvg(autoFlat).includes('data-part="stake"'));
+  assert.ok(renderVehicleElevationSvg(stakeFlat).includes('data-part="stake"'));
+
+  // 3. Pressure-gas tank car (Zags/Druckgas)
+  const gasTank = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "TANK", lengthMm: 190 },
+    article: { name: "Druckgaskesselwagen Zags" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(gasTank.isPressureGasTank, true);
+  const gasSvg = renderVehicleElevationSvg(gasTank);
+  assert.ok(gasSvg.includes('data-part="sun-shield"'));
+  assert.ok(gasSvg.includes('data-part="gas-stripe"'));
+
+  // 4. Unlinked Doppelstockwagen
+  const dosto = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "PASSENGER", lengthMm: 308 },
+    article: { name: "Doppelstockwagen 2. Klasse DB AG" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(dosto.isDoubleDeckCar, true);
+  assert.ok(dosto.heightMm >= 4550);
+  assert.ok(renderVehicleElevationSvg(dosto).includes('data-part="double-deck"'));
+
+  // 5. Era III/IV steam & Era V/VI RhB livery adaptation + SBB IC2000 & Metronom
+  const greenSteamProto = {
+    kind: "LOCO", category: "EXPRESS", traction: "STEAM", lengthMm: 21000,
+    appearance: { bodyStyle: "STEAM_TENDER" as const, wheels: [{ pos: 0.2, diameterMm: 1500, driven: true, spokes: true }, { pos: 0.4, diameterMm: 1500, driven: true, spokes: true }] },
+    livery: { body: "#2d5a3b", roof: "#1c1f24", chassis: "#9e2320", wheels: "#b02621" },
+  };
+  const dbEra3 = resolveVehicleVisual({
+    prototype: greenSteamProto,
+    unit: { kind: "LOCO", traction: "STEAM", eras: ["III"], railwayRefs: ["railway:db"] },
+    article: { name: "Dampflokomotive 18 505" },
+  });
+  assert.equal(dbEra3.livery.body, "#1f2226");
+  const brEra3 = resolveVehicleVisual({
+    prototype: greenSteamProto,
+    unit: { kind: "LOCO", traction: "STEAM", eras: ["III"], railwayRefs: ["railway:br"] },
+    article: { name: "Steam Locomotive 46200" },
+  });
+  assert.equal(brEra3.livery.body, "#1a1d21");
+
+  const rhbGe66 = prototypes.get("ch-at-rail:rhb-ge-6-6-ii");
+  assert.ok(rhbGe66, "ch-at-rail:rhb-ge-6-6-ii");
+  assert.ok(renderVehicleElevationSvg(resolveVehicleVisual({ prototype: rhbGe66 })).includes('data-part="joint"'));
+  const rhbEra6 = resolveVehicleVisual({
+    prototype: rhbGe66,
+    unit: { kind: "LOCO", traction: "ELECTRIC", eras: ["VI"], railwayRefs: ["railway:rhb"] },
+    article: { name: "Ge 6/6 II 702 RhB" },
+  });
+  assert.equal(rhbEra6.livery.body, "#b81c22");
+
+  const ic2000 = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "PASSENGER", lengthMm: 308 },
+    article: { name: "SBB IC2000 Doppelstockwagen 1. Klasse" },
+  });
+  assert.equal(ic2000.livery.label, "SBB IC2000");
+  const metronom = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "PASSENGER", lengthMm: 308 },
+    article: { name: "Doppelstockwagen Metronom" },
+  });
+  assert.equal(metronom.livery.label, "Metronom Gelb / Blau");
+
+  // 6. Small unlinked steam tank, short Drehgestell car, and RAILCAR with COACH style
+  const tinySteam = resolveVehicleVisual({
+    unit: { kind: "LOCO", traction: "STEAM", lengthMm: 60 },
+    article: { name: "Kleine Tenderlok" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(tinySteam.appearance.wheels?.length, 2);
+  const cSteam = resolveVehicleVisual({
+    unit: { kind: "LOCO", traction: "STEAM", lengthMm: 90 },
+    article: { name: "Tenderlok C" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(cSteam.appearance.wheels?.length, 3);
+  const shortBogie = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "PASSENGER", lengthMm: 100 },
+    article: { name: "Drehgestellwagen 2. Klasse" },
+    scale: "H0e", scaleRatio: 87, gaugeMm: 9,
+  });
+  assert.equal(shortBogie.appearance.bogies?.length, 2);
+  assert.equal(shortBogie.appearance.wheels?.length, 4);
+
+  const railcarCoach = resolveVehicleVisual({
+    prototype: {
+      kind: "RAILCAR", traction: "ELECTRIC", lengthMm: 18000,
+      appearance: { bodyStyle: "COACH", windows: [[0.1, 0.9]], wheels: [{ pos: 0.2, diameterMm: 920 }, { pos: 0.8, diameterMm: 920 }] },
+    },
+  });
+  assert.equal(railcarCoach.isRailcar, true);
+  assert.ok(!renderVehicleElevationSvg(railcarCoach).includes('fill="#1f2226"'));
+
+  // 7. Vintage electrics de-rail:e-52 and de-rail:e-91 show coupling rods & red spoked wheels
+  for (const pid of ["de-rail:e-52", "de-rail:e-91"]) {
+    const p = prototypes.get(pid);
+    assert.ok(p, pid);
+    const v = resolveVehicleVisual({ prototype: p });
+    assert.equal(v.livery.wheels, "#9e2320", pid);
+    assert.ok(renderVehicleElevationSvg(v).includes('data-part="coupling-rod"'), pid);
+  }
+});

@@ -84,12 +84,30 @@ export function roofFittings(app: VehicleAppearance) {
   return { fans, hoods };
 }
 
-export function isDoubleDeck(visual: Pick<ResolvedVehicleVisual, "heightMm" | "prototypeClass">): boolean {
+const DOUBLE_DECK_RE =
+  /(?:doppelstock|double[- ]?deck|ic\s*2000|\bdosto\b|twindexx|dbpza|dabpza|dbbzfa|dbpbzfa|\bdbz\b|\bdabz\b|dbmu|dbmue|\bkiss\b|rabe\s*502|\b4705\b|\b4706\b)/i;
+
+const CONTROL_TRAILER_RE = /\b(?:steuerwagen|driving\s+trailer|dvt)\b/i;
+const MULTI_SET_NAME_RE = /\b(?:set|wagenset|zugpackung|zugset|triebzug|[2-9]-?tlg|[2-9]-?teilig|[2-9]er[- ]?set)\b/i;
+const STAKE_CAR_RE =
+  /rungenwagen|langholz|drehschemel|\br(?:s|mms|es|lmms|02|10|20)\b|\bk(?:s|b|bs|lmm)\b|\bs(?:nps|ps|amm|s)\b/i;
+const NO_STAKE_FLAT_RE =
+  /autotransport|tieflade|schwerlast|taschenwagen|kranwagen|container|behälter|wechselbrücke|offs|laae|sdgg|sggm/i;
+const PRESSURE_GAS_TANK_RE = /\b(?:zags|zacns|zagkks|druckgas)\b/i;
+
+function parseRgb(hex: string): [number, number, number] | null {
+  if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return null;
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+export function isDoubleDeck(
+  visual: Pick<ResolvedVehicleVisual, "heightMm" | "prototypeClass"> & { isDoubleDeckCar?: boolean }
+): boolean {
   return (
+    Boolean(visual.isDoubleDeckCar) ||
     visual.heightMm >= 4550 ||
-    /\b(?:DBpza|DABpza|DBbzfa|DBpbzfa|DBmu|DBmue|Twindexx|Dosto|RABe\s*502|KISS|4705|4706)\b/i.test(
-      visual.prototypeClass ?? ""
-    )
+    DOUBLE_DECK_RE.test(visual.prototypeClass ?? "")
   );
 }
 
@@ -104,6 +122,11 @@ export interface ResolvedVehicleVisual {
   freightSubtype: FreightSubtype;
   isElectric: boolean;
   isBaggage: boolean;
+  isControlTrailer: boolean;
+  isRailcar: boolean;
+  hasStakes: boolean;
+  isPressureGasTank: boolean;
+  isDoubleDeckCar: boolean;
   isPrototypeSpecific: boolean;
   hasInferredLivery: boolean;
   prototypeClass?: string;
@@ -322,15 +345,21 @@ function inferFreightSubtype(category: string, name: string): FreightSubtype {
   const n = name.toLowerCase();
   if (category === "TANK" || /kesselwagen|tankwagen|silo|staubgut/.test(n)) return "TANK";
   if (category === "HOPPER" || /schüttgut|selbstentlade|erzwagen|trichter|hopper/.test(n)) return "HOPPER";
-  if (/container|tragwagen/.test(n)) return "CONTAINER";
+  if (/container|tragwagen|taschenwagen|wechselbrücke|sggm|sdgg/.test(n)) return "CONTAINER";
   if (/schiebewand|haubenwagen|teleskop/.test(n)) return "SLIDING";
-  if (/kühlwagen|interfrigo|bieran/.test(n)) return "REEFER";
+  if (/kühlwagen|interfrigo|bieran|bierwagen/.test(n)) return "REEFER";
   if (category === "OPEN" || /offener güterwagen|hochbord|niederbord/.test(n)) return "OPEN";
   if (category === "FLAT" || /flachwagen|rungenwagen|schwerlast|tieflade/.test(n)) return "FLAT";
   return "BOX";
 }
 
-function inferLiveryFromMetadata(text: string, railway: string, isSteam: boolean): VehicleLivery | null {
+function inferLiveryFromMetadata(
+  text: string,
+  railway: string,
+  isSteam: boolean,
+  isCar = false,
+  hasProtoLivery = false
+): VehicleLivery | null {
   const t = `${text} ${railway}`.toLowerCase();
   if (isSteam) {
     if (/bayer|s\s*3\/6|k[.-]?bay|grün/.test(t) && !/güter/.test(t)) {
@@ -343,6 +372,17 @@ function inferLiveryFromMetadata(text: string, railway: string, isSteam: boolean
       return { body: "#7f848a", roof: "#5f646a", chassis: "#3b3f45", wheels: "#555a60", label: "Fotolack Grau" };
     }
     return null;
+  }
+
+  if (isCar) {
+    if (/\bic\s*2000\b/.test(t)) {
+      return { body: "#e5e7eb", secondary: "#1f2937", roof: "#6b7280", chassis: "#2b2f35", wheels: "#2b2f35", stripe: "#c81e1e", label: "SBB IC2000" };
+    }
+    if (/\bmetronom\b/.test(t)) {
+      return { body: "#e6b800", secondary: "#1b467a", roof: "#6e737a", chassis: "#2b2f35", wheels: "#2b2f35", stripe: "#f3f4f6", label: "Metronom Gelb / Blau" };
+    }
+  } else if (!hasProtoLivery && /\bmetronom\b/.test(t)) {
+    return { body: "#e6b800", secondary: "#1b467a", roof: "#6e737a", chassis: "#2b2f35", wheels: "#2b2f35", stripe: "#f3f4f6", label: "Metronom Gelb / Blau" };
   }
 
   if (/verkehrsrot/.test(t)) {
@@ -387,6 +427,14 @@ function inferLiveryFromMetadata(text: string, railway: string, isSteam: boolean
   if (/\bice\b/.test(t)) {
     return { body: "#d5d8dc", secondary: "#b82226", roof: "#8a9096", chassis: "#343940", wheels: "#343940", stripe: "#b82226", label: "ICE Lichtgrau / Rot" };
   }
+  if (
+    isCar &&
+    !/\bic\s*2000\b/.test(t) &&
+    (/\b(?:ic|ec)[ -]?(?:wagen|reisezugwagen|großraumwagen|abteilwagen|steuerwagen|speisewagen|bordbistro)\b/.test(t) ||
+      (/\b(?:ic|ec)\b/.test(t) && /db\s*ag|fernverkehr/.test(t)))
+  ) {
+    return { body: "#dce0e4", roof: "#7e848a", chassis: "#32373d", wheels: "#32373d", stripe: "#c41e22", label: "DB IC Lichtgrau / Verkehrsrot" };
+  }
   if (/\bweiß\b|\bweiss\b/.test(t)) {
     return { body: "#d8dcd9", roof: "#7f848a", chassis: "#30343a", wheels: "#30343a", label: "Weiß" };
   }
@@ -395,6 +443,9 @@ function inferLiveryFromMetadata(text: string, railway: string, isSteam: boolean
   }
   if (/\brot\b/.test(t)) {
     return { body: "#9c2626", roof: "#7c8187", chassis: "#2d3137", wheels: "#2d3137", stripe: "#e2e5e8", label: "Rot" };
+  }
+  if (isCar && /kühlwagen|bierwagen|interfrigo/.test(t) && !/braun|schwarz/.test(t)) {
+    return { body: "#e5e7e2", roof: "#7e8286", chassis: "#2f3338", wheels: "#2f3338", label: "Kühlwagen-Weiß" };
   }
   return null;
 }
@@ -412,15 +463,49 @@ function synthesizeGenericAppearance(
   lengthMm: number,
   freightSubtype: FreightSubtype,
   axleFormula: string | undefined,
-  prototypeGaugeMm: number
+  prototypeGaugeMm: number,
+  name = ""
 ): VehicleAppearance {
   const { widthFactor, heightFactor, wheelFactor } = loadingGaugeFactors(prototypeGaugeMm);
   const sw = (mm: number) => Math.round(mm * widthFactor);
   const sh = (mm: number) => Math.round(mm * heightFactor);
   const sd = (mm: number) => Math.max(300, Math.round(mm * wheelFactor));
+  const isDoubleDeckName = DOUBLE_DECK_RE.test(name);
+  const forceBogies = /\bdrehgestell/i.test(name);
 
   if (category === "STEAM" || traction === "STEAM") {
     const isTank = lengthMm < 15000;
+    const defaultTankWheels: AppearanceWheel[] =
+      lengthMm < 6500
+        ? [
+            { pos: 0.28, diameterMm: sd(1000), spokes: true, driven: true },
+            { pos: 0.72, diameterMm: sd(1000), spokes: true, driven: true },
+          ]
+        : lengthMm < 8800
+          ? [
+              { pos: 0.22, diameterMm: sd(1150), spokes: true, driven: true },
+              { pos: 0.50, diameterMm: sd(1150), spokes: true, driven: true },
+              { pos: 0.78, diameterMm: sd(1150), spokes: true, driven: true },
+            ]
+          : [
+              { pos: 0.16, diameterMm: sd(900), spokes: true },
+              { pos: 0.34, diameterMm: sd(1450), spokes: true, driven: true },
+              { pos: 0.50, diameterMm: sd(1450), spokes: true, driven: true },
+              { pos: 0.66, diameterMm: sd(1450), spokes: true, driven: true },
+              { pos: 0.84, diameterMm: sd(900), spokes: true },
+            ];
+    const tankWheels = isTank
+      ? synthesizeWheelsFromAxleFormula(axleFormula, defaultTankWheels, undefined, sd(1100), true, true).wheels
+      : [
+          { pos: 0.12, diameterMm: sd(900), spokes: true },
+          { pos: 0.24, diameterMm: sd(1550), spokes: true, driven: true },
+          { pos: 0.35, diameterMm: sd(1550), spokes: true, driven: true },
+          { pos: 0.46, diameterMm: sd(1550), spokes: true, driven: true },
+          { pos: 0.69, diameterMm: sd(1000), spokes: true },
+          { pos: 0.77, diameterMm: sd(1000), spokes: true },
+          { pos: 0.85, diameterMm: sd(1000), spokes: true },
+          { pos: 0.92, diameterMm: sd(1000), spokes: true },
+        ];
     return {
       bodyStyle: isTank ? "STEAM_TANK" : "STEAM_TENDER",
       widthMm: sw(3000),
@@ -433,24 +518,7 @@ function synthesizeGenericAppearance(
         tenderStyle: isTank ? "NONE" : "BOX",
         locoFraction: isTank ? 1.0 : 0.61,
       },
-      wheels: isTank
-        ? [
-            { pos: 0.16, diameterMm: sd(900), spokes: true },
-            { pos: 0.34, diameterMm: sd(1450), spokes: true, driven: true },
-            { pos: 0.50, diameterMm: sd(1450), spokes: true, driven: true },
-            { pos: 0.66, diameterMm: sd(1450), spokes: true, driven: true },
-            { pos: 0.84, diameterMm: sd(900), spokes: true },
-          ]
-        : [
-            { pos: 0.12, diameterMm: sd(900), spokes: true },
-            { pos: 0.24, diameterMm: sd(1550), spokes: true, driven: true },
-            { pos: 0.35, diameterMm: sd(1550), spokes: true, driven: true },
-            { pos: 0.46, diameterMm: sd(1550), spokes: true, driven: true },
-            { pos: 0.69, diameterMm: sd(1000), spokes: true },
-            { pos: 0.77, diameterMm: sd(1000), spokes: true },
-            { pos: 0.85, diameterMm: sd(1000), spokes: true },
-            { pos: 0.92, diameterMm: sd(1000), spokes: true },
-          ],
+      wheels: tankWheels,
     };
   }
 
@@ -547,7 +615,7 @@ function synthesizeGenericAppearance(
     return {
       bodyStyle: "STREAMLINED",
       widthMm: sw(2950),
-      heightMm: sh(4050),
+      heightMm: sh(isDoubleDeckName ? 4630 : 4050),
       frontSlope: 0.14,
       ...(traction === "ELECTRIC" ? { pantographs: [0.22], pantographStyle: "SINGLE_ARM" as const } : {}),
       windows: [[0.12, 0.90]],
@@ -557,7 +625,7 @@ function synthesizeGenericAppearance(
   }
 
   if (COACH_CATEGORIES.has(category) || category === "BAGGAGE") {
-    const isLong = lengthMm >= 17000 || (prototypeGaugeMm < 1300 && lengthMm >= 11500);
+    const isLong = lengthMm >= 17000 || (prototypeGaugeMm < 1300 && lengthMm >= 11500) || forceBogies;
     const coachDia = sd(isLong ? 920 : 950);
     const running = synthesizeWheelsFromAxleFormula(
       axleFormula,
@@ -580,14 +648,14 @@ function synthesizeGenericAppearance(
     return {
       bodyStyle: "COACH",
       widthMm: sw(2880),
-      heightMm: sh(4050),
+      heightMm: sh(isDoubleDeckName ? 4630 : 4050),
       windows: category === "BAGGAGE" ? [[0.08, 0.16], [0.84, 0.92]] : [[0.08, 0.92]],
       bogies: running.bogies,
       wheels: running.wheels,
     };
   }
 
-  const isBogieWagon = lengthMm >= 13500 || freightSubtype === "CONTAINER" || freightSubtype === "SLIDING";
+  const isBogieWagon = lengthMm >= 13500 || freightSubtype === "CONTAINER" || freightSubtype === "SLIDING" || forceBogies;
   const freightDia = sd(920);
   const running = synthesizeWheelsFromAxleFormula(
     axleFormula,
@@ -666,21 +734,73 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
   const appearance =
     explicitAppearance ??
     proto?.appearance ??
-    synthesizeGenericAppearance(kind, category, traction, lengthMm, freightSubtype, axleFormula, prototypeGaugeMm);
+    synthesizeGenericAppearance(kind, category, traction, lengthMm, freightSubtype, axleFormula, prototypeGaugeMm, name);
 
+  const combinedText = `${name} ${proto?.class ?? ""}`.trim();
   const isSteam = appearance.bodyStyle === "STEAM_TENDER" || appearance.bodyStyle === "STEAM_TANK";
   const isElectric =
     (appearance.pantographs?.length ?? 0) > 0 ||
     category === "ELECTRIC" ||
     traction === "ELECTRIC";
   const isBaggage = category === "BAGGAGE";
+  const isRailcar = kind === "RAILCAR" || category === "RAILCAR";
+  const isCar = kind === "CAR" && !isRailcar;
+  const isControlTrailer =
+    category === "CONTROL_TRAILER" ||
+    (isCar && !MULTI_SET_NAME_RE.test(name) && CONTROL_TRAILER_RE.test(name));
+  const hasStakes =
+    appearance.bodyStyle === "FREIGHT" &&
+    freightSubtype === "FLAT" &&
+    STAKE_CAR_RE.test(combinedText) &&
+    !NO_STAKE_FLAT_RE.test(combinedText);
+  const isPressureGasTank =
+    appearance.bodyStyle === "FREIGHT" &&
+    freightSubtype === "TANK" &&
+    PRESSURE_GAS_TANK_RE.test(combinedText);
+  const isDoubleDeckCar =
+    (appearance.bodyStyle === "COACH" || appearance.bodyStyle === "STREAMLINED") &&
+    DOUBLE_DECK_RE.test(combinedText);
 
   const protoLivery = proto?.livery;
   const explicitLivery = unit?.livery ?? article?.livery;
   const inferredLivery =
     !explicitLivery && (hasModelContext || !protoLivery)
-      ? inferLiveryFromMetadata(name, hasModelContext ? modelRailway : railway, isSteam)
+      ? inferLiveryFromMetadata(name, hasModelContext ? modelRailway : railway, isSteam, isCar, Boolean(protoLivery))
       : null;
+
+  let adaptedProtoLivery: VehicleLivery | null = null;
+  if (hasModelContext && !explicitLivery && !inferredLivery && protoLivery) {
+    const modelEras = new Set((unit?.eras ?? article?.eras ?? []).map((e) => e.toUpperCase()));
+    const rgb = parseRgb(protoLivery.body);
+    if (
+      isSteam &&
+      rgb &&
+      (rgb[0] > 0x45 || rgb[1] > 0x45 || rgb[2] > 0x45) &&
+      (modelEras.has("III") || modelEras.has("IV")) &&
+      !modelEras.has("I") &&
+      !modelEras.has("II") &&
+      !/museum|grün|oliv|bayer|preuß|k\.bay|k\.p\.e\.v|fotolack|grau|blau|rot/i.test(name)
+    ) {
+      const rwLow = railway.toLowerCase();
+      if (rwLow.includes("railway:br") || rwLow.includes("british railways")) {
+        adaptedProtoLivery = { body: "#1a1d21", roof: "#16181c", chassis: "#1f2226", wheels: "#1f2226", label: "BR Schwarz" };
+      } else {
+        adaptedProtoLivery = { body: "#1f2226", roof: "#17191d", chassis: "#9e2320", wheels: "#b02621", label: "Schwarz / Rot (Ep. III/IV)" };
+      }
+    } else if (
+      rgb &&
+      rgb[1] > rgb[0] + 10 &&
+      railway.toLowerCase().includes("rhb") &&
+      (modelEras.has("V") || modelEras.has("VI")) &&
+      !modelEras.has("I") &&
+      !modelEras.has("II") &&
+      !modelEras.has("III") &&
+      !/grün|historisch|museum/i.test(name)
+    ) {
+      adaptedProtoLivery = { ...protoLivery, body: "#b81c22", label: "RhB Rot (Ep. V/VI)" };
+    }
+  }
+
   const fallbackCategoryKey = isSteam
     ? "STEAM"
     : isElectric
@@ -697,6 +817,7 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
   const baseLivery =
     explicitLivery ??
     inferredLivery ??
+    adaptedProtoLivery ??
     protoLivery ??
     DEFAULT_LIVERIES[fallbackCategoryKey] ??
     DEFAULT_LIVERIES.BOX;
@@ -734,8 +855,13 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
     freightSubtype,
     isElectric,
     isBaggage,
+    isControlTrailer,
+    isRailcar,
+    hasStakes,
+    isPressureGasTank,
+    isDoubleDeckCar,
     isPrototypeSpecific,
-    hasInferredLivery: Boolean(!explicitLivery && inferredLivery),
+    hasInferredLivery: Boolean(!explicitLivery && (inferredLivery || adaptedProtoLivery)),
     prototypeClass: proto?.class,
     ...(joints ? { joints } : {}),
   };

@@ -159,3 +159,34 @@ test("resolves track compatibility between h0-maerklin-c and h0-trix-c", () => {
   assert.equal(compat.compatibility, "INCOMPATIBLE");
   assert.ok(compat.reasons.includes("POWER_SYSTEM"));
 });
+
+test("renders asymmetric control trailer, stake-free flatcar, gas tank, and vintage electric rods", () => {
+  const ct = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "CONTROL_TRAILER", lengthMm: 303 },
+    article: { name: "Steuerwagen IC" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.ok(renderVehicleElevationSvg(ct).includes('data-part="control-cab"'));
+  assert.ok(buildVehicleMesh(ct).mesh.pos.every((n) => Number.isFinite(n)));
+
+  const autoFlat = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "FLAT", lengthMm: 300 },
+    article: { name: "Autotransportwagen" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(autoFlat.hasStakes, false);
+  assert.ok(!renderVehicleElevationSvg(autoFlat).includes('data-part="stake"'));
+
+  const gas = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "TANK", lengthMm: 190 },
+    article: { name: "Druckgaskesselwagen Zags" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  const gasSvg = renderVehicleElevationSvg(gas);
+  assert.ok(gasSvg.includes('data-part="sun-shield"'));
+  assert.ok(gasSvg.includes('data-part="gas-stripe"'));
+  assert.ok(buildVehicleMesh(gas).mesh.pos.every((n) => Number.isFinite(n)));
+
+  const e52 = readJson("data/prototypes/de-rail.omrail.json").prototypes.find((p) => p.id === "de-rail:e-52");
+  assert.ok(renderVehicleElevationSvg(resolveVehicleVisual({ prototype: e52 })).includes('data-part="coupling-rod"'));
+});

@@ -966,7 +966,7 @@ function effectiveElevationHeightMm(visual: ResolvedVehicleVisual): number {
   const gScale = Math.max(0.42, Math.min(1, (visual.prototypeGaugeMm ?? 1435) / 1435));
   if (visual.appearance.bodyStyle === "FREIGHT" && visual.freightSubtype === "FLAT") {
     const deckMm = Math.round(1150 * gScale);
-    const stakeMm = Math.round(1100 * gScale);
+    const stakeMm = visual.hasStakes ? Math.round(1100 * gScale) : Math.round(250 * gScale);
     return Math.max(visual.heightMm, deckMm + stakeMm);
   }
   return visual.heightMm;
@@ -1372,13 +1372,22 @@ function drawVehicleElevation(
       const th = Math.max(6, frameY - ty - 1.5);
       const domeW = Math.min(14, tankW * 0.22);
       parts.push(`<rect x="${fmt(tx0)}" y="${fmt(ty)}" width="${fmt(tankW)}" height="${fmt(th)}" rx="${fmt(th / 2)}" fill="url(#${boilerGrad})" stroke="#0f172a" stroke-width="0.5"/>`);
-      // Tank dome & walkway
-      parts.push(`<rect x="${fmt((tx0 + tx1) / 2 - domeW / 2)}" y="${fmt(ty - 4.2)}" width="${fmt(domeW)}" height="5" rx="1" fill="${shadeHex(liv.body, 0.85)}" stroke="#0f172a" stroke-width="0.4"/>`);
-      if (tankW > 28) {
-        const walkInset = Math.min(12, tankW * 0.14);
-        parts.push(`<rect x="${fmt(tx0 + walkInset)}" y="${fmt(ty - 1)}" width="${fmt(tankW - walkInset * 2)}" height="1.4" fill="#475569"/>`);
-        parts.push(`<line x1="${fmt(tx0 + walkInset + 2)}" y1="${fmt(ty - 1)}" x2="${fmt(tx0 + walkInset + 2)}" y2="${fmt(frameY)}" stroke="#334155" stroke-width="0.8"/>`);
-        parts.push(`<line x1="${fmt(tx1 - walkInset - 2)}" y1="${fmt(ty - 1)}" x2="${fmt(tx1 - walkInset - 2)}" y2="${fmt(frameY)}" stroke="#334155" stroke-width="0.8"/>`);
+      if (visual.isPressureGasTank) {
+        // Pressure-gas tank (Zags/Zacns): dark sun-shield cap + orange hazard waist band, no central dome
+        const shieldW = Math.max(8, tankW * 0.8);
+        const shieldX = (tx0 + tx1) / 2 - shieldW / 2;
+        parts.push(`<rect data-part="sun-shield" x="${fmt(shieldX)}" y="${fmt(ty - 2.2)}" width="${fmt(shieldW)}" height="2.4" rx="0.9" fill="#334155" stroke="#0f172a" stroke-width="0.35"/>`);
+        const stripeH = Math.max(1.8, Math.min(2.8, th * 0.16));
+        parts.push(`<rect data-part="gas-stripe" x="${fmt(tx0 + 1.5)}" y="${fmt(ty + th * 0.5 - stripeH / 2)}" width="${fmt(Math.max(4, tankW - 3))}" height="${fmt(stripeH)}" rx="0.6" fill="#ea580c"/>`);
+      } else {
+        // Tank dome & walkway
+        parts.push(`<rect x="${fmt((tx0 + tx1) / 2 - domeW / 2)}" y="${fmt(ty - 4.2)}" width="${fmt(domeW)}" height="5" rx="1" fill="${shadeHex(liv.body, 0.85)}" stroke="#0f172a" stroke-width="0.4"/>`);
+        if (tankW > 28) {
+          const walkInset = Math.min(12, tankW * 0.14);
+          parts.push(`<rect x="${fmt(tx0 + walkInset)}" y="${fmt(ty - 1)}" width="${fmt(tankW - walkInset * 2)}" height="1.4" fill="#475569"/>`);
+          parts.push(`<line x1="${fmt(tx0 + walkInset + 2)}" y1="${fmt(ty - 1)}" x2="${fmt(tx0 + walkInset + 2)}" y2="${fmt(frameY)}" stroke="#334155" stroke-width="0.8"/>`);
+          parts.push(`<line x1="${fmt(tx1 - walkInset - 2)}" y1="${fmt(ty - 1)}" x2="${fmt(tx1 - walkInset - 2)}" y2="${fmt(frameY)}" stroke="#334155" stroke-width="0.8"/>`);
+        }
       }
     } else if (sub === "HOPPER") {
       const hy = Math.min(frameY - 6, roofTopY + 3);
@@ -1410,17 +1419,19 @@ function drawVehicleElevation(
     } else if (sub === "FLAT") {
       const deckH = Math.max(2.0, 200 * gScale * pxPerMm);
       const deckTopY = frameY - deckH;
-      const stakeH = Math.max(4, Math.min(pxH - (railY - frameY), 1050 * gScale * pxPerMm));
-      const stakeInset = Math.min(8, bodyW * 0.08);
-      const stakeCount = Math.max(3, Math.min(7, Math.round(visual.lengthMm / (2100 * gScale)) + 1));
-      const stakeW = Math.max(1.2, Math.min(1.8, 110 * gScale * pxPerMm));
       parts.push(`<rect x="${fmt(x0 + 1)}" y="${fmt(deckTopY)}" width="${fmt(Math.max(4, bodyW - 2))}" height="${fmt(deckH + 0.4)}" fill="${liv.body}" stroke="#0f172a" stroke-width="0.4"/>`);
-      for (let i = 0; i < stakeCount; i++) {
-        const sx =
-          stakeCount === 1
-            ? (x0 + x1) / 2
-            : x0 + stakeInset + ((bodyW - stakeInset * 2) * i) / (stakeCount - 1);
-        parts.push(`<rect x="${fmt(sx - stakeW / 2)}" y="${fmt(deckTopY - stakeH)}" width="${fmt(stakeW)}" height="${fmt(stakeH + 0.3)}" fill="#475569"/>`);
+      if (visual.hasStakes) {
+        const stakeH = Math.max(4, Math.min(pxH - (railY - frameY), 1050 * gScale * pxPerMm));
+        const stakeInset = Math.min(8, bodyW * 0.08);
+        const stakeCount = Math.max(3, Math.min(7, Math.round(visual.lengthMm / (2100 * gScale)) + 1));
+        const stakeW = Math.max(1.2, Math.min(1.8, 110 * gScale * pxPerMm));
+        for (let i = 0; i < stakeCount; i++) {
+          const sx =
+            stakeCount === 1
+              ? (x0 + x1) / 2
+              : x0 + stakeInset + ((bodyW - stakeInset * 2) * i) / (stakeCount - 1);
+          parts.push(`<rect data-part="stake" x="${fmt(sx - stakeW / 2)}" y="${fmt(deckTopY - stakeH)}" width="${fmt(stakeW)}" height="${fmt(stakeH + 0.3)}" fill="#475569"/>`);
+        }
       }
     } else if (sub === "CONTAINER") {
       const cy = Math.min(frameY - 6, roofTopY + 5);
@@ -1458,10 +1469,13 @@ function drawVehicleElevation(
   } else {
     // BOX, SLOPE, MODERN, RAILBUS, STREAMLINED, COACH
     const style = app.bodyStyle;
+    const isCoachControl = style === "COACH" && visual.isControlTrailer;
+    const isCoachRailcar = style === "COACH" && visual.isRailcar && !visual.isControlTrailer;
     const roofY = style === "RAILBUS" ? roofTopY + 5 : roofTopY + 2.5;
     const bodyTopY = roofY + 3.8;
     const bodyBotY = deckY + 1.2;
     const bodyH = bodyBotY - bodyTopY;
+    const doubleDeck = (style === "COACH" || style === "STREAMLINED") && isDoubleDeck(visual);
     const slopePx =
       style === "COACH"
         ? 2
@@ -1470,14 +1484,20 @@ function drawVehicleElevation(
           : style === "STREAMLINED"
             ? Math.min(bodyW * 0.14, bodyH * 1.45, Math.max(10, (app.frontSlope ?? 0.08) * bodyW))
             : Math.max(2, (app.frontSlope ?? 0.05) * bodyW);
+    const frontSlopePx = isCoachControl
+      ? doubleDeck
+        ? Math.min(bodyW * 0.08, 12)
+        : Math.min(bodyW * 0.05, 5.5)
+      : slopePx;
+    const rearSlopePx = isCoachControl ? 2 : slopePx;
     const bodyD =
       style === "STREAMLINED"
         ? `M ${fmt(x0)} ${fmt(bodyBotY)} C ${fmt(x0 - 0.8)} ${fmt(bodyBotY - bodyH * 0.36)} ${fmt(x0 + slopePx * 0.32)} ${fmt(bodyTopY + bodyH * 0.1)} ${fmt(x0 + slopePx)} ${fmt(bodyTopY)} L ${fmt(x1 - slopePx)} ${fmt(bodyTopY)} C ${fmt(x1 - slopePx * 0.32)} ${fmt(bodyTopY + bodyH * 0.1)} ${fmt(x1 + 0.8)} ${fmt(bodyBotY - bodyH * 0.36)} ${fmt(x1)} ${fmt(bodyBotY)} Z`
         : style === "RAILBUS"
           ? `M ${fmt(x0)} ${fmt(bodyBotY)} Q ${fmt(x0)} ${fmt(bodyTopY)} ${fmt(x0 + slopePx)} ${fmt(bodyTopY)} L ${fmt(x1 - slopePx)} ${fmt(bodyTopY)} Q ${fmt(x1)} ${fmt(bodyTopY)} ${fmt(x1)} ${fmt(bodyBotY)} Z`
-          : `M ${fmt(x0)} ${fmt(bodyBotY)} L ${fmt(x0)} ${fmt(bodyBotY - bodyH * 0.42)} L ${fmt(x0 + slopePx)} ${fmt(bodyTopY)} L ${fmt(x1 - slopePx)} ${fmt(bodyTopY)} L ${fmt(x1)} ${fmt(bodyBotY - bodyH * 0.42)} L ${fmt(x1)} ${fmt(bodyBotY)} Z`;
+          : `M ${fmt(x0)} ${fmt(bodyBotY)} L ${fmt(x0)} ${fmt(bodyBotY - bodyH * 0.42)} L ${fmt(x0 + frontSlopePx)} ${fmt(bodyTopY)} L ${fmt(x1 - rearSlopePx)} ${fmt(bodyTopY)} L ${fmt(x1)} ${fmt(bodyBotY - bodyH * 0.42)} L ${fmt(x1)} ${fmt(bodyBotY)} Z`;
 
-    const roofD = `M ${fmt(x0 + slopePx - 0.5)} ${fmt(bodyTopY + 0.3)} Q ${fmt(x0 + slopePx + 4)} ${fmt(roofY)} ${fmt(x0 + slopePx + 10)} ${fmt(roofY)} L ${fmt(x1 - slopePx - 10)} ${fmt(roofY)} Q ${fmt(x1 - slopePx - 4)} ${fmt(roofY)} ${fmt(x1 - slopePx + 0.5)} ${fmt(bodyTopY + 0.3)} Z`;
+    const roofD = `M ${fmt(x0 + frontSlopePx - 0.5)} ${fmt(bodyTopY + 0.3)} Q ${fmt(x0 + frontSlopePx + 4)} ${fmt(roofY)} ${fmt(x0 + frontSlopePx + 10)} ${fmt(roofY)} L ${fmt(x1 - rearSlopePx - 10)} ${fmt(roofY)} Q ${fmt(x1 - rearSlopePx - 4)} ${fmt(roofY)} ${fmt(x1 - rearSlopePx + 0.5)} ${fmt(bodyTopY + 0.3)} Z`;
 
     // Underframe & equipment skirt
     parts.push(`<rect x="${fmt(x0 + 2)}" y="${fmt(bodyBotY - 0.4)}" width="${fmt(bodyW - 4)}" height="4.4" rx="0.6" fill="${liv.chassis}"/>`);
@@ -1510,8 +1530,12 @@ function drawVehicleElevation(
     parts.push(`<path d="${roofD}" fill="url(#${roofShadeGrad})" stroke="#0f172a" stroke-width="0.45"/>`);
     // Coach end bellows & roof vents
     if (style === "COACH") {
-      parts.push(`<rect x="${fmt(x0 - 2.2)}" y="${fmt(bodyTopY + 2)}" width="2.5" height="${fmt(bodyH - 2)}" rx="0.5" fill="#1f2226"/>`);
-      parts.push(`<rect x="${fmt(x1 - 0.3)}" y="${fmt(bodyTopY + 2)}" width="2.5" height="${fmt(bodyH - 2)}" rx="0.5" fill="#1f2226"/>`);
+      if (!isCoachControl && !isCoachRailcar) {
+        parts.push(`<rect x="${fmt(x0 - 2.2)}" y="${fmt(bodyTopY + 2)}" width="2.5" height="${fmt(bodyH - 2)}" rx="0.5" fill="#1f2226"/>`);
+      }
+      if (!isCoachRailcar) {
+        parts.push(`<rect x="${fmt(x1 - 0.3)}" y="${fmt(bodyTopY + 2)}" width="2.5" height="${fmt(bodyH - 2)}" rx="0.5" fill="#1f2226"/>`);
+      }
       for (let i = 0; i < 4; i++) {
         const vx = x0 + bodyW * (0.2 + i * 0.2);
         parts.push(`<rect x="${fmt(vx - 3)}" y="${fmt(roofY - 1.6)}" width="6" height="1.8" rx="0.6" fill="${shadeHex(liv.roof, 0.78)}"/>`);
@@ -1526,8 +1550,7 @@ function drawVehicleElevation(
       clipped.push(drawLouvre(lx, winY + 0.5, lw, winH + 1.5, liv.secondary && (app.splitHeight ?? 0) < 0.4 ? liv.secondary : liv.body));
     }
     // Windows (expand wide spans into individual framed coach/railcar windows)
-    const doubleDeck = (style === "COACH" || style === "STREAMLINED") && isDoubleDeck(visual);
-    const safeMinX = style === "STREAMLINED" ? x0 + slopePx + 3.5 : -Infinity;
+    const safeMinX = style === "STREAMLINED" ? x0 + slopePx + 3.5 : isCoachControl ? x0 + frontSlopePx + 4 : -Infinity;
     const safeMaxX = style === "STREAMLINED" ? x1 - slopePx - 3.5 : Infinity;
     const drawWinRow = (wx0: number, wx1: number, y: number, h: number): string => {
       const spanW = wx1 - wx0;
@@ -1564,7 +1587,9 @@ function drawVehicleElevation(
     if (style === "STREAMLINED") {
       clipped.push(`<path d="M ${fmt(x0 + slopePx * 0.34)} ${fmt(bodyTopY + bodyH * 0.44)} C ${fmt(x0 + slopePx * 0.5)} ${fmt(bodyTopY + bodyH * 0.22)} ${fmt(x0 + slopePx * 0.72)} ${fmt(bodyTopY + bodyH * 0.14)} ${fmt(x0 + slopePx * 1.02)} ${fmt(bodyTopY + bodyH * 0.14)} L ${fmt(x0 + slopePx * 1.02)} ${fmt(bodyTopY + bodyH * 0.44)} Z" fill="url(#${glassGrad})" stroke="#cbd5e1" stroke-width="0.45"/>`);
       clipped.push(`<path d="M ${fmt(x1 - slopePx * 0.34)} ${fmt(bodyTopY + bodyH * 0.44)} C ${fmt(x1 - slopePx * 0.5)} ${fmt(bodyTopY + bodyH * 0.22)} ${fmt(x1 - slopePx * 0.72)} ${fmt(bodyTopY + bodyH * 0.14)} ${fmt(x1 - slopePx * 1.02)} ${fmt(bodyTopY + bodyH * 0.14)} L ${fmt(x1 - slopePx * 1.02)} ${fmt(bodyTopY + bodyH * 0.44)} Z" fill="url(#${glassGrad})" stroke="#cbd5e1" stroke-width="0.45"/>`);
-    } else if (style !== "COACH") {
+    } else if (isCoachControl) {
+      clipped.push(`<line data-part="control-cab" x1="${fmt(x0 + frontSlopePx * 0.26)}" y1="${fmt(bodyBotY - bodyH * 0.50)}" x2="${fmt(x0 + frontSlopePx * 0.92)}" y2="${fmt(bodyTopY + 2.2)}" stroke="#1e2f3d" stroke-width="2.4" stroke-linecap="round"/>`);
+    } else if (style !== "COACH" || isCoachRailcar) {
       clipped.push(`<line x1="${fmt(x0 + slopePx * 0.28)}" y1="${fmt(bodyBotY - bodyH * 0.48)}" x2="${fmt(x0 + slopePx * 0.85)}" y2="${fmt(bodyTopY + 2)}" stroke="#1e2f3d" stroke-width="2.2" stroke-linecap="round"/>`);
       clipped.push(`<line x1="${fmt(x1 - slopePx * 0.28)}" y1="${fmt(bodyBotY - bodyH * 0.48)}" x2="${fmt(x1 - slopePx * 0.85)}" y2="${fmt(bodyTopY + 2)}" stroke="#1e2f3d" stroke-width="2.2" stroke-linecap="round"/>`);
     }
@@ -1582,6 +1607,23 @@ function drawVehicleElevation(
     }
     for (const wh of wheels) {
       parts.push(drawWheel(mapX(wh.pos), wheelRad(wh.diameterMm), railY, liv.wheels, Boolean(wh.spokes)));
+    }
+    const drivenBox: Array<{ cx: number; r: number }> = [];
+    for (const wh of wheels) {
+      if (wh.driven) drivenBox.push({ cx: mapX(wh.pos), r: wheelRad(wh.diameterMm) });
+    }
+    if (drivenBox.length >= 2) {
+      const groups: Array<Array<{ cx: number; r: number }>> = [[]];
+      for (const d of drivenBox) {
+        const cur = groups[groups.length - 1];
+        if (cur.length === 0 || d.cx - cur[cur.length - 1].cx < 32) cur.push(d);
+        else groups.push([d]);
+      }
+      for (const g of groups) {
+        if (g.length < 2) continue;
+        const ry = railY - g[0].r * 0.65;
+        parts.push(`<line data-part="coupling-rod" x1="${fmt(g[0].cx)}" y1="${fmt(ry)}" x2="${fmt(g[g.length - 1].cx)}" y2="${fmt(ry)}" stroke="#cbd5e1" stroke-width="${fmt(Math.max(1.0, Math.min(1.8, g[0].r * 0.28)))}" stroke-linecap="round"/>`);
+      }
     }
     // Articulation / inter-car gangways
     const joints = visual.joints ?? (app.articulated ? [0.5] : []);
@@ -1621,7 +1663,9 @@ function drawVehicleElevation(
       parts.push(`<circle cx="${fmt(x0 + 4.5)}" cy="${fmt(bodyBotY - 3.2)}" r="1.4" fill="#fef08a" stroke="#1e293b" stroke-width="0.35"/>`);
       parts.push(`<circle cx="${fmt(x1 - 4.5)}" cy="${fmt(bodyBotY - 3.2)}" r="1.2" fill="#ef4444" stroke="#1e293b" stroke-width="0.35"/>`);
     } else {
-      if (style !== "COACH") {
+      if (isCoachControl) {
+        parts.push(`<circle cx="${fmt(x0 + 2.2)}" cy="${fmt(bodyBotY - 4)}" r="1.5" fill="#fef08a" stroke="#1e293b" stroke-width="0.35"/>`);
+      } else if (style !== "COACH" || isCoachRailcar) {
         parts.push(`<circle cx="${fmt(x0 + 2.2)}" cy="${fmt(bodyBotY - 4)}" r="1.5" fill="#fef08a" stroke="#1e293b" stroke-width="0.35"/>`);
         parts.push(`<circle cx="${fmt(x1 - 2.2)}" cy="${fmt(bodyBotY - 4)}" r="1.2" fill="#ef4444" stroke="#1e293b" stroke-width="0.35"/>`);
       }

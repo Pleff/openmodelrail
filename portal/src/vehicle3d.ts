@@ -743,8 +743,14 @@ export function buildVehicleMesh(
       const zc = zFrame + rTank + 0.1 * gScale;
       const hxT = xBody - Math.min(0.65, bodyLen * 0.10);
       m.lathe("x", [0, 0, zc], [[-hxT - 0.35 * gScale, rTank * 0.5], [-hxT, rTank], [hxT, rTank], [hxT + 0.35 * gScale, rTank * 0.5]], body, 24, body, body, 0.45);
-      m.lathe("z", [0, 0, 0], [[zc + rTank - 0.12 * gScale, 0.52 * gScale], [zc + rTank + 0.45 * gScale, 0.48 * gScale]], dim(body, 0.86), 16, null, MAT.steel, 0.4);
-      m.box(-hxT + 0.8 * gScale, hxT - 0.8 * gScale, -0.35 * gScale, 0.35 * gScale, zc + rTank - 0.04 * gScale, zc + rTank + 0.08 * gScale, MAT.frame, 0.3);
+      if (visual.isPressureGasTank) {
+        const shieldHX = hxT * 0.78;
+        m.box(-shieldHX, shieldHX, -rTank * 0.65, rTank * 0.65, zc + rTank - 0.05 * gScale, zc + rTank + 0.16 * gScale, MAT.frame, 0.3);
+        m.lathe("x", [0, 0, zc], [[-hxT + 0.15 * gScale, rTank + 0.03 * gScale], [hxT - 0.15 * gScale, rTank + 0.03 * gScale]], parseHex("#ea580c"), 24, null, null, 0.4);
+      } else {
+        m.lathe("z", [0, 0, 0], [[zc + rTank - 0.12 * gScale, 0.52 * gScale], [zc + rTank + 0.45 * gScale, 0.48 * gScale]], dim(body, 0.86), 16, null, MAT.steel, 0.4);
+        m.box(-hxT + 0.8 * gScale, hxT - 0.8 * gScale, -0.35 * gScale, 0.35 * gScale, zc + rTank - 0.04 * gScale, zc + rTank + 0.08 * gScale, MAT.frame, 0.3);
+      }
     } else if (sub === "HOPPER") {
       const hIn = Math.min(0.4, bodyLen * 0.08);
       m.loft(
@@ -766,14 +772,16 @@ export function buildVehicleMesh(
       }
     } else if (sub === "FLAT") {
       const deckH = 0.16 * gScale;
-      const stakeH = Math.min(1.4, Math.max(0.42, 1.25 * gScale));
-      const stakeMargin = Math.min(0.55, bodyLen * 0.12);
-      const stakeCount = Math.max(2, Math.min(6, Math.round(bodyLen / (2.0 * gScale))));
-      const stakeHalf = 0.055 * gScale;
       m.box(-xBody + 0.1 * gScale, xBody - 0.1 * gScale, -hw, hw, zFrame, zFrame + deckH, MAT.wood, 0.12);
-      for (let i = 0; i <= stakeCount; i++) {
-        const sx = -xBody + stakeMargin + ((bodyLen - stakeMargin * 2) * i) / stakeCount;
-        m.pair(sx - stakeHalf, sx + stakeHalf, hw - 0.06 * gScale, hw + 0.05 * gScale, zFrame, zFrame + stakeH, MAT.frame, 0.3);
+      if (visual.hasStakes) {
+        const stakeH = Math.min(1.4, Math.max(0.42, 1.25 * gScale));
+        const stakeMargin = Math.min(0.55, bodyLen * 0.12);
+        const stakeCount = Math.max(2, Math.min(6, Math.round(bodyLen / (2.0 * gScale))));
+        const stakeHalf = 0.055 * gScale;
+        for (let i = 0; i <= stakeCount; i++) {
+          const sx = -xBody + stakeMargin + ((bodyLen - stakeMargin * 2) * i) / stakeCount;
+          m.pair(sx - stakeHalf, sx + stakeHalf, hw - 0.06 * gScale, hw + 0.05 * gScale, zFrame, zFrame + stakeH, MAT.frame, 0.3);
+        }
       }
     } else if (sub === "CONTAINER") {
       const cw = (bodyLen - 1.0 * gScale) / 2;
@@ -796,6 +804,9 @@ export function buildVehicleMesh(
   } else {
     // BOX, SLOPE, MODERN, RAILBUS, STREAMLINED, COACH
     const style = app.bodyStyle;
+    const isCoachControl = style === "COACH" && visual.isControlTrailer;
+    const isCoachRailcar = style === "COACH" && visual.isRailcar && !visual.isControlTrailer;
+    const doubleDeck = (style === "COACH" || style === "STREAMLINED") && isDoubleDeck(visual);
     const zBot = zFrameBase(1.08);
     const zTop = H - 0.48 * gScale;
     const rise = (style === "COACH" ? 0.52 : 0.46) * gScale;
@@ -805,6 +816,8 @@ export function buildVehicleMesh(
         : style === "STREAMLINED"
           ? Math.min(bodyLen * 0.14, 5.2, Math.max(1.2, (app.frontSlope ?? 0.08) * bodyLen))
           : Math.max(0.2, (app.frontSlope ?? 0.06) * bodyLen);
+    const frontSlope = isCoachControl ? (doubleDeck ? 1.1 : 0.65) : slope;
+    const rearSlope = isCoachControl ? 0.18 : slope;
     const full = camberedProfile(zBot, zTop, rise, hw);
     const beltZ = zBot + (zTop - zBot) * 0.42;
     const nose = full.map(([y, z]) => [y * 0.92, Math.min(z, beltZ)] as P2);
@@ -813,20 +826,20 @@ export function buildVehicleMesh(
       if (i >= 2 && i < 2 + ROOF_N) return k === 1 ? roof : body;
       return body;
     };
-    m.loft([{ x: -xBody, pts: nose }, { x: -xBody + slope, pts: full }, { x: xBody - slope, pts: full }, { x: xBody, pts: nose }], wallCol);
+    m.loft([{ x: -xBody, pts: nose }, { x: -xBody + rearSlope, pts: full }, { x: xBody - frontSlope, pts: full }, { x: xBody, pts: nose }], wallCol);
 
     // Secondary two-tone upper panel / stripe
     if (secondary) {
       const splitZ = zBot + (zTop - zBot) * (app.splitHeight ?? 0.38);
       if (style === "STREAMLINED" || (liv.body.toLowerCase().startsWith("#d") && !liv.secondary?.toLowerCase().startsWith("#d"))) {
-        m.pair(-xBody + slope * 0.5, xBody - slope * 0.5, hw - 0.01, hw + 0.02, splitZ - 0.15, splitZ + 0.15, secondary, 0.38);
+        m.pair(-xBody + rearSlope * 0.5, xBody - frontSlope * 0.5, hw - 0.01, hw + 0.02, splitZ - 0.15, splitZ + 0.15, secondary, 0.38);
       } else {
-        m.pair(-xBody + slope, xBody - slope, hw - 0.01, hw + 0.018, splitZ, zTop - 0.02, secondary, 0.32);
+        m.pair(-xBody + rearSlope, xBody - frontSlope, hw - 0.01, hw + 0.018, splitZ, zTop - 0.02, secondary, 0.32);
       }
     }
     if (stripe) {
       const sz = app.splitHeight ? zBot + (zTop - zBot) * app.splitHeight : zBot + (zTop - zBot) * 0.36;
-      m.pair(-xBody + slope * 0.5, xBody - slope * 0.5, hw - 0.005, hw + 0.024, sz - 0.1, sz + 0.1, stripe, 0.45);
+      m.pair(-xBody + rearSlope * 0.5, xBody - frontSlope * 0.5, hw - 0.005, hw + 0.024, sz - 0.1, sz + 0.1, stripe, 0.45);
     }
     // Underbody frame & equipment tank
     m.box(-xBody + 0.25, xBody - 0.25, -hw + 0.12, hw - 0.12, 0.72, zBot + 0.04, chassis, 0.22);
@@ -834,7 +847,20 @@ export function buildVehicleMesh(
     if (!app.articulated) m.box(-tankHalf, tankHalf, -hw + 0.35, hw - 0.35, 0.42, zBot, dim(chassis, 0.8), 0.2);
 
     // Front/rear windshields
-    if (style !== "COACH") {
+    if (isCoachControl) {
+      const at = (t: number, y: number, out: number): P3 => [
+        xBody - frontSlope * t + out,
+        y,
+        beltZ + (zTop + rise * 0.75 - beltZ) * t,
+      ];
+      for (const [y0, y1] of [[-hw * 0.72, -0.06], [0.06, hw * 0.72]] as Array<[number, number]>) {
+        m.face([at(0.1, y0, 0.05), at(0.1, y1, 0.05), at(0.66, y1, 0.05), at(0.66, y0, 0.05)], MAT.glass, [0, 0, zBot + 1], 0.94);
+      }
+      for (const y of [-hw * 0.62, hw * 0.62]) {
+        m.lathe("x", [0, y, zBot + 0.52], [[xBody - 0.08, 0.15], [xBody + 0.06, 0.15]], MAT.lamp, 10, null, MAT.lamp, 0.9);
+      }
+      m.box(-xBody, -xBody - 0.25, -0.58, 0.58, zBot + 0.1, zTop - 0.1, MAT.bellows, 0.12);
+    } else if (style !== "COACH" || isCoachRailcar) {
       for (const s of [-1, 1]) {
         const at = (t: number, y: number, out: number): P3 => [
           s * (xBody - slope * t + out),
@@ -857,14 +883,13 @@ export function buildVehicleMesh(
       }
     }
     // Side windows & louvres
-    const doubleDeck = (style === "COACH" || style === "STREAMLINED") && isDoubleDeck(visual);
     const winZ0 = zBot + (zTop - zBot) * 0.44;
     const winZ1 = zBot + (zTop - zBot) * 0.82;
     for (const sp of app.louvres ?? []) {
       addSideLouvre(m, mapX(sp[1]), mapX(sp[0]), hw, winZ0 - 0.06, winZ1 + 0.06, body);
     }
     const safeMinX = style === "STREAMLINED" ? -xBody + slope + 0.4 : -Infinity;
-    const safeMaxX = style === "STREAMLINED" ? xBody - slope - 0.4 : Infinity;
+    const safeMaxX = style === "STREAMLINED" ? xBody - slope - 0.4 : isCoachControl ? xBody - frontSlope - 0.4 : Infinity;
     const addWinRow3D = (xa: number, xb: number, wz0: number, wz1: number): void => {
       const spanLen = xb - xa;
       if (spanLen > 3.2) {
@@ -893,7 +918,27 @@ export function buildVehicleMesh(
     }
     // Bogies & wheels
     for (const bg of app.bogies ?? []) addBogieFrame(m, mapX(bg[1]), mapX(bg[0]), hw, chassis, gaugeHalf, gScale);
-    for (const wh of wheels) addAxle(m, mapX(wh.pos), (wh.diameterMm / 1000) / 2, wheelCol, Boolean(wh.spokes), gaugeHalf, gScale);
+    const drivenBox3D: Array<{ x: number; r: number }> = [];
+    for (const wh of wheels) {
+      const wx = mapX(wh.pos);
+      const wr = (wh.diameterMm / 1000) / 2;
+      addAxle(m, wx, wr, wheelCol, Boolean(wh.spokes), gaugeHalf, gScale);
+      if (wh.driven) drivenBox3D.push({ x: wx, r: wr });
+    }
+    if (drivenBox3D.length >= 2) {
+      const groups: Array<Array<{ x: number; r: number }>> = [[]];
+      for (const d of drivenBox3D) {
+        const cur = groups[groups.length - 1];
+        if (cur.length === 0 || Math.abs(d.x - cur[cur.length - 1].x) < 4.5) cur.push(d);
+        else groups.push([d]);
+      }
+      for (const g of groups) {
+        if (g.length < 2) continue;
+        const minX = Math.min(...g.map((v) => v.x));
+        const maxX = Math.max(...g.map((v) => v.x));
+        for (const s of [-1, 1]) m.rod([minX, s * (gaugeHalf + 0.19 * gScale), g[0].r * 0.68], [maxX, s * (gaugeHalf + 0.19 * gScale), g[0].r * 0.68], 0.05 * gScale, MAT.steel, 0.8);
+      }
+    }
     for (const pos of visual.joints ?? (app.articulated ? [0.5] : [])) {
       m.box(mapX(pos) - 0.2, mapX(pos) + 0.2, -hw - 0.06, hw + 0.06, zBot, zTop + rise + 0.02, MAT.frame);
     }

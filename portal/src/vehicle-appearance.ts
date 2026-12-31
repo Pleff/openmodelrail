@@ -549,6 +549,7 @@ function synthesizeGenericAppearance(
       widthMm: sw(2950),
       heightMm: sh(4050),
       frontSlope: 0.14,
+      ...(traction === "ELECTRIC" ? { pantographs: [0.22], pantographStyle: "SINGLE_ARM" as const } : {}),
       windows: [[0.12, 0.90]],
       bogies: running.bogies,
       wheels: running.wheels,

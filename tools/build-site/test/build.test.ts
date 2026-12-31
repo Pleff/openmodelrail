@@ -1557,3 +1557,30 @@ test("DQ-VISUAL-04: long multi-car trainsets render scrollable true-scale 2D ele
   }
   assert.ok(longCount >= 75, `expected >= 75 long prototypes, got ${longCount}`);
 });
+
+test("DQ-85: split ICE 1 set resolves to 2 prototype power cars and electric generic railcar shows pantograph", () => {
+  const prototypes = new Map(catalogs("prototypes").flatMap((c) => c.prototypes).map((p) => [p.id, p]));
+  const h0fl = catalogs("vehicles").find((c) => c.id === "h0-fleischmann");
+  const iceSet = h0fl.articles.find((a: { id: string }) => a.id === "h0-fleischmann:445001");
+  assert.ok(iceSet, "h0-fleischmann:445001");
+  const parts = resolveVehicleSet(iceSet, h0fl.scaleRatio, (id) => prototypes.get(id), {
+    scale: h0fl.scale,
+    gaugeMm: h0fl.gaugeMm,
+  });
+  assert.equal(parts.length, 2);
+  for (const part of parts) {
+    assert.equal(part.visual.isPrototypeSpecific, true);
+    assert.equal(part.visual.prototypeClass, "ICE 1 / BR 401");
+  }
+
+  const genericElecRailcar = resolveVehicleVisual({
+    unit: { kind: "RAILCAR", traction: "ELECTRIC" },
+    article: { name: "Unbekannter Elektrotriebwagen" },
+    scale: "H0",
+    scaleRatio: 87,
+    gaugeMm: 16.5,
+  });
+  assert.equal(genericElecRailcar.appearance.pantographs?.length, 1);
+  assert.equal(genericElecRailcar.appearance.pantographStyle, "SINGLE_ARM");
+  assert.ok(renderVehicleElevationSvg(genericElecRailcar).includes("#b91c1c"));
+});

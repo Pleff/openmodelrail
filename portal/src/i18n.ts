@@ -158,6 +158,7 @@ const DICT: Record<string, { de: string; en: string }> = {
     de: "Unzerlegtes Set: Einzellängen sind noch nicht erfasst – gerne nachmessen und melden!",
     en: "Unsplit set: individual car lengths not yet recorded — feel free to measure and report!",
   },
+  unsplitSetBadge: { de: "Unzerlegtes Set", en: "Unsplit set" },
   selectItem: { de: "Bitte links einen Eintrag auswählen.", en: "Select an item on the left." },
   noResults: { de: "Keine Treffer.", en: "No matching items." },
   truncatedHint: {

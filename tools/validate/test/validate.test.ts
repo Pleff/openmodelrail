@@ -6573,3 +6573,120 @@ test("DQ-84: Hornby Group linking offensive, UK blister-length cleanup, and 20 n
 
   assert.ok(hornbyLinked >= 720, `expected >= 720 Hornby Group links after DQ-84, got ${hornbyLinked}`);
 });
+
+test("DQ-85: verified single-unit sets split into individual units with <3% prototype length match", () => {
+  const read = (dir: string, name: string) => JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, "data", dir, name + ".omrail.json"), "utf8"));
+  const prototypes = new Map<string, any>(
+    ["de-rail", "ch-at-rail", "rail-plus", "passenger-cars", "freight-cars"]
+      .flatMap((n) => read("prototypes", n).prototypes)
+      .map((p: any) => [p.id, p])
+  );
+
+  const checkTolerance = (ratio: number, art: any) => {
+    for (let i = 0; i < art.units.length; i++) {
+      const u = art.units[i];
+      if (!u.prototypeRef) continue;
+      const p = prototypes.get(u.prototypeRef);
+      assert.ok(p, `${art.id}.units[${i}] unknown ${u.prototypeRef}`);
+      if (p.lengthMm && u.lengthMm) {
+        assert.ok(Math.abs((u.lengthMm * ratio) / p.lengthMm - 1) < 0.03,
+          `${art.id}.units[${i}]: ${u.lengthMm} mm * ${ratio} vs ${p.id} ${p.lengthMm} mm`);
+      }
+    }
+  };
+
+  const h0fl = read("vehicles", "h0-fleischmann");
+  const h0flById = new Map<string, any>(h0fl.articles.map((a: any) => [a.id, a]));
+  for (const id of ["h0-fleischmann:445001", "h0-fleischmann:445071"]) {
+    const a = h0flById.get(id);
+    assert.equal(a.units.length, 2, id);
+    assert.equal(a.units[0].prototypeRef, "de-rail:ice-1");
+    assert.equal(a.units[1].prototypeRef, "de-rail:ice-1");
+    assert.equal(a.units[0].powered, true);
+    assert.equal(a.units[1].powered, false);
+    assert.equal(a.units[0].lengthMm, 236);
+    assert.equal(a.units[1].lengthMm, 236);
+    assert.equal(a.units[1].digital, undefined);
+    checkTolerance(h0fl.scaleRatio, a);
+  }
+  for (const id of ["h0-fleischmann:440501", "h0-fleischmann:440571"]) {
+    const a = h0flById.get(id);
+    assert.equal(a.units.length, 2, id);
+    assert.equal(a.units[0].prototypeRef, "de-rail:vt-95");
+    assert.equal(a.units[0].lengthMm, 153);
+    assert.equal(a.units[1].prototypeRef, "passenger-cars:vb-142");
+    assert.equal(a.units[1].lengthMm, 127);
+    assert.equal(a.units[1].digital, undefined);
+    checkTolerance(h0fl.scaleRatio, a);
+  }
+  for (const [id, n, ref] of [
+    ["h0-fleischmann:531104", 3, "freight-cars:gs-210"],
+    ["h0-fleischmann:533705", 2, "freight-cars:hbis-299"],
+    ["h0-fleischmann:552314", 2, "freight-cars:falns-183"],
+    ["h0-fleischmann:552315", 2, "freight-cars:falns-183"],
+    ["h0-fleischmann:552316", 3, "freight-cars:falns-183"],
+    ["h0-fleischmann:552317", 3, "freight-cars:falns-183"],
+  ] as const) {
+    const a = h0flById.get(id);
+    assert.equal(a.units.length, n, id);
+    for (const u of a.units) assert.equal(u.prototypeRef, ref, id);
+    checkTolerance(h0fl.scaleRatio, a);
+  }
+
+  const nfl = read("vehicles", "n-fleischmann");
+  const nflById = new Map<string, any>(nfl.articles.map((a: any) => [a.id, a]));
+  for (const id of ["n-fleischmann:741003", "n-fleischmann:741073"]) {
+    const a = nflById.get(id);
+    assert.equal(a.units.length, 4, id);
+    assert.equal(a.units[0].prototypeRef, "de-rail:br-601");
+    assert.equal(a.units[1].prototypeRef, "passenger-cars:vt-11-5-mittelwagen");
+    assert.equal(a.units[2].prototypeRef, "passenger-cars:vt-11-5-mittelwagen");
+    assert.equal(a.units[3].prototypeRef, "de-rail:br-601");
+    assert.equal(a.units[0].powered, true);
+    assert.equal(a.units[3].powered, false);
+    checkTolerance(nfl.scaleRatio, a);
+  }
+  for (const [id, n, ref] of [
+    ["n-fleischmann:845101", 2, "freight-cars:f-z-120"],
+    ["n-fleischmann:845102", 2, "freight-cars:f-z-120"],
+    ["n-fleischmann:845103", 2, "freight-cars:f-z-120"],
+    ["n-fleischmann:852416", 2, "freight-cars:falns-183"],
+    ["n-fleischmann:852417", 2, "freight-cars:falns-183"],
+  ] as const) {
+    const a = nflById.get(id);
+    assert.equal(a.units.length, n, id);
+    for (const u of a.units) assert.equal(u.prototypeRef, ref, id);
+    checkTolerance(nfl.scaleRatio, a);
+  }
+
+  const h0ti = read("vehicles", "h0-tillig");
+  const h0tiById = new Map<string, any>(h0ti.articles.map((a: any) => [a.id, a]));
+  assert.equal(h0tiById.get("h0-tillig:79003").units.length, 2);
+  assert.equal(h0tiById.get("h0-tillig:79003").units[0].traction, "DIESEL");
+  assert.equal(h0tiById.get("h0-tillig:79003").units[0].prototypeRef, "de-rail:vt-2-09");
+  assert.equal(h0tiById.get("h0-tillig:79004").units.length, 2);
+  assert.equal(h0tiById.get("h0-tillig:79004").units[0].prototypeRef, "de-rail:vt-2-09");
+  checkTolerance(h0ti.scaleRatio, h0tiById.get("h0-tillig:79003"));
+  checkTolerance(h0ti.scaleRatio, h0tiById.get("h0-tillig:79004"));
+
+  const ttti = read("vehicles", "tt-tillig");
+  const tttiById = new Map<string, any>(ttti.articles.map((a: any) => [a.id, a]));
+  for (const id of ["tt-tillig:01353", "tt-tillig:01368"]) {
+    const a = tttiById.get(id);
+    assert.equal(a.units.length, 3, id);
+    assert.equal(a.units[0].prototypeRef, "de-rail:ice-1");
+    assert.equal(a.units[1].prototypeRef, "passenger-cars:ice-1-mittelwagen");
+    assert.equal(a.units[2].prototypeRef, "de-rail:ice-1");
+    checkTolerance(ttti.scaleRatio, a);
+  }
+  for (const id of ["tt-tillig:01052", "tt-tillig:01082"]) {
+    const a = tttiById.get(id);
+    assert.equal(a.units.length, 3, id);
+    for (const u of a.units) {
+      assert.equal(u.kind, "CAR", id);
+      assert.equal(u.prototypeRef, "passenger-cars:ice-1-mittelwagen", id);
+    }
+    checkTolerance(ttti.scaleRatio, a);
+  }
+});

@@ -1786,6 +1786,8 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
     const isUnsplit = units.length === 0;
     const activeProtoRef = u0.prototypeRef ?? v.prototypeRef;
     const proto = activeProtoRef ? prototypeMap.get(activeProtoRef) : undefined;
+    const isSinglePlaceholderSet =
+      units.length === 1 && v.setLengthMm !== undefined && u0.lengthMm === undefined && !proto;
     const visual = resolveVehicleVisual({
       prototype: proto,
       unit: isUnsplit ? undefined : u0,
@@ -2028,7 +2030,7 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
           <h2>${esc(v.name)}</h2>
           <div class="pill-row">
             ${v.ean ? `<span class="pill pill-mono">EAN ${esc(v.ean)}</span>` : ""}
-            ${isUnsplit ? `<span class="pill pill-warn">UNSPLIT SET</span>` : ""}
+            ${isUnsplit || isSinglePlaceholderSet ? `<span class="pill pill-warn">${esc(t("unsplitSetBadge"))}</span>` : ""}
             ${units.length > 1 ? `<span class="pill">${esc(t("unitCountLabel", { n: units.length }))}</span>` : ""}
             ${v.fixedConsist ? `<span class="pill">FIXED CONSIST</span>` : ""}
             ${certaintyBadge(v.certainty)}
@@ -2172,11 +2174,13 @@ async function showVehicleDetail(catalogId: string, vehicleId: string): Promise<
 
     const previewPills = (vis: typeof visual, p: typeof proto, unit?: (typeof units)[number]) => {
       const unitLen = unit?.lengthMm ?? (units.length === 1 ? u0.lengthMm : undefined);
+      const showSetLen = (isUnsplit || isSinglePlaceholderSet) && v.setLengthMm !== undefined;
       const axle = unit?.axleFormula ?? p?.axleFormula;
       const protoM = `${(vis.lengthMm / 1000).toFixed(2).replace(".", getLang() === "de" ? "," : ".")} m`;
       return `
       ${scaleGaugePill ? `<span class="pill pill-mono pill-accent">${esc(scaleGaugePill)}</span>` : ""}
-      ${unitLen !== undefined ? `<span class="pill pill-mono" title="1:1 ≈ ${esc(protoM)}">LüP ${esc(formatNumberLocale(unitLen))} mm</span>` : ""}
+      ${unitLen !== undefined ? `<span class="pill pill-mono" title="1:1 ≈ ${esc(protoM)}">LüP ${esc(formatNumberLocale(unitLen))} mm</span>` : showSetLen ? `<span class="pill pill-mono">Set ${esc(formatNumberLocale(v.setLengthMm!))} mm</span>` : ""}
+      ${isUnsplit || isSinglePlaceholderSet ? `<span class="pill pill-warn">${esc(t("unsplitSetBadge"))}</span>` : ""}
       <span class="pill ${vis.isPrototypeSpecific ? "pill-accent" : ""}">${esc(
         vis.isPrototypeSpecific ? `${t("prototypeProfileBadge")}: ${p?.class ?? ""}` : t("genericProfileBadge")
       )}</span>

@@ -6785,3 +6785,89 @@ test("DQ-86: traction fixes, dirty title cleanup, category reclassification, and
     assert.ok(p.appearance.wheels.some((w: any) => w.driven === true), `${pid} driven`);
   }
 });
+
+test("DQ-87: official PDF enrichment preserves schema validity, scale radius bounds, and baselines", () => {
+  const vehDir = path.join(REPO_ROOT, "data", "vehicles");
+  const files = fs.readdirSync(vehDir).filter((f) => f.endsWith(".omrail.json"));
+  const bounds: Record<string, [number, number]> = {
+    Z: [145, 500], N: [190, 600], TT: [260, 700],
+    H0: [300, 1200], HO: [300, 1200], OO: [300, 1200],
+    H0m: [100, 600], H0e: [100, 600], H0f: [100, 600],
+    "0": [500, 2500], "0m": [500, 2500], "1": [600, 3000],
+    G: [550, 2500], IIm: [550, 2500],
+  };
+
+  let coupler = 0;
+  let lighting = 0;
+  let minRadiusMm = 0;
+  let railwayRefs = 0;
+  let tractionTires = 0;
+  let runningNumber = 0;
+  const byId = new Map<string, any>();
+
+  for (const file of files) {
+    const doc = JSON.parse(fs.readFileSync(path.join(vehDir, file), "utf8"));
+    const cid: string = doc.id;
+    const defCpl = Boolean(doc.defaults?.coupler);
+    const scaleKey = cid.startsWith("h0m-") ? "H0m"
+      : cid.startsWith("h0e-") ? "H0e"
+      : cid.startsWith("h0f-") ? "H0f"
+      : cid.startsWith("0m-") ? "0m"
+      : doc.scale;
+    const lim = bounds[scaleKey];
+
+    for (const art of doc.articles) {
+      byId.set(art.id, art);
+      if (art.lighting) assert.ok(Object.keys(art.lighting).length > 0, `empty article lighting: ${art.id}`);
+      for (const u of art.units ?? []) {
+        if (defCpl || art.coupler || u.coupler) coupler++;
+        const lgt = u.lighting ?? art.lighting;
+        if (lgt) {
+          assert.ok(Object.keys(lgt).length > 0, `empty unit lighting: ${art.id}`);
+          lighting++;
+        }
+        if (u.minRadiusMm !== undefined) {
+          minRadiusMm++;
+          const g = u.gaugeMm ?? art.gaugeMm ?? doc.gaugeMm;
+          const isNarrowH0 = scaleKey === "H0" && g !== undefined && g < 16;
+          const isTram = /straßenbahn|tram/i.test(art.name);
+          if (lim && !isNarrowH0 && !isTram) {
+            assert.ok(u.minRadiusMm >= lim[0] - 50 && u.minRadiusMm <= lim[1] + 500,
+              `out-of-bounds minRadiusMm ${u.minRadiusMm} on ${art.id} (${scaleKey})`);
+          } else if (isNarrowH0 || isTram) {
+            assert.ok(u.minRadiusMm >= 100 && u.minRadiusMm <= 1200,
+              `out-of-bounds narrow/tram minRadiusMm ${u.minRadiusMm} on ${art.id}`);
+          }
+        }
+        if (art.railwayRefs || u.railwayRefs) railwayRefs++;
+        if (u.physics?.tractionTires !== undefined) tractionTires++;
+        if (u.runningNumber) runningNumber++;
+      }
+    }
+  }
+
+  assert.ok(coupler >= 29000, `expected >= 29000 coupler units, got ${coupler}`);
+  assert.ok(lighting >= 22400, `expected >= 22400 lighting units, got ${lighting}`);
+  assert.ok(minRadiusMm >= 15400, `expected >= 15400 minRadiusMm units, got ${minRadiusMm}`);
+  assert.ok(railwayRefs >= 36000, `expected >= 36000 railwayRefs units, got ${railwayRefs}`);
+  assert.ok(tractionTires >= 6200, `expected >= 6200 tractionTires units, got ${tractionTires}`);
+  assert.ok(runningNumber >= 8700, `expected >= 8700 runningNumber units, got ${runningNumber}`);
+
+  // Representative spot-checks across manufacturers
+  const r52538 = byId.get("h0-roco:52538");
+  assert.equal(r52538?.units[0].coupler, "NEM 362 mit KK-Kinematik");
+  assert.equal(r52538?.units[0].minRadiusMm, 358);
+  assert.equal(r52538?.units[0].runningNumber, "212 053-3");
+  assert.equal(r52538?.units[0].physics?.tractionTires, 1);
+
+  const t01121 = byId.get("tt-tillig:01121");
+  assert.equal(t01121?.units[0].coupler, "NEM 358 mit KK-Kinematik");
+
+  const h1294 = byId.get("oo-hornby:R1294M");
+  assert.equal(h1294?.units[0].coupler, "Tension Lock");
+  assert.equal(h1294?.units[0].minRadiusMm, 371);
+
+  const lgb20121 = byId.get("g-lgb:20121");
+  assert.equal(lgb20121?.units[0].lighting?.technology, "LED");
+  assert.equal(lgb20121?.units[0].lighting?.directional, true);
+});

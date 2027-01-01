@@ -7055,3 +7055,16 @@ test("DQ-90–96: preserve variants, conditions, omitted keys and documented con
   assert.match(fn("h0-roco:73057", 16).label, /F1.*Fahrt/);
   assert.deepEqual(numbers("tt-roco:36026"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14]);
 });
+
+test("Fleischmann piccolo: two turnouts joined at the branch give the manufacturer's 33.6 mm track spacing", () => {
+  const cat = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", "tracks", "n-fleischmann-piccolo.omrail.json"), "utf8"));
+  for (const article of ["9170", "9171", "9178", "9179", "9157", "9158"]) {
+    const item = cat.items.find((a: any) => a.article === article);
+    for (const port of item.geometry.ports.filter((p: any) => p.id === "c" || p.id === "d")) {
+      assert.equal(2 * Math.abs(port.y), cat.trackSpacingMm, article);
+      // both straight tracks stay on the 111 mm grid
+      assert.equal(port.x, 111, article);
+      assert.equal(Math.abs(port.headingDeg), 15, article);
+    }
+  }
+});

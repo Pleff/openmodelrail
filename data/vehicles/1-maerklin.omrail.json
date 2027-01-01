@@ -199,6 +199,53 @@
             "protocols": [
               "mfx",
               "MM"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "TELEX-Kupplung",
+                "role": "COUPLER"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Druckluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Hauptschalter",
+                "role": "MAIN_SWITCH"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Schaltschütz",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              }
             ]
           },
           "prototypeRef": "de-rail:e-44",
@@ -332,7 +379,49 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Telex-Kupplung",
+                "role": "COUPLER"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Pressluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 8,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -1150,7 +1239,69 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung (mit F0)",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Druckluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Stirnbeleuchtung Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 11,
+                "label": "Stirnbeleuchtung Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-110",
           "coupler": "Originalschraubenkupplung"
@@ -1183,7 +1334,79 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 6,
+                "label": "Pantograph 1 heben/senken",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Pantograph 2 heben/senken",
+                "role": "OTHER"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "Spitzensignal Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 11,
+                "label": "Spitzensignal Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Druckluft ablassen",
+                "role": "AIR_RELEASE"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-110",
           "coupler": "Originalschraubenkupplung"
@@ -1216,7 +1439,69 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung (mit F0)",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Druckluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Sanden",
+                "role": "OTHER"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Stirnbeleuchtung Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 11,
+                "label": "Stirnbeleuchtung Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-140",
           "coupler": "Originalschraubenkupplung"
@@ -1281,7 +1566,69 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 6,
+                "label": "Pantograph 1 heben/senken",
+                "role": "PANTOGRAPH"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Pantograph 2 heben/senken",
+                "role": "PANTOGRAPH"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Druckluft ablassen",
+                "role": "AIR_RELEASE"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-110",
           "coupler": "Originalschraubenkupplung"
@@ -1429,6 +1776,53 @@
             "protocols": [
               "mfx",
               "MM"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Innenbeleuchtung",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Türen schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Schaffner Pfiff",
+                "role": "OTHER"
+              }
             ]
           },
           "lighting": {
@@ -1467,7 +1861,54 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Innenbeleuchtung",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Türen schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Abfahrtspfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              }
+            ]
           },
           "coupler": "Originalschraubenkupplung"
         }
@@ -2138,7 +2579,89 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 6,
+                "label": "Rangierlicht",
+                "role": "SHUNTING_LIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Pantograph 1 heben/senken",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 9,
+                "label": "Pantograph 2 heben/senken",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Anfahrlicht",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Sanden",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Entfroster",
+                "role": "OTHER"
+              }
+            ]
           },
           "prototypeRef": "de-rail:e-94",
           "coupler": "Originalschraubenkupplung"
@@ -2172,7 +2695,89 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 6,
+                "label": "Rangierlicht",
+                "role": "SHUNTING_LIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Pantograph 1 heben/senken",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 9,
+                "label": "Pantograph 2 heben/senken",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Anfahrlicht",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Sanden",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Kabinenfunk",
+                "role": "TRAIN_RADIO"
+              }
+            ]
           },
           "prototypeRef": "de-rail:e-94",
           "coupler": "Originalschraubenkupplung"
@@ -2233,7 +2838,89 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Wasserpumpe",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Pressluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Lichtmaschine",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Injektor",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-24",
           "lighting": {
@@ -2268,7 +2955,89 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Wasserpumpe",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Pressluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Lichtmaschine",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Injektor",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-24",
           "lighting": {
@@ -2558,7 +3327,89 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Telex-Kupplung vorne, mit Geräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Telex-Kupplung hinten, mit Geräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 4,
+                "label": "Rauchgenerator vorne",
+                "role": "SMOKE"
+              },
+              {
+                "key": 5,
+                "label": "Rauchgenerator hinten",
+                "role": "SMOKE"
+              },
+              {
+                "key": 6,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Maschinenraumbeleuchtung",
+                "role": "ENGINE_ROOM_LIGHT"
+              },
+              {
+                "key": 8,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Sanden",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Druckluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Rangieransage",
+                "role": "OTHER"
+              }
+            ]
           },
           "coupler": "Originalschraubenkupplung"
         }
@@ -2590,7 +3441,89 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Telex-Kupplung vorne, mit Geräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Telex-Kupplung hinten, mit Geräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 4,
+                "label": "Rauchgenerator vorne",
+                "role": "SMOKE"
+              },
+              {
+                "key": 5,
+                "label": "Rauchgenerator hinten",
+                "role": "SMOKE"
+              },
+              {
+                "key": 6,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Maschinenraumbeleuchtung",
+                "role": "ENGINE_ROOM_LIGHT"
+              },
+              {
+                "key": 8,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Sanden",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Druckluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Rangieransage",
+                "role": "OTHER"
+              }
+            ]
           },
           "coupler": "Originalschraubenkupplung"
         }
@@ -2624,7 +3557,89 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Geräusch – Pantograph",
+                "role": "PANTOGRAPH_SOUND"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Geräusch – Sanden",
+                "role": "OTHER"
+              },
+              {
+                "key": 5,
+                "label": "Telex-Kupplung vorne, mit Geräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 1",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Telex-Kupplung hinten, mit Geräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal Führerstand 2",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 11,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 12,
+                "label": "Rangiergang",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Druckluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              }
+            ]
           },
           "prototypeRef": "de-rail:e-44",
           "coupler": "Originalschraubenkupplung"
@@ -2657,7 +3672,89 @@
               "mfx",
               "DCC"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Geräusch – Pantograph",
+                "role": "PANTOGRAPH_SOUND"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 5,
+                "label": "Telex-Kupplung vorne, mit Geräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 1",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Telex-Kupplung hinten, mit Geräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal Führerstand 2",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Sanden",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Hauptschalter",
+                "role": "MAIN_SWITCH"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Druckluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              }
+            ]
           },
           "prototypeRef": "de-rail:e-44",
           "coupler": "Originalschraubenkupplung"
@@ -2823,7 +3920,59 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Telexkupplung vorn",
+                "role": "COUPLER"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Telexkupplung hinten",
+                "role": "COUPLER"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Licht hinten aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Licht vorne aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 9,
+                "label": "Kuppelgeräusch",
+                "role": "COUPLING_SOUND"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -2858,7 +4007,64 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Telexkupplung vorne",
+                "role": "OTHER"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Telexkupplung hinten",
+                "role": "OTHER"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Licht hinten aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Licht vorne aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 9,
+                "label": "Kuppelgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 10,
+                "label": "Rangiergang + Rangierlicht doppel A",
+                "role": "SHUNTING_MODE"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -2897,7 +4103,84 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal + Führerstandsbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Telexkupplung vorne",
+                "role": "OTHER"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Telexkupplung hinten",
+                "role": "OTHER"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Licht hinten aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Licht vorne aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 9,
+                "label": "Kuppelgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 10,
+                "label": "Rangiergang + Rangierlicht doppel A",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Druckluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Kabinenfunk",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -4132,6 +5415,73 @@
             "protocols": [
               "mfx",
               "MM"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Druckluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Bahnsteigansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Luftpresser",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Pantograph",
+                "role": "PANTOGRAPH_SOUND"
+              }
             ]
           },
           "prototypeRef": "ch-at-rail:ce-6-8-ii",
@@ -4170,7 +5520,74 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Druckluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Bahnsteigansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Luftpresser",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Pantograph",
+                "role": "PANTOGRAPH_SOUND"
+              }
+            ]
           },
           "prototypeRef": "ch-at-rail:ce-6-8-ii",
           "lighting": {
@@ -4245,7 +5662,89 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Telex-Kupplung hinten",
+                "role": "COUPLER"
+              },
+              {
+                "key": 5,
+                "label": "Feuerbüchsen flackern",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Generator",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Injektor",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Wasserpumpe",
+                "role": "OTHER"
+              }
+            ]
           },
           "coupler": "Originalschraubenkupplung"
         }
@@ -4309,7 +5808,84 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Pantograph heben/senken",
+                "role": "PANTOGRAPH"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 5,
+                "label": "Telex-Kupplung vorne, mit Geräusch",
+                "role": "COUPLER"
+              },
+              {
+                "key": 6,
+                "label": "Spitzenlicht vorne",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Telex-Kupplung hinten, mit Geräusch",
+                "role": "COUPLER"
+              },
+              {
+                "key": 8,
+                "label": "Spitzenlicht hinten",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Kabinenfunk",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Druckluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Rangieransage",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              }
+            ]
           },
           "prototypeRef": "de-rail:e-60",
           "coupler": "Originalschraubenkupplung"
@@ -4444,7 +6020,89 @@
               "mfx",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Wasserpumpe",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Pressluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Lichtmaschine",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Injektor",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Schieberkasten",
+                "role": "OTHER"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -4631,7 +6289,64 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Geräusch – Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn hoch",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Signalhorn tief",
+                "role": "HORN"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Schienenstöße",
+                "role": "RAIL_JOINT_SOUND"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -4666,7 +6381,64 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Geräusch – Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn hoch",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Signalhorn tief",
+                "role": "HORN"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Schienenstöße",
+                "role": "RAIL_JOINT_SOUND"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -4751,7 +6523,44 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Pressluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Ankuppeln",
+                "role": "COUPLING_SOUND"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -4929,6 +6738,43 @@
             "protocols": [
               "mfx",
               "MM"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 6,
+                "label": "Rücklicht Führerstand 2 aus/ein",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              }
             ]
           },
           "lighting": {
@@ -5106,6 +6952,53 @@
             "decoder": "INSTALLED",
             "protocols": [
               "MM"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung fahrtrichtungsabhängig",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Dampf-Triebwerk",
+                "role": "OTHER"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-89",
@@ -5249,6 +7142,88 @@
             "protocols": [
               "mfx",
               "MM"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Telexkupplung",
+                "role": "OTHER"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Kabinenfunk",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 8,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Injektor",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Generator",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Druckluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Ankuppeln",
+                "role": "COUPLING_SOUND"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-94-5",
@@ -5281,6 +7256,88 @@
             "protocols": [
               "mfx",
               "MM"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Telexkupplung",
+                "role": "COUPLER"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Kabinenfunk",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 8,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Injektor",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Generator",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Druckluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Ankuppeln",
+                "role": "COUPLING_SOUND"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-94-5",
@@ -5351,7 +7408,74 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Injektor",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Ankuppeln (Puffer an Puffer)",
+                "role": "BUFFER_IMPACT"
+              },
+              {
+                "key": 13,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              }
+            ]
           },
           "prototypeRef": "de-rail:gt-2x4-4",
           "lighting": {
@@ -5385,7 +7509,74 @@
               "DCC",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Injektor",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Ankuppeln (Puffer an Puffer)",
+                "role": "BUFFER_IMPACT"
+              },
+              {
+                "key": 13,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              }
+            ]
           },
           "prototypeRef": "de-rail:gt-2x4-4",
           "lighting": {

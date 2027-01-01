@@ -6095,6 +6095,12 @@ test("DQ-79: conservative freight and passenger wagon link wave preserves <3% to
   assert.equal(byId.get("tt-tillig:16603")?.units?.[0]?.prototypeRef, "passenger-cars:bdghws-reko");
 });
 
+// A parenthesized condition may name another key. Outside a condition
+// a second key typically starts the next column of a PDF table.
+function embeddedFunctionColumn(label: string): boolean {
+  return /(?:^|\s)F\d{1,2}\s/.test(label.replace(/\([^()]*\)/g, " "));
+}
+
 test("DQ-80: official decoder function tables preserve DQ-DIGITAL, mute, and manualUrl invariants", () => {
   const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
   const targets = [
@@ -6118,7 +6124,7 @@ test("DQ-80: official decoder function tables preserve DQ-DIGITAL, mute, and man
         assert.equal(new Set(keys).size, keys.length, `${a.id}: duplicate function key`);
         for (const f of fns) {
           assert.ok(f.key >= 0 && f.key <= 68, `${a.id}: invalid key ${f.key}`);
-          assert.ok(!/\sF\d{1,2}\s/.test(f.label), `${a.id} F${f.key}: embedded multi-column key in '${f.label}'`);
+          assert.ok(!embeddedFunctionColumn(f.label), `${a.id} F${f.key}: embedded multi-column key in '${f.label}'`);
           assert.equal(f.role === "SOUND_FADE", f.label === "Lautlos", `${a.id} F${f.key}: mute mismatch '${f.label}' / ${f.role}`);
           if (f.role === "ENGINE_ROOM_LIGHT") {
             assert.ok(!/tür|door|porta/i.test(f.label), `${a.id} F${f.key}: door mapped to ENGINE_ROOM_LIGHT`);
@@ -6959,4 +6965,73 @@ test("DQ-89: Wave 2 PDF enrichment baselines across 17 archives and control-trai
   assert.equal(byId.get("tt-hornby:TT3011M")?.units[0].minRadiusMm, 310);
   assert.equal(byId.get("tt-hornby:TT3011M")?.units[0].physics?.weightGrams, 160);
   assert.equal(byId.get("tt-tillig:16809")?.units[0].digital?.interface, "NEM 651");
+});
+
+test("DQ-91: dependencies in parentheses are not additional table columns", () => {
+  assert.equal(embeddedFunctionColumn("Kurvenquietschen (nur mit F1 und bei Fahrt)"), false);
+  assert.equal(embeddedFunctionColumn("Licht (weiß/rot) F10 Tür"), true);
+  assert.equal(embeddedFunctionColumn("Licht (nur mit F1 und bei Fahrt"), true);
+});
+
+test("DQ-90–94: preserve variants, conditions, omitted keys and documented conflicts", () => {
+  const catalogs = new Map<string, Map<string, any>>();
+  const article = (id: string) => {
+    const cid = id.split(":")[0];
+    if (!catalogs.has(cid)) {
+      const file = path.join(REPO_ROOT, "data/vehicles", cid + ".omrail.json");
+      catalogs.set(cid, new Map(JSON.parse(fs.readFileSync(file, "utf8")).articles.map((a: any) => [a.id, a])));
+    }
+    const a = catalogs.get(cid)!.get(id);
+    assert.ok(a, id);
+    return a;
+  };
+  const digital = (id: string) => article(id).units[0].digital;
+  const fn = (id: string, key: number) => digital(id).functions?.find((f: any) => f.key === key);
+  for (const key of [7, 10]) {
+    assert.match(fn("h0-roco:70024", key).label, /F1.*Fahrt/);
+  }
+  assert.equal(fn("h0-roco-ac:78603", 0).role, "HEADLIGHT");
+  assert.equal(fn("h0-maerklin:39568", 9).role, "COUPLING_SOUND");
+  for (const id of ["h0-tillig:73131", "h0-tillig:73132"]) {
+    assert.equal(article(id).units[0].traction, "DIESEL");
+    assert.equal(digital(id).decoder, "INSTALLED");
+    assert.equal(digital(id).interface, undefined);
+    assert.deepEqual(digital(id).protocols, ["DCC", "MM"]);
+    assert.equal(fn(id, 3).role, "INTERIOR_LIGHT");
+  }
+  assert.equal(digital("tt-tillig:04240").interface, undefined);
+  assert.deepEqual(digital("tt-tillig:04240").functions.map((f: any) => f.key), [0, 3, 4, 5]);
+  assert.equal(digital("n-arnold:HN2683S").interface, "Next18");
+  assert.equal(digital("n-arnold:HN2683S").sound, "INSTALLED");
+  assert.match(article("h0-tillig:72026").manualUrl, /72026_27/);
+  assert.match(article("0-km1:169832").manualUrl, /Bedienungsanleitung_BR98/);
+  assert.equal(article("0-km1:167501").units[0].minRadiusMm, 910);
+  assert.equal(digital("0-km1:167501").functions, undefined);
+  assert.match(fn("0-km1:168201", 3).label, /CV 164/);
+  assert.match(fn("h0-piko-ac:55929", 13).label, /versionsabhängig/);
+  for (const key of [10, 11, 12, 13]) assert.equal(fn("h0-roco:71402", key).label, "Ansage");
+  for (const id of ["h0-maerklin:36026", "h0-trix:25030"]) assert.equal(fn(id, 31), undefined);
+  assert.equal(fn("h0-roco:71386", 23), undefined);
+  assert.match(fn("h0-roco:71386", 25).label, /Lautstärke -/);
+  assert.equal(fn("n-fleischmann:717474", 17), undefined);
+  assert.equal(fn("n-fleischmann:717474", 18).role, "GENERATOR_SOUND");
+  assert.equal(fn("g-lgb:28516", 0), undefined);
+  assert.match(fn("g-lgb:28516", 24).label, /Bahnhof/);
+  // DQ-95: preserve sparse assignments and separate controller addresses.
+  const numbers = (id: string) => digital(id).functions.map((f: any) => f.key);
+  assert.deepEqual(numbers("h0-maerklin:37384"), [0, 3, 4]);
+  assert.deepEqual(numbers("h0-maerklin:36473"), [4]);
+  assert.deepEqual(numbers("h0-trix:22210"), [2, 3, 4, 6, 7, 8, 9, 10]);
+  assert.equal(fn("h0-trix:22210", 2).role, "SOUND_MASTER");
+  assert.match(fn("h0-trix:22028", 5).label, /mit F2/);
+  assert.equal(fn("h0-trix:25012", 31), undefined);
+  assert.deepEqual(numbers("n-minitrix:16581"), [0, 4, 6, 8]);
+  assert.equal(fn("n-minitrix:12449", 8).role, "SOUND_FADE");
+  for (const id of ["h0-jaegerndorfer:29702", "h0-jaegerndorfer-ac:19702"]) {
+    assert.match(fn(id, 7).label, /F11.*rückwärts/);
+    for (const key of [2, 3, 5, 11, 14, 22, 23]) assert.equal(fn(id, key), undefined);
+  }
+  assert.equal(fn("n-jaegerndorfer:63102", 9).label, "Lautlos");
+  assert.match(article("tt-tillig:02763").manualUrl, /364596/);
+  assert.match(article("tt-tillig:16033").manualUrl, /16030-56_367356-preu/);
 });

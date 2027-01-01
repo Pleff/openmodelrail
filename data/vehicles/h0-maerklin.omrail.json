@@ -49311,7 +49311,19 @@
               "mfx",
               "MM"
             ],
-            "sound": "NONE"
+            "sound": "NONE",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "ch-at-rail:rh-2070"
         }
@@ -172322,6 +172334,23 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator (optional)",
+                "role": "SMOKE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-01",
@@ -174054,10 +174083,6 @@
                 "key": 16,
                 "label": "Rangiergang",
                 "role": "SHUNTING_MODE"
-              },
-              {
-                "key": 31,
-                "label": "MM F0 – F4; DCC F0 – F28; mfx F0 –"
               }
             ]
           },
@@ -175764,6 +175789,38 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Telexkupplung hinten",
+                "role": "COUPLER"
+              },
+              {
+                "key": 2,
+                "label": "Telexkupplung vorne",
+                "role": "COUPLER"
+              },
+              {
+                "key": 4,
+                "label": "ABV aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal hinten aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal vorne aus",
+                "role": "HEADLIGHT"
+              }
             ]
           }
         }
@@ -176217,10 +176274,6 @@
                 "key": 21,
                 "label": "Kupplungsgeräusch",
                 "role": "COUPLING_SOUND"
-              },
-              {
-                "key": 31,
-                "label": "MM F0 – F4; DCC F0 – F28; mfx F0 –"
               }
             ]
           }
@@ -176546,7 +176599,29 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -176692,7 +176767,79 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal / Schlusslicht rot",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Kaltdampfentwickler",
+                "role": "OTHER"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Signalhorn hoch",
+                "role": "HORN"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Sanden",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 14,
+                "label": "Rangiergang + Rangierlicht doppel A",
+                "role": "SHUNTING_MODE"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Druckluft ablassen",
+                "role": "AIR_RELEASE"
+              }
+            ]
           }
         }
       ]
@@ -176717,7 +176864,14 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -176778,7 +176932,74 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal / Schlusslicht rot",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Geräusch – Puffer an Puffer",
+                "role": "BUFFER_IMPACT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Abkuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Pressluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Sanden",
+                "role": "OTHER"
+              }
+            ]
           },
           "prototypeRef": "rail-plus:br-186"
         }
@@ -177908,7 +178129,14 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -177936,7 +178164,14 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -177964,7 +178199,14 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -177989,7 +178231,14 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -178011,7 +178260,14 @@
             "III"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -178809,7 +179065,14 @@
             "I"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:ptl-2-2",
           "lighting": {
@@ -179080,7 +179343,19 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -179137,6 +179412,28 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Stirnbeleuchtung Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Stirnbeleuchtung Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              }
             ]
           }
         }
@@ -179224,7 +179521,64 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              }
+            ]
           },
           "lighting": {
             "headlights": "DUAL",
@@ -179431,6 +179785,58 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Fahrgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-38"
@@ -179490,7 +179896,69 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator (optional)",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-38"
         }
@@ -179551,6 +180019,58 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Fahrgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              }
             ]
           }
         }
@@ -179582,6 +180102,58 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Fahrgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-38"
@@ -179614,6 +180186,58 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Fahrgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-38"
@@ -179782,7 +180406,39 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal an Lokseite 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal an Lokseite 1 aus",
+                "role": "HEADLIGHT"
+              }
+            ]
           },
           "prototypeRef": "de-rail:e-17"
         }
@@ -180357,7 +181013,59 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Dampf-Triebwerk",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Injektor",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Schieberkasten",
+                "role": "OTHER"
+              }
+            ]
           }
         }
       ]
@@ -180603,6 +181311,33 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Stirnbeleuchtung Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Stirnbeleuchtung Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              }
             ]
           },
           "prototypeRef": "rail-plus:ns-1200"
@@ -180637,7 +181372,69 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal/Schlusslicht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Geräusch – Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn 1",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Lokseite 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal Lokseite 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Ventilator",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Signalhorn 2",
+                "role": "HORN"
+              }
+            ]
           },
           "prototypeRef": "rail-plus:ns-1200"
         }
@@ -181212,6 +182009,63 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator (optional)",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Dampf-Triebwerk",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfiff kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-52",
@@ -181276,7 +182130,89 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Injektor",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Generator",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Kabinenfunk",
+                "role": "TRAIN_RADIO"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Ankuppeln",
+                "role": "COUPLING_SOUND"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-94-5"
         }
@@ -181424,7 +182360,69 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator (optional)",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Lüfterantrieb & Betriebsgeräusch",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Lüfterantrieb",
+                "role": "FAN"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-52",
           "lighting": {
@@ -181782,6 +182780,23 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "lighting": {
@@ -181921,7 +182936,44 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Stirnbeleuchtung Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Stirnbeleuchtung Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              }
+            ]
           }
         }
       ]
@@ -182055,6 +183107,28 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Schlusslicht",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:e-94",
@@ -182174,7 +183248,14 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "rail-plus:fs-e424",
           "lighting": {
@@ -182205,7 +183286,14 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "lighting": {
             "headlights": "DUAL",
@@ -182421,7 +183509,14 @@
             "III"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -182447,7 +183542,14 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -182651,6 +183753,23 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           }
         }
@@ -183648,6 +184767,38 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Dieselmotor und Bremse",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Ölpumpe",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              }
             ]
           },
           "lighting": {
@@ -183680,6 +184831,48 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Druckluftpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Hauptschalter",
+                "role": "MAIN_SWITCH"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Pressluft",
+                "role": "OTHER"
+              }
             ]
           },
           "prototypeRef": "ch-at-rail:ae-6-6",
@@ -183736,7 +184929,14 @@
             "III"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -183765,7 +184965,24 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht vorne",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Fernlicht hinten",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "Anfahr- und Bremsverzögerung minimieren",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-101",
           "lighting": {
@@ -183796,7 +185013,24 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht vorne",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Fernlicht hinten",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "Anfahr- und Bremsverzögerung minimieren",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-101",
           "lighting": {
@@ -183827,7 +185061,24 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht vorne",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Fernlicht hinten",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "Anfahr- und Bremsverzögerung minimieren",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-101",
           "lighting": {
@@ -183858,7 +185109,24 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht vorne",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Fernlicht hinten",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "Anfahr- und Bremsverzögerung minimieren",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-101",
           "lighting": {
@@ -183892,6 +185160,23 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "rail-plus:bb-26000",
@@ -183958,6 +185243,33 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Fernlicht vorne",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 2,
+                "label": "Fernlicht hinten",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-101"
@@ -183984,7 +185296,24 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht vorne",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Fernlicht hinten",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "Anfahr- und Bremsverzögerung minimieren",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-101",
           "lighting": {
@@ -184015,7 +185344,24 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht vorne",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Fernlicht hinten",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "Anfahr- und Bremsverzögerung minimieren",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-101",
           "lighting": {
@@ -184046,7 +185392,24 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht vorne",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Fernlicht hinten",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "Anfahr- und Bremsverzögerung minimieren",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-101",
           "lighting": {
@@ -184077,7 +185440,24 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht vorne",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Fernlicht hinten",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "Anfahr- und Bremsverzögerung minimieren",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-101",
           "lighting": {
@@ -184108,7 +185488,24 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht vorne",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Fernlicht hinten",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "Anfahr- und Bremsverzögerung minimieren",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-101",
           "lighting": {
@@ -184174,6 +185571,33 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 2,
+                "label": "Fernlicht vorne",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Fernlicht hinten",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-101"
@@ -184260,7 +185684,39 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Stirnbeleuchtung Führerstand 2 aus (mit Spitzensignal)",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Stirnbeleuchtung Führerstand 1 aus (mit Spitzensignal)",
+                "role": "HEADLIGHT"
+              }
+            ]
           },
           "prototypeRef": "rail-plus:br-139"
         }
@@ -184504,6 +185960,28 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "lighting": {
@@ -184687,6 +186165,28 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Licht nur Führerstand 1",
+                "role": "OTHER"
+              },
+              {
+                "key": 2,
+                "label": "Licht nur Führerstand 2",
+                "role": "OTHER"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-143",
@@ -184721,6 +186221,28 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Licht nur Führerstand 1",
+                "role": "OTHER"
+              },
+              {
+                "key": 2,
+                "label": "Licht nur Führerstand 2",
+                "role": "OTHER"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-143",
@@ -184753,7 +186275,34 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Stirnbeleuchtung Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Stirnbeleuchtung Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-143",
           "lighting": {
@@ -184838,7 +186387,84 @@
               "mfx",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Telex-Kupplung",
+                "role": "COUPLER"
+              },
+              {
+                "key": 9,
+                "label": "Feuerschein",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Injektor",
+                "role": "INJECTOR"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-45"
         }
@@ -185784,6 +187410,23 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV aus/ein",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "lighting": {
@@ -185849,6 +187492,33 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Beleuchtung: Führerstand",
+                "role": "OTHER"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Bahnhofsansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-120"
@@ -186254,7 +187924,64 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-52",
           "lighting": {
@@ -186316,7 +188043,69 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Injektor",
+                "role": "INJECTOR"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Rangierpfiff kurz",
+                "role": "OTHER"
+              }
+            ]
           },
           "prototypeRef": "de-rail:g-8-1"
         }
@@ -186345,6 +188134,28 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Maschinenraumbeleuchtung",
+                "role": "ENGINE_ROOM_LIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-103"
@@ -186512,7 +188323,54 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Telex-Kupplung vorne",
+                "role": "COUPLER"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Telex-Kupplung hinten",
+                "role": "COUPLER"
+              },
+              {
+                "key": 5,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Stirnbeleuchtung Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Stirnbeleuchtung Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -187084,6 +188942,38 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Dieselmotor und Bremse",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Druckluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              }
             ]
           },
           "lighting": {
@@ -187117,7 +189007,39 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Dieselmotor und Bremse",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Druckluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -187228,7 +189150,19 @@
             "IV"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 1,
+                "label": "Schlusslicht",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -187679,6 +189613,23 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Innenbeleuchtung",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           }
         }
@@ -187708,7 +189659,49 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 10,
+                "label": "Fahrgeräusch: Schienenstöße",
+                "role": "SOUND_MASTER"
+              }
+            ]
           }
         }
       ]
@@ -187789,7 +189782,19 @@
             "III"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 3,
+                "label": "Geräusch – Druckluft-Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Anfahr- und Bremsverzögerung aus",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -188059,6 +190064,23 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Innenbeleuchtung",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-628-2",
@@ -188347,7 +190369,74 @@
               "mfx",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Injektor",
+                "role": "INJECTOR"
+              }
+            ]
           }
         }
       ]
@@ -188377,6 +190466,23 @@
             "protocols": [
               "mfx",
               "MM"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator (optional)",
+                "role": "SMOKE"
+              },
+              {
+                "key": 4,
+                "label": "ABV aus",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-50"
@@ -188587,6 +190693,63 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Telex-Kupplung",
+                "role": "COUPLER"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 8,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-50",
@@ -188669,6 +190832,28 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator (optional)",
+                "role": "SMOKE"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Rangierpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-50",
@@ -189021,7 +191206,44 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Innenbeleuchtung",
+                "role": "INTERIOR_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn 1",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Signalhorn 2",
+                "role": "HORN"
+              }
+            ]
           }
         }
       ]
@@ -189353,7 +191575,54 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Telexkupplung ein / aus",
+                "role": "COUPLER"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Stirnbeleuchtung Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 8,
+                "label": "Stirnbeleuchtung Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              }
+            ]
           }
         }
       ]
@@ -190023,6 +192292,68 @@
             "protocols": [
               "mfx",
               "MM"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Feuerschein",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-01"
@@ -190057,6 +192388,68 @@
             "protocols": [
               "mfx",
               "MM"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator (optional)",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 6,
+                "label": "Feuerschein",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Bremsenquietschen ein/aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Rangierpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-01"
@@ -190091,6 +192484,68 @@
             "protocols": [
               "mfx",
               "MM"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator (optional)",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Dampftriebwerk",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Feuerschein",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "COAL_SHOVELING"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              }
             ]
           }
         }
@@ -190123,7 +192578,69 @@
               "mfx",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Feuerschein",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-01"
         }
@@ -190151,7 +192668,29 @@
               "mfx",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator (optional)",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-01",
           "lighting": {
@@ -190191,7 +192730,64 @@
               "mfx",
               "MM"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator1",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsen quietschen",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Rangierpfiff kurz",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-18-3"
         }
@@ -190533,7 +193129,29 @@
             "III"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 1,
+                "label": "Rauchgenerator (optional)",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Fahrwerksbeleuchtung",
+                "role": "RUNNING_GEAR_LIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Fahrgeräusch Dampflok",
+                "role": "SOUND_MASTER"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-01",
           "lighting": {
@@ -190560,7 +193178,29 @@
             "III"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 1,
+                "label": "Rauchgenerator (optional)",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Fahrwerksbeleuchtung",
+                "role": "RUNNING_GEAR_LIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Fahrgeräusch Dampflok",
+                "role": "SOUND_MASTER"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-01",
           "lighting": {
@@ -190712,6 +193352,28 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Bahnsteigansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-110-3"
@@ -190741,6 +193403,28 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Bahnsteigansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-110"
@@ -191291,6 +193975,28 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Stirnbeleuchtung Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Stirnbeleuchtung Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           }
         }
@@ -191319,6 +194025,43 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Stirnbeleuchtung Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Stirnbeleuchtung Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              }
             ]
           }
         }
@@ -191396,7 +194139,19 @@
             "III"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Geräusch – Druckluft-Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -192339,7 +195094,24 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Schlusslicht",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:e-94"
         }
@@ -193013,7 +195785,54 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rücklicht ausschalten",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Pressluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Bremsenquietschen ein/aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 7,
+                "label": "Führerstandsbeleuchtung 1",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Führerstandsbeleuchtung 2",
+                "role": "CAB_LIGHT"
+              }
+            ]
           }
         }
       ]
@@ -193042,7 +195861,54 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rücklicht ausschalten",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Pressluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Bremsenquietschen ein/aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 7,
+                "label": "Führerstandsbeleuchtung 1",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Führerstandsbeleuchtung 2",
+                "role": "CAB_LIGHT"
+              }
+            ]
           }
         }
       ]
@@ -193500,7 +196366,24 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Druckluft-Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "ch-at-rail:rh-1016"
         }
@@ -193523,7 +196406,24 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Druckluft-Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "rail-plus:es64u2",
           "lighting": {
@@ -193554,7 +196454,24 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Druckluft-Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "rail-plus:es64u2"
         }
@@ -193583,7 +196500,24 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Druckluft-Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "rail-plus:es64u2"
         }
@@ -193612,7 +196546,24 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Druckluft-Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -193798,7 +196749,89 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Horn 1",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal Führerstand 2 aus (mit Spitzensignal)",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Horn 2",
+                "role": "HORN"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal Führerstand 1 aus (mit Spitzensignal)",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bahnhofansage",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Schaffnerpfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Luft ablassen",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Abkuppeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Schienenstöße",
+                "role": "RAIL_JOINT_SOUND"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-101"
         }
@@ -194389,7 +197422,34 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rücklicht ausschalten",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-150"
         }
@@ -194422,7 +197482,89 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Laderaumtür auf/zu",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Türe (Führerstand) auf/zu",
+                "role": "OTHER"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Kompressor",
+                "role": "COMPRESSOR"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Pressluft ablassen",
+                "role": "AIR_RELEASE"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Sanden",
+                "role": "OTHER"
+              },
+              {
+                "key": 13,
+                "label": "Umgebungsgeräusch: Rangiersignal 1",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Umgebungsgeräusch: Rangiersignal 2",
+                "role": "OTHER"
+              },
+              {
+                "key": 15,
+                "label": "Geräusch – Schienenstöße",
+                "role": "RAIL_JOINT_SOUND"
+              }
+            ]
           }
         }
       ]
@@ -194787,7 +197929,29 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Schlusslicht rot",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "ch-at-rail:ce-6-8-iii"
         }
@@ -194820,7 +197984,29 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Schlusslicht rot",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "ch-at-rail:ce-6-8-iii"
         }
@@ -194849,6 +198035,28 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Schlusslicht rot",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "ch-at-rail:ce-6-8-iii"
@@ -194926,7 +198134,8 @@
               },
               {
                 "key": 9,
-                "label": "Puffer)"
+                "label": "Ankuppelgeräusch (Puffer an Puffer)",
+                "role": "COUPLING_SOUND"
               },
               {
                 "key": 10,
@@ -195003,6 +198212,28 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Maschinenraumbeleuchtung",
+                "role": "ENGINE_ROOM_LIGHT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-103",
@@ -195152,6 +198383,28 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Bahnsteigansage",
+                "role": "STATION_ANNOUNCEMENT"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Lokpfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "prototypeRef": "ch-at-rail:ae-8-14-11801",
@@ -195191,7 +198444,69 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Rangierpfiff",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bahnhofsansage CH",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Abkuppeln / Ankuppeln",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 11,
+                "label": "Geräusch – Puffer an Puffer",
+                "role": "BUFFER_IMPACT"
+              },
+              {
+                "key": 12,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 13,
+                "label": "Geräusch – Pantograph",
+                "role": "PANTOGRAPH_SOUND"
+              },
+              {
+                "key": 14,
+                "label": "Geräusch – Kompressor",
+                "role": "COMPRESSOR"
+              }
+            ]
           },
           "prototypeRef": "ch-at-rail:ae-8-14-11801"
         }
@@ -195220,7 +198535,24 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Schlusslicht rot / normal",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -195246,7 +198578,24 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Schlusslicht rot / normal",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -195276,7 +198625,24 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Schlusslicht rot / normal",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -195306,7 +198672,24 @@
             "V"
           ],
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Schlusslicht rot / normal",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -195339,7 +198722,24 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Schlusslicht rot / normal",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -195367,7 +198767,24 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Schlusslicht rot / normal",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -195395,7 +198812,24 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Schlusslicht rot / normal",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -195423,7 +198857,24 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Schlusslicht rot / normal",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -195451,7 +198902,24 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Schlusslicht rot / normal",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           }
         }
       ]
@@ -195659,6 +199127,63 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Pfeife",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 6,
+                "label": "Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 8,
+                "label": "Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 9,
+                "label": "Bremsenquietschen",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "Schüttelrost",
+                "role": "OTHER"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-64"
@@ -195689,7 +199214,64 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Stirnbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rauchgenerator",
+                "role": "SMOKE"
+              },
+              {
+                "key": 2,
+                "label": "Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Kohle schaufeln",
+                "role": "OTHER"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Dampf ablassen",
+                "role": "STEAM_RELEASE"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 10,
+                "label": "Geräusch – Schüttelrost",
+                "role": "OTHER"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-64"
         }
@@ -196546,10 +200128,6 @@
               {
                 "key": 26,
                 "label": "Pantograph 1 heben/senken"
-              },
-              {
-                "key": 31,
-                "label": "MM F0 – F4; DCC F0 – F28; mfx F0 –"
               }
             ]
           },
@@ -196577,6 +200155,43 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Schlusslicht ein",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Dieselmotor und Bremse",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Druckluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              }
             ]
           },
           "lighting": {
@@ -196611,7 +200226,39 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Dieselmotor und Bremse",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Druckluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "OTHER"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -196641,7 +200288,44 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Schlusslicht ein",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Dieselmotor und Bremse",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Druckluft",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -196729,7 +200413,24 @@
             "technology": "LED"
           },
           "digital": {
-            "decoder": "INSTALLED"
+            "decoder": "INSTALLED",
+            "functions": [
+              {
+                "key": 2,
+                "label": "Fernlicht nach Fahrtrichtung",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Druckluft-Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Direktsteuerung / Verzögerung und reduzierte Höchstgeschwindigkeit",
+                "role": "DIRECT_CONTROL"
+              }
+            ]
           },
           "prototypeRef": "rail-plus:es64u2"
         }
@@ -196874,7 +200575,59 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Umrichter",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn tief",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Hauptschalter",
+                "role": "MAIN_SWITCH"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Lüfter",
+                "role": "FAN_SOUND"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Signalhorn hoch",
+                "role": "HORN"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Porsche Motor",
+                "role": "OTHER"
+              },
+              {
+                "key": 9,
+                "label": "Geräusch – Porsche Hupe",
+                "role": "OTHER"
+              }
+            ]
           },
           "prototypeRef": "rail-plus:es64u2",
           "lighting": {
@@ -197670,6 +201423,33 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Rücklicht ausschalten",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Horn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              }
             ]
           },
           "railwayRefs": [
@@ -198339,6 +202119,53 @@
             "decoder": "INSTALLED",
             "protocols": [
               "mfx"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal und Innenbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Spitzensignal kuppelseitig aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Dieselmotor und Bremse",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "Rangiergang (nur ABV)",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Türen schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Abfahrtspfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              }
             ]
           }
         }
@@ -198368,7 +202195,54 @@
             "protocols": [
               "mfx"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal und Innenbeleuchtung",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Spitzensignal kuppelseitig aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Betriebsgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Signalhorn",
+                "role": "HORN"
+              },
+              {
+                "key": 4,
+                "label": "ABV",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Geräusch – Bremsenquietschen aus",
+                "role": "BRAKE_SQUEAL"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Türen schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 7,
+                "label": "Geräusch – Glocke",
+                "role": "BELL"
+              },
+              {
+                "key": 8,
+                "label": "Geräusch – Abfahrtspfiff",
+                "role": "CONDUCTOR_WHISTLE"
+              }
+            ]
           },
           "prototypeRef": "de-rail:vt-98"
         }

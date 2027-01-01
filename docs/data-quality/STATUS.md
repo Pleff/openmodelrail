@@ -1,4 +1,14 @@
-# Stand der Datenqualität am 30.12.2026
+# Stand der Datenqualität am 01.01.2027
+
+## [DQ-95](DQ-95.md) · 01.01.2027
+
+5.968 von 39.096 Artikeln haben belegte Funktionstasten. Für 3.521 Artikel mit eingebautem Decoder in Lok oder Triebwagen fehlt noch jede Belegung. [Nachweise](DQ-95-Nachweise.csv) · [Offene Prüfungen](DQ-95-Offen.csv) · [Fehlende Belegungen](DQ-95-Fehlende-Belegungen.csv)
+
+## [DQ-90 bis DQ-94](DQ-90-94.md) · 01.01.2027
+
+4.559 Fahrzeugartikel in 30 Katalogen aktualisiert. Der Bestand umfasst 39.096 Artikel und 42.758 Einheiten. 5.790 Artikel besitzen Funktionstasten. [Gesamtbericht](REPORT.md) · [Nachweise](DQ-90-94-Nachweise.csv) · [Offene Prüfungen](DQ-90-94-Offen.csv)
+
+## Stand vom 30.12.2026
 
 **[DQ-81](DQ-81.md) abgeschlossen (Vorbild-Qualitätssprint).** Aus `366/366` Wikipedia-`oldid`-Revisionen ergänzt (`DQ-51`/`DQ-52` geschützt): **`+58`** `weightTonnes`, **`+22`** `powerKw`, **`+14`** `heightMm`, **`+12`** `widthMm`, **`+4`** `lengthMm`, **`+1`** `builtFrom` (`9` konflikthafte `lengthMm` sicher übersprungen); `de-rail:bba-b-360` auf `BATTERY` korrigiert (`0` E-Fahrzeuge ohne Stromabnehmer). **`+75` live-verifizierte `wikidataId`s** → **`1.140 / 1.358` (`83,9 %`)**, Triebfahrzeuge **`99,6 %`**. **`45` Top-Triebfahrzeuge** mit authentischen Stamm-Lackierungslabels ausgestattet. **`+17` neue Twindexx-Vario-Links** → **`20.317 / 36.275` verknüpft (`56,0 %`)**, **`24.066` gültige Verweise**.
 

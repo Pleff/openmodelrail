@@ -1,5 +1,13 @@
 # Fortschritt
 
+## [DQ-95](DQ-95.md) · 01.01.2027
+
+178 Artikel um 1.221 belegte Tastenzuordnungen ergänzt. 125 TILLIG-Artikel erhielten eine Anleitung. 303 Änderungen in neun Katalogen, keine Änderung an Format oder Revisionen.
+
+## [DQ-90 bis DQ-94](DQ-90-94.md) · 01.01.2027
+
+3.047 abgebrochene Beschriftungen korrigiert, 124 Artikel zu Decoder, Schnittstelle oder Traktion geprüft und geändert, 2.378 neue Anleitungslinks sowie 732 neue Funktionstabellen ergänzt. Format und Revisionen unverändert.
+
 ## DQ-56b · 28.12.2026
 
 [Fleischmann H0](DQ-56.md#dq-56b--fleischmann-h0-h0-fleischmann--h0-fleischmann-ac). Zwei neue Kataloge: `h0-fleischmann` (`2L-DC`, 785 Artikel, 137 verknüpft, 38 Funktionstabellen) und `h0-fleischmann-ac` (`3L-AC`, 41 Artikel, 34 verknüpft, 17 Funktionstabellen); 232 ohne Länge ausgelassen. Sechs neue Vorbilder angelegt (`br-43`, `pr-s-6`, `pr-p-6`, `pr-t-10`, `bay-d-vi`, `br-407`). 13.594 Artikel, 11.583 mit Verweis, 1.304 Vorbilder.

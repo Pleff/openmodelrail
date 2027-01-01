@@ -671,7 +671,44 @@
               "DCC",
               "SX"
             ],
-            "sound": "NONE"
+            "sound": "NONE",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal fahrtrichtungsabhängig",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Signallampe vorne",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Spitzensignal vorne aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Signallampe hinten",
+                "role": "OTHER"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal hinten aus",
+                "role": "HEADLIGHT"
+              }
+            ]
           },
           "prototypeRef": "de-rail:e-70-0"
         }
@@ -5802,7 +5839,29 @@
               "SX",
               "SX2"
             ],
-            "sound": "NONE"
+            "sound": "NONE",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal hinten, aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal vorne, aus",
+                "role": "HEADLIGHT"
+              }
+            ]
           },
           "prototypeRef": "rail-plus:g-12"
         }
@@ -9591,7 +9650,29 @@
               "SX",
               "SX2"
             ],
-            "sound": "NONE"
+            "sound": "NONE",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal fahrtrichtungsabhängig",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Stirnbeleuchtung Führerstand 2 aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Stirnbeleuchtung Führerstand 1 aus",
+                "role": "HEADLIGHT"
+              }
+            ]
           },
           "powered": true,
           "runningNumber": "132 478-9",
@@ -22614,7 +22695,39 @@
               "DCC",
               "SX"
             ],
-            "sound": "NONE"
+            "sound": "NONE",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal fahrtrichtungsabhängig",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 6,
+                "label": "Stirnbeleuchtung Führerstand 1 aus (mit Spitzensignal)",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 8,
+                "label": "Stirnbeleuchtung Führerstand 2 aus (mit Spitzensignal)",
+                "role": "HEADLIGHT"
+              }
+            ]
           }
         }
       ],
@@ -25832,7 +25945,89 @@
               "DCC",
               "SX"
             ],
-            "sound": "NONE"
+            "sound": "NONE",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Spitzensignal fahrtrichtungsabhängig",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Führerstandsbeleuchtung",
+                "role": "CAB_LIGHT"
+              },
+              {
+                "key": 2,
+                "label": "Warnsignal Schweiz",
+                "role": "OTHER"
+              },
+              {
+                "key": 3,
+                "label": "Schlusslicht umschalten (2 x rot -> 1 x weiß)",
+                "role": "REAR_LIGHT"
+              },
+              {
+                "key": 4,
+                "label": "ABV, aus",
+                "role": "DIRECT_CONTROL"
+              },
+              {
+                "key": 5,
+                "label": "Fernlicht",
+                "role": "HIGH_BEAM"
+              },
+              {
+                "key": 6,
+                "label": "Spitzensignal hinten aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 7,
+                "label": "Falschfahrt Schweiz (1 x rot, 2 x weiß)",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Spitzensignal vorne aus",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 9,
+                "label": "Spitzensignal Italien",
+                "role": "OTHER"
+              },
+              {
+                "key": 10,
+                "label": "Falschfahrt Italien",
+                "role": "OTHER"
+              },
+              {
+                "key": 11,
+                "label": "Rangierzeichen Frankreich",
+                "role": "OTHER"
+              },
+              {
+                "key": 12,
+                "label": "Warnsignal Frankreich",
+                "role": "WARNING_LIGHT"
+              },
+              {
+                "key": 13,
+                "label": "Warnsignal Schweden",
+                "role": "OTHER"
+              },
+              {
+                "key": 14,
+                "label": "Warnsignal Niederlande",
+                "role": "WARNING_LIGHT"
+              },
+              {
+                "key": 15,
+                "label": "Falschfahrt Dänemark",
+                "role": "OTHER"
+              }
+            ]
           },
           "prototypeRef": "rail-plus:br-186",
           "livery": {
@@ -54404,6 +54599,43 @@
               "DCC",
               "MM",
               "SX"
+            ],
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Fahrgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 4,
+                "label": "Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 5,
+                "label": "Kupplungsgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 8,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              }
             ]
           },
           "prototypeRef": "de-rail:br-18",
@@ -55918,7 +56150,49 @@
               "MM",
               "SX"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Fahrgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Pfeife lang",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Luftpumpe",
+                "role": "AIR_PUMP"
+              },
+              {
+                "key": 4,
+                "label": "Pfeife kurz",
+                "role": "WHISTLE"
+              },
+              {
+                "key": 5,
+                "label": "Kupplungsgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 6,
+                "label": "Geräusch – Ölbrenner",
+                "role": "OTHER"
+              },
+              {
+                "key": 8,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              }
+            ]
           },
           "prototypeRef": "de-rail:br-44",
           "lighting": {
@@ -56005,7 +56279,39 @@
               "MM",
               "SX"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Fahrgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Signalhorn lang",
+                "role": "HORN"
+              },
+              {
+                "key": 3,
+                "label": "Kupplungsgeräusch",
+                "role": "COUPLING_SOUND"
+              },
+              {
+                "key": 4,
+                "label": "Signalhorn kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 8,
+                "label": "Lautlos",
+                "role": "SOUND_FADE"
+              }
+            ]
           }
         }
       ]
@@ -56689,7 +56995,39 @@
               "MM",
               "SX"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Fahrgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Signalhorn lang",
+                "role": "HORN"
+              },
+              {
+                "key": 3,
+                "label": "Motorlüfter",
+                "role": "OTHER"
+              },
+              {
+                "key": 4,
+                "label": "Signalhorn kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 5,
+                "label": "Kupplungsgeräusch",
+                "role": "COUPLING_SOUND"
+              }
+            ]
           },
           "lighting": {
             "headlights": "TRIPLE",
@@ -57896,7 +58234,34 @@
               "MM",
               "SX"
             ],
-            "sound": "INSTALLED"
+            "sound": "INSTALLED",
+            "functions": [
+              {
+                "key": 0,
+                "label": "Licht",
+                "role": "HEADLIGHT"
+              },
+              {
+                "key": 1,
+                "label": "Fahrgeräusch",
+                "role": "SOUND_MASTER"
+              },
+              {
+                "key": 2,
+                "label": "Geräusch – Signalhorn kurz",
+                "role": "HORN"
+              },
+              {
+                "key": 3,
+                "label": "Geräusch – Türen schließen",
+                "role": "DOOR_CLOSE"
+              },
+              {
+                "key": 4,
+                "label": "Geräusch – Signalhorn lang",
+                "role": "HORN"
+              }
+            ]
           },
           "traction": "DIESEL"
         }
@@ -66840,19 +67205,19 @@
               },
               {
                 "key": 1,
-                "label": "Führerstandsbeleuchtung — F5"
+                "label": "Führerstandsbeleuchtung"
               },
               {
                 "key": 4,
-                "label": "Direktsteuerung (ABV) — — —"
+                "label": "Direktsteuerung (ABV)"
               },
               {
                 "key": 6,
-                "label": "Spitzensignal Führerstand 2 — — — F0 +"
+                "label": "Spitzensignal Führerstand 2 (mit F0)"
               },
               {
                 "key": 8,
-                "label": "Spitzensignal Führerstand 1 — — — F0 +"
+                "label": "Spitzensignal Führerstand 1 (mit F0)"
               }
             ]
           }
@@ -67356,15 +67721,15 @@
               },
               {
                 "key": 4,
-                "label": "ABV, aus — —"
+                "label": "ABV, aus"
               },
               {
                 "key": 6,
-                "label": "Spitzensignal hinten aus — — F0 +"
+                "label": "Spitzensignal hinten aus (mit F0)"
               },
               {
                 "key": 8,
-                "label": "Spitzensignal vorne aus — — F0 +"
+                "label": "Spitzensignal vorne aus (mit F0)"
               }
             ]
           },

@@ -4597,8 +4597,14 @@ test("DQ-56a: Fleischmann N archive enrichment keeps wrong-class sheets open", (
     assert.ok(a?.ean && a?.productUrl && a?.manualUrl, n);
     assert.ok(a.units[0].digital?.functions?.length >= 10, n);
   }
-  // Empty or wrong-class PDFs in the manufacturer archive stay open
-  for (const n of ["708683", "726089", "737190", "731472", "734174", "739492", "7570049", "7570051", "7570089"]) {
+  // DQ-96: two products also have a matching second sheet. Never use the first, unrelated PDF.
+  for (const [n, sheet, count] of [["726089", "80781971940", 21], ["739492", "80739477940", 16]] as const) {
+    const a = byArt.get(n);
+    assert.ok(a.manualUrl.endsWith("/" + sheet + ".pdf"), n);
+    assert.equal(a.units[0].digital.functions.length, count, n);
+  }
+  // Articles without a matching sheet still stay open.
+  for (const n of ["708683", "737190", "731472", "734174", "7570049", "7570051", "7570089"]) {
     const a = byArt.get(n);
     assert.ok(a.units.every((u: any) => !u.digital?.functions?.length), `${n} must stay without functions`);
   }
@@ -6973,7 +6979,7 @@ test("DQ-91: dependencies in parentheses are not additional table columns", () =
   assert.equal(embeddedFunctionColumn("Licht (nur mit F1 und bei Fahrt"), true);
 });
 
-test("DQ-90–94: preserve variants, conditions, omitted keys and documented conflicts", () => {
+test("DQ-90–96: preserve variants, conditions, omitted keys and documented conflicts", () => {
   const catalogs = new Map<string, Map<string, any>>();
   const article = (id: string) => {
     const cid = id.split(":")[0];
@@ -7034,4 +7040,18 @@ test("DQ-90–94: preserve variants, conditions, omitted keys and documented con
   assert.equal(fn("n-jaegerndorfer:63102", 9).label, "Lautlos");
   assert.match(article("tt-tillig:02763").manualUrl, /364596/);
   assert.match(article("tt-tillig:16033").manualUrl, /16030-56_367356-preu/);
+  // DQ-96: second product documents, variant columns and conflicting translations.
+  assert.equal(fn("n-fleischmann:726089", 0).role, "HEADLIGHT");
+  assert.match(fn("n-fleischmann:739492", 13).label, /F1.*Fahrt/);
+  for (const key of [16, 17]) assert.equal(fn("n-fleischmann:739492", key), undefined);
+  assert.equal(fn("h0-roco:72263", 2).role, "SMOKE");
+  assert.equal(fn("h0-roco:72267", 2).role, "WHISTLE");
+  assert.equal(fn("h0-roco-ac:78263", 15).role, "COAL_SHOVELING");
+  assert.equal(fn("h0-roco-ac:78267", 15).role, "FEED_PUMP");
+  assert.equal(fn("h0-roco-ac:7120058", 12), undefined);
+  assert.equal(fn("h0-roco:7110058", 12).role, "INJECTOR");
+  assert.equal(fn("h0-roco:7110058", 2), undefined);
+  for (const key of [11, 12, 13]) assert.equal(fn("h0-roco:73282", key).label, "Bahnhofsansage");
+  assert.match(fn("h0-roco:73057", 16).label, /F1.*Fahrt/);
+  assert.deepEqual(numbers("tt-roco:36026"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14]);
 });

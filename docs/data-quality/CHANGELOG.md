@@ -1,5 +1,9 @@
 # Fortschritt
 
+## [DQ-96](DQ-96.md) · 01.01.2027
+
+100 Artikel bei Roco und Fleischmann bearbeitet. 87 neue Tabellen mit 1.732 Tastenzuordnungen, 18 zusätzliche Anleitungslinks und 19 korrigierte Beschriftungen. Varianten, Mehrfachdokumente und abweichende Sprachfassungen dokumentiert.
+
 ## [DQ-95](DQ-95.md) · 01.01.2027
 
 178 Artikel um 1.221 belegte Tastenzuordnungen ergänzt. 125 TILLIG-Artikel erhielten eine Anleitung. 303 Änderungen in neun Katalogen, keine Änderung an Format oder Revisionen.

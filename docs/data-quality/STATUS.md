@@ -1,5 +1,9 @@
 # Stand der Datenqualität am 01.01.2027
 
+## [DQ-96](DQ-96.md) · 01.01.2027
+
+6.055 Artikel mit Funktionsbelegungen und 120.202 einzelne Tastenzuordnungen. 3.434 Artikel mit eingebautem Decoder in Lok oder Triebwagen haben noch keine Belegung. [Nachweise](DQ-96-Nachweise.csv) · [Offene Prüfungen](DQ-96-Offen.csv) · [Fehlende Belegungen](DQ-96-Fehlende-Belegungen.csv)
+
 ## [DQ-95](DQ-95.md) · 01.01.2027
 
 5.968 von 39.096 Artikeln haben belegte Funktionstasten. Für 3.521 Artikel mit eingebautem Decoder in Lok oder Triebwagen fehlt noch jede Belegung. [Nachweise](DQ-95-Nachweise.csv) · [Offene Prüfungen](DQ-95-Offen.csv) · [Fehlende Belegungen](DQ-95-Fehlende-Belegungen.csv)

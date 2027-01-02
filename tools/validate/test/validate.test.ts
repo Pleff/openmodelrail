@@ -5953,10 +5953,11 @@ test("DQ-76: Welle D archives (Sudexpress, Liliput, Jaegerndorfer), manufacturer
     assert.deepEqual(acOverlap, [], `${dcId}/${acId} overlap: ${acOverlap.join(", ")}`);
   }
 
-  // Known shop typos remain marked CONFLICTING without prototypeRef
+  // Known shop typos remain marked CONFLICTING; DQ-101 removed the bogus 335 mm on n-jaegerndorfer 60200/60202 and linked rh-1189
   const jcN = new Map<string, any>(byCid.get("n-jaegerndorfer").articles.map((a: any) => [a.article, a]));
   assert.equal(jcN.get("60200_2")?.certainty, "CONFLICTING");
-  assert.equal(jcN.get("60200_2")?.units?.[0]?.prototypeRef, undefined);
+  assert.equal(jcN.get("60200_2")?.units?.[0]?.prototypeRef, "rail-plus:rh-1189");
+  assert.equal(jcN.get("60200_2")?.units?.[0]?.lengthMm, undefined);
   const jcH0 = new Map<string, any>(byCid.get("h0-jaegerndorfer").articles.map((a: any) => [a.article, a]));
   assert.equal(jcH0.get("49900")?.certainty, "CONFLICTING");
   assert.equal(jcH0.get("49900")?.units?.[0]?.prototypeRef, undefined);
@@ -7210,4 +7211,151 @@ test("DQ-100: Wave 3 PDF enrichment baselines, subtitle enrichment, and spot che
   assert.equal(byId.get("1-km1:115058")?.units[0].physics?.weightGrams, 5600);
   assert.equal(byId.get("h0-roco:64612")?.units[0].runningNumber, undefined);
   assert.equal(byId.get("h0-roco:64613")?.units[0].runningNumber, undefined);
+});
+
+test("DQ-101: wrong, cm-as-mm, H0-in-N, and unsplit multi-car lengths are fixed with zero implausible entries", () => {
+  const vehDir = path.join(REPO_ROOT, "data", "vehicles");
+  const byId = new Map<string, any>();
+  let implausible = 0;
+  let oversizedNonSetLoco = 0;
+  const SET_RE = /set\b|sets\b|set[ -]|packung|zug\b|züge|garnitur|display|pack\b|bestehend|\bmit\b|train/i;
+
+  for (const file of fs.readdirSync(vehDir).filter((f) => f.endsWith(".omrail.json"))) {
+    const doc = JSON.parse(fs.readFileSync(path.join(vehDir, file), "utf8"));
+    const sr = doc.scaleRatio as number;
+    for (const a of doc.articles) {
+      byId.set(a.id, a);
+      const units = a.units ?? [];
+      if (a.setLengthMm !== undefined && (a.setLengthMm < 15 || a.setLengthMm * sr < 1500)) implausible++;
+      for (const u of units) {
+        if (u.lengthMm !== undefined && (u.lengthMm < 15 || u.lengthMm * sr < 1500)) implausible++;
+      }
+      if (units.length === 1 && units[0].kind === "LOCO" && !SET_RE.test(a.name ?? "")) {
+        const mm = units[0].lengthMm ?? a.setLengthMm ?? 0;
+        if (mm * sr > 50500) oversizedNonSetLoco++;
+      }
+    }
+  }
+  assert.equal(implausible, 0, `expected 0 implausible lengths, got ${implausible}`);
+  assert.equal(oversizedNonSetLoco, 0, `expected 0 oversized non-set locos, got ${oversizedNonSetLoco}`);
+
+  assert.equal(byId.get("n-liliput:L260130")?.setLengthMm, 234);
+  assert.equal(byId.get("n-liliput:L260130")?.units.length, 3);
+  assert.equal(byId.get("n-liliput:L265052")?.units[0].lengthMm, 78);
+  assert.equal(byId.get("n-jaegerndorfer:60200_2")?.units[0].lengthMm, undefined);
+  assert.equal(byId.get("n-jaegerndorfer:60200_2")?.units[0].prototypeRef, "rail-plus:rh-1189");
+  assert.equal(byId.get("1-maerklin:58269")?.units[0].lengthMm, 315);
+  assert.equal(byId.get("1-maerklin:58269")?.units[0].runningNumber, undefined);
+  assert.equal(byId.get("h0-trix:22941")?.units[0].lengthMm, 304);
+  assert.equal(byId.get("n-sudexpress:N1592400")?.units[0].lengthMm, 144);
+  assert.equal(byId.get("n-sudexpress:N1592400")?.units[0].minRadiusMm, 228);
+  assert.equal(byId.get("n-sudexpress:N1592400")?.units[0].prototypeRef, "rail-plus:eurodual");
+  assert.equal(byId.get("oo-hornby:R3943")?.units[0].lengthMm, 55);
+  assert.equal(byId.get("oo-hornby:R3943")?.units[0].traction, "DIESEL");
+  assert.equal(byId.get("h0-roco:64061")?.units.length, 3);
+  assert.equal(byId.get("h0-roco:64096")?.units.length, 3);
+  assert.equal(byId.get("h0-roco:67037")?.units.length, 3);
+  assert.equal(byId.get("h0-roco:63154")?.units[0].kind, "RAILCAR");
+});
+
+test("DQ-102: oversized single-unit starter packs and train sets are split into documented units", () => {
+  const vehDir = path.join(REPO_ROOT, "data", "vehicles");
+  const protoDir = path.join(REPO_ROOT, "data", "prototypes");
+  const protos = new Map<string, any>();
+  for (const file of fs.readdirSync(protoDir).filter((f) => f.endsWith(".omrail.json"))) {
+    for (const p of JSON.parse(fs.readFileSync(path.join(protoDir, file), "utf8")).prototypes ?? []) {
+      protos.set(p.id, p);
+    }
+  }
+  const SET_RE = /set\b|sets\b|set[ -]|packung|zug\b|züge|garnitur|display|pack\b|bestehend|\bmit\b|train/i;
+  const byId = new Map<string, any>();
+  let remainingOversizedPacks = 0;
+
+  for (const file of fs.readdirSync(vehDir).filter((f) => f.endsWith(".omrail.json"))) {
+    const doc = JSON.parse(fs.readFileSync(path.join(vehDir, file), "utf8"));
+    const sr = doc.scaleRatio as number;
+    for (const a of doc.articles) {
+      byId.set(a.id, a);
+      const units = a.units ?? [];
+      if (units.length !== 1 || units[0].kind !== "LOCO" || !SET_RE.test(a.name ?? "")) continue;
+      const mm = units[0].lengthMm ?? a.setLengthMm ?? 0;
+      if (mm * sr <= 40000) continue;
+      const p = protos.get(units[0].prototypeRef ?? a.prototypeRef);
+      const locoEst = p?.lengthMm ? Math.round(p.lengthMm / sr) : Math.round(18000 / sr);
+      if (locoEst <= 0.7 * mm) remainingOversizedPacks++;
+    }
+  }
+  assert.equal(remainingOversizedPacks, 0, `expected 0 oversized single-unit loco packs, got ${remainingOversizedPacks}`);
+
+  assert.equal(byId.get("h0-jaegerndorfer:71610")?.units.length, 4);
+  assert.equal(byId.get("h0-roco:51313")?.units.length, 5);
+  assert.equal(byId.get("n-fleischmann:5170001")?.units.length, 4);
+  assert.equal(byId.get("n-fleischmann:931205")?.units[0].kind, "RAILCAR");
+  assert.equal(byId.get("tt-tillig:01441")?.units.length, 4);
+  assert.equal(byId.get("tt-tillig:01595")?.units.length, 3);
+  assert.ok(byId.get("tt-tillig:01595")?.units.every((u: any) => u.kind === "CAR"));
+  assert.equal(byId.get("n-minitrix:12422")?.units.length, 2);
+});
+
+test("DQ-103: 7 new + 2 extended verified European prototypes, Hornby-Group linking wave, and uniform set splitting", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  const srcUrls = new Map<string, string>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    const doc = read(`prototypes/${fn}.omrail.json`);
+    for (const p of doc.prototypes) {
+      protos.set(p.id, p);
+      if (p.src && doc.sources?.[p.src]?.url) srcUrls.set(p.id, doc.sources[p.src].url);
+    }
+  }
+  const newProtos: Array<[string, number, string]> = [
+    ["de-rail:e-251", 18640, "Q315816"],
+    ["rail-plus:renfe-269", 17270, "Q1244130"],
+    ["rail-plus:renfe-279", 17270, "Q820598"],
+    ["rail-plus:renfe-309", 9960, "Q2736163"],
+    ["rail-plus:renfe-303", 9800, "Q1244141"],
+    ["rail-plus:renfe-321", 18567, "Q932466"],
+    ["rail-plus:sncf-dev-inox", 23344, "Q1654209"],
+    ["rail-plus:fs-uic-z1", 26400, "Q54891024"],
+  ];
+  const usage = new Map<string, number>();
+  const hornbyCids = [
+    "oo-hornby", "tt-hornby", "n-arnold", "tt-arnold",
+    "h0-rivarossi", "h0-rivarossi-ac", "h0-jouef", "h0-jouef-ac",
+    "h0-electrotren", "h0-electrotren-ac", "h0-lima",
+  ];
+  let scalable = 0;
+  let unusable = 0;
+  for (const cid of hornbyCids) {
+    const cat = read(`vehicles/${cid}.omrail.json`);
+    const sr = cat.scaleRatio as number;
+    for (const a of cat.articles) {
+      const units = a.units ?? [];
+      for (const u of units) {
+        if (u.prototypeRef) usage.set(u.prototypeRef, (usage.get(u.prototypeRef) ?? 0) + 1);
+      }
+      const hasLen = (a.setLengthMm >= 15) || (units.length > 0 && units.every((u: any) => u.lengthMm >= 15));
+      if (!hasLen) {
+        const canScale = units.length > 0 && units.every((u: any) =>
+          (u.lengthMm >= 15) || (u.kind !== "RAILCAR" && protos.get(u.prototypeRef ?? a.prototypeRef)?.lengthMm)
+        );
+        if (canScale) scalable++;
+        else unusable++;
+      }
+    }
+  }
+  for (const [id, len, wd] of newProtos) {
+    const p = protos.get(id);
+    assert.ok(p, id);
+    assert.equal(p.lengthMm, len, id);
+    assert.equal(p.wikidataId, wd, id);
+    assert.match(srcUrls.get(id) ?? "", /oldid=\d+/, `${id}: source must use pinned oldid`);
+    assert.ok(p.appearance?.bodyStyle && p.livery?.body && p.silhouette?.bodyPath, id);
+    if (p.traction === "ELECTRIC") assert.ok(p.appearance?.pantographs?.length > 0, id);
+    assert.ok((usage.get(id) ?? 0) >= 1, `${id}: expected >= 1 linked Hornby unit`);
+  }
+  assert.equal(protos.get("rail-plus:g-12")?.lengthMm, 18495);
+  assert.ok((usage.get("rail-plus:g-12") ?? 0) >= 6, `expected >= 6 Hornby units linked to rail-plus:g-12, got ${usage.get("rail-plus:g-12") ?? 0}`);
+  assert.ok(scalable >= 605, `expected >= 605 scalable Hornby articles, got ${scalable}`);
+  assert.ok(unusable <= 1390, `expected <= 1390 unusable Hornby articles, got ${unusable}`);
 });

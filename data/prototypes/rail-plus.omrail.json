@@ -1596,6 +1596,48 @@
       "url": "https://fr.wikipedia.org/w/index.php?title=CC_21000&oldid=241926613",
       "type": "OTHER",
       "kind": "DATABASE"
+    },
+    "wp-dq103-renfe-269": {
+      "title": "Wikipedia (en): Renfe Class 269 (oldid 1392185250)",
+      "url": "https://en.wikipedia.org/w/index.php?title=Renfe_Class_269&oldid=1392185250",
+      "type": "OTHER",
+      "kind": "DATABASE"
+    },
+    "wp-dq103-renfe-279": {
+      "title": "Wikipedia (es): Serie 279 de Renfe (oldid 165803342)",
+      "url": "https://es.wikipedia.org/w/index.php?title=Serie_279_de_Renfe&oldid=165803342",
+      "type": "OTHER",
+      "kind": "DATABASE"
+    },
+    "wp-dq103-renfe-309": {
+      "title": "Wikipedia (en): Renfe Class 309 (oldid 1392172151)",
+      "url": "https://en.wikipedia.org/w/index.php?title=Renfe_Class_309&oldid=1392172151",
+      "type": "OTHER",
+      "kind": "DATABASE"
+    },
+    "wp-dq103-renfe-303": {
+      "title": "Wikipedia (es): Serie 303 de Renfe (oldid 172641104)",
+      "url": "https://es.wikipedia.org/w/index.php?title=Serie_303_de_Renfe&oldid=172641104",
+      "type": "OTHER",
+      "kind": "DATABASE"
+    },
+    "wp-dq103-renfe-321": {
+      "title": "Wikipedia (en): Renfe Class 321 (oldid 1392185409)",
+      "url": "https://en.wikipedia.org/w/index.php?title=Renfe_Class_321&oldid=1392185409",
+      "type": "OTHER",
+      "kind": "DATABASE"
+    },
+    "wp-dq103-sncf-dev-inox": {
+      "title": "Wikipedia (fr): Voiture DEV Inox (oldid 242568820)",
+      "url": "https://fr.wikipedia.org/w/index.php?title=Voiture_DEV_Inox&oldid=242568820",
+      "type": "OTHER",
+      "kind": "DATABASE"
+    },
+    "wp-dq103-fs-uic-z1": {
+      "title": "Wikipedia (it): Carrozza UIC-Z1 (oldid 153568678)",
+      "url": "https://it.wikipedia.org/w/index.php?title=Carrozza_UIC-Z1&oldid=153568678",
+      "type": "OTHER",
+      "kind": "DATABASE"
     }
   },
   "prototypes": [
@@ -3783,7 +3825,12 @@
           }
         ]
       },
-      "wikidataId": "Q882482"
+      "wikidataId": "Q882482",
+      "aliases": [
+        "BR 58",
+        "Preußische G 12",
+        "58.10"
+      ]
     },
     {
       "id": "rail-plus:br-56-20",
@@ -17425,7 +17472,10 @@
       "class": "FS E.656",
       "aliases": [
         "E 656",
-        "Caimano"
+        "Caimano",
+        "E.655",
+        "E 655",
+        "FS E.655"
       ],
       "name": "FS E.656 – sechsachsige Elektrolokomotive mit geteiltem Kasten, „Caimano“",
       "kind": "LOCO",
@@ -34449,64 +34499,66 @@
     {
       "id": "rail-plus:renfe-309",
       "code": "renfe-309",
-      "class": "RENFE Serie 309",
+      "class": "RENFE 309",
+      "name": "Rangier-Diesellokomotive RENFE Serie 309",
       "aliases": [
-        "RENFE 309",
+        "309",
         "Serie 309"
       ],
-      "name": "RENFE Serie 309 – dreiachsige Rangier-Diesellokomotive",
       "kind": "LOCO",
+      "category": "SHUNTING",
       "traction": "DIESEL",
       "axleFormula": "C",
       "lengthMm": 9960,
+      "weightTonnes": 54.0,
+      "vmaxKmh": 50,
+      "builtFrom": 1985,
       "eras": [
         "IV",
         "V",
         "VI"
       ],
+      "railwayRefs": [
+        "railway:renfe",
+        "railway:adif"
+      ],
       "wikidataId": "Q2736163",
-      "src": "wp-dq83-renfe-309",
+      "src": "wp-dq103-renfe-309",
       "appearance": {
         "bodyStyle": "SHUNTER",
         "frontSlope": 0.04,
         "windows": [
           [
-            0.65,
-            0.82
-          ]
-        ],
-        "bogies": [
-          [
-            0.25,
-            0.75
+            0.62,
+            0.84
           ]
         ],
         "wheels": [
           {
-            "pos": 0.325,
-            "diameterMm": 1150,
+            "pos": 0.304,
+            "diameterMm": 1100,
             "driven": true
           },
           {
             "pos": 0.5,
-            "diameterMm": 1150,
+            "diameterMm": 1100,
             "driven": true
           },
           {
-            "pos": 0.675,
-            "diameterMm": 1150,
+            "pos": 0.696,
+            "diameterMm": 1100,
             "driven": true
           }
         ],
-        "heightMm": 3800,
-        "widthMm": 2800
+        "heightMm": 3900,
+        "widthMm": 2950
       },
       "livery": {
-        "body": "#1d4ed8",
-        "roof": "#334155",
+        "body": "#1f4d36",
+        "roof": "#475569",
         "chassis": "#292d32",
-        "label": "RENFE Blau/Gelb",
-        "secondary": "#facc15"
+        "label": "RENFE / ADIF Grün",
+        "stripe": "#e5e7eb"
       },
       "silhouette": {
         "viewBox": "0 0 200 60",
@@ -34518,7 +34570,7 @@
         ],
         "wheels": [
           {
-            "cx": 72.0,
+            "cx": 68.6,
             "r": 4.5
           },
           {
@@ -34526,16 +34578,11 @@
             "r": 4.5
           },
           {
-            "cx": 128.0,
+            "cx": 131.4,
             "r": 4.5
           }
         ]
-      },
-      "railwayRefs": [
-        "railway:renfe"
-      ],
-      "vmaxKmh": 50,
-      "weightTonnes": 54
+      }
     },
     {
       "id": "rail-plus:sncf-241-p",
@@ -37494,6 +37541,661 @@
       "category": "EXPRESS",
       "vmaxKmh": 200,
       "powerKw": 5900
+    },
+    {
+      "id": "rail-plus:renfe-269",
+      "code": "renfe-269",
+      "class": "RENFE 269",
+      "name": "Elektrolokomotive RENFE Serie 269",
+      "aliases": [
+        "269",
+        "Serie 269",
+        "RENFE 269 Mazinger"
+      ],
+      "kind": "LOCO",
+      "category": "UNIVERSAL",
+      "traction": "ELECTRIC",
+      "axleFormula": "B'B'",
+      "lengthMm": 17270,
+      "weightTonnes": 88.0,
+      "powerKw": 3100,
+      "vmaxKmh": 160,
+      "builtFrom": 1973,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:renfe"
+      ],
+      "wikidataId": "Q1244130",
+      "src": "wp-dq103-renfe-269",
+      "appearance": {
+        "bodyStyle": "BOX",
+        "frontSlope": 0.04,
+        "windows": [
+          [
+            0.1,
+            0.18
+          ],
+          [
+            0.82,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.184,
+            "diameterMm": 1100,
+            "driven": true
+          },
+          {
+            "pos": 0.296,
+            "diameterMm": 1100,
+            "driven": true
+          },
+          {
+            "pos": 0.704,
+            "diameterMm": 1100,
+            "driven": true
+          },
+          {
+            "pos": 0.816,
+            "diameterMm": 1100,
+            "driven": true
+          }
+        ],
+        "heightMm": 4200,
+        "widthMm": 2950,
+        "bogies": [
+          [
+            0.16,
+            0.32
+          ],
+          [
+            0.68,
+            0.84
+          ]
+        ],
+        "pantographs": [
+          0.27,
+          0.73
+        ],
+        "pantographStyle": "DIAMOND"
+      },
+      "livery": {
+        "body": "#1e4a7a",
+        "roof": "#64748b",
+        "chassis": "#292d32",
+        "label": "RENFE Blau/Gelb",
+        "stripe": "#eab308"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 43 L 22 22 L 178 22 L 182 43 Z",
+        "detailPaths": [
+          "M 26 27 L 38 27 L 38 33 L 26 33 Z",
+          "M 162 27 L 174 27 L 174 33 L 162 33 Z",
+          "M 18 43 L 182 43"
+        ],
+        "wheels": [
+          {
+            "cx": 49.4,
+            "r": 4.5
+          },
+          {
+            "cx": 67.4,
+            "r": 4.5
+          },
+          {
+            "cx": 132.6,
+            "r": 4.5
+          },
+          {
+            "cx": 150.6,
+            "r": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "rail-plus:renfe-279",
+      "code": "renfe-279",
+      "class": "RENFE 279",
+      "name": "Elektrolokomotive RENFE Serie 279",
+      "aliases": [
+        "279",
+        "Serie 279"
+      ],
+      "kind": "LOCO",
+      "category": "UNIVERSAL",
+      "traction": "ELECTRIC",
+      "axleFormula": "B'B'",
+      "lengthMm": 17270,
+      "weightTonnes": 80.0,
+      "powerKw": 2700,
+      "vmaxKmh": 130,
+      "builtFrom": 1967,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railwayRefs": [
+        "railway:renfe"
+      ],
+      "wikidataId": "Q820598",
+      "src": "wp-dq103-renfe-279",
+      "appearance": {
+        "bodyStyle": "BOX",
+        "frontSlope": 0.04,
+        "windows": [
+          [
+            0.1,
+            0.18
+          ],
+          [
+            0.82,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.184,
+            "diameterMm": 1100,
+            "driven": true
+          },
+          {
+            "pos": 0.296,
+            "diameterMm": 1100,
+            "driven": true
+          },
+          {
+            "pos": 0.704,
+            "diameterMm": 1100,
+            "driven": true
+          },
+          {
+            "pos": 0.816,
+            "diameterMm": 1100,
+            "driven": true
+          }
+        ],
+        "heightMm": 4200,
+        "widthMm": 2950,
+        "bogies": [
+          [
+            0.16,
+            0.32
+          ],
+          [
+            0.68,
+            0.84
+          ]
+        ],
+        "pantographs": [
+          0.27,
+          0.73
+        ],
+        "pantographStyle": "DIAMOND"
+      },
+      "livery": {
+        "body": "#2d5a3b",
+        "roof": "#64748b",
+        "chassis": "#292d32",
+        "label": "RENFE Grün/Gelb",
+        "stripe": "#eab308"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 43 L 22 22 L 178 22 L 182 43 Z",
+        "detailPaths": [
+          "M 26 27 L 38 27 L 38 33 L 26 33 Z",
+          "M 162 27 L 174 27 L 174 33 L 162 33 Z",
+          "M 18 43 L 182 43"
+        ],
+        "wheels": [
+          {
+            "cx": 49.4,
+            "r": 4.5
+          },
+          {
+            "cx": 67.4,
+            "r": 4.5
+          },
+          {
+            "cx": 132.6,
+            "r": 4.5
+          },
+          {
+            "cx": 150.6,
+            "r": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "rail-plus:renfe-303",
+      "code": "renfe-303",
+      "class": "RENFE 303",
+      "name": "Rangier-Diesellokomotive RENFE Serie 303",
+      "aliases": [
+        "303",
+        "Serie 303"
+      ],
+      "kind": "LOCO",
+      "category": "SHUNTING",
+      "traction": "DIESEL",
+      "axleFormula": "C",
+      "lengthMm": 9800,
+      "weightTonnes": 48.0,
+      "powerKw": 200,
+      "vmaxKmh": 45,
+      "builtFrom": 1953,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railwayRefs": [
+        "railway:renfe"
+      ],
+      "wikidataId": "Q1244141",
+      "src": "wp-dq103-renfe-303",
+      "appearance": {
+        "bodyStyle": "SHUNTER",
+        "frontSlope": 0.04,
+        "windows": [
+          [
+            0.62,
+            0.84
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.304,
+            "diameterMm": 1100,
+            "driven": true
+          },
+          {
+            "pos": 0.5,
+            "diameterMm": 1100,
+            "driven": true
+          },
+          {
+            "pos": 0.696,
+            "diameterMm": 1100,
+            "driven": true
+          }
+        ],
+        "heightMm": 3850,
+        "widthMm": 2950
+      },
+      "livery": {
+        "body": "#2d5a3b",
+        "roof": "#475569",
+        "chassis": "#292d32",
+        "label": "RENFE Grün/Gelb",
+        "stripe": "#eab308"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 43 L 22 22 L 178 22 L 182 43 Z",
+        "detailPaths": [
+          "M 26 27 L 38 27 L 38 33 L 26 33 Z",
+          "M 162 27 L 174 27 L 174 33 L 162 33 Z",
+          "M 18 43 L 182 43"
+        ],
+        "wheels": [
+          {
+            "cx": 68.6,
+            "r": 4.5
+          },
+          {
+            "cx": 100.0,
+            "r": 4.5
+          },
+          {
+            "cx": 131.4,
+            "r": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "rail-plus:renfe-321",
+      "code": "renfe-321",
+      "class": "RENFE 321",
+      "name": "Diesellokomotive RENFE Serie 321",
+      "aliases": [
+        "321",
+        "Serie 321",
+        "2100"
+      ],
+      "kind": "LOCO",
+      "category": "UNIVERSAL",
+      "traction": "DIESEL",
+      "axleFormula": "Co'Co'",
+      "lengthMm": 18567,
+      "weightTonnes": 111.0,
+      "powerKw": 1250,
+      "vmaxKmh": 120,
+      "builtFrom": 1965,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:renfe"
+      ],
+      "wikidataId": "Q932466",
+      "src": "wp-dq103-renfe-321",
+      "appearance": {
+        "bodyStyle": "BOX",
+        "frontSlope": 0.04,
+        "windows": [
+          [
+            0.1,
+            0.18
+          ],
+          [
+            0.82,
+            0.9
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.163,
+            "diameterMm": 1100,
+            "driven": true
+          },
+          {
+            "pos": 0.24,
+            "diameterMm": 1100,
+            "driven": true
+          },
+          {
+            "pos": 0.317,
+            "diameterMm": 1100,
+            "driven": true
+          },
+          {
+            "pos": 0.683,
+            "diameterMm": 1100,
+            "driven": true
+          },
+          {
+            "pos": 0.76,
+            "diameterMm": 1100,
+            "driven": true
+          },
+          {
+            "pos": 0.837,
+            "diameterMm": 1100,
+            "driven": true
+          }
+        ],
+        "heightMm": 4200,
+        "widthMm": 2950,
+        "bogies": [
+          [
+            0.13,
+            0.35
+          ],
+          [
+            0.65,
+            0.87
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#2d5a3b",
+        "roof": "#475569",
+        "chassis": "#292d32",
+        "label": "RENFE Grün/Gelb",
+        "stripe": "#eab308"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 18 43 L 22 22 L 178 22 L 182 43 Z",
+        "detailPaths": [
+          "M 26 27 L 38 27 L 38 33 L 26 33 Z",
+          "M 162 27 L 174 27 L 174 33 L 162 33 Z",
+          "M 18 43 L 182 43"
+        ],
+        "wheels": [
+          {
+            "cx": 46.1,
+            "r": 4.5
+          },
+          {
+            "cx": 58.4,
+            "r": 4.5
+          },
+          {
+            "cx": 70.7,
+            "r": 4.5
+          },
+          {
+            "cx": 129.3,
+            "r": 4.5
+          },
+          {
+            "cx": 141.6,
+            "r": 4.5
+          },
+          {
+            "cx": 153.9,
+            "r": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "rail-plus:sncf-dev-inox",
+      "code": "sncf-dev-inox",
+      "class": "DEV Inox (courte)",
+      "name": "Reisezugwagen SNCF DEV Inox (U50–U55)",
+      "aliases": [
+        "DEV Inox"
+      ],
+      "kind": "CAR",
+      "category": "PASSENGER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 23344,
+      "weightTonnes": 38.0,
+      "vmaxKmh": 140,
+      "builtFrom": 1952,
+      "eras": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "railwayRefs": [
+        "railway:sncf"
+      ],
+      "wikidataId": "Q1654209",
+      "src": "wp-dq103-sncf-dev-inox",
+      "appearance": {
+        "bodyStyle": "COACH",
+        "heightMm": 4050,
+        "widthMm": 2825,
+        "windows": [
+          [
+            0.08,
+            0.92
+          ]
+        ],
+        "bogies": [
+          [
+            0.09,
+            0.21
+          ],
+          [
+            0.79,
+            0.91
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.11,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.19,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.81,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.89,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#cbd5e1",
+        "roof": "#64748b",
+        "chassis": "#292d32",
+        "label": "SNCF Inox"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 8 43 L 10 21 L 190 21 L 192 43 Z",
+        "detailPaths": [
+          "M 18 26 L 182 26 L 182 34 L 18 34 Z",
+          "M 8 43 L 192 43"
+        ],
+        "wheels": [
+          {
+            "cx": 26,
+            "r": 3.4
+          },
+          {
+            "cx": 38,
+            "r": 3.4
+          },
+          {
+            "cx": 162,
+            "r": 3.4
+          },
+          {
+            "cx": 174,
+            "r": 3.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "rail-plus:fs-uic-z1",
+      "code": "fs-uic-z1",
+      "class": "FS UIC-Z1",
+      "name": "Reisezugwagen FS UIC-Z1",
+      "aliases": [
+        "UIC-Z1",
+        "UIC-Z"
+      ],
+      "kind": "CAR",
+      "category": "PASSENGER",
+      "traction": "NONE",
+      "axleFormula": "2'2'",
+      "lengthMm": 26400,
+      "weightTonnes": 42.6,
+      "vmaxKmh": 200,
+      "builtFrom": 1985,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:fs",
+        "railway:db-ag",
+        "railway:oebb",
+        "railway:sbb",
+        "railway:alex"
+      ],
+      "wikidataId": "Q54891024",
+      "src": "wp-dq103-fs-uic-z1",
+      "appearance": {
+        "bodyStyle": "COACH",
+        "heightMm": 4050,
+        "widthMm": 2825,
+        "windows": [
+          [
+            0.08,
+            0.92
+          ]
+        ],
+        "bogies": [
+          [
+            0.09,
+            0.21
+          ],
+          [
+            0.79,
+            0.91
+          ]
+        ],
+        "wheels": [
+          {
+            "pos": 0.11,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.19,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.81,
+            "diameterMm": 920
+          },
+          {
+            "pos": 0.89,
+            "diameterMm": 920
+          }
+        ]
+      },
+      "livery": {
+        "body": "#e2e8f0",
+        "roof": "#64748b",
+        "chassis": "#292d32",
+        "label": "FS UIC-Z1",
+        "secondary": "#1b7a58",
+        "stripe": "#1e4a7a"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 8 43 L 10 21 L 190 21 L 192 43 Z",
+        "detailPaths": [
+          "M 18 26 L 182 26 L 182 34 L 18 34 Z",
+          "M 8 43 L 192 43"
+        ],
+        "wheels": [
+          {
+            "cx": 26,
+            "r": 3.4
+          },
+          {
+            "cx": 38,
+            "r": 3.4
+          },
+          {
+            "cx": 162,
+            "r": 3.4
+          },
+          {
+            "cx": 174,
+            "r": 3.4
+          }
+        ]
+      }
     }
   ],
   "note": "Die Darstellungen sind schematisch. Radmaße, Positionen, Proportionen und Grundfarben in appearance, silhouette und livery sind teilweise aus verwandten Bauarten abgeleitet. Technische Maße nur anhand der jeweiligen Vorbildquelle verwenden."

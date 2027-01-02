@@ -95,7 +95,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | traction | 18580 | 18383 | 197 |
 | powered | 18464 | 7932 | 10532 |
 | decoder | 18518 | 16866 | 1652 |
-| functions | 9838 | 6308 | 3530 |
+| functions | 9838 | 6463 | 3375 |
 | setLengthMm | 2171 | 2171 | 0 |
 
 ### Fehlend / anwendbar nach Artikelgruppe
@@ -110,12 +110,12 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | traction | 156/16044 | 38/1009 | 3/1251 | – | – | 0/25 | – | 0/251 |
 | powered | 8921/16044 | 587/983 | 902/1149 | – | – | 3/37 | – | 119/251 |
 | decoder | 1370/16019 | 191/983 | 64/720 | 1/437 | 0/9 | 10/50 | 0/12 | 16/288 |
-| functions | 2953/8581 | 117/351 | 135/307 | 231/349 | 7/9 | 19/35 | 5/12 | 63/194 |
+| functions | 2803/8581 | 113/351 | 134/307 | 231/349 | 7/9 | 19/35 | 5/12 | 63/194 |
 | setLengthMm | – | – | – | 0/83 | 0/91 | 0/13 | 0/1984 | – |
 
 ## Digitalfunktionen
 
-125738 Funktionsbelegungen, davon 26975 mit OTHER und 1861 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
+126486 Funktionsbelegungen, davon 27015 mit OTHER und 1861 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
 
 | Offene Beschriftung | Anzahl |
 | --- | --- |
@@ -464,6 +464,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Entwässern ein/aus (F1 aktiv) | 16 |
 | Fahrsound ein/aus | 16 |
 | Fehlstart | 16 |
+| Geräusch – Wasserpumpe | 16 |
 | Güterzug (F1 aktiv, in Fahrt) | 16 |
 | Leerlauf | 16 |
 | Lüftungsgitter öffnen/schließen | 16 |
@@ -694,6 +695,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Zugebeleuchtung: Lok schiebt Train Lighting: Engine pushing Éclairage des trains: la locomotive | 8 |
 | Zusatzbremse Additional brake | 8 |
 | Zwangsbremsung (nur mit F1)* | 8 |
+| Zylinder ausblasen mit Geräusch und Dampf (F1, Taste halten) | 8 |
 | Zylinder wärmen | 8 |
 | = Kohlen schaufeln | 7 |
 | = Wasserpumpe | 7 |
@@ -711,6 +713,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Entwässern (Nur wenn F1 aktiv ist) | 7 |
 | Fahrtenschreiber | 7 |
 | Geräusch – Dieselmotor und Bremse | 7 |
+| Geräusch – Pressluft | 7 |
 | Geräusch: Rangierpfiff kurz | 7 |
 | Geräusch: Schmierpumpe | 7 |
 | Gruß vom Lokführer: 3 x Lichthupe f14 SUSI | 7 |
@@ -791,8 +794,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Generator | 6 |
 | Gepäckabteil öffnen/schließen | 6 |
 | Geräusch – Dampf-Triebwerk | 6 |
-| Geräusch – Pressluft | 6 |
-| Geräusch – Wasserpumpe | 6 |
 | Geräusch: Bahnübergang | 6 |
 | Geräusch: Generator | 6 |
 | Geräusch: Gestänge abklopfen | 6 |
@@ -992,6 +993,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Gegendruckbremse bei konstanter Fahrt oder Verzögerung | 4 |
 | Geräusch – Generator | 4 |
 | Geräusch – Lichtmaschine | 4 |
+| Geräusch – Musik | 4 |
 | Geräusch – Schieberkasten | 4 |
 | Geräusch: Ansage Sifa | 4 |
 | Geräusch: Druckluft | 4 |
@@ -1110,6 +1112,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Anfahrpfiff Pfiff kurz | 3 |
 | Aufbau wenden | 3 |
 | Batterie laden | 3 |
+| Beleuchtung Weihnachtsbaum | 3 |
 | Blinklicht (falls vorhanden) | 3 |
 | Bremse Bremsen-Quietschen | 3 |
 | Dampfströmen Fahrt | 3 |
@@ -1349,9 +1352,14 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Gegendruckbremse | 2 |
 | Generator ein/aus | 2 |
 | Geräusch – Bremsleitung füllen | 2 |
+| Geräusch – Elektroschweißen | 2 |
+| Geräusch – Hämmern | 2 |
 | Geräusch – Kohle fassen | 2 |
+| Geräusch – Metallsäge | 2 |
 | Geräusch – Rangierpfiff kurz | 2 |
+| Geräusch – Schleifbock | 2 |
 | Geräusch – Umrichter | 2 |
+| Geräusch – Winkelschleifer | 2 |
 | Geräusch Schritte | 2 |
 | Geräusch: Ansage + Türen schließen | 2 |
 | Geräusch: Bahnhofsansagen, Abfolge | 2 |
@@ -1685,7 +1693,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Baggergeräusch | 1 |
 | Batteriehauptschalter | 1 |
 | Baustellengeräusch | 1 |
-| Beleuchtung Weihnachtsbaum | 1 |
 | Beleuchtung: Führerstand | 1 |
 | Benzinpumpe Fuel Pump Pompe à carburant Benzinpumpa | 1 |
 | Benzinpumpe Fuel pump Pompe à carburant Pompa paliwa | 1 |
@@ -1756,6 +1763,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Gasturbine (F1, während der Fahrt) | 1 |
 | Gasturbine (Ton) | 1 |
 | Gefangenenchor von Nabucco | 1 |
+| Geräusch – Anlasser (nur mit F5) | 1 |
 | Geräusch – Bahnhofansage | 1 |
 | Geräusch – Bahnhofsansage CH | 1 |
 | Geräusch – Bahnhofsansagen, Abfolge (RhB) Chur - Scoul | 1 |
@@ -1764,17 +1772,15 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Geräusch – Bremsenquietschen ein/aus | 1 |
 | Geräusch – Bremsventil | 1 |
 | Geräusch – Dampftriebwerk | 1 |
-| Geräusch – Elektroschweißen | 1 |
 | Geräusch – Entfroster | 1 |
 | Geräusch – Feststellbremse | 1 |
 | Geräusch – Glocke (schweizer Bahnübergang) | 1 |
-| Geräusch – Hämmern | 1 |
 | Geräusch – Hilfsbläser | 1 |
+| Geräusch – Hilfsdiesel (nur mit F5) | 1 |
 | Geräusch – Kipprost | 1 |
 | Geräusch – Laderaumtür auf/zu | 1 |
 | Geräusch – Lichtmaschine + Spitzensignal | 1 |
 | Geräusch – Luft ablassen | 1 |
-| Geräusch – Metallsäge | 1 |
 | Geräusch – Nationalhymnen | 1 |
 | Geräusch – Ölbrenner | 1 |
 | Geräusch – Ölpumpe | 1 |
@@ -1782,16 +1788,22 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Geräusch – Porsche Motor | 1 |
 | Geräusch – Porsche-Hupe | 1 |
 | Geräusch – Porsche-Motor | 1 |
+| Geräusch – Pressluft 1 (nur mit F5) | 1 |
+| Geräusch – Pressluft 2 (nur mit F5) | 1 |
 | Geräusch – Rauchkammertüre öffnen / schließen | 1 |
 | Geräusch – Saugluftbremse | 1 |
 | Geräusch – Schaffner Pfiff | 1 |
 | Geräusch – Schaltschütz | 1 |
-| Geräusch – Schleifbock | 1 |
+| Geräusch – Torf schaufeln | 1 |
 | Geräusch – Türe (Führerstand) auf/zu | 1 |
+| Geräusch – Türen auf/zu (nur im Stand, sperrt Anfahrt) | 1 |
+| Geräusch – Türen öffnen/schließen | 1 |
+| Geräusch – Türen schlagen (nur mit F1) | 1 |
+| Geräusch – Türen zuschlagen (nur mit F5) | 1 |
 | Geräusch – Ventilator | 1 |
 | Geräusch – Wasser fassen | 1 |
 | Geräusch – Wasserstandsanzeige spülen | 1 |
-| Geräusch – Winkelschleifer | 1 |
+| Geräusch – Weihnachtsmusik | 1 |
 | Geräusch – Zusatzbremse | 1 |
 | Geräusch für die Fahrtichtungsumschaltung | 1 |
 | Geräusch Motorinnenraum ein/aus | 1 |

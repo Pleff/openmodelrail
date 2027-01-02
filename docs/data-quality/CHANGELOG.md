@@ -1,5 +1,9 @@
 # Fortschritt
 
+## [DQ-98](DQ-98.md) · 02.01.2027
+
+155 Märklin-Artikel in H0 und Spur 1 erhielten erstmals Funktionstasten mit 748 Zuordnungen. Für 163 Artikel ohne Belegung und 80 Artikel mit offenen Detailfragen sind Gründe und Quellen dokumentiert.
+
 ## [DQ-97](DQ-97.md) · 02.01.2027
 
 PIKO erhielt 208 neue Funktionstabellen mit 5.452 Tasten und sieben Anleitungslinks. In 73 vorhandenen Tabellen wurden 94 Tasten ergänzt, zehn Fehlzuordnungen entfernt sowie Beschriftungen und Rollen korrigiert. 526 PIKO-Artikel ohne Belegung sind mit Gründen dokumentiert.

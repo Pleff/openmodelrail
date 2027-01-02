@@ -6979,7 +6979,7 @@ test("DQ-91: dependencies in parentheses are not additional table columns", () =
   assert.equal(embeddedFunctionColumn("Licht (nur mit F1 und bei Fahrt"), true);
 });
 
-test("DQ-90–97: preserve variants, conditions, omitted keys and documented conflicts", () => {
+test("DQ-90–98: preserve variants, conditions, omitted keys and documented conflicts", () => {
   const catalogs = new Map<string, Map<string, any>>();
   const article = (id: string) => {
     const cid = id.split(":")[0];
@@ -7080,6 +7080,21 @@ test("DQ-90–97: preserve variants, conditions, omitted keys and documented con
   assert.match(fn("g-piko:37471", 4).label, /nur mit F1/);
   assert.equal(fn("tt-piko:47133", 8).role, "RUNNING_GEAR_LIGHT");
   assert.match(fn("tt-piko:47212", 20).label, /mit F1/);
+  assert.equal(fn("1-maerklin:55804", 3).role, "HORN");
+  assert.equal(fn("1-maerklin:55804", 6).role, "HEADLIGHT");
+  assert.match(fn("1-maerklin:55381", 10).label, /F1.*halten/);
+  assert.equal(fn("1-maerklin:55901", 2).role, "SOUND_MASTER");
+  assert.equal(fn("1-maerklin:55901", 8), undefined);
+  assert.deepEqual(numbers("h0-maerklin:37184"), [3, 4]);
+  assert.equal(fn("h0-maerklin:37184", 4).role, "BELL");
+  assert.deepEqual(numbers("h0-maerklin:37654"), [4]);
+  assert.equal(fn("h0-maerklin:37696", 15), undefined);
+  assert.match(fn("h0-maerklin:37696", 6).label, /mit F0/);
+  assert.deepEqual(numbers("h0-maerklin:39864"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.match(fn("h0-maerklin:49964", 13).label, /nur mit F5/);
+  for (const id of ["h0-maerklin:36820", "h0-maerklin:37644"]) {
+    assert.equal(digital(id).functions?.length ?? 0, 0);
+  }
 });
 
 test("Fleischmann piccolo: two turnouts joined at the branch give the manufacturer's 33.6 mm track spacing", () => {

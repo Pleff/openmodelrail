@@ -94,6 +94,7 @@ const STAKE_CAR_RE =
 const NO_STAKE_FLAT_RE =
   /autotransport|tieflade|schwerlast|taschenwagen|kranwagen|container|behälter|wechselbrücke|offs|laae|sdgg|sggm/i;
 const PRESSURE_GAS_TANK_RE = /\b(?:zags|zacns|zagkks|druckgas)\b/i;
+const GAS_TANK_WAGON_RE = /\bgaskesselwagen\b/i;
 
 function parseRgb(hex: string): [number, number, number] | null {
   if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return null;
@@ -374,7 +375,7 @@ function inferLiveryFromMetadata(
     if (/preuß|k[.-]?p[.-]?e[.-]?v|kpev|oliv/.test(t)) {
       return { body: "#4b5539", secondary: "#1f2226", roof: "#1c1f24", chassis: "#8d2420", wheels: "#9f2822", label: "Preußisch Oliv/Rot" };
     }
-    if (/fotolack|grau/.test(t)) {
+    if (/fotolack|fotoanstrich|grau/.test(t)) {
       return { body: "#7f848a", roof: "#5f646a", chassis: "#3b3f45", wheels: "#555a60", label: "Fotolack Grau" };
     }
     return null;
@@ -398,6 +399,9 @@ function inferLiveryFromMetadata(
   }
   if (/\b(?:tgv|inoui|eurostar)\b/.test(t) && !/orange/.test(t)) {
     return { body: "#d9dde2", secondary: "#2a3548", roof: "#7e848b", chassis: "#2e333a", wheels: "#2e333a", stripe: "#c41e3a", label: "TGV / Eurostar Silber" };
+  }
+  if (/\bxmpr\b/.test(t)) {
+    return { body: "#e8ecef", secondary: "#1b7a58", roof: "#787e85", chassis: "#2e3339", wheels: "#2e3339", stripe: "#1e4a7a", label: "FS XMPR" };
   }
 
   if (/verkehrsrot/.test(t)) {
@@ -855,10 +859,12 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
     freightSubtype === "FLAT" &&
     STAKE_CAR_RE.test(combinedText) &&
     !NO_STAKE_FLAT_RE.test(combinedText);
+  const effectiveEras = new Set((unit?.eras ?? article?.eras ?? proto?.eras ?? []).map((e) => e.toUpperCase()));
+  const hasModernEra = effectiveEras.has("IV") || effectiveEras.has("V") || effectiveEras.has("VI");
   const isPressureGasTank =
     appearance.bodyStyle === "FREIGHT" &&
     freightSubtype === "TANK" &&
-    PRESSURE_GAS_TANK_RE.test(combinedText);
+    (PRESSURE_GAS_TANK_RE.test(combinedText) || (GAS_TANK_WAGON_RE.test(combinedText) && hasModernEra));
   const isDoubleDeckCar =
     (appearance.bodyStyle === "COACH" || appearance.bodyStyle === "STREAMLINED") &&
     DOUBLE_DECK_RE.test(combinedText);
@@ -908,6 +914,27 @@ export function resolveVehicleVisual(input: ResolveVisualInput): ResolvedVehicle
       !/grün/i.test(name)
     ) {
       adaptedProtoLivery = category === "DINING" ? DEFAULT_LIVERIES.DINING : DEFAULT_LIVERIES.SLEEPING;
+    } else if (
+      rgb &&
+      rgb[1] > rgb[0] + 10 &&
+      isCar &&
+      (COACH_CATEGORIES.has(category) || proto?.category === "PASSENGER" || proto?.category === "CONTROL_TRAILER") &&
+      railway.toLowerCase().includes("railway:db-ag") &&
+      (modelEras.has("V") || modelEras.has("VI")) &&
+      !modelEras.has("I") &&
+      !modelEras.has("II") &&
+      !modelEras.has("III") &&
+      !modelEras.has("IV") &&
+      !/grün|historisch|museum|nostalgie|mint|interregio|s-bahn|city-?bahn|alex|trilex|oberelbe|vvo/i.test(name)
+    ) {
+      adaptedProtoLivery = {
+        body: "#bf1e24",
+        roof: "#7a8086",
+        chassis: "#363b42",
+        wheels: "#363b42",
+        stripe: "#f0f2f4",
+        label: "DB Verkehrsrot (Ep. V/VI)",
+      };
     }
   }
 

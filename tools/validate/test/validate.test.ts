@@ -7109,3 +7109,105 @@ test("Fleischmann piccolo: two turnouts joined at the branch give the manufactur
     }
   }
 });
+
+test("DQ-99: passenger/railcar/freightmix classification fixes and zero powered traction contradictions", () => {
+  const vehDir = path.join(REPO_ROOT, "data", "vehicles");
+  const protoDir = path.join(REPO_ROOT, "data", "prototypes");
+  const protos = new Map<string, any>();
+  for (const file of fs.readdirSync(protoDir).filter((f) => f.endsWith(".omrail.json"))) {
+    for (const p of JSON.parse(fs.readFileSync(path.join(protoDir, file), "utf8")).prototypes ?? []) {
+      protos.set(p.id, p);
+    }
+  }
+  const byId = new Map<string, any>();
+  let trContra = 0;
+  for (const file of fs.readdirSync(vehDir).filter((f) => f.endsWith(".omrail.json"))) {
+    const doc = JSON.parse(fs.readFileSync(path.join(vehDir, file), "utf8"));
+    for (const art of doc.articles) {
+      byId.set(art.id, art);
+      for (const u of art.units ?? []) {
+        const p = protos.get(u.prototypeRef ?? art.prototypeRef);
+        if (
+          p?.traction &&
+          p.traction !== "NONE" &&
+          u.traction &&
+          u.traction !== "NONE" &&
+          u.traction !== p.traction
+        ) {
+          trContra++;
+        }
+      }
+    }
+  }
+  assert.equal(trContra, 0, `expected 0 powered traction contradictions, got ${trContra}`);
+
+  assert.equal(byId.get("h0-brawa:46654")?.units[0].category, "PASSENGER");
+  assert.equal(byId.get("h0-brawa-ac:45417")?.units[0].category, "PASSENGER");
+  assert.equal(byId.get("1-km1:205301")?.units[0].category, "PASSENGER");
+  assert.equal(byId.get("g-piko:37630")?.units[0].category, "PASSENGER");
+  assert.equal(byId.get("h0-rivarossi:HR4321")?.units[0].category, "SLEEPING");
+  assert.equal(byId.get("h0-brawa:44560")?.units[0].traction, "ELECTRIC");
+  assert.equal(byId.get("n-brawa:64528")?.units[0].traction, "ELECTRIC");
+  assert.equal(byId.get("tt-tillig:04868")?.units[0].traction, "HYBRID");
+  assert.equal(byId.get("h0m-bemo:1267211")?.units[0].traction, "DIESEL");
+  assert.equal(byId.get("h0-sudexpress:S140423")?.units[0].traction, "DIESEL");
+  assert.equal(byId.get("g-esu:30130")?.units[0].kind, "RAILCAR");
+  assert.equal(byId.get("g-esu:30130")?.units[0].traction, "ELECTRIC");
+  assert.equal(byId.get("h0-jouef-ac:HJ2358ACS")?.units[0].kind, "RAILCAR");
+  assert.equal(byId.get("h0-jouef-ac:HJ2358ACS")?.units[0].traction, "ELECTRIC");
+  assert.equal(byId.get("g-piko:37865")?.units[0].category, "TANK");
+  assert.equal(byId.get("g-piko:37017")?.units[0].category, "BOX");
+  assert.equal(byId.get("g-piko:37611")?.units[0].category, "MAINTENANCE");
+});
+
+test("DQ-100: Wave 3 PDF enrichment baselines, subtitle enrichment, and spot checks", () => {
+  const vehDir = path.join(REPO_ROOT, "data", "vehicles");
+  const GEN_RE = /^(?:diesellokomotive|elektrolokomotive|dampflokomotive|schnellzugwagen|personenzugwagen|güterwagen|reisezugwagen|triebwagen|triebzug|tenderlokomotive|rangierlokomotive|schlepptenderlokomotive|eilzugwagen|nahverkehrswagen|speisewagen|schlafwagen|gepäckwagen|kesselwagen|flachwagen|rungenwagen|selbstentladewagen|schiebewandwagen|gedeckter\s+güterwagen|offener\s+güterwagen)\.?$/i;
+  const byId = new Map<string, any>();
+  let coupler = 0;
+  let minRadiusMm = 0;
+  let railwayRefs = 0;
+  let tractionTires = 0;
+  let weightGrams = 0;
+  let runningNumber = 0;
+  let genUnlinked = 0;
+
+  for (const file of fs.readdirSync(vehDir).filter((f) => f.endsWith(".omrail.json"))) {
+    const doc = JSON.parse(fs.readFileSync(path.join(vehDir, file), "utf8"));
+    const defCpl = Boolean(doc.defaults?.coupler);
+    for (const art of doc.articles) {
+      byId.set(art.id, art);
+      const units = art.units ?? [];
+      if (GEN_RE.test((art.name ?? "").trim()) && units.every((u: any) => !u.prototypeRef)) {
+        genUnlinked++;
+      }
+      for (const u of units) {
+        if (defCpl || art.coupler || u.coupler) coupler++;
+        if (u.minRadiusMm !== undefined) minRadiusMm++;
+        if (u.railwayRefs?.length || art.railwayRefs?.length) railwayRefs++;
+        if (u.physics?.tractionTires !== undefined) tractionTires++;
+        if (u.physics?.weightGrams !== undefined) weightGrams++;
+        if (u.runningNumber) runningNumber++;
+      }
+    }
+  }
+
+  assert.ok(coupler >= 32800, `expected >= 32800 coupler units, got ${coupler}`);
+  assert.ok(minRadiusMm >= 16000, `expected >= 16000 minRadiusMm units, got ${minRadiusMm}`);
+  assert.ok(railwayRefs >= 36500, `expected >= 36500 railwayRefs units, got ${railwayRefs}`);
+  assert.ok(tractionTires >= 7800, `expected >= 7800 tractionTires units, got ${tractionTires}`);
+  assert.ok(weightGrams >= 2450, `expected >= 2450 weightGrams units, got ${weightGrams}`);
+  assert.ok(runningNumber >= 8750, `expected >= 8750 runningNumber units, got ${runningNumber}`);
+  assert.ok(genUnlinked <= 330, `expected <= 330 generic unlinked titles, got ${genUnlinked}`);
+
+  assert.equal(byId.get("n-minitrix:12402")?.name, "Diesellokomotive V 200.0");
+  assert.deepEqual(byId.get("n-minitrix:12402")?.units[0].railwayRefs, ["railway:db"]);
+  assert.equal(byId.get("n-minitrix:12402")?.units[0].physics?.tractionTires, 2);
+  assert.equal(byId.get("1-maerklin:55224")?.units[0].minRadiusMm, 1020);
+  assert.equal(byId.get("1-maerklin:55224")?.units[0].runningNumber, "194 111-1");
+  assert.equal(byId.get("h0-jaegerndorfer:20512")?.units[0].minRadiusMm, 358);
+  assert.equal(byId.get("h0-jaegerndorfer:20512")?.units[0].physics?.tractionTires, 2);
+  assert.equal(byId.get("1-km1:115058")?.units[0].physics?.weightGrams, 5600);
+  assert.equal(byId.get("h0-roco:64612")?.units[0].runningNumber, undefined);
+  assert.equal(byId.get("h0-roco:64613")?.units[0].runningNumber, undefined);
+});

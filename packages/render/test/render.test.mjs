@@ -213,3 +213,46 @@ test("renders battery/hybrid locos as locos, dining/sleeping colors, and Schwenk
   });
   assert.equal(tadgs.freightSubtype, "HOPPER");
 });
+
+test("DQ-VISUAL-07: DB AG Era V/VI coaches, FS XMPR, steam Fotoanstrich, and Era II gas tank guard", () => {
+  const dbmu = readJson("data/prototypes/passenger-cars.omrail.json").prototypes.find((p) => p.id === "passenger-cars:dbmu-1974");
+  assert.ok(dbmu, "expected passenger-cars:dbmu-1974");
+  const dbuza = resolveVehicleVisual({
+    prototype: dbmu,
+    unit: { kind: "CAR", category: "PASSENGER", eras: ["V", "VI"], railwayRefs: ["railway:db-ag"] },
+    article: { name: "2-tlg. Set 2: Doppelstockwagen, DB AG" },
+    scale: "TT", scaleRatio: 120, gaugeMm: 12,
+  });
+  assert.equal(dbuza.livery.body, "#bf1e24");
+  assert.equal(dbuza.livery.label, "DB Verkehrsrot (Ep. V/VI)");
+
+  const xmpr = resolveVehicleVisual({
+    unit: { kind: "LOCO", traction: "ELECTRIC", eras: ["V"], railwayRefs: ["railway:fs"] },
+    article: { name: 'FS, electric locomotive class E.652 019, "XMPR 2" livery' },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(xmpr.livery.body, "#e8ecef");
+  assert.equal(xmpr.livery.label, "FS XMPR");
+
+  const foto = resolveVehicleVisual({
+    unit: { kind: "LOCO", traction: "STEAM", eras: ["I"] },
+    article: { name: "Dampflokomotive Typ U Lok 3 der NÖLB Fotoanstrich Ep.I" },
+    scale: "H0e", scaleRatio: 87, gaugeMm: 9,
+  });
+  assert.equal(foto.livery.body, "#7f848a");
+  assert.equal(foto.livery.label, "Fotolack Grau");
+
+  const gasEra2 = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "TANK", eras: ["II"], railwayRefs: ["railway:drg"], lengthMm: 290 },
+    article: { name: "Gaskesselwagen." },
+    scale: "1", scaleRatio: 32, gaugeMm: 45,
+  });
+  assert.equal(gasEra2.isPressureGasTank, false);
+
+  const gasEra5 = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "TANK", eras: ["V"], railwayRefs: ["railway:db-ag"], lengthMm: 180 },
+    article: { name: "Gaskesselwagen DB AG" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(gasEra5.isPressureGasTank, true);
+});

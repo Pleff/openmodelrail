@@ -1781,3 +1781,63 @@ test("DQ-VISUAL-06: battery/hybrid/untyped locos never render as freight boxcars
   assert.ok((tgvVisual.appearance.pantographs?.length ?? 0) >= 1);
   assert.equal(tgvVisual.livery.label, "TGV / Eurostar Silber");
 });
+
+test("DQ-VISUAL-07: DB AG Era V/VI coaches, FS XMPR, steam Fotoanstrich, and Era II gas tank guard", () => {
+  const prototypes = new Map(catalogs("prototypes").flatMap((c) => c.prototypes).map((p) => [p.id, p]));
+  const vehById = (cid: string, aid: string) => {
+    const cat = catalogs("vehicles").find((c) => c.id === cid);
+    const art = cat.articles.find((a: { id: string }) => a.id === aid);
+    return { cat, art };
+  };
+
+  // 1. tt-roco:6280072 (DBuza, DB AG Era V/VI on green DR prototype) -> Verkehrsrot
+  const { cat: ttr, art: a6280072 } = vehById("tt-roco", "tt-roco:6280072");
+  const dbuzaProto = prototypes.get(a6280072.units[0].prototypeRef);
+  const dbuzaVisual = resolveVehicleVisual({
+    prototype: dbuzaProto, unit: a6280072.units[0], article: a6280072,
+    scale: ttr.scale, scaleRatio: ttr.scaleRatio, gaugeMm: ttr.gaugeMm,
+  });
+  assert.equal(dbuzaVisual.livery.body, "#bf1e24");
+  assert.equal(dbuzaVisual.livery.label, "DB Verkehrsrot (Ep. V/VI)");
+  assert.doesNotMatch(renderVehicleElevationSvg(dbuzaVisual), /NaN|undefined|Infinity/);
+  assert.ok(buildVehicleMesh(dbuzaVisual).mesh.pos.every((n) => Number.isFinite(n)));
+
+  // 2. h0-rivarossi:HR2713 (FS E.652 019 XMPR 2) -> FS XMPR
+  const { cat: riv, art: hr2713 } = vehById("h0-rivarossi", "h0-rivarossi:HR2713");
+  const e652Proto = prototypes.get(hr2713.units[0].prototypeRef);
+  const xmprVisual = resolveVehicleVisual({
+    prototype: e652Proto, unit: hr2713.units[0], article: hr2713,
+    scale: riv.scale, scaleRatio: riv.scaleRatio, gaugeMm: riv.gaugeMm,
+  });
+  assert.equal(xmprVisual.livery.body, "#e8ecef");
+  assert.equal(xmprVisual.livery.label, "FS XMPR");
+  assert.ok(buildVehicleMesh(xmprVisual).mesh.pos.every((n) => Number.isFinite(n)));
+
+  // 3. h0e-liliput:L141474 (Typ U Fotoanstrich) -> Fotolack Grau
+  const { cat: lil, art: l141474 } = vehById("h0e-liliput", "h0e-liliput:L141474");
+  const fotoVisual = resolveVehicleVisual({
+    unit: l141474.units[0], article: l141474,
+    scale: lil.scale, scaleRatio: lil.scaleRatio, gaugeMm: lil.gaugeMm,
+  });
+  assert.equal(fotoVisual.livery.body, "#7f848a");
+  assert.equal(fotoVisual.livery.label, "Fotolack Grau");
+  assert.ok(buildVehicleMesh(fotoVisual).mesh.pos.every((n) => Number.isFinite(n)));
+
+  // 4. 1-maerklin:58073 (Era II Gaskesselwagen) -> no modern orange stripe; Era V -> stripe
+  const { cat: m1, art: a58073 } = vehById("1-maerklin", "1-maerklin:58073");
+  const gasEra2 = resolveVehicleVisual({
+    unit: a58073.units[0], article: a58073,
+    scale: m1.scale, scaleRatio: m1.scaleRatio, gaugeMm: m1.gaugeMm,
+  });
+  assert.equal(gasEra2.isPressureGasTank, false);
+  assert.ok(!renderVehicleElevationSvg(gasEra2).includes('data-part="gas-stripe"'));
+  assert.ok(buildVehicleMesh(gasEra2).mesh.pos.every((n) => Number.isFinite(n)));
+
+  const gasEra5 = resolveVehicleVisual({
+    unit: { kind: "CAR", category: "TANK", eras: ["V"], railwayRefs: ["railway:db-ag"], lengthMm: 180 },
+    article: { name: "Gaskesselwagen DB AG" },
+    scale: "H0", scaleRatio: 87, gaugeMm: 16.5,
+  });
+  assert.equal(gasEra5.isPressureGasTank, true);
+  assert.ok(renderVehicleElevationSvg(gasEra5).includes('data-part="gas-stripe"'));
+});

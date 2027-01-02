@@ -55769,7 +55769,7 @@
       "units": [
         {
           "kind": "RAILCAR",
-          "traction": "ELECTRIC",
+          "traction": "BATTERY",
           "railwayRefs": [
             "railway:db"
           ],
@@ -55805,7 +55805,7 @@
       "units": [
         {
           "kind": "RAILCAR",
-          "traction": "ELECTRIC",
+          "traction": "BATTERY",
           "railwayRefs": [
             "railway:db"
           ],
@@ -56384,7 +56384,7 @@
       "units": [
         {
           "kind": "RAILCAR",
-          "traction": "ELECTRIC",
+          "traction": "BATTERY",
           "railwayRefs": [
             "railway:db"
           ],
@@ -56420,7 +56420,7 @@
       "units": [
         {
           "kind": "RAILCAR",
-          "traction": "ELECTRIC",
+          "traction": "BATTERY",
           "railwayRefs": [
             "railway:db"
           ],
@@ -56456,7 +56456,7 @@
       "units": [
         {
           "kind": "RAILCAR",
-          "traction": "ELECTRIC",
+          "traction": "BATTERY",
           "railwayRefs": [
             "railway:db"
           ],
@@ -56624,7 +56624,7 @@
       "units": [
         {
           "kind": "RAILCAR",
-          "traction": "ELECTRIC",
+          "traction": "BATTERY",
           "railwayRefs": [
             "railway:db"
           ],
@@ -59312,6 +59312,9 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "NEM 651"
+          },
+          "physics": {
+            "tractionTires": 2
           }
         },
         {
@@ -59333,6 +59336,9 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "NEM 651"
+          },
+          "physics": {
+            "tractionTires": 2
           }
         },
         {
@@ -59354,6 +59360,9 @@
           "digital": {
             "decoder": "PREPARED",
             "interface": "NEM 651"
+          },
+          "physics": {
+            "tractionTires": 2
           }
         }
       ],
@@ -60041,7 +60050,8 @@
           "lengthMm": 165,
           "lighting": {
             "technology": "LED"
-          }
+          },
+          "minRadiusMm": 192
         },
         {
           "kind": "RAILCAR",
@@ -60055,7 +60065,8 @@
           "lengthMm": 165,
           "lighting": {
             "technology": "LED"
-          }
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -60790,7 +60801,8 @@
           "lengthMm": 165,
           "lighting": {
             "technology": "LED"
-          }
+          },
+          "minRadiusMm": 192
         },
         {
           "kind": "RAILCAR",
@@ -60804,7 +60816,8 @@
           "lengthMm": 165,
           "lighting": {
             "technology": "LED"
-          }
+          },
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2024",
@@ -86223,7 +86236,8 @@
           "eras": [
             "II"
           ],
-          "prototypeRef": "passenger-cars:c4-pr-04"
+          "prototypeRef": "passenger-cars:c4-pr-04",
+          "minRadiusMm": 192
         },
         {
           "name": "BC4 pr04 mit Bremserhaus",
@@ -86235,7 +86249,8 @@
           "eras": [
             "II"
           ],
-          "prototypeRef": "passenger-cars:bc4-pr-04"
+          "prototypeRef": "passenger-cars:bc4-pr-04",
+          "minRadiusMm": 192
         },
         {
           "name": "C4 pr04",
@@ -86247,7 +86262,8 @@
           "eras": [
             "II"
           ],
-          "prototypeRef": "passenger-cars:c4-pr-04"
+          "prototypeRef": "passenger-cars:c4-pr-04",
+          "minRadiusMm": 192
         }
       ],
       "src": "fleischmann-neuheiten-2020",
@@ -102718,6 +102734,9 @@
             "technology": "LED",
             "rearLights": "GENERIC",
             "directional": true
+          },
+          "physics": {
+            "tractionTires": 2
           }
         }
       ]
@@ -104099,7 +104118,10 @@
               }
             ]
           },
-          "prototypeRef": "de-rail:br-140"
+          "prototypeRef": "de-rail:br-140",
+          "physics": {
+            "tractionTires": 2
+          }
         }
       ]
     },

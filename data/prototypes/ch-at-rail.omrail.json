@@ -884,6 +884,12 @@
       "url": "https://de.wikipedia.org/w/index.php?title=%C3%96BB_1040&oldid=265924536",
       "type": "OTHER",
       "kind": "DATABASE"
+    },
+    "wp-dq118-rh-5047": {
+      "title": "Wikipedia (de): ÖBB 5047 (oldid 273517615)",
+      "url": "https://de.wikipedia.org/w/index.php?title=%C3%96BB_5047&oldid=273517615",
+      "type": "OTHER",
+      "kind": "DATABASE"
     }
   },
   "prototypes": [
@@ -912,7 +918,8 @@
       ],
       "railwayRefs": [
         "railway:sbb",
-        "railway:sbb-cargo"
+        "railway:sbb-cargo",
+        "railway:bls"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -19846,6 +19853,111 @@
       "vmaxKmh": 90,
       "powerKw": 2360,
       "weightTonnes": 80.2
+    },
+    {
+      "id": "ch-at-rail:rh-5047",
+      "code": "rh-5047",
+      "class": "ÖBB 5047",
+      "name": "Dieseltriebwagen ÖBB Reihe 5047",
+      "aliases": [
+        "Rh 5047",
+        "Reihe 5047",
+        "5047"
+      ],
+      "kind": "RAILCAR",
+      "traction": "DIESEL",
+      "lengthMm": 25420,
+      "weightTonnes": 43.7,
+      "powerKw": 419,
+      "vmaxKmh": 120,
+      "builtFrom": 1987,
+      "builtTo": 1995,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:oebb"
+      ],
+      "wikidataId": "Q293704",
+      "src": "wp-dq118-rh-5047",
+      "appearance": {
+        "bodyStyle": "RAILBUS",
+        "widthMm": 2840,
+        "heightMm": 3740,
+        "windows": [
+          [
+            0.1,
+            0.2
+          ],
+          [
+            0.25,
+            0.35
+          ],
+          [
+            0.4,
+            0.5
+          ],
+          [
+            0.55,
+            0.65
+          ],
+          [
+            0.7,
+            0.8
+          ]
+        ],
+        "bogies": [
+          [
+            0.12,
+            0.24
+          ],
+          [
+            0.76,
+            0.88
+          ]
+        ]
+      },
+      "axleFormula": "2'B'",
+      "livery": {
+        "body": "#1d4f82",
+        "secondary": "#e6d7b0",
+        "roof": "#7a8086",
+        "chassis": "#2c2f33",
+        "label": "ÖBB Ultramarinblau / Elfenbein"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 16 20 L 184 20 L 186 44 Z",
+        "detailPaths": [
+          "M 26 25 L 44 25 L 44 33 L 26 33 Z",
+          "M 52 25 L 72 25 L 72 33 L 52 33 Z",
+          "M 80 25 L 100 25 L 100 33 L 80 33 Z",
+          "M 108 25 L 128 25 L 128 33 L 108 33 Z",
+          "M 136 25 L 154 25 L 154 33 L 136 33 Z",
+          "M 162 25 L 174 25 L 174 33 L 162 33 Z",
+          "M 14 44 L 186 44"
+        ],
+        "wheels": [
+          {
+            "cx": 32,
+            "r": 3.5
+          },
+          {
+            "cx": 46,
+            "r": 3.5
+          },
+          {
+            "cx": 154,
+            "r": 3.5
+          },
+          {
+            "cx": 168,
+            "r": 3.5
+          }
+        ]
+      }
     }
   ]
 }

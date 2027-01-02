@@ -1752,6 +1752,12 @@
       "url": "https://de.wikipedia.org/w/index.php?title=SNCF_CC_14000&oldid=273266847",
       "type": "OTHER",
       "kind": "DATABASE"
+    },
+    "wd-dq118-renfe-141f": {
+      "title": "Wikidata: RENFE 141F-2201 to 141F-2417 (Q110750888)",
+      "url": "https://www.wikidata.org/wiki/Q110750888",
+      "type": "OTHER",
+      "kind": "DATABASE"
     }
   },
   "prototypes": [
@@ -2192,7 +2198,10 @@
         ]
       },
       "note": "Breite und Höhe nach Wikipedia (wp-siemens-vectron).",
-      "wikidataId": "Q1039633"
+      "wikidataId": "Q1039633",
+      "eras": [
+        "VI"
+      ]
     },
     {
       "id": "rail-plus:br-249",
@@ -5591,7 +5600,8 @@
         "railway:rch",
         "railway:mav-start",
         "railway:railion",
-        "railway:sz"
+        "railway:sz",
+        "railway:mwb"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -11306,7 +11316,8 @@
       "eras": [
         "IV",
         "V",
-        "VI"
+        "VI",
+        "III"
       ],
       "railwayRefs": [
         "railway:sncf"
@@ -37697,7 +37708,8 @@
         "VI"
       ],
       "railwayRefs": [
-        "railway:renfe"
+        "railway:renfe",
+        "railway:comsa"
       ],
       "wikidataId": "Q1244130",
       "src": "wp-dq103-renfe-269",
@@ -39960,7 +39972,8 @@
         "VI"
       ],
       "railwayRefs": [
-        "railway:fs"
+        "railway:fs",
+        "railway:iryo"
       ],
       "wikidataId": "Q370895",
       "src": "wp-dq113-fs-etr-1000",
@@ -40249,7 +40262,8 @@
         "VI"
       ],
       "railwayRefs": [
-        "railway:renfe"
+        "railway:renfe",
+        "railway:comsa"
       ],
       "wikidataId": "Q1244132",
       "src": "wp-dq113-renfe-253",
@@ -40620,6 +40634,92 @@
           {
             "cx": 178,
             "r": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "rail-plus:renfe-141f",
+      "code": "renfe-141f",
+      "class": "RENFE 141F",
+      "name": "Dampflokomotive RENFE 141F „Mikado“",
+      "aliases": [
+        "141F",
+        "RENFE Mikado"
+      ],
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "1'D1'",
+      "builtFrom": 1953,
+      "eras": [
+        "III",
+        "IV"
+      ],
+      "railwayRefs": [
+        "railway:renfe"
+      ],
+      "wikidataId": "Q110750888",
+      "src": "wd-dq118-renfe-141f",
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3050,
+        "heightMm": 4250
+      },
+      "livery": {
+        "body": "#24272b",
+        "roof": "#1e2024",
+        "chassis": "#2c2f33",
+        "stripe": "#2e5b3e",
+        "label": "RENFE 141F Schwarz"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 20 25 L 94 25 L 98 15 L 122 15 L 122 44 Z M 126 44 L 126 24 L 184 24 L 184 44 Z",
+        "detailPaths": [
+          "M 28 25 L 28 14 L 34 14 L 34 25",
+          "M 100 19 L 116 19 L 116 28 L 100 28 Z",
+          "M 14 44 L 184 44"
+        ],
+        "wheels": [
+          {
+            "cx": 28,
+            "r": 3.3
+          },
+          {
+            "cx": 46,
+            "r": 5.0
+          },
+          {
+            "cx": 61,
+            "r": 5.0
+          },
+          {
+            "cx": 76,
+            "r": 5.0
+          },
+          {
+            "cx": 91,
+            "r": 5.0
+          },
+          {
+            "cx": 110,
+            "r": 3.6
+          },
+          {
+            "cx": 138,
+            "r": 3.4
+          },
+          {
+            "cx": 150,
+            "r": 3.4
+          },
+          {
+            "cx": 166,
+            "r": 3.4
+          },
+          {
+            "cx": 178,
+            "r": 3.4
           }
         ]
       }

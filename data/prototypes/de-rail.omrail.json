@@ -1732,6 +1732,30 @@
       "url": "https://de.wikipedia.org/w/index.php?title=DB-Baureihe_628&oldid=273053458",
       "type": "OTHER",
       "kind": "DATABASE"
+    },
+    "wp-dq118-duewag-gt6": {
+      "title": "Wikipedia (de): Rheinbahn GT6 (oldid 272179107)",
+      "url": "https://de.wikipedia.org/w/index.php?title=Rheinbahn_GT6&oldid=272179107",
+      "type": "OTHER",
+      "kind": "DATABASE"
+    },
+    "wp-dq118-asf": {
+      "title": "Wikipedia (de): LEW EL 16 (oldid 258407232)",
+      "url": "https://de.wikipedia.org/w/index.php?title=LEW_EL_16&oldid=258407232",
+      "type": "OTHER",
+      "kind": "DATABASE"
+    },
+    "wp-dq118-meiningen-flc": {
+      "title": "Wikipedia (de): Dampfspeicherlokomotive (oldid 273353270)",
+      "url": "https://de.wikipedia.org/w/index.php?title=Dampfspeicherlokomotive&oldid=273353270",
+      "type": "OTHER",
+      "kind": "DATABASE"
+    },
+    "wp-dq118-br-18-5": {
+      "title": "Wikipedia (de): Bayerische S 3/6 (oldid 273091237)",
+      "url": "https://de.wikipedia.org/w/index.php?title=Bayerische_S_3/6&oldid=273091237",
+      "type": "OTHER",
+      "kind": "DATABASE"
     }
   },
   "prototypes": [
@@ -1925,7 +1949,9 @@
       "railwayRefs": [
         "railway:drg",
         "railway:bboe",
-        "railway:pkp"
+        "railway:pkp",
+        "railway:db",
+        "railway:dr"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TENDER",
@@ -3217,7 +3243,8 @@
         "railway:dr",
         "railway:pkp",
         "railway:csd",
-        "railway:press"
+        "railway:press",
+        "railway:drb"
       ],
       "appearance": {
         "bodyStyle": "STEAM_TANK",
@@ -4399,7 +4426,8 @@
         "railway:db-ag",
         "railway:widmer-rail-services",
         "railway:db-netz",
-        "railway:sel"
+        "railway:sel",
+        "railway:vtg"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -4530,7 +4558,8 @@
         "railway:db",
         "railway:db-ag",
         "railway:bayernbahn",
-        "railway:ebs"
+        "railway:ebs",
+        "railway:railion"
       ],
       "appearance": {
         "bodyStyle": "BOX",
@@ -4706,7 +4735,8 @@
         "railway:bls",
         "railway:pkp",
         "railway:fs",
-        "railway:sbb-cargo"
+        "railway:sbb-cargo",
+        "railway:flixtrain"
       ],
       "appearance": {
         "bodyStyle": "MODERN",
@@ -6624,8 +6654,7 @@
       "class": "BR 18.4–5 / S 3/6",
       "aliases": [
         "S 3/6",
-        "BR 18.4",
-        "BR 18.5"
+        "BR 18.4"
       ],
       "name": "Bayerische Schnellzug-Dampflokomotive S 3/6 / BR 18.4–5",
       "kind": "LOCO",
@@ -9539,7 +9568,8 @@
         "railway:wfl",
         "railway:tlg",
         "railway:itl",
-        "railway:sbw"
+        "railway:sbw",
+        "railway:db-cargo"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -11340,7 +11370,8 @@
         "railway:wiebe",
         "railway:nbe",
         "railway:setg",
-        "railway:stlb"
+        "railway:stlb",
+        "railway:mwb"
       ],
       "note": "Langer Vorbau ab V 100 2022 mit vergrößerter Kühlanlage. Die frühen 12.100 mm langen Maschinen und die Steilstreckenloks 213 sind ausgenommen.",
       "src": "wp-db-baureihe-v-100",
@@ -12727,7 +12758,8 @@
       ],
       "railwayRefs": [
         "railway:db",
-        "railway:db-ag"
+        "railway:db-ag",
+        "railway:vtg"
       ],
       "appearance": {
         "bodyStyle": "SLOPE",
@@ -22345,7 +22377,9 @@
         "railway:db",
         "railway:db-ag",
         "railway:db-cargo",
-        "railway:db-bahnbau"
+        "railway:db-bahnbau",
+        "railway:mwb",
+        "railway:tso"
       ],
       "appearance": {
         "bodyStyle": "SHUNTER",
@@ -24951,7 +24985,8 @@
       "builtFrom": 1922,
       "builtTo": 1924,
       "eras": [
-        "IV"
+        "IV",
+        "III"
       ],
       "railwayRefs": [
         "railway:dr"
@@ -47884,6 +47919,324 @@
           {
             "cx": 182,
             "r": 3.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-rail:duewag-gt6",
+      "code": "duewag-gt6",
+      "class": "Duewag GT6",
+      "name": "Straßenbahn-Gelenkwagen Duewag GT6",
+      "aliases": [
+        "GT6",
+        "GT 6",
+        "Duewag GT 6"
+      ],
+      "kind": "LOCO",
+      "traction": "ELECTRIC",
+      "axleFormula": "B'2'B'",
+      "lengthMm": 19100,
+      "weightTonnes": 20.5,
+      "powerKw": 200,
+      "vmaxKmh": 67,
+      "builtFrom": 1956,
+      "builtTo": 1965,
+      "eras": [
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "wikidataId": "Q25400551",
+      "src": "wp-dq118-duewag-gt6",
+      "appearance": {
+        "bodyStyle": "RAILBUS",
+        "widthMm": 2350,
+        "heightMm": 3300,
+        "pantographs": [
+          0.22
+        ],
+        "pantographStyle": "DIAMOND",
+        "windows": [
+          [
+            0.08,
+            0.16
+          ],
+          [
+            0.2,
+            0.28
+          ],
+          [
+            0.32,
+            0.4
+          ],
+          [
+            0.58,
+            0.66
+          ],
+          [
+            0.7,
+            0.78
+          ],
+          [
+            0.82,
+            0.9
+          ]
+        ]
+      },
+      "livery": {
+        "body": "#e6d7b0",
+        "secondary": "#b8262b",
+        "roof": "#7a8086",
+        "chassis": "#2c2f33",
+        "label": "Duewag GT6 · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 16 44 L 20 22 L 97 22 L 97 44 Z M 103 44 L 103 22 L 180 22 L 184 44 Z",
+        "detailPaths": [
+          "M 97 24 L 103 24 L 103 42 L 97 42 Z",
+          "M 42 22 L 50 11 L 58 22",
+          "M 16 44 L 184 44"
+        ],
+        "wheels": [
+          {
+            "cx": 34,
+            "r": 3.2
+          },
+          {
+            "cx": 46,
+            "r": 3.2
+          },
+          {
+            "cx": 94,
+            "r": 3.2
+          },
+          {
+            "cx": 106,
+            "r": 3.2
+          },
+          {
+            "cx": 154,
+            "r": 3.2
+          },
+          {
+            "cx": 166,
+            "r": 3.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-rail:asf",
+      "code": "asf",
+      "class": "LEW EL 16 (ASF)",
+      "name": "Akkuschleppfahrzeug LEW EL 16 (ASF)",
+      "aliases": [
+        "ASF",
+        "EL 16",
+        "LEW EL 16"
+      ],
+      "kind": "LOCO",
+      "traction": "BATTERY",
+      "lengthMm": 3100,
+      "weightTonnes": 12.0,
+      "powerKw": 17,
+      "vmaxKmh": 6,
+      "builtFrom": 1966,
+      "builtTo": 1990,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "railwayRefs": [
+        "railway:dr",
+        "railway:db-ag",
+        "railway:railion",
+        "railway:railadventure"
+      ],
+      "wikidataId": "Q1229510",
+      "src": "wp-dq118-asf",
+      "appearance": {
+        "bodyStyle": "SHUNTER",
+        "widthMm": 2700,
+        "heightMm": 2900,
+        "windows": [
+          [
+            0.35,
+            0.65
+          ]
+        ]
+      },
+      "axleFormula": "B",
+      "livery": {
+        "body": "#2e5b3e",
+        "roof": "#5c6268",
+        "chassis": "#2c2f33",
+        "label": "LEW EL 16 (ASF) · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 64 44 L 64 32 L 86 32 L 86 20 L 114 20 L 114 32 L 136 32 L 136 44 Z",
+        "detailPaths": [
+          "M 92 24 L 108 24 L 108 31 L 92 31 Z",
+          "M 64 44 L 136 44"
+        ],
+        "wheels": [
+          {
+            "cx": 82,
+            "r": 3.8
+          },
+          {
+            "cx": 118,
+            "r": 3.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-rail:meiningen-flc",
+      "code": "meiningen-flc",
+      "class": "Meiningen Typ C (FLC)",
+      "name": "Dampfspeicherlokomotive Bauart Meiningen Typ C (FLC)",
+      "aliases": [
+        "Dampfspeicherlok Typ C",
+        "FLC"
+      ],
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "lengthMm": 9680,
+      "weightTonnes": 50.0,
+      "eras": [
+        "IV",
+        "V",
+        "VI"
+      ],
+      "src": "wp-dq118-meiningen-flc",
+      "appearance": {
+        "bodyStyle": "STEAM_TANK",
+        "widthMm": 2950,
+        "heightMm": 3850
+      },
+      "axleFormula": "C",
+      "livery": {
+        "body": "#24272b",
+        "roof": "#24272b",
+        "chassis": "#b8262b",
+        "wheels": "#b8262b",
+        "label": "Meiningen Typ C · schematische Grundfarben"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 46 44 L 46 24 L 116 24 L 116 14 L 154 14 L 154 44 Z",
+        "detailPaths": [
+          "M 124 19 L 144 19 L 144 28 L 124 28 Z",
+          "M 46 44 L 154 44"
+        ],
+        "wheels": [
+          {
+            "cx": 70,
+            "r": 4.5
+          },
+          {
+            "cx": 96,
+            "r": 4.5
+          },
+          {
+            "cx": 122,
+            "r": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-rail:br-18-5",
+      "code": "br-18-5",
+      "class": "BR 18.5",
+      "name": "Schnellzug-Dampflokomotive DB-Baureihe 18.5 (S 3/6 mit 2'2' T 32,5)",
+      "aliases": [
+        "18.5",
+        "18 505"
+      ],
+      "kind": "LOCO",
+      "traction": "STEAM",
+      "axleFormula": "2'C1'",
+      "lengthMm": 22862,
+      "vmaxKmh": 120,
+      "eras": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "railwayRefs": [
+        "railway:drg",
+        "railway:drb",
+        "railway:db"
+      ],
+      "src": "wp-dq118-br-18-5",
+      "appearance": {
+        "bodyStyle": "STEAM_TENDER",
+        "widthMm": 3000,
+        "heightMm": 4290
+      },
+      "livery": {
+        "body": "#24272b",
+        "roof": "#1e2024",
+        "chassis": "#9e2320",
+        "wheels": "#b02621",
+        "label": "BR 18.5 Schwarz / Rot"
+      },
+      "silhouette": {
+        "viewBox": "0 0 200 60",
+        "bodyPath": "M 14 44 L 20 25 L 92 25 L 96 14 L 122 14 L 122 44 Z M 126 44 L 126 23 L 184 23 L 184 44 Z",
+        "detailPaths": [
+          "M 28 25 L 28 14 L 34 14 L 34 25",
+          "M 56 25 A 6 6 0 0 1 68 25",
+          "M 100 19 L 116 19 L 116 28 L 100 28 Z",
+          "M 14 44 L 184 44"
+        ],
+        "wheels": [
+          {
+            "cx": 26,
+            "r": 3.4
+          },
+          {
+            "cx": 38,
+            "r": 3.4
+          },
+          {
+            "cx": 58,
+            "r": 5.5
+          },
+          {
+            "cx": 74,
+            "r": 5.5
+          },
+          {
+            "cx": 90,
+            "r": 5.5
+          },
+          {
+            "cx": 108,
+            "r": 3.8
+          },
+          {
+            "cx": 138,
+            "r": 3.5
+          },
+          {
+            "cx": 150,
+            "r": 3.5
+          },
+          {
+            "cx": 166,
+            "r": 3.5
+          },
+          {
+            "cx": 178,
+            "r": 3.5
           }
         ]
       }

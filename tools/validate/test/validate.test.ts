@@ -6979,7 +6979,7 @@ test("DQ-91: dependencies in parentheses are not additional table columns", () =
   assert.equal(embeddedFunctionColumn("Licht (nur mit F1 und bei Fahrt"), true);
 });
 
-test("DQ-90–96: preserve variants, conditions, omitted keys and documented conflicts", () => {
+test("DQ-90–97: preserve variants, conditions, omitted keys and documented conflicts", () => {
   const catalogs = new Map<string, Map<string, any>>();
   const article = (id: string) => {
     const cid = id.split(":")[0];
@@ -7054,6 +7054,32 @@ test("DQ-90–96: preserve variants, conditions, omitted keys and documented con
   for (const key of [11, 12, 13]) assert.equal(fn("h0-roco:73282", key).label, "Bahnhofsansage");
   assert.match(fn("h0-roco:73057", 16).label, /F1.*Fahrt/);
   assert.deepEqual(numbers("tt-roco:36026"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14]);
+  // DQ-97: PIKO decoder revisions, conditional functions and adjacent columns.
+  assert.match(article("n-piko:40103").manualUrl, /id=21270$/);
+  assert.equal(fn("n-piko:40103", 2).role, "WHISTLE");
+  assert.match(article("h0-piko:52388").manualUrl, /id=49002$/);
+  assert.match(fn("h0-piko:21002", 23).label, /nur mit F1/);
+  assert.match(fn("h0-piko-ac:52378", 11).label, /verzögert aus/);
+  assert.equal(fn("h0-piko-ac:52378", 15), undefined);
+  for (const id of ["h0-piko:22062", "h0-piko-ac:22063"]) {
+    assert.equal(fn(id, 22), undefined);
+    assert.ok(fn(id, 23));
+  }
+  for (const id of ["h0-piko:21643", "h0-piko-ac:21644", "n-piko:40501"]) {
+    assert.equal(digital(id).functions?.length ?? 0, 0);
+  }
+  assert.equal(fn("h0-piko:55924", 4).role, "FIREBOX_FLICKER");
+  assert.equal(fn("h0-piko-ac:55927", 14).label, "Lautstärkeregelung");
+  assert.equal(fn("n-piko:40371", 0).label, "Licht");
+  assert.equal(fn("n-piko:40371", 10).label, "Horn, doppelt");
+  assert.equal(fn("n-piko:40371", 20).role, "WHEEL_CREAK");
+  assert.equal(fn("n-piko:40803", 4), undefined);
+  assert.match(fn("n-piko:40803", 6).label, /−$/);
+  assert.equal(fn("n-piko:40861", 17), undefined);
+  assert.equal(fn("g-piko:37403", 12).label, "Pantograph");
+  assert.match(fn("g-piko:37471", 4).label, /nur mit F1/);
+  assert.equal(fn("tt-piko:47133", 8).role, "RUNNING_GEAR_LIGHT");
+  assert.match(fn("tt-piko:47212", 20).label, /mit F1/);
 });
 
 test("Fleischmann piccolo: two turnouts joined at the branch give the manufacturer's 33.6 mm track spacing", () => {

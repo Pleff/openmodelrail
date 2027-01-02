@@ -1,5 +1,9 @@
 # Fortschritt
 
+## [DQ-97](DQ-97.md) · 02.01.2027
+
+PIKO erhielt 208 neue Funktionstabellen mit 5.452 Tasten und sieben Anleitungslinks. In 73 vorhandenen Tabellen wurden 94 Tasten ergänzt, zehn Fehlzuordnungen entfernt sowie Beschriftungen und Rollen korrigiert. 526 PIKO-Artikel ohne Belegung sind mit Gründen dokumentiert.
+
 ## [DQ-96](DQ-96.md) · 01.01.2027
 
 100 Artikel bei Roco und Fleischmann bearbeitet. 87 neue Tabellen mit 1.732 Tastenzuordnungen, 18 zusätzliche Anleitungslinks und 19 korrigierte Beschriftungen. Varianten, Mehrfachdokumente und abweichende Sprachfassungen dokumentiert.

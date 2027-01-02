@@ -95,7 +95,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | traction | 18580 | 18383 | 197 |
 | powered | 18464 | 7932 | 10532 |
 | decoder | 18518 | 16866 | 1652 |
-| functions | 9838 | 6100 | 3738 |
+| functions | 9838 | 6308 | 3530 |
 | setLengthMm | 2171 | 2171 | 0 |
 
 ### Fehlend / anwendbar nach Artikelgruppe
@@ -110,27 +110,31 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | traction | 156/16044 | 38/1009 | 3/1251 | – | – | 0/25 | – | 0/251 |
 | powered | 8921/16044 | 587/983 | 902/1149 | – | – | 3/37 | – | 119/251 |
 | decoder | 1370/16019 | 191/983 | 64/720 | 1/437 | 0/9 | 10/50 | 0/12 | 16/288 |
-| functions | 3158/8581 | 119/351 | 135/307 | 231/349 | 7/9 | 20/35 | 5/12 | 63/194 |
+| functions | 2953/8581 | 117/351 | 135/307 | 231/349 | 7/9 | 19/35 | 5/12 | 63/194 |
 | setLengthMm | – | – | – | 0/83 | 0/91 | 0/13 | 0/1984 | – |
 
 ## Digitalfunktionen
 
-120202 Funktionsbelegungen, davon 24908 mit OTHER und 1861 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
+125738 Funktionsbelegungen, davon 26975 mit OTHER und 1861 ohne Rolle. Die [Prüfliste](report.json) unter `functions.review` enthält Artikel, Einheitenindex (ab 0), Taste und Originaltext.
 
 | Offene Beschriftung | Anzahl |
 | --- | --- |
 | Lautstärke leiser | 1404 |
 | Lautstärke lauter | 1398 |
-| Lautstärkeregelung | 530 |
-| Wasserpumpe | 420 |
+| Lautstärkeregelung | 744 |
+| Wasserpumpe | 421 |
 | Hilfsbläser | 366 |
-| Abschlammen | 339 |
+| Abschlammen | 353 |
 | An-/Abkuppeln | 300 |
-| Zylinderdampf | 280 |
+| Kuppeln | 297 |
+| Zylinderdampf | 294 |
 | Zufallsgeräusche aus | 279 |
 | Kupplung | 277 |
 | Wasserstand prüfen | 269 |
+| Tunnelmodus | 256 |
 | Leerlauf (F1 aktiv, in Fahrt) | 254 |
+| Zugbeleuchtung: Lok schiebt | 226 |
+| Zugbeleuchtung: Lok zieht | 225 |
 | Vorbeifahrt Zug | 217 |
 | Nicht belegt | 212 |
 | Ventil | 198 |
@@ -152,11 +156,14 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Lichtmaschine aus | 141 |
 | Störung | 141 |
 | Bremsgeräusch | 133 |
+| Pantograph | 133 |
+| Führerstandsfenster | 123 |
 | Kipprost | 121 |
 | Lüfter (F1 aktiv) | 119 |
-| Kuppeln | 115 |
 | Lautstärke | 112 |
+| Lokführergruß | 111 |
 | Türengeräusch | 111 |
+| Zugbremse | 109 |
 | Lastebene Zylinder schwächer | 108 |
 | Lastebene Zylinder stärker | 108 |
 | Kurvenquitschen | 104 |
@@ -164,30 +171,34 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Überdruckventil | 98 |
 | Elektrische Bremse (F1 aktiv, beim Verzögern) | 95 |
 | Lüfter Fan | 91 |
+| Hilfsdiesel | 90 |
 | Lastebene hoch | 90 |
 | Lastebene runter | 90 |
+| Fenster | 88 |
 | Türe öffnen/schließen | 87 |
 | Bahnübergang | 85 |
 | Wasserfassen | 85 |
 | Bläser | 84 |
 | Luft ablassen | 83 |
-| Hilfsdiesel | 82 |
+| Ausschlacken | 82 |
 | Kuppler Geräusche beim Kuppeln | 80 |
 | Fahrpultbeleuchtung | 79 |
-| Fenster | 79 |
 | Lautstärke - | 79 |
 | Kohleschaufeln / Ölbrenner | 77 |
 | Geräusch: Pressluft ablassen | 75 |
+| Maschinenraumtür | 75 |
 | Leerlauf (nur mit F1 und in Fahrt) | 74 |
-| Ausschlacken | 72 |
 | schwere Last | 72 |
+| Abblendlicht | 70 |
 | Druck ablassen | 69 |
+| Sprache ändern | 69 |
 | Störung 3x | 69 |
 | Zwangsbremsung | 68 |
+| Lüfter | 67 |
 | Lautstärkeregler | 63 |
 | Lichtmaschine | 63 |
 | Spurkranzschmierung (F1 aktiv, in Fahrt) | 63 |
-| Abblendlicht | 61 |
+| Ölpumpe | 62 |
 | Geräusch: Schienenstöße | 60 |
 | Umgebungsgeräusch Bahnhof | 60 |
 | Einfahrender Güterzug | 59 |
@@ -195,13 +206,13 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Sieden aus | 57 |
 | Lastbetrieb | 55 |
 | Lokfahrt-Taste für Lok-Einzelfahrt (F1 aktiv, in Fahrt) | 55 |
-| Ölpumpe | 54 |
 | Parklicht | 54 |
 | Zugbeeinflussung | 54 |
 | Geräusch: Signalhorn | 53 |
 | Lokführer sichtbar/unsichtbar | 53 |
 | Effekt „leichte Last“ | 51 |
 | Effekt „schwere Last“ | 51 |
+| Entwässern | 51 |
 | Feuerbüchse auf / zu | 51 |
 | Glocke CV 170 = 0 oder Kurzpfiff CV 170 = 1 | 51 |
 | Kohleschaufeln mit Feuerbüchse | 51 |
@@ -209,26 +220,26 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Lastebene Zylinder schwer | 51 |
 | Ramsbottom Sicherheitsventil | 51 |
 | Sanden | 51 |
-| Entwässern | 48 |
+| Fahrmotorenlüfter | 48 |
 | Führerstandsgeräusch | 48 |
 | Ölbrenner | 48 |
 | Rot aus | 48 |
-| Tunnelmodus | 47 |
-| Innenraumbeleuchtung | 46 |
 | Lichtunterdrückung Führerstand 1 | 46 |
 | Lichtunterdrückung Führerstand 2 | 46 |
 | Luftpresser Luftpressergeräusch | 46 |
+| Notbremse | 46 |
 | = Licht ein/aus | 44 |
 | Bremstest | 44 |
 | Zugsicherung starten | 44 |
+| Innenraumbeleuchtung | 43 |
 | Speed Lock Taste (konstante Geschwindigkeit trotz Regleränderung) | 43 |
-| Zugbremse | 43 |
 | alternative Last | 42 |
 | Indusi | 42 |
 | Kaltstart | 42 |
 | Kraftstoff Förderpumpe | 42 |
 | Lokbremse lösen | 42 |
 | Luftpresser Kompressorgeräusch ein/aus | 42 |
+| Sifa | 42 |
 | Sifa Störung | 42 |
 | Türe auf/zu | 42 |
 | Leerlauf ein/aus (F1 aktiv, in Fahrt) | 41 |
@@ -236,6 +247,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Weichenrattern (F1 aktiv, in Fahrt) | 40 |
 | Geräusch: Betriebsgeräusch | 39 |
 | Geräusch: Rangierhorn | 39 |
+| Notlicht | 39 |
 | Umlaufbeleuchtung | 39 |
 | Zugseitige Lichtabschaltung Führerstand 1 | 39 |
 | Zugseitige Lichtabschaltung Führerstand 2 | 39 |
@@ -243,17 +255,15 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | = Sound ein/aus | 38 |
 | Starker Lüfter (F1 aktiv) | 38 |
 | Abstelllicht (beidseitig rot) | 37 |
+| Bremsprüfung | 37 |
 | Geräusch – Bremsenquietschen aus | 37 |
 | Geräusch – Schüttelrost | 37 |
-| Notlicht | 37 |
 | Schwere Last | 37 |
 | Umformer | 37 |
-| Zugbeleuchtung: Lok schiebt | 37 |
 | Alternative Last leicht | 36 |
 | Leerlauf (nur mit F1) | 36 |
 | Starker Lüfter (nur mit F1) | 36 |
 | Zuglängenzähler („Roadrunner”) | 36 |
-| Fahrmotorenlüfter | 35 |
 | Luftbehälter entwässern | 35 |
 | Motor Kaltstart | 35 |
 | Schiebetür Motor | 35 |
@@ -261,6 +271,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Zugunterstützung | 35 |
 | Federung (F1 aktiv, in Fahrt) | 34 |
 | Führerstandswechsel (F1 aktiv, im Stand; Fahrtrichtung wird automatisch gewechselt) | 34 |
+| Zusatzbremse | 34 |
 | = Kupplung | 33 |
 | Bremsfunktion 2 | 33 |
 | Durchfahrender Güterzug | 33 |
@@ -272,6 +283,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Rotes Warnlicht | 32 |
 | Strom führende Kupplung | 32 |
 | Test KVB Kabine | 32 |
+| Federspeicherbremse | 31 |
 | Führersatandsbeleuchtung Führerstand 1 | 31 |
 | Geräusch: Injektor | 31 |
 | Lichtbild: Lok am Ende eines Zuges mit Steuerwagen | 31 |
@@ -280,8 +292,10 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Lichtbild: Lok an der Spitze eines Zuges mit Steuerwagen (Wagen an Führerstand 2) | 31 |
 | Lichtbild: Lok in der Mitte einer Multitraktion (alle Lichter aus) | 31 |
 | Lichtbild: Lok ist letzte Lok einer Multitraktion vor einem Zug | 31 |
+| Pantograph auf/ab | 31 |
 | Spurkranzgeräusch | 31 |
 | Traktionsversuch | 31 |
+| Vorwärmgerät | 31 |
 | Wasserfassen ein/aus | 31 |
 | 2. Stromabnehmer hoch/runter | 30 |
 | 3. Stromabnehmer hoch/runter | 30 |
@@ -310,7 +324,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Anfahrpfiff Anfahrpfiff | 29 |
 | Hilfsbläser ein/aus | 29 |
 | Leerlaufbetrieb | 29 |
-| Lokführergruß | 29 |
 | Nummerntafelbeleuchtung | 29 |
 | Traktionstest | 29 |
 | Untere Spitzenlichter blinkend | 29 |
@@ -330,6 +343,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Sandkasten Sanden ein/aus | 27 |
 | Vol - Lautstärke | 27 |
 | Vol + Lautstärke + | 27 |
+| Wasserförderpumpe | 27 |
 | Beim Fahren Kurvenquietschen ein/aus | 26 |
 | Geräusch – Kohle schaufeln | 26 |
 | Handpumpe | 26 |
@@ -340,7 +354,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Geräusch: Sifa (Alarm) | 25 |
 | Sound ausblenden/einblenden | 25 |
 | Vorbeifahrender Zug | 25 |
-| Zugbeleuchtung: Lok zieht | 25 |
 | = Pﬁff lang | 24 |
 | Beschleunigungs-/Bremszeit, Rangiergang | 24 |
 | Bremsenquitschen | 24 |
@@ -359,6 +372,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Geräusch: Sand nachfüllen | 23 |
 | Licht Spitzenbeleuchtung Führerstandseite 1 | 23 |
 | Licht Spitzenbeleuchtung Führerstandseite 2 | 23 |
+| Lüfter manuell | 23 |
 | Öl nachfüllen | 23 |
 | Rangiergang + Rangierlicht doppel A | 23 |
 | Toilettenspülung | 23 |
@@ -366,7 +380,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Geräuschfunktion | 22 |
 | Heizleitung | 22 |
 | Lokbremse lösen/anlegen | 22 |
-| Pantograph auf/ab | 22 |
 | SUSI | 22 |
 | Weichenquietschen während Fahrt | 22 |
 | Weichenrattern (F1 aktiv, langsame Fahrt) | 22 |
@@ -380,7 +393,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Öl in den Brennraum | 21 |
 | Pantograph-Geräusch (hoch/nieder) | 21 |
 | Rostauskratzen | 21 |
-| Sifa | 21 |
+| Tanken | 21 |
 | Ventil öffnen und schließen | 21 |
 | Abblendlicht (weiß unten) | 20 |
 | Alternative Last schwer | 20 |
@@ -390,8 +403,8 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Kupplung vorne (reserviert) | 20 |
 | Licht Spitzenbeleuchtung Führerstandseite 1 aus/ein | 20 |
 | Licht Spitzenbeleuchtung Führerstandseite 2 aus/ein | 20 |
+| Lokbremse | 20 |
 | Lüfter (wenn F1 ein) | 20 |
-| Motor 2 | 20 |
 | Öl-Zusatzfeuerung (Kohleversion) | 20 |
 | Radkranzschmierung (F1 aktiv, in Fahrt) | 20 |
 | Refueling Tanken | 20 |
@@ -409,7 +422,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Lüfter (Nur wenn F1 aktiv ist) | 19 |
 | Luftkessel Luft ablassen | 19 |
 | Tacho Ticken (F1 aktiv, in Fahrt) | 19 |
-| Tanken | 19 |
 | Ticken des Fahrtenschreibers (F1 aktiv, in Fahrt) | 19 |
 | Zylinder vorwärmen | 19 |
 | = Pﬁff kurz | 18 |
@@ -437,13 +449,16 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Gleitschutz | 17 |
 | Hämmern | 17 |
 | Kurvensensor aus/ein | 17 |
+| Motor 2 | 17 |
 | Spitzensignal hinten aus | 17 |
+| Tür | 17 |
 | Tür öffnen | 17 |
 | Umgebungsgeräusch: Bahnhof | 17 |
 | Wagentüre | 17 |
 | Abkuppeln | 16 |
 | Akustisches Signal Glocke ein/aus | 16 |
 | alternatives Schlusslicht | 16 |
+| Benzinpumpe | 16 |
 | Bremsfunktion (Stillstand!) | 16 |
 | Einfahrender Zug | 16 |
 | Entwässern ein/aus (F1 aktiv) | 16 |
@@ -455,16 +470,15 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Magnetschienenbremse | 16 |
 | Speed Lock Taste (Geschwindigkeit ändert sich nicht, auch wenn Drehregler betätigt wird) | 16 |
 | Spitzensignal Führerstand | 16 |
-| Sprache ändern | 16 |
 | Tür Türen schliessen | 16 |
 | Geräusch: Kipprost | 15 |
 | Kleinumformer | 15 |
 | Lüftungsgitter schließen | 15 |
 | Manueller starker Lüfter (F1 aktiv, im Stand) | 15 |
+| Signal Licht | 15 |
 | Speed lock Geschwindigeits Vorwahl | 15 |
 | Tür Führerstandtür schliessen | 15 |
 | Vereister Fahrdraht (F1 aktiv, in Fahrt) | 15 |
-| Zusatzbremse | 15 |
 | = Fahrgeräusch ein/aus | 14 |
 | = Kohlenschaufeln | 14 |
 | Abblendlicht (nur mit F0) | 14 |
@@ -490,6 +504,8 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Zweites Soundset (Aktivieren mit F1 und im Stillstand) | 14 |
 | Außenspiegel ein-/ausklappen | 13 |
 | Elektrische Bremse* | 13 |
+| Falschfahrsignal | 13 |
+| Führerpultbeleuchtung | 13 |
 | Geräusch – Druckluft | 13 |
 | Geräusch: Glocke | 13 |
 | Geräusch: Lüfter stark | 13 |
@@ -498,6 +514,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Jubel | 13 |
 | Kohle schaufeln | 13 |
 | Kohlenschaufeln | 13 |
+| Kraftstoffpumpe | 13 |
 | Küchengeräusch | 13 |
 | Licht Spitzenbeleuchtung Führerstandseite 1 ein/aus | 13 |
 | Licht Spitzenbeleuchtung Führerstandseite 2 ein/aus | 13 |
@@ -520,6 +537,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Motor 2 (F1 aktiv) | 12 |
 | Rolling noise Rollgeräusch | 12 |
 | Rost auskratzen | 12 |
+| Schnellbremsung | 12 |
 | Tunnelmodus Tunnel mode Mode tunnels Tunnelmodus | 12 |
 | Wagenseitige Lichtabschaltung kurz | 12 |
 | Wagenseitige Lichtabschaltung lang | 12 |
@@ -529,13 +547,11 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | est automatiquement désactivée. | 11 |
 | Gegendruckbremse bei konstanter Fahrt oder Verzögerung (nur mit F1) | 11 |
 | Geräusch: Führerstandstüre schließen | 11 |
-| Kraftstoffpumpe | 11 |
 | Kupplungswalzer | 11 |
 | Leerlaufgeräusch | 11 |
-| Lüfter manuell | 11 |
-| Pantograph auf | 11 |
 | Rangierer | 11 |
 | Schleifbock | 11 |
+| Sifa Zwangsbremsung | 11 |
 | Tür öffnen/schließen | 11 |
 | Türen Maschinenraum | 11 |
 | Weichenquitschen | 11 |
@@ -549,7 +565,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Dynamo | 10 |
 | Entwässern (nur mit F1) | 10 |
 | Fahrtenschreiber aufziehen | 10 |
-| Federspeicherbremse | 10 |
 | Feststellbremse | 10 |
 | Gebläse | 10 |
 | Geräusch: Fangesang | 10 |
@@ -575,12 +590,10 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Ruhe-Modus (F1 aktiv, im Stand) | 10 |
 | Schneedach öffnen/schließen | 10 |
 | Schwache Dampfschläge für Verzögerung (auch bei konstanter Fahrt) | 10 |
-| Signal Licht | 10 |
 | Spitzensignal Führerstand 1 aus 2, | 10 |
 | Spitzensignal Führerstand 2 aus 2, | 10 |
 | Spitzensignal vorne aus | 10 |
 | Systemtests bei Inbetriebnahme | 10 |
-| Ton aus | 10 |
 | Tunnelmodus Tunnel mode Mode tunnel Tunnelmodus | 10 |
 | Tür (am Führerstand) öffnet/schließt | 10 |
 | Turbospeisepumpe | 10 |
@@ -605,10 +618,12 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Lokfahrt-Taste für Lok-Einzelfahrt (mit F1 und in Fahrt) | 9 |
 | Manueller starker Lüfter | 9 |
 | Marslight | 9 |
+| Pantograph auf | 9 |
 | Pantograph heben/senken | 9 |
 | Pfeifsignal | 9 |
 | Rangieransage #1 | 9 |
 | Rangieransage #2 | 9 |
+| Signallicht | 9 |
 | Spitzenbeleuchtung wagenseitige Lichtabschaltung hinten (2) ein/aus | 9 |
 | Spitzenbeleuchtung wagenseitige Lichtabschaltung vorne (1) ein/aus | 9 |
 | Spurkranzschmierung (mit F1 und in Fahrt) | 9 |
@@ -623,7 +638,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Zweites Dampfschlagset für Einzelfahrt (nur mit F1) | 9 |
 | Zylinderdampf Cylinder Steam Release Dégagement de vapeur de cylindre Cilinderstoomafgifte | 9 |
 | Allgemeines Geräusch Situation am Bahnsteig: einfahrender Güterzug | 8 |
-| Bahnhofdurchsage 2 | 8 |
 | Beleuchtung Führerstand | 8 |
 | Beschleunigungs-/Bremszeit | 8 |
 | Betriebstest | 8 |
@@ -636,6 +650,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Feuerschein - Feuerbüchse | 8 |
 | Führersatandsbeleuchtung Führerstand 2 | 8 |
 | Führerstandfenster auf/zu | 8 |
+| Führerstandsfenster auf/zu | 8 |
 | Funktionsablauf Zwangsbremsung | 8 |
 | Fußbremse | 8 |
 | Geräusch: Führerstandstüre öffnen | 8 |
@@ -648,6 +663,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Kranausleger drehen | 8 |
 | Kranausleger heben/senken | 8 |
 | Kranhaken auf/ab | 8 |
+| Kuppeln ab-/ankuppeln | 8 |
 | Kupplung aus | 8 |
 | Kupplung ein | 8 |
 | Laderaumtür | 8 |
@@ -659,20 +675,22 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Luft (Kupplung) | 8 |
 | Lüfter im Stand hochfahren (F1 aktiv) | 8 |
 | Lüfter manuell (nur mit F1 und bei Stillstand) | 8 |
+| Lüfter manuell (nur mit F1) | 8 |
 | Notsignal | 8 |
 | Nummerntafel- und Positionslichter | 8 |
 | Piepton für Rückwärtsfahrt | 8 |
 | Radlenker quietschen (F1 aktiv, in Fahrt) | 8 |
 | Red light off Rotlicht aus | 8 |
+| Schienenknarzen | 8 |
 | Schlechtwetter Licht (grün unten) Fanale di treno straordinario | 8 |
 | Schritte im Führerstand | 8 |
 | Speed lock Geschwindigkeit konstant | 8 |
+| Sprachwahl Deutsch/Italienisch | 8 |
 | Tacho (nur mit F1) | 8 |
 | Tür öffnen und schließen | 8 |
 | Umschalten auf 2. Soundset „schwerer Zug“ (F1 aktiv, in Fahrt) | 8 |
 | Vorwärmgerät Preriscaldatore Préchauffeur Preheater | 8 |
 | Warnsignal bei zu schneller Fahrt | 8 |
-| Wasserförderpumpe | 8 |
 | Zugebeleuchtung: Lok schiebt Train Lighting: Engine pushing Éclairage des trains: la locomotive | 8 |
 | Zusatzbremse Additional brake | 8 |
 | Zwangsbremsung (nur mit F1)* | 8 |
@@ -683,6 +701,8 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Beifall | 7 |
 | Betriebsgeräusch Kran | 7 |
 | Bremse (Bremsventil) | 7 |
+| Bremse anlegen/lösen | 7 |
+| Bremswiderstandslüfter | 7 |
 | Brückenfahrt (nur mit F1 und in Fahrt) | 7 |
 | Bugklappe | 7 |
 | Digitale Kupplung mit Kupplungswalzer (falls nachgerüstet) | 7 |
@@ -708,9 +728,9 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Manueller starker Lüfter (mit F1 und im Stand) | 7 |
 | Metallsäge | 7 |
 | Mittleres Spitzenlicht (nur wenn F0 = ein) | 7 |
+| Ölkühlerlüfter | 7 |
 | Pantograph 1 heben/senken | 7 |
 | Pantograph 2 heben/senken | 7 |
-| Pantograph F28 | 7 |
 | Pﬁff kurz | 7 |
 | Pﬁff lang | 7 |
 | rotes Rücklicht aus f6 SUSI | 7 |
@@ -731,7 +751,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Weihnachtsmusik | 7 |
 | Weißes Spitzenlicht | 7 |
 | Zahnstangeneinfahrt | 7 |
-| Zugschlussbeleuchtung | 7 |
 | Zugzielanzeige Führerstand 1 (falls vorhanden) | 7 |
 | Zugzielanzeige Führerstand 2 (falls vorhanden) | 7 |
 | Zwangsbremsung (Ablauf mit F1) | 7 |
@@ -779,6 +798,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Geräusch: Gestänge abklopfen | 6 |
 | Geräusch: Horn | 6 |
 | Geräusch: Lüfter schwach | 6 |
+| Gruppenschalter | 6 |
 | Halbgeschwindigkeit (F3 - F8) | 6 |
 | Hinteres Licht ausschalten | 6 |
 | in Arbeitsstellung fahren (vorher F19 ausführen) | 6 |
@@ -787,7 +807,10 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Innenraumbeleuchtung Triebwagen | 6 |
 | Kabinenbeleuchtung FS1 | 6 |
 | Kabinenbeleuchtung FS2 | 6 |
+| Klappfenster | 6 |
+| Kraftstoffförderpumpe | 6 |
 | Kranrückführung in Nullstellung | 6 |
+| Kühlerjalousie | 6 |
 | Leerlauf (mit F1) | 6 |
 | Licht zur Wagenseite aus, Führerstand 1 | 6 |
 | Licht zur Wagenseite aus, Führerstand 2 | 6 |
@@ -795,6 +818,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Lok Fahrt* (nur wenn F1 eingeschalten ist und die Lok fährt) | 6 |
 | Lokbremse Loco brake | 6 |
 | Lüfter ein/aus | 6 |
+| Luftklappe | 6 |
 | Luftzischen | 6 |
 | Makrophon, kurz Macrophonic, short Claxon Laagfrequente typhoon | 6 |
 | Makrophon, lang Macrophonic, long Claxon Laagfrequente typhoon | 6 |
@@ -824,8 +848,10 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Schaltwerk-Klacken | 6 |
 | Schienenstösse ein/aus Transito su scambi | 6 |
 | Schienenstösse Zug ein/aus Transito sui binari | 6 |
+| Schmierung | 6 |
 | Seilwinde heben (wenn F6 aus) | 6 |
 | Seilwinde senken (wenn F3 aus) | 6 |
+| Seitenfenster | 6 |
 | Sound lauter | 6 |
 | Sound leiser | 6 |
 | Spiegel aus-/einklappen | 6 |
@@ -840,7 +866,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Tür vorne öffnen/schließen | 6 |
 | Umschalten Fahr-/Kranbetrieb | 6 |
 | Umschalten zwischen AC 25 kV und DC 1,5 kV (zuerst F5, dann F1) | 6 |
-| Vorwärmgerät | 6 |
 | Wasserpumpe ein/aus | 6 |
 | Weichenknarren (F1 aktiv, in Fahrt) | 6 |
 | Weichenrattern ein/aus (nur mit F1 und wenn die Lok fährt) | 6 |
@@ -864,7 +889,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Allgemeines Geräusch Durchfahrender Güterzug | 5 |
 | Anfahrpfiff | 5 |
 | Ankuppeln mit Rangieranweisung | 5 |
-| Bahnhofdurchsage 1 | 5 |
 | Bezahlen | 5 |
 | Dampfgenerator Dampfgenerator an/aus (nur bei eingebautem Dampfgenerator) | 5 |
 | Dampfmaschine | 5 |
@@ -885,30 +909,30 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Geräusch: Motor starten, Sequenz | 5 |
 | Geräusch: Räderknarzen | 5 |
 | Hintergrundgeräusch: Betriebswerk | 5 |
-| Klappfenster | 5 |
 | Kühlerjalousie Radiator grill Grille de radiateur Radiatorgrill | 5 |
 | Kühlerjalousie Radiator grill Žaluzie chlazení | 5 |
-| Kuppeln F27 | 5 |
 | Lautstätkeregelung | 5 |
 | Leerlauf erzwingen | 5 |
 | Leerlaufbetrieb (nur wenn F1 ein und in Fahrt) | 5 |
+| Licht am Kuppelhaken (verzögert aus) | 5 |
+| Licht für Umlauf/Aufstieg (verzögert aus) | 5 |
 | Lichtabschaltung Führerstand 1 | 5 |
 | Lichtabschaltung Führerstand 2 | 5 |
+| Lok tanken | 5 |
 | Lokeinzelfahrt mit alternativem Motorsound (deaktiviert F21) | 5 |
 | Lüfter Fan Větrák | 5 |
-| Luftklappe | 5 |
+| Lüfter Nachtmodus (nur mit F1) | 5 |
 | Manueller Lüfter (mit F1 und bei Stillstand) | 5 |
 | Nummernschild-Beleuchtung Numberboard lighting | 5 |
 | Pantograph-Geräusch | 5 |
 | Rangiergang & Rangierlicht doppel A | 5 |
 | Rangiergang + Rangierlicht Doppel A | 5 |
 | Rangiergeräusch | 5 |
+| RC Licht | 5 |
 | Rülpser | 5 |
 | Saugluft stark | 5 |
 | Schienenknarren ein/aus (nur mit F1 und zwischen Fahrstufe 15-45) | 5 |
-| Schmierung | 5 |
 | Schneeschleuder | 5 |
-| Short | 5 |
 | Sound Leerlauf (F1 aktiv, in Fahrt) | 5 |
 | Sound Set für schweren Zug (F1 aktiv, in Fahrt) | 5 |
 | Spitzensignal Lokseite 1 aus | 5 |
@@ -955,6 +979,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Drittes Spitzenlicht umschalten f7 SUSI | 4 |
 | Fahrgastfenster auf/zu | 4 |
 | Fahrsound | 4 |
+| Fahrt unter Last | 4 |
 | Falschfahrsignal Opposite track movement light Signal d‘erreur | 4 |
 | Fangesang | 4 |
 | Federspeicherbremse (F1 aktiv, im Stand) - solange die Taste aktiv ist, wird das Losfahren verhindert | 4 |
@@ -962,6 +987,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Fenster auf/zu Window | 4 |
 | Fenster Finestra Window | 4 |
 | Fenster Window | 4 |
+| Feuerbüchse | 4 |
 | Front light Licht vorn | 4 |
 | Gegendruckbremse bei konstanter Fahrt oder Verzögerung | 4 |
 | Geräusch – Generator | 4 |
@@ -990,12 +1016,11 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | is switched on, | 4 |
 | Kettenzug | 4 |
 | Konzertgeräusch | 4 |
-| Kuppeln F28 | 4 |
+| Kuppelstangen ölen | 4 |
 | Kupplung ein/aus | 4 |
 | Lautstärke verringern | 4 |
 | Lautstärkeregelung Contrôle du volume | 4 |
 | Lautstärkeregelung Controllo del volume | 4 |
-| Lautstärkeregelung F26 | 4 |
 | Lautstärkeregelung Regulacja głośności | 4 |
 | Lichtwechsel für Italien | 4 |
 | Lok Fahrt (Dieselmotor 2 wird ausgeschaltet) | 4 |
@@ -1003,6 +1028,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Lokeinzelfahrt mit alternativem Motorsound (deaktiviert F24) | 4 |
 | Lokfahrt* | 4 |
 | Lokführer ab- und aufsteigen | 4 |
+| Lokleerfahrt | 4 |
 | Luftdruck | 4 |
 | Lüfter (fahrtrichtungsabhängig und nur mit F1) | 4 |
 | Lüfter (Nur wenn F1 aktiv) | 4 |
@@ -1018,15 +1044,16 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Markierungslicht hinten | 4 |
 | Maschinenraumlicht Maschinenraumbeleuchtung | 4 |
 | Mischvorwärmepumpe | 4 |
-| Motor Fahrstufe | 4 |
+| Motor Fahrstufe + | 4 |
+| Motor Fahrstufe − | 4 |
 | Nothalt (Lok hält automatisch, nur mit F1) | 4 |
+| Ölabscheider | 4 |
 | Ölkühlerlüfter Oil Pump Cooling Fan | 4 |
 | Parklicht ein/aus | 4 |
 | räusch | 4 |
 | rolling sound Rollgeräusch | 4 |
 | Salzlösung für Widerstand auffüllen | 4 |
 | Schienenstösse | 4 |
-| Schnellbremsung | 4 |
 | Schnellbremsung Emergency brake Le freinage d‘urgence Noodrem | 4 |
 | Servicefunktion | 4 |
 | Sicherheitsfahrschalter ein/aus | 4 |
@@ -1040,7 +1067,9 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Stirnlicht (nur mit F0) | 4 |
 | Stufenschalter | 4 |
 | Tacho | 4 |
+| Telefonat | 4 |
 | Tic tic sound Schienenstoß | 4 |
+| Tunnel Modus | 4 |
 | Tunnelmodus Tunnel mode Tunnel modus Mód jízdy v tunelu | 4 |
 | Tür auf/zu (einzeln) | 4 |
 | Türen auf/zu (mehrere) | 4 |
@@ -1060,8 +1089,11 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Zugbeleuchtung: Lok schiebt Train lights: Loco pushes | 4 |
 | Zugbeleuchtung: Lok zieht Train lighting: Engine pulling Éclairage des trains : Traction des | 4 |
 | Zugbeleuchtung: Lok zieht Train lights: Loco pulls | 4 |
-| Zugbeleuchtung: Rücklicht aus F25 | 4 |
+| Zugbeleuchtung: Rangierlicht 1 | 4 |
+| Zugbeleuchtung: Rangierlicht 2 | 4 |
+| Zugbeleuchtung: Rücklicht aus | 4 |
 | Zuglängenzähler („Roadrunner“) | 4 |
+| Zugschlussbeleuchtung | 4 |
 | Zugsicherung | 4 |
 | Zwangsbremsung (F1, während der Fahrt) | 4 |
 | Zwangsbremsung Funktionsablauf (F1 aktiv, in Fahrt) | 4 |
@@ -1072,41 +1104,33 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | = Wagenseitige Lichtabschaltung Führerstand 1 | 3 |
 | = Wagenseitige Lichtabschaltung Führerstand 2 | 3 |
 | 2 nur in V erbindung mit | 3 |
+| Abblenden | 3 |
 | Air Valve Luft Ventil | 3 |
 | Alternativer Motorsound für Lokfahrt | 3 |
 | Anfahrpfiff Pfiff kurz | 3 |
 | Aufbau wenden | 3 |
-| Bahnhofdurchsage 2 F20 | 3 |
-| Bahnhofdurchsage 3 F21 | 3 |
-| Bahnhofdurchsage 4 F22 | 3 |
 | Batterie laden | 3 |
 | Blinklicht (falls vorhanden) | 3 |
 | Bremse Bremsen-Quietschen | 3 |
-| Cab | 3 |
-| Change language | 3 |
-| Chassis | 3 |
-| Cylinder Steam Release F26 | 3 |
 | Dampfströmen Fahrt | 3 |
 | Deaktivierung der Anfahr- und Bremsverzögerung (CV3 und CV4) | 3 |
 | Diesel Fahrstufe ab | 3 |
 | Diesel Fahrstufe auf | 3 |
 | Digitale Kupplung (falls vorhanden) | 3 |
-| E-coupler front | 3 |
-| E-coupler rear | 3 |
+| Druckluftbremse | 3 |
 | E-Kupplung hinten E-coupling rear Accouplement électrique, arrière Elektrische koppeling, achteraan | 3 |
 | Elektrische Bremse mit Schaltwerkabschaltung (F1, während der Fahrt) | 3 |
 | Elektrokarre | 3 |
-| F27 | 3 |
-| F28 | 3 |
+| Fahrgastfenster | 3 |
 | Fahrgastfenster Passenger Car Window | 3 |
 | Fahrpult-Rollladen | 3 |
 | Fahrtenschreiber (nur mit F1 und bei Fahrt) | 3 |
 | Fahrverzögerung | 3 |
+| Fahrwerksbeleuchtung oder Aufstiegsbeleuchtung | 3 |
 | Falschfahrsignal vorne f15 SUSI | 3 |
 | Fehlstart (nur mit F1) | 3 |
 | Fenster Venster Window | 3 |
 | Feuer schüren | 3 |
-| Firebox Flicker F14 | 3 |
 | Flange lubrication Spurkranzschmierung | 3 |
 | Führersatandsbeleuchtung Führerstand 1 (Aux4) | 3 |
 | Führerstand und Fahrtrichtung wechseln (F1, Stillstand) | 3 |
@@ -1153,15 +1177,15 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Langsam bewegen | 3 |
 | Lautstärke Lauter + | 3 |
 | Lautstärke Leiser | 3 |
-| Lautstärkeregelung F25 | 3 |
+| Lautstärkeregelung stufenweise | 3 |
 | Lautstärkeregelung Volumeregelaar | 3 |
 | Leerlauf (F1, während der Fahrt) | 3 |
 | Licht hinten aus | 3 |
-| Light | 3 |
 | Lokführergruß Begroeting van de machinist | 3 |
 | Lösche ziehen | 3 |
 | Lüfter manuell Fan | 3 |
 | Lüfter Radiator Fan Ventilateurs | 3 |
+| Lüftergitter | 3 |
 | Makrophon Macrophonic claxon Laagfrequente typhoon | 3 |
 | Manueller Lüfter (Nur wenn F1 aktiv) | 3 |
 | Mittleres Spitzenlicht (nur wenn F0 ein) | 3 |
@@ -1177,24 +1201,27 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Pantograph heben | 3 |
 | Pantograph senken | 3 |
 | Pantograph Stroomafnemer | 3 |
+| Pressluft | 3 |
 | Rangierfahrt erlaubt | 3 |
+| Regelspitzensignal | 3 |
+| Richtungswender | 3 |
 | Ruhe-Modus (nur mit F1 und im Stillstand) | 3 |
 | Saugluftbremse | 3 |
 | Schaffner (Ton) | 3 |
 | schein - Feuerbüchse | 3 |
 | Schieberkastengeräusch | 3 |
 | Schienenknarren (F1, langsame Fahrt) | 3 |
+| Schlechtwetterleuchte oben | 3 |
+| Schlechtwetterleuchte unten | 3 |
 | Schnarchen | 3 |
 | Schneefräse betätigen | 3 |
 | Scratchen | 3 |
 | Seilwinde abwärts | 3 |
 | Seilwinde aufwärts | 3 |
-| Sifa Zwangsbremsung | 3 |
-| Sifaansage Störung F28 | 3 |
-| Sifaansage: Störung F28 | 3 |
+| Sifaansage Störung | 3 |
+| Sifaansage: Störung | 3 |
 | Signallampe hinten | 3 |
 | Signallampe vorne | 3 |
-| Smoke Unit | 3 |
 | Sound für Einzelfahrt (F1, während der Fahrt) | 3 |
 | Soundset für Lok-Einzelfahrt (mit F1 und in Fahrt) | 3 |
 | Soundset für Lok-Einzelfahrt ein/aus (F1 aktiv, in Fahrt) | 3 |
@@ -1204,22 +1231,13 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Sprache umstellen Taal veranderen Change language Changer de langue | 3 |
 | Standheizung | 3 |
 | Stummschaltung: Ein/aus: Alle Geräusche werden langsam aus-/eingeblendet | 3 |
-| Switching Gear F17 | 3 |
 | Taurus piepen Taurus piepen | 3 |
-| Train Brakes | 3 |
-| Train Lighting: Engine pulling F20 | 3 |
 | Train Mode (Wiesel Train) Zug Modus (Doppelstock Zug) | 3 |
 | Traktor am Bahnübergang | 3 |
-| Traveling | 3 |
-| Tunnel mode F25 | 3 |
-| Tunnel Modus | 3 |
 | Tunnel Modus Tunnel mode Mode tunnel Tunnel-modus | 3 |
-| Tunnelmodus F23 | 3 |
-| Tunnelmodus F26 | 3 |
 | Tunnemlodus Tunnel mode Mode tunnel Tunelový režim | 3 |
 | Tür (am Führerstand) | 3 |
 | Tür Deur | 3 |
-| Tür F23 | 3 |
 | Tür öffnen oder schließen | 3 |
 | Türe Maschinenraum | 3 |
 | Umklappen der Lampen Turn the lamp Tourner de lampe Omklappen van de lampen | 3 |
@@ -1230,16 +1248,16 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Vorbeifahrender Güterzug ein/aus | 3 |
 | Wagenseitige Lichtabschaltung Führerstand 1 (F0r & Aux2) | 3 |
 | Wagenseitige Lichtabschaltung Führerstand 2 (F0f & Aux1) | 3 |
-| Wasserförderpumpe F26 | 3 |
 | Weichenrattern (F1, langsame Fahrt) | 3 |
 | Zischen | 3 |
 | Zugbeleuchtung: Lok zieht Train Lighting: Engine pulling | 3 |
+| Zugzielanzeige hinten | 3 |
+| Zugzielanzeige vorne | 3 |
 | Zwangsbremsung mit Ansagen (erneut drücken für Weiterfahrt) | 3 |
 | Zwangsbremsung mit Ansagen auslösen/aufheben | 3 |
 | Zwangsbremsung während der Fahrt | 3 |
 | Zweites Soundset für Einzelfahrt (nur mit F1) | 3 |
 | Zweites Soundset für Leerlauf ein/aus (F1 aktiv, in Fahrt) | 3 |
-| Zylinderdampf F24 | 3 |
 | (Punktförmige Zugbeeinﬂussung) | 2 |
 | + Geräusch: Ankuppeln / Abkuppeln | 2 |
 | = Abschlammen | 2 |
@@ -1259,6 +1277,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Allgemeines Geräusch Abfahrtssequenz | 2 |
 | Allgemeines Geräusch Am Land: Hühner | 2 |
 | Allgemeines Geräusch Situation am Bahnsteig (deutsch) | 2 |
+| Anfahrlampe | 2 |
 | Ausschlacken Szlakowanie Firebox Grates Grilles de foyer | 2 |
 | AUX5 | 2 |
 | AUX6 | 2 |
@@ -1267,7 +1286,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Batterie ein | 2 |
 | Beleuchtung Teufelshörner | 2 |
 | Bell On/Off | 2 |
-| Benzinpumpe | 2 |
 | Benzinpumpe Fuel Pump Brandstofpomp Pompe à essence | 2 |
 | Benzinpumpe Pompa del carburante Pompe à fuel Fuel pump | 2 |
 | Berglokbetrieb (nur mit F1) | 2 |
@@ -1296,13 +1314,11 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Drehfalltüren | 2 |
 | Drehscheibe | 2 |
 | Drittes Spitzenlicht an f7 SUSI | 2 |
-| Druckfluft ablassen F28 | 2 |
 | Druckknopf | 2 |
 | Druckluft aufbauen | 2 |
 | Druckluftdüsen | 2 |
 | E-Kupplung hinten Accoppiamento elettronico, poste | 2 |
 | E-Kupplung vorn E-coupling front Accouplement électrique, avant Elektrische koppeling, voorkant | 2 |
-| E-Kupplung vorne | 2 |
 | einschalten. Die Lok bleibt jetzt bis zu einer Modellgeschwindigkeit von | 2 |
 | Einzelfahrt mit alternativem Motorsound (mit F1 im Leerlauf umschalten, sperrt F23) | 2 |
 | Elektrische Bremse (nur mit F1 und bei Verzö- gerung) | 2 |
@@ -1310,10 +1326,12 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Entwässern ein/aus | 2 |
 | Fahrberechtigungssignal 1x rot oben | 2 |
 | Fahrdatenschreiber | 2 |
+| Fahrgeräusch im Lastbetrieb | 2 |
+| Fahrmotorenlüfter manuell | 2 |
 | Fahrsound Ein/Aus | 2 |
 | Fahrtrichtungswender | 2 |
-| Fahrtrichtungswender inkl. Auf | 2 |
-| Falschfahrsignal | 2 |
+| Fahrtrichtungswender (originale Länge) | 2 |
+| Fahrtrichtungswender mit Auf-/Abrüsten (Originalversion) | 2 |
 | Falschfahrt Italien | 2 |
 | Falschfahrt Schweiz (1 x rot, 2 x weiß) | 2 |
 | Federspeicherbremse (bei F11 aus nur rückwärts) | 2 |
@@ -1386,11 +1404,8 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Klassifizierungslichter Motorwagen | 2 |
 | Klassifizierungslichter Steuerwagen | 2 |
 | Knistern Fahrleitung ein/aus (F1 aktiv, in Fahrt) | 2 |
-| Kraftstoffförderpumpe | 2 |
 | Kraftstoffpumpe ein/aus (nur ohne F1 und bei Stillstand) | 2 |
-| Kraftstoffpumpe F28 | 2 |
-| Kühlerjalousie | 2 |
-| Kuppelstangen ölen | 2 |
+| Kühlwasserumwälzpumpe | 2 |
 | Kupplung heben/senken | 2 |
 | Kupplung hinten hintere digitale Kupplung öffnen/schliessen | 2 |
 | Kupplung Scharfenberg | 2 |
@@ -1398,12 +1413,12 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Kurvenquitschen (nur bei Fahrt höhrbar) | 2 |
 | Kurvenquitschen (nur bei Fahrt und wenn F1 aktiv) | 2 |
 | Kurvenquitschen ein/aus | 2 |
+| kurze Soundsequenzen | 2 |
 | Kurzer Pﬁff | 2 |
 | Laustärke + | 2 |
 | Laustärkeregelung | 2 |
 | Lautstärkeregelung Réglage du son Regolazione volume | 2 |
 | Lautstärkeregelung Regulacja głośności Réglage du volume Réglage du volume | 2 |
-| Lautstärkeregelung stufenweise | 2 |
 | Lautstärkeregelung Stupně hlasitosti | 2 |
 | Leerlauf (F1 aktiv) | 2 |
 | Leerlauf (mit F1 und in Fahrt) | 2 |
@@ -1426,15 +1441,13 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Lok Fahrt* | 2 |
 | Lok Fahrt* (F1 aktiv) | 2 |
 | Lok Fahrt* (nur wenn F1 EIN) | 2 |
-| Lok tanken | 2 |
 | Lok tanken (nur wenn F1 aus) | 2 |
 | Lokeinzelfahrt (F1 aktiv, im Stand schalten, deaktiviert F23) | 2 |
 | Lokfahrt (nur mit F1 und bei Fahrt) | 2 |
 | Lokführergruß (abblenden) | 2 |
 | Lokführergruß Drivers Greeting Salutation du chauffeur Bestuurders aanhef | 2 |
 | Lokführergruß Pozdrowienie maszynisty | 2 |
-| Lokleerfahrt | 2 |
-| Lokleerfahrt: 3x weiß vorn | 2 |
+| Lokleerfahrt: 3x weiß vorn, 1x rot hinten (mit F0) | 2 |
 | Luft Wagenkupplung | 2 |
 | Lüfter (F1 aktiv, in Fahrt) | 2 |
 | Lüfter (nur mit F1 und in schneller Fahrt) | 2 |
@@ -1466,7 +1479,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Nothalt (nicht in Kombination mit F4, nur mit F1) | 2 |
 | Nothalt (Nur mit F1 und in Fahrt) | 2 |
 | Nothaltsignal | 2 |
-| Ölabscheider | 2 |
 | Öleinfüllstutzen öffnen | 2 |
 | Ölpumpe ein/aus (nur ohne F1 und bei Stillstand) | 2 |
 | Pantograf 1 heben/senken | 2 |
@@ -1477,11 +1489,13 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Pantograph vorne | 2 |
 | Pantographen heben/senken, fahrtrichtungsabhängig | 2 |
 | Pantographen senken/heben, Abfolge (durch F7 abgeschaltet) | 2 |
+| Parken | 2 |
 | Parklicht Schweiz (nur mit F0 oder F0+F9) | 2 |
+| Pc1, spezielles Fahrersignal | 2 |
+| Pc2, Falschfahrsignal | 2 |
 | Pfeiffe | 2 |
 | Pﬁff | 2 |
 | Pneumatische Bremse Hamulce pneumatyczne Pneumatic Brake | 2 |
-| Pressluft | 2 |
 | PZB prüfen | 2 |
 | Radkranzschmierung | 2 |
 | Radkranzschmierung (nur mit F1 und in Fahrt) | 2 |
@@ -1495,19 +1509,26 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Säubern | 2 |
 | Schaffner | 2 |
 | Schaltblitz (deaktivierbar) | 2 |
+| Schaltgeräusch | 2 |
 | Schaltschütz | 2 |
 | Schienenknarren (mit F1 bei langsamer Fahrt) | 2 |
 | Schienenknarren ein/aus (nur mit | 2 |
-| Schienenknarzen | 2 |
 | Schienenstösse ein/aus | 2 |
+| Schleuderschutz | 2 |
 | Schleuderschutz Anti-skid protection Protection antidérapante Antislipbescherming | 2 |
 | Schlusslicht umschalten (-> 2 x rot) | 2 |
 | Schweizer Lichtwechsel aus f13 SUSI | 2 |
-| Seitenfenster auf | 2 |
+| Seitenfenster auf / zu | 2 |
 | Set Umschalttaste Umschalten auf Lok Fahrt | 2 |
 | Setwechsel Notbetrieb mit Heizdiesel (F1 aktiv, im Stand) | 2 |
+| Shift / kurze Sounds | 2 |
+| Short | 2 |
 | Sicherheitsfahrschalter (polnisch) | 2 |
 | Sicherungsstange 2-achs Wagen öffnen/schließen | 2 |
+| Sifa „Störung“ | 2 |
+| Sifa-Hahn | 2 |
+| Sifa-Störung | 2 |
+| Sifa-Zwangsbremsung | 2 |
 | Sifa-Zwangsbremsung (bei F11 aus nur rückwärts) | 2 |
 | Signal Licht RC | 2 |
 | Signallaterne aus/ein (Spitzenlicht von 3 x weiß auf 2 x weiß) | 2 |
@@ -1523,8 +1544,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Spitzensignal Führerstand 2 aus 4, | 2 |
 | Spitzensignal, nur weiß | 2 |
 | Sprache ändern (Deutsch <-> Italienisch) | 2 |
-| Sprache ändern F27 | 2 |
-| Sprache ändern Holländisch <-> Englisch F27 | 2 |
+| Sprachwahl Niederländisch/Englisch | 2 |
 | Sprachwechsel (aus = alle Sprachangaben sind auf Deutsch, ein = alle Sprachausgaben sind auf Ungarisch) | 2 |
 | Spurkranzschmierung (mit | 2 |
 | Starker Lüfter (mit F1 bei Stillstand) | 2 |
@@ -1604,12 +1624,12 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Zugbeleuchtung: 1x rot hinten rechts Rear train lighting, 1x red rear right | 2 |
 | Zugbeleuchtung: 2x rot hinten Rear train lighting, 2x red rear | 2 |
 | Zugbeleuchtung: 2x rot vorne Rear train lighting, 2x red front | 2 |
-| Zugbeleuchtung: Lok zieht F17 | 2 |
+| Zugbeleuchtung: Lok schiebt 1x rot hinten | 2 |
+| Zugbeleuchtung: Lok zieht 3x weiß vorn | 2 |
 | Zugbremsventil anlegen/lösen | 2 |
 | Zugbremsventil anlegen/lösen (nur mit F1) | 2 |
 | Zuglängenzähler | 2 |
 | Zugschlußbeleuchtung | 2 |
-| Zugschlussbeleuchtung rechts | 2 |
 | Zugvorbeifahrt | 2 |
 | Zugzielanzeige Destination display Affichage de la destination du train Bestemmingsaanduiding | 2 |
 | Zugzielanzeige hinten Train destination display rear Affichage de la destination des trains | 2 |
@@ -1638,7 +1658,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | 2 nur ohne | 1 |
 | 2. Soundset für Einzelfahrt (nur mit F1) | 1 |
 | 3. Spitzenlicht aus | 1 |
-| Abblenden | 1 |
 | Abblendlicht Low Beam | 1 |
 | Abfahrender Güterzug | 1 |
 | Abfahrt mit Ansage, Türschließen und Pfiff | 1 |
@@ -1670,19 +1689,21 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Beleuchtung: Führerstand | 1 |
 | Benzinpumpe Fuel Pump Pompe à carburant Benzinpumpa | 1 |
 | Benzinpumpe Fuel pump Pompe à carburant Pompa paliwa | 1 |
-| bis | 1 |
 | Bremse Wurfhebelbremse zu (ein), Wurfhebelbremse auf (aus) | 1 |
 | Bremsen lösen/anlegen | 1 |
 | Bremsgeräusch deaktivieren Brake sound deactivate Désactiver bruitages de frein Fékhang letiltása | 1 |
 | Bremslichter | 1 |
-| Bremsprüfung | 1 |
 | Bremsventil Brake valve Valve de frein Remklep | 1 |
 | Bremsventil Ventilgeräusch | 1 |
 | Computerstart | 1 |
 | Dampferzeuger | 1 |
 | Dampfgeräusch | 1 |
-| der Digitalzentrale frei zuge | 1 |
 | Deuren machinistenhuis | 1 |
+| Dialog 1 | 1 |
+| Dialog 2 | 1 |
+| Dialog 3 | 1 |
+| Dialog 4 | 1 |
+| Dialog 5 | 1 |
 | Die Hochzeit des Figaros | 1 |
 | Die Walküre | 1 |
 | Diesel-Motor | 1 |
@@ -1695,16 +1716,15 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | E-Motor | 1 |
 | Eine kleine Nachtmusik | 1 |
 | Einfüllstutzen öffnen und schließen | 1 |
-| einge | 1 |
 | Elektrische Bremse mit abgeschaltetem Schaltwerk (F1 aktiv, in Fahrt) | 1 |
 | Elektrische Bremse mit Schaltwerkdeaktivierung auslösen/ aufheben | 1 |
 | Entfroster | 1 |
 | Entwässern (nur mit F1 ein) | 1 |
 | Entwässern Drain Valve Valve de vidange Afvoerkanaalventiel | 1 |
 | Entwässern Drainage Drainage Drainage | 1 |
-| Entwässern F25 | 1 |
 | Fahrberechtigungssignal | 1 |
-| Fahrgastfenster | 1 |
+| Fahrgeräusch Diesellok (Motor 1) mit Verdampfer (aus über F11) | 1 |
+| Fahrgeräusch Diesellok (Motor 2) mit Verdampfer (aus über F11) | 1 |
 | Fahrmodus mit 1 Motor (Wechsel des Modus nur im Stand und bei Motor Aus möglich) | 1 |
 | Fahrt unter hoher Last | 1 |
 | Fahrverzögerung ein/aus | 1 |
@@ -1875,13 +1895,14 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Kraftstoffpumpe Fuel feed pump Pompe à carburant Brandstofpomp | 1 |
 | Kraftstoffpumpe Fuel feed pump Pompe à carburant Palivové čerpadlo | 1 |
 | Kühlerjalousie Radiator Grill Open/Shut Mřížka chladiče otevřená/vypnutá Radiatorrooster open/dicht | 1 |
-| Kühlwasserumwälzpumpe | 1 |
 | Kupplung anlegen/lösen | 1 |
 | Kupplungswalzer + Kupplungsgeräusch | 1 |
 | kurze/lange Startsequenz | 1 |
+| KVB Test | 1 |
 | La Traviata | 1 |
 | Ladegeräusch mit Panne | 1 |
 | ladung | 1 |
+| lange Soundsequenz Aufrüsten | 1 |
 | Laternen | 1 |
 | Lautstärke stufenweise | 1 |
 | Lautstärkeregelung Réglage du volume Regolazione volume | 1 |
@@ -1904,8 +1925,8 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Lokführergruß Engine driver greeting Message d‘accueil du moteur Groet machinist | 1 |
 | Lüfter 2 (F1 aktiv) | 1 |
 | Lüfter Fan Ventilatore | 1 |
+| Lüfter manuell (mit F1) | 1 |
 | Lüfter manuell ein/aus (nur mit F1 und im Stand) | 1 |
-| Lüfter manuell F25 | 1 |
 | Lüfter manuell Fan Větrák | 1 |
 | Lüfter manuell Manual Fan | 1 |
 | Lüfterantrieb & Betriebsgeräusch | 1 |
@@ -1926,7 +1947,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Motorraumtüren | 1 |
 | Motorventilator | 1 |
 | Musik (Walkürenritt) | 1 |
-| Notbremse | 1 |
 | Nummernbeleuchtung | 1 |
 | Nummernschildbeleuchtung Number Board | 1 |
 | Nummerntafelbeleuchtung und Markierungslicht vorn | 1 |
@@ -1934,7 +1954,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Oberes Spitzenlicht Abschaltung | 1 |
 | Ölkühlerlüfter Oil Pump Cooling Fan Radiateur d‘huile ventilateur | 1 |
 | Ölpumpe Oil Pump Pompe à huile Oliepomp | 1 |
-| Pantograph F24 | 1 |
 | Pantograph heben/senken, fahrtrichtungsabhängig | 1 |
 | Pantograph, manuell | 1 |
 | Pantopanik (Pantographen unten) | 1 |
@@ -2032,7 +2051,6 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Spitzensignal, nur vorne aus | 1 |
 | Spitzensignal, weiß ohne rot | 1 |
 | Sprache ändern Change language Changement de langue Zmiana języka | 1 |
-| Sprache ändern F26 | 1 |
 | Starker Lüfter (mit F1 im Stand) | 1 |
 | Starker Lüfter ein/aus (bei Stillstand) | 1 |
 | Starker Lüfter ein/aus (mit F1 bei Stillstand) | 1 |
@@ -2056,6 +2074,8 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Toilette WC-Spülung | 1 |
 | Ton aus Sound off Son désactivé | 1 |
 | Ton aus Sound off Son éteint | 1 |
+| Triebwagen: Lok schiebt | 1 |
+| Triebwagen: Lok zieht | 1 |
 | Triebwagentür auf/zu (Falttüren) | 1 |
 | Triebwagentür auf/zu (Schiebetüren) | 1 |
 | Tunnel Modus Tunnel mode Le mode tunnel Tunnel modus | 1 |
@@ -2065,10 +2085,10 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Tunnelmodus Tummel mode Mode Tummel Alagútmód | 1 |
 | Tunnelmodus Tunnel Mode Mode tunnel Tunnelmodus | 1 |
 | Tunnemlodus Tunnel mode Modalità tunnel Mode tunnel | 1 |
-| Tür | 1 |
 | Tür (am Führerstand) schließt | 1 |
 | Tür (am Wagon) öffnet | 1 |
 | Tür (am Wagon) schließt | 1 |
+| Tür auf/zu | 1 |
 | Türe im Innenraum öffnen/schließen | 1 |
 | Türe Tiefkühlhaus | 1 |
 | Türenschließen mit Schaffnerpfiff | 1 |
@@ -2082,10 +2102,10 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Umschalten auf zweites Sound-Set für Verzögerung (F1 aktiv) | 1 |
 | Umschalten zwischen AC 25 kV und DC 1,5 KV (F1 aktiv) | 1 |
 | Umschalten zwischen AC 25 kV und DC 1,5 kV (nur wenn F1=ein, bzw. muss man F10 drücken, bevor man F1 betätigt) | 1 |
-| und die Zugschlussbeleuchtung F9 | 1 |
 | Ventilgeräusch | 1 |
 | Ventilzischen | 1 |
 | Verlichting macinistenhuis | 1 |
+| Vorbereitung der Lok im Depot | 1 |
 | Vorwahl Pantograph 1 | 1 |
 | Vorwahl Pantograph 2 | 1 |
 | Vorwärmen | 1 |
@@ -2101,6 +2121,7 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Warnsignal Schweden | 1 |
 | Warnsignal Schweiz | 1 |
 | Warnsignal SUSI | 1 |
+| Wasser nachfüllen | 1 |
 | Wasserförderpumpe Water Pump Pompe à eau Inżektor | 1 |
 | Wasserkran | 1 |
 | Wasserrauschen | 1 |
@@ -2118,8 +2139,9 @@ Gültige Verweise: 25079. Ungültige Verweise: 0. Dublettengruppen: 0.
 | Zugbeleuchtung: Lok zieht Train Lighting: Engine pulling Éclairage des trains : Traction des moteurs | 1 |
 | Zugbeleuchtung: Lok zieht Train lighting: the loco pulls | 1 |
 | Zugbeleuchtung: Lok zieht Train lighting: the loco pulls Éclairage de traction: locomotive | 1 |
+| Zugbeleuchtung: Rangierlicht | 1 |
+| Zugbremse anlegen/lösen | 1 |
 | Zugdurchsage 1 | 1 |
-| Zugdurchsage 1 F26 | 1 |
 | Zugdurchsage 2 | 1 |
 | Zugebeleuchtung: Lok schiebt Train lighting: the loco pushes Éclairage des trains: la locomotive | 1 |
 | Zugzielanzeige Destination display Affichage de destination | 1 |

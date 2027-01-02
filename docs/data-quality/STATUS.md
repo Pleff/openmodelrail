@@ -1,4 +1,8 @@
-# Stand der Datenqualität am 01.01.2027
+# Stand der Datenqualität am 02.01.2027
+
+## [DQ-97](DQ-97.md) · 02.01.2027
+
+6.263 von 39.096 Artikeln haben Funktionstasten mit insgesamt 125.738 Zuordnungen. 3.226 Artikel mit eingebautem Decoder in Lok oder Triebwagen haben noch keine Belegung. [PIKO-Prüfliste](DQ-97-PIKO.csv) · [Nachweise](DQ-97-Nachweise.csv) · [Offene Prüfungen](DQ-97-Offen.csv) · [Fehlende Belegungen](DQ-97-Fehlende-Belegungen.csv)
 
 ## [DQ-96](DQ-96.md) · 01.01.2027
 

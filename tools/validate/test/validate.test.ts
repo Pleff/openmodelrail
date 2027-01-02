@@ -7597,3 +7597,20 @@ test("DQ-111: Spur-N explicit livery enrichment baselines and steam black/red ch
   assert.equal(s42?.body, "#24272b");
   assert.equal(s42?.chassis, "#b8262b");
 });
+
+test("Fleischmann piccolo: turnout, 15° crossing or double slip, and turnout give 67.2 mm over three tracks", () => {
+  const cat = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", "tracks", "n-fleischmann-piccolo.omrail.json"), "utf8"));
+  const items = new Map<string, any>(cat.items.map((a: any) => [a.article, a]));
+  const at = (item: any, id: string) => item.geometry.ports.find((p: any) => p.id === id);
+  for (const [article, turnout, twin] of [
+    ["9184", "9170", "9185"], ["9185", "9171", "9184"], ["9162", "9170", "9163"], ["9163", "9171", "9162"],
+  ]) {
+    const item = items.get(article), branch = at(items.get(turnout), "c"), c = at(item, "c"), d = at(item, "d");
+    assert.equal(Math.abs(d.y - c.y + 2 * branch.y), 2 * cat.trackSpacingMm, article);
+    // left and right versions are mirror images and keep all three straight tracks on the 111 mm grid
+    assert.deepEqual([d.x, d.y, d.headingDeg], [branch.x, branch.y, branch.headingDeg], article);
+    assert.equal(c.x, 0, article);
+    assert.equal(c.y, -d.y, article);
+    assert.equal(item.mirrorRef, `n-fleischmann-piccolo:${twin}`);
+  }
+});

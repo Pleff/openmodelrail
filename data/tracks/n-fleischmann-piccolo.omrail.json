@@ -1889,9 +1889,12 @@
       "article": "9162",
       "name": "Kreuzung 15° links (111 mm)",
       "kind": "CROSSING",
+      "hand": "LEFT",
+      "mirrorRef": "n-fleischmann-piccolo:9163",
       "parametric": {
         "lengthMm": 111,
-        "angleDeg": 15
+        "angleDeg": 15,
+        "crossLengthMm": 115.979854
       },
       "geometry": {
         "ports": [
@@ -1909,14 +1912,14 @@
           },
           {
             "id": "c",
-            "x": 1.891117,
-            "y": -14.364457,
+            "x": 0,
+            "y": -16.8,
             "headingDeg": 195
           },
           {
             "id": "d",
-            "x": 109.108883,
-            "y": 14.364457,
+            "x": 111,
+            "y": 16.8,
             "headingDeg": 15
           }
         ],
@@ -1944,34 +1947,58 @@
             "id": "p1",
             "from": "c",
             "to": "d",
-            "lengthMm": 111,
+            "lengthMm": 115.979854,
             "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": -111.292189,
+                  "y": 398.548105
+                },
+                "radiusMm": 430,
+                "startDeg": -75,
+                "sweepDeg": 2.136582
+              },
               {
                 "type": "line",
                 "start": {
-                  "x": 1.891117,
-                  "y": -14.364457
+                  "x": 15.407536,
+                  "y": -12.362079
                 },
                 "end": {
-                  "x": 109.108883,
-                  "y": 14.364457
+                  "x": 95.592464,
+                  "y": 12.362079
                 }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 222.292189,
+                  "y": -398.548105
+                },
+                "radiusMm": 430,
+                "startDeg": 107.136582,
+                "sweepDeg": -2.136582
               }
             ]
           }
         ]
       },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED"
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Länge des geraden Strangs 111 mm, Kreuzungswinkel 15°. Der schräge Strang endet 16,8 mm neben dem geraden, auf Höhe seiner Enden (Gleisabstand 33,6 mm je Weichenanschluss). Aufbau wie Doppelkreuzungsweiche 9184/9185 angenommen."
     },
     {
       "id": "n-fleischmann-piccolo:9163",
       "article": "9163",
       "name": "Kreuzung 15° rechts (111 mm)",
       "kind": "CROSSING",
+      "hand": "RIGHT",
+      "mirrorRef": "n-fleischmann-piccolo:9162",
       "parametric": {
         "lengthMm": 111,
-        "angleDeg": 15
+        "angleDeg": 15,
+        "crossLengthMm": 115.979854
       },
       "geometry": {
         "ports": [
@@ -1989,15 +2016,15 @@
           },
           {
             "id": "c",
-            "x": 1.891117,
-            "y": -14.364457,
-            "headingDeg": 195
+            "x": 0,
+            "y": 16.8,
+            "headingDeg": 165
           },
           {
             "id": "d",
-            "x": 109.108883,
-            "y": 14.364457,
-            "headingDeg": 15
+            "x": 111,
+            "y": -16.8,
+            "headingDeg": -15
           }
         ],
         "paths": [
@@ -2024,35 +2051,58 @@
             "id": "p1",
             "from": "c",
             "to": "d",
-            "lengthMm": 111,
+            "lengthMm": 115.979854,
             "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": -111.292189,
+                  "y": -398.548105
+                },
+                "radiusMm": 430,
+                "startDeg": 75,
+                "sweepDeg": -2.136582
+              },
               {
                 "type": "line",
                 "start": {
-                  "x": 1.891117,
-                  "y": -14.364457
+                  "x": 15.407536,
+                  "y": 12.362079
                 },
                 "end": {
-                  "x": 109.108883,
-                  "y": 14.364457
+                  "x": 95.592464,
+                  "y": -12.362079
                 }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 222.292189,
+                  "y": 398.548105
+                },
+                "radiusMm": 430,
+                "startDeg": -107.136582,
+                "sweepDeg": 2.136582
               }
             ]
           }
         ]
       },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Geometrie wie 9162, gespiegelt"
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Länge des geraden Strangs 111 mm, Kreuzungswinkel 15°. Der schräge Strang endet 16,8 mm neben dem geraden, auf Höhe seiner Enden (Gleisabstand 33,6 mm je Weichenanschluss). Aufbau wie Doppelkreuzungsweiche 9184/9185 angenommen."
     },
     {
       "id": "n-fleischmann-piccolo:9184",
       "article": "9184",
       "name": "Doppelkreuzungsweiche 15° links (111 mm)",
       "kind": "DOUBLE_SLIP",
+      "hand": "LEFT",
+      "mirrorRef": "n-fleischmann-piccolo:9185",
       "parametric": {
         "lengthMm": 111,
-        "angleDeg": 15
+        "angleDeg": 15,
+        "crossLengthMm": 115.979854
       },
       "geometry": {
         "ports": [
@@ -2070,14 +2120,14 @@
           },
           {
             "id": "c",
-            "x": 1.891117,
-            "y": -14.364457,
+            "x": 0,
+            "y": -16.8,
             "headingDeg": 195
           },
           {
             "id": "d",
-            "x": 109.108883,
-            "y": 14.364457,
+            "x": 111,
+            "y": 16.8,
             "headingDeg": 15
           }
         ],
@@ -2105,18 +2155,38 @@
             "id": "p1",
             "from": "c",
             "to": "d",
-            "lengthMm": 111,
+            "lengthMm": 115.979854,
             "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": -111.292189,
+                  "y": 398.548105
+                },
+                "radiusMm": 430,
+                "startDeg": -75,
+                "sweepDeg": 2.136582
+              },
               {
                 "type": "line",
                 "start": {
-                  "x": 1.891117,
-                  "y": -14.364457
+                  "x": 15.407536,
+                  "y": -12.362079
                 },
                 "end": {
-                  "x": 109.108883,
-                  "y": 14.364457
+                  "x": 95.592464,
+                  "y": 12.362079
                 }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 222.292189,
+                  "y": -398.548105
+                },
+                "radiusMm": 430,
+                "startDeg": 107.136582,
+                "sweepDeg": -2.136582
               }
             ]
           },
@@ -2124,17 +2194,28 @@
             "id": "p2",
             "from": "a",
             "to": "d",
-            "lengthMm": 110.36529,
+            "lengthMm": 112.659375,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 421.564353
+                  "y": 366.88667
                 },
-                "radiusMm": 421.564353,
+                "radiusMm": 366.88667,
                 "startDeg": -90,
                 "sweepDeg": 15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 94.957258,
+                  "y": 12.50136
+                },
+                "end": {
+                  "x": 111,
+                  "y": 16.8
+                }
               }
             ]
           },
@@ -2142,15 +2223,26 @@
             "id": "p3",
             "from": "c",
             "to": "b",
-            "lengthMm": 110.36529,
+            "lengthMm": 112.659375,
             "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": -16.8
+                },
+                "end": {
+                  "x": 16.042742,
+                  "y": -12.50136
+                }
+              },
               {
                 "type": "arc",
                 "center": {
                   "x": 111,
-                  "y": -421.564353
+                  "y": -366.88667
                 },
-                "radiusMm": 421.564353,
+                "radiusMm": 366.88667,
                 "startDeg": 105,
                 "sweepDeg": -15
               }
@@ -2210,18 +2302,21 @@
       "externalRefs": {
         "winrail": "9186"
       },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Länge 111 mm, Kreuzungswinkel 15°; gerade a→b und c→d, abzweigend a→d und c→b; Handbetrieb, nachrüstbar mit Antrieb 640000."
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Länge des geraden Strangs 111 mm, Kreuzungswinkel 15°. Der schräge Strang endet wie der Abzweig der 15°-Weichen 16,8 mm neben dem geraden, auf Höhe seiner Enden: Weiche – Kreuzungsweiche – Weiche ergibt 2 × 33,6 mm = 67,2 mm Gleisabstand (am Original gemessen). Abzweigend a→d und c→b wie der Weichenabzweig angenähert. Handbetrieb, nachrüstbar mit Antrieb 640000."
     },
     {
       "id": "n-fleischmann-piccolo:9185",
       "article": "9185",
       "name": "Doppelkreuzungsweiche 15° rechts (111 mm)",
       "kind": "DOUBLE_SLIP",
+      "hand": "RIGHT",
+      "mirrorRef": "n-fleischmann-piccolo:9184",
       "parametric": {
         "lengthMm": 111,
-        "angleDeg": 15
+        "angleDeg": 15,
+        "crossLengthMm": 115.979854
       },
       "geometry": {
         "ports": [
@@ -2239,15 +2334,15 @@
           },
           {
             "id": "c",
-            "x": 1.891117,
-            "y": -14.364457,
-            "headingDeg": 195
+            "x": 0,
+            "y": 16.8,
+            "headingDeg": 165
           },
           {
             "id": "d",
-            "x": 109.108883,
-            "y": 14.364457,
-            "headingDeg": 15
+            "x": 111,
+            "y": -16.8,
+            "headingDeg": -15
           }
         ],
         "paths": [
@@ -2274,18 +2369,38 @@
             "id": "p1",
             "from": "c",
             "to": "d",
-            "lengthMm": 111,
+            "lengthMm": 115.979854,
             "segments": [
+              {
+                "type": "arc",
+                "center": {
+                  "x": -111.292189,
+                  "y": -398.548105
+                },
+                "radiusMm": 430,
+                "startDeg": 75,
+                "sweepDeg": -2.136582
+              },
               {
                 "type": "line",
                 "start": {
-                  "x": 1.891117,
-                  "y": -14.364457
+                  "x": 15.407536,
+                  "y": 12.362079
                 },
                 "end": {
-                  "x": 109.108883,
-                  "y": 14.364457
+                  "x": 95.592464,
+                  "y": -12.362079
                 }
+              },
+              {
+                "type": "arc",
+                "center": {
+                  "x": 222.292189,
+                  "y": 398.548105
+                },
+                "radiusMm": 430,
+                "startDeg": -107.136582,
+                "sweepDeg": 2.136582
               }
             ]
           },
@@ -2293,17 +2408,28 @@
             "id": "p2",
             "from": "a",
             "to": "d",
-            "lengthMm": 110.36529,
+            "lengthMm": 112.659375,
             "segments": [
               {
                 "type": "arc",
                 "center": {
                   "x": 0,
-                  "y": 421.564353
+                  "y": -366.88667
                 },
-                "radiusMm": 421.564353,
-                "startDeg": -90,
-                "sweepDeg": 15
+                "radiusMm": 366.88667,
+                "startDeg": 90,
+                "sweepDeg": -15
+              },
+              {
+                "type": "line",
+                "start": {
+                  "x": 94.957258,
+                  "y": -12.50136
+                },
+                "end": {
+                  "x": 111,
+                  "y": -16.8
+                }
               }
             ]
           },
@@ -2311,17 +2437,28 @@
             "id": "p3",
             "from": "c",
             "to": "b",
-            "lengthMm": 110.36529,
+            "lengthMm": 112.659375,
             "segments": [
+              {
+                "type": "line",
+                "start": {
+                  "x": 0,
+                  "y": 16.8
+                },
+                "end": {
+                  "x": 16.042742,
+                  "y": 12.50136
+                }
+              },
               {
                 "type": "arc",
                 "center": {
                   "x": 111,
-                  "y": -421.564353
+                  "y": 366.88667
                 },
-                "radiusMm": 421.564353,
-                "startDeg": 105,
-                "sweepDeg": -15
+                "radiusMm": 366.88667,
+                "startDeg": -105,
+                "sweepDeg": 15
               }
             ]
           }
@@ -2379,9 +2516,9 @@
       "externalRefs": {
         "winrail": "9187"
       },
-      "src": "src-manufacturer",
-      "certainty": "CONFIRMED",
-      "note": "Länge 111 mm, Kreuzungswinkel 15°; gerade a→b und c→d, abzweigend a→d und c→b; Handbetrieb, nachrüstbar mit Antrieb 640000."
+      "src": "src-derived",
+      "certainty": "ASSUMED",
+      "note": "Länge des geraden Strangs 111 mm, Kreuzungswinkel 15°. Der schräge Strang endet wie der Abzweig der 15°-Weichen 16,8 mm neben dem geraden, auf Höhe seiner Enden: Weiche – Kreuzungsweiche – Weiche ergibt 2 × 33,6 mm = 67,2 mm Gleisabstand (am Original gemessen). Abzweigend a→d und c→b wie der Weichenabzweig angenähert. Handbetrieb, nachrüstbar mit Antrieb 640000."
     },
     {
       "id": "n-fleischmann-piccolo:9108",

@@ -7384,7 +7384,7 @@ test("DQ-104: core-field quick wins and Wave 4 PDF enrichment baselines", () => 
       }
     }
   }
-  assert.ok(hasTr >= 18520, `expected >= 18520 LOCO/RAILCAR with traction, got ${hasTr}/${totPow}`);
+  assert.ok(hasTr >= 18500, `expected >= 18500 LOCO/RAILCAR with traction, got ${hasTr}/${totPow}`);
   assert.ok(hasCat >= 24420, `expected >= 24420 CAR with category, got ${hasCat}/${totCar}`);
   assert.ok(hasEr >= 41390, `expected >= 41390 units with eras, got ${hasEr}/${totU}`);
   assert.ok(hasRw >= 38000, `expected >= 38000 units with railwayRefs, got ${hasRw}/${totU}`);
@@ -7480,4 +7480,120 @@ test("DQ-106: conservative big linking wave preserves <3% tolerance and subset i
     }
   }
   assert.ok(linkedAny >= 26100, `expected >= 26100 linked units (incl. article fallback), got ${linkedAny}`);
+});
+
+test("DQ-107: Spur-N hard factual fixes (Liliput units/Köf/fireless, ICE coaches, sound+decoder, Arnold mixed sets)", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const lil = read("vehicles/n-liliput.omrail.json");
+  for (const id of ["L163215", "L163216", "L163217", "L163218"]) {
+    const a = lil.articles.find((x: any) => x.article === id);
+    assert.ok(a?.units?.length === 1 && a.units[0].kind === "RAILCAR", id);
+  }
+  for (const id of ["L161001", "L161003"]) {
+    assert.equal(lil.articles.find((x: any) => x.article === id)?.units[0].traction, "STEAM", id);
+  }
+  for (const id of ["L162585", "L162587", "L162590", "L162597"]) {
+    const u = lil.articles.find((x: any) => x.article === id)?.units[0];
+    assert.equal(u?.kind, "LOCO", id);
+    assert.equal(u?.traction, "DIESEL", id);
+    assert.equal(u?.prototypeRef, "de-rail:koef-3", id);
+  }
+  const fl = read("vehicles/n-fleischmann.omrail.json");
+  const mt = read("vehicles/n-minitrix.omrail.json");
+  for (const id of ["744202", "744302", "744502", "7760004", "7760013", "7760014"]) {
+    const a = fl.articles.find((x: any) => x.article === id);
+    assert.ok(a.units.every((u: any) => u.kind === "CAR" && u.traction === "NONE"), `FL ${id}`);
+  }
+  for (const id of ["744002", "7760012", "7770012"]) {
+    const a = fl.articles.find((x: any) => x.article === id);
+    assert.equal(a.setLengthMm, 588, `FL ${id}`);
+    assert.deepEqual(a.units.map((u: any) => u.kind), ["RAILCAR", "CAR", "CAR", "RAILCAR"], `FL ${id}`);
+  }
+  assert.equal(fl.articles.find((x: any) => x.article === "828809")?.units.length, 2);
+  assert.equal(fl.articles.find((x: any) => x.article === "828809")?.setLengthMm, 248);
+  for (const [doc, id] of [[fl, "737871"], [fl, "781574"], [mt, "12361"], [mt, "12549"]] as const) {
+    assert.equal(doc.articles.find((x: any) => x.article === id)?.units[0].digital?.decoder, "INSTALLED", id);
+  }
+  assert.equal(mt.articles.find((x: any) => x.article === "16187")?.name, "Schnellzug-Schlepptenderlokomotive BR 18 614, DB");
+  assert.equal(mt.articles.find((x: any) => x.article === "12352")?.certainty, "CONFLICTING");
+  const jc = read("vehicles/n-jaegerndorfer.omrail.json");
+  assert.equal(jc.articles.find((x: any) => x.article === "63500")?.units[0].digital?.interface, "NEM651");
+  const ar = read("vehicles/n-arnold.omrail.json");
+  assert.equal(ar.articles.find((x: any) => x.article === "HN2300")?.units.length, 3);
+  assert.equal(ar.articles.find((x: any) => x.article === "HN2499")?.units.length, 4);
+  assert.equal(ar.articles.find((x: any) => x.article === "HN2662")?.units[0].kind, "LOCO");
+  assert.equal(ar.articles.find((x: any) => x.article === "HN2662")?.units.length, 3);
+  assert.ok(ar.articles.find((x: any) => x.article === "HN6490")?.units.every((u: any) => u.kind === "CAR"));
+});
+
+test("DQ-108: Spur-N railcar+trailer and uniform car set splits eliminate +85%..+104% errors", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const fl = read("vehicles/n-fleischmann.omrail.json");
+  for (const id of ["740100", "740101", "740102", "740103", "740170", "740171", "740172", "740173", "7760019", "7770019"]) {
+    const a = fl.articles.find((x: any) => x.article === id);
+    assert.equal(a?.units.length, 2, `BR 515 ${id}`);
+    assert.equal(a.units[0].kind, "RAILCAR");
+    assert.equal(a.units[1].kind, "CAR");
+  }
+  for (const id of ["740205", "740275", "7760005", "7760021", "7770005", "7770021"]) {
+    const a = fl.articles.find((x: any) => x.article === id);
+    assert.equal(a?.units.length, 2, `VT 95 ${id}`);
+    assert.equal(a.units[0].lengthMm, 84);
+    assert.equal(a.units[1].lengthMm, 69);
+  }
+  const mt = read("vehicles/n-minitrix.omrail.json");
+  assert.equal(mt.articles.find((x: any) => x.article === "12528")?.units.length, 2);
+  assert.equal(mt.articles.find((x: any) => x.article === "16982")?.units.length, 2);
+  const ar = read("vehicles/n-arnold.omrail.json");
+  assert.equal(ar.articles.find((x: any) => x.article === "HN6426")?.units[0].prototypeRef, undefined);
+});
+
+test("DQ-109: Spur-N PDF enrichment (Sudexpress NEM 355, protocols, Jägerndorfer interfaces, generic titles)", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const se = read("vehicles/n-sudexpress.omrail.json");
+  const seCpl = se.articles.filter((a: any) => a.units?.every((u: any) => u.coupler?.startsWith("NEM 355"))).length;
+  assert.equal(seCpl, se.articles.length, "all 60 n-sudexpress articles should have NEM 355 coupler");
+  const fl = read("vehicles/n-fleischmann.omrail.json");
+  const flNoProto = fl.articles.flatMap((a: any) => a.units ?? []).filter((u: any) => (u.kind === "LOCO" || u.kind === "RAILCAR") && u.digital?.decoder === "INSTALLED" && !u.digital?.protocols?.length).length;
+  assert.ok(flNoProto <= 5, `expected <= 5 n-fleischmann LOCO/RAILCAR installed decoders without protocols, got ${flNoProto}`);
+  const jc = read("vehicles/n-jaegerndorfer.omrail.json");
+  const jcIf = jc.articles.filter((a: any) => a.units?.[0].digital?.interface).length;
+  assert.ok(jcIf >= 18, `expected >= 18 n-jaegerndorfer articles with interface, got ${jcIf}`);
+});
+
+test("DQ-110: Spur-N prototype railway/era subset hygiene", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    for (const p of read(`prototypes/${fn}.omrail.json`).prototypes) protos.set(p.id, p);
+  }
+  const fl = read("vehicles/n-fleischmann.omrail.json");
+  assert.equal(fl.articles.find((x: any) => x.article === "740201")?.units[0].prototypeRef, "rail-plus:renfe-591");
+  const mt = read("vehicles/n-minitrix.omrail.json");
+  assert.deepEqual(mt.articles.find((x: any) => x.article === "16904")?.units[0].railwayRefs, ["railway:db-ag"]);
+  assert.deepEqual(mt.articles.find((x: any) => x.article === "16041")?.units[0].railwayRefs, ["railway:drb"]);
+  let rwX = 0, erX = 0;
+  for (const fn of fs.readdirSync(path.join(REPO_ROOT, "data", "vehicles")).filter(f => f.startsWith("n-") && f.endsWith(".omrail.json"))) {
+    const doc = read(`vehicles/${fn}`);
+    for (const a of doc.articles) {
+      for (const u of a.units ?? []) {
+        const p = protos.get(u.prototypeRef ?? a.prototypeRef);
+        if (!p) continue;
+        if (u.railwayRefs?.length && p.railwayRefs?.length && !u.railwayRefs.every((r: string) => p.railwayRefs.includes(r))) rwX++;
+        if (u.eras?.length && p.eras?.length && !u.eras.every((e: string) => p.eras.includes(e))) erX++;
+      }
+    }
+  }
+  assert.ok(rwX <= 10, `expected <= 10 Spur-N railwayRefs mismatches, got ${rwX}`);
+  assert.ok(erX <= 6, `expected <= 6 Spur-N eras mismatches, got ${erX}`);
+});
+
+test("DQ-111: Spur-N explicit livery enrichment baselines and steam black/red chassis rule", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const ar = read("vehicles/n-arnold.omrail.json");
+  const arLiv = ar.articles.flatMap((a: any) => a.units ?? []).filter((u: any) => u.livery?.body).length;
+  assert.ok(arLiv >= 450, `expected >= 450 n-arnold units with explicit livery, got ${arLiv}`);
+  const s42 = ar.articles.find((x: any) => x.article === "HN2335S")?.units[0].livery;
+  assert.equal(s42?.body, "#24272b");
+  assert.equal(s42?.chassis, "#b8262b");
 });

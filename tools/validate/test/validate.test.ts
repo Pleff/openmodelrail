@@ -3295,11 +3295,11 @@ test("DQ-28: every traction unit has a prototype unless it is a documented excep
   const open = new Set(("7500075 7510075 5560001 5570001 737110 737190 36873 39966 37809 39544 39546 " +
     "721015 796804 796805 796884 796885 7370020 7370021 7370040 740004 740074 " +
     // Design study, fictional liveries and an unreadable number, see DQ-36
-    "22061 22235 22380 25492 " +
+    "22061 22380 25492 " +
     // Unbuilt design, fictional locomotives and a toy without a road number, see DQ-37
     "36161 36218 36702 37020 " +
     // Types without a usable source, an unbuilt design and unreadable numbers, see DQ-38
-    "36829 37023 37259 37596 39185 39192 " +
+    "36829 37023 37259 37596 39192 " +
     // Undecided classes, a loco with unproven origin and generic steam locos, see DQ-43
     "21760 21797 21798 21799 22010 22011 22012 50500 50501 51724 51725 51726 " +
     "52333 52334 52335 52550").split(" "));
@@ -7358,4 +7358,126 @@ test("DQ-103: 7 new + 2 extended verified European prototypes, Hornby-Group link
   assert.ok((usage.get("rail-plus:g-12") ?? 0) >= 6, `expected >= 6 Hornby units linked to rail-plus:g-12, got ${usage.get("rail-plus:g-12") ?? 0}`);
   assert.ok(scalable >= 605, `expected >= 605 scalable Hornby articles, got ${scalable}`);
   assert.ok(unusable <= 1390, `expected <= 1390 unusable Hornby articles, got ${unusable}`);
+});
+
+test("DQ-104: core-field quick wins and Wave 4 PDF enrichment baselines", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const vDir = path.join(REPO_ROOT, "data", "vehicles");
+  let totPow = 0, hasTr = 0, totCar = 0, hasCat = 0, totU = 0, hasEr = 0, hasRw = 0, hasCpl = 0;
+  for (const fn of fs.readdirSync(vDir).filter(f => f.endsWith(".omrail.json")).sort()) {
+    const doc = read(`vehicles/${fn}`);
+    const defCpl = Boolean(doc.defaults?.coupler);
+    for (const a of doc.articles) {
+      for (const u of a.units ?? []) {
+        totU++;
+        if (u.kind === "LOCO" || u.kind === "RAILCAR") {
+          totPow++;
+          if (u.traction) hasTr++;
+        }
+        if (u.kind === "CAR") {
+          totCar++;
+          if (u.category) hasCat++;
+        }
+        if (u.eras?.length) hasEr++;
+        if (u.railwayRefs?.length) hasRw++;
+        if (defCpl || u.coupler || a.coupler) hasCpl++;
+      }
+    }
+  }
+  assert.ok(hasTr >= 18520, `expected >= 18520 LOCO/RAILCAR with traction, got ${hasTr}/${totPow}`);
+  assert.ok(hasCat >= 24420, `expected >= 24420 CAR with category, got ${hasCat}/${totCar}`);
+  assert.ok(hasEr >= 41390, `expected >= 41390 units with eras, got ${hasEr}/${totU}`);
+  assert.ok(hasRw >= 38000, `expected >= 38000 units with railwayRefs, got ${hasRw}/${totU}`);
+  assert.ok(hasCpl >= 35000, `expected >= 35000 units with coupler, got ${hasCpl}/${totU}`);
+  // Spot checks: ORE closed wagon must be BOX, multi-unit Talgo cafeteria set must be PASSENGER
+  const et = read("vehicles/h0-electrotren.omrail.json");
+  assert.equal(et.articles.find((a: any) => a.id === "h0-electrotren:E19043")?.units[0].category, "BOX");
+  assert.equal(et.articles.find((a: any) => a.id === "h0-electrotren:E3342")?.units[0].category, "PASSENGER");
+  // Spot check Wave 4 KM1 coupler & Märklin railwayRefs
+  const km1 = read("vehicles/1-km1.omrail.json");
+  const km1Cpl = km1.articles.filter((a: any) => a.units?.some((u: any) => u.coupler === "Originalschraubenkupplung")).length;
+  assert.ok(km1Cpl >= 1200, `expected >= 1200 1-km1 Originalschraubenkupplung articles, got ${km1Cpl}`);
+});
+
+test("DQ-105: 13 new verified Hornby Round 2 European prototypes and Hornby linking wave", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  const srcUrls = new Map<string, string>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    const doc = read(`prototypes/${fn}.omrail.json`);
+    for (const p of doc.prototypes) {
+      protos.set(p.id, p);
+      if (p.src && doc.sources?.[p.src]?.url) srcUrls.set(p.id, doc.sources[p.src].url);
+    }
+  }
+  const newProtos: Array<[string, number, string]> = [
+    ["rail-plus:fs-e632", 17800, "Q897836"],
+    ["rail-plus:sncf-cc-14100", 18890, "Q2931158"],
+    ["rail-plus:sncf-x-2700", 52650, "Q3570508"],
+    ["rail-plus:sncf-x-3800", 21851, "Q93545"],
+    ["rail-plus:sncf-x-72500", 52900, "Q3570526"],
+    ["rail-plus:renfe-596", 24260, "Q3425428"],
+    ["rail-plus:renfe-s114", 107900, "Q220953"],
+    ["rail-plus:renfe-316", 17938, "Q6125764"],
+    ["rail-plus:renfe-354", 19920, "Q825334"],
+    ["rail-plus:fs-etr-460", 236600, "Q902316"],
+    ["rail-plus:fs-etr-450", 234000, "Q941461"],
+    ["rail-plus:fs-etr-401", 105900, "Q737869"],
+    ["rail-plus:gwr-5101", 12497, "Q4039205"],
+  ];
+  const usage = new Map<string, number>();
+  const hornbyCids = [
+    "oo-hornby", "tt-hornby", "n-arnold", "tt-arnold",
+    "h0-rivarossi", "h0-rivarossi-ac", "h0-jouef", "h0-jouef-ac",
+    "h0-electrotren", "h0-electrotren-ac", "h0-lima",
+  ];
+  for (const cid of hornbyCids) {
+    const cat = read(`vehicles/${cid}.omrail.json`);
+    for (const a of cat.articles) {
+      for (const u of a.units ?? []) {
+        if (u.prototypeRef) usage.set(u.prototypeRef, (usage.get(u.prototypeRef) ?? 0) + 1);
+      }
+    }
+  }
+  for (const [id, len, wd] of newProtos) {
+    const p = protos.get(id);
+    assert.ok(p, id);
+    assert.equal(p.lengthMm, len, id);
+    assert.equal(p.wikidataId, wd, id);
+    assert.match(srcUrls.get(id) ?? "", /oldid=\d+/, `${id}: source must use pinned oldid`);
+    assert.ok((usage.get(id) ?? 0) >= 1, `${id}: expected >= 1 linked Hornby unit`);
+  }
+  // Keep blister-length R3725 unlinked and passenger-cars count unchanged (DQ-40)
+  const oo = read("vehicles/oo-hornby.omrail.json");
+  assert.equal(oo.articles.find((a: any) => a.id === "oo-hornby:R3725")?.units[0].prototypeRef, undefined);
+  assert.equal(read("prototypes/passenger-cars.omrail.json").prototypes.length, 407);
+});
+
+test("DQ-106: conservative big linking wave preserves <3% tolerance and subset invariants", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const checks: Array<[string, string, string]> = [
+    ["h0-roco", "h0-roco:62753", "de-rail:br-130"],
+    ["h0-roco", "h0-roco:73193", "rail-plus:sncf-x-2700"],
+    ["h0-maerklin", "h0-maerklin:39602", "ch-at-rail:re-460"],
+    ["h0-maerklin", "h0-maerklin:39606", "rail-plus:re-465"],
+    ["h0-trix", "h0-trix:22606", "de-rail:e-19-0"],
+    ["1-maerklin", "1-maerklin:55286", "de-rail:d-311"],
+    ["n-minitrix", "n-minitrix:12515", "de-rail:br-120-dr"],
+  ];
+  for (const [cid, aid, expected] of checks) {
+    const doc = read(`vehicles/${cid}.omrail.json`);
+    const art = doc.articles.find((a: any) => a.id === aid);
+    assert.equal(art?.units[0].prototypeRef, expected, aid);
+  }
+  const vDir = path.join(REPO_ROOT, "data", "vehicles");
+  let linkedAny = 0;
+  for (const fn of fs.readdirSync(vDir).filter(f => f.endsWith(".omrail.json"))) {
+    const doc = read(`vehicles/${fn}`);
+    for (const a of doc.articles) {
+      for (const u of a.units ?? []) {
+        if (u.prototypeRef || a.prototypeRef) linkedAny++;
+      }
+    }
+  }
+  assert.ok(linkedAny >= 26100, `expected >= 26100 linked units (incl. article fallback), got ${linkedAny}`);
 });

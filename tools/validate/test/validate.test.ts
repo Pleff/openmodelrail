@@ -7614,3 +7614,90 @@ test("Fleischmann piccolo: turnout, 15° crossing or double slip, and turnout gi
     assert.equal(item.mirrorRef, `n-fleischmann-piccolo:${twin}`);
   }
 });
+
+test("DQ-112: all 107 n-minitrix articles have structured units arrays", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const mt = read("vehicles/n-minitrix.omrail.json");
+  const missing = mt.articles.filter((a: any) => !a.units?.length).map((a: any) => a.article);
+  assert.deepEqual(missing, [], "no n-minitrix article may lack units");
+  assert.equal(mt.articles.find((a: any) => a.article === "11134")?.units[0].kind, "RAILCAR");
+  assert.equal(mt.articles.find((a: any) => a.article === "11134")?.units[0].traction, "DIESEL");
+  assert.equal(mt.articles.find((a: any) => a.article === "11158")?.units.length, 4);
+  assert.equal(mt.articles.find((a: any) => a.article === "11159")?.units[0].runningNumber, "150 014-9");
+  assert.equal(mt.articles.find((a: any) => a.article === "11600")?.units.length, 6);
+  assert.equal(mt.articles.find((a: any) => a.article === "15803")?.units[0].lengthMm, 133);
+  assert.equal(mt.articles.find((a: any) => a.article === "18209")?.units.length, 3);
+  assert.ok(mt.articles.find((a: any) => a.article === "18209")?.units.every((u: any) => u.kind === "CAR"));
+});
+
+test("DQ-113: 7 new verified Spur-N European prototypes and Arnold/Liliput/Minitrix links", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const protos = new Map<string, any>();
+  const srcUrls = new Map<string, string>();
+  for (const fn of ["de-rail", "ch-at-rail", "rail-plus", "freight-cars", "passenger-cars"]) {
+    const doc = read(`prototypes/${fn}.omrail.json`);
+    for (const p of doc.prototypes) {
+      protos.set(p.id, p);
+      if (p.src && doc.sources?.[p.src]?.url) srcUrls.set(p.id, doc.sources[p.src].url);
+    }
+  }
+  const expected: Array<[string, number, string]> = [
+    ["rail-plus:fs-etr-1000", 202020, "Q370895"],
+    ["rail-plus:renfe-s103", 200320, "Q434540"],
+    ["rail-plus:renfe-253", 18900, "Q1244132"],
+    ["rail-plus:renfe-352", 17450, "Q2680689"],
+    ["rail-plus:renfe-353", 19000, "Q850615"],
+    ["rail-plus:sncf-cc-14000", 18890, "Q2931156"],
+    ["de-rail:br-628-0", 44350, "Q452325"],
+  ];
+  for (const [id, len, wd] of expected) {
+    const p = protos.get(id);
+    assert.ok(p, id);
+    assert.equal(p.lengthMm, len, id);
+    assert.equal(p.wikidataId, wd, id);
+    assert.match(srcUrls.get(id) ?? "", /oldid=\d+/, `${id}: pinned oldid required`);
+  }
+  const lil = read("vehicles/n-liliput.omrail.json");
+  for (const id of ["L163215", "L163216", "L163217", "L163218"]) {
+    assert.equal(lil.articles.find((a: any) => a.article === id)?.units[0].prototypeRef, "de-rail:br-628-0", id);
+  }
+  const ar = read("vehicles/n-arnold.omrail.json");
+  assert.equal(ar.articles.find((a: any) => a.article === "HN2445")?.units[0].prototypeRef, "rail-plus:renfe-s103");
+  assert.equal(ar.articles.find((a: any) => a.article === "HN2619D")?.units[0].prototypeRef, "rail-plus:fs-etr-1000");
+  assert.equal(ar.articles.find((a: any) => a.article === "HN2478")?.units[0].prototypeRef, "rail-plus:sncf-x-73500");
+  assert.equal(ar.articles.find((a: any) => a.article === "HN2456")?.units[0].prototypeRef, "rail-plus:sncf-x-73500");
+  const mt = read("vehicles/n-minitrix.omrail.json");
+  assert.equal(mt.articles.find((a: any) => a.article === "16704")?.units[0].prototypeRef, "rail-plus:bb-67400");
+  assert.equal(read("prototypes/passenger-cars.omrail.json").prototypes.length, 407);
+});
+
+test("DQ-114: Doppeltraktion BR 221 split, Arnold E 483/353 links, and conflicting old toolings flagged", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const fl = read("vehicles/n-fleischmann.omrail.json");
+  const dt = fl.articles.find((a: any) => a.article === "725071");
+  assert.equal(dt?.units.length, 2);
+  assert.equal(dt?.setLengthMm, 232);
+  assert.deepEqual(dt?.units.map((u: any) => u.lengthMm), [116, 116]);
+  assert.equal(fl.articles.find((a: any) => a.article === "725010")?.certainty, "CONFLICTING");
+  assert.equal(fl.articles.find((a: any) => a.article === "734104")?.certainty, "CONFLICTING");
+  const ar = read("vehicles/n-arnold.omrail.json");
+  assert.equal(ar.articles.find((a: any) => a.article === "HN2435D")?.units[0].prototypeRef, "rail-plus:e-483");
+  assert.equal(ar.articles.find((a: any) => a.article === "HN2446")?.units[0].prototypeRef, "rail-plus:e-483");
+  assert.equal(ar.articles.find((a: any) => a.article === "HN2503")?.units[0].prototypeRef, "rail-plus:renfe-353");
+});
+
+test("DQ-115/DQ-116: Spur-N runningNumbers, Minitrix Vorbild titles, technical PDF depth, and Arnold Colour liveries", () => {
+  const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "data", rel), "utf8"));
+  const mt = read("vehicles/n-minitrix.omrail.json");
+  assert.match(mt.articles.find((a: any) => a.article === "15780")?.name ?? "", /SA4ü-28/);
+  assert.match(mt.articles.find((a: any) => a.article === "18621")?.name ?? "", /Bpm/);
+  const ar = read("vehicles/n-arnold.omrail.json");
+  const arLiv = ar.articles.flatMap((a: any) => a.units ?? []).filter((u: any) => u.livery?.body).length;
+  assert.ok(arLiv >= 680, `expected >= 680 n-arnold units with explicit livery, got ${arLiv}`);
+  const arRn = ar.articles.flatMap((a: any) => a.units ?? []).filter((u: any) => u.runningNumber).length;
+  assert.ok(arRn >= 120, `expected >= 120 n-arnold units with runningNumber, got ${arRn}`);
+  assert.equal(ar.articles.find((a: any) => a.article === "HN2351")?.units[0].runningNumber, undefined);
+  const fl = read("vehicles/n-fleischmann.omrail.json");
+  const flRn = fl.articles.flatMap((a: any) => a.units ?? []).filter((u: any) => u.runningNumber).length;
+  assert.ok(flRn >= 680, `expected >= 680 n-fleischmann units with runningNumber, got ${flRn}`);
+});
